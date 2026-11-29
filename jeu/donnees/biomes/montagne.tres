@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/biome_data.gd" id="1_xdra7"]
+[ext_resource type="Script" path="res://scripts/donnees/type_case_data.gd" id="2_q46cw"]
+
+[sub_resource type="Resource" id="Resource_0qo3u"]
+script = ExtResource("2_q46cw")
+nom = "Montagne"
+identifiant = &"montagne"
+proportion = 75.0
+cout_deplacement = 3
+franchissable_par = PackedStringArray("marche", "vol", "creusement")
+bonus_defense = 3
+bonus_vision = 2
+bloque_vue = true
+production = 3
+amenagements_possibles = PackedStringArray("mine")
+couleur = Color(0.5411765, 0.49803922, 0.44705883, 1)
+symbole = "montagne"
+
+[sub_resource type="Resource" id="Resource_u4fyf"]
+script = ExtResource("2_q46cw")
+nom = "Pic"
+identifiant = &"pic"
+proportion = 25.0
+franchissable_par = PackedStringArray("vol")
+bonus_defense = 4
+bonus_vision = 3
+bloque_vue = true
+production = 1
+mana = 1
+amenagements_possibles = PackedStringArray()
+couleur = Color(0.6392157, 0.6039216, 0.5647059, 1)
+symbole = "pic"
+
+[resource]
+script = ExtResource("1_xdra7")
+nom = "Montagne"
+identifiant = &"montagne"
+description = "Sommets rocheux et cols venteux. Difficile à traverser, excellente position défensive."
+altitude_min = 0.82
+part_de_la_carte = 18.0
+biomes_voisins = PackedStringArray("plaine", "foret", "toundra", "desert")
+priorite = 90
+types_cases = Array[ExtResource("2_q46cw")]([SubResource("Resource_0qo3u"), SubResource("Resource_u4fyf")])
+effets_de_nuit = "Froid mordant : vision réduite."

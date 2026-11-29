@@ -1,0 +1,99 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/prototype_carte.gd" id="1_proto"]
+[ext_resource type="Script" path="res://scripts/carte/carte.gd" id="2_carte"]
+[ext_resource type="Resource" path="res://donnees/biomes/eau.tres" id="3_eau"]
+[ext_resource type="Resource" path="res://donnees/biomes/montagne.tres" id="4_montagne"]
+[ext_resource type="Resource" path="res://donnees/biomes/toundra.tres" id="5_toundra"]
+[ext_resource type="Resource" path="res://donnees/biomes/desert.tres" id="6_desert"]
+[ext_resource type="Resource" path="res://donnees/biomes/marais.tres" id="7_marais"]
+[ext_resource type="Resource" path="res://donnees/biomes/foret.tres" id="8_foret"]
+[ext_resource type="Resource" path="res://donnees/biomes/plaine.tres" id="9_plaine"]
+[ext_resource type="Script" path="res://scripts/carte/surbrillance.gd" id="10_surb"]
+[ext_resource type="Script" path="res://scripts/carte/heros.gd" id="11_heros"]
+[ext_resource type="Script" path="res://scripts/carte/camera_carte.gd" id="12_camera"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panneau"]
+bg_color = Color(0.08, 0.08, 0.12, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+
+[node name="PrototypeCarte" type="Node2D"]
+script = ExtResource("1_proto")
+
+[node name="Carte" type="Node2D" parent="."]
+script = ExtResource("2_carte")
+biomes = Array[Resource]([ExtResource("3_eau"), ExtResource("4_montagne"), ExtResource("5_toundra"), ExtResource("6_desert"), ExtResource("7_marais"), ExtResource("8_foret"), ExtResource("9_plaine")])
+
+[node name="Surbrillance" type="Node2D" parent="."]
+script = ExtResource("10_surb")
+
+[node name="Heros" type="Node2D" parent="."]
+script = ExtResource("11_heros")
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("12_camera")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Panneau" type="PanelContainer" parent="Interface"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 460.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_panneau")
+
+[node name="Lignes" type="VBoxContainer" parent="Interface/Panneau"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TexteHeros" type="Label" parent="Interface/Panneau/Lignes"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Tour 1"
+
+[node name="TexteCase" type="Label" parent="Interface/Panneau/Lignes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Survole une case pour voir son terrain."
+
+[node name="Aide" type="Label" parent="Interface/Panneau/Lignes"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 13
+text = "Clic sur le héros : sélection · Clic sur une case claire : y aller
+Flèches / ZQSD ou clic droit glissé : caméra · Molette : zoom · Espace : fin du tour"
+
+[node name="Boutons" type="HBoxContainer" parent="Interface"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -56.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+alignment = 2
+
+[node name="BoutonNouvelleCarte" type="Button" parent="Interface/Boutons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Nouvelle carte (R)"
+
+[node name="BoutonFinTour" type="Button" parent="Interface/Boutons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Fin du tour (Espace)"

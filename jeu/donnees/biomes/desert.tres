@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/biome_data.gd" id="1_hdpby"]
+[ext_resource type="Script" path="res://scripts/donnees/type_case_data.gd" id="2_owfg8"]
+
+[sub_resource type="Resource" id="Resource_qnydi"]
+script = ExtResource("2_owfg8")
+nom = "Dunes"
+identifiant = &"dunes"
+proportion = 70.0
+cout_deplacement = 2
+franchissable_par = PackedStringArray("marche", "vol", "creusement")
+monnaie_or = 1
+amenagements_possibles = PackedStringArray()
+couleur = Color(0.8901961, 0.78039217, 0.49019608, 1)
+symbole = "dunes"
+
+[sub_resource type="Resource" id="Resource_d0ynh"]
+script = ExtResource("2_owfg8")
+nom = "Rocaille"
+identifiant = &"rocaille"
+proportion = 30.0
+franchissable_par = PackedStringArray("marche", "vol", "creusement")
+bonus_defense = 1
+production = 1
+amenagements_possibles = PackedStringArray("mine")
+couleur = Color(0.7882353, 0.65882355, 0.39607844, 1)
+symbole = "rochers"
+
+[resource]
+script = ExtResource("1_hdpby")
+nom = "Désert"
+identifiant = &"desert"
+description = "Dunes brûlantes et rocaille sous un soleil écrasant."
+temperature_min = 0.62
+humidite_max = 0.38
+altitude_min = 0.3
+altitude_max = 0.82
+biomes_voisins = PackedStringArray("plaine", "montagne", "eau")
+priorite = 60
+types_cases = Array[ExtResource("2_owfg8")]([SubResource("Resource_qnydi"), SubResource("Resource_d0ynh")])
+effets_de_nuit = "Nuits glaciales."

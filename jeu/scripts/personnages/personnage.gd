@@ -26,6 +26,10 @@ var pv: int = 1
 var mort: bool = false
 var cause_de_mort: String = ""
 var jour_de_mort: int = 0
+## Stabilisé à 0 PV : nombre de fins d'action avant de reprendre 1 PV (0 = rien en
+## attente). D&D : 1 PV au bout de 1d4 heures, que [01] convertit en « fin de
+## l'action suivante » (Proposé).
+var reprise_dans: int = 0
 
 
 func _init() -> void:
@@ -61,6 +65,7 @@ func vers_dict() -> Dictionary:
 		"mort": mort,
 		"cause_de_mort": cause_de_mort,
 		"jour_de_mort": jour_de_mort,
+		"reprise_dans": reprise_dans,
 	}
 
 
@@ -81,4 +86,5 @@ static func depuis_dict(donnees: Dictionary) -> Personnage:
 	personnage.mort = bool(donnees.get("mort", false))
 	personnage.cause_de_mort = str(donnees.get("cause_de_mort", ""))
 	personnage.jour_de_mort = int(donnees.get("jour_de_mort", 0))
+	personnage.reprise_dans = int(donnees.get("reprise_dans", 0))
 	return personnage

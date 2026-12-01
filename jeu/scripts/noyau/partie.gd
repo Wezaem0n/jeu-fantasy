@@ -328,13 +328,32 @@ static func rejouer(depart: Variant, ordres: Array, catalogue_du_jeu: Catalogue 
 ## (Des méthodes plutôt que des fonctions anonymes : une fonction anonyme garderait
 ## la partie en vie pour toujours, car l'horloge la tiendrait.)
 func _relier_horloge() -> void:
+	horloge.action_terminee.connect(_sur_action_terminee)
 	horloge.crepuscule.connect(_sur_crepuscule)
 	horloge.nuit.connect(_sur_nuit)
 	horloge.aube.connect(_sur_aube)
 	horloge.fin_de_mois.connect(_sur_fin_de_mois)
 
 
+## Un héros stabilisé reprend 1 PV à la fin de l'action qui suit son combat.
+func _sur_action_terminee(_jour: int, _action: int) -> void:
+	_faire_avancer_les_reprises(1)
+
+
+func _faire_avancer_les_reprises(actions: int) -> void:
+	for p in groupe:
+		if p.reprise_dans <= 0:
+			continue
+		p.reprise_dans = maxi(0, p.reprise_dans - actions)
+		if p.reprise_dans == 0 and p.pv <= 0:
+			p.pv = 1
+			bus.annoncer(&"reprise", {"identifiant": p.identifiant, "pv": p.pv})
+
+
 func _sur_crepuscule(jour: int, non_jouees: int) -> void:
+	# Les actions non jouées passent aussi le temps (repos de [01]).
+	if non_jouees > 0:
+		_faire_avancer_les_reprises(non_jouees)
 	bus.annoncer(&"crepuscule", {"jour": jour, "actions_non_jouees": non_jouees})
 
 

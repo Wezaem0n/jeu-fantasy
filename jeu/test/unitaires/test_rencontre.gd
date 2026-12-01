@@ -97,3 +97,32 @@ func test_estimation_avant_la_rencontre() -> void:
 	assert_true(dure["risque_de_mort"])
 	assert_false(dure["resolution_possible"])
 	assert_eq(EstimationRencontre.estimer(partie, [{"fiche": "monstres-ogre", "nombre": 1}], 1), dure, "même rencontre, même estimation")
+
+
+func test_un_heros_stabilise_reprend_1_pv_a_la_fin_de_l_action_suivante() -> void:
+	var trouve := false
+	for seed_partie in range(1, 60):
+		var partie := _partie(seed_partie)
+		partie.executer(OrdreCombattre.new([{"fiche": "monstres-ogre", "nombre": 1}]))
+		var heros := partie.heros_principal()
+		if heros == null or heros.pv > 0:
+			continue
+		trouve = true
+		assert_eq(heros.reprise_dans, 1, "la fin de l'action du combat est passée")
+		var rechargee := Partie.depuis_dict(partie.vers_dict(), catalogue)
+		assert_eq(rechargee.heros_principal().reprise_dans, 1, "l'attente se sauvegarde")
+		assert_eq(partie.executer(OrdreCombattre.new([{"fiche": "monstres-kobold", "nombre": 1}])), "Aucun héros en état de combattre.")
+		assert_eq(partie.executer(OrdreSeReposer.new(&"court")), "")
+		assert_eq(heros.pv, 1)
+		assert_eq(heros.reprise_dans, 0)
+		break
+	assert_true(trouve, "un ogre finit par mettre un Guerrier de niveau 1 à 0 PV sans le tuer")
+
+
+func test_finir_la_journee_fait_aussi_reprendre_1_pv() -> void:
+	var partie := _partie()
+	var heros := partie.heros_principal()
+	heros.pv = 0
+	heros.reprise_dans = 1
+	partie.executer(OrdreFinirJournee.new())
+	assert_eq(heros.pv, 1)

@@ -8,11 +8,11 @@ extends Ordre
 ## composition de la rencontre. Le combat joué au clic viendra avec l'écran de combat :
 ## ses décisions seront notées comme des ordres de combat.
 ##
-## Après le combat (Provisoire, à revoir avec [02] et [03]) : chaque héros garde ses
-## PV ; un héros stabilisé reste à 0 PV ; un mort quitte le groupe (succession
-## comprise) ; l'XP des monstres tués (moitié pour un fuyard) est partagée à parts
-## égales entre les héros qui ont combattu et qui vivent encore. Le multiplicateur de
-## difficulté (R5) et la cohésion ne sont pas encore appliqués.
+## Après le combat : chaque héros garde ses PV ; un héros stabilisé à 0 PV reprend
+## 1 PV à la fin de l'action suivante (D&D 1d4 heures converti par [01], Proposé) ;
+## un mort quitte le groupe (succession comprise) ; l'XP des monstres tués (moitié pour
+## un fuyard) est partagée à parts égales entre les héros du combat encore vivants
+## (Proposé). Le multiplicateur de difficulté (R5) et la cohésion viendront ensuite.
 
 const MAX_MONSTRES: int = 12
 ## Écart de départ entre les deux camps, en cases (moteur de référence de [02]).
@@ -90,6 +90,8 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 		p.pv = maxi(0, c.pv)
 		if not c.mort:
 			survivants.append(p)
+			# 2 fins d'action : celle du combat, puis la suivante.
+			p.reprise_dans = 2 if p.pv == 0 else 0
 	if not survivants.is_empty():
 		var part := int(bilan["xp"]) / survivants.size()
 		for p in survivants:

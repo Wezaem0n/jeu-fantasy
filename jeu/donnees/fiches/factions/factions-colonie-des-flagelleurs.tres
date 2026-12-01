@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xj8l6"]
+
+[resource]
+script = ExtResource("1_xj8l6")
+identifiant = &"factions-colonie-des-flagelleurs"
+categorie = &"factions"
+nom = "Colonie des flagelleurs"
+sous_categorie = "Cultes et forces du mal"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Monstres tentaculaires qui dévorent les cerveaux et asservissent les esprits.",
+"Inspiré de (D&D)": "Illithids (flagelleurs mentaux, nom WotC)",
+"Membres": "Flagelleurs mentaux, esclaves"
+}

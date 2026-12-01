@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_b0qj6"]
+
+[resource]
+script = ExtResource("1_b0qj6")
+identifiant = &"armes-grande-hache"
+categorie = &"armes"
+nom = "Grande hache"
+sous_categorie = "De guerre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre",
+"Dégâts": "Tranchant",
+"Portée": "Corps à corps"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 12,
+"degats_type": "tranchant",
+"description": "Énorme hache lourde (1d12). Maîtrise D&D 5.2 : Enchaînement (attaque une 2e cible adjacente).",
+"famille": "hache",
+"id": "grande_hache",
+"licence": "srd",
+"mains": "deux",
+"maitrise_arme": "saignement",
+"materiau": "acier",
+"nom": "Grande hache",
+"poids": 3.5,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 30,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

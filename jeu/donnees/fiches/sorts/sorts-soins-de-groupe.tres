@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sx0ad"]
+
+[resource]
+script = ExtResource("1_sx0ad")
+identifiant = &"sorts-soins-de-groupe"
+categorie = &"sorts"
+nom = "Soins de groupe"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Évocation"
+}
+fiche = {
+"cible": "plusieurs",
+"classes": "barde, clerc, druide",
+"concentration": false,
+"cout_energie": 7,
+"degats_type": "soin",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 5
+},
+"description": "Soigne 6 créatures. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "soins_de_groupe",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Soins de groupe",
+"par_niveau_sup": 1,
+"portee": 12,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 6
+}

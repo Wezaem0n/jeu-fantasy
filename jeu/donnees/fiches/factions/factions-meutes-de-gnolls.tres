@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_15vdy"]
+
+[resource]
+script = ExtResource("1_15vdy")
+identifiant = &"factions-meutes-de-gnolls"
+categorie = &"factions"
+nom = "Meutes de gnolls"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Meutes affamées qui ravagent tout sur leur passage.",
+"Inspiré de (D&D)": "Gnolls de D&D (seigneur démon Yeenoghu, nom WotC)",
+"Membres": "Gnolls, hyènes"
+}

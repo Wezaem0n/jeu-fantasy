@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_o4gar"]
+
+[resource]
+script = ExtResource("1_o4gar")
+identifiant = &"structures-cercle-de-pierres-autel-ancien"
+categorie = &"structures"
+nom = "Cercle de pierres, autel ancien"
+sous_categorie = "Lieu magique"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Lieu magique",
+"Rôle possible dans le jeu": "Rituels, pactes avec les monstres"
+}
+fiche = {
+"armure": 0,
+"boss": "",
+"cases": "case sauvage",
+"cout": {
+"materiaux": "",
+"or": 0
+},
+"defenseurs": 0,
+"description": "Cercle de menhirs où l'on fait des rituels et des pactes avec les monstres. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 0,
+"effets_zone": "+1 mana par tour à la ville qui le contrôle",
+"entretien": 0,
+"environnements": "forêts, collines, plaines, toundra",
+"fabricables": "",
+"famille": "lieu_magique",
+"frequence": 3,
+"id": "cercle_de_pierres_autel_ancien",
+"licence": "generique",
+"niveau_max": 3,
+"niveau_min": 1,
+"niveaux": 1,
+"nom": "Cercle de pierres, autel ancien",
+"objectif_victoire": false,
+"pieges_detection": 50,
+"points_structure": 0,
+"prerequis": "",
+"production": {
+"mana": 3,
+"nourriture": 0,
+"or": 0,
+"production": 0
+},
+"reapparition": 0,
+"recrutables": "",
+"salles": 0,
+"services": "pacte avec un monstre (+2 au jet de lien)",
+"taille": 1,
+"version": "v1"
+}

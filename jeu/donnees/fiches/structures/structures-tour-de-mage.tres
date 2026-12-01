@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xdcfp"]
+
+[resource]
+script = ExtResource("1_xdcfp")
+identifiant = &"structures-tour-de-mage"
+categorie = &"structures"
+nom = "Tour de mage"
+sous_categorie = "Donjon"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Donjon",
+"Rôle possible dans le jeu": "Sorts, objets magiques, golems gardiens"
+}
+fiche = {
+"armure": 0,
+"boss": "golem_de_pierre",
+"cases": "case isolée",
+"cout": {
+"materiaux": "",
+"or": 0
+},
+"defenseurs": 0,
+"description": "Tour d'un magicien : sorts, objets magiques et golems gardiens. Pièges magiques difficiles à repérer. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 0,
+"effets_zone": "aucun",
+"entretien": 0,
+"environnements": "partout, souvent isolée",
+"fabricables": "",
+"famille": "donjon",
+"frequence": 2,
+"id": "tour_de_mage",
+"licence": "generique",
+"niveau_max": 10,
+"niveau_min": 4,
+"niveaux": 1,
+"nom": "Tour de mage",
+"objectif_victoire": false,
+"pieges_detection": 30,
+"points_structure": 0,
+"prerequis": "",
+"production": {
+"mana": 0,
+"nourriture": 0,
+"or": 0,
+"production": 0
+},
+"reapparition": 0,
+"recrutables": "",
+"salles": 5,
+"services": "",
+"taille": 1,
+"version": "v1"
+}

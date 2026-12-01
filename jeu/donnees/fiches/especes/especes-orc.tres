@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_mn68u"]
+
+[resource]
+script = ExtResource("1_mn68u")
+identifiant = &"especes-orc"
+categorie = &"especes"
+nom = "Orc"
+sous_categorie = "Libres (SRD)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD] (5.2)",
+"Variantes / lignées connues": "—"
+}
+fiche = {
+"age_adulte": 14,
+"bonus": {
+"charisme": 0,
+"constitution": 1,
+"dexterite": 0,
+"force": 2,
+"intelligence": 0,
+"sagesse": 0
+},
+"competences_depart": "aucune",
+"deplacement": 6,
+"description": "Peuple fier et endurant, chasseur et voyageur, né pour l'effort.",
+"duree_vie": 80,
+"environnements": "Provisoire : steppes, montagnes, terres sauvages",
+"id": "orc",
+"jouable": true,
+"langues": "Commun, orc",
+"licence": "srd",
+"lignees": "aucune",
+"maitrises_depart": "aucune",
+"nage": 0,
+"nom": "Orc",
+"relations": "Provisoire : rivaux des nains et des elfes",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"taille": 1,
+"traits": "Poussée d'adrénaline : action bonus pour foncer, gagne des PV temporaires (bonus de maîtrise). Endurance implacable : une fois par repos long, tombe à 1 PV au lieu de 0. Bonus de caractéristiques provisoires (D&D 5.2 les place dans l'historique).",
+"version": "v1",
+"vision_nuit": 24,
+"vol": 0
+}

@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xgjd1"]
+
+[resource]
+script = ExtResource("1_xgjd1")
+identifiant = &"armes-coutille"
+categorie = &"armes"
+nom = "Coutille"
+sous_categorie = "De guerre, hast"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre, hast",
+"Dégâts": "Tranchant",
+"Portée": "2 cases"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 10,
+"degats_type": "tranchant",
+"description": "Lame au bout d'une hampe, allonge 2 cases, lourde. Maîtrise D&D 5.2 : Écorchure (dégâts = modificateur même en cas d'échec).",
+"famille": "hast",
+"id": "coutille",
+"licence": "srd",
+"mains": "deux",
+"maitrise_arme": "entaille",
+"materiau": "acier",
+"nom": "Coutille",
+"poids": 3,
+"portee": {
+"max": 2,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 20,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

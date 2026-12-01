@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_apaau"]
+
+[resource]
+script = ExtResource("1_apaau")
+identifiant = &"evenements-necromancien"
+categorie = &"evenements"
+nom = "Nécromancien"
+sous_categorie = "Monstres"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "La crypte devient une source de morts-vivants (ils ne se reproduisent pas, il les crée).",
+"Ce qu'il est": "Un nécromancien s'installe dans une crypte et lève les morts du cimetière voisin.",
+"Inspiré de": "Morts-vivants du SRD",
+"Où": "ruines, cimetières, marais",
+"Quand": "À partir du mois 3",
+"Qui": "Légion des morts",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "monstres",
+"biomes": "ruines, cimetières, marais",
+"chance_pct": 50,
+"comment_eviter": "Le tuer : la source est détruite, plus aucun mort-vivant ne se lève.",
+"condition": "Une crypte ou un cimetière à moins de 10 cases d'une ville.",
+"declencheur": "date_tiree",
+"description": "Un nécromancien s'installe dans une crypte et lève les morts du cimetière voisin.",
+"duree_mois": 0,
+"effets_carte": "La crypte devient une source de morts-vivants (ils ne se reproduisent pas, il les crée).",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "Chaque mois, il lève 1d6 morts-vivants par cimetière de la zone.",
+"factions": "Légion des morts",
+"factions_changees": "Légion des morts +1 puissance",
+"famille": "monstres",
+"id": "necromancien",
+"inspire_de": "Morts-vivants du SRD",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "structure",
+"max_par_partie": 2,
+"modif_population_pct": -5,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 3,
+"monstres": "squelettes, zombis, goules",
+"monstres_apparus": "squelettes, zombis, puis goules",
+"nom": "Nécromancien",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Tuer le nécromancien",
+"rarete": "peu_commun",
+"rayon": 6,
+"recurrent": false,
+"resolution": "automatique",
+"structure_creee": "Crypte, tombeau, catacombes",
+"version": "v1"
+}

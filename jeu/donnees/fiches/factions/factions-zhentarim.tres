@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4o5y5"]
+
+[resource]
+script = ExtResource("1_4o5y5")
+identifiant = &"factions-zhentarim"
+categorie = &"factions"
+nom = "Zhentarim (Réseau noir)"
+sous_categorie = "Factions nommées de D&D (à renommer)"
+licence = "wotc"
+tri = "v1"
+catalogue = {
+"Alternative proposée": "Réseau de l'Ombre",
+"Concept": "Marchands, mercenaires et contrebandiers",
+"Dans notre jeu": "Guilde des marchands et Compagnie de mercenaires",
+"Univers": "Royaumes oubliés"
+}

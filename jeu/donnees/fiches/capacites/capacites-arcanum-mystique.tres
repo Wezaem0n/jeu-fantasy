@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_fuhek"]
+
+[resource]
+script = ExtResource("1_fuhek")
+identifiant = &"capacites-arcanum-mystique"
+categorie = &"capacites"
+nom = "Arcanum mystique"
+sous_categorie = "Occultiste"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Occultiste"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "occultiste",
+"cout_energie": 0,
+"description": "Un sort de niveau 6 par jour (7 au niveau 13, 8 au 15, 9 au 17).",
+"duree": 0,
+"effet": "Un sort de niveau 6 par jour (7 au niveau 13, 8 au 15, 9 au 17).",
+"id": "arcanum_mystique",
+"licence": "srd",
+"niveau_obtention": 11,
+"nom": "Arcanum mystique",
+"pv_soignes": 0,
+"recharge": "repos_long",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 1,
+"version": "v1"
+}

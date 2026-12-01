@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ogvy8"]
+
+[resource]
+script = ExtResource("1_ogvy8")
+identifiant = &"capacites-amelioration-de-caracteristique"
+categorie = &"capacites"
+nom = "Amélioration de caractéristique"
+sous_categorie = "Toutes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Toutes"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "toutes",
+"cout_energie": 0,
+"description": "+2 à une caractéristique ou +1 à deux, ou un don. Niveaux 4, 8, 12, 16 et 19.",
+"duree": 0,
+"effet": "+2 à une caractéristique ou +1 à deux, ou un don. Niveaux 4, 8, 12, 16 et 19.",
+"id": "amelioration_de_caracteristique",
+"licence": "srd",
+"niveau_obtention": 4,
+"nom": "Amélioration de caractéristique",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

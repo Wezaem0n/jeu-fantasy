@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_2ffxw"]
+
+[resource]
+script = ExtResource("1_2ffxw")
+identifiant = &"armes-filet"
+categorie = &"armes"
+nom = "Filet"
+sous_categorie = "De guerre, distance"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre, distance",
+"Dégâts": "Immobilise",
+"Portée": "Distance courte"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 1,
+"degats_type": "contondant",
+"description": "Ne blesse pas (dégâts réduits à 1 ici) : la cible est entravée (état Immobilisé) jusqu'à se libérer (DD 10 Force). Portée 3 cases. Objet d'aventurier en 2024.",
+"famille": "jet",
+"id": "filet",
+"licence": "srd",
+"mains": "une",
+"maitrise_arme": "",
+"materiau": "",
+"nom": "Filet",
+"poids": 1.5,
+"portee": {
+"max": 3,
+"min": 1
+},
+"portee_lancer": 3,
+"prerequis": {
+"force_min": 0
+},
+"prix": 1,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "dexterite",
+"version": "v1"
+}

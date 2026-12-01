@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_2ygfd"]
+
+[resource]
+script = ExtResource("1_2ygfd")
+identifiant = &"histoires-la-route-des-marchands"
+categorie = &"histoires"
+nom = "La route des marchands"
+sous_categorie = "Économie et découvertes"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "{VILLE_A} et {VILLE_B} ouvrent une route. {BANDITS} veulent la contrôler.",
+"Fins": "Route sûre ; Route coupée",
+"Rareté": "Commun (80 % des parties)",
+"Rôles": "VILLE_A (ville), VILLE_B (ville), BANDITS (faction : bandit)",
+"Étapes": "mois 0 : Route commerciale ouverte ; mois 2 : Caravane attaquée ; mois 3 : Pénurie ; mois 6 : Grande foire"
+}
+fiche = {
+"chance_pct": 80,
+"description": "{VILLE_A} et {VILLE_B} ouvrent une route. {BANDITS} veulent la contrôler.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "route_commerciale",
+"si_joueur": "—",
+"texte": "Une route relie {VILLE_A} et {VILLE_B}."
+}, {
+"delai_mois": 2,
+"evenement": "caravane_attaquee",
+"si_joueur": "Escorter la suivante.",
+"texte": "{BANDITS} attaquent une caravane."
+}, {
+"delai_mois": 3,
+"evenement": "penurie",
+"si_joueur": "Livrer la marchandise.",
+"texte": "Les marchandises manquent à {VILLE_B}."
+}, {
+"delai_mois": 6,
+"evenement": "grande_foire",
+"si_joueur": "Profiter de la foire.",
+"texte": "Si la route tient, une grande foire s'ouvre."
+}],
+"fins": [{
+"condition": "La route tient 6 mois",
+"consequence": "Prix −10 % dans les deux villes.",
+"fin": "Route sûre"
+}, {
+"condition": "Les bandits gagnent",
+"consequence": "Les deux villes ne commercent plus.",
+"fin": "Route coupée"
+}],
+"id": "la_route_des_marchands",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "La route des marchands",
+"rarete": "commun",
+"roles": [{
+"filtre": "",
+"role": "VILLE_A",
+"type": "ville"
+}, {
+"filtre": "",
+"role": "VILLE_B",
+"type": "ville"
+}, {
+"filtre": "bandit",
+"role": "BANDITS",
+"type": "faction"
+}],
+"seed_essai": 1,
+"theme": "economie",
+"version": "v1"
+}

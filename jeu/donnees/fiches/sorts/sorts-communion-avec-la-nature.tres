@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_63xe7"]
+
+[resource]
+script = ExtResource("1_63xe7")
+identifiant = &"sorts-communion-avec-la-nature"
+categorie = &"sorts"
+nom = "Communion avec la nature"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Divination"
+}
+fiche = {
+"cible": "soi",
+"classes": "druide, rôdeur",
+"concentration": false,
+"cout_energie": 7,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Connaît le terrain alentour. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "divination",
+"etat_inflige": "",
+"id": "communion_avec_la_nature",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Communion avec la nature",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "automatique",
+"rituel": true,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

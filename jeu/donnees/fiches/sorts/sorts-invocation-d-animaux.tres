@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ruryq"]
+
+[resource]
+script = ExtResource("1_ruryq")
+identifiant = &"sorts-invocation-d-animaux"
+categorie = &"sorts"
+nom = "Invocation d'animaux"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide, rôdeur",
+"concentration": true,
+"cout_energie": 5,
+"degats_type": "tranchant",
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 3
+},
+"description": "Meute d'esprits animaux autour de soi (D&D 2024). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "invocation_d_animaux",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Invocation d'animaux",
+"par_niveau_sup": 1,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 2
+}

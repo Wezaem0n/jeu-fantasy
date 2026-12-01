@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_q3w1t"]
+
+[resource]
+script = ExtResource("1_q3w1t")
+identifiant = &"dons-doue"
+categorie = &"dons"
+nom = "Doué"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "3 compétences en plus",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"degats": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"pv_par_niveau": 0,
+"sagesse": 0
+},
+"categorie": "origine",
+"competences": 3,
+"description": "Maîtrise de 3 compétences ou outils. Valeurs D&D 2024 (SRD 5.2).",
+"effet": "Maîtrise de 3 compétences ou outils.",
+"id": "doue",
+"licence": "srd",
+"niveau_min": 1,
+"nom": "Doué",
+"prerequis": "",
+"version": "v1"
+}

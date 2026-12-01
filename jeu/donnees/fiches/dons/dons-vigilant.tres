@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wagos"]
+
+[resource]
+script = ExtResource("1_wagos")
+identifiant = &"dons-vigilant"
+categorie = &"dons"
+nom = "Vigilant"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Bonus d'initiative, impossible à surprendre",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"degats": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 2,
+"intelligence": 0,
+"pv_par_niveau": 0,
+"sagesse": 0
+},
+"categorie": "origine",
+"competences": 0,
+"description": "+ bonus de maîtrise à l'initiative (2 au niveau 1), peut échanger son initiative. Valeurs D&D 2024 (SRD 5.2).",
+"effet": "+ bonus de maîtrise à l'initiative (2 au niveau 1), peut échanger son initiative.",
+"id": "vigilant",
+"licence": "srd",
+"niveau_min": 1,
+"nom": "Vigilant",
+"prerequis": "",
+"version": "v1"
+}

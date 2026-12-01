@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_orqja"]
+
+[resource]
+script = ExtResource("1_orqja")
+identifiant = &"sorts-represailles-infernales"
+categorie = &"sorts"
+nom = "Représailles infernales"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Évocation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "occultiste",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "feu",
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 2
+},
+"description": "Réaction quand on est blessé. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "represailles_infernales",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 1,
+"nom": "Représailles infernales",
+"par_niveau_sup": 1,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 0
+}

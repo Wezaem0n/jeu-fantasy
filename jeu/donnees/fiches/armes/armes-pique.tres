@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1vcnm"]
+
+[resource]
+script = ExtResource("1_1vcnm")
+identifiant = &"armes-pique"
+categorie = &"armes"
+nom = "Pique"
+sous_categorie = "De guerre, hast"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre, hast",
+"Dégâts": "Perforant",
+"Portée": "2 cases"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 10,
+"degats_type": "perforant",
+"description": "Très longue lance, allonge 2 cases, lourde. Maîtrise D&D 5.2 : Poussée (repousse de 2 cases).",
+"famille": "hast",
+"id": "pique",
+"licence": "srd",
+"mains": "deux",
+"maitrise_arme": "repousser",
+"materiau": "acier",
+"nom": "Pique",
+"poids": 9,
+"portee": {
+"max": 2,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 5,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

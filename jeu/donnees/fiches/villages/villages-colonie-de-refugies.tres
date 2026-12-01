@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_w3h2h"]
+
+[resource]
+script = ExtResource("1_w3h2h")
+identifiant = &"villages-colonie-de-refugies"
+categorie = &"villages"
+nom = "Colonie de réfugiés"
+sous_categorie = "Plusieurs espèces"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Amical",
+"Biomes": "tous les biomes habités",
+"Bâtiments": "Ferme, moulin ; Temple, chapelle",
+"Ce qu'il apporte": "Recrues pas chères, quêtes. Il n'existe qu'après une guerre ou une catastrophe.",
+"Ce qu'il est": "Un village de fortune bâti par les survivants d'une ville détruite, de toutes les espèces.",
+"Espèces": "Humain 50 %, Halfelin 20 %, Nain 15 %, Demi-elfe 15 %",
+"Faction": "Indépendant",
+"Habitants au départ": "40 à 200"
+}
+fiche = {
+"agressivite": 0,
+"apport": "Recrues pas chères, quêtes. Il n'existe qu'après une guerre ou une catastrophe.",
+"attitude_depart": "amical",
+"batiments": "Ferme, moulin ; Temple, chapelle",
+"biomes": "tous les biomes habités",
+"commerce": false,
+"croissance": 4,
+"defense": 0,
+"description": "Un village de fortune bâti par les survivants d'une ville détruite, de toutes les espèces.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Humain",
+"part_pct": 50
+}, {
+"espece": "Halfelin",
+"part_pct": 20
+}, {
+"espece": "Nain",
+"part_pct": 15
+}, {
+"espece": "Demi-elfe",
+"part_pct": 15
+}],
+"evenements": "Réfugiés, Famine, Épidémie",
+"expansion": 3,
+"faction": "",
+"id": "colonie_refugies",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Colonie de réfugiés",
+"par_carte_max": 3,
+"placement": "à côté de la ville détruite",
+"population_max": 200,
+"population_min": 40,
+"recrutement": true,
+"richesse": 20,
+"soldats": 5,
+"type": "hameau",
+"version": "v1"
+}

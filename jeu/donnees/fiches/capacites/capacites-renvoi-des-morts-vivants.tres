@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_45g6o"]
+
+[resource]
+script = ExtResource("1_45g6o")
+identifiant = &"capacites-renvoi-des-morts-vivants"
+categorie = &"capacites"
+nom = "Renvoi des morts-vivants"
+sous_categorie = "Clerc"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Clerc"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "clerc",
+"cout_energie": 0,
+"description": "Les morts-vivants à 6 cases font une sauvegarde de Sag ou fuient 1 minute.",
+"duree": 10,
+"effet": "Les morts-vivants à 6 cases font une sauvegarde de Sag ou fuient 1 minute.",
+"id": "renvoi_des_morts_vivants",
+"licence": "srd",
+"niveau_obtention": 2,
+"nom": "Renvoi des morts-vivants",
+"pv_soignes": 0,
+"recharge": "repos_court",
+"resistance_pct": 0,
+"type": "action",
+"utilisations": 1,
+"version": "v1"
+}

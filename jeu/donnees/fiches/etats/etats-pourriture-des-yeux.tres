@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_to65t"]
+
+[resource]
+script = ExtResource("1_to65t")
+identifiant = &"etats-pourriture-des-yeux"
+categorie = &"etats"
+nom = "Pourriture des yeux"
+sous_categorie = "Maladie"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Vision qui baisse jusqu'à la cécité",
+"Famille": "Maladie",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "−1 aux attaques et à la Perception par jour, aveugle à −5.",
+"duree": 0,
+"famille": "maladie",
+"fin": "soin",
+"id": "pourriture_des_yeux",
+"licence": "srd",
+"modif_attaque": -1,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Pourriture des yeux",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 15,
+"sauvegarde_stat": "constitution",
+"version": "v1"
+}

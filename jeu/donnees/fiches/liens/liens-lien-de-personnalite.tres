@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_dd0cg"]
+
+[resource]
+script = ExtResource("1_dd0cg")
+identifiant = &"liens-lien-de-personnalite"
+categorie = &"liens"
+nom = "Lien de personnalité"
+sous_categorie = "Liens entre personnages"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Ce qui compte le plus pour un PNJ (sa ville, son maître, un objet). Le servir le rend amical.",
+"Inspiré de (D&D)": "Traits, idéaux, liens et défauts des historiques de D&D"
+}

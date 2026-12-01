@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ob1xh"]
+
+[resource]
+script = ExtResource("1_ob1xh")
+identifiant = &"especes-humain"
+categorie = &"especes"
+nom = "Humain"
+sous_categorie = "Libres (SRD)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Variantes / lignées connues": "—"
+}
+fiche = {
+"age_adulte": 18,
+"bonus": {
+"charisme": 1,
+"constitution": 1,
+"dexterite": 1,
+"force": 1,
+"intelligence": 1,
+"sagesse": 1
+},
+"competences_depart": "une compétence au choix",
+"deplacement": 6,
+"description": "Le peuple le plus répandu, ambitieux et adaptable, qui vit peu longtemps mais bâtit vite.",
+"duree_vie": 90,
+"environnements": "Provisoire : plaines, collines, côtes, rivières",
+"id": "humain",
+"jouable": true,
+"langues": "Commun + 1 au choix",
+"licence": "srd",
+"lignees": "aucune dans le SRD",
+"maitrises_depart": "aucune",
+"nage": 0,
+"nom": "Humain",
+"relations": "Provisoire : neutres avec toutes les espèces",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"taille": 1,
+"traits": "Ingénieux : une fois par repos long, avantage sur une action au choix. Polyvalent : +1 à toutes les caractéristiques (D&D 5.1).",
+"version": "v1",
+"vision_nuit": 0,
+"vol": 0
+}

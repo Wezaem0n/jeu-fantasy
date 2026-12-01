@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_6cp8p"]
+
+[resource]
+script = ExtResource("1_6cp8p")
+identifiant = &"sorts-coup-au-but"
+categorie = &"sorts"
+nom = "Coup au but"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Divination"
+}
+fiche = {
+"cible": "soi",
+"classes": "barde, ensorceleur, magicien, occultiste",
+"concentration": false,
+"cout_energie": 0,
+"degats_type": "radiant",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Attaque d'arme avec la caractéristique de magie ; dégâts radiants possibles (+1d6 aux niveaux 5, 11, 17). Tour de magie : gratuit, à volonté.",
+"duree": 0,
+"ecole": "divination",
+"etat_inflige": "",
+"id": "coup_au_but",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Coup au but",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "attaque",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

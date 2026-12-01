@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_d8y2h"]
+
+[resource]
+script = ExtResource("1_d8y2h")
+identifiant = &"factions-enclave-d-emeraude"
+categorie = &"factions"
+nom = "Enclave d'Émeraude (Emerald Enclave)"
+sous_categorie = "Factions nommées de D&D (à renommer)"
+licence = "wotc"
+tri = "v1"
+catalogue = {
+"Alternative proposée": "Cercle de Verdure",
+"Concept": "Gardiens de la nature",
+"Dans notre jeu": "Cercle druidique",
+"Univers": "Royaumes oubliés"
+}

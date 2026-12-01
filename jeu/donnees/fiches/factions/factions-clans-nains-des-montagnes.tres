@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_oby58"]
+
+[resource]
+script = ExtResource("1_oby58")
+identifiant = &"factions-clans-nains-des-montagnes"
+categorie = &"factions"
+nom = "Clans nains des montagnes"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "Royaume des Hommes, Guilde des marchands",
+"Concept": "Clans de mineurs et de forgerons sous les montagnes, fidèles et rancuniers.",
+"Ennemis (guerre)": "Horde orque, Légions gobelinoïdes, Bandits et brigands, Culte du Ver, Légion des morts",
+"Inspiré de (D&D)": "Nains de D&D : clans, rancune envers orcs, gobelins et géants",
+"Membres": "Nains, gnomes des roches"
+}
+fiche = {
+"agressivite": 4,
+"alignement": "loyal_bon",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "montagnes, collines, souterrains",
+"chef": "Le roi sous la montagne et le conseil des clans",
+"classes": "Guerrier, clerc, paladin, barbare",
+"description": "Clans de mineurs et de forgerons sous les montagnes, fidèles et rancuniers.",
+"diplomatie": 4,
+"especes": "Nains, gnomes des roches",
+"expansion": 3,
+"gain_mission": 1,
+"id": "clans_nains",
+"ideaux": "Honneur du clan, travail bien fait, rancune tenace.",
+"inspire_de": "Nains de D&D : clans, rancune envers orcs, gobelins et géants",
+"jouable_1v1": true,
+"licence": "generique",
+"liens_monstres": "Béliers et sangliers de guerre (provisoire)",
+"nom": "Clans nains des montagnes",
+"objectifs": "Garder leurs forteresses et leurs mines, reprendre les forteresses perdues, venger chaque affront.",
+"perte_trahison": 10,
+"puissance": 7,
+"rangs": [{
+"avantage": "Entrée dans les forteresses",
+"nom": "Ami du clan",
+"seuil": 1
+}, {
+"avantage": "Accès aux forges naines, −5 %",
+"nom": "Frère de forge",
+"seuil": 3
+}, {
+"avantage": "Armes naines supérieures, −10 %",
+"nom": "Gardien des portes",
+"seuil": 10
+}, {
+"avantage": "Une salle dans la forteresse, troupes naines",
+"nom": "Thane",
+"seuil": 25
+}, {
+"avantage": "Mithral, conseil des clans, −15 %",
+"nom": "Ami de la montagne",
+"seuil": 50
+}],
+"recrutables": "Haches naines, arbalétriers, mineurs, forgerons",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "alliance"
+}, {
+"faction": "royaume_elfique",
+"relation": "mefiance"
+}, {
+"faction": "communes_halfelines",
+"relation": "paix"
+}, {
+"faction": "horde_orque",
+"relation": "guerre"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "guerre"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "alliance"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "hostilite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "guerre"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "paix"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "paix"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "mefiance"
+}, {
+"faction": "culte_du_ver",
+"relation": "guerre"
+}, {
+"faction": "legion_des_morts",
+"relation": "guerre"
+}],
+"remise_max_pct": 15,
+"reputation_depart": 0,
+"services": "Forge d'armes et d'armures supérieures, mithral, ingénieurs de siège",
+"taille": 20000,
+"type": "peuple",
+"version": "v1",
+"villes_depart": 3
+}

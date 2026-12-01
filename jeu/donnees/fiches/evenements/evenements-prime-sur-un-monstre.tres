@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_x60gn"]
+
+[resource]
+script = ExtResource("1_x60gn")
+identifiant = &"evenements-prime-sur-un-monstre"
+categorie = &"evenements"
+nom = "Prime sur un monstre"
+sous_categorie = "Aventuriers et héros PNJ"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Le monstre est marqué sur la carte. Si personne ne le tue en 3 mois, d'autres aventuriers essaient.",
+"Ce qu'il est": "Une ville offre une récompense à qui tuera un monstre qui terrorise la région.",
+"Inspiré de": "Concept courant",
+"Où": "tous",
+"Quand": "À partir du mois 1",
+"Qui": "un monstre rare ou boss du biome",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "tous",
+"chance_pct": 80,
+"comment_eviter": "",
+"condition": "Un monstre rare tue des habitants ou des caravanes.",
+"declencheur": "condition",
+"description": "Une ville offre une récompense à qui tuera un monstre qui terrorise la région.",
+"duree_mois": 0,
+"effets_carte": "Le monstre est marqué sur la carte. Si personne ne le tue en 3 mois, d'autres aventuriers essaient.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": false,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "aventuriers",
+"id": "prime_monstre",
+"inspire_de": "Concept courant",
+"intervalle_mois": 2,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 8,
+"modif_population_pct": 0,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 1,
+"monstres": "un monstre rare ou boss du biome",
+"monstres_apparus": "",
+"nom": "Prime sur un monstre",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Tuer le monstre (récompense en or + réputation)",
+"rarete": "commun",
+"rayon": 8,
+"recurrent": true,
+"resolution": "quete",
+"structure_creee": "",
+"version": "v1"
+}

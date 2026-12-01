@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4gw44"]
+
+[resource]
+script = ExtResource("1_4gw44")
+identifiant = &"evenements-geant-descendu-des-montagnes"
+categorie = &"evenements"
+nom = "Géant descendu des montagnes"
+sous_categorie = "Monstres"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les fermes du village produisent 50 % de nourriture en moins.",
+"Ce qu'il est": "Un géant chassé par la faim descend dans les vallées et vole le bétail.",
+"Inspiré de": "Géants du SRD",
+"Où": "collines, montagnes, toundra",
+"Quand": "À partir du mois 2",
+"Qui": "géant des collines, de pierre ou de givre",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "monstres",
+"biomes": "collines, montagnes, toundra",
+"chance_pct": 50,
+"comment_eviter": "Le nourrir (tribut de bétail) ou le chasser.",
+"condition": "L'hiver, ou quand les proies de sa zone ont disparu.",
+"declencheur": "condition",
+"description": "Un géant chassé par la faim descend dans les vallées et vole le bétail.",
+"duree_mois": 2,
+"effets_carte": "Les fermes du village produisent 50 % de nourriture en moins.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "monstres",
+"id": "geant_descendu",
+"inspire_de": "Géants du SRD",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "village",
+"max_par_partie": 2,
+"modif_population_pct": 0,
+"modif_prix_pct": 20,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "géant des collines, de pierre ou de givre",
+"monstres_apparus": "un géant",
+"nom": "Géant descendu des montagnes",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Chasser le géant ou négocier avec lui",
+"rarete": "peu_commun",
+"rayon": 6,
+"recurrent": false,
+"resolution": "plan_si_joueur",
+"structure_creee": "",
+"version": "v1"
+}

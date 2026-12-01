@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_bytdu"]
+
+[resource]
+script = ExtResource("1_bytdu")
+identifiant = &"villages-village-des-collines"
+categorie = &"villages"
+nom = "Village des collines"
+sous_categorie = "Plusieurs espèces"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Amical",
+"Biomes": "collines, plaines",
+"Bâtiments": "Ferme, moulin ; Taverne, auberge ; Marché, comptoir commercial",
+"Ce qu'il apporte": "Nourriture, recrues, bon accueil.",
+"Ce qu'il est": "Humains et halfelins vivent ensemble depuis toujours, chacun dans son quartier.",
+"Espèces": "Humain 60 %, Halfelin 40 %",
+"Faction": "Communes halfelines",
+"Habitants au départ": "100 à 350"
+}
+fiche = {
+"agressivite": 1,
+"apport": "Nourriture, recrues, bon accueil.",
+"attitude_depart": "amical",
+"batiments": "Ferme, moulin ; Taverne, auberge ; Marché, comptoir commercial",
+"biomes": "collines, plaines",
+"commerce": true,
+"croissance": 5,
+"defense": 1,
+"description": "Humains et halfelins vivent ensemble depuis toujours, chacun dans son quartier.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Humain",
+"part_pct": 60
+}, {
+"espece": "Halfelin",
+"part_pct": 40
+}],
+"evenements": "Famine, Raid de pillards, Grande foire",
+"expansion": 5,
+"faction": "communes_halfelines",
+"id": "village_collines",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Village des collines",
+"par_carte_max": 4,
+"placement": "vallée",
+"population_max": 350,
+"population_min": 100,
+"recrutement": true,
+"richesse": 250,
+"soldats": 15,
+"type": "village",
+"version": "v1"
+}

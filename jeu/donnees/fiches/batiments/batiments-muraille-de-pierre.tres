@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_7lp0v"]
+
+[resource]
+script = ExtResource("1_7lp0v")
+identifiant = &"batiments-muraille-de-pierre"
+categorie = &"batiments"
+nom = "Muraille de pierre"
+sous_categorie = "Niveau 3 · Village"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Défense",
+"Durée de construction": "30 jours (÷ 7 en 1 contre 1)",
+"Effet": "Défense solide.",
+"Entretien par jour": "1 po",
+"Il faut": "Palissade, carrière",
+"Niveau de ville": "Niveau 3 · Village",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "1 000 po par case",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

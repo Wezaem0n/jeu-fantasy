@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1f0sg"]
+
+[resource]
+script = ExtResource("1_1f0sg")
+identifiant = &"sorts-communication-avec-les-plantes"
+categorie = &"sorts"
+nom = "Communication avec les plantes"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "soi",
+"classes": "barde, druide, rôdeur",
+"concentration": false,
+"cout_energie": 5,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Parle aux plantes. Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "communication_avec_les_plantes",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Communication avec les plantes",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 6
+}

@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ou3dy"]
+
+[resource]
+script = ExtResource("1_ou3dy")
+identifiant = &"monstres-sylvanien-treant"
+categorie = &"monstres"
+nom = "Sylvanien (treant)"
+sous_categorie = "Plantes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 24,
+"min": 9,
+"nom": "Coup",
+"portee": 1,
+"type_degats": "contondant"
+}, {
+"max": 46,
+"min": 10,
+"nom": "Rocher",
+"portee": 12,
+"type_degats": "contondant"
+}],
+"caracteristiques": {
+"charisme": 12,
+"constitution": 21,
+"dexterite": 8,
+"force": 23,
+"intelligence": 12,
+"sagesse": 16
+},
+"comportement": "passif",
+"description": "Arbre ancien éveillé, gardien des forêts. Anime deux arbres, double dégâts aux bâtiments. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "9",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "sylvanien",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 6,
+"nage": 0,
+"vol": 0
+},
+"nom": "Sylvanien (treant)",
+"rang": "elite",
+"resistances": {
+"acide": 0,
+"contondant": 50,
+"feu": -100,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 50,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 10,
+"ca": 16,
+"des_de_vie": "12d12+60",
+"energie_max": 0,
+"initiative": -1,
+"pv_max": 138
+},
+"taille": 3,
+"tirage": "plus_moins_2",
+"type_creature": "plante",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 5000
+}

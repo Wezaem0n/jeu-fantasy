@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_i8ann"]
+
+[resource]
+script = ExtResource("1_i8ann")
+identifiant = &"armes-massue"
+categorie = &"armes"
+nom = "Massue"
+sous_categorie = "Simple"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "Simple",
+"Dégâts": "Contondant",
+"Portée": "Corps à corps"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "simple",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 8,
+"degats_type": "contondant",
+"description": "Gros gourdin à deux mains. Maîtrise D&D 5.2 : Poussée (repousse de 2 cases).",
+"famille": "masse",
+"id": "massue",
+"licence": "srd",
+"mains": "deux",
+"maitrise_arme": "repousser",
+"materiau": "acier",
+"nom": "Massue",
+"poids": 5,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 0.2,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

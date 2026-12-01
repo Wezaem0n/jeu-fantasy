@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_d1e5l"]
+
+[resource]
+script = ExtResource("1_d1e5l")
+identifiant = &"batiments-maison"
+categorie = &"batiments"
+nom = "Maison"
+sous_categorie = "Niveau 1 · Campement"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Habitat",
+"Durée de construction": "5 jours (÷ 7 en 1 contre 1)",
+"Effet": "Loge 5 habitants.",
+"Entretien par jour": "0",
+"Il faut": "—",
+"Niveau de ville": "Niveau 1 · Campement",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "50 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

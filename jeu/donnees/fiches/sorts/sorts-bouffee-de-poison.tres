@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8xa2y"]
+
+[resource]
+script = ExtResource("1_8xa2y")
+identifiant = &"sorts-bouffee-de-poison"
+categorie = &"sorts"
+nom = "Bouffée de poison"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Invocation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "druide, ensorceleur, magicien, occultiste",
+"concentration": false,
+"cout_energie": 0,
+"degats_type": "poison",
+"des": {
+"bonus": 0,
+"faces": 12,
+"nombre": 1
+},
+"description": "Projette un nuage toxique. Les dés augmentent aux niveaux 5, 11 et 17 du lanceur. Tour de magie : gratuit, à volonté.",
+"duree": 0,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "bouffee_de_poison",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Bouffée de poison",
+"par_niveau_sup": 0,
+"portee": 6,
+"resolution": "attaque",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

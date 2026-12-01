@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_3d34r"]
+
+[resource]
+script = ExtResource("1_3d34r")
+identifiant = &"evenements-fondation-d-une-colonie"
+categorie = &"evenements"
+nom = "Fondation d'une colonie"
+sous_categorie = "Diplomatie et pouvoir"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Un nouveau village apparaît, tiré dans le catalogue des villages de la faction.",
+"Ce qu'il est": "Une ville prospère envoie des colons fonder un nouveau village sur une case libre.",
+"Inspiré de": "Expansion des villes (Civilization)",
+"Où": "biomes de la faction",
+"Quand": "À partir du mois 4",
+"Qui": "toute faction avec une expansion de 5 ou plus",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "biomes de la faction",
+"chance_pct": 80,
+"comment_eviter": "Les monstres de la case peuvent empêcher la colonie s'ils ne sont pas chassés.",
+"condition": "Une ville a plus d'habitants que ses fermes ne peuvent nourrir, et une case libre se trouve à moins de 8 cases.",
+"declencheur": "condition",
+"description": "Une ville prospère envoie des colons fonder un nouveau village sur une case libre.",
+"duree_mois": 0,
+"effets_carte": "Un nouveau village apparaît, tiré dans le catalogue des villages de la faction.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "Expansion de la faction.",
+"factions": "toute faction avec une expansion de 5 ou plus",
+"factions_changees": "",
+"famille": "peuplement",
+"id": "fondation_colonie",
+"inspire_de": "Expansion des villes (Civilization)",
+"intervalle_mois": 6,
+"licence": "generique",
+"lieu": "case_sauvage",
+"max_par_partie": 6,
+"modif_population_pct": -10,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 4,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Fondation d'une colonie",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Escorter les colons et nettoyer la case",
+"rarete": "commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "Village (catalogue Villages)",
+"version": "v1"
+}

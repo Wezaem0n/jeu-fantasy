@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_27orm"]
+
+[resource]
+script = ExtResource("1_27orm")
+identifiant = &"especes-drakeide-dragonborn"
+categorie = &"especes"
+nom = "Drakéide (Dragonborn)"
+sous_categorie = "Libres (SRD)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Variantes / lignées connues": "Une lignée par couleur de dragon"
+}
+fiche = {
+"age_adulte": 15,
+"bonus": {
+"charisme": 1,
+"constitution": 0,
+"dexterite": 0,
+"force": 2,
+"intelligence": 0,
+"sagesse": 0
+},
+"competences_depart": "aucune",
+"deplacement": 6,
+"description": "Descendants des dragons, fiers, honorables, au souffle élémentaire.",
+"duree_vie": 80,
+"environnements": "Provisoire : montagnes, déserts, cités anciennes",
+"id": "drakeide",
+"jouable": true,
+"langues": "Commun, draconique",
+"licence": "srd",
+"lignees": "une par couleur de dragon (10)",
+"maitrises_depart": "aucune",
+"nage": 0,
+"nom": "Drakéide (Dragonborn)",
+"relations": "Provisoire : alliés des dragons métalliques, ennemis des kobolds",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"taille": 1,
+"traits": "Souffle : cône ou ligne selon la lignée, 2d6 dégâts (3d6 au niveau 6, 4d6 au 11, 5d6 au 16), sauvegarde DD 8 + Con + maîtrise. Résistance au type de dégâts de sa lignée (50 %). Lignées : noir/cuivre acide, bleu/bronze foudre, airain/or/rouge feu, vert poison, argent/blanc froid.",
+"version": "v1",
+"vision_nuit": 0,
+"vol": 0
+}

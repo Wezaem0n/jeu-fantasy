@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_cercb"]
+
+[resource]
+script = ExtResource("1_cercb")
+identifiant = &"dons-combat-a-deux-armes"
+categorie = &"dons"
+nom = "Combat à deux armes"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Seconde attaque plus forte",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"degats": 3,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"pv_par_niveau": 0,
+"sagesse": 0
+},
+"categorie": "style_de_combat",
+"competences": 0,
+"description": "Ajoute le modificateur aux dégâts de la 2e arme (3 ici, provisoire). Valeurs D&D 2024 (SRD 5.2).",
+"effet": "Ajoute le modificateur aux dégâts de la 2e arme (3 ici, provisoire).",
+"id": "combat_a_deux_armes",
+"licence": "srd",
+"niveau_min": 1,
+"nom": "Combat à deux armes",
+"prerequis": "Style de combat",
+"version": "v1"
+}

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1b35i"]
+
+[resource]
+script = ExtResource("1_1b35i")
+identifiant = &"capacites-evasion"
+categorie = &"capacites"
+nom = "Évasion"
+sous_categorie = "Moine"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Moine, Roublard"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "moine, roublard",
+"cout_energie": 0,
+"description": "Sauvegarde de Dex réussie : aucun dégât ; ratée : moitié.",
+"duree": 0,
+"effet": "Sauvegarde de Dex réussie : aucun dégât ; ratée : moitié.",
+"id": "evasion",
+"licence": "srd",
+"niveau_obtention": 7,
+"nom": "Évasion",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

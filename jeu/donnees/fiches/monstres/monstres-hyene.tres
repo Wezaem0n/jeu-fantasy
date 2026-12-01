@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sbyct"]
+
+[resource]
+script = ExtResource("1_sbyct")
+identifiant = &"monstres-hyene"
+categorie = &"monstres"
+nom = "Hyène"
+sous_categorie = "Bêtes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 6,
+"min": 1,
+"nom": "Morsure",
+"portee": 1,
+"type_degats": "perforant"
+}],
+"caracteristiques": {
+"charisme": 5,
+"constitution": 12,
+"dexterite": 13,
+"force": 11,
+"intelligence": 2,
+"sagesse": 12
+},
+"comportement": "meute",
+"description": "Charognard rieur qui chasse en bande. Tactique de meute. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "0",
+"groupe": {
+"max": 8,
+"min": 3
+},
+"id": "hyene",
+"licence": "srd",
+"lien": {
+"difficulte": 10,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": true,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 10,
+"nage": 0,
+"vol": 0
+},
+"nom": "Hyène",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 12,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 2,
+"ca": 11,
+"des_de_vie": "1d8+1",
+"energie_max": 0,
+"initiative": 1,
+"pv_max": 5
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "bete",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 10
+}

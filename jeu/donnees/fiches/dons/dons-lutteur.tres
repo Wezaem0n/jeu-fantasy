@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1vsaj"]
+
+[resource]
+script = ExtResource("1_1vsaj")
+identifiant = &"dons-lutteur"
+categorie = &"dons"
+nom = "Lutteur"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Meilleur pour saisir et immobiliser",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"degats": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 1,
+"initiative": 0,
+"intelligence": 0,
+"pv_par_niveau": 0,
+"sagesse": 0
+},
+"categorie": "general",
+"competences": 0,
+"description": "Avantage contre la créature agrippée, frappe et agrippe en une fois. Valeurs D&D 2024 (SRD 5.2).",
+"effet": "Avantage contre la créature agrippée, frappe et agrippe en une fois.",
+"id": "lutteur",
+"licence": "srd",
+"niveau_min": 4,
+"nom": "Lutteur",
+"prerequis": "For ou Dex 13",
+"version": "v1"
+}

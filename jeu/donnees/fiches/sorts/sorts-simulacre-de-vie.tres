@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_warro"]
+
+[resource]
+script = ExtResource("1_warro")
+identifiant = &"sorts-simulacre-de-vie"
+categorie = &"sorts"
+nom = "Simulacre de vie"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Nécromancie"
+}
+fiche = {
+"cible": "soi",
+"classes": "ensorceleur, magicien",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "soin",
+"des": {
+"bonus": 4,
+"faces": 4,
+"nombre": 2
+},
+"description": "PV temporaires. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "necromancie",
+"etat_inflige": "",
+"id": "simulacre_de_vie",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Simulacre de vie",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

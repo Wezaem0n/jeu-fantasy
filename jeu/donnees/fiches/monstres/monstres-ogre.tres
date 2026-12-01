@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wn4op"]
+
+[resource]
+script = ExtResource("1_wn4op")
+identifiant = &"monstres-ogre"
+categorie = &"monstres"
+nom = "Ogre"
+sous_categorie = "Géants"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 20,
+"min": 6,
+"nom": "Massue",
+"portee": 1,
+"type_degats": "contondant"
+}, {
+"max": 16,
+"min": 6,
+"nom": "Javeline",
+"portee": 6,
+"type_degats": "perforant"
+}],
+"caracteristiques": {
+"charisme": 7,
+"constitution": 16,
+"dexterite": 8,
+"force": 19,
+"intelligence": 5,
+"sagesse": 7
+},
+"comportement": "agressif",
+"description": "Brute stupide et affamée. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "2",
+"groupe": {
+"max": 4,
+"min": 1
+},
+"id": "ogre",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 8,
+"nage": 0,
+"vol": 0
+},
+"nom": "Ogre",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 6,
+"ca": 11,
+"des_de_vie": "7d10+21",
+"energie_max": 0,
+"initiative": -1,
+"pv_max": 59
+},
+"taille": 2,
+"tirage": "plus_moins_2",
+"type_creature": "geant",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 450
+}

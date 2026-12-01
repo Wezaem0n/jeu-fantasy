@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_mtcew"]
+
+[resource]
+script = ExtResource("1_mtcew")
+identifiant = &"liens-lien-du-c-ur"
+categorie = &"liens"
+nom = "Lien du cœur"
+sous_categorie = "Liens du groupe (cohésion)"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Affinité de +90 ou plus, par choix des deux personnages : +10 % pour protéger l'autre, mais un deuil s'il meurt.",
+"Inspiré de (D&D)": "Liens de personnalité de D&D"
+}

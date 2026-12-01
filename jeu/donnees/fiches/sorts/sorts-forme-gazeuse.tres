@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_pa7jl"]
+
+[resource]
+script = ExtResource("1_pa7jl")
+identifiant = &"sorts-forme-gazeuse"
+categorie = &"sorts"
+nom = "Forme gazeuse"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "ensorceleur, magicien, occultiste",
+"concentration": true,
+"cout_energie": 5,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Devient brume. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "forme_gazeuse",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Forme gazeuse",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

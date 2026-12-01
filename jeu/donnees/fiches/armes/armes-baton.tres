@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_occpk"]
+
+[resource]
+script = ExtResource("1_occpk")
+identifiant = &"armes-baton"
+categorie = &"armes"
+nom = "Bâton"
+sous_categorie = "Simple"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "Simple",
+"Dégâts": "Contondant",
+"Portée": "Corps à corps"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "simple",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 8
+},
+"degats_max": 6,
+"degats_type": "contondant",
+"description": "Long bâton de bois, l'arme du voyageur. Maîtrise D&D 5.2 : Renversement (jet de Con ou à terre).",
+"famille": "baton",
+"id": "baton",
+"licence": "srd",
+"mains": "polyvalente",
+"maitrise_arme": "renversement",
+"materiau": "",
+"nom": "Bâton",
+"poids": 2,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 0.2,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

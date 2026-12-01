@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_iq8vk"]
+
+[resource]
+script = ExtResource("1_iq8vk")
+identifiant = &"evenements-tournoi"
+categorie = &"evenements"
+nom = "Tournoi"
+sous_categorie = "Aventuriers et héros PNJ"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Le gagnant reçoit de l'or et de la réputation. Des champions deviennent recrutables.",
+"Ce qu'il est": "Une ville organise un tournoi : combats, joutes et tir à l'arc, avec une forte récompense.",
+"Inspiré de": "Arène (catalogue Structures)",
+"Où": "plaines, collines",
+"Quand": "À partir du mois 3",
+"Qui": "Royaume des Hommes, Ordre des paladins",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "plaines, collines",
+"chance_pct": 50,
+"comment_eviter": "",
+"condition": "Une ville avec une arène.",
+"declencheur": "date_tiree",
+"description": "Une ville organise un tournoi : combats, joutes et tir à l'arc, avec une forte récompense.",
+"duree_mois": 0,
+"effets_carte": "Le gagnant reçoit de l'or et de la réputation. Des champions deviennent recrutables.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": false,
+"facteurs": "Combats sur le plan de l'arène, règles normales.",
+"factions": "Royaume des Hommes, Ordre des paladins",
+"factions_changees": "",
+"famille": "aventuriers",
+"id": "tournoi",
+"inspire_de": "Arène (catalogue Structures)",
+"intervalle_mois": 12,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 2,
+"modif_population_pct": 0,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 3,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Tournoi",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Gagner le tournoi",
+"rarete": "peu_commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "plan_si_joueur",
+"structure_creee": "",
+"version": "v1"
+}

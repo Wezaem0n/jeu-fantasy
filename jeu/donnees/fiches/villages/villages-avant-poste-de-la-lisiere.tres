@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_n1wig"]
+
+[resource]
+script = ExtResource("1_n1wig")
+identifiant = &"villages-avant-poste-de-la-lisiere"
+categorie = &"villages"
+nom = "Avant-poste de la lisière"
+sous_categorie = "Plusieurs espèces"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Amical",
+"Biomes": "forêt tempérée, plaines",
+"Bâtiments": "Taverne, auberge ; Écurie, ménagerie, volerie ; Muraille, tour de guet, porte fortifiée",
+"Ce qu'il apporte": "Rôdeurs, guides, porte d'entrée vers le royaume elfique.",
+"Ce qu'il est": "Un village à la frontière de la forêt elfique, où vivent elfes, humains et demi-elfes.",
+"Espèces": "Humain 40 %, Elfe 30 %, Demi-elfe 30 %",
+"Faction": "Royaume elfique",
+"Habitants au départ": "60 à 220"
+}
+fiche = {
+"agressivite": 2,
+"apport": "Rôdeurs, guides, porte d'entrée vers le royaume elfique.",
+"attitude_depart": "amical",
+"batiments": "Taverne, auberge ; Écurie, ménagerie, volerie ; Muraille, tour de guet, porte fortifiée",
+"biomes": "forêt tempérée, plaines",
+"commerce": true,
+"croissance": 4,
+"defense": 3,
+"description": "Un village à la frontière de la forêt elfique, où vivent elfes, humains et demi-elfes.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Humain",
+"part_pct": 40
+}, {
+"espece": "Elfe",
+"part_pct": 30
+}, {
+"espece": "Demi-elfe",
+"part_pct": 30
+}],
+"evenements": "Raid de pillards, Incendie de forêt, Mariage princier",
+"expansion": 3,
+"faction": "royaume_elfique",
+"id": "avant_poste_lisiere",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Avant-poste de la lisière",
+"par_carte_max": 2,
+"placement": "lisière de forêt",
+"population_max": 220,
+"population_min": 60,
+"recrutement": true,
+"richesse": 300,
+"soldats": 25,
+"type": "village",
+"version": "v1"
+}

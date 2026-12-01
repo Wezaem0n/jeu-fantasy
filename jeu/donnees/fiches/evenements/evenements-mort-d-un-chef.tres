@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_simam"]
+
+[resource]
+script = ExtResource("1_simam")
+identifiant = &"evenements-mort-d-un-chef"
+categorie = &"evenements"
+nom = "Mort d'un chef"
+sous_categorie = "Diplomatie et pouvoir"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Nouveau chef : la ville peut changer d'alliés ou d'ennemis.",
+"Ce qu'il est": "Le chef d'une ville ou d'une faction meurt : vieillesse, maladie ou assassinat. Ses héritiers se disputent le pouvoir.",
+"Inspiré de": "Concept courant",
+"Où": "tous les biomes habités",
+"Quand": "À partir du mois 6",
+"Qui": "toutes",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "tous les biomes habités",
+"chance_pct": 80,
+"comment_eviter": "Protéger le chef (enquête, garde du corps) ou le soigner.",
+"condition": "Le mois est tiré par la seed. La Guilde des assassins peut l'avancer.",
+"declencheur": "date_tiree",
+"description": "Le chef d'une ville ou d'une faction meurt : vieillesse, maladie ou assassinat. Ses héritiers se disputent le pouvoir.",
+"duree_mois": 1,
+"effets_carte": "Nouveau chef : la ville peut changer d'alliés ou d'ennemis.",
+"equite_1v1": "neutre",
+"especes": "",
+"evitable": true,
+"facteurs": "Chaque héritier tire sa diplomatie et son agressivité. Celui qui gagne change la politique de la ville.",
+"factions": "toutes",
+"factions_changees": "Relations de la ville tirées à nouveau",
+"famille": "politique",
+"id": "mort_d_un_chef",
+"inspire_de": "Concept courant",
+"intervalle_mois": 12,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 4,
+"modif_population_pct": 0,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 6,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Mort d'un chef",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Trouver l'assassin, ou soutenir un héritier",
+"rarete": "commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "calcul",
+"structure_creee": "",
+"version": "v1"
+}

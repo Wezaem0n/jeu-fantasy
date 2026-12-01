@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_qu0jv"]
+
+[resource]
+script = ExtResource("1_qu0jv")
+identifiant = &"sorts-terrain-hallucinatoire"
+categorie = &"sorts"
+nom = "Terrain hallucinatoire"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Illusion"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, druide, magicien, occultiste",
+"concentration": false,
+"cout_energie": 6,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Fait paraître un terrain différent. Durée D&D : 24 heures ou plus (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "illusion",
+"etat_inflige": "",
+"id": "terrain_hallucinatoire",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 4,
+"nom": "Terrain hallucinatoire",
+"par_niveau_sup": 0,
+"portee": 60,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 20
+}

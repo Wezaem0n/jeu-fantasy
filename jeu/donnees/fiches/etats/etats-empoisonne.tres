@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_eoydn"]
+
+[resource]
+script = ExtResource("1_eoydn")
+identifiant = &"etats-empoisonne"
+categorie = &"etats"
+nom = "Empoisonné"
+sous_categorie = "État"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Malus à toutes les actions",
+"Famille": "État",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "desavantage",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Désavantage aux attaques et aux tests.",
+"duree": 10,
+"famille": "etat",
+"fin": "jet_de_sauvegarde",
+"id": "empoisonne",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Empoisonné",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "constitution",
+"version": "v1"
+}

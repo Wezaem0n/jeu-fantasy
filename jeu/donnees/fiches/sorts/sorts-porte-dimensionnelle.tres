@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_mul2q"]
+
+[resource]
+script = ExtResource("1_mul2q")
+identifiant = &"sorts-porte-dimensionnelle"
+categorie = &"sorts"
+nom = "Porte dimensionnelle"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Invocation"
+}
+fiche = {
+"cible": "soi",
+"classes": "barde, ensorceleur, magicien, occultiste",
+"concentration": false,
+"cout_energie": 6,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Se téléporte jusqu'à 100 cases avec un passager. Portée D&D : 100 cases (plafonnée à 60). Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "porte_dimensionnelle",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 4,
+"nom": "Porte dimensionnelle",
+"par_niveau_sup": 0,
+"portee": 60,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

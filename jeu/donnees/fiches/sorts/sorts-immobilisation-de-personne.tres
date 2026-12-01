@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_cnwrb"]
+
+[resource]
+script = ExtResource("1_cnwrb")
+identifiant = &"sorts-immobilisation-de-personne"
+categorie = &"sorts"
+nom = "Immobilisation de personne"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, clerc, druide, ensorceleur, magicien, occultiste",
+"concentration": true,
+"cout_energie": 3,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Paralyse un humanoïde. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "enchantement",
+"etat_inflige": "etats-paralyse",
+"id": "immobilisation_de_personne",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Immobilisation de personne",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_87b2m"]
+
+[resource]
+script = ExtResource("1_87b2m")
+identifiant = &"sorts-quete"
+categorie = &"sorts"
+nom = "Quête"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, clerc, druide, magicien, paladin",
+"concentration": false,
+"cout_energie": 7,
+"degats_type": "psychique",
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 5
+},
+"description": "Ordre magique de 30 jours. Durée D&D : 24 heures ou plus (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "enchantement",
+"etat_inflige": "etats-quete-magique-geas",
+"id": "quete",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Quête",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

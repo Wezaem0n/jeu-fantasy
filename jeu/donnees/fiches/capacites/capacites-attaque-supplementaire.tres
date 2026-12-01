@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sbyug"]
+
+[resource]
+script = ExtResource("1_sbyug")
+identifiant = &"capacites-attaque-supplementaire"
+categorie = &"capacites"
+nom = "Attaque supplémentaire"
+sous_categorie = "Classes martiales"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Classes martiales"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "classes martiales",
+"cout_energie": 0,
+"description": "2 attaques par action (guerrier : 3 au niveau 11, 4 au niveau 20).",
+"duree": 0,
+"effet": "2 attaques par action (guerrier : 3 au niveau 11, 4 au niveau 20).",
+"id": "attaque_supplementaire",
+"licence": "srd",
+"niveau_obtention": 5,
+"nom": "Attaque supplémentaire",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

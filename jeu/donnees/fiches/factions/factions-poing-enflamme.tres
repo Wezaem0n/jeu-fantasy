@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_k4ic6"]
+
+[resource]
+script = ExtResource("1_k4ic6")
+identifiant = &"factions-poing-enflamme"
+categorie = &"factions"
+nom = "Poing enflammé (Flaming Fist)"
+sous_categorie = "Factions nommées de D&D (à renommer)"
+licence = "wotc"
+tri = "v1"
+catalogue = {
+"Alternative proposée": "Poing ardent",
+"Concept": "Mercenaires qui gardent une grande cité",
+"Dans notre jeu": "Compagnie de mercenaires",
+"Univers": "Royaumes oubliés"
+}

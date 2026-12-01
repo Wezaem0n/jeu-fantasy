@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_rpopu"]
+
+[resource]
+script = ExtResource("1_rpopu")
+identifiant = &"villages-forteresse-frontaliere"
+categorie = &"villages"
+nom = "Forteresse frontalière"
+sous_categorie = "Plusieurs espèces"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Indifférent",
+"Biomes": "collines, montagnes",
+"Bâtiments": "Muraille, tour de guet, porte fortifiée ; Caserne, terrain d'entraînement ; Forge, arsenal",
+"Ce qu'il apporte": "Soldats aguerris, armes. Elle protège les villages derrière elle.",
+"Ce qu'il est": "Une forteresse tenue par des humains et des nains, face aux terres orques.",
+"Espèces": "Humain 55 %, Nain 45 %",
+"Faction": "Clans nains des montagnes",
+"Habitants au départ": "150 à 500"
+}
+fiche = {
+"agressivite": 4,
+"apport": "Soldats aguerris, armes. Elle protège les villages derrière elle.",
+"attitude_depart": "indifferent",
+"batiments": "Muraille, tour de guet, porte fortifiée ; Caserne, terrain d'entraînement ; Forge, arsenal",
+"biomes": "collines, montagnes",
+"commerce": true,
+"croissance": 2,
+"defense": 8,
+"description": "Une forteresse tenue par des humains et des nains, face aux terres orques.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Humain",
+"part_pct": 55
+}, {
+"espece": "Nain",
+"part_pct": 45
+}],
+"evenements": "Siège d'une ville, Horde en marche",
+"expansion": 1,
+"faction": "clans_nains",
+"id": "forteresse_frontaliere",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Forteresse frontalière",
+"par_carte_max": 2,
+"placement": "entre une ville et un camp orc",
+"population_max": 500,
+"population_min": 150,
+"recrutement": true,
+"richesse": 500,
+"soldats": 120,
+"type": "forteresse",
+"version": "v1"
+}

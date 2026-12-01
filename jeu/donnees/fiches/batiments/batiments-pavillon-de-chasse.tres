@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_rllme"]
+
+[resource]
+script = ExtResource("1_rllme")
+identifiant = &"batiments-pavillon-de-chasse"
+categorie = &"batiments"
+nom = "Pavillon de chasse"
+sous_categorie = "Niveau 4 · Bourg"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Nourriture",
+"Durée de construction": "60 jours (÷ 7 en 1 contre 1)",
+"Effet": "Apprivoisement de bêtes, peaux rares.",
+"Entretien par jour": "1 po",
+"Il faut": "Cabane de chasseur",
+"Niveau de ville": "Niveau 4 · Bourg",
+"Origine des chiffres": "D&D (Guide du maître)",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "5 000 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

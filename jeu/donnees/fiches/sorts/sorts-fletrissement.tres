@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kgal3"]
+
+[resource]
+script = ExtResource("1_kgal3")
+identifiant = &"sorts-fletrissement"
+categorie = &"sorts"
+nom = "Flétrissement"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Nécromancie"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "druide, ensorceleur, magicien, occultiste",
+"concentration": false,
+"cout_energie": 6,
+"degats_type": "necrotique",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 8
+},
+"description": "Dessèche ; plantes : effet maximal. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "necromancie",
+"etat_inflige": "",
+"id": "fletrissement",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 4,
+"nom": "Flétrissement",
+"par_niveau_sup": 1,
+"portee": 6,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "constitution",
+"version": "v1",
+"zone": 0
+}

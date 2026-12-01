@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_nbu3s"]
+
+[resource]
+script = ExtResource("1_nbu3s")
+identifiant = &"etats-lycanthropie"
+categorie = &"etats"
+nom = "Lycanthropie"
+sous_categorie = "Malédiction"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Se transforme en bête, incontrôlable à la pleine lune",
+"Famille": "Malédiction",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Se change en bête à la pleine lune, incontrôlable. D&D : jet de Con DD 12 à la morsure.",
+"duree": 0,
+"famille": "malediction",
+"fin": "levee_de_malediction",
+"id": "lycanthropie",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Lycanthropie",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "",
+"version": "v1"
+}

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_12kei"]
+
+[resource]
+script = ExtResource("1_12kei")
+identifiant = &"materiaux-bronze-cuivre-etain-plomb"
+categorie = &"materiaux"
+nom = "Bronze, cuivre, étain, plomb"
+sous_categorie = "Métal commun"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Armes primitives, outils, munitions de fronde",
+"Famille": "Métal commun",
+"Statut": "[Générique]"
+}
+fiche = {
+"description": "Métaux tendres : armes primitives, outils, billes de fronde (plomb). Valeurs chiffrées provisoires : D&D décrit l'effet sans pourcentage.",
+"effets": [],
+"famille": "metal_commun",
+"id": "bronze_cuivre_etain_plomb",
+"licence": "generique",
+"modif_armure_pct": -10,
+"modif_degats_pct": -10,
+"modif_durabilite_pct": -20,
+"multiplicateur_poids": 1.1,
+"multiplicateur_prix": 0.5,
+"nom": "Bronze",
+"recolte": {
+"batiment": "mine, puis forge",
+"environnements": "collines, montagnes"
+},
+"version": "v1"
+}

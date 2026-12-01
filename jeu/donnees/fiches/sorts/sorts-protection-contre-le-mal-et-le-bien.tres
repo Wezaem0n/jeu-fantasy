@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wldnd"]
+
+[resource]
+script = ExtResource("1_wldnd")
+identifiant = &"sorts-protection-contre-le-mal-et-le-bien"
+categorie = &"sorts"
+nom = "Protection contre le mal et le bien"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Abjuration"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "clerc, magicien, occultiste, paladin",
+"concentration": true,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Protège contre fiélons, célestes, morts-vivants… Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "abjuration",
+"etat_inflige": "",
+"id": "protection_contre_le_mal_et_le_bien",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Protection contre le mal et le bien",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

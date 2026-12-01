@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_gkdqx"]
+
+[resource]
+script = ExtResource("1_gkdqx")
+identifiant = &"monstres-liche"
+categorie = &"monstres"
+nom = "Liche"
+sous_categorie = "Morts-vivants"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 18,
+"min": 3,
+"nom": "Toucher paralysant",
+"portee": 1,
+"type_degats": "froid"
+}, {
+"max": 86,
+"min": 37,
+"nom": "Doigt de mort",
+"portee": 12,
+"type_degats": "necrotique"
+}],
+"caracteristiques": {
+"charisme": 16,
+"constitution": 16,
+"dexterite": 16,
+"force": 11,
+"intelligence": 20,
+"sagesse": 14
+},
+"comportement": "territorial",
+"description": "Magicien immortel lié à un phylactère. Sorts de magicien de niveau 18, créature légendaire. Revient tant que le phylactère existe. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "21",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "liche",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 6,
+"nage": 0,
+"vol": 0
+},
+"nom": "Liche",
+"rang": "boss",
+"resistances": {
+"acide": 0,
+"contondant": 100,
+"feu": 0,
+"force": 0,
+"foudre": 50,
+"froid": 50,
+"necrotique": 50,
+"perforant": 100,
+"poison": 100,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 100
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 20
+},
+"stats_combat": {
+"bonus_attaque": 12,
+"ca": 17,
+"des_de_vie": "18d8+54",
+"energie_max": 0,
+"initiative": 3,
+"pv_max": 135
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "mort_vivant",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 33000
+}

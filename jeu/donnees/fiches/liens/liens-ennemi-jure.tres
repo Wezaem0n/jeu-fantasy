@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_tcwpx"]
+
+[resource]
+script = ExtResource("1_tcwpx")
+identifiant = &"liens-ennemi-jure"
+categorie = &"liens"
+nom = "Ennemi juré"
+sous_categorie = "Liens entre personnages"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Un adversaire qui te traque partout, jusqu'à ce que l'un de vous meure.",
+"Inspiré de (D&D)": "Némésis du Guide du maître, Ennemi juré du rôdeur"
+}

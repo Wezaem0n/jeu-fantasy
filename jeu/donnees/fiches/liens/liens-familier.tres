@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_t6f8p"]
+
+[resource]
+script = ExtResource("1_t6f8p")
+identifiant = &"liens-familier"
+categorie = &"liens"
+nom = "Familier"
+sous_categorie = "Liens avec les monstres"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Un petit esprit à forme animale qui sert le lanceur de sorts.",
+"Inspiré de (D&D)": "Sort Appel de familier (SRD) et Faveur de pacte de la chaîne"
+}
+fiche = {
+"avantage": "",
+"cibles": "bete, fee, fielon, celeste",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "ordres",
+"cout_or": 10,
+"description": "Un petit esprit à forme animale qui sert le lanceur de sorts.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Ne peut pas attaquer (sauf pacte de la chaîne). Partage ses sens et peut transmettre les sorts de contact. Réinvocable s'il tombe à 0 PV.",
+"entretien_or": 0,
+"famille": "lien_monstre",
+"id": "familier",
+"inspire_de": "Sort Appel de familier (SRD) et Faveur de pacte de la chaîne",
+"int_max_cible": 0,
+"licence": "srd",
+"loyaute_initiale": 100,
+"methode": "sort",
+"modif_prix_pct": 0,
+"niveau_min": 1,
+"nom": "Familier",
+"nombre_max": 1,
+"rupture": "jamais",
+"seuil_trahison": 0,
+"sort_requis": "sorts-appel-de-familier",
+"stat_utilisee": "",
+"version": "v1"
+}

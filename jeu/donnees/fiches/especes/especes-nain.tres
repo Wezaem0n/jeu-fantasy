@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_al8vl"]
+
+[resource]
+script = ExtResource("1_al8vl")
+identifiant = &"especes-nain"
+categorie = &"especes"
+nom = "Nain"
+sous_categorie = "Libres (SRD)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Variantes / lignées connues": "Nain des collines, nain des montagnes"
+}
+fiche = {
+"age_adulte": 50,
+"bonus": {
+"charisme": 0,
+"constitution": 2,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"competences_depart": "aucune",
+"deplacement": 5,
+"description": "Peuple robuste des montagnes, mineurs, forgerons et gardiens de la tradition.",
+"duree_vie": 350,
+"environnements": "Provisoire : montagnes, collines, souterrains",
+"id": "nain",
+"jouable": true,
+"langues": "Commun, nain",
+"licence": "srd",
+"lignees": "nain des collines, nain des montagnes",
+"maitrises_depart": "hache d'armes, hachette, marteau léger, marteau de guerre, outils d'artisan",
+"nage": 0,
+"nom": "Nain",
+"relations": "Provisoire : alliés des gnomes et humains, ennemis des orcs, gobelins et géants",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 50,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"taille": 1,
+"traits": "Résistance naine : avantage contre le poison, résistance aux dégâts de poison. Pas ralenti par une armure lourde. Connaissance de la pierre. Nain des collines : +1 Sag, +1 PV par niveau. Nain des montagnes : +2 For, armures légères et intermédiaires.",
+"version": "v1",
+"vision_nuit": 12,
+"vol": 0
+}

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_rm1k2"]
+
+[resource]
+script = ExtResource("1_rm1k2")
+identifiant = &"evenements-famine"
+categorie = &"evenements"
+nom = "Famine"
+sous_categorie = "Catastrophes et saisons"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les fermes de la région produisent 50 % de moins. Les villes sans réserves perdent des habitants et peuvent se révolter.",
+"Ce qu'il est": "Une mauvaise récolte vide les greniers : les villes se battent pour la nourriture.",
+"Inspiré de": "Concept courant",
+"Où": "plaines, collines, rivières",
+"Quand": "À partir du mois 3",
+"Qui": "Tout le monde dans la zone",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "tout_le_monde",
+"biomes": "plaines, collines, rivières",
+"chance_pct": 50,
+"comment_eviter": "Avoir des réserves (grenier) ou acheter du grain ailleurs.",
+"condition": "Une sécheresse ou un hiver rigoureux l'année précédente rend la famine deux fois plus probable.",
+"declencheur": "date_et_condition",
+"description": "Une mauvaise récolte vide les greniers : les villes se battent pour la nourriture.",
+"duree_mois": 3,
+"effets_carte": "Les fermes de la région produisent 50 % de moins. Les villes sans réserves perdent des habitants et peuvent se révolter.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "Réserves de nourriture de chaque ville.",
+"factions": "",
+"factions_changees": "Révoltes et raids plus probables",
+"famille": "catastrophe",
+"id": "famine",
+"inspire_de": "Concept courant",
+"intervalle_mois": 24,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 2,
+"modif_population_pct": -15,
+"modif_prix_pct": 100,
+"mois_max": 0,
+"mois_min": 3,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Famine",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Livrer du grain (gros bénéfice, ou réputation)",
+"rarete": "peu_commun",
+"rayon": 15,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

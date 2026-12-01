@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_psobl"]
+
+[resource]
+script = ExtResource("1_psobl")
+identifiant = &"sorts-boule-de-feu"
+categorie = &"sorts"
+nom = "Boule de feu"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Évocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "ensorceleur, magicien",
+"concentration": false,
+"cout_energie": 5,
+"degats_type": "feu",
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 8
+},
+"description": "Explosion de flammes. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "boule_de_feu",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 3,
+"nom": "Boule de feu",
+"par_niveau_sup": 1,
+"portee": 30,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 4
+}

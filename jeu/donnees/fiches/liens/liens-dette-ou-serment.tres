@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_n5vfc"]
+
+[resource]
+script = ExtResource("1_n5vfc")
+identifiant = &"liens-dette-ou-serment"
+categorie = &"liens"
+nom = "Dette ou serment"
+sous_categorie = "Liens entre personnages"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Une promesse qui lie deux personnages : la briser fait perdre la confiance et la réputation.",
+"Inspiré de (D&D)": "Serments des paladins, liens d'historique de D&D"
+}

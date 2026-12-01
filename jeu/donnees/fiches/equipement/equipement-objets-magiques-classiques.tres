@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_tyg7x"]
+
+[resource]
+script = ExtResource("1_tyg7x")
+identifiant = &"equipement-objets-magiques-classiques"
+categorie = &"equipement"
+nom = "Objets magiques classiques"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Éléments": "Bottes de rapidité, Cape de déplacement, Anneau de protection, Sac sans fond, Ceinturon de force de géant, Épée vorpale, Vengeresse sacrée, Bouclier anti-projectiles, Cor de destruction, Jeu de cartes merveilleux, Armes +1 à +3"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 1,
+"categorie": "objet_magique",
+"charges": 0,
+"competence": "",
+"description": "Objets magiques D&D (prix indicatif DMG 2024 : peu commun 400 or, rare 4 000, très rare 40 000, légendaire 200 000). Anneau de protection : +1 CA et sauvegardes (rare, harmonisation). Autres : Bottes de rapidité, Cape de déplacement, Sac sans fond, Ceinturon de force de géant, Épée vorpale, Vengeresse sacrée…",
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "anneau",
+"enchantement": 1,
+"id": "objets_magiques_classiques",
+"licence": "srd",
+"materiau": "",
+"nom": "Anneau de protection",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 0,
+"prerequis": "",
+"prix": 4000,
+"rarete": "rare",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

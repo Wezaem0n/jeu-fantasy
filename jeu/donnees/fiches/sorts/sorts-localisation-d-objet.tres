@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_o6xoy"]
+
+[resource]
+script = ExtResource("1_o6xoy")
+identifiant = &"sorts-localisation-d-objet"
+categorie = &"sorts"
+nom = "Localisation d'objet"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Divination"
+}
+fiche = {
+"cible": "soi",
+"classes": "barde, clerc, druide, magicien, paladin, rôdeur",
+"concentration": true,
+"cout_energie": 3,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Trouve un objet. Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "divination",
+"etat_inflige": "",
+"id": "localisation_d_objet",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Localisation d'objet",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

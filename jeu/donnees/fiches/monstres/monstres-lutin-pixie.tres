@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_jfqcq"]
+
+[resource]
+script = ExtResource("1_jfqcq")
+identifiant = &"monstres-lutin-pixie"
+categorie = &"monstres"
+nom = "Lutin (pixie)"
+sous_categorie = "Fées"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [],
+"caracteristiques": {
+"charisme": 15,
+"constitution": 8,
+"dexterite": 20,
+"force": 2,
+"intelligence": 10,
+"sagesse": 14
+},
+"comportement": "fuyard",
+"description": "Minuscule fée sans attaque : elle lance des sorts (confusion, sommeil, image majeure, métamorphose, lueurs féeriques). Résistance à la magie. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "1/4",
+"groupe": {
+"max": 6,
+"min": 2
+},
+"id": "lutin",
+"licence": "srd",
+"lien": {
+"difficulte": 12,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 2,
+"nage": 0,
+"vol": 6
+},
+"nom": "Lutin (pixie)",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 0,
+"ca": 15,
+"des_de_vie": "1d4",
+"energie_max": 0,
+"initiative": 5,
+"pv_max": 2
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "fee",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 50
+}

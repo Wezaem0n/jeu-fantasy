@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_uxvfl"]
+
+[resource]
+script = ExtResource("1_uxvfl")
+identifiant = &"armes-arc-long"
+categorie = &"armes"
+nom = "Arc long"
+sous_categorie = "De guerre, distance"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre, distance",
+"Dégâts": "Perforant",
+"Portée": "Distance longue"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 8,
+"degats_type": "perforant",
+"description": "Grand arc lourd. Portée D&D 30 cases (120 au maximum), ramenée au plafond de 20 cases. Maîtrise D&D 5.2 : Ralentissement (−2 cases de déplacement).",
+"famille": "arc",
+"id": "arc_long",
+"licence": "srd",
+"mains": "deux",
+"maitrise_arme": "ralentissement",
+"materiau": "",
+"nom": "Arc long",
+"poids": 1,
+"portee": {
+"max": 20,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 50,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "dexterite",
+"version": "v1"
+}

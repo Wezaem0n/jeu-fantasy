@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ti20k"]
+
+[resource]
+script = ExtResource("1_ti20k")
+identifiant = &"evenements-incendie-de-foret"
+categorie = &"evenements"
+nom = "Incendie de forêt"
+sous_categorie = "Catastrophes et saisons"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les cases de forêt brûlées deviennent des plaines pendant 12 mois : plus de bois, plus de bêtes de forêt (population −50 %).",
+"Ce qu'il est": "Un feu ravage une forêt : les bêtes fuient, le bois disparaît.",
+"Inspiré de": "Concept courant",
+"Où": "forêt tempérée, jungle",
+"Quand": "À partir du mois 2",
+"Qui": "Tout le monde dans la zone",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "tout_le_monde",
+"biomes": "forêt tempérée, jungle",
+"chance_pct": 50,
+"comment_eviter": "",
+"condition": "L'été, plus probable après une sécheresse.",
+"declencheur": "date_tiree",
+"description": "Un feu ravage une forêt : les bêtes fuient, le bois disparaît.",
+"duree_mois": 1,
+"effets_carte": "Les cases de forêt brûlées deviennent des plaines pendant 12 mois : plus de bois, plus de bêtes de forêt (population −50 %).",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": false,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "catastrophe",
+"id": "incendie_foret",
+"inspire_de": "Concept courant",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 2,
+"modif_population_pct": -50,
+"modif_prix_pct": 20,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Incendie de forêt",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Le Cercle druidique cherche qui a allumé le feu",
+"rarete": "peu_commun",
+"rayon": 4,
+"recurrent": false,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_3vrgp"]
+
+[resource]
+script = ExtResource("1_3vrgp")
+identifiant = &"sorts-priere-de-guerison"
+categorie = &"sorts"
+nom = "Prière de guérison"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Évocation"
+}
+fiche = {
+"cible": "plusieurs",
+"classes": "clerc",
+"concentration": false,
+"cout_energie": 3,
+"degats_type": "soin",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 2
+},
+"description": "Soigne 5 créatures. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "priere_de_guerison",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Prière de guérison",
+"par_niveau_sup": 1,
+"portee": 6,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

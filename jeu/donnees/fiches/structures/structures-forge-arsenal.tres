@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_q3k4u"]
+
+[resource]
+script = ExtResource("1_q3k4u")
+identifiant = &"structures-forge-arsenal"
+categorie = &"structures"
+nom = "Forge, arsenal"
+sous_categorie = "Bâtiment de ville"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Bâtiment de ville",
+"Rôle possible dans le jeu": "Fabriquer armes et armures"
+}
+fiche = {
+"armure": 15,
+"boss": "",
+"cases": "case de ville ou voisine d'une mine",
+"cout": {
+"materiaux": "10 pierres, 5 bois",
+"or": 100
+},
+"defenseurs": 0,
+"description": "Atelier de forgeron où l'on fabrique et répare armes et armures. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 4,
+"effets_zone": "aucun",
+"entretien": 2,
+"environnements": "toutes les zones constructibles",
+"fabricables": "armes et armures",
+"famille": "batiment_de_ville",
+"frequence": 0,
+"id": "forge",
+"licence": "generique",
+"niveau_max": 3,
+"niveau_min": 1,
+"niveaux": 3,
+"nom": "Forge",
+"objectif_victoire": false,
+"pieges_detection": 50,
+"points_structure": 50,
+"prerequis": "hôtel de ville",
+"production": {
+"mana": 0,
+"nourriture": 0,
+"or": 0,
+"production": 2
+},
+"reapparition": 0,
+"recrutables": "forgeron (compagnon artisan)",
+"salles": 0,
+"services": "fabriquer, réparer, acheter et vendre armes et armures",
+"taille": 1,
+"version": "v1"
+}

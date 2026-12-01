@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xoop6"]
+
+[resource]
+script = ExtResource("1_xoop6")
+identifiant = &"sorts-sanctification"
+categorie = &"sorts"
+nom = "Sanctification"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Évocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "clerc",
+"concentration": false,
+"cout_energie": 7,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Lieu sacré. Durée D&D : jusqu'à dissipation (ou plusieurs jours) (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "sanctification",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Sanctification",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 12
+}

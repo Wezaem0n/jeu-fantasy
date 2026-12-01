@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_2ni12"]
+
+[resource]
+script = ExtResource("1_2ni12")
+identifiant = &"evenements-hiver-rigoureux"
+categorie = &"evenements"
+nom = "Hiver rigoureux"
+sous_categorie = "Catastrophes et saisons"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Neige : les cases deviennent du terrain difficile. Les loups et les géants attaquent plus souvent les villages.",
+"Ce qu'il est": "Un hiver terrible gèle les routes et pousse les bêtes affamées vers les villages.",
+"Inspiré de": "Froid extrême et neige (Guide du maître)",
+"Où": "toundra, montagnes, forêt tempérée, collines",
+"Quand": "À partir du mois 6",
+"Qui": "Tout le monde dans la zone",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "tout_le_monde",
+"biomes": "toundra, montagnes, forêt tempérée, collines",
+"chance_pct": 80,
+"comment_eviter": "",
+"condition": "L'hiver.",
+"declencheur": "date_tiree",
+"description": "Un hiver terrible gèle les routes et pousse les bêtes affamées vers les villages.",
+"duree_mois": 3,
+"effets_carte": "Neige : les cases deviennent du terrain difficile. Les loups et les géants attaquent plus souvent les villages.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": false,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "catastrophe",
+"id": "hiver_rigoureux",
+"inspire_de": "Froid extrême et neige (Guide du maître)",
+"intervalle_mois": 12,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 3,
+"modif_population_pct": 0,
+"modif_prix_pct": 20,
+"mois_max": 0,
+"mois_min": 6,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Hiver rigoureux",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Ravitailler un village coupé du monde",
+"rarete": "commun",
+"rayon": 20,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

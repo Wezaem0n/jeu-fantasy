@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_6nphl"]
+
+[resource]
+script = ExtResource("1_6nphl")
+identifiant = &"classes-occultiste-warlock"
+categorie = &"classes"
+nom = "Occultiste (Warlock)"
+sous_categorie = "Classes de base"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Autres sous-classes (hors SRD)": "Archifée, Grand Ancien, Céleste, Lame maudite, Insondable, Génie, Mort-vivant, Immortel",
+"Rôle en combat": "Magie issue d'un pacte",
+"Sous-classe [SRD]": "Patron Fiélon"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"critique": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"description": "Lanceur lié à un patron surnaturel. Magie de pacte : peu d'emplacements, toujours au niveau maximum, rendus au repos court. Manifestations occultes (invocations). Décharge occulte : 1d10 force par rayon.",
+"id": "occultiste",
+"incantation": {
+"carac": "charisme",
+"sorts": "connus",
+"type": "pacte"
+},
+"licence": "srd",
+"maitrises": "armures légères, armes simples",
+"nom": "Occultiste (Warlock)",
+"progression": [{
+"capacites": "Patron Fiélon : Bénédiction du ténébreux ; Magie de pacte",
+"niveau": 1
+}, {
+"capacites": "Manifestations occultes (2)",
+"niveau": 2
+}, {
+"capacites": "Faveur de pacte (lame, chaîne ou grimoire)",
+"niveau": 3
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 4
+}, {
+"capacites": "Manifestations (3)",
+"niveau": 5
+}, {
+"capacites": "Chance du ténébreux (Fiélon)",
+"niveau": 6
+}, {
+"capacites": "Manifestations (4)",
+"niveau": 7
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 8
+}, {
+"capacites": "Manifestations (5)",
+"niveau": 9
+}, {
+"capacites": "Résistance fiélonne (Fiélon)",
+"niveau": 10
+}, {
+"capacites": "Arcanum mystique (sort de niveau 6)",
+"niveau": 11
+}, {
+"capacites": "Amélioration de caractéristiques ; Manifestations (6)",
+"niveau": 12
+}, {
+"capacites": "Arcanum mystique (niveau 7)",
+"niveau": 13
+}, {
+"capacites": "Traversée de l'enfer (Fiélon)",
+"niveau": 14
+}, {
+"capacites": "Arcanum mystique (niveau 8) ; Manifestations (7)",
+"niveau": 15
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 16
+}, {
+"capacites": "Arcanum mystique (niveau 9)",
+"niveau": 17
+}, {
+"capacites": "Manifestations (8)",
+"niveau": 18
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 19
+}, {
+"capacites": "Maître de l'occulte",
+"niveau": 20
+}],
+"pv_depart": 8,
+"pv_par_niveau": 5,
+"ressource": {
+"max": "",
+"nom": "",
+"recharge": ""
+},
+"role_combat": "magie issue d'un pacte",
+"sauvegardes": "sagesse, charisme",
+"sous_classe": "Patron Fiélon (niveau 1)",
+"stat_principale": "charisme",
+"type": "complete",
+"version": "v1"
+}

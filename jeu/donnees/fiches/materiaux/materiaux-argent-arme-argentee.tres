@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_dsrgu"]
+
+[resource]
+script = ExtResource("1_dsrgu")
+identifiant = &"materiaux-argent-arme-argentee"
+categorie = &"materiaux"
+nom = "Argent (arme argentée)"
+sous_categorie = "Métal précieux"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Blesse lycanthropes et certains fiélons",
+"Famille": "Métal précieux",
+"Statut": "[SRD]"
+}
+fiche = {
+"description": "D&D : arme argentée (+100 or par arme, ou 10 munitions). Ignore la résistance des lycanthropes et de certains fiélons aux armes non argentées ; ici +100 % contre eux. Valeurs chiffrées provisoires : D&D décrit l'effet sans pourcentage.",
+"effets": [{
+"condition": "cible_tag:lycanthrope",
+"valeur": 100
+}, {
+"condition": "cible_tag:diable",
+"valeur": 100
+}],
+"famille": "metal_precieux",
+"id": "argent",
+"licence": "srd",
+"modif_armure_pct": 0,
+"modif_degats_pct": 0,
+"modif_durabilite_pct": -10,
+"multiplicateur_poids": 1,
+"multiplicateur_prix": 1,
+"nom": "Argent",
+"recolte": {
+"batiment": "mine, puis orfèvre",
+"environnements": "montagnes"
+},
+"version": "v1"
+}

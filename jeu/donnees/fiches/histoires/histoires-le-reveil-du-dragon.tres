@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_unixv"]
+
+[resource]
+script = ExtResource("1_unixv")
+identifiant = &"histoires-le-reveil-du-dragon"
+categorie = &"histoires"
+nom = "Le réveil du dragon"
+sous_categorie = "Monstres et invasions"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "{DRAGON} se réveille dans son antre, {MONTAGNE}. Ses serviteurs, les kobolds, commencent à piller {VILLAGE}.",
+"Fins": "Le dragon est mort ; Le tribut",
+"Rareté": "Rare (25 % des parties)",
+"Rôles": "DRAGON (monstre : dragon), MONTAGNE (lieu : repaire de dragon), VILLAGE (village)",
+"Étapes": "mois 0 : Raid de pillards ; mois 3 : Réveil d'un dragon ; mois 4 : Prime sur un monstre ; mois 8 : Réfugiés"
+}
+fiche = {
+"chance_pct": 25,
+"description": "{DRAGON} se réveille dans son antre, {MONTAGNE}. Ses serviteurs, les kobolds, commencent à piller {VILLAGE}.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "raid_pillards",
+"si_joueur": "Suivre les kobolds.",
+"texte": "Des kobolds pillent {VILLAGE} et parlent d'un maître qui se réveille."
+}, {
+"delai_mois": 3,
+"evenement": "reveil_dragon",
+"si_joueur": "Payer, fuir ou combattre.",
+"texte": "{DRAGON} sort de {MONTAGNE} et exige un tribut."
+}, {
+"delai_mois": 4,
+"evenement": "prime_monstre",
+"si_joueur": "Tuer {DRAGON}.",
+"texte": "Les villes offrent une forte prime pour {DRAGON}."
+}, {
+"delai_mois": 8,
+"evenement": "refugies",
+"si_joueur": "Accueillir les réfugiés.",
+"texte": "Les villages brûlés se vident."
+}],
+"fins": [{
+"condition": "{DRAGON} est tué",
+"consequence": "Le trésor de {MONTAGNE} est libre. Les kobolds n'ont plus de maître.",
+"fin": "Le dragon est mort"
+}, {
+"condition": "Personne ne le tue",
+"consequence": "Chaque mois, 10 % de l'or des villes voisines part à {DRAGON}.",
+"fin": "Le tribut"
+}],
+"id": "le_reveil_du_dragon",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "Le réveil du dragon",
+"rarete": "rare",
+"roles": [{
+"filtre": "dragon",
+"role": "DRAGON",
+"type": "monstre"
+}, {
+"filtre": "repaire de dragon",
+"role": "MONTAGNE",
+"type": "lieu"
+}, {
+"filtre": "",
+"role": "VILLAGE",
+"type": "village"
+}],
+"seed_essai": 1,
+"theme": "invasion",
+"version": "v1"
+}

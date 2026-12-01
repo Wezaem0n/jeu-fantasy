@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_jujqx"]
+
+[resource]
+script = ExtResource("1_jujqx")
+identifiant = &"particularites-mal-aime-des-dieux"
+categorie = &"particularites"
+nom = "Mal-aimé des dieux"
+sous_categorie = "Malus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Ne peut pas être soigné par magie divine",
+"Type": "Malus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"cible": "personnage",
+"description": "Ne peut pas être soigné par la magie divine. Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "Ne peut pas être soigné par la magie divine.",
+"id": "mal_aime_des_dieux",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 0,
+"modif_degats_pct": 0,
+"modif_deplacement": 0,
+"modif_initiative": 0,
+"modif_pv_pct": 0,
+"nom": "Mal-aimé des dieux",
+"origine": "anomalie_compensee",
+"poids": 3,
+"type": "malus",
+"version": "v1"
+}

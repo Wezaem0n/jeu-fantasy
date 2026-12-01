@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1d43k"]
+
+[resource]
+script = ExtResource("1_1d43k")
+identifiant = &"factions-royaume-des-hommes"
+categorie = &"factions"
+nom = "Royaume des Hommes"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "Clans nains des montagnes, Communes halfelines, Guilde des marchands, Église de la Lumière, Ordre des paladins",
+"Concept": "Royaumes et cités humaines liés par des traités, défenseurs des terres civilisées.",
+"Ennemis (guerre)": "Horde orque, Légions gobelinoïdes, Bandits et brigands, Culte du Ver, Légion des morts",
+"Inspiré de (D&D)": "Alliance des Seigneurs (Lords' Alliance) des Royaumes oubliés",
+"Membres": "Humains, demi-elfes, halfelins"
+}
+fiche = {
+"agressivite": 4,
+"alignement": "loyal_neutre",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "plaines, collines, côtes, rivières",
+"chef": "Le roi ou la reine du royaume",
+"classes": "Guerrier, paladin, clerc, magicien",
+"description": "Royaumes et cités humaines liés par des traités, défenseurs des terres civilisées.",
+"diplomatie": 6,
+"especes": "Humains, demi-elfes, halfelins",
+"expansion": 6,
+"gain_mission": 1,
+"id": "royaume_des_hommes",
+"ideaux": "Ordre, prospérité, loi du royaume.",
+"inspire_de": "Alliance des Seigneurs (Lords' Alliance) des Royaumes oubliés",
+"jouable_1v1": true,
+"licence": "generique",
+"liens_monstres": "Chevaux de guerre, griffons pour les chevaliers",
+"nom": "Royaume des Hommes",
+"objectifs": "Protéger les terres civilisées, garder les routes sûres et repousser orcs et gobelins.",
+"perte_trahison": 10,
+"puissance": 8,
+"rangs": [{
+"avantage": "Entrée libre dans les cités, quêtes de la garde",
+"nom": "Citoyen",
+"seuil": 1
+}, {
+"avantage": "−5 % chez les marchands du royaume",
+"nom": "Écuyer",
+"seuil": 3
+}, {
+"avantage": "Titre, un garde du corps, −10 %",
+"nom": "Chevalier",
+"seuil": 10
+}, {
+"avantage": "Un fief à gouverner, levée de soldats",
+"nom": "Seigneur",
+"seuil": 25
+}, {
+"avantage": "Conseil du roi, armée à commander, −15 %",
+"nom": "Héros du royaume",
+"seuil": 50
+}],
+"recrutables": "Gardes, soldats, chevaliers, archers",
+"rejoignable": true,
+"relations": [{
+"faction": "clans_nains",
+"relation": "alliance"
+}, {
+"faction": "royaume_elfique",
+"relation": "paix"
+}, {
+"faction": "communes_halfelines",
+"relation": "alliance"
+}, {
+"faction": "horde_orque",
+"relation": "guerre"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "guerre"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "alliance"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "hostilite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "guerre"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "alliance"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "alliance"
+}, {
+"faction": "cercle_druidique",
+"relation": "mefiance"
+}, {
+"faction": "academie_des_mages",
+"relation": "paix"
+}, {
+"faction": "culte_du_ver",
+"relation": "guerre"
+}, {
+"faction": "legion_des_morts",
+"relation": "guerre"
+}],
+"remise_max_pct": 15,
+"reputation_depart": 0,
+"services": "Soldats, impôts, titres de noblesse, terres à bâtir",
+"taille": 50000,
+"type": "royaume",
+"version": "v1",
+"villes_depart": 4
+}

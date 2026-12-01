@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_garpg"]
+
+[resource]
+script = ExtResource("1_garpg")
+identifiant = &"factions-alliance-des-seigneurs"
+categorie = &"factions"
+nom = "Alliance des Seigneurs (Lords' Alliance)"
+sous_categorie = "Factions nommées de D&D (à renommer)"
+licence = "wotc"
+tri = "v1"
+catalogue = {
+"Alternative proposée": "Ligue des Cités",
+"Concept": "Alliance des cités et des nobles",
+"Dans notre jeu": "Royaume des Hommes",
+"Univers": "Royaumes oubliés"
+}

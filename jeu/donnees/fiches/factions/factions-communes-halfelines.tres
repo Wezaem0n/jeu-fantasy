@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_yvi0o"]
+
+[resource]
+script = ExtResource("1_yvi0o")
+identifiant = &"factions-communes-halfelines"
+categorie = &"factions"
+nom = "Communes halfelines"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "Royaume des Hommes, Guilde des marchands",
+"Concept": "Villages tranquilles de halfelins, amis de tous tant qu'on les laisse en paix.",
+"Ennemis (guerre)": "—",
+"Inspiré de (D&D)": "Halfelins de D&D, peuple sans royaume",
+"Membres": "Halfelins"
+}
+fiche = {
+"agressivite": 0,
+"alignement": "loyal_bon",
+"attitude_depart": "amical",
+"base": "",
+"biomes": "plaines, collines, rivières",
+"chef": "Le maire et les anciens des villages",
+"classes": "Roublard, barde, rôdeur",
+"description": "Villages tranquilles de halfelins, amis de tous tant qu'on les laisse en paix.",
+"diplomatie": 8,
+"especes": "Halfelins",
+"expansion": 4,
+"gain_mission": 1,
+"id": "communes_halfelines",
+"ideaux": "Communauté, hospitalité, prudence.",
+"inspire_de": "Halfelins de D&D, peuple sans royaume",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Poneys, chiens de berger",
+"nom": "Communes halfelines",
+"objectifs": "Vivre en paix, bien manger, rester à l'écart des guerres.",
+"perte_trahison": 10,
+"puissance": 3,
+"rangs": [{
+"avantage": "Gîte et couvert dans les villages",
+"nom": "Voisin",
+"seuil": 1
+}, {
+"avantage": "−10 % sur la nourriture",
+"nom": "Ami de la famille",
+"seuil": 3
+}, {
+"avantage": "Éclaireurs halfelins",
+"nom": "Invité d'honneur",
+"seuil": 10
+}, {
+"avantage": "Ravitaillement gratuit de l'armée",
+"nom": "Héros des collines",
+"seuil": 25
+}, {
+"avantage": "Les villages paient ton entretien, −20 %",
+"nom": "Bourgmestre d'honneur",
+"seuil": 50
+}],
+"recrutables": "Frondeurs, éclaireurs, cuisiniers",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "alliance"
+}, {
+"faction": "clans_nains",
+"relation": "paix"
+}, {
+"faction": "royaume_elfique",
+"relation": "paix"
+}, {
+"faction": "horde_orque",
+"relation": "hostilite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "hostilite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "alliance"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "hostilite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "paix"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "paix"
+}, {
+"faction": "cercle_druidique",
+"relation": "paix"
+}, {
+"faction": "academie_des_mages",
+"relation": "neutralite"
+}, {
+"faction": "culte_du_ver",
+"relation": "hostilite"
+}, {
+"faction": "legion_des_morts",
+"relation": "hostilite"
+}],
+"remise_max_pct": 20,
+"reputation_depart": 0,
+"services": "Nourriture abondante, auberges, éclaireurs discrets",
+"taille": 8000,
+"type": "peuple",
+"version": "v1",
+"villes_depart": 3
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_o7feg"]
+
+[resource]
+script = ExtResource("1_o7feg")
+identifiant = &"sorts-invocation-d-elementaire"
+categorie = &"sorts"
+nom = "Invocation d'élémentaire"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide, magicien",
+"concentration": true,
+"cout_energie": 7,
+"degats_type": "feu",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 8
+},
+"description": "Esprit élémentaire (type selon l'élément). Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "invocation_d_elementaire",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Invocation d'élémentaire",
+"par_niveau_sup": 1,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 2
+}

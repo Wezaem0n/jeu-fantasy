@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_0b4jd"]
+
+[resource]
+script = ExtResource("1_0b4jd")
+identifiant = &"sorts-domination-de-personne"
+categorie = &"sorts"
+nom = "Domination de personne"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, ensorceleur, magicien",
+"concentration": true,
+"cout_energie": 7,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Contrôle un humanoïde. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "enchantement",
+"etat_inflige": "etats-charme",
+"id": "domination_de_personne",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Domination de personne",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

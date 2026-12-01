@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_n24wk"]
+
+[resource]
+script = ExtResource("1_n24wk")
+identifiant = &"factions-cour-d-hiver"
+categorie = &"factions"
+nom = "Cour d'Hiver"
+sous_categorie = "Puissances monstrueuses et planaires"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Fées cruelles de la nuit, qui piègent les mortels par leurs marchés.",
+"Inspiré de (D&D)": "Cour Unseelie du folklore, reprise par D&D",
+"Membres": "Fées, guenaudes, esprits follets"
+}

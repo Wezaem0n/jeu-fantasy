@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_146lg"]
+
+[resource]
+script = ExtResource("1_146lg")
+identifiant = &"sorts-preservation-des-morts"
+categorie = &"sorts"
+nom = "Préservation des morts"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Nécromancie"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "clerc, magicien, paladin",
+"concentration": false,
+"cout_energie": 3,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Empêche le corps de pourrir. Durée D&D : jusqu'à dissipation (ou plusieurs jours) (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "necromancie",
+"etat_inflige": "",
+"id": "preservation_des_morts",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Préservation des morts",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": true,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

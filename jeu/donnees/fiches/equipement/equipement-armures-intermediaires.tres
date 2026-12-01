@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_chokx"]
+
+[resource]
+script = ExtResource("1_chokx")
+identifiant = &"equipement-armures-intermediaires"
+categorie = &"equipement"
+nom = "Armures intermédiaires"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Éléments": "Peau, Chemise de mailles, Écailles, Cuirasse, Demi-plate"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 13,
+"categorie": "armure",
+"charges": 0,
+"competence": "",
+"description": "Armures intermédiaires D&D : CA de base + Dex (2 au maximum). Peau CA 12 (10 or), Chemise de mailles CA 13 (50 or, 10 kg), Écailles CA 14 (désavantage en Discrétion, 50 or), Cuirasse CA 14 (400 or), Demi-plate CA 15 (désavantage en Discrétion, 750 or). La fiche décrit la chemise de mailles.",
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "torse",
+"enchantement": 0,
+"id": "armures_intermediaires",
+"licence": "srd",
+"materiau": "acier",
+"nom": "Chemise de mailles",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 10,
+"prerequis": "maîtrise des armures intermédiaires",
+"prix": 50,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "intermediaire",
+"version": "v1"
+}

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_bgn70"]
+
+[resource]
+script = ExtResource("1_bgn70")
+identifiant = &"materiaux-ecailles-de-dragon"
+categorie = &"materiaux"
+nom = "Écailles de dragon"
+sous_categorie = "Matière monstrueuse"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Armure d'écailles de dragon, résistance à l'élément du dragon",
+"Famille": "Matière monstrueuse",
+"Statut": "[SRD]"
+}
+fiche = {
+"description": "D&D : armure d'écailles de dragon (très rare) : +1 CA, avantage contre la présence terrifiante et résistance à l'élément du dragon (feu, froid, foudre, acide ou poison).",
+"effets": [],
+"famille": "matiere_monstrueuse",
+"id": "ecailles_de_dragon",
+"licence": "srd",
+"modif_armure_pct": 20,
+"modif_degats_pct": 0,
+"modif_durabilite_pct": 50,
+"multiplicateur_poids": 1,
+"multiplicateur_prix": 30,
+"nom": "Écailles de dragon",
+"recolte": {
+"batiment": "tannerie de maître",
+"environnements": "antre de dragon"
+},
+"version": "v1"
+}

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_hcba1"]
+
+[resource]
+script = ExtResource("1_hcba1")
+identifiant = &"batiments-camp-de-bucherons"
+categorie = &"batiments"
+nom = "Camp de bûcherons"
+sous_categorie = "Niveau 1 · Campement"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Production",
+"Durée de construction": "5 jours (÷ 7 en 1 contre 1)",
+"Effet": "1 bois par travailleur, 10 travailleurs.",
+"Entretien par jour": "1 pa",
+"Il faut": "Case de forêt",
+"Niveau de ville": "Niveau 1 · Campement",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "50 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

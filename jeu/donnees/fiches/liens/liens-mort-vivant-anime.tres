@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_uucqu"]
+
+[resource]
+script = ExtResource("1_uucqu")
+identifiant = &"liens-mort-vivant-anime"
+categorie = &"liens"
+nom = "Mort-vivant animé"
+sous_categorie = "Liens avec les monstres"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Sort : un squelette ou un zombi obéit au nécromancien.",
+"Inspiré de (D&D)": "Sort Animation des morts (SRD, niveau 3)"
+}

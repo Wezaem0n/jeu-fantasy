@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_6m4i1"]
+
+[resource]
+script = ExtResource("1_6m4i1")
+identifiant = &"factions-culte-des-quatre-elements"
+categorie = &"factions"
+nom = "Culte des Quatre éléments"
+sous_categorie = "Cultes et forces du mal"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Quatre sectes de l'air, de la terre, du feu et de l'eau qui veulent détruire le monde.",
+"Inspiré de (D&D)": "Culte de l'Œil élémentaire (Elemental Evil, nom WotC)",
+"Membres": "Cultistes, élémentaires"
+}

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_i8ydt"]
+
+[resource]
+script = ExtResource("1_i8ydt")
+identifiant = &"etats-chaleur-extreme"
+categorie = &"etats"
+nom = "Chaleur extrême"
+sous_categorie = "Environnement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Épuisement sans eau",
+"Famille": "Environnement",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Au-dessus de 38 °C sans eau : Con DD 5 (+1 par heure) ou épuisement.",
+"duree": 0,
+"famille": "environnement",
+"fin": "fin_de_duree",
+"id": "chaleur_extreme",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Chaleur extrême",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 5,
+"sauvegarde_stat": "constitution",
+"version": "v1"
+}

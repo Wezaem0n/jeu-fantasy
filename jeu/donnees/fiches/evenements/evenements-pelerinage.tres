@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_msy5t"]
+
+[resource]
+script = ExtResource("1_msy5t")
+identifiant = &"evenements-pelerinage"
+categorie = &"evenements"
+nom = "Pèlerinage"
+sous_categorie = "Peuplement et religion"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les villes sur la route gagnent de l'or (pèlerins qui achètent). Les bandits les attaquent.",
+"Ce qu'il est": "Des pèlerins traversent la carte vers un lieu sacré, avec leurs offrandes.",
+"Inspiré de": "Concept courant",
+"Où": "tous",
+"Quand": "À partir du mois 2",
+"Qui": "Église de la Lumière, Cercle druidique",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "tout_le_monde",
+"biomes": "tous",
+"chance_pct": 80,
+"comment_eviter": "",
+"condition": "Un lieu sacré (source sacrée, temple) existe sur la carte.",
+"declencheur": "date_tiree",
+"description": "Des pèlerins traversent la carte vers un lieu sacré, avec leurs offrandes.",
+"duree_mois": 1,
+"effets_carte": "Les villes sur la route gagnent de l'or (pèlerins qui achètent). Les bandits les attaquent.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": false,
+"facteurs": "—",
+"factions": "Église de la Lumière, Cercle druidique",
+"factions_changees": "",
+"famille": "religion",
+"id": "pelerinage",
+"inspire_de": "Concept courant",
+"intervalle_mois": 12,
+"licence": "generique",
+"lieu": "route",
+"max_par_partie": 3,
+"modif_population_pct": 0,
+"modif_prix_pct": 5,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Pèlerinage",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Escorter les pèlerins (réputation Église ou Cercle +1)",
+"rarete": "commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

@@ -1,0 +1,174 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_vbr8f"]
+
+[resource]
+script = ExtResource("1_vbr8f")
+identifiant = &"environnements-prairies-et-plaines"
+categorie = &"environnements"
+nom = "Prairies et plaines"
+sous_categorie = "Environnement D&D"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Famille": "Environnement D&D",
+"Statut": "[SRD]"
+}
+fiche = {
+"cases": [{
+"bonus_ca": 0,
+"cout_deplacement": 1,
+"mana": 0,
+"modif_vision": 1,
+"nom": "Prairie",
+"nourriture": 2,
+"or": 0,
+"production": 1,
+"proportion_pct": 80
+}, {
+"bonus_ca": 1,
+"cout_deplacement": 2,
+"mana": 0,
+"modif_vision": -1,
+"nom": "Bosquet",
+"nourriture": 1,
+"or": 0,
+"production": 2,
+"proportion_pct": 20
+}],
+"description": "Environnement D&D de prairie. Provisoire : génération, rendements des cases et ressources (D&D ne les chiffre pas). Terrain difficile = coût 2 (règle D&D).",
+"famille": "terrestre",
+"generation": {
+"altitude": {
+"max": 40,
+"min": 5
+},
+"humidite": {
+"max": 60,
+"min": 20
+},
+"part_carte_pct": 25,
+"temperature": {
+"max": 80,
+"min": 30
+}
+},
+"id": "prairies_et_plaines",
+"licence": "srd",
+"nom": "Prairies et plaines",
+"rencontres": [{
+"groupe_max": 6,
+"groupe_min": 2,
+"moment": "toujours",
+"monstre": "loup",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 4,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "sanglier",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "cheval",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 8,
+"groupe_min": 3,
+"moment": "toujours",
+"monstre": "gnoll",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 6,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "pnj_combattants",
+"niveau_max": 5,
+"niveau_min": 3,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 8,
+"groupe_min": 3,
+"moment": "toujours",
+"monstre": "hyene",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 6,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "centaure",
+"niveau_max": 4,
+"niveau_min": 2,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 2,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "ankheg",
+"niveau_max": 4,
+"niveau_min": 2,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 5,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "lion",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "bulette",
+"niveau_max": 7,
+"niveau_min": 5,
+"poids": 2,
+"rang": "elite"
+}, {
+"groupe_max": 4,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "griffon",
+"niveau_max": 4,
+"niveau_min": 2,
+"poids": 2,
+"rang": "commun"
+}, {
+"groupe_max": 10,
+"groupe_min": 3,
+"moment": "toujours",
+"monstre": "orc",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 2,
+"rang": "commun"
+}],
+"ressources": [{
+"frequence_pct": 30,
+"id": "cuir_fourrure_peau",
+"rendement": 2
+}],
+"version": "v1"
+}

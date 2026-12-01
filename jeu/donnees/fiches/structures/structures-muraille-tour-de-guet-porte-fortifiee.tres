@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_k0tgp"]
+
+[resource]
+script = ExtResource("1_k0tgp")
+identifiant = &"structures-muraille-tour-de-guet-porte-fortifiee"
+categorie = &"structures"
+nom = "Muraille, tour de guet, porte fortifiée"
+sous_categorie = "Bâtiment de ville"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Bâtiment de ville",
+"Rôle possible dans le jeu": "Défense"
+}
+fiche = {
+"armure": 17,
+"boss": "",
+"cases": "case de ville",
+"cout": {
+"materiaux": "20 pierres",
+"or": 150
+},
+"defenseurs": 2,
+"description": "Défense de la ville. D&D (DMG) : une tour fortifiée coûte 15 000 or. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 4,
+"effets_zone": "+2 CA aux défenseurs de la ville, +2 cases de vision",
+"entretien": 1,
+"environnements": "toutes les zones constructibles",
+"fabricables": "",
+"famille": "batiment_de_ville",
+"frequence": 0,
+"id": "muraille_tour_de_guet_porte_fortifiee",
+"licence": "generique",
+"niveau_max": 3,
+"niveau_min": 1,
+"niveaux": 3,
+"nom": "Muraille, tour de guet, porte fortifiée",
+"objectif_victoire": false,
+"pieges_detection": 50,
+"points_structure": 300,
+"prerequis": "hôtel de ville",
+"production": {
+"mana": 0,
+"nourriture": 0,
+"or": 0,
+"production": 0
+},
+"reapparition": 0,
+"recrutables": "gardes (PNJ combattants)",
+"salles": 0,
+"services": "défendre la ville, voir loin",
+"taille": 1,
+"version": "v1"
+}

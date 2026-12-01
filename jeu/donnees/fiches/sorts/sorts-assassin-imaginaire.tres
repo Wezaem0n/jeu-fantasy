@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ae7pm"]
+
+[resource]
+script = ExtResource("1_ae7pm")
+identifiant = &"sorts-assassin-imaginaire"
+categorie = &"sorts"
+nom = "Assassin imaginaire"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Illusion"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, magicien",
+"concentration": true,
+"cout_energie": 6,
+"degats_type": "psychique",
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 4
+},
+"description": "Cauchemar mortel. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "illusion",
+"etat_inflige": "etats-effraye",
+"id": "assassin_imaginaire",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 4,
+"nom": "Assassin imaginaire",
+"par_niveau_sup": 1,
+"portee": 24,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

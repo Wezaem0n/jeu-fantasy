@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_hs18o"]
+
+[resource]
+script = ExtResource("1_hs18o")
+identifiant = &"evenements-prophete"
+categorie = &"evenements"
+nom = "Prophète"
+sous_categorie = "Peuplement et religion"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Des villages changent de faction. Un culte peut construire un temple.",
+"Ce qu'il est": "Un prophète prêche dans les villages : ses fidèles se multiplient et changent de faction.",
+"Inspiré de": "Concept courant",
+"Où": "tous les biomes habités",
+"Quand": "À partir du mois 3",
+"Qui": "Église de la Lumière, Culte du Ver ou Culte démoniaque",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "village",
+"biomes": "tous les biomes habités",
+"chance_pct": 50,
+"comment_eviter": "Démasquer un faux prophète ou le protéger s'il est sincère.",
+"condition": "Plus probable après une famine ou une épidémie.",
+"declencheur": "date_tiree",
+"description": "Un prophète prêche dans les villages : ses fidèles se multiplient et changent de faction.",
+"duree_mois": 6,
+"effets_carte": "Des villages changent de faction. Un culte peut construire un temple.",
+"equite_1v1": "neutre",
+"especes": "",
+"evitable": true,
+"facteurs": "Chaque mois, un village voisin passe à sa religion (Charisme du prophète contre DD 12).",
+"factions": "Église de la Lumière, Culte du Ver ou Culte démoniaque",
+"factions_changees": "Villages qui changent de faction",
+"famille": "religion",
+"id": "prophete",
+"inspire_de": "Concept courant",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 2,
+"modif_population_pct": 0,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 3,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Prophète",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Suivre le prophète, ou l'arrêter",
+"rarete": "peu_commun",
+"rayon": 10,
+"recurrent": false,
+"resolution": "calcul",
+"structure_creee": "Temple, chapelle",
+"version": "v1"
+}

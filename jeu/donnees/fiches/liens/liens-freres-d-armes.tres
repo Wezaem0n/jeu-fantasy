@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_nq3ly"]
+
+[resource]
+script = ExtResource("1_nq3ly")
+identifiant = &"liens-freres-d-armes"
+categorie = &"liens"
+nom = "Frères d'armes"
+sous_categorie = "Liens du groupe (cohésion)"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Affinité de +60 ou plus entre deux membres du groupe : +5 % pour toucher quand ils sont côte à côte.",
+"Inspiré de (D&D)": "Prise en tenaille du Guide du maître"
+}
+fiche = {
+"avantage": "",
+"bonus_reussite_pct": 5,
+"cibles": "heros_principal, personnage_secondaire",
+"classe_requise": "",
+"cohesion_max": 100,
+"cohesion_min": 60,
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Affinité de +60 ou plus entre deux membres du groupe : +5 % pour toucher quand ils sont côte à côte.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "S'ils attaquent le même ennemi, ils le prennent en tenaille même sans être face à face.",
+"entretien_or": 0,
+"famille": "lien_groupe",
+"id": "freres_d_armes",
+"inspire_de": "Prise en tenaille du Guide du maître",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"modificateurs": [],
+"niveau_min": 1,
+"nom": "Frères d'armes",
+"nombre_max": 3,
+"portee_cases": 1,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

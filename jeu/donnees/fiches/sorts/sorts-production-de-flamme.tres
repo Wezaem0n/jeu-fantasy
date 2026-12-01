@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_6cxdj"]
+
+[resource]
+script = ExtResource("1_6cxdj")
+identifiant = &"sorts-production-de-flamme"
+categorie = &"sorts"
+nom = "Production de flamme"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Invocation"
+}
+fiche = {
+"cible": "soi",
+"classes": "druide",
+"concentration": false,
+"cout_energie": 0,
+"degats_type": "feu",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 1
+},
+"description": "Flamme dans la main qui éclaire et peut être lancée. Les dés augmentent aux niveaux 5, 11 et 17 du lanceur. Tour de magie : gratuit, à volonté.",
+"duree": 100,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "production_de_flamme",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Production de flamme",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "attaque",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

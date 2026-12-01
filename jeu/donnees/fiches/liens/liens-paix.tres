@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_dc7bb"]
+
+[resource]
+script = ExtResource("1_dc7bb")
+identifiant = &"liens-paix"
+categorie = &"liens"
+nom = "Paix"
+sous_categorie = "Relations entre factions"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Traité de paix : passage libre, commerce normal.",
+"Inspiré de (D&D)": "Traités du Guide du maître"
+}
+fiche = {
+"avantage": "",
+"cibles": "faction",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Traité de paix : passage libre, commerce normal.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Passage libre sur les terres de l'autre.",
+"entretien_or": 0,
+"famille": "relation_faction",
+"id": "paix",
+"inspire_de": "Traités du Guide du maître",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"niveau_min": 1,
+"nom": "Paix",
+"nombre_max": 1,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

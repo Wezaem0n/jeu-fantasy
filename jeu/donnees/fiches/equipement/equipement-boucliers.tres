@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ox2i4"]
+
+[resource]
+script = ExtResource("1_ox2i4")
+identifiant = &"equipement-boucliers"
+categorie = &"equipement"
+nom = "Boucliers"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD] / [Générique]",
+"Éléments": "Bouclier (SRD), plus ajouts : Targe, Rondache, Pavois"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 2,
+"categorie": "bouclier",
+"charges": 0,
+"competence": "",
+"description": "Bouclier D&D : +2 CA, occupe une main (10 or, 3 kg). Ajouts génériques provisoires : Targe +1 CA (5 or, 1 kg), Rondache +2 CA, Pavois +3 CA mais −1 case de déplacement (30 or, 7 kg).",
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "main_secondaire",
+"enchantement": 0,
+"id": "boucliers",
+"licence": "srd",
+"materiau": "acier",
+"nom": "Bouclier",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 3,
+"prerequis": "maîtrise des boucliers",
+"prix": 10,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

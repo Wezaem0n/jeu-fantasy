@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kxhpp"]
+
+[resource]
+script = ExtResource("1_kxhpp")
+identifiant = &"monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-"
+categorie = &"monstres"
+nom = "PNJ combattants (garde, bandit, chef bandit, chevalier, vétéran, gladiateur, berserker)"
+sous_categorie = "Humanoïdes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 11,
+"min": 4,
+"nom": "Épée longue",
+"portee": 1,
+"type_degats": "tranchant"
+}, {
+"max": 9,
+"min": 4,
+"nom": "Épée courte",
+"portee": 1,
+"type_degats": "perforant"
+}, {
+"max": 11,
+"min": 2,
+"nom": "Arbalète lourde",
+"portee": 20,
+"type_degats": "perforant"
+}],
+"caracteristiques": {
+"charisme": 10,
+"constitution": 14,
+"dexterite": 13,
+"force": 16,
+"intelligence": 10,
+"sagesse": 11
+},
+"comportement": "agressif",
+"description": "Valeurs du vétéran. Garde : FP 1/8, CA 16, 11 PV, lance 1d6+1. Bandit : FP 1/8, CA 12, 11 PV, cimeterre 1d6+1. Chef bandit : FP 2, CA 15, 65 PV. Chevalier : FP 3, CA 18, 52 PV, épée à deux mains 2d6+3. Gladiateur : FP 5, CA 16, 112 PV. Berserker : FP 2, CA 13, 67 PV, hache 1d12+3. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "3",
+"groupe": {
+"max": 6,
+"min": 1
+},
+"id": "pnj_combattants",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 6,
+"nage": 0,
+"vol": 0
+},
+"nom": "PNJ combattants (garde, bandit, chef bandit, chevalier, vétéran, gladiateur, berserker)",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 5,
+"ca": 17,
+"des_de_vie": "9d8+18",
+"energie_max": 0,
+"initiative": 1,
+"pv_max": 58
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "humanoide",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 700
+}

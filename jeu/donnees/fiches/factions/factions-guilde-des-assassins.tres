@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_tmhlq"]
+
+[resource]
+script = ExtResource("1_tmhlq")
+identifiant = &"factions-guilde-des-assassins"
+categorie = &"factions"
+nom = "Guilde des assassins"
+sous_categorie = "Guildes et compagnies"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Tueurs à gages organisés, qui ne trahissent jamais un contrat payé.",
+"Inspiré de (D&D)": "Guilde des assassins du Guide du maître",
+"Membres": "Toutes espèces, roublards"
+}

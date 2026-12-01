@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8gi4u"]
+
+[resource]
+script = ExtResource("1_8gi4u")
+identifiant = &"particularites-beni-du-destin"
+categorie = &"particularites"
+nom = "Béni du destin"
+sous_categorie = "Bonus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Très forte chance de réussite (jusqu'à 99 %)",
+"Type": "Bonus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"cible": "personnage",
+"description": "Chance de réussite très haute (plafond 99 %). Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "Chance de réussite très haute (plafond 99 %).",
+"id": "beni_du_destin",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 20,
+"modif_degats_pct": 0,
+"modif_deplacement": 0,
+"modif_initiative": 0,
+"modif_pv_pct": 0,
+"nom": "Béni du destin",
+"origine": "anomalie_benie",
+"poids": 2,
+"type": "bonus",
+"version": "v1"
+}

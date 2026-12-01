@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_eu1xn"]
+
+[resource]
+script = ExtResource("1_eu1xn")
+identifiant = &"etats-fievre-ricanante"
+categorie = &"etats"
+nom = "Fièvre ricanante"
+sous_categorie = "Maladie"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Crises de rire, épuisement",
+"Famille": "Maladie",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Fièvre ; crises de rire sous le stress (neutralisé 1 tour), 1d10 psychique.",
+"duree": 0,
+"famille": "maladie",
+"fin": "jet_de_sauvegarde",
+"id": "fievre_ricanante",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Fièvre ricanante",
+"perte_tour_pct": 10,
+"sauvegarde_dd": 13,
+"sauvegarde_stat": "constitution",
+"version": "v1"
+}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kdtnr"]
+
+[resource]
+script = ExtResource("1_kdtnr")
+identifiant = &"liens-rival"
+categorie = &"liens"
+nom = "Rival"
+sous_categorie = "Liens entre personnages"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Un personnage qui veut faire mieux que toi et te met des bâtons dans les roues.",
+"Inspiré de (D&D)": "Rivaux et adversaires du Guide du maître"
+}

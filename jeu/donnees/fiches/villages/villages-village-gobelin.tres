@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_2glfs"]
+
+[resource]
+script = ExtResource("1_2glfs")
+identifiant = &"villages-village-gobelin"
+categorie = &"villages"
+nom = "Village gobelin"
+sous_categorie = "Une seule espèce"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Hostile",
+"Biomes": "forêt tempérée, collines, souterrains",
+"Bâtiments": "Camp de gobelins, d'orcs ou de bandits",
+"Ce qu'il apporte": "Ennemi faible pour les débuts, butin, loups et worgs à apprivoiser.",
+"Ce qu'il est": "Des huttes branlantes et des pièges partout : peu de force, beaucoup de ruse.",
+"Espèces": "Gobelin",
+"Faction": "Légions gobelinoïdes",
+"Habitants au départ": "30 à 120"
+}
+fiche = {
+"agressivite": 7,
+"apport": "Ennemi faible pour les débuts, butin, loups et worgs à apprivoiser.",
+"attitude_depart": "hostile",
+"batiments": "Camp de gobelins, d'orcs ou de bandits",
+"biomes": "forêt tempérée, collines, souterrains",
+"commerce": false,
+"croissance": 8,
+"defense": 1,
+"description": "Des huttes branlantes et des pièges partout : peu de force, beaucoup de ruse.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Gobelin",
+"part_pct": 100
+}],
+"evenements": "Raid de pillards, Guerre des clans, Pullulement",
+"expansion": 6,
+"faction": "legions_gobelinoides",
+"id": "village_gobelin",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Village gobelin",
+"par_carte_max": 5,
+"placement": "grotte ou ravin",
+"population_max": 120,
+"population_min": 30,
+"recrutement": false,
+"richesse": 50,
+"soldats": 20,
+"type": "camp",
+"version": "v1"
+}

@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ndxfv"]
+
+[resource]
+script = ExtResource("1_ndxfv")
+identifiant = &"histoires-le-fleau"
+categorie = &"histoires"
+nom = "Le fléau"
+sous_categorie = "Catastrophes"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "La famine affaiblit {VILLE}, puis une maladie arrive. {GUERISSEUR} cherche un remède, {PROPHETE} accuse les étrangers.",
+"Fins": "Le remède ; La ville brisée",
+"Rareté": "Peu commun (50 % des parties)",
+"Rôles": "VILLE (ville), GUERISSEUR (pnj : guérisseur), PROPHETE (pnj : prophète)",
+"Étapes": "mois 0 : Famine ; mois 2 : Épidémie ; mois 3 : Prophète ; mois 5 : Révolte paysanne"
+}
+fiche = {
+"chance_pct": 50,
+"description": "La famine affaiblit {VILLE}, puis une maladie arrive. {GUERISSEUR} cherche un remède, {PROPHETE} accuse les étrangers.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "famine",
+"si_joueur": "Livrer du grain.",
+"texte": "Les greniers de {VILLE} sont vides."
+}, {
+"delai_mois": 2,
+"evenement": "epidemie",
+"si_joueur": "Aider {GUERISSEUR} à trouver les herbes du remède.",
+"texte": "Une maladie se répand dans {VILLE}."
+}, {
+"delai_mois": 3,
+"evenement": "prophete",
+"si_joueur": "Le faire taire ou le suivre.",
+"texte": "{PROPHETE} dit que les dieux punissent la ville."
+}, {
+"delai_mois": 5,
+"evenement": "revolte_paysanne",
+"si_joueur": "Calmer la foule.",
+"texte": "La foule se soulève."
+}],
+"fins": [{
+"condition": "{GUERISSEUR} trouve le remède",
+"consequence": "La maladie s'arrête. {VILLE} remercie le joueur.",
+"fin": "Le remède"
+}, {
+"condition": "Rien n'est fait",
+"consequence": "{VILLE} perd 40 % d'habitants et change de chef.",
+"fin": "La ville brisée"
+}],
+"id": "le_fleau",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "Le fléau",
+"rarete": "peu_commun",
+"roles": [{
+"filtre": "",
+"role": "VILLE",
+"type": "ville"
+}, {
+"filtre": "guérisseur",
+"role": "GUERISSEUR",
+"type": "pnj"
+}, {
+"filtre": "prophète",
+"role": "PROPHETE",
+"type": "pnj"
+}],
+"seed_essai": 1,
+"theme": "catastrophe",
+"version": "v1"
+}

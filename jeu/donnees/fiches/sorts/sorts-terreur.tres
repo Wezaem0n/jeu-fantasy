@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_jgdvi"]
+
+[resource]
+script = ExtResource("1_jgdvi")
+identifiant = &"sorts-terreur"
+categorie = &"sorts"
+nom = "Terreur"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Illusion"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, ensorceleur, magicien, occultiste",
+"concentration": true,
+"cout_energie": 5,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Cône de peur : lâche ses armes et fuit. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "illusion",
+"etat_inflige": "etats-effraye",
+"id": "terreur",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Terreur",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 6
+}

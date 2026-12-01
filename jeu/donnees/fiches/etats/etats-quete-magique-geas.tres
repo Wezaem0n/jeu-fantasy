@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_oyt0g"]
+
+[resource]
+script = ExtResource("1_oyt0g")
+identifiant = &"etats-quete-magique-geas"
+categorie = &"etats"
+nom = "Quête magique (geas)"
+sous_categorie = "Malédiction"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Doit accomplir une tâche sous peine de dégâts",
+"Famille": "Malédiction",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Doit obéir ; sinon 5d10 psychique (une fois par jour). 30 jours en D&D.",
+"duree": 1000,
+"famille": "malediction",
+"fin": "levee_de_malediction",
+"id": "quete_magique",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Quête magique (geas)",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "sagesse",
+"version": "v1"
+}

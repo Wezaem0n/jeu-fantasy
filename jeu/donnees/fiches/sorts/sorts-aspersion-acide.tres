@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_nrli5"]
+
+[resource]
+script = ExtResource("1_nrli5")
+identifiant = &"sorts-aspersion-acide"
+categorie = &"sorts"
+nom = "Aspersion acide"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "ensorceleur, magicien",
+"concentration": false,
+"cout_energie": 0,
+"degats_type": "acide",
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 1
+},
+"description": "Projette une bulle d'acide sur une ou deux créatures proches. Les dés augmentent aux niveaux 5, 11 et 17 du lanceur. Tour de magie : gratuit, à volonté.",
+"duree": 0,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "aspersion_acide",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Aspersion acide",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 1
+}

@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_e1g1r"]
+
+[resource]
+script = ExtResource("1_e1g1r")
+identifiant = &"factions-bandits-et-brigands"
+categorie = &"factions"
+nom = "Bandits et brigands"
+sous_categorie = "Guildes et compagnies"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "—",
+"Concept": "Hors-la-loi qui pillent les routes et rançonnent les villages.",
+"Ennemis (guerre)": "Royaume des Hommes, Clans nains des montagnes, Guilde des marchands, Ordre des paladins",
+"Inspiré de (D&D)": "Bandits et capitaines bandits du SRD",
+"Membres": "Humains, demi-orcs, gobelins"
+}
+fiche = {
+"agressivite": 7,
+"alignement": "chaotique_mauvais",
+"attitude_depart": "hostile",
+"base": "",
+"biomes": "forêts, collines, routes isolées",
+"chef": "Le capitaine bandit",
+"classes": "Roublard, guerrier",
+"description": "Hors-la-loi qui pillent les routes et rançonnent les villages.",
+"diplomatie": 2,
+"especes": "Humains, demi-orcs, gobelins",
+"expansion": 3,
+"gain_mission": 1,
+"id": "bandits",
+"ideaux": "Liberté, butin, loi du plus fort.",
+"inspire_de": "Bandits et capitaines bandits du SRD",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Chiens de combat, chevaux volés",
+"nom": "Bandits et brigands",
+"objectifs": "Piller les caravanes et rançonner les villages.",
+"perte_trahison": 10,
+"puissance": 3,
+"rangs": [{
+"avantage": "Les bandits te laissent passer",
+"nom": "Complice",
+"seuil": 1
+}, {
+"avantage": "Part du butin",
+"nom": "Bandit",
+"seuil": 3
+}, {
+"avantage": "Une bande de bandits",
+"nom": "Chef de bande",
+"seuil": 10
+}, {
+"avantage": "Un repaire et ses hommes",
+"nom": "Capitaine",
+"seuil": 25
+}, {
+"avantage": "Tous les bandits de la région",
+"nom": "Roi des brigands",
+"seuil": 50
+}],
+"recrutables": "Bandits, archers bandits, brutes",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "guerre"
+}, {
+"faction": "clans_nains",
+"relation": "guerre"
+}, {
+"faction": "royaume_elfique",
+"relation": "hostilite"
+}, {
+"faction": "communes_halfelines",
+"relation": "hostilite"
+}, {
+"faction": "horde_orque",
+"relation": "paix"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "paix"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "guerre"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "mefiance"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "mefiance"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "hostilite"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "guerre"
+}, {
+"faction": "cercle_druidique",
+"relation": "hostilite"
+}, {
+"faction": "academie_des_mages",
+"relation": "hostilite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "hostilite"
+}],
+"remise_max_pct": 0,
+"reputation_depart": 0,
+"services": "Pillage, embuscades, recel",
+"taille": 600,
+"type": "tribu",
+"version": "v1",
+"villes_depart": 0
+}

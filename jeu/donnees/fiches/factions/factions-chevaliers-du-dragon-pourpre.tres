@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1u7kr"]
+
+[resource]
+script = ExtResource("1_1u7kr")
+identifiant = &"factions-chevaliers-du-dragon-pourpre"
+categorie = &"factions"
+nom = "Chevaliers du Dragon pourpre"
+sous_categorie = "Factions nommées de D&D (à renommer)"
+licence = "wotc"
+tri = "v1"
+catalogue = {
+"Alternative proposée": "Chevaliers pourpres",
+"Concept": "Chevaliers d'un royaume humain",
+"Dans notre jeu": "Royaume des Hommes",
+"Univers": "Royaumes oubliés"
+}

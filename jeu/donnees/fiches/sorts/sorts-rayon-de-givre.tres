@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xdw1x"]
+
+[resource]
+script = ExtResource("1_xdw1x")
+identifiant = &"sorts-rayon-de-givre"
+categorie = &"sorts"
+nom = "Rayon de givre"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Évocation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "ensorceleur, magicien",
+"concentration": false,
+"cout_energie": 0,
+"degats_type": "froid",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 1
+},
+"description": "Rayon glacé : −2 cases de déplacement jusqu'à ton prochain tour. Les dés augmentent aux niveaux 5, 11 et 17 du lanceur. Tour de magie : gratuit, à volonté.",
+"duree": 0,
+"ecole": "evocation",
+"etat_inflige": "etats-ralenti",
+"id": "rayon_de_givre",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Rayon de givre",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "attaque",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

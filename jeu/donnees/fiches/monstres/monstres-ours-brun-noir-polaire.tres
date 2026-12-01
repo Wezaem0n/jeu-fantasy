@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xkqr4"]
+
+[resource]
+script = ExtResource("1_xkqr4")
+identifiant = &"monstres-ours-brun-noir-polaire"
+categorie = &"monstres"
+nom = "Ours (brun, noir, polaire)"
+sous_categorie = "Bêtes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 12,
+"min": 5,
+"nom": "Morsure",
+"portee": 1,
+"type_degats": "perforant"
+}, {
+"max": 16,
+"min": 6,
+"nom": "Griffes",
+"portee": 1,
+"type_degats": "tranchant"
+}],
+"caracteristiques": {
+"charisme": 7,
+"constitution": 16,
+"dexterite": 10,
+"force": 19,
+"intelligence": 2,
+"sagesse": 13
+},
+"comportement": "territorial",
+"description": "Valeurs de l'ours brun. Ours noir : FP 1/2, CA 11, 19 PV (3d8+6), For 15, morsure 1d6+2, griffes 2d4+2. Ours polaire : FP 2, CA 12, 42 PV (5d10+15), For 20, morsure 1d8+5, griffes 2d6+5, nage 6 cases. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "1",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "ours",
+"licence": "srd",
+"lien": {
+"difficulte": 11,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": true,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 8,
+"nage": 6,
+"vol": 0
+},
+"nom": "Ours (brun, noir, polaire)",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 12,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 6,
+"ca": 11,
+"des_de_vie": "4d10+12",
+"energie_max": 0,
+"initiative": 0,
+"pv_max": 34
+},
+"taille": 2,
+"tirage": "plus_moins_2",
+"type_creature": "bete",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 200
+}

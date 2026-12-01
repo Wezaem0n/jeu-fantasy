@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_plfvo"]
+
+[resource]
+script = ExtResource("1_plfvo")
+identifiant = &"sorts-peau-d-ecorce"
+categorie = &"sorts"
+nom = "Peau d'écorce"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "druide, rôdeur",
+"concentration": false,
+"cout_energie": 3,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "CA au moins 17. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "peau_d_ecorce",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Peau d'écorce",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

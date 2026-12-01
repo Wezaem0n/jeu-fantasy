@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_jvk6m"]
+
+[resource]
+script = ExtResource("1_jvk6m")
+identifiant = &"factions-les-abysses"
+categorie = &"factions"
+nom = "Les Abysses"
+sous_categorie = "Puissances monstrueuses et planaires"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Démons sans fin et sans loi, qui ne cherchent que la destruction.",
+"Inspiré de (D&D)": "Abysses de D&D, en guerre éternelle contre les Enfers",
+"Membres": "Démons, quasits"
+}

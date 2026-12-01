@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_jhoqj"]
+
+[resource]
+script = ExtResource("1_jhoqj")
+identifiant = &"sorts-amitie-avec-les-animaux"
+categorie = &"sorts"
+nom = "Amitié avec les animaux"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, druide, rôdeur",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Charme une bête (Int 3 ou moins). Durée D&D : 24 heures ou plus (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "enchantement",
+"etat_inflige": "etats-charme",
+"id": "amitie_avec_les_animaux",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Amitié avec les animaux",
+"par_niveau_sup": 0,
+"portee": 6,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

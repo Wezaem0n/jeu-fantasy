@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_6ls44"]
+
+[resource]
+script = ExtResource("1_6ls44")
+identifiant = &"evenements-traite-de-paix"
+categorie = &"evenements"
+nom = "Traité de paix"
+sous_categorie = "Diplomatie et pouvoir"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les routes rouvrent et les prix redescendent.",
+"Ce qu'il est": "Après une guerre longue, les deux camps épuisés signent la paix.",
+"Inspiré de": "Relations entre factions (catalogue)",
+"Où": "tous les biomes habités",
+"Quand": "À partir du mois 6",
+"Qui": "deux factions en guerre",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "tous les biomes habités",
+"chance_pct": 50,
+"comment_eviter": "Assassiner l'ambassadeur (le traité échoue et la guerre reprend).",
+"condition": "Deux factions en guerre depuis 12 mois ou plus, et ayant perdu chacune au moins 20 % de leurs combattants.",
+"declencheur": "condition",
+"description": "Après une guerre longue, les deux camps épuisés signent la paix.",
+"duree_mois": 1,
+"effets_carte": "Les routes rouvrent et les prix redescendent.",
+"equite_1v1": "neutre",
+"especes": "",
+"evitable": true,
+"facteurs": "Diplomatie la plus haute des deux factions.",
+"factions": "deux factions en guerre",
+"factions_changees": "Relation : guerre → paix",
+"famille": "diplomatie",
+"id": "traite_de_paix",
+"inspire_de": "Relations entre factions (catalogue)",
+"intervalle_mois": 12,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 3,
+"modif_population_pct": 0,
+"modif_prix_pct": -15,
+"mois_max": 0,
+"mois_min": 6,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Traité de paix",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Escorter l'ambassadeur jusqu'à la ville ennemie",
+"rarete": "peu_commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "quete",
+"structure_creee": "",
+"version": "v1"
+}

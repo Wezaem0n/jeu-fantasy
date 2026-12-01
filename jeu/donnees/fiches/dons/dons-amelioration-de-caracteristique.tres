@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ekpf7"]
+
+[resource]
+script = ExtResource("1_ekpf7")
+identifiant = &"dons-amelioration-de-caracteristique"
+categorie = &"dons"
+nom = "Amélioration de caractéristique"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "+2 répartis sur les stats",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"degats": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"pv_par_niveau": 0,
+"sagesse": 0
+},
+"categorie": "general",
+"competences": 0,
+"description": "+2 à une caractéristique ou +1 à deux (20 maximum). Valeurs D&D 2024 (SRD 5.2).",
+"effet": "+2 à une caractéristique ou +1 à deux (20 maximum).",
+"id": "amelioration_de_caracteristique",
+"licence": "srd",
+"niveau_min": 4,
+"nom": "Amélioration de caractéristique",
+"prerequis": "",
+"version": "v1"
+}

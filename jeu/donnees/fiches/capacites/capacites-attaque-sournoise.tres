@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_2hd8q"]
+
+[resource]
+script = ExtResource("1_2hd8q")
+identifiant = &"capacites-attaque-sournoise"
+categorie = &"capacites"
+nom = "Attaque sournoise"
+sous_categorie = "Roublard"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Roublard"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 4,
+"bonus_deplacement": 0,
+"classe": "roublard",
+"cout_energie": 0,
+"description": "+1d6 dégâts une fois par tour avec avantage ou un allié à côté de la cible (+1d6 tous les 2 niveaux, 10d6 au 19).",
+"duree": 0,
+"effet": "+1d6 dégâts une fois par tour avec avantage ou un allié à côté de la cible (+1d6 tous les 2 niveaux, 10d6 au 19).",
+"id": "attaque_sournoise",
+"licence": "srd",
+"niveau_obtention": 1,
+"nom": "Attaque sournoise",
+"pv_soignes": 0,
+"recharge": "par_combat",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 1,
+"version": "v1"
+}

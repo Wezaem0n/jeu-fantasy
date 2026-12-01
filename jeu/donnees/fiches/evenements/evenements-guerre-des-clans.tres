@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4x7tw"]
+
+[resource]
+script = ExtResource("1_4x7tw")
+identifiant = &"evenements-guerre-des-clans"
+categorie = &"evenements"
+nom = "Guerre des clans"
+sous_categorie = "Guerres et conflits"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les camps vaincus disparaissent, leurs survivants rejoignent le vainqueur. Les monstres de la zone sont moins nombreux pendant la guerre.",
+"Ce qu'il est": "Des tribus orques ou gobelines de la même zone se battent entre elles : le clan vainqueur absorbe les autres.",
+"Inspiré de": "Tribus orques et gobelinoïdes de D&D",
+"Où": "collines, montagnes, forêt tempérée",
+"Quand": "À partir du mois 2, au plus tard au mois 24 (2 mois de préparation)",
+"Qui": "Horde orque, Légions gobelinoïdes",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "factions",
+"biomes": "collines, montagnes, forêt tempérée",
+"chance_pct": 50,
+"comment_eviter": "",
+"condition": "Au moins 3 camps de la même faction dans une région.",
+"declencheur": "date_tiree",
+"description": "Des tribus orques ou gobelines de la même zone se battent entre elles : le clan vainqueur absorbe les autres.",
+"duree_mois": 2,
+"effets_carte": "Les camps vaincus disparaissent, leurs survivants rejoignent le vainqueur. Les monstres de la zone sont moins nombreux pendant la guerre.",
+"equite_1v1": "neutre",
+"especes": "orcs, gobelins, hobgobelins, gobelours",
+"evitable": false,
+"facteurs": "Combattants de chaque camp ±10 %.",
+"factions": "Horde orque, Légions gobelinoïdes",
+"factions_changees": "Si un clan réunit 3 camps ou plus, l'événement « Horde en marche » devient possible",
+"famille": "guerre",
+"id": "guerre_des_clans",
+"inspire_de": "Tribus orques et gobelinoïdes de D&D",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 2,
+"modif_population_pct": -25,
+"modif_prix_pct": 0,
+"mois_max": 24,
+"mois_min": 2,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Guerre des clans",
+"nombre_camps": 3,
+"preparation_mois": 2,
+"quete": "",
+"rarete": "peu_commun",
+"rayon": 10,
+"recurrent": false,
+"resolution": "calcul",
+"structure_creee": "",
+"version": "v1"
+}

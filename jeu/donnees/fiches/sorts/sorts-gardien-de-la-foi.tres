@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wrh2x"]
+
+[resource]
+script = ExtResource("1_wrh2x")
+identifiant = &"sorts-gardien-de-la-foi"
+categorie = &"sorts"
+nom = "Gardien de la foi"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "clerc",
+"concentration": false,
+"cout_energie": 6,
+"degats_type": "radiant",
+"des": {
+"bonus": 20,
+"faces": 0,
+"nombre": 0
+},
+"description": "Gardien spectral (60 dégâts au total). Durée D&D : 8 heures (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "gardien_de_la_foi",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 4,
+"nom": "Gardien de la foi",
+"par_niveau_sup": 0,
+"portee": 6,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 2
+}

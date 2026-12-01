@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_mcqj8"]
+
+[resource]
+script = ExtResource("1_mcqj8")
+identifiant = &"monstres-guenaude-verte"
+categorie = &"monstres"
+nom = "Guenaude verte"
+sous_categorie = "Fées"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 20,
+"min": 6,
+"nom": "Griffes",
+"portee": 1,
+"type_degats": "tranchant"
+}],
+"caracteristiques": {
+"charisme": 14,
+"constitution": 16,
+"dexterite": 12,
+"force": 18,
+"intelligence": 13,
+"sagesse": 14
+},
+"comportement": "embuscade",
+"description": "Sorcière des marais, imite les voix, devient invisible. Plus forte en cercle de trois. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "3",
+"groupe": {
+"max": 3,
+"min": 1
+},
+"id": "guenaude_verte",
+"licence": "srd",
+"lien": {
+"difficulte": 14,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 6,
+"nage": 0,
+"vol": 0
+},
+"nom": "Guenaude verte",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 6,
+"ca": 17,
+"des_de_vie": "11d8+33",
+"energie_max": 0,
+"initiative": 1,
+"pv_max": 82
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "fee",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 700
+}

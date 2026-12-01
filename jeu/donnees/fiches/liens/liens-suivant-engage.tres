@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_auuw4"]
+
+[resource]
+script = ExtResource("1_auuw4")
+identifiant = &"liens-suivant-engage"
+categorie = &"liens"
+nom = "Suivant engagé"
+sous_categorie = "Liens entre personnages"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Porteur, guide ou artisan payé à la journée, qui ne se bat pas.",
+"Inspiré de (D&D)": "Services du SRD : suivant non qualifié 2 pa par jour, qualifié 2 po par jour"
+}
+fiche = {
+"avantage": "",
+"cibles": "humanoide",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "ordres",
+"cout_or": 0,
+"description": "Porteur, guide ou artisan payé à la journée, qui ne se bat pas.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "2 po par jour s'il est qualifié, 2 pa s'il ne l'est pas (D&D). Il fuit le combat. Il part dès que tu ne le paies plus.",
+"entretien_or": 2,
+"famille": "lien_personnage",
+"id": "suivant_engage",
+"inspire_de": "Services du SRD : suivant non qualifié 2 pa par jour, qualifié 2 po par jour",
+"int_max_cible": 0,
+"licence": "srd",
+"loyaute_initiale": 30,
+"methode": "paiement",
+"modif_prix_pct": 0,
+"niveau_min": 1,
+"nom": "Suivant engagé",
+"nombre_max": 6,
+"rupture": "paiement_arrete",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

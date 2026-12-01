@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kh72o"]
+
+[resource]
+script = ExtResource("1_kh72o")
+identifiant = &"sorts-sphere-de-feu"
+categorie = &"sorts"
+nom = "Sphère de feu"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide, ensorceleur, magicien",
+"concentration": true,
+"cout_energie": 3,
+"degats_type": "feu",
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 2
+},
+"description": "Sphère de feu que l'on déplace. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "sphere_de_feu",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 2,
+"nom": "Sphère de feu",
+"par_niveau_sup": 1,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 1
+}

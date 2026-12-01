@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_86rst"]
+
+[resource]
+script = ExtResource("1_86rst")
+identifiant = &"capacites-style-de-combat"
+categorie = &"capacites"
+nom = "Style de combat"
+sous_categorie = "Guerrier"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Guerrier, Paladin, Rôdeur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "guerrier, paladin, rôdeur",
+"cout_energie": 0,
+"description": "Archerie +2 à distance, Défense +1 CA, Armes à deux mains (1-2 comptent 3), Duel +2 dégâts… Guerrier niveau 1, paladin et rôdeur niveau 2.",
+"duree": 0,
+"effet": "Archerie +2 à distance, Défense +1 CA, Armes à deux mains (1-2 comptent 3), Duel +2 dégâts… Guerrier niveau 1, paladin et rôdeur niveau 2.",
+"id": "style_de_combat",
+"licence": "srd",
+"niveau_obtention": 1,
+"nom": "Style de combat",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

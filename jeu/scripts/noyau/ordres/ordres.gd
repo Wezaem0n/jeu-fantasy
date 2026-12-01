@@ -1,0 +1,22 @@
+class_name Ordres
+extends RefCounted
+## La liste des ordres connus, pour relire un journal ou une sauvegarde.
+
+## Nom de l'ordre (Ordre.type()) -> sa classe. Ajoute ici chaque nouvel ordre.
+static func types() -> Dictionary:
+	return {
+		&"se_reposer": OrdreSeReposer,
+		&"finir_journee": OrdreFinirJournee,
+	}
+
+
+## Recrée un ordre à partir de ce qu'Ordre.vers_dict() a écrit, ou null s'il est inconnu.
+static func depuis_dict(donnees: Dictionary) -> Ordre:
+	var type := StringName(str(donnees.get("type", "")))
+	var connus := types()
+	if not connus.has(type):
+		push_error("Ordre inconnu : %s" % type)
+		return null
+	var ordre: Ordre = (connus[type] as GDScript).new()
+	ordre.charger_parametres(donnees.get("parametres", {}))
+	return ordre

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_5imm8"]
+
+[resource]
+script = ExtResource("1_5imm8")
+identifiant = &"evenements-secheresse"
+categorie = &"evenements"
+nom = "Sécheresse"
+sous_categorie = "Catastrophes et saisons"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Nourriture −30 % dans la région. Les gués deviennent praticables (rivières franchissables).",
+"Ce qu'il est": "Pas de pluie pendant des mois : les rivières baissent et les récoltes sèchent.",
+"Inspiré de": "Concept courant",
+"Où": "plaines, désert, collines",
+"Quand": "À partir du mois 2",
+"Qui": "Tout le monde dans la zone",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "tout_le_monde",
+"biomes": "plaines, désert, collines",
+"chance_pct": 50,
+"comment_eviter": "",
+"condition": "L'été.",
+"declencheur": "date_tiree",
+"description": "Pas de pluie pendant des mois : les rivières baissent et les récoltes sèchent.",
+"duree_mois": 3,
+"effets_carte": "Nourriture −30 % dans la région. Les gués deviennent praticables (rivières franchissables).",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": false,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "catastrophe",
+"id": "secheresse",
+"inspire_de": "Concept courant",
+"intervalle_mois": 24,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 2,
+"modif_population_pct": 0,
+"modif_prix_pct": 30,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Sécheresse",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Trouver une source (lieu magique) ou faire pleuvoir",
+"rarete": "peu_commun",
+"rayon": 15,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

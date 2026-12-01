@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_3o58n"]
+
+[resource]
+script = ExtResource("1_3o58n")
+identifiant = &"histoires-la-montee-du-necromancien"
+categorie = &"histoires"
+nom = "La montée du nécromancien"
+sous_categorie = "Monstres et invasions"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "{NECROMANCIEN} s'installe dans {CRYPTE} et lève les morts de {VILLAGE}. {EGLISE} prépare une croisade.",
+"Fins": "La source est détruite ; Le royaume des morts",
+"Rareté": "Peu commun (50 % des parties)",
+"Rôles": "NECROMANCIEN (pnj : nécromancien), CRYPTE (lieu : crypte), VILLAGE (village), EGLISE (faction : eglise)",
+"Étapes": "mois 0 : Nécromancien ; mois 3 : Village maudit ; mois 5 : Lune de sang ; mois 7 : Croisade"
+}
+fiche = {
+"chance_pct": 50,
+"description": "{NECROMANCIEN} s'installe dans {CRYPTE} et lève les morts de {VILLAGE}. {EGLISE} prépare une croisade.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "necromancien",
+"si_joueur": "Enquêter dans le cimetière.",
+"texte": "Des tombes sont ouvertes près de {VILLAGE}."
+}, {
+"delai_mois": 3,
+"evenement": "village_maudit",
+"si_joueur": "Protéger {VILLAGE}.",
+"texte": "{VILLAGE} dépérit : les morts rôdent la nuit."
+}, {
+"delai_mois": 5,
+"evenement": "lune_de_sang",
+"si_joueur": "Frapper avant la pleine lune.",
+"texte": "La lune rouge double l'armée de {NECROMANCIEN}."
+}, {
+"delai_mois": 7,
+"evenement": "croisade",
+"si_joueur": "Rejoindre la croisade.",
+"texte": "{EGLISE} attaque {CRYPTE}."
+}],
+"fins": [{
+"condition": "{NECROMANCIEN} meurt",
+"consequence": "Plus aucun mort-vivant ne sort de {CRYPTE}.",
+"fin": "La source est détruite"
+}, {
+"condition": "La croisade échoue",
+"consequence": "{VILLAGE} devient un repaire de morts-vivants.",
+"fin": "Le royaume des morts"
+}],
+"id": "la_montee_du_necromancien",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "La montée du nécromancien",
+"rarete": "peu_commun",
+"roles": [{
+"filtre": "nécromancien",
+"role": "NECROMANCIEN",
+"type": "pnj"
+}, {
+"filtre": "crypte",
+"role": "CRYPTE",
+"type": "lieu"
+}, {
+"filtre": "",
+"role": "VILLAGE",
+"type": "village"
+}, {
+"filtre": "eglise",
+"role": "EGLISE",
+"type": "faction"
+}],
+"seed_essai": 1,
+"theme": "invasion",
+"version": "v1"
+}

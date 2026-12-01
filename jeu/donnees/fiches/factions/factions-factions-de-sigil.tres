@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_p45h3"]
+
+[resource]
+script = ExtResource("1_p45h3")
+identifiant = &"factions-factions-de-sigil"
+categorie = &"factions"
+nom = "Factions de Sigil"
+sous_categorie = "Factions nommées de D&D (à renommer)"
+licence = "wotc"
+tri = "v1"
+catalogue = {
+"Alternative proposée": "Factions de la Cité des Portes",
+"Concept": "Philosophies rivales de la Cité des Portes",
+"Dans notre jeu": "—",
+"Univers": "Planescape"
+}

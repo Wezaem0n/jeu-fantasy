@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_2oth6"]
+
+[resource]
+script = ExtResource("1_2oth6")
+identifiant = &"sorts-levee-de-malediction"
+categorie = &"sorts"
+nom = "Levée de malédiction"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Abjuration"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "clerc, magicien, occultiste, paladin",
+"concentration": false,
+"cout_energie": 5,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Met fin aux malédictions. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "abjuration",
+"etat_inflige": "",
+"id": "levee_de_malediction",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Levée de malédiction",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

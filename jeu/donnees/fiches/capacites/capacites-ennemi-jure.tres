@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_g7vr3"]
+
+[resource]
+script = ExtResource("1_g7vr3")
+identifiant = &"capacites-ennemi-jure"
+categorie = &"capacites"
+nom = "Ennemi juré"
+sous_categorie = "Rôdeur"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Rôdeur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "rôdeur",
+"cout_energie": 0,
+"description": "Marque du chasseur gratuite (2 fois, plus aux niveaux supérieurs).",
+"duree": 600,
+"effet": "Marque du chasseur gratuite (2 fois, plus aux niveaux supérieurs).",
+"id": "ennemi_jure",
+"licence": "srd",
+"niveau_obtention": 1,
+"nom": "Ennemi juré",
+"pv_soignes": 0,
+"recharge": "repos_long",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 2,
+"version": "v1"
+}

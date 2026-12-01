@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_i0uye"]
+
+[resource]
+script = ExtResource("1_i0uye")
+identifiant = &"evenements-alliance-entre-deux-villes"
+categorie = &"evenements"
+nom = "Alliance entre deux villes"
+sous_categorie = "Diplomatie et pouvoir"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Une route commerciale relie les deux villes. Une attaque contre l'une fait venir l'armée de l'autre.",
+"Ce qu'il est": "Deux villes amies signent une alliance : elles se défendent l'une l'autre et commercent davantage.",
+"Inspiré de": "Relations entre factions (catalogue)",
+"Où": "tous les biomes habités",
+"Quand": "À partir du mois 2",
+"Qui": "deux factions en paix ou alliées",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "tous les biomes habités",
+"chance_pct": 80,
+"comment_eviter": "Semer la méfiance (rumeurs, vol d'un traité).",
+"condition": "Deux villes de factions en paix, avec une diplomatie de 5 ou plus.",
+"declencheur": "date_et_condition",
+"description": "Deux villes amies signent une alliance : elles se défendent l'une l'autre et commercent davantage.",
+"duree_mois": 0,
+"effets_carte": "Une route commerciale relie les deux villes. Une attaque contre l'une fait venir l'armée de l'autre.",
+"equite_1v1": "neutre",
+"especes": "",
+"evitable": true,
+"facteurs": "Diplomatie des deux factions.",
+"factions": "deux factions en paix ou alliées",
+"factions_changees": "Relation des deux villes : alliance",
+"famille": "diplomatie",
+"id": "alliance_villes",
+"inspire_de": "Relations entre factions (catalogue)",
+"intervalle_mois": 12,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 4,
+"modif_population_pct": 0,
+"modif_prix_pct": -10,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Alliance entre deux villes",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "",
+"rarete": "commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

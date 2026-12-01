@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_3q30b"]
+
+[resource]
+script = ExtResource("1_3q30b")
+identifiant = &"factions-guilde-des-voleurs"
+categorie = &"factions"
+nom = "Guilde des voleurs"
+sous_categorie = "Guildes et compagnies"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "—",
+"Concept": "Organisation secrète de voleurs, receleurs et espions des villes.",
+"Ennemis (guerre)": "—",
+"Inspiré de (D&D)": "Guilde des voleurs du Guide du maître ; Guilde de Xanathar (nom WotC)",
+"Membres": "Toutes espèces, roublards"
+}
+fiche = {
+"agressivite": 3,
+"alignement": "neutre_mauvais",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "villes (égouts et bas quartiers)",
+"chef": "Le maître de la guilde, que personne ne connaît",
+"classes": "Roublard, barde",
+"description": "Organisation secrète de voleurs, receleurs et espions des villes.",
+"diplomatie": 5,
+"especes": "Toutes espèces",
+"expansion": 3,
+"gain_mission": 1,
+"id": "guilde_des_voleurs",
+"ideaux": "Profit, silence, loyauté envers la guilde.",
+"inspire_de": "Guilde des voleurs du Guide du maître ; Guilde de Xanathar (nom WotC)",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Rats et corbeaux espions (provisoire)",
+"nom": "Guilde des voleurs",
+"objectifs": "Voler, revendre, espionner et tenir les bas quartiers.",
+"perte_trahison": 10,
+"puissance": 4,
+"rangs": [{
+"avantage": "Revente du butin volé",
+"nom": "Mouchard",
+"seuil": 1
+}, {
+"avantage": "Planques en ville, −5 % au marché noir",
+"nom": "Tire-laine",
+"seuil": 3
+}, {
+"avantage": "Faux papiers, poisons, −10 %",
+"nom": "Monte-en-l'air",
+"seuil": 10
+}, {
+"avantage": "Une bande de voleurs, espionnage d'une ville",
+"nom": "Lieutenant",
+"seuil": 25
+}, {
+"avantage": "Toute la pègre de la ville, −15 %",
+"nom": "Maître de la guilde",
+"seuil": 50
+}],
+"recrutables": "Voleurs, espions, assassins de bas étage",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "hostilite"
+}, {
+"faction": "clans_nains",
+"relation": "hostilite"
+}, {
+"faction": "royaume_elfique",
+"relation": "mefiance"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "mefiance"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "mefiance"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "hostilite"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "hostilite"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "mefiance"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "mefiance"
+}],
+"remise_max_pct": 15,
+"reputation_depart": 0,
+"services": "Recel, faux papiers, espionnage, poisons, contrebande",
+"taille": 800,
+"type": "societe_secrete",
+"version": "v1",
+"villes_depart": 0
+}

@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_5f6u2"]
+
+[resource]
+script = ExtResource("1_5f6u2")
+identifiant = &"armes-epee-longue"
+categorie = &"armes"
+nom = "Épée longue"
+sous_categorie = "De guerre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre",
+"Dégâts": "Tranchant",
+"Portée": "Corps à corps"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 10
+},
+"degats_max": 8,
+"degats_type": "tranchant",
+"description": "Lame droite à double tranchant, l'arme du chevalier. Maîtrise D&D 5.2 : Sape (désavantage à sa prochaine attaque).",
+"famille": "epee",
+"id": "epee_longue",
+"licence": "srd",
+"mains": "polyvalente",
+"maitrise_arme": "affaiblissement",
+"materiau": "acier",
+"nom": "Épée longue",
+"poids": 1.5,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 15,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

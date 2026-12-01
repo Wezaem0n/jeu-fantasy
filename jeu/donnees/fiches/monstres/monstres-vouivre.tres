@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_escmd"]
+
+[resource]
+script = ExtResource("1_escmd")
+identifiant = &"monstres-vouivre"
+categorie = &"monstres"
+nom = "Vouivre"
+sous_categorie = "Dragons"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 16,
+"min": 6,
+"nom": "Morsure",
+"portee": 2,
+"type_degats": "perforant"
+}, {
+"max": 58,
+"min": 9,
+"nom": "Dard",
+"portee": 2,
+"type_degats": "poison"
+}],
+"caracteristiques": {
+"charisme": 6,
+"constitution": 16,
+"dexterite": 10,
+"force": 19,
+"intelligence": 5,
+"sagesse": 12
+},
+"comportement": "agressif",
+"description": "Dragon à deux pattes. Dard : 2d6+4 perforant + 7d6 poison (Con DD 15, moitié si réussi), fusionnés ici. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "6",
+"groupe": {
+"max": 2,
+"min": 1
+},
+"id": "vouivre",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 4,
+"nage": 0,
+"vol": 16
+},
+"nom": "Vouivre",
+"rang": "elite",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 7,
+"ca": 13,
+"des_de_vie": "13d10+39",
+"energie_max": 0,
+"initiative": 0,
+"pv_max": 110
+},
+"taille": 2,
+"tirage": "plus_moins_2",
+"type_creature": "dragon",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 2300
+}

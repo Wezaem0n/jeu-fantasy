@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_re1hp"]
+
+[resource]
+script = ExtResource("1_re1hp")
+identifiant = &"equipement-emplacements-d-equipement"
+categorie = &"equipement"
+nom = "Emplacements d'équipement"
+sous_categorie = "Équipement"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Statut": "[Générique]",
+"Éléments": "Casque, Cape, Gants, Bottes, Ceinture, Bracelets"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "armure",
+"charges": 0,
+"competence": "",
+"description": "Emplacements génériques pour objets portés : Casque (tête), Cape, Gants (mains), Bottes (pieds), Ceinture, Bracelets (poignets). Les versions ordinaires ne donnent aucun bonus : seules les versions magiques en donnent. Provisoire : D&D ne chiffre pas cette valeur.",
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "tete",
+"enchantement": 0,
+"id": "emplacements_d_equipement",
+"licence": "generique",
+"materiau": "",
+"nom": "Casque",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 1,
+"prerequis": "",
+"prix": 5,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

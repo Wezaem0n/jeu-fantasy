@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_g7myv"]
+
+[resource]
+script = ExtResource("1_g7myv")
+identifiant = &"batiments-guilde"
+categorie = &"batiments"
+nom = "Guilde"
+sous_categorie = "Niveau 4 · Bourg"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Artisanat",
+"Durée de construction": "60 jours (÷ 7 en 1 contre 1)",
+"Effet": "Artisans qualifiés, objets de qualité supérieure.",
+"Entretien par jour": "5 po",
+"Il faut": "Forge",
+"Niveau de ville": "Niveau 4 · Bourg",
+"Origine des chiffres": "D&D (Guide du maître)",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "5 000 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

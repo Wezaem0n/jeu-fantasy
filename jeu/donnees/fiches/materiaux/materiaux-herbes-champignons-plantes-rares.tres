@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_vknd7"]
+
+[resource]
+script = ExtResource("1_vknd7")
+identifiant = &"materiaux-herbes-champignons-plantes-rares"
+categorie = &"materiaux"
+nom = "Herbes, champignons, plantes rares"
+sous_categorie = "Végétal"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Potions, poisons, remèdes",
+"Famille": "Végétal",
+"Statut": "[Générique]"
+}
+fiche = {
+"description": "Potions, poisons, remèdes. Kit d'herboriste : potion de soins. Valeurs chiffrées provisoires : D&D décrit l'effet sans pourcentage.",
+"effets": [],
+"famille": "vegetal",
+"id": "herbes_medicinales",
+"licence": "generique",
+"modif_armure_pct": 0,
+"modif_degats_pct": 0,
+"modif_durabilite_pct": 0,
+"multiplicateur_poids": 0.1,
+"multiplicateur_prix": 1,
+"nom": "Herbes médicinales",
+"recolte": {
+"batiment": "jardin d'herboriste",
+"environnements": "forêts, marais, souterrains"
+},
+"version": "v1"
+}

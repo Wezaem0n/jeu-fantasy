@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_uj7xe"]
+
+[resource]
+script = ExtResource("1_uj7xe")
+identifiant = &"sorts-animation-des-morts"
+categorie = &"sorts"
+nom = "Animation des morts"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Nécromancie"
+}
+fiche = {
+"cible": "zone",
+"classes": "clerc, magicien",
+"concentration": false,
+"cout_energie": 5,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Crée un squelette ou un zombie (+2 par niveau au-dessus). Durée D&D : 24 heures ou plus (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "necromancie",
+"etat_inflige": "",
+"id": "animation_des_morts",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Animation des morts",
+"par_niveau_sup": 0,
+"portee": 2,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

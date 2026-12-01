@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_50a3f"]
+
+[resource]
+script = ExtResource("1_50a3f")
+identifiant = &"sorts-glyphe-de-garde"
+categorie = &"sorts"
+nom = "Glyphe de garde"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Abjuration"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, clerc, magicien",
+"concentration": false,
+"cout_energie": 5,
+"degats_type": "feu",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 5
+},
+"description": "Piège magique (explosion ou sort enfermé). Durée D&D : jusqu'à dissipation (ou plusieurs jours) (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "abjuration",
+"etat_inflige": "",
+"id": "glyphe_de_garde",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 3,
+"nom": "Glyphe de garde",
+"par_niveau_sup": 1,
+"portee": 1,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 0
+}

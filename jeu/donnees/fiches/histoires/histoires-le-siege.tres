@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_106v8"]
+
+[resource]
+script = ExtResource("1_106v8")
+identifiant = &"histoires-le-siege"
+categorie = &"histoires"
+nom = "Le siège"
+sous_categorie = "Guerres et pouvoir"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "{ASSAILLANT} encercle {VILLE}. Dans la ville, {CAPITAINE} pense à se rendre.",
+"Fins": "Le siège est levé ; {VILLE} se rend",
+"Rareté": "Peu commun (50 % des parties)",
+"Rôles": "ASSAILLANT (faction), VILLE (ville), CAPITAINE (pnj : capitaine)",
+"Étapes": "mois 0 : Raid de pillards ; mois 2 : Siège d'une ville ; mois 4 : Famine ; mois 5 : Usurpateur"
+}
+fiche = {
+"chance_pct": 50,
+"description": "{ASSAILLANT} encercle {VILLE}. Dans la ville, {CAPITAINE} pense à se rendre.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "raid_pillards",
+"si_joueur": "Les repousser.",
+"texte": "Les éclaireurs de {ASSAILLANT} pillent les fermes de {VILLE}."
+}, {
+"delai_mois": 2,
+"evenement": "siege_ville",
+"si_joueur": "Faire entrer un convoi de vivres.",
+"texte": "{ASSAILLANT} encercle {VILLE} et coupe les routes."
+}, {
+"delai_mois": 4,
+"evenement": "famine",
+"si_joueur": "Livrer du grain.",
+"texte": "Les greniers de {VILLE} se vident."
+}, {
+"delai_mois": 5,
+"evenement": "usurpateur",
+"si_joueur": "Révéler le complot.",
+"texte": "{CAPITAINE} veut ouvrir les portes à l'ennemi."
+}],
+"fins": [{
+"condition": "Le joueur brise le siège ou {VILLE} tient",
+"consequence": "{VILLE} devient alliée du joueur.",
+"fin": "Le siège est levé"
+}, {
+"condition": "{CAPITAINE} ouvre les portes",
+"consequence": "{VILLE} passe à {ASSAILLANT}.",
+"fin": "{VILLE} se rend"
+}],
+"id": "le_siege",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "Le siège",
+"rarete": "peu_commun",
+"roles": [{
+"filtre": "",
+"role": "ASSAILLANT",
+"type": "faction"
+}, {
+"filtre": "",
+"role": "VILLE",
+"type": "ville"
+}, {
+"filtre": "capitaine",
+"role": "CAPITAINE",
+"type": "pnj"
+}],
+"seed_essai": 1,
+"theme": "guerre",
+"version": "v1"
+}

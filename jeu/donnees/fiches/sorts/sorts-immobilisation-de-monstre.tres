@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_eus5y"]
+
+[resource]
+script = ExtResource("1_eus5y")
+identifiant = &"sorts-immobilisation-de-monstre"
+categorie = &"sorts"
+nom = "Immobilisation de monstre"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, ensorceleur, magicien, occultiste",
+"concentration": true,
+"cout_energie": 7,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Paralyse une créature. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "enchantement",
+"etat_inflige": "etats-paralyse",
+"id": "immobilisation_de_monstre",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Immobilisation de monstre",
+"par_niveau_sup": 1,
+"portee": 18,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

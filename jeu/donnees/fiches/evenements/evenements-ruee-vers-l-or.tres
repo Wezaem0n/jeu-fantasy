@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_lg4c7"]
+
+[resource]
+script = ExtResource("1_lg4c7")
+identifiant = &"evenements-ruee-vers-l-or"
+categorie = &"evenements"
+nom = "Ruée vers l'or"
+sous_categorie = "Économie et commerce"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Une mine d'or et un village de mineurs apparaissent. Les bandits arrivent ensuite.",
+"Ce qu'il est": "On découvre un filon d'or : un village de mineurs naît en quelques semaines.",
+"Inspiré de": "Concept courant",
+"Où": "collines, montagnes, rivières",
+"Quand": "À partir du mois 3",
+"Qui": "humains, nains, gnomes",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "collines, montagnes, rivières",
+"chance_pct": 50,
+"comment_eviter": "",
+"condition": "Une case de collines ou de montagnes sans structure.",
+"declencheur": "date_tiree",
+"description": "On découvre un filon d'or : un village de mineurs naît en quelques semaines.",
+"duree_mois": 0,
+"effets_carte": "Une mine d'or et un village de mineurs apparaissent. Les bandits arrivent ensuite.",
+"equite_1v1": "symetrique",
+"especes": "humains, nains, gnomes",
+"evitable": false,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "economie",
+"id": "ruee_vers_l_or",
+"inspire_de": "Concept courant",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "case_sauvage",
+"max_par_partie": 1,
+"modif_population_pct": 0,
+"modif_prix_pct": -10,
+"mois_max": 0,
+"mois_min": 3,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Ruée vers l'or",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Protéger la mine des bandits",
+"rarete": "peu_commun",
+"rayon": 0,
+"recurrent": false,
+"resolution": "automatique",
+"structure_creee": "Ferme, moulin, scierie, mine, carrière",
+"version": "v1"
+}

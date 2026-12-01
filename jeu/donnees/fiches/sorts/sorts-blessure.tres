@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_v7qbw"]
+
+[resource]
+script = ExtResource("1_v7qbw")
+identifiant = &"sorts-blessure"
+categorie = &"sorts"
+nom = "Blessure"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Nécromancie"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "clerc",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "necrotique",
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 2
+},
+"description": "Énergie nécrotique au contact. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "necromancie",
+"etat_inflige": "",
+"id": "blessure",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 1,
+"nom": "Blessure",
+"par_niveau_sup": 1,
+"portee": 1,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "constitution",
+"version": "v1",
+"zone": 0
+}

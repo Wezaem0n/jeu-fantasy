@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_m50rr"]
+
+[resource]
+script = ExtResource("1_m50rr")
+identifiant = &"histoires-le-prophete"
+categorie = &"histoires"
+nom = "Le prophète"
+sous_categorie = "Peuples et aventuriers"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "{PROPHETE} prêche dans {VILLAGE}. Ses fidèles grandissent, et {EGLISE} s'inquiète.",
+"Fins": "Vrai prophète ; Faux prophète",
+"Rareté": "Peu commun (50 % des parties)",
+"Rôles": "PROPHETE (pnj : prophète), VILLAGE (village), EGLISE (faction : eglise), CULTE (faction : culte)",
+"Étapes": "mois 0 : Prophète ; mois 3 : Sécession d'un village ; mois 6 : Croisade"
+}
+fiche = {
+"chance_pct": 50,
+"description": "{PROPHETE} prêche dans {VILLAGE}. Ses fidèles grandissent, et {EGLISE} s'inquiète.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "prophete",
+"si_joueur": "L'écouter.",
+"texte": "{PROPHETE} attire les foules à {VILLAGE}."
+}, {
+"delai_mois": 3,
+"evenement": "secession_village",
+"si_joueur": "Découvrir si {PROPHETE} sert {CULTE}.",
+"texte": "{VILLAGE} quitte sa faction pour suivre {PROPHETE}."
+}, {
+"delai_mois": 6,
+"evenement": "croisade",
+"si_joueur": "Protéger les fidèles ou aider la croisade.",
+"texte": "{EGLISE} marche sur {VILLAGE}."
+}],
+"fins": [{
+"condition": "{PROPHETE} est sincère",
+"consequence": "Une nouvelle petite religion naît, amicale envers le joueur.",
+"fin": "Vrai prophète"
+}, {
+"condition": "{PROPHETE} sert {CULTE}",
+"consequence": "{CULTE} gagne un village et 1 de puissance.",
+"fin": "Faux prophète"
+}],
+"id": "le_prophete",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "Le prophète",
+"rarete": "peu_commun",
+"roles": [{
+"filtre": "prophète",
+"role": "PROPHETE",
+"type": "pnj"
+}, {
+"filtre": "",
+"role": "VILLAGE",
+"type": "village"
+}, {
+"filtre": "eglise",
+"role": "EGLISE",
+"type": "faction"
+}, {
+"filtre": "culte",
+"role": "CULTE",
+"type": "faction"
+}],
+"seed_essai": 1,
+"theme": "intrigue",
+"version": "v1"
+}

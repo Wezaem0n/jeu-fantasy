@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_txnve"]
+
+[resource]
+script = ExtResource("1_txnve")
+identifiant = &"evenements-guerre-entre-deux-villes"
+categorie = &"evenements"
+nom = "Guerre entre deux villes"
+sous_categorie = "Guerres et conflits"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "La ville perdante est pillée (−30 % d'habitants, bâtiments détruits) ou passe à la faction gagnante. Des ruines peuvent apparaître.",
+"Ce qu'il est": "Deux villes de factions hostiles se préparent pendant des mois, puis se font la guerre au mois tiré par la seed.",
+"Inspiré de": "Règle du monde vivant (Alexandre)",
+"Où": "tous les biomes habités",
+"Quand": "À partir du mois 3, au plus tard au mois 36 (6 mois de préparation)",
+"Qui": "deux factions en guerre ou hostiles",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "tous les biomes habités",
+"chance_pct": 80,
+"comment_eviter": "Une mission diplomatique (Persuasion DD 15 auprès des deux chefs), un mariage, ou affaiblir un camp avant la date.",
+"condition": "Deux villes PNJ à moins de 12 cases l'une de l'autre, de factions en guerre ou hostiles. Le mois de la guerre est tiré au début de la partie.",
+"declencheur": "date_et_condition",
+"description": "Deux villes de factions hostiles se préparent pendant des mois, puis se font la guerre au mois tiré par la seed.",
+"duree_mois": 2,
+"effets_carte": "La ville perdante est pillée (−30 % d'habitants, bâtiments détruits) ou passe à la faction gagnante. Des ruines peuvent apparaître.",
+"equite_1v1": "neutre",
+"especes": "celles des deux villes",
+"evitable": true,
+"facteurs": "Puissance de chaque camp = combattants × (1 + défense ÷ 10), ±10 % tiré par la seed. Le plus fort gagne.",
+"factions": "deux factions en guerre ou hostiles",
+"factions_changees": "Le gagnant gagne une ville, le perdant peut devenir vassal",
+"famille": "guerre",
+"id": "guerre_entre_villes",
+"inspire_de": "Règle du monde vivant (Alexandre)",
+"intervalle_mois": 12,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 4,
+"modif_population_pct": -30,
+"modif_prix_pct": 20,
+"mois_max": 36,
+"mois_min": 3,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Guerre entre deux villes",
+"nombre_camps": 2,
+"preparation_mois": 6,
+"quete": "Aider un camp, livrer des armes, ou négocier la paix",
+"rarete": "commun",
+"rayon": 6,
+"recurrent": true,
+"resolution": "plan_si_joueur",
+"structure_creee": "",
+"version": "v1"
+}

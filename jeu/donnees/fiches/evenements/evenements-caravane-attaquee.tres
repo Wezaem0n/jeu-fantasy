@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_f7qbv"]
+
+[resource]
+script = ExtResource("1_f7qbv")
+identifiant = &"evenements-caravane-attaquee"
+categorie = &"evenements"
+nom = "Caravane attaquée"
+sous_categorie = "Économie et commerce"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Pénurie de la marchandise dans la ville d'arrivée.",
+"Ce qu'il est": "Une caravane de marchands est attaquée sur la route. Sa cargaison est perdue ou volée.",
+"Inspiré de": "Concept courant",
+"Où": "routes",
+"Quand": "À partir du mois 1",
+"Qui": "Bandits et brigands, Guilde des voleurs",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "routes",
+"chance_pct": 80,
+"comment_eviter": "Escorter la caravane ou nettoyer le camp.",
+"condition": "Une route commerciale passe à moins de 6 cases d'un camp de bandits ou de monstres.",
+"declencheur": "condition",
+"description": "Une caravane de marchands est attaquée sur la route. Sa cargaison est perdue ou volée.",
+"duree_mois": 0,
+"effets_carte": "Pénurie de la marchandise dans la ville d'arrivée.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "Gardes de la caravane contre attaquants.",
+"factions": "Bandits et brigands, Guilde des voleurs",
+"factions_changees": "",
+"famille": "economie",
+"id": "caravane_attaquee",
+"inspire_de": "Concept courant",
+"intervalle_mois": 3,
+"licence": "generique",
+"lieu": "route",
+"max_par_partie": 8,
+"modif_population_pct": 0,
+"modif_prix_pct": 25,
+"mois_max": 0,
+"mois_min": 1,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Caravane attaquée",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Retrouver la cargaison",
+"rarete": "commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "plan_si_joueur",
+"structure_creee": "",
+"version": "v1"
+}

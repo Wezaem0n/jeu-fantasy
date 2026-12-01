@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_0u1ji"]
+
+[resource]
+script = ExtResource("1_0u1ji")
+identifiant = &"monstres-brindilles-malfaisantes-blights"
+categorie = &"monstres"
+nom = "Brindilles malfaisantes (blights)"
+sous_categorie = "Plantes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Statut": "[Générique]"
+}
+fiche = {
+"attaques": [{
+"max": 5,
+"min": 2,
+"nom": "Griffes",
+"portee": 1,
+"type_degats": "perforant"
+}],
+"caracteristiques": {
+"charisme": 3,
+"constitution": 12,
+"dexterite": 13,
+"force": 6,
+"intelligence": 4,
+"sagesse": 8
+},
+"comportement": "embuscade",
+"description": "Valeurs de la brindille malfaisante (hors SRD). Épineux : FP 1/4, 11 PV, aiguilles 2d6. Liane : FP 1/2, 26 PV, constriction 2d6+2. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "1/8",
+"groupe": {
+"max": 10,
+"min": 3
+},
+"id": "brindilles_malfaisantes",
+"licence": "generique",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 4,
+"nage": 0,
+"vol": 0
+},
+"nom": "Brindilles malfaisantes (blights)",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": -100,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 3,
+"ca": 13,
+"des_de_vie": "1d6+1",
+"energie_max": 0,
+"initiative": 1,
+"pv_max": 4
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "plante",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 25
+}

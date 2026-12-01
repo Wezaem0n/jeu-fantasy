@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_j4ud5"]
+
+[resource]
+script = ExtResource("1_j4ud5")
+identifiant = &"monstres-gargouille"
+categorie = &"monstres"
+nom = "Gargouille"
+sous_categorie = "Élémentaires"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 8,
+"min": 3,
+"nom": "Morsure",
+"portee": 1,
+"type_degats": "perforant"
+}, {
+"max": 8,
+"min": 3,
+"nom": "Griffes",
+"portee": 1,
+"type_degats": "tranchant"
+}],
+"caracteristiques": {
+"charisme": 7,
+"constitution": 16,
+"dexterite": 11,
+"force": 15,
+"intelligence": 6,
+"sagesse": 11
+},
+"comportement": "embuscade",
+"description": "Statue de pierre vivante, immobile pour tromper ses proies. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "2",
+"groupe": {
+"max": 4,
+"min": 1
+},
+"id": "gargouille",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 6,
+"nage": 0,
+"vol": 12
+},
+"nom": "Gargouille",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 50,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 50,
+"poison": 100,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 50
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 4,
+"ca": 15,
+"des_de_vie": "7d8+21",
+"energie_max": 0,
+"initiative": 0,
+"pv_max": 52
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "elementaire",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 450
+}

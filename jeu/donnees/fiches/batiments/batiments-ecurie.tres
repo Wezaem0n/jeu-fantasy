@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_45goh"]
+
+[resource]
+script = ExtResource("1_45goh")
+identifiant = &"batiments-ecurie"
+categorie = &"batiments"
+nom = "Écurie"
+sous_categorie = "Niveau 3 · Village"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Militaire",
+"Durée de construction": "20 jours (÷ 7 en 1 contre 1)",
+"Effet": "Montures et cavalerie.",
+"Entretien par jour": "1 po",
+"Il faut": "—",
+"Niveau de ville": "Niveau 3 · Village",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "500 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

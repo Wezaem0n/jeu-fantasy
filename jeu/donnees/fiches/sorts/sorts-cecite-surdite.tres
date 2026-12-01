@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_7ot7u"]
+
+[resource]
+script = ExtResource("1_7ot7u")
+identifiant = &"sorts-cecite-surdite"
+categorie = &"sorts"
+nom = "Cécité / Surdité"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Nécromancie"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, clerc, ensorceleur, magicien",
+"concentration": false,
+"cout_energie": 3,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Aveugle ou assourdit. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "necromancie",
+"etat_inflige": "etats-aveugle",
+"id": "cecite_surdite",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Cécité / Surdité",
+"par_niveau_sup": 0,
+"portee": 24,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "constitution",
+"version": "v1",
+"zone": 0
+}

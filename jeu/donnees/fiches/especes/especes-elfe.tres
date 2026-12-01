@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_j6g81"]
+
+[resource]
+script = ExtResource("1_j6g81")
+identifiant = &"especes-elfe"
+categorie = &"especes"
+nom = "Elfe"
+sous_categorie = "Libres (SRD)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Variantes / lignées connues": "Haut-elfe, elfe des bois, drow (elfe noir)"
+}
+fiche = {
+"age_adulte": 100,
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 2,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"competences_depart": "Perception",
+"deplacement": 6,
+"description": "Peuple gracieux et presque immortel, lié à la magie et aux forêts.",
+"duree_vie": 750,
+"environnements": "Provisoire : forêts anciennes, Outreterre (drow)",
+"id": "elfe",
+"jouable": true,
+"langues": "Commun, elfique",
+"licence": "srd",
+"lignees": "haut-elfe, elfe des bois, drow",
+"maitrises_depart": "épée longue, épée courte, arc court, arc long (haut-elfe et elfe des bois)",
+"nage": 0,
+"nom": "Elfe",
+"relations": "Provisoire : alliés des humains et halfelins, méfiants envers les nains, ennemis des drows et des orcs",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"taille": 1,
+"traits": "Ascendance féerique : avantage contre le charme, immunisé au sommeil magique. Transe : 4 h de méditation remplacent 8 h de sommeil. Haut-elfe : +1 Int, un sort mineur. Elfe des bois : +1 Sag, déplacement 7 cases, se cache dans la nature. Drow : +1 Cha, vision de nuit 24 cases, sensible au soleil (désavantage en plein jour).",
+"version": "v1",
+"vision_nuit": 12,
+"vol": 0
+}

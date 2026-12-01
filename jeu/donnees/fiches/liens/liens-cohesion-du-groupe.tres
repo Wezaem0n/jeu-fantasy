@@ -1,0 +1,124 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_rj730"]
+
+[resource]
+script = ExtResource("1_rj730")
+identifiant = &"liens-cohesion-du-groupe"
+categorie = &"liens"
+nom = "Cohésion du groupe"
+sous_categorie = "Liens du groupe (cohésion)"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "La moyenne des affinités entre les 4 membres du groupe (le héros principal et ses 3 personnages secondaires, donc 6 paires), de −100 à +100. Elle donne un palier qui aide ou gêne tout le groupe.",
+"Inspiré de (D&D)": "Liens, idéaux et défauts des historiques de D&D, et loyauté des PNJ du Guide du maître"
+}
+fiche = {
+"avantage": "",
+"cibles": "heros_principal, personnage_secondaire",
+"classe_requise": "",
+"cohesion_max": 100,
+"cohesion_min": -100,
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"depart": [{
+"evenement": "Peuples alliés (ex. humains et nains)",
+"points": 20
+}, {
+"evenement": "Peuples en paix",
+"points": 10
+}, {
+"evenement": "Peuples méfiants (ex. nains et elfes)",
+"points": -10
+}, {
+"evenement": "Peuples hostiles",
+"points": -20
+}, {
+"evenement": "Peuples en guerre (ex. nains et orcs)",
+"points": -40
+}, {
+"evenement": "Même faction servie",
+"points": 20
+}, {
+"evenement": "Même axe loi / chaos",
+"points": 10
+}, {
+"evenement": "Axes loi et chaos opposés",
+"points": -10
+}, {
+"evenement": "Même axe bien / mal",
+"points": 10
+}, {
+"evenement": "Bon et mauvais",
+"points": -20
+}, {
+"evenement": "Particularité Charisme magnétique (avec tous)",
+"points": 10
+}],
+"description": "La moyenne des affinités entre les 4 membres du groupe (le héros principal et ses 3 personnages secondaires, donc 6 paires), de −100 à +100. Elle donne un palier qui aide ou gêne tout le groupe.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Chaque paire de membres du groupe (héros principal ou personnage secondaire) a une affinité de −100 à +100. Elle part des peuples, factions et alignements des deux personnages, puis bouge avec les événements. La cohésion du groupe est la moyenne de toutes les paires.",
+"entretien_or": 0,
+"evenements": [{
+"evenement": "Combat gagné ensemble",
+"points": 2
+}, {
+"evenement": "Lui sauver la vie",
+"points": 10
+}, {
+"evenement": "Le soigner quand il est en danger",
+"points": 3
+}, {
+"evenement": "Repos au camp, veillée autour du feu",
+"points": 1
+}, {
+"evenement": "Cadeau ou part de butin généreuse",
+"points": 5
+}, {
+"evenement": "Agir selon ses idéaux ou son lien de personnalité",
+"points": 3
+}, {
+"evenement": "Servir une faction qu'il aime (par semaine)",
+"points": 1
+}, {
+"evenement": "Agir contre ses idéaux",
+"points": -5
+}, {
+"evenement": "Butin mal partagé",
+"points": -5
+}, {
+"evenement": "Le toucher par erreur (sort de zone, tir raté)",
+"points": -5
+}, {
+"evenement": "Servir une faction qu'il déteste (par semaine)",
+"points": -2
+}, {
+"evenement": "L'abandonner en plein combat",
+"points": -20
+}, {
+"evenement": "Laisser mourir quelqu'un qu'il voulait sauver",
+"points": -10
+}],
+"famille": "cohesion",
+"id": "cohesion_du_groupe",
+"inspire_de": "Liens, idéaux et défauts des historiques de D&D, et loyauté des PNJ du Guide du maître",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"modificateurs": [],
+"niveau_min": 1,
+"nom": "Cohésion du groupe",
+"nombre_max": 0,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

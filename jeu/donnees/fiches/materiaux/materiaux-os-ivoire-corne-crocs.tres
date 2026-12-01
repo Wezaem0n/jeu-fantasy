@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_a4myx"]
+
+[resource]
+script = ExtResource("1_a4myx")
+identifiant = &"materiaux-os-ivoire-corne-crocs"
+categorie = &"materiaux"
+nom = "Os, ivoire, corne, crocs"
+sous_categorie = "Matière monstrueuse"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Armes tribales, focaliseurs, trophées",
+"Famille": "Matière monstrueuse",
+"Statut": "[Générique]"
+}
+fiche = {
+"description": "Armes tribales, focaliseurs, trophées. Valeurs chiffrées provisoires : D&D décrit l'effet sans pourcentage.",
+"effets": [],
+"famille": "matiere_monstrueuse",
+"id": "os_ivoire_corne_crocs",
+"licence": "generique",
+"modif_armure_pct": -10,
+"modif_degats_pct": -10,
+"modif_durabilite_pct": -20,
+"multiplicateur_poids": 0.8,
+"multiplicateur_prix": 1,
+"nom": "Os, ivoire, corne, crocs",
+"recolte": {
+"batiment": "atelier de chasseur",
+"environnements": "partout"
+},
+"version": "v1"
+}

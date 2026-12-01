@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_c5a27"]
+
+[resource]
+script = ExtResource("1_c5a27")
+identifiant = &"sorts-controle-de-l-eau"
+categorie = &"sorts"
+nom = "Contrôle de l'eau"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "zone",
+"classes": "clerc, druide, magicien",
+"concentration": true,
+"cout_energie": 6,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Inonde, sépare ou fait tourbillonner l'eau. Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "controle_de_l_eau",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 4,
+"nom": "Contrôle de l'eau",
+"par_niveau_sup": 0,
+"portee": 60,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 20
+}

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_e1fkw"]
+
+[resource]
+script = ExtResource("1_e1fkw")
+identifiant = &"evenements-aventuriers-rivaux"
+categorie = &"evenements"
+nom = "Aventuriers rivaux"
+sous_categorie = "Aventuriers et héros PNJ"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les monstres du donjon sont tués (population en baisse) et le trésor est pris. Les aventuriers peuvent devenir des rivaux.",
+"Ce qu'il est": "Un groupe d'aventuriers PNJ explore les donjons de la région avant toi.",
+"Inspiré de": "Liens entre personnages : Rival (catalogue)",
+"Où": "tous",
+"Quand": "À partir du mois 2",
+"Qui": "Guilde des aventuriers",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "factions",
+"biomes": "tous",
+"chance_pct": 50,
+"comment_eviter": "",
+"condition": "—",
+"declencheur": "date_tiree",
+"description": "Un groupe d'aventuriers PNJ explore les donjons de la région avant toi.",
+"duree_mois": 0,
+"effets_carte": "Les monstres du donjon sont tués (population en baisse) et le trésor est pris. Les aventuriers peuvent devenir des rivaux.",
+"equite_1v1": "symetrique",
+"especes": "toutes",
+"evitable": false,
+"facteurs": "Leur puissance contre celle du donjon : s'ils gagnent, le donjon est vidé ; sinon, ils meurent.",
+"factions": "Guilde des aventuriers",
+"factions_changees": "",
+"famille": "aventuriers",
+"id": "aventuriers_rivaux",
+"inspire_de": "Liens entre personnages : Rival (catalogue)",
+"intervalle_mois": 6,
+"licence": "generique",
+"lieu": "structure",
+"max_par_partie": 2,
+"modif_population_pct": -50,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Aventuriers rivaux",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Course au trésor, ou les recruter",
+"rarete": "peu_commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "calcul",
+"structure_creee": "",
+"version": "v1"
+}

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_v2g6j"]
+
+[resource]
+script = ExtResource("1_v2g6j")
+identifiant = &"particularites-berserk-incontrolable"
+categorie = &"particularites"
+nom = "Berserk incontrôlable"
+sous_categorie = "Malus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Attaque parfois un allié",
+"Type": "Malus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 2,
+"intelligence": 0,
+"sagesse": 0
+},
+"cible": "toutes",
+"description": "+25 % de dégâts, mais 10 % de chance par tour d'attaquer un allié. Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "+25 % de dégâts, mais 10 % de chance par tour d'attaquer un allié.",
+"id": "berserk_incontrolable",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 0,
+"modif_degats_pct": 25,
+"modif_deplacement": 0,
+"modif_initiative": 0,
+"modif_pv_pct": 0,
+"nom": "Berserk incontrôlable",
+"origine": "anomalie_compensee",
+"poids": 3,
+"type": "malus",
+"version": "v1"
+}

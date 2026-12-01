@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_rasji"]
+
+[resource]
+script = ExtResource("1_rasji")
+identifiant = &"evenements-horde-en-marche"
+categorie = &"evenements"
+nom = "Horde en marche"
+sous_categorie = "Guerres et conflits"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "La horde avance de ville en ville. Chaque ville battue est pillée ou rasée.",
+"Ce qu'il est": "Un chef de guerre réunit les clans et lance une grande armée contre les villes voisines.",
+"Inspiré de": "Orc, chef de guerre orc (SRD)",
+"Où": "collines, montagnes, plaines",
+"Quand": "À partir du mois 12, au plus tard au mois 60 (12 mois de préparation)",
+"Qui": "Horde orque ou Légions gobelinoïdes",
+"Rareté": "Rare (25 % des parties)"
+}
+fiche = {
+"acteurs": "factions",
+"biomes": "collines, montagnes, plaines",
+"chance_pct": 25,
+"comment_eviter": "Tuer le chef de guerre avant qu'il ne se mette en marche.",
+"condition": "Un clan a gagné une « Guerre des clans » et compte au moins 3 camps.",
+"declencheur": "condition",
+"description": "Un chef de guerre réunit les clans et lance une grande armée contre les villes voisines.",
+"duree_mois": 6,
+"effets_carte": "La horde avance de ville en ville. Chaque ville battue est pillée ou rasée.",
+"equite_1v1": "neutre",
+"especes": "orcs, demi-orcs, ogres, gobelinoïdes",
+"evitable": true,
+"facteurs": "Puissance de la horde contre celle de chaque ville sur son chemin, une ville par mois.",
+"factions": "Horde orque ou Légions gobelinoïdes",
+"factions_changees": "Les villes menacées deviennent alliées entre elles",
+"famille": "guerre",
+"id": "horde_en_marche",
+"inspire_de": "Orc, chef de guerre orc (SRD)",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 1,
+"modif_population_pct": -40,
+"modif_prix_pct": 30,
+"mois_max": 60,
+"mois_min": 12,
+"monstres": "Chef de guerre orc, worgs, ogres",
+"monstres_apparus": "Chef de guerre orc (boss)",
+"nom": "Horde en marche",
+"nombre_camps": 2,
+"preparation_mois": 12,
+"quete": "Unir les villes contre la horde",
+"rarete": "rare",
+"rayon": 20,
+"recurrent": false,
+"resolution": "plan_si_joueur",
+"structure_creee": "",
+"version": "v1"
+}

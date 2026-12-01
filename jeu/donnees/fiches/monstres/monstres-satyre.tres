@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sl1vc"]
+
+[resource]
+script = ExtResource("1_sl1vc")
+identifiant = &"monstres-satyre"
+categorie = &"monstres"
+nom = "Satyre"
+sous_categorie = "Fées"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 9,
+"min": 3,
+"nom": "Cornes",
+"portee": 1,
+"type_degats": "contondant"
+}, {
+"max": 9,
+"min": 4,
+"nom": "Épée courte",
+"portee": 1,
+"type_degats": "perforant"
+}, {
+"max": 9,
+"min": 4,
+"nom": "Arc court",
+"portee": 16,
+"type_degats": "perforant"
+}],
+"caracteristiques": {
+"charisme": 14,
+"constitution": 11,
+"dexterite": 16,
+"force": 12,
+"intelligence": 12,
+"sagesse": 10
+},
+"comportement": "passif",
+"description": "Fêtard des bois. Résistance à la magie. Ses flûtes peuvent charmer, effrayer ou endormir. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "1/2",
+"groupe": {
+"max": 4,
+"min": 1
+},
+"id": "satyre",
+"licence": "srd",
+"lien": {
+"difficulte": 12,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 8,
+"nage": 0,
+"vol": 0
+},
+"nom": "Satyre",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 3,
+"ca": 14,
+"des_de_vie": "7d8",
+"energie_max": 0,
+"initiative": 3,
+"pv_max": 31
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "fee",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 100
+}

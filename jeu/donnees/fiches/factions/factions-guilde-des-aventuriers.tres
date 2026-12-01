@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_e5yva"]
+
+[resource]
+script = ExtResource("1_e5yva")
+identifiant = &"factions-guilde-des-aventuriers"
+categorie = &"factions"
+nom = "Guilde des aventuriers"
+sous_categorie = "Guildes et compagnies"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Maison des aventuriers : contrats, primes sur les monstres et partage des trésors.",
+"Inspiré de (D&D)": "Concept courant de la fantasy, proche des guildes du Guide du maître",
+"Membres": "Toutes espèces"
+}

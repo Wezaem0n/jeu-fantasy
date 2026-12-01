@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1r7gr"]
+
+[resource]
+script = ExtResource("1_1r7gr")
+identifiant = &"sorts-image-silencieuse"
+categorie = &"sorts"
+nom = "Image silencieuse"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Illusion"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, ensorceleur, magicien",
+"concentration": true,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Image illusoire sans son. Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "illusion",
+"etat_inflige": "",
+"id": "image_silencieuse",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Image silencieuse",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

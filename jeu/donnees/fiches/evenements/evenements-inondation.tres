@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_pr7wh"]
+
+[resource]
+script = ExtResource("1_pr7wh")
+identifiant = &"evenements-inondation"
+categorie = &"evenements"
+nom = "Inondation"
+sous_categorie = "Catastrophes et saisons"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les cases au bord de l'eau deviennent du marais pendant un mois. Les fermes y sont détruites.",
+"Ce qu'il est": "La rivière déborde et noie les fermes de la vallée.",
+"Inspiré de": "Concept courant",
+"Où": "rivières et lacs, marais, côtes",
+"Quand": "À partir du mois 1",
+"Qui": "Tout le monde dans la zone",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "tout_le_monde",
+"biomes": "rivières et lacs, marais, côtes",
+"chance_pct": 50,
+"comment_eviter": "Construire une digue (bâtiment).",
+"condition": "Le printemps.",
+"declencheur": "date_tiree",
+"description": "La rivière déborde et noie les fermes de la vallée.",
+"duree_mois": 1,
+"effets_carte": "Les cases au bord de l'eau deviennent du marais pendant un mois. Les fermes y sont détruites.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "catastrophe",
+"id": "inondation",
+"inspire_de": "Concept courant",
+"intervalle_mois": 12,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 2,
+"modif_population_pct": -5,
+"modif_prix_pct": 15,
+"mois_max": 0,
+"mois_min": 1,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Inondation",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Sauver les habitants d'un village noyé",
+"rarete": "peu_commun",
+"rayon": 5,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_afff7"]
+
+[resource]
+script = ExtResource("1_afff7")
+identifiant = &"sorts-metamorphose"
+categorie = &"sorts"
+nom = "Métamorphose"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, druide, ensorceleur, magicien",
+"concentration": true,
+"cout_energie": 6,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Change une créature en bête. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "metamorphose",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 4,
+"nom": "Métamorphose",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

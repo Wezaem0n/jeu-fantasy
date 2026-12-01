@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_d3rlx"]
+
+[resource]
+script = ExtResource("1_d3rlx")
+identifiant = &"armes-hachette"
+categorie = &"armes"
+nom = "Hachette"
+sous_categorie = "Simple"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "Simple",
+"Dégâts": "Tranchant",
+"Portée": "Corps à corps ou lancer"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "simple",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 6,
+"degats_type": "tranchant",
+"description": "Petite hache légère, lançable (4 cases, 12 au maximum). Maîtrise D&D 5.2 : Ouverture (avantage à la prochaine attaque).",
+"famille": "hache",
+"id": "hachette",
+"licence": "srd",
+"mains": "une",
+"maitrise_arme": "coup_bas",
+"materiau": "acier",
+"nom": "Hachette",
+"poids": 1,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 4,
+"prerequis": {
+"force_min": 0
+},
+"prix": 5,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_lfk08"]
+
+[resource]
+script = ExtResource("1_lfk08")
+identifiant = &"liens-rivalite"
+categorie = &"liens"
+nom = "Rivalité"
+sous_categorie = "Liens du groupe (cohésion)"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Affinité de −20 à −59 entre deux membres du groupe du même rôle : +10 % de dégâts contre un ennemi commun, mais −5 % pour toucher s'ils sont côte à côte.",
+"Inspiré de (D&D)": "Rivaux du Guide du maître"
+}
+fiche = {
+"avantage": "",
+"bonus_degats_pct": 10,
+"bonus_reussite_pct": -5,
+"cibles": "heros_principal, personnage_secondaire",
+"classe_requise": "",
+"cohesion_max": -20,
+"cohesion_min": -59,
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Affinité de −20 à −59 entre deux membres du groupe du même rôle : +10 % de dégâts contre un ennemi commun, mais −5 % pour toucher s'ils sont côte à côte.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "L'émulation pousse chacun à frapper plus fort, mais ils se gênent au contact.",
+"entretien_or": 0,
+"famille": "lien_groupe",
+"id": "rivalite",
+"inspire_de": "Rivaux du Guide du maître",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"modificateurs": [],
+"niveau_min": 1,
+"nom": "Rivalité",
+"nombre_max": 0,
+"portee_cases": 1,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

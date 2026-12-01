@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4n0je"]
+
+[resource]
+script = ExtResource("1_4n0je")
+identifiant = &"batiments-scierie"
+categorie = &"batiments"
+nom = "Scierie"
+sous_categorie = "Niveau 2 · Hameau"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Production",
+"Durée de construction": "10 jours (÷ 7 en 1 contre 1)",
+"Effet": "2 bois par travailleur, 10 travailleurs.",
+"Entretien par jour": "5 pa",
+"Il faut": "Camp de bûcherons",
+"Niveau de ville": "Niveau 2 · Hameau",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "100 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

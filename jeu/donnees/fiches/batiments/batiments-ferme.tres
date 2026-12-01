@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_hdx1q"]
+
+[resource]
+script = ExtResource("1_hdx1q")
+identifiant = &"batiments-ferme"
+categorie = &"batiments"
+nom = "Ferme"
+sous_categorie = "Niveau 1 · Campement"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Nourriture",
+"Durée de construction": "10 jours (÷ 7 en 1 contre 1)",
+"Effet": "10 nourriture par travailleur et par jour, 20 travailleurs au maximum.",
+"Entretien par jour": "5 pa",
+"Il faut": "Case de plaine ou de prairie",
+"Niveau de ville": "Niveau 1 · Campement",
+"Origine des chiffres": "Entretien D&D, le reste provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "100 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_73437"]
+
+[resource]
+script = ExtResource("1_73437")
+identifiant = &"sorts-il-magique"
+categorie = &"sorts"
+nom = "Œil magique"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Divination"
+}
+fiche = {
+"cible": "zone",
+"classes": "magicien",
+"concentration": true,
+"cout_energie": 6,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Œil invisible qui explore. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "divination",
+"etat_inflige": "",
+"id": "il_magique",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 4,
+"nom": "Œil magique",
+"par_niveau_sup": 0,
+"portee": 6,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

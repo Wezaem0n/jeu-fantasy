@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_yswkf"]
+
+[resource]
+script = ExtResource("1_yswkf")
+identifiant = &"etats-a-terre"
+categorie = &"etats"
+nom = "À terre"
+sous_categorie = "État"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Renversé, se relever coûte du déplacement",
+"Famille": "État",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "desavantage",
+"attaques_subies": "avantage",
+"degats_par_tour": 0,
+"description": "Ramper ; se relever coûte la moitié du déplacement. Avantage contre lui au contact, désavantage à distance.",
+"duree": 1,
+"famille": "etat",
+"fin": "fin_de_duree",
+"id": "a_terre",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": -50,
+"nom": "À terre",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "",
+"version": "v1"
+}

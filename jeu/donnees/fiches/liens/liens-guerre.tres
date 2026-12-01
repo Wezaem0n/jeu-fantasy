@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8an7r"]
+
+[resource]
+script = ExtResource("1_8an7r")
+identifiant = &"liens-guerre"
+categorie = &"liens"
+nom = "Guerre"
+sous_categorie = "Relations entre factions"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Les membres s'attaquent à vue. Pas de commerce, villes fermées.",
+"Inspiré de (D&D)": "Diplomatie façon Civilization, factions en guerre de D&D"
+}
+fiche = {
+"avantage": "",
+"cibles": "faction",
+"classe_requise": "",
+"combat_possible": true,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Les membres s'attaquent à vue. Pas de commerce, villes fermées.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Servir une faction fait perdre autant de réputation chez celles qui sont en guerre contre elle.",
+"entretien_or": 0,
+"famille": "relation_faction",
+"id": "guerre",
+"inspire_de": "Diplomatie façon Civilization, factions en guerre de D&D",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 100,
+"niveau_min": 1,
+"nom": "Guerre",
+"nombre_max": 1,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

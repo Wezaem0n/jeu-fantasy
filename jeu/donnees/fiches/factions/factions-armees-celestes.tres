@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_cy07h"]
+
+[resource]
+script = ExtResource("1_cy07h")
+identifiant = &"factions-armees-celestes"
+categorie = &"factions"
+nom = "Armées célestes"
+sous_categorie = "Puissances monstrueuses et planaires"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Anges et célestes qui servent les dieux du bien.",
+"Inspiré de (D&D)": "Célestes du SRD",
+"Membres": "Devas, planétars, solars, pégases"
+}

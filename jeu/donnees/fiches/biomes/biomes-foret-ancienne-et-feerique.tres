@@ -1,0 +1,174 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_whw3g"]
+
+[resource]
+script = ExtResource("1_whw3g")
+identifiant = &"biomes-foret-ancienne-et-feerique"
+categorie = &"biomes"
+nom = "Forêt ancienne et féerique"
+sous_categorie = "Biomes de la carte"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Monstres rares ou boss": "Sylvanien, Reine des fées, Dragon féerique",
+"Monstres typiques": "Dryade, Satyre, Chien esquiveur, Licorne, Arbre éveillé, Brindilles malfaisantes, Feu follet"
+}
+fiche = {
+"cases": [{
+"bonus_ca": 2,
+"cout_deplacement": 2,
+"mana": 2,
+"modif_vision": -3,
+"nom": "Forêt ancienne",
+"nourriture": 1,
+"or": 0,
+"production": 1,
+"proportion_pct": 60
+}, {
+"bonus_ca": 0,
+"cout_deplacement": 1,
+"mana": 3,
+"modif_vision": 0,
+"nom": "Clairière féerique",
+"nourriture": 2,
+"or": 0,
+"production": 0,
+"proportion_pct": 25
+}, {
+"bonus_ca": 0,
+"cout_deplacement": 1,
+"mana": 4,
+"modif_vision": -1,
+"nom": "Cercle de champignons",
+"nourriture": 1,
+"or": 0,
+"production": 0,
+"proportion_pct": 15
+}],
+"description": "Arbres immenses, brume et magie féerique ; le temps s'y écoule bizarrement. Provisoire : génération, rendements des cases et ressources (D&D ne les chiffre pas). Terrain difficile = coût 2 (règle D&D).",
+"famille": "terrestre",
+"generation": {
+"altitude": {
+"max": 60,
+"min": 10
+},
+"humidite": {
+"max": 100,
+"min": 60
+},
+"part_carte_pct": 5,
+"temperature": {
+"max": 70,
+"min": 30
+}
+},
+"id": "foret_ancienne_et_feerique",
+"licence": "generique",
+"nom": "Forêt ancienne et féerique",
+"rencontres": [{
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "dryade",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 4,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "satyre",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 6,
+"groupe_min": 3,
+"moment": "toujours",
+"monstre": "chien_esquiveur",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "licorne",
+"niveau_max": 7,
+"niveau_min": 5,
+"poids": 10,
+"rang": "elite"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "arbre_eveille",
+"niveau_max": 4,
+"niveau_min": 2,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 10,
+"groupe_min": 3,
+"moment": "toujours",
+"monstre": "brindilles_malfaisantes",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 3,
+"groupe_min": 1,
+"moment": "nuit",
+"monstre": "feu_follet",
+"niveau_max": 4,
+"niveau_min": 2,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "sylvanien",
+"niveau_max": 11,
+"niveau_min": 9,
+"poids": 2,
+"rang": "elite"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "roi_et_reine_des_fees",
+"niveau_max": 22,
+"niveau_min": 20,
+"poids": 1,
+"rang": "boss"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "dragon_feerique",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 2,
+"rang": "commun"
+}],
+"ressources": [{
+"frequence_pct": 15,
+"id": "bois_de_fer",
+"rendement": 1
+}, {
+"frequence_pct": 30,
+"id": "herbes_medicinales",
+"rendement": 2
+}, {
+"frequence_pct": 3,
+"id": "fer_froid",
+"rendement": 1
+}],
+"version": "v1"
+}

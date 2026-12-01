@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4v1c2"]
+
+[resource]
+script = ExtResource("1_4v1c2")
+identifiant = &"factions-cour-d-ete"
+categorie = &"factions"
+nom = "Cour d'Été"
+sous_categorie = "Puissances monstrueuses et planaires"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Fées lumineuses et capricieuses, alliées de la nature et des elfes.",
+"Inspiré de (D&D)": "Cour Seelie du folklore, reprise par D&D",
+"Membres": "Fées, dryades, licornes, satyres"
+}

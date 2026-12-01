@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_g25pq"]
+
+[resource]
+script = ExtResource("1_g25pq")
+identifiant = &"sorts-rayon-de-lune"
+categorie = &"sorts"
+nom = "Rayon de lune"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Évocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide",
+"concentration": true,
+"cout_energie": 3,
+"degats_type": "radiant",
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 2
+},
+"description": "Rayon lunaire que l'on déplace. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "rayon_de_lune",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 2,
+"nom": "Rayon de lune",
+"par_niveau_sup": 1,
+"portee": 24,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "constitution",
+"version": "v1",
+"zone": 1
+}

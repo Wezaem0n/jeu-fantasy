@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_f2688"]
+
+[resource]
+script = ExtResource("1_f2688")
+identifiant = &"factions-clans-de-geants"
+categorie = &"factions"
+nom = "Clans de géants"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Géants des collines, de pierre, de givre, de feu, des nuages et des tempêtes, rangés par rang de puissance.",
+"Inspiré de (D&D)": "Ordre des géants de D&D (ordning, nom WotC)",
+"Membres": "Géants, ogres, ettins"
+}

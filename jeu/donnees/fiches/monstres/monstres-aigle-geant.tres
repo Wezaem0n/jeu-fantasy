@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_boy5m"]
+
+[resource]
+script = ExtResource("1_boy5m")
+identifiant = &"monstres-aigle-geant"
+categorie = &"monstres"
+nom = "Aigle géant"
+sous_categorie = "Bêtes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 9,
+"min": 4,
+"nom": "Bec",
+"portee": 1,
+"type_degats": "perforant"
+}, {
+"max": 15,
+"min": 5,
+"nom": "Serres",
+"portee": 1,
+"type_degats": "tranchant"
+}],
+"caracteristiques": {
+"charisme": 10,
+"constitution": 13,
+"dexterite": 17,
+"force": 16,
+"intelligence": 8,
+"sagesse": 14
+},
+"comportement": "territorial",
+"description": "Oiseau noble et intelligent, comprend le commun. Vue perçante. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "1",
+"groupe": {
+"max": 2,
+"min": 1
+},
+"id": "aigle_geant",
+"licence": "srd",
+"lien": {
+"difficulte": 11,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": true,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 2,
+"nage": 0,
+"vol": 16
+},
+"nom": "Aigle géant",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 5,
+"ca": 13,
+"des_de_vie": "4d10+4",
+"energie_max": 0,
+"initiative": 3,
+"pv_max": 26
+},
+"taille": 2,
+"tirage": "plus_moins_2",
+"type_creature": "bete",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 200
+}

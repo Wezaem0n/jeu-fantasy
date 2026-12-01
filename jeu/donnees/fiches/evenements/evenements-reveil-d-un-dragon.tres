@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_vqbhf"]
+
+[resource]
+script = ExtResource("1_vqbhf")
+identifiant = &"evenements-reveil-d-un-dragon"
+categorie = &"evenements"
+nom = "Réveil d'un dragon"
+sous_categorie = "Monstres"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Chaque mois, le dragon prend 10 % de l'or des villes à moins de 12 cases ou brûle un village.",
+"Ce qu'il est": "Un dragon endormi depuis des siècles se réveille et exige un tribut des villes voisines.",
+"Inspiré de": "Dragons du SRD",
+"Où": "montagnes, volcans, forêt ancienne, marais, toundra",
+"Quand": "À partir du mois 12, au plus tard au mois 72",
+"Qui": "un dragon (jeune, adulte ou ancien selon le mois)",
+"Rareté": "Rare (25 % des parties)"
+}
+fiche = {
+"acteurs": "monstres",
+"biomes": "montagnes, volcans, forêt ancienne, marais, toundra",
+"chance_pct": 25,
+"comment_eviter": "Tuer le dragon pendant son sommeil (le repaire est un donjon).",
+"condition": "Un repaire de dragon a été placé par la seed au début de la partie.",
+"declencheur": "date_tiree",
+"description": "Un dragon endormi depuis des siècles se réveille et exige un tribut des villes voisines.",
+"duree_mois": 0,
+"effets_carte": "Chaque mois, le dragon prend 10 % de l'or des villes à moins de 12 cases ou brûle un village.",
+"equite_1v1": "neutre",
+"especes": "",
+"evitable": true,
+"facteurs": "Âge du dragon : jeune avant le mois 24, adulte avant le mois 48, ancien ensuite.",
+"factions": "",
+"factions_changees": "",
+"famille": "monstres",
+"id": "reveil_dragon",
+"inspire_de": "Dragons du SRD",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "structure",
+"max_par_partie": 1,
+"modif_population_pct": -5,
+"modif_prix_pct": 20,
+"mois_max": 72,
+"mois_min": 12,
+"monstres": "un dragon (jeune, adulte ou ancien selon le mois)",
+"monstres_apparus": "le dragon, kobolds à son service",
+"nom": "Réveil d'un dragon",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Tuer le dragon (trésor du repaire)",
+"rarete": "rare",
+"rayon": 12,
+"recurrent": false,
+"resolution": "plan_si_joueur",
+"structure_creee": "Repaire de dragon",
+"version": "v1"
+}

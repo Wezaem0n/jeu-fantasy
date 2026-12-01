@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_378ab"]
+
+[resource]
+script = ExtResource("1_378ab")
+identifiant = &"factions-peuple-de-la-mer"
+categorie = &"factions"
+nom = "Peuple de la mer"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Royaumes sous-marins de tritons et d'elfes marins, gardiens des abysses.",
+"Inspiré de (D&D)": "Tritons et elfes marins de D&D",
+"Membres": "Tritons, elfes marins"
+}

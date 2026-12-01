@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_w2psc"]
+
+[resource]
+script = ExtResource("1_w2psc")
+identifiant = &"batiments-comptoir-commercial"
+categorie = &"batiments"
+nom = "Comptoir commercial"
+sous_categorie = "Niveau 4 · Bourg"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Commerce",
+"Durée de construction": "60 jours (÷ 7 en 1 contre 1)",
+"Effet": "Caravanes, marchand avec une bourse de 2 000 po.",
+"Entretien par jour": "10 po",
+"Il faut": "Marché",
+"Niveau de ville": "Niveau 4 · Bourg",
+"Origine des chiffres": "D&D (Guide du maître)",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "5 000 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

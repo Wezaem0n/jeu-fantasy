@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_nc2sf"]
+
+[resource]
+script = ExtResource("1_nc2sf")
+identifiant = &"sorts-lame-de-feu"
+categorie = &"sorts"
+nom = "Lame de feu"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Évocation"
+}
+fiche = {
+"cible": "soi",
+"classes": "druide",
+"concentration": true,
+"cout_energie": 3,
+"degats_type": "feu",
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 3
+},
+"description": "Lame de feu. Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "lame_de_feu",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Lame de feu",
+"par_niveau_sup": 1,
+"portee": 0,
+"resolution": "attaque",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

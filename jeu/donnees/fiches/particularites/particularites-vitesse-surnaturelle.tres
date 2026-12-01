@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_72f3c"]
+
+[resource]
+script = ExtResource("1_72f3c")
+identifiant = &"particularites-vitesse-surnaturelle"
+categorie = &"particularites"
+nom = "Vitesse surnaturelle"
+sous_categorie = "Bonus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Agit en premier à chaque tour",
+"Type": "Bonus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 1,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"cible": "toutes",
+"description": "Agit presque toujours en premier. Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "Agit presque toujours en premier.",
+"id": "vitesse_surnaturelle",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 0,
+"modif_degats_pct": 0,
+"modif_deplacement": 1,
+"modif_initiative": 10,
+"modif_pv_pct": 0,
+"nom": "Vitesse surnaturelle",
+"origine": "anomalie_benie",
+"poids": 3,
+"type": "bonus",
+"version": "v1"
+}

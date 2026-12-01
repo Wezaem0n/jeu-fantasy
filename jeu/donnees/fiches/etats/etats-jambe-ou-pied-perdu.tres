@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8iyu4"]
+
+[resource]
+script = ExtResource("1_8iyu4")
+identifiant = &"etats-jambe-ou-pied-perdu"
+categorie = &"etats"
+nom = "Jambe ou pied perdu"
+sous_categorie = "Blessure durable"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Déplacement réduit",
+"Famille": "Blessure durable",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Vitesse ÷2, tombe à terre après avoir Foncé.",
+"duree": 0,
+"famille": "blessure_durable",
+"fin": "permanent",
+"id": "jambe_ou_pied_perdu",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": -50,
+"nom": "Jambe ou pied perdu",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "",
+"version": "v1"
+}

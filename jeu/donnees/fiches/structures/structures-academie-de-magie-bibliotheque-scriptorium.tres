@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_medqq"]
+
+[resource]
+script = ExtResource("1_medqq")
+identifiant = &"structures-academie-de-magie-bibliotheque-scriptorium"
+categorie = &"structures"
+nom = "Académie de magie, bibliothèque, scriptorium"
+sous_categorie = "Bâtiment de ville"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Bâtiment de ville",
+"Rôle possible dans le jeu": "Sorts, parchemins, magiciens"
+}
+fiche = {
+"armure": 12,
+"boss": "",
+"cases": "case de ville",
+"cout": {
+"materiaux": "20 pierres, 10 bois",
+"or": 300
+},
+"defenseurs": 0,
+"description": "Sorts, parchemins et magiciens. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 6,
+"effets_zone": "aucun",
+"entretien": 3,
+"environnements": "toutes les zones constructibles",
+"fabricables": "parchemins de sort",
+"famille": "batiment_de_ville",
+"frequence": 0,
+"id": "academie_de_magie_bibliotheque_scriptorium",
+"licence": "generique",
+"niveau_max": 3,
+"niveau_min": 1,
+"niveaux": 3,
+"nom": "Académie de magie, bibliothèque, scriptorium",
+"objectif_victoire": false,
+"pieges_detection": 50,
+"points_structure": 80,
+"prerequis": "hôtel de ville, marché",
+"production": {
+"mana": 4,
+"nourriture": 0,
+"or": 0,
+"production": 0
+},
+"reapparition": 0,
+"recrutables": "magiciens, sorciers",
+"salles": 0,
+"services": "apprendre des sorts, copier des parchemins, identifier des objets",
+"taille": 1,
+"version": "v1"
+}

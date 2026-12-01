@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_l5bpu"]
+
+[resource]
+script = ExtResource("1_l5bpu")
+identifiant = &"particularites-ami-des-betes"
+categorie = &"particularites"
+nom = "Ami des bêtes"
+sous_categorie = "Bonus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Apprivoisement presque garanti",
+"Type": "Bonus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 1
+},
+"cible": "toutes",
+"description": "−10 à la difficulté pour apprivoiser ou garder une bête. Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "−10 à la difficulté pour apprivoiser ou garder une bête.",
+"id": "ami_des_betes",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 0,
+"modif_degats_pct": 0,
+"modif_deplacement": 0,
+"modif_initiative": 0,
+"modif_pv_pct": 0,
+"nom": "Ami des bêtes",
+"origine": "anomalie_benie",
+"poids": 5,
+"type": "bonus",
+"version": "v1"
+}

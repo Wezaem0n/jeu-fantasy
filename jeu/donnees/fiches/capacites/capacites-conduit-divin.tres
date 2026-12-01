@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_l6u8c"]
+
+[resource]
+script = ExtResource("1_l6u8c")
+identifiant = &"capacites-conduit-divin"
+categorie = &"capacites"
+nom = "Conduit divin"
+sous_categorie = "Clerc"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Clerc, Paladin"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "clerc, paladin",
+"cout_energie": 0,
+"description": "Pouvoirs divins (renvoi, sens divin, effets de domaine). Clerc niveau 2, paladin niveau 3.",
+"duree": 0,
+"effet": "Pouvoirs divins (renvoi, sens divin, effets de domaine). Clerc niveau 2, paladin niveau 3.",
+"id": "conduit_divin",
+"licence": "srd",
+"niveau_obtention": 2,
+"nom": "Conduit divin",
+"pv_soignes": 0,
+"recharge": "repos_court",
+"resistance_pct": 0,
+"type": "action",
+"utilisations": 2,
+"version": "v1"
+}

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_gllcx"]
+
+[resource]
+script = ExtResource("1_gllcx")
+identifiant = &"villages-clairiere-feerique"
+categorie = &"villages"
+nom = "Clairière féerique"
+sous_categorie = "Plusieurs espèces"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Indifférent",
+"Biomes": "forêt ancienne et féerique",
+"Bâtiments": "Source sacrée, puits magique, arbre-cœur ; Cercle de pierres, autel ancien",
+"Ce qu'il apporte": "Objets féeriques, pactes, liens avec les fées.",
+"Ce qu'il est": "Fées, satyres et firbolgs dansent dans une clairière où le temps passe autrement.",
+"Espèces": "Fée / pixie 50 %, Satyre 30 %, Firbolg 20 %",
+"Faction": "Cercle druidique",
+"Habitants au départ": "20 à 80"
+}
+fiche = {
+"agressivite": 1,
+"apport": "Objets féeriques, pactes, liens avec les fées.",
+"attitude_depart": "indifferent",
+"batiments": "Source sacrée, puits magique, arbre-cœur ; Cercle de pierres, autel ancien",
+"biomes": "forêt ancienne et féerique",
+"commerce": true,
+"croissance": 1,
+"defense": 3,
+"description": "Fées, satyres et firbolgs dansent dans une clairière où le temps passe autrement.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Fée / pixie",
+"part_pct": 50
+}, {
+"espece": "Satyre",
+"part_pct": 30
+}, {
+"espece": "Firbolg",
+"part_pct": 20
+}],
+"evenements": "Zone de magie sauvage, Incendie de forêt",
+"expansion": 0,
+"faction": "cercle_druidique",
+"id": "clairiere_feerique",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Clairière féerique",
+"par_carte_max": 1,
+"placement": "cercle de champignons ou arbre-cœur",
+"population_max": 80,
+"population_min": 20,
+"recrutement": false,
+"richesse": 200,
+"soldats": 10,
+"type": "hameau",
+"version": "v1"
+}

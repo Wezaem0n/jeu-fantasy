@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kbes7"]
+
+[resource]
+script = ExtResource("1_kbes7")
+identifiant = &"factions-academie-des-mages"
+categorie = &"factions"
+nom = "Académie des mages"
+sous_categorie = "Ordres et temples"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "Royaume elfique",
+"Concept": "École de magie qui forme les magiciens et garde les savoirs interdits.",
+"Ennemis (guerre)": "—",
+"Inspiré de (D&D)": "Écoles et tours de magie du Guide du maître",
+"Membres": "Humains, hauts-elfes, gnomes, magiciens"
+}
+fiche = {
+"agressivite": 2,
+"alignement": "neutre",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "villes (tour de mage)",
+"chef": "L'archimage",
+"classes": "Magicien, ensorceleur",
+"description": "École de magie qui forme les magiciens et garde les savoirs interdits.",
+"diplomatie": 6,
+"especes": "Humains, hauts-elfes, gnomes",
+"expansion": 1,
+"gain_mission": 1,
+"id": "academie_des_mages",
+"ideaux": "Savoir, maîtrise, prudence.",
+"inspire_de": "Écoles et tours de magie du Guide du maître",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Familiers, golems, élémentaires liés",
+"nom": "Académie des mages",
+"objectifs": "Étudier la magie, former les mages et garder les savoirs dangereux sous clé.",
+"perte_trahison": 10,
+"puissance": 6,
+"rangs": [{
+"avantage": "Accès à la bibliothèque",
+"nom": "Visiteur",
+"seuil": 1
+}, {
+"avantage": "Parchemins −5 %",
+"nom": "Apprenti",
+"seuil": 3
+}, {
+"avantage": "Apprentissage de sorts, −10 %",
+"nom": "Mage",
+"seuil": 10
+}, {
+"avantage": "Un laboratoire, enchantements",
+"nom": "Maître",
+"seuil": 25
+}, {
+"avantage": "Les savoirs interdits, −15 %",
+"nom": "Archimage",
+"seuil": 50
+}],
+"recrutables": "Apprentis, mages de bataille",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "paix"
+}, {
+"faction": "clans_nains",
+"relation": "mefiance"
+}, {
+"faction": "royaume_elfique",
+"relation": "alliance"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "hostilite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "hostilite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "paix"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "mefiance"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "hostilite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "paix"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "paix"
+}, {
+"faction": "cercle_druidique",
+"relation": "mefiance"
+}, {
+"faction": "culte_du_ver",
+"relation": "hostilite"
+}, {
+"faction": "legion_des_morts",
+"relation": "hostilite"
+}],
+"remise_max_pct": 15,
+"reputation_depart": 0,
+"services": "Parchemins, apprentissage de sorts, identification d'objets, enchantement",
+"taille": 500,
+"type": "academie_magie",
+"version": "v1",
+"villes_depart": 1
+}

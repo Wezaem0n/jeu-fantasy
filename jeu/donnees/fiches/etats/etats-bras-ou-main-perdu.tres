@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_tbwyl"]
+
+[resource]
+script = ExtResource("1_tbwyl")
+identifiant = &"etats-bras-ou-main-perdu"
+categorie = &"etats"
+nom = "Bras ou main perdu"
+sous_categorie = "Blessure durable"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Une seule main utilisable",
+"Famille": "Blessure durable",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Une seule main : pas d'arme à deux mains ni de bouclier avec une arme.",
+"duree": 0,
+"famille": "blessure_durable",
+"fin": "permanent",
+"id": "bras_ou_main_perdu",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Bras ou main perdu",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "",
+"version": "v1"
+}

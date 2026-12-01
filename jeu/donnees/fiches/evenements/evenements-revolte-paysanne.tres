@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_s6b0l"]
+
+[resource]
+script = ExtResource("1_s6b0l")
+identifiant = &"evenements-revolte-paysanne"
+categorie = &"evenements"
+nom = "Révolte paysanne"
+sous_categorie = "Guerres et conflits"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Si la révolte gagne, la ville change de chef (et parfois de faction). Sinon, ses habitants baissent.",
+"Ce qu'il est": "Les habitants d'une ville affamée ou trop taxée se soulèvent contre leur seigneur.",
+"Inspiré de": "Concept courant",
+"Où": "plaines, collines, rivières",
+"Quand": "À partir du mois 4",
+"Qui": "Royaume des Hommes ou toute ville PNJ",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "plaines, collines, rivières",
+"chance_pct": 50,
+"comment_eviter": "Livrer des vivres ou convaincre le seigneur de baisser l'impôt.",
+"condition": "Une ville a moins de nourriture que d'habitants pendant 2 mois, ou a perdu une guerre.",
+"declencheur": "condition",
+"description": "Les habitants d'une ville affamée ou trop taxée se soulèvent contre leur seigneur.",
+"duree_mois": 1,
+"effets_carte": "Si la révolte gagne, la ville change de chef (et parfois de faction). Sinon, ses habitants baissent.",
+"equite_1v1": "neutre",
+"especes": "",
+"evitable": true,
+"facteurs": "Habitants révoltés contre gardes de la ville.",
+"factions": "Royaume des Hommes ou toute ville PNJ",
+"factions_changees": "Nouvelle faction possible si la ville se libère",
+"famille": "politique",
+"id": "revolte_paysanne",
+"inspire_de": "Concept courant",
+"intervalle_mois": 24,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 2,
+"modif_population_pct": -10,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 4,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Révolte paysanne",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Choisir un camp : les paysans ou le seigneur",
+"rarete": "peu_commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "calcul",
+"structure_creee": "",
+"version": "v1"
+}

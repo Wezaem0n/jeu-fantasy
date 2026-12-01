@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_bvw6r"]
+
+[resource]
+script = ExtResource("1_bvw6r")
+identifiant = &"armes-arbalete-de-poing"
+categorie = &"armes"
+nom = "Arbalète de poing"
+sous_categorie = "De guerre, distance"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre, distance",
+"Dégâts": "Perforant",
+"Portée": "Distance courte"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 6,
+"degats_type": "perforant",
+"description": "Petite arbalète légère à une main. Portée 6 cases, 24 au maximum. Maîtrise D&D 5.2 : Ouverture (avantage à la prochaine attaque).",
+"famille": "arbalete",
+"id": "arbalete_de_poing",
+"licence": "srd",
+"mains": "une",
+"maitrise_arme": "coup_bas",
+"materiau": "acier",
+"nom": "Arbalète de poing",
+"poids": 1.5,
+"portee": {
+"max": 6,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 75,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "dexterite",
+"version": "v1"
+}

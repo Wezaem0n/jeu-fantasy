@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_nl06m"]
+
+[resource]
+script = ExtResource("1_nl06m")
+identifiant = &"villages-tribu-gobelinoide"
+categorie = &"villages"
+nom = "Tribu gobelinoïde"
+sous_categorie = "Plusieurs espèces"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Hostile",
+"Biomes": "forêt tempérée, collines, souterrains",
+"Bâtiments": "Camp de gobelins, d'orcs ou de bandits ; Forge, arsenal",
+"Ce qu'il apporte": "Ennemi organisé : butin, cartes, réputation.",
+"Ce qu'il est": "Les hobgobelins commandent, les gobelins travaillent, les gobelours frappent.",
+"Espèces": "Gobelin 60 %, Hobgobelin 30 %, Gobelours (Bugbear) 10 %",
+"Faction": "Légions gobelinoïdes",
+"Habitants au départ": "60 à 250"
+}
+fiche = {
+"agressivite": 8,
+"apport": "Ennemi organisé : butin, cartes, réputation.",
+"attitude_depart": "hostile",
+"batiments": "Camp de gobelins, d'orcs ou de bandits ; Forge, arsenal",
+"biomes": "forêt tempérée, collines, souterrains",
+"commerce": false,
+"croissance": 6,
+"defense": 4,
+"description": "Les hobgobelins commandent, les gobelins travaillent, les gobelours frappent.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Gobelin",
+"part_pct": 60
+}, {
+"espece": "Hobgobelin",
+"part_pct": 30
+}, {
+"espece": "Gobelours (Bugbear)",
+"part_pct": 10
+}],
+"evenements": "Guerre des clans, Horde en marche, Raid de pillards",
+"expansion": 5,
+"faction": "legions_gobelinoides",
+"id": "tribu_gobelinoide",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Tribu gobelinoïde",
+"par_carte_max": 3,
+"placement": "ruine ou grotte",
+"population_max": 250,
+"population_min": 60,
+"recrutement": false,
+"richesse": 200,
+"soldats": 60,
+"type": "tribu",
+"version": "v1"
+}

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xs130"]
+
+[resource]
+script = ExtResource("1_xs130")
+identifiant = &"liens-amical"
+categorie = &"liens"
+nom = "Amical"
+sous_categorie = "Attitude des PNJ (D&D)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Aide volontiers si le risque est faible. Avantage pour le persuader.",
+"Inspiré de (D&D)": "Attitude Amicale du Guide du maître (D&D)"
+}
+fiche = {
+"avantage": "avantage",
+"cibles": "toutes",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "conseil",
+"cout_or": 0,
+"description": "Aide volontiers si le risque est faible. Avantage pour le persuader.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Prix −10 % (provisoire). Peut donner des informations et des quêtes.",
+"entretien_or": 0,
+"famille": "attitude",
+"id": "amical",
+"inspire_de": "Attitude Amicale du Guide du maître (D&D)",
+"int_max_cible": 0,
+"licence": "srd",
+"loyaute_initiale": 50,
+"methode": "automatique",
+"modif_prix_pct": -10,
+"niveau_min": 1,
+"nom": "Amical",
+"nombre_max": 1,
+"rupture": "jamais",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

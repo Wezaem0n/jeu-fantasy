@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_f7fl3"]
+
+[resource]
+script = ExtResource("1_f7fl3")
+identifiant = &"sorts-faconnage-de-la-pierre"
+categorie = &"sorts"
+nom = "Façonnage de la pierre"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "clerc, druide, magicien",
+"concentration": false,
+"cout_energie": 6,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Façonne la pierre. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "faconnage_de_la_pierre",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 4,
+"nom": "Façonnage de la pierre",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

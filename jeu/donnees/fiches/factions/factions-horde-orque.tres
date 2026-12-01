@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_22h54"]
+
+[resource]
+script = ExtResource("1_22h54")
+identifiant = &"factions-horde-orque"
+categorie = &"factions"
+nom = "Horde orque"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "—",
+"Concept": "Tribus orques unies par la guerre et la conquête, menées par le plus fort.",
+"Ennemis (guerre)": "Royaume des Hommes, Clans nains des montagnes, Royaume elfique, Église de la Lumière, Ordre des paladins",
+"Inspiré de (D&D)": "Tribus orques du dieu borgne (Gruumsh, nom WotC)",
+"Membres": "Orcs, demi-orcs, ogres, worgs"
+}
+fiche = {
+"agressivite": 9,
+"alignement": "chaotique_mauvais",
+"attitude_depart": "hostile",
+"base": "",
+"biomes": "collines, montagnes, plaines, terres désolées",
+"chef": "Le chef de guerre le plus fort",
+"classes": "Barbare, guerrier, clerc (dieu borgne)",
+"description": "Tribus orques unies par la guerre et la conquête, menées par le plus fort.",
+"diplomatie": 1,
+"especes": "Orcs, demi-orcs, ogres",
+"expansion": 7,
+"gain_mission": 1,
+"id": "horde_orque",
+"ideaux": "Force, conquête, gloire au combat.",
+"inspire_de": "Tribus orques du dieu borgne (Gruumsh, nom WotC)",
+"jouable_1v1": true,
+"licence": "generique",
+"liens_monstres": "Worgs (apprivoisement), ogres et trolls (paiement)",
+"nom": "Horde orque",
+"objectifs": "Piller, conquérir et prouver sa force au dieu borgne.",
+"perte_trahison": 10,
+"puissance": 7,
+"rangs": [{
+"avantage": "Les orcs ne t'attaquent plus à vue",
+"nom": "Esclave libéré",
+"seuil": 1
+}, {
+"avantage": "Part du butin des raids",
+"nom": "Guerrier",
+"seuil": 3
+}, {
+"avantage": "Une bande d'orcs à commander",
+"nom": "Chef de bande",
+"seuil": 10
+}, {
+"avantage": "Défier le chef de guerre",
+"nom": "Champion",
+"seuil": 25
+}, {
+"avantage": "Toute la horde obéit",
+"nom": "Chef de guerre",
+"seuil": 50
+}],
+"recrutables": "Guerriers orcs, berserkers, chamans, ogres",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "guerre"
+}, {
+"faction": "clans_nains",
+"relation": "guerre"
+}, {
+"faction": "royaume_elfique",
+"relation": "guerre"
+}, {
+"faction": "communes_halfelines",
+"relation": "hostilite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "mefiance"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "hostilite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "paix"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "guerre"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "guerre"
+}, {
+"faction": "cercle_druidique",
+"relation": "hostilite"
+}, {
+"faction": "academie_des_mages",
+"relation": "hostilite"
+}, {
+"faction": "culte_du_ver",
+"relation": "paix"
+}, {
+"faction": "legion_des_morts",
+"relation": "hostilite"
+}],
+"remise_max_pct": 0,
+"reputation_depart": 0,
+"services": "Raids, guerriers, pillage",
+"taille": 30000,
+"type": "tribu",
+"version": "v1",
+"villes_depart": 3
+}

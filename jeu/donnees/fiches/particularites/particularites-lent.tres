@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xjlsc"]
+
+[resource]
+script = ExtResource("1_xjlsc")
+identifiant = &"particularites-lent"
+categorie = &"particularites"
+nom = "Lent"
+sous_categorie = "Malus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Agit toujours en dernier",
+"Type": "Malus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"cible": "toutes",
+"description": "Agit presque toujours en dernier. Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "Agit presque toujours en dernier.",
+"id": "lent",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 0,
+"modif_degats_pct": 0,
+"modif_deplacement": -1,
+"modif_initiative": -10,
+"modif_pv_pct": 0,
+"nom": "Lent",
+"origine": "anomalie_compensee",
+"poids": 5,
+"type": "malus",
+"version": "v1"
+}

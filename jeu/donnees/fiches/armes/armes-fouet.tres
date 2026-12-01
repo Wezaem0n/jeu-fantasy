@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_5onkc"]
+
+[resource]
+script = ExtResource("1_5onkc")
+identifiant = &"armes-fouet"
+categorie = &"armes"
+nom = "Fouet"
+sous_categorie = "De guerre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre",
+"Dégâts": "Tranchant",
+"Portée": "2 cases"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 4,
+"degats_type": "tranchant",
+"description": "Lanière de cuir, finesse et allonge 2 cases. Maîtrise D&D 5.2 : Ralentissement (−2 cases de déplacement).",
+"famille": "hast",
+"id": "fouet",
+"licence": "srd",
+"mains": "une",
+"maitrise_arme": "ralentissement",
+"materiau": "acier",
+"nom": "Fouet",
+"poids": 1.5,
+"portee": {
+"max": 2,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 2,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "au_choix",
+"version": "v1"
+}

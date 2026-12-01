@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_tpmsr"]
+
+[resource]
+script = ExtResource("1_tpmsr")
+identifiant = &"factions-cites-gnomes"
+categorie = &"factions"
+nom = "Cités gnomes"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Petites cités d'inventeurs et d'illusionnistes, amies des nains.",
+"Inspiré de (D&D)": "Gnomes de D&D, ennemis des kobolds",
+"Membres": "Gnomes"
+}

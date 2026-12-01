@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4vn7d"]
+
+[resource]
+script = ExtResource("1_4vn7d")
+identifiant = &"sorts-appel-de-familier"
+categorie = &"sorts"
+nom = "Appel de familier"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "magicien",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Invoque un familier. Durée D&D : jusqu'à dissipation (ou plusieurs jours) (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "appel_de_familier",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Appel de familier",
+"par_niveau_sup": 0,
+"portee": 2,
+"resolution": "automatique",
+"rituel": true,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

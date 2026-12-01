@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_bccvk"]
+
+[resource]
+script = ExtResource("1_bccvk")
+identifiant = &"capacites-insaisissable"
+categorie = &"capacites"
+nom = "Insaisissable"
+sous_categorie = "Roublard"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Roublard"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "roublard",
+"cout_energie": 0,
+"description": "Aucune attaque n'a l'avantage contre toi.",
+"duree": 0,
+"effet": "Aucune attaque n'a l'avantage contre toi.",
+"id": "insaisissable",
+"licence": "srd",
+"niveau_obtention": 18,
+"nom": "Insaisissable",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

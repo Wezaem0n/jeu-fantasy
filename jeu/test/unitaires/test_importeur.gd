@@ -94,7 +94,7 @@ func test_le_catalogue_retrouve_les_fiches_par_id_et_par_categorie() -> void:
 func test_les_fiches_du_jeu_sont_a_jour_avec_l_export() -> void:
 	# Les fiches rangées dans donnees/fiches doivent correspondre à l'export de l'app.
 	var catalogue := Catalogue.depuis_dossier()
-	assert_eq(catalogue.categorie(&"monstres").size(), 72, "avec le chef de bande gobelin léger de [02]")
+	assert_eq(catalogue.categorie(&"monstres").size(), 84, "avec le chef de bande gobelin léger de [02] et les 12 monstres de FP 12 à 20 passés en V1 (D4)")
 	assert_eq(catalogue.categorie(&"classes").size(), 6)
 	assert_eq(catalogue.categorie(&"especes").size(), 6)
 	assert_eq(catalogue.categorie(&"biomes").size(), 6)

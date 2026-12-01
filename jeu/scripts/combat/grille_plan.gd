@@ -1,11 +1,9 @@
 class_name GrillePlan
 extends RefCounted
-## Ce que le combat demande à la grille du plan, sans savoir si elle est en carrés
-## ou en hexagones (choix d'Alexandre en attente, tâche 2.2 de [02]).
-##
-## Le moteur de combat ne fait jamais de géométrie lui-même : il passe par ces
-## fonctions. La grille retenue en héritera ; en attendant, les tests utilisent une
-## grille d'essai (test/outils/grille_essai.gd).
+## Ce que le combat demande à la grille du plan. Le moteur de combat ne fait jamais
+## de géométrie lui-même : il passe par ces fonctions.
+## La grille retenue est GrilleCarree (cases carrées de 1,5 m, diagonales 1-2-1,
+## Validé par Alexandre le 1er décembre).
 ## Les distances et les tailles de zone sont en cases de 1,5 m.
 
 
@@ -51,7 +49,14 @@ func ligne_de_vue(_a: Vector2i, _b: Vector2i) -> bool:
 	return false
 
 
-## Bonus d'abri de la cible en b vue depuis a : 0, 2 (demi) ou 5 (trois quarts).
+const DEMI_ABRI := 2
+const TROIS_QUARTS := 5
+## Abri total : on ne peut pas viser.
+const ABRI_TOTAL := 100
+
+
+## Bonus d'abri de la cible en b vue depuis a : 0, DEMI_ABRI, TROIS_QUARTS, ou
+## ABRI_TOTAL quand on ne la voit pas.
 func abri(_a: Vector2i, _b: Vector2i) -> int:
 	return 0
 
@@ -63,9 +68,15 @@ func cases_de_zone(_forme: String, _origine: Vector2i, _taille: int, _direction:
 	return []
 
 
-## Les cases de départ d'un camp (0 = le joueur, 1 = les monstres), « nombre » cases
-## libres, les deux camps séparés d'environ « ecart » cases. Le plan créé pour la case
-## (biome, structure) choisira plus tard ; en attendant, la grille décide.
-func cases_de_depart(_camp: int, _nombre: int, _ecart: int) -> Array[Vector2i]:
+## Vrai si la case gêne la ligne tracée du centre de a au centre de b (une créature
+## dans cette case donne alors un demi-abri, D&D).
+func gene_la_ligne(_a: Vector2i, _b: Vector2i, _case: Vector2i) -> bool:
+	return false
+
+
+## Les cases de départ d'un camp (0 = le joueur, 1 = les monstres) : une case (le coin
+## haut-gauche) par créature, d'après leurs tailles (1 = une case, 2 = 2 × 2…), les
+## deux camps séparés d'environ « ecart » cases.
+func cases_de_depart(_camp: int, _tailles: Array, _ecart: int) -> Array[Vector2i]:
 	push_error("GrillePlan.cases_de_depart() à définir par la grille retenue")
 	return []

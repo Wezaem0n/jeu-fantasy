@@ -42,9 +42,9 @@ var _numero_suivant: int = 1
 ## Nombre de rencontres jouées : le numéro de la suivante choisit son flux de combat.
 var rencontres_jouees: int = 0
 ## Crée le plan d'une rencontre : (partie, numéro) -> GrillePlan. Pas sauvegardé :
-## c'est du code du jeu. Vide tant que la grille n'est pas choisie (tâche 2.2) ;
-## les tests y mettent la grille d'essai.
-var fabrique_de_plan: Callable = Callable()
+## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
+## du biome et les salles de donjon ([02] 2.9) prendront la place.
+var fabrique_de_plan: Callable = Partie.plan_par_defaut
 
 const MAX_COMPAGNONS: int = 3
 const VILLE_DE_DEPART: StringName = &"ville-depart"
@@ -55,6 +55,11 @@ func _init(seed_partie: int = 0, catalogue_du_jeu: Catalogue = null) -> void:
 	catalogue = catalogue_du_jeu if catalogue_du_jeu else Catalogue.new()
 	reglages = Reglages.charger()
 	_relier_horloge()
+
+
+## Plan de pleine nature de 30 × 30 cases sans décor (Provisoire, [02] 2.2).
+static func plan_par_defaut(_partie: Partie, _numero: int) -> GrillePlan:
+	return GrilleCarree.new(30, 30)
 
 
 ## Lance une nouvelle partie depuis l'écran Nouvelle partie, ou null si le lancement
@@ -315,7 +320,8 @@ static func rejouer(depart: Variant, ordres: Array, catalogue_du_jeu: Catalogue 
 		partie = Partie.new(int(depart), catalogue_du_jeu)
 	if partie == null:
 		return null
-	partie.fabrique_de_plan = fabrique
+	if fabrique.is_valid():
+		partie.fabrique_de_plan = fabrique
 	for donnees: Dictionary in ordres:
 		var raison := partie.executer(Ordres.depuis_dict(donnees))
 		if not raison.is_empty():

@@ -1,7 +1,6 @@
 extends GutTest
 ## L'ordre « combattre » : une rencontre résolue par le moteur de combat et rendue à
-## la partie (PV, XP, morts, temps). La grille d'essai remplace le plan en attendant
-## le choix de la grille (2.2).
+## la partie (PV, XP, morts, temps), sur le plan de pleine nature par défaut.
 
 var catalogue: Catalogue
 
@@ -10,25 +9,18 @@ func before_all() -> void:
 	catalogue = Catalogue.depuis_dossier()
 
 
-static func _plan_d_essai(_partie: Partie, _numero: int) -> GrillePlan:
-	return GrilleEssai.new()
-
-
 func _lancement(seed_partie: int) -> Lancement:
 	return Lancement.new(seed_partie, {"nom": "Aldric", "espece": "especes-humain", "classe": "classes-guerrier",
 		"serie": 0, "placement": [0, 1, 2, 3, 4, 5]})
 
 
 func _partie(seed_partie: int = 99) -> Partie:
-	var partie := Partie.lancer(_lancement(seed_partie), catalogue)
-	partie.fabrique_de_plan = _plan_d_essai
-	return partie
+	return Partie.lancer(_lancement(seed_partie), catalogue)
 
 
-func test_refuse_sans_plan_de_combat() -> void:
-	var partie := Partie.lancer(_lancement(99), catalogue)
-	var raison := partie.executer(OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 1}]))
-	assert_string_contains(raison, "grille")
+func test_le_plan_par_defaut_est_la_grille_carree() -> void:
+	var partie := _partie()
+	assert_true(partie.fabrique_de_plan.call(partie, 1) is GrilleCarree)
 
 
 func test_refuse_une_rencontre_mal_formee() -> void:
@@ -62,7 +54,7 @@ func test_meme_lancement_memes_ordres_meme_partie() -> void:
 	partie.executer(OrdreSeReposer.new(&"court"))
 	if not partie.est_terminee() and partie.heros_principal() and partie.heros_principal().pv > 0:
 		partie.executer(OrdreCombattre.new(composition))
-	var rejouee := Partie.rejouer(partie.lancement, partie.journal_ordres, catalogue, _plan_d_essai)
+	var rejouee := Partie.rejouer(partie.lancement, partie.journal_ordres, catalogue)
 	assert_eq(rejouee.empreinte(), partie.empreinte())
 	var rechargee := Partie.depuis_dict(partie.vers_dict(), catalogue)
 	assert_eq(rechargee.rencontres_jouees, partie.rencontres_jouees)

@@ -47,8 +47,6 @@ func charger_parametres(donnees: Dictionary) -> void:
 func verifier(partie: Partie) -> String:
 	if partie.groupe.is_empty():
 		return "Aucun héros pour combattre."
-	if not partie.fabrique_de_plan.is_valid():
-		return "Le plan de combat attend le choix de la grille (tâche 2.2)."
 	if partie.horloge.actions_restantes() < 1:
 		return "Plus d'action aujourd'hui."
 	if monstres.is_empty():

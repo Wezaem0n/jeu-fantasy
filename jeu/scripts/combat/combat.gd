@@ -6,14 +6,15 @@ extends RefCounted
 ## pour les monstres) et au combat calculé (l'IA joue tout : jouer_jusqu_a_la_fin()).
 ## Tous les dés viennent d'un seul flux de la seed (domaine « combat », contexte =
 ## la rencontre) : la même rencontre jouée de la même façon donne le même combat.
-## La géométrie passe toujours par la GrillePlan.
+## La géométrie passe toujours par la GrillePlan (GrilleCarree, Validé) ; le combat
+## ajoute seulement les grandes créatures, qui occupent plusieurs cases.
 ##
 ## Ce qui est couvert : initiative partagée par fiche, tours et actions, déplacement
 ## avec attaques d'opportunité, résolution en %, critiques, qualité des armes,
 ## résistances, jets contre la mort, briques des fiches de J1 (modificateur, soin,
 ## ressource, état, dégâts, déclencheurs « attaque touchée » et « PV à 0 »),
 ## IA (meute, agressif, tireur), moral et fuite, fin du combat.
-## Pas encore : sorts à zone et zones persistantes (attendent la grille), Bouclier
+## Pas encore : sorts à zone et zones persistantes (la grille sait tracer les zones), Bouclier
 ## et le mana (attendent [03]), invocation, dissipation, déplacement forcé, surprise
 ## donnée par la rencontre (champ « surpris » prêt).
 
@@ -58,10 +59,10 @@ static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage],
 		var fiche := catalogue_du_jeu.fiche(StringName(str(groupe.get("fiche", ""))))
 		for n in int(groupe.get("nombre", 0)):
 			adversaires.append(Combattant.depuis_monstre(fiche, n + 1, catalogue_du_jeu))
-	var cases := grille_du_plan.cases_de_depart(0, heros.size(), ecart)
+	var cases := grille_du_plan.cases_de_depart(0, heros.map(func(c: Combattant) -> int: return c.taille), ecart)
 	for i in heros.size():
 		heros[i].case = cases[i]
-	cases = grille_du_plan.cases_de_depart(1, adversaires.size(), ecart)
+	cases = grille_du_plan.cases_de_depart(1, adversaires.map(func(c: Combattant) -> int: return c.taille), ecart)
 	for i in adversaires.size():
 		adversaires[i].case = cases[i]
 	var liste: Array[Combattant] = []
@@ -210,9 +211,84 @@ func _jet_contre_la_mort(c: Combattant) -> void:
 
 func occupant(case: Vector2i) -> Combattant:
 	for c in combattants:
-		if c.est_present() and c.case == case:
+		if c.est_present() and _dans_empreinte(case, c.case, c.taille):
 			return c
 	return null
+
+
+## Les cases d'une créature dont le coin haut-gauche est « coin » : 1 case pour les
+## tailles 1 (Très petite à Moyenne), 2 × 2 pour Grande, 3 × 3, 4 × 4 ([02] 2.3).
+static func empreinte(coin: Vector2i, taille: int) -> Array[Vector2i]:
+	var liste: Array[Vector2i] = []
+	for dy in maxi(1, taille):
+		for dx in maxi(1, taille):
+			liste.append(coin + Vector2i(dx, dy))
+	return liste
+
+
+static func _dans_empreinte(case: Vector2i, coin: Vector2i, taille: int) -> bool:
+	var t := maxi(1, taille)
+	return case.x >= coin.x and case.y >= coin.y and case.x < coin.x + t and case.y < coin.y + t
+
+
+## Distance entre deux créatures : de leurs cases les plus proches ([02] 2.3).
+func distance_entre(a: Combattant, b: Combattant) -> int:
+	return _distance_empreintes(a.case, a.taille, b.case, b.taille)
+
+
+func _distance_empreintes(coin_a: Vector2i, taille_a: int, coin_b: Vector2i, taille_b: int) -> int:
+	if taille_a <= 1 and taille_b <= 1:
+		return grille.distance(coin_a, coin_b)
+	var meilleure := 1000000
+	for case_a in empreinte(coin_a, taille_a):
+		for case_b in empreinte(coin_b, taille_b):
+			meilleure = mini(meilleure, grille.distance(case_a, case_b))
+	return meilleure
+
+
+## Abri de la cible vue d'une créature posée en « coin » : la meilleure de ses cases
+## vers la meilleure case de la cible. Une autre créature sur la ligne donne au moins
+## un demi-abri (D&D). Au moins GrillePlan.ABRI_TOTAL : on ne peut pas viser.
+func abri_depuis(coin: Vector2i, taille: int, tireur: Combattant, cible: Combattant) -> int:
+	var meilleur := 1000000
+	var paire := [coin, cible.case]
+	for case_a in empreinte(coin, taille):
+		for case_b in empreinte(cible.case, cible.taille):
+			var valeur := grille.abri(case_a, case_b)
+			if valeur < meilleur:
+				meilleur = valeur
+				paire = [case_a, case_b]
+	if meilleur < GrillePlan.DEMI_ABRI:
+		for autre in combattants:
+			if autre == tireur or autre == cible or not autre.est_present():
+				continue
+			for case in empreinte(autre.case, autre.taille):
+				if grille.gene_la_ligne(paire[0], paire[1], case):
+					return GrillePlan.DEMI_ABRI
+	return meilleur
+
+
+func _voit(coin: Vector2i, taille: int, tireur: Combattant, cible: Combattant) -> bool:
+	return abri_depuis(coin, taille, tireur, cible) < GrillePlan.ABRI_TOTAL
+
+
+func _au_bord(coin: Vector2i, taille: int) -> bool:
+	return empreinte(coin, taille).any(func(case: Vector2i) -> bool: return grille.est_au_bord(case))
+
+
+## Coût d'un pas d'une créature : le plus cher de ses cases (−1 si l'une ne passe pas).
+func _cout_du_pas(c: Combattant, de: Vector2i, vers: Vector2i, parite: int) -> int:
+	if c.taille <= 1:
+		return grille.cout_du_pas(de, vers, parite)
+	var cout := 0
+	for dy in c.taille:
+		for dx in c.taille:
+			var decalage := Vector2i(dx, dy)
+			var cout_case := grille.cout_du_pas(de + decalage, vers + decalage, parite)
+			if cout_case < 0:
+				return -1
+			cout = maxi(cout, cout_case)
+	return cout
 
 
 func ennemis_de(c: Combattant) -> Array[Combattant]:
@@ -232,7 +308,7 @@ func allies_de(c: Combattant) -> Array[Combattant]:
 
 
 func au_contact(a: Combattant, b: Combattant) -> bool:
-	return grille.distance(a.case, b.case) <= 1
+	return distance_entre(a, b) <= 1
 
 
 func ennemis_debout_au_contact(c: Combattant) -> Array[Combattant]:
@@ -246,7 +322,8 @@ func cases_accessibles(c: Combattant, budget: int = -1) -> Dictionary:
 	var occupees := {}
 	for autre in combattants:
 		if autre.est_present() and autre != c:
-			occupees[autre.case] = autre
+			for case_autre in empreinte(autre.case, autre.taille):
+				occupees[case_autre] = autre
 	# Dijkstra par seaux (les coûts sont de petits entiers) ; l'état garde la parité
 	# des diagonales déjà faites, pour les grilles où elle change le coût du pas.
 	var depart := [c.case, 0]
@@ -264,11 +341,17 @@ func cases_accessibles(c: Combattant, budget: int = -1) -> Dictionary:
 				continue
 			var case: Vector2i = etat[0]
 			for voisin in grille.voisins(case):
-				var cout_pas := grille.cout_du_pas(case, voisin, etat[1])
+				var cout_pas := _cout_du_pas(c, case, voisin, etat[1])
 				if cout_pas < 0:
 					continue
-				var occupe: Combattant = occupees.get(voisin)
-				if occupe and occupe.camp != c.camp:
+				# On traverse un allié ; un ennemi seulement s'il a 2 tailles d'écart (D&D).
+				var bloque := false
+				for case_voisine in empreinte(voisin, c.taille):
+					var occupe: Combattant = occupees.get(case_voisine)
+					if occupe and occupe.camp != c.camp and absi(occupe.taille - c.taille) < 2:
+						bloque = true
+						break
+				if bloque:
 					continue
 				var total: int = cout_courant + cout_pas
 				if total > maximum:
@@ -284,7 +367,7 @@ func cases_accessibles(c: Combattant, budget: int = -1) -> Dictionary:
 	var resultat := {}
 	for etat: Array in couts:
 		var case: Vector2i = etat[0]
-		if occupees.has(case):
+		if empreinte(case, c.taille).any(func(x: Vector2i) -> bool: return occupees.has(x)):
 			continue
 		if not resultat.has(case) or couts[etat] < resultat[case]["cout"]:
 			resultat[case] = {"cout": couts[etat], "etat": etat}
@@ -318,7 +401,7 @@ func deplacer(c: Combattant, destination: Vector2i) -> String:
 	var chemin: Array = accessibles[destination]["chemin"]
 	var diagonales := 0
 	for pas: Vector2i in chemin:
-		var cout_pas := grille.cout_du_pas(c.case, pas, diagonales % 2)
+		var cout_pas := _cout_du_pas(c, c.case, pas, diagonales % 2)
 		_attaques_d_opportunite(c, pas)
 		if not c.est_debout():
 			return ""
@@ -335,7 +418,7 @@ func _attaques_d_opportunite(c: Combattant, vers: Vector2i) -> void:
 	for e in ennemis_de(c):
 		if not (e.est_debout() and e.reaction) or e.attaques_au_contact().is_empty():
 			continue
-		if grille.distance(e.case, c.case) <= 1 and grille.distance(e.case, vers) > 1:
+		if distance_entre(e, c) <= 1 and _distance_empreintes(e.case, e.taille, vers, c.taille) > 1:
 			e.reaction = false
 			_noter("%s quitte l'allonge de %s : attaque d'opportunité." % [c.nom, e.nom])
 			_resoudre_attaque(e, c, _meilleure_attaque(e, e.attaques_au_contact()))
@@ -348,18 +431,18 @@ func chance_de_toucher(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 	if not _peut_viser(a, cible, attaque):
 		return 0
 	return RegleReussite.chance(int(attaque["bonus"]) + a.total_modificateurs("attaque"),
-		cible.ca() + grille.abri(a.case, cible.case), _avantage(a, cible, attaque))
+		cible.ca() + abri_depuis(a.case, a.taille, a, cible), _avantage(a, cible, attaque))
 
 
 func _peut_viser(a: Combattant, cible: Combattant, attaque: Dictionary) -> bool:
-	return cible.est_present() and grille.distance(a.case, cible.case) <= int(attaque["portee"]) \
-		and grille.ligne_de_vue(a.case, cible.case)
+	return cible.est_present() and distance_entre(a, cible) <= int(attaque["portee"]) \
+		and _voit(a.case, a.taille, a, cible)
 
 
 func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 	var avantages := 0
 	var desavantages := 0
-	var au_contact_ := int(attaque["portee"]) <= 1 or grille.distance(a.case, cible.case) <= 1
+	var au_contact_ := int(attaque["portee"]) <= 1 or distance_entre(a, cible) <= 1
 	if cible.a_etat(&"etats-a-terre"):
 		if au_contact_:
 			avantages += 1
@@ -406,7 +489,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 		_noter("%s attaque %s (%s, %d %%) : raté." % [a.nom, cible.nom, attaque["nom"], chance])
 		return resultat
 	# Un coup au contact sur une créature à terre et inconsciente est critique (D&D).
-	var critique := (not cible.est_debout() and grille.distance(a.case, cible.case) <= 1) \
+	var critique := (not cible.est_debout() and distance_entre(a, cible) <= 1) \
 		or flux.reussite(RegleReussite.CHANCE_CRITIQUE)
 	var degats := RegleReussite.degats(flux, attaque["des"], critique, str(attaque.get("qualite", ""))) \
 		+ a.total_modificateurs("degats")
@@ -815,6 +898,8 @@ func _ia_monstre(c: Combattant) -> void:
 		var cible := _plus_faible(c, cibles)
 		if not _peut_viser(c, cible, tir):
 			_s_approcher(c, cible, int(tir["portee"]))
+		elif abri_depuis(c.case, c.taille, c, cible) > 0:
+			_degager_la_ligne(c, cible, int(tir["portee"]))
 		if c.est_debout() and _peut_viser(c, cible, tir) and ennemis_debout_au_contact(c).is_empty():
 			attaquer(c, cible, c.attaques.find(tir))
 			return
@@ -877,12 +962,12 @@ func _ia_fuir(c: Combattant) -> void:
 	var meilleure := c.case
 	var meilleur_score := 1000000
 	for case: Vector2i in accessibles:
-		var score := 0 if grille.est_au_bord(case) else 1000
+		var score := 0 if _au_bord(case, c.taille) else 1000
 		score += int(accessibles[case]["cout"])
 		if score < meilleur_score or (score == meilleur_score and _avant(case, meilleure)):
 			meilleur_score = score
 			meilleure = case
-	if meilleure == c.case and not grille.est_au_bord(c.case):
+	if meilleure == c.case and not _au_bord(c.case, c.taille):
 		# Pas de bord atteignable ce tour : s'éloigner du plus d'ennemis possible.
 		for case: Vector2i in accessibles:
 			var score := -_distance_aux_ennemis(c, case)
@@ -890,17 +975,41 @@ func _ia_fuir(c: Combattant) -> void:
 				meilleur_score = score
 				meilleure = case
 	deplacer(c, meilleure)
-	if c.est_debout() and grille.est_au_bord(c.case):
+	if c.est_debout() and _au_bord(c.case, c.taille):
 		c.sorti = true
 		_noter("%s s'enfuit du plan." % c.nom)
 		evenement.emit(&"fuite", {"id": c.id})
 		_verifier_fin()
 
 
+## Un tireur dont la cible est à l'abri cherche une case d'où la ligne est plus
+## dégagée, à portée et hors du contact des ennemis, au moindre coût.
+func _degager_la_ligne(c: Combattant, cible: Combattant, portee: int) -> void:
+	var accessibles := cases_accessibles(c)
+	var meilleure := c.case
+	var meilleur_abri := abri_depuis(c.case, c.taille, c, cible)
+	var meilleur_cout := 0
+	for case: Vector2i in accessibles:
+		if _distance_empreintes(case, c.taille, cible.case, cible.taille) > portee:
+			continue
+		if ennemis_de(c).any(func(e: Combattant) -> bool: return e.est_debout() and _distance_empreintes(case, c.taille, e.case, e.taille) <= 1):
+			continue
+		var valeur := abri_depuis(case, c.taille, c, cible)
+		var cout: int = accessibles[case]["cout"]
+		# Rester sur place ne coûte rien : on ne bouge que pour un abri plus faible.
+		if valeur < meilleur_abri or (valeur == meilleur_abri and meilleure != c.case \
+				and (cout < meilleur_cout or (cout == meilleur_cout and _avant(case, meilleure)))):
+			meilleure = case
+			meilleur_abri = valeur
+			meilleur_cout = cout
+	if meilleure != c.case:
+		deplacer(c, meilleure)
+
+
 func _distance_aux_ennemis(c: Combattant, case: Vector2i) -> int:
 	var total := 0
 	for e in ennemis_de(c):
-		total += grille.distance(case, e.case)
+		total += _distance_empreintes(case, c.taille, e.case, e.taille)
 	return total
 
 
@@ -908,13 +1017,13 @@ func _distance_aux_ennemis(c: Combattant, case: Vector2i) -> int:
 func _s_approcher(c: Combattant, cible: Combattant, portee: int) -> void:
 	var accessibles := cases_accessibles(c)
 	var meilleure := c.case
-	var meilleure_distance := grille.distance(c.case, cible.case)
+	var meilleure_distance := distance_entre(c, cible)
 	var meilleur_cout := 0
 	for case: Vector2i in accessibles:
-		var d := grille.distance(case, cible.case)
+		var d := _distance_empreintes(case, c.taille, cible.case, cible.taille)
 		var cout: int = accessibles[case]["cout"]
-		var bonne := d <= portee and grille.ligne_de_vue(case, cible.case)
-		var meilleure_bonne := meilleure_distance <= portee and grille.ligne_de_vue(meilleure, cible.case)
+		var bonne := d <= portee and _voit(case, c.taille, c, cible)
+		var meilleure_bonne := meilleure_distance <= portee and _voit(meilleure, c.taille, c, cible)
 		var mieux := false
 		if bonne != meilleure_bonne:
 			mieux = bonne
@@ -935,8 +1044,8 @@ func _plus_proche(c: Combattant, liste: Array) -> Combattant:
 		if meilleur == null:
 			meilleur = e
 			continue
-		var d := grille.distance(c.case, e.case)
-		var dm := grille.distance(c.case, meilleur.case)
+		var d := distance_entre(c, e)
+		var dm := distance_entre(c, meilleur)
 		if d < dm or (d == dm and e.pv < meilleur.pv):
 			meilleur = e
 	return meilleur
@@ -945,7 +1054,7 @@ func _plus_proche(c: Combattant, liste: Array) -> Combattant:
 func _plus_faible(c: Combattant, liste: Array) -> Combattant:
 	var meilleur: Combattant = null
 	for e: Combattant in liste:
-		if meilleur == null or e.pv < meilleur.pv or (e.pv == meilleur.pv and grille.distance(c.case, e.case) < grille.distance(c.case, meilleur.case)):
+		if meilleur == null or e.pv < meilleur.pv or (e.pv == meilleur.pv and distance_entre(c, e) < distance_entre(c, meilleur)):
 			meilleur = e
 	return meilleur
 

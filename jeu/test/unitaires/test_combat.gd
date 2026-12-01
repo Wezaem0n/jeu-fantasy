@@ -1,6 +1,6 @@
 extends GutTest
 ## Tests du moteur de combat (tâches 2.1 à 2.8 de [02], Proposé), sur la grille
-## d'essai (pas la règle du jeu : la grille attend le choix 2.2).
+## carrée du plan (Validé).
 
 const SEED := 424242
 
@@ -36,7 +36,7 @@ func _combat(heros: Array[Combattant], monstres: Array[Combattant], numero: int)
 	for i in monstres.size():
 		monstres[i].case = Vector2i(15 - monstres.size() / 2 + i, 15 + i % 2)
 		liste.append(monstres[i])
-	var combat := Combat.new(GrilleEssai.new(), liste, Hasard.flux(SEED, "combat", [numero]), catalogue, reglages)
+	var combat := Combat.new(GrilleCarree.new(), liste, Hasard.flux(SEED, "combat", [numero]), catalogue, reglages)
 	combat.poser_effets_permanents()
 	return combat
 
@@ -51,7 +51,7 @@ func _tour_de(combat: Combat, c: Combattant) -> void:
 
 
 func _combat_place(liste: Array[Combattant], numero: int = 1) -> Combat:
-	var combat := Combat.new(GrilleEssai.new(), liste, Hasard.flux(SEED, "combat", [numero]), catalogue, reglages)
+	var combat := Combat.new(GrilleCarree.new(), liste, Hasard.flux(SEED, "combat", [numero]), catalogue, reglages)
 	combat.poser_effets_permanents()
 	combat.commencer()
 	return combat
@@ -129,7 +129,8 @@ func test_on_ne_traverse_pas_un_ennemi_ni_un_mur() -> void:
 	g.case = Vector2i(5, 5)
 	loup.case = Vector2i(20, 20)
 	var combat := _combat_place([g, loup] as Array[Combattant])
-	(combat.grille as GrilleEssai).murs = {Vector2i(6, 4): true, Vector2i(6, 5): true, Vector2i(6, 6): true}
+	for y in [4, 5, 6]:
+		(combat.grille as GrilleCarree).poser(Vector2i(6, y), GrilleCarree.MUR)
 	_tour_de(combat, g)
 	var accessibles := combat.cases_accessibles(g, 2)
 	assert_false(accessibles.has(Vector2i(7, 5)), "le mur oblige à le contourner")

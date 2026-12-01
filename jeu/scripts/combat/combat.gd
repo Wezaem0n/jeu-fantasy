@@ -1,0 +1,934 @@
+class_name Combat
+extends RefCounted
+## Un combat sur le plan, sans affichage (tâches 2.1 à 2.8 de [02], Proposé).
+##
+## Le même moteur sert au combat joué (le joueur choisit pour ses personnages, l'IA
+## pour les monstres) et au combat calculé (l'IA joue tout : jouer_jusqu_a_la_fin()).
+## Tous les dés viennent d'un seul flux de la seed (domaine « combat », contexte =
+## la rencontre) : la même rencontre jouée de la même façon donne le même combat.
+## La géométrie passe toujours par la GrillePlan.
+##
+## Ce qui est couvert : initiative partagée par fiche, tours et actions, déplacement
+## avec attaques d'opportunité, résolution en %, critiques, qualité des armes,
+## résistances, jets contre la mort, briques des fiches de J1 (modificateur, soin,
+## ressource, état, dégâts, déclencheurs « attaque touchée » et « PV à 0 »),
+## IA (meute, agressif, tireur), moral et fuite, fin du combat.
+## Pas encore : sorts à zone et zones persistantes (attendent la grille), Bouclier
+## et le mana (attendent [03]), invocation, dissipation, déplacement forcé, surprise
+## donnée par la rencontre (champ « surpris » prêt).
+
+signal evenement(nom: StringName, donnees: Dictionary)
+
+const ISSUES_VICTOIRE: Array[String] = ["victoire", "monstres_fuient"]
+
+var grille: GrillePlan
+var catalogue: Catalogue
+var reglages: Reglages
+var flux: FluxHasard
+var combattants: Array[Combattant] = []
+var ordre: Array[Combattant] = []
+var round: int = 0
+var index_tour: int = -1
+## "" tant que le combat dure ; puis victoire, monstres_fuient, heros_fuient, defaite ou interrompu.
+var issue: String = ""
+var journal: Array[String] = []
+var _moral_teste: Dictionary = {}
+
+
+func _init(grille_du_plan: GrillePlan, liste: Array[Combattant], flux_combat: FluxHasard,
+		catalogue_du_jeu: Catalogue = null, reglages_du_jeu: Reglages = null) -> void:
+	grille = grille_du_plan
+	combattants = liste
+	flux = flux_combat
+	catalogue = catalogue_du_jeu if catalogue_du_jeu else Catalogue.new()
+	reglages = reglages_du_jeu if reglages_du_jeu else Reglages.charger()
+
+
+# --- Déroulement -------------------------------------------------------------
+
+## Tire l'initiative (1d20 + Dextérité ; un seul jet pour les monstres d'une même
+## fiche, qui jouent à la suite) puis ouvre le premier tour.
+func commencer() -> void:
+	var jets := {}
+	for c in combattants:
+		var cle := String(c.fiche_id) if c.camp == Combattant.MONSTRES and c.fiche_id != &"" else c.id
+		if not jets.has(cle):
+			jets[cle] = flux.de(20) + c.modificateur_de("dexterite")
+		c.initiative = jets[cle]
+	ordre = combattants.duplicate()
+	var rang := {}
+	for i in combattants.size():
+		rang[combattants[i]] = i
+	ordre.sort_custom(func(a: Combattant, b: Combattant) -> bool:
+		if a.initiative != b.initiative:
+			return a.initiative > b.initiative
+		if a.modificateur_de("dexterite") != b.modificateur_de("dexterite"):
+			return a.modificateur_de("dexterite") > b.modificateur_de("dexterite")
+		return rang[a] < rang[b])
+	round = 1
+	index_tour = -1
+	_noter("Initiative : %s." % ", ".join(ordre.map(func(c: Combattant) -> String: return "%s %d" % [c.nom, c.initiative])))
+	_tour_suivant()
+
+
+## La créature dont c'est le tour, ou null si le combat est fini.
+func acteur() -> Combattant:
+	if not issue.is_empty() or index_tour < 0 or index_tour >= ordre.size():
+		return null
+	return ordre[index_tour]
+
+
+## Fin du tour de l'acteur : les effets « jusqu'à la fin de mon tour » tombent.
+func finir_tour() -> void:
+	var c := acteur()
+	if c == null:
+		return
+	_expirer(c, "fin_tour")
+	_verifier_fin()
+	if issue.is_empty():
+		_tour_suivant()
+
+
+## Joue tout le combat avec l'IA (combat calculé, tests). Renvoie l'issue.
+func jouer_jusqu_a_la_fin() -> String:
+	if round == 0:
+		commencer()
+	var limite := int(reglages.valeur("combat.rounds_max", 100))
+	while issue.is_empty():
+		if round > limite:
+			issue = "interrompu"
+			break
+		jouer_ia(acteur())
+	return issue
+
+
+func est_fini() -> bool:
+	return not issue.is_empty()
+
+
+func _tour_suivant() -> void:
+	while issue.is_empty():
+		index_tour += 1
+		if index_tour >= ordre.size():
+			index_tour = 0
+			round += 1
+			evenement.emit(&"nouveau_round", {"round": round})
+		var c := ordre[index_tour]
+		if not c.est_present():
+			continue
+		if _commencer_tour(c):
+			return
+		_expirer(c, "fin_tour")
+		_verifier_fin()
+
+
+## Prépare le tour de c. Faux si c ne peut pas jouer ce tour (à terre, surpris…).
+func _commencer_tour(c: Combattant) -> bool:
+	c.actions = 1
+	c.actions_bonus = 1
+	c.reaction = true
+	c.deja_ce_tour = {}
+	c.deplacement = c.vitesse()
+	_expirer(c, "debut_tour")
+	# Recharge 5-6 des pouvoirs qui en ont une (toile de l'araignée).
+	for cle: String in c.ressources.keys():
+		if c.ressources[cle] == 0 and _a_recharge_5_6(c, cle) and flux.de(6) >= 5:
+			c.ressources[cle] = 1
+	if c.surpris:
+		c.surpris = false
+		_noter("%s est surpris et ne joue pas." % c.nom)
+		return false
+	if c.est_personnage and c.pv <= 0:
+		_jet_contre_la_mort(c)
+		return false
+	if not c.est_debout():
+		return false
+	if c.a_etat(&"etats-a-terre"):
+		# Se relever coûte la moitié du déplacement (D&D).
+		c.etats.erase(&"etats-a-terre")
+		c.deplacement = c.vitesse() / 2
+	evenement.emit(&"debut_tour", {"id": c.id, "round": round})
+	return true
+
+
+func _a_recharge_5_6(c: Combattant, cle: String) -> bool:
+	if c.fiche_id == &"":
+		return false
+	var fiche := catalogue.fiche(c.fiche_id)
+	return fiche != null and str((fiche.valeur("recharges", {}) as Dictionary).get(cle, "")) == "recharge_5_6"
+
+
+func _jet_contre_la_mort(c: Combattant) -> void:
+	if c.stable or c.mort:
+		return
+	if flux.reussite(int(reglages.valeur("combat.chance_jet_contre_la_mort", 55))):
+		c.jets_reussis += 1
+	else:
+		c.jets_rates += 1
+	_noter("%s lutte contre la mort : %d réussite(s), %d échec(s)." % [c.nom, c.jets_reussis, c.jets_rates])
+	if c.jets_reussis >= 3:
+		c.stable = true
+		_noter("%s est stabilisé." % c.nom)
+	elif c.jets_rates >= 3:
+		_mourir(c, "Mort de ses blessures")
+
+
+# --- Lecture du plan ---------------------------------------------------------
+
+func occupant(case: Vector2i) -> Combattant:
+	for c in combattants:
+		if c.est_present() and c.case == case:
+			return c
+	return null
+
+
+func ennemis_de(c: Combattant) -> Array[Combattant]:
+	var liste: Array[Combattant] = []
+	for autre in combattants:
+		if autre.camp != c.camp and autre.est_present():
+			liste.append(autre)
+	return liste
+
+
+func allies_de(c: Combattant) -> Array[Combattant]:
+	var liste: Array[Combattant] = []
+	for autre in combattants:
+		if autre != c and autre.camp == c.camp and autre.est_present():
+			liste.append(autre)
+	return liste
+
+
+func au_contact(a: Combattant, b: Combattant) -> bool:
+	return grille.distance(a.case, b.case) <= 1
+
+
+func ennemis_debout_au_contact(c: Combattant) -> Array[Combattant]:
+	return ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout() and au_contact(c, e))
+
+
+## Coût de déplacement de chaque case qu'on peut atteindre ce tour (et le chemin).
+## On traverse un allié sans s'y arrêter ; on ne traverse pas un ennemi.
+func cases_accessibles(c: Combattant, budget: int = -1) -> Dictionary:
+	var maximum := c.deplacement if budget < 0 else budget
+	var occupees := {}
+	for autre in combattants:
+		if autre.est_present() and autre != c:
+			occupees[autre.case] = autre
+	# Dijkstra par seaux (les coûts sont de petits entiers) ; l'état garde la parité
+	# des diagonales déjà faites, pour les grilles où elle change le coût du pas.
+	var depart := [c.case, 0]
+	var couts := {depart: 0}
+	var precedent := {}
+	var seaux: Array = [[depart]]
+	var cout_courant := 0
+	while cout_courant < seaux.size():
+		var seau: Array = seaux[cout_courant]
+		var i := 0
+		while i < seau.size():
+			var etat: Array = seau[i]
+			i += 1
+			if couts[etat] != cout_courant:
+				continue
+			var case: Vector2i = etat[0]
+			for voisin in grille.voisins(case):
+				var cout_pas := grille.cout_du_pas(case, voisin, etat[1])
+				if cout_pas < 0:
+					continue
+				var occupe: Combattant = occupees.get(voisin)
+				if occupe and occupe.camp != c.camp:
+					continue
+				var total: int = cout_courant + cout_pas
+				if total > maximum:
+					continue
+				var suivant := [voisin, (etat[1] + int(grille.est_diagonale(case, voisin))) % 2]
+				if not couts.has(suivant) or total < couts[suivant]:
+					couts[suivant] = total
+					precedent[suivant] = etat
+					while seaux.size() <= total:
+						seaux.append([])
+					seaux[total].append(suivant)
+		cout_courant += 1
+	var resultat := {}
+	for etat: Array in couts:
+		var case: Vector2i = etat[0]
+		if occupees.has(case):
+			continue
+		if not resultat.has(case) or couts[etat] < resultat[case]["cout"]:
+			resultat[case] = {"cout": couts[etat], "etat": etat}
+	for case: Vector2i in resultat:
+		var chemin: Array[Vector2i] = []
+		var courant: Array = resultat[case]["etat"]
+		while precedent.has(courant):
+			chemin.push_front(courant[0])
+			courant = precedent[courant]
+		resultat[case]["chemin"] = chemin
+		resultat[case].erase("etat")
+	return resultat
+
+
+static func _avant(a: Vector2i, b: Vector2i) -> bool:
+	return a.y < b.y or (a.y == b.y and a.x < b.x)
+
+
+# --- Ordres d'un tour --------------------------------------------------------
+
+## Déplace c jusqu'à la case, pas à pas. Quitter l'allonge d'un ennemi sans s'être
+## désengagé provoque son attaque d'opportunité. "" ou la raison du refus.
+func deplacer(c: Combattant, destination: Vector2i) -> String:
+	if c != acteur():
+		return "Ce n'est pas son tour."
+	if destination == c.case:
+		return ""
+	var accessibles := cases_accessibles(c)
+	if not accessibles.has(destination):
+		return "Case hors de portée de déplacement."
+	var chemin: Array = accessibles[destination]["chemin"]
+	var diagonales := 0
+	for pas: Vector2i in chemin:
+		var cout_pas := grille.cout_du_pas(c.case, pas, diagonales % 2)
+		_attaques_d_opportunite(c, pas)
+		if not c.est_debout():
+			return ""
+		diagonales += int(grille.est_diagonale(c.case, pas))
+		c.case = pas
+		c.deplacement -= cout_pas
+	evenement.emit(&"deplacement", {"id": c.id, "case": c.case})
+	return ""
+
+
+func _attaques_d_opportunite(c: Combattant, vers: Vector2i) -> void:
+	if c.a_modificateur("opportunite", "aucune_contre_moi"):
+		return
+	for e in ennemis_de(c):
+		if not (e.est_debout() and e.reaction) or e.attaques_au_contact().is_empty():
+			continue
+		if grille.distance(e.case, c.case) <= 1 and grille.distance(e.case, vers) > 1:
+			e.reaction = false
+			_noter("%s quitte l'allonge de %s : attaque d'opportunité." % [c.nom, e.nom])
+			_resoudre_attaque(e, c, _meilleure_attaque(e, e.attaques_au_contact()))
+			if not c.est_debout():
+				return
+
+
+## La chance de toucher affichée au joueur, en %, ou 0 si la cible est hors d'atteinte.
+func chance_de_toucher(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
+	if not _peut_viser(a, cible, attaque):
+		return 0
+	return RegleReussite.chance(int(attaque["bonus"]) + a.total_modificateurs("attaque"),
+		cible.ca() + grille.abri(a.case, cible.case), _avantage(a, cible, attaque))
+
+
+func _peut_viser(a: Combattant, cible: Combattant, attaque: Dictionary) -> bool:
+	return cible.est_present() and grille.distance(a.case, cible.case) <= int(attaque["portee"]) \
+		and grille.ligne_de_vue(a.case, cible.case)
+
+
+func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
+	var avantages := 0
+	var desavantages := 0
+	var au_contact_ := int(attaque["portee"]) <= 1 or grille.distance(a.case, cible.case) <= 1
+	if cible.a_etat(&"etats-a-terre"):
+		if au_contact_:
+			avantages += 1
+		else:
+			desavantages += 1
+	if not cible.est_debout() or cible.a_etat(&"etats-entrave") or cible.a_etat(&"etats-aveugle"):
+		avantages += 1
+	if a.a_etat(&"etats-a-terre") or a.a_etat(&"etats-empoisonne") or a.a_etat(&"etats-aveugle"):
+		desavantages += 1
+	if int(attaque["portee"]) > 1 and not ennemis_debout_au_contact(a).is_empty():
+		desavantages += 1
+	if cible.a_modificateur("desavantage_contre"):
+		desavantages += 1
+	for modif in a.modificateurs:
+		if modif.get("chiffre") == "avantage_attaque" and _conditions_vraies(modif.get("condition", []), a, cible, attaque, {}):
+			avantages += 1
+	return RegleReussite.combiner(avantages, desavantages)
+
+
+## Attaque avec une attaque de la liste de c (arme, sort d'attaque, attaque de monstre).
+func attaquer(c: Combattant, cible: Combattant, index_attaque: int = 0) -> String:
+	if c != acteur():
+		return "Ce n'est pas son tour."
+	if c.actions <= 0:
+		return "Plus d'action ce tour."
+	if index_attaque < 0 or index_attaque >= c.attaques.size():
+		return "Attaque inconnue."
+	var attaque := c.attaques[index_attaque]
+	if cible == null or cible.camp == c.camp:
+		return "Il faut viser un ennemi."
+	if not _peut_viser(c, cible, attaque):
+		return "Cible hors de portée ou hors de vue."
+	c.actions -= 1
+	_resoudre_attaque(c, cible, attaque)
+	_verifier_fin()
+	return ""
+
+
+func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) -> Dictionary:
+	var chance := chance_de_toucher(a, cible, attaque)
+	var touche := flux.reussite(chance)
+	var resultat := {"touche": touche, "critique": false, "degats": 0, "chance": chance}
+	if not touche:
+		_noter("%s attaque %s (%s, %d %%) : raté." % [a.nom, cible.nom, attaque["nom"], chance])
+		return resultat
+	# Un coup au contact sur une créature à terre et inconsciente est critique (D&D).
+	var critique := (not cible.est_debout() and grille.distance(a.case, cible.case) <= 1) \
+		or flux.reussite(RegleReussite.CHANCE_CRITIQUE)
+	var degats := RegleReussite.degats(flux, attaque["des"], critique, str(attaque.get("qualite", ""))) \
+		+ a.total_modificateurs("degats")
+	resultat["critique"] = critique
+	_noter("%s touche %s (%s, %d %%)%s : %d dégâts." % [a.nom, cible.nom, attaque["nom"], chance, " — critique" if critique else "", degats])
+	resultat["degats"] = infliger_degats(cible, degats, str(attaque["type"]), critique, a)
+	if cible.est_present() and cible.pv > 0:
+		_declencher(a, "attaque_touchee", cible, attaque, resultat)
+	return resultat
+
+
+## Retire des PV (après résistances). Renvoie les dégâts vraiment subis.
+func infliger_degats(cible: Combattant, montant: int, type_degats: String, critique: bool, source: Combattant) -> int:
+	var subis := cible.degats_apres_resistance(montant, type_degats)
+	if subis <= 0 or not cible.est_present():
+		return 0
+	if cible.est_personnage and cible.pv <= 0:
+		# Déjà à terre : chaque coup est un échec contre la mort, deux pour un critique (D&D).
+		cible.jets_rates += 2 if critique else 1
+		cible.stable = false
+		if cible.jets_rates >= 3:
+			_mourir(cible, "Achevé par %s" % (source.nom if source else "ses blessures"))
+		return subis
+	if cible.pv - subis <= 0 and not cible.est_personnage:
+		var contexte := {"degats": subis, "type": type_degats, "critique": critique}
+		if _declencher(cible, "pv_a_0", source, {}, contexte) and contexte.get("sauve", false):
+			cible.pv = 1
+			_noter("%s tient bon et reste à 1 PV." % cible.nom)
+			evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
+			return subis
+	cible.pv -= subis
+	evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
+	if cible.pv <= 0:
+		if cible.est_personnage:
+			var en_trop := -cible.pv
+			cible.pv = 0
+			cible.jets_reussis = 0
+			cible.jets_rates = 0
+			cible.stable = false
+			if en_trop >= cible.pv_max:
+				_mourir(cible, "Tué sur le coup par %s" % (source.nom if source else "un coup"))
+			else:
+				_noter("%s tombe à 0 PV." % cible.nom)
+				evenement.emit(&"a_terre", {"id": cible.id})
+		else:
+			_mourir(cible, "Tué par %s" % (source.nom if source else "un coup"))
+	return subis
+
+
+func soigner(cible: Combattant, montant: int) -> void:
+	if cible.mort or montant <= 0:
+		return
+	cible.pv = mini(cible.pv_max, maxi(cible.pv, 0) + montant)
+	cible.jets_reussis = 0
+	cible.jets_rates = 0
+	cible.stable = false
+	_noter("%s regagne %d PV (%d/%d)." % [cible.nom, montant, cible.pv, cible.pv_max])
+
+
+func _mourir(c: Combattant, cause: String) -> void:
+	if c.mort:
+		return
+	c.mort = true
+	c.pv = mini(c.pv, 0)
+	c.cause_de_mort = cause
+	_noter("%s meurt (%s)." % [c.nom, cause])
+	evenement.emit(&"mort", {"id": c.id, "cause": cause})
+	if c.camp == Combattant.MONSTRES:
+		_tester_moral(c.camp, "chef" if c.est_chef else "")
+
+
+# --- Capacités et briques ------------------------------------------------------
+
+## Utilise une capacité de c (fiche Capacité : Second souffle, Fougue, Se désengager…).
+## Les actions communes (Se désengager, Esquiver, Foncer) sont ouvertes à tous.
+## en_action_bonus : la payer avec l'action bonus quand un pouvoir le permet (Fuite agile).
+func utiliser_capacite(c: Combattant, id_capacite: StringName, en_action_bonus: bool = false) -> String:
+	if c != acteur():
+		return "Ce n'est pas son tour."
+	var fiche := c.capacite(id_capacite)
+	if fiche == null and str(catalogue.fiche(id_capacite).valeur("classe", "") if catalogue.a(id_capacite) else "") == "commune":
+		fiche = catalogue.fiche(id_capacite)
+	if fiche == null:
+		return "Capacité inconnue."
+	var cle := String(fiche.identifiant)
+	if c.ressources.has(cle) and int(c.ressources[cle]) <= 0:
+		return "%s n'est plus disponible." % fiche.nom
+	var effets: Array = fiche.valeur("effets", [])
+	var donne_une_action := effets.any(func(e: Dictionary) -> bool: return e.get("brique") == "ressource" and e.get("ressource") == "action")
+	var type_cout := "action_bonus" if en_action_bonus else str(fiche.valeur("type", "action"))
+	if en_action_bonus and not _action_bonus_permise(c, String(fiche.valeur("id", cle))):
+		return "Pas d'action bonus pour cela."
+	if donne_une_action:
+		type_cout = "gratuit"
+	match type_cout:
+		"action":
+			if c.actions <= 0:
+				return "Plus d'action ce tour."
+			c.actions -= 1
+		"action_bonus":
+			if c.actions_bonus <= 0:
+				return "Plus d'action bonus ce tour."
+			c.actions_bonus -= 1
+	if c.ressources.has(cle):
+		c.ressources[cle] = int(c.ressources[cle]) - 1
+	_noter("%s utilise %s." % [c.nom, fiche.nom])
+	for brique: Dictionary in effets:
+		if str(brique.get("quand", "toujours")) == "toujours":
+			_appliquer_brique(brique, c, c, {}, cle)
+	return ""
+
+
+func _action_bonus_permise(c: Combattant, usage: String) -> bool:
+	for fiche in c.capacites:
+		for brique: Dictionary in fiche.valeur("effets", []):
+			if brique.get("brique") == "ressource" and brique.get("ressource") == "action_bonus" and (brique.get("usage", []) as Array).has(usage):
+				return true
+	return false
+
+
+## Les modificateurs permanents des capacités (Tactique de meute…) sont posés au début.
+func poser_effets_permanents() -> void:
+	for c in combattants:
+		for fiche in c.capacites:
+			for brique: Dictionary in fiche.valeur("effets", []):
+				if brique.get("brique") == "modificateur" and str((brique.get("duree", {}) as Dictionary).get("type", "")) == "permanent":
+					_appliquer_brique(brique, c, c, {}, String(fiche.identifiant))
+
+
+## Applique une brique de [02] à la cible. Renvoie vrai si elle a eu un effet.
+func _appliquer_brique(brique: Dictionary, source: Combattant, cible: Combattant, contexte: Dictionary, origine: String) -> bool:
+	if cible == null:
+		return false
+	var sauvegarde: Dictionary = brique.get("sauvegarde", {})
+	var reussie := false
+	if not sauvegarde.is_empty():
+		var dd := _dd(sauvegarde.get("dd", 10), source, contexte)
+		var stat := str(sauvegarde.get("stat", "constitution"))
+		reussie = flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde(stat), dd))
+		_noter("%s : sauvegarde de %s DD %d %s." % [cible.nom, stat, dd, "réussie" if reussie else "ratée"])
+		var quand := str(brique.get("quand", ""))
+		if quand == "si_reussite" and not reussie:
+			return false
+		if quand != "si_reussite" and reussie and not bool(brique.get("moitie_si_reussite", false)):
+			return false
+	match str(brique.get("brique", "")):
+		"soin":
+			var montant := int(brique.get("fixe", 0))
+			var des_soin: Dictionary = brique.get("des", {})
+			if not des_soin.is_empty():
+				montant += flux.des(int(des_soin.get("nombre", 0)), int(des_soin.get("faces", 1)), int(des_soin.get("bonus", 0)))
+			if bool(brique.get("plus_niveau", false)):
+				montant += RegleReussite.niveau_dnd(source.niveau)
+			if brique.has("fixe") and contexte.has("degats"):
+				# Ténacité : la créature reste à 1 PV au lieu de tomber.
+				contexte["sauve"] = true
+				return true
+			soigner(cible, montant)
+		"degats":
+			var des_degats: Dictionary = brique.get("des", {})
+			var montant := flux.des(int(des_degats.get("nombre", 0)), int(des_degats.get("faces", 1)), int(des_degats.get("bonus", 0)))
+			if contexte.get("critique", false):
+				montant += flux.des(int(des_degats.get("nombre", 0)), int(des_degats.get("faces", 1)))
+			if reussie:
+				montant /= 2
+			var type_degats := str(brique.get("type", "force"))
+			if type_degats == "comme_arme":
+				type_degats = str(contexte.get("type_arme", "contondant"))
+			infliger_degats(cible, montant, type_degats, false, source)
+		"etat":
+			var etat := StringName(str(brique.get("etat", "")))
+			if cible.immunites_etats.has(String(etat)) or not cible.est_present():
+				return false
+			cible.etats[etat] = {"source": source.id, "round": round, "origine": origine}
+			var fiche_etat := catalogue.fiche(etat) if catalogue.a(etat) else null
+			_noter("%s : %s." % [cible.nom, fiche_etat.nom if fiche_etat else String(etat).trim_prefix("etats-")])
+		"modificateur":
+			var duree := str((brique.get("duree", {}) as Dictionary).get("type", "permanent"))
+			cible.modificateurs.append({"nom": brique.get("nom", origine), "chiffre": brique.get("chiffre", ""),
+				"valeur": brique.get("valeur"), "condition": brique.get("condition", []),
+				"fin": _fin_de_duree(duree), "proprietaire": source.id, "origine": origine})
+		"ressource":
+			match str(brique.get("ressource", "")):
+				"action":
+					cible.actions += int(brique.get("quantite", 1))
+				"deplacement":
+					var quantite: Variant = brique.get("quantite", 0)
+					cible.deplacement += cible.vitesse() if str(quantite) == "vitesse" else int(quantite)
+				"action_bonus":
+					pass # permission d'usage, lue par _action_bonus_permise()
+		_:
+			return false
+	return true
+
+
+static func _fin_de_duree(duree: String) -> String:
+	match duree:
+		"jusqu_au_debut_de_mon_tour", "debut_de_mon_prochain_tour":
+			return "debut_tour"
+		"fin_de_mon_tour":
+			return "fin_tour"
+	return "permanent" if duree in ["permanent", "", "crepuscule", "lendemain", "fin_action"] else "debut_tour"
+
+
+func _dd(valeur: Variant, source: Combattant, contexte: Dictionary) -> int:
+	if valeur is int or valeur is float:
+		return int(valeur)
+	var texte := str(valeur)
+	if texte.begins_with("5+degats_subis"):
+		return 5 + int(contexte.get("degats", 0))
+	if texte.begins_with("8+maitrise+"):
+		return 8 + source.maitrise + source.modificateur_de(texte.trim_prefix("8+maitrise+"))
+	return texte.to_int()
+
+
+## Les déclencheurs des capacités de c branchés sur cet événement. Vrai si l'un a joué.
+func _declencher(c: Combattant, evenement_nom: String, autre: Combattant, attaque: Dictionary, contexte: Dictionary) -> bool:
+	var a_joue := false
+	for fiche in c.capacites:
+		var effets: Array = fiche.valeur("effets", [])
+		for i in effets.size():
+			var brique: Dictionary = effets[i]
+			if brique.get("brique") != "declencheur":
+				continue
+			var evenements: Variant = brique.get("evenement", "")
+			if not (evenements == evenement_nom or (evenements is Array and (evenements as Array).has(evenement_nom))):
+				continue
+			var cle := "%s#%d" % [fiche.identifiant, i]
+			if str(brique.get("limite", "")) == "1_par_tour" and c.deja_ce_tour.has(cle):
+				continue
+			var cible := c if evenement_nom == "pv_a_0" else autre
+			if not _conditions_vraies(brique.get("condition", []), c, cible, attaque, contexte):
+				continue
+			c.deja_ce_tour[cle] = true
+			var contexte_effet := contexte.duplicate()
+			contexte_effet["type_arme"] = attaque.get("type", "")
+			for effet: Dictionary in brique.get("effets", []):
+				if effet.get("brique") == "declencheur":
+					continue # déclencheur imbriqué (poison qui met à 0) : pas encore en J1
+				if _appliquer_brique(effet, c, cible, contexte_effet, cle):
+					a_joue = true
+			if contexte_effet.get("sauve", false):
+				contexte["sauve"] = true
+	return a_joue
+
+
+func _conditions_vraies(conditions: Variant, a: Combattant, cible: Combattant, attaque: Dictionary, contexte: Dictionary) -> bool:
+	for condition: String in (conditions if conditions is Array else []):
+		var nom_condition := condition.get_slice(":", 0)
+		var parametre := condition.get_slice(":", 1) if condition.contains(":") else ""
+		match nom_condition:
+			"allie_au_contact_cible":
+				if cible == null or not allies_de(a).any(func(x: Combattant) -> bool: return x.est_debout() and au_contact(x, cible)):
+					return false
+			"attaque_nommee":
+				if str(attaque.get("nom", "")) != parametre:
+					return false
+			"cible_taille_max":
+				if cible == null or cible.taille > parametre.to_int():
+					return false
+			"degats_non_radiants":
+				if str(contexte.get("type", "")) == "radiant":
+					return false
+			"coup_non_critique":
+				if contexte.get("critique", false):
+					return false
+			"ennemi_vu", "cible_vue", "attaquant_vu":
+				pass # pas encore d'invisibilité ni de créature cachée
+			_:
+				return false # condition inconnue : prudence, l'effet ne joue pas
+	return true
+
+
+func _expirer(c: Combattant, moment: String) -> void:
+	for autre in combattants:
+		autre.modificateurs = autre.modificateurs.filter(func(m: Dictionary) -> bool:
+			return not (m.get("fin") == moment and m.get("proprietaire") == c.id))
+
+
+# --- Moral, fuite et fin -------------------------------------------------------
+
+## Test de moral d'un groupe de monstres (Sagesse DD 10 avec le meilleur modificateur) :
+## au premier mort, quand la moitié est hors de combat, quand le chef tombe.
+func _tester_moral(camp: StringName, raison: String) -> void:
+	var groupe := combattants.filter(func(c: Combattant) -> bool: return c.camp == camp)
+	var hors := groupe.filter(func(c: Combattant) -> bool: return not c.est_present()).size()
+	var cle := raison
+	if cle.is_empty():
+		cle = "premier" if hors == 1 else ("moitie" if hors * 2 >= groupe.size() else "")
+	if cle.is_empty() or _moral_teste.has(cle):
+		return
+	_moral_teste[cle] = true
+	var vivants := groupe.filter(func(c: Combattant) -> bool: return c.est_present() and not _sans_peur(c))
+	if vivants.is_empty():
+		return
+	var meilleur := -10
+	for c: Combattant in vivants:
+		meilleur = maxi(meilleur, c.bonus_sauvegarde("sagesse"))
+	var dd := int(reglages.valeur("combat.dd_moral", 10))
+	var avantage := -1 if (vivants[0] as Combattant).profil in ["passif", "fuyard"] else 0
+	if flux.reussite(RegleReussite.chance(meilleur, dd, avantage)):
+		_noter("Le moral des monstres tient (%s)." % cle)
+		return
+	_noter("Le moral des monstres flanche (%s) : ils fuient." % cle)
+	for c: Combattant in vivants:
+		c.en_fuite = true
+	evenement.emit(&"moral_brise", {"camp": String(camp)})
+
+
+## Morts-vivants sans esprit et créatures artificielles ne connaissent pas la peur.
+func _sans_peur(c: Combattant) -> bool:
+	return c.type_creature in ["mort_vivant", "artificiel", "construct"] and c.intelligence <= 6
+
+
+func _verifier_fin() -> void:
+	if not issue.is_empty():
+		return
+	var monstres := combattants.filter(func(c: Combattant) -> bool: return c.camp == Combattant.MONSTRES)
+	var joueur := combattants.filter(func(c: Combattant) -> bool: return c.camp == Combattant.JOUEUR)
+	if not monstres.any(func(c: Combattant) -> bool: return c.est_present() and c.pv > 0):
+		issue = "monstres_fuient" if monstres.any(func(c: Combattant) -> bool: return c.sorti) \
+			and not monstres.any(func(c: Combattant) -> bool: return c.mort) else "victoire"
+	elif not joueur.any(func(c: Combattant) -> bool: return c.est_debout()):
+		issue = "heros_fuient" if joueur.any(func(c: Combattant) -> bool: return c.sorti) \
+			and not joueur.any(func(c: Combattant) -> bool: return c.est_present()) else "defaite"
+	if not issue.is_empty():
+		_noter("Fin du combat : %s." % issue)
+		_relever_les_tombes()
+		evenement.emit(&"fin_combat", {"issue": issue})
+
+
+## Après le combat (2.8) : un allié conscient stabilise ceux qui sont à 0 PV ; sinon
+## chacun lance ses jets contre la mort jusqu'au bout.
+func _relever_les_tombes() -> void:
+	var conscient := combattants.any(func(c: Combattant) -> bool: return c.camp == Combattant.JOUEUR and c.est_debout())
+	for c in combattants:
+		if not c.est_personnage or c.mort or c.sorti or c.pv > 0 or c.stable:
+			continue
+		if conscient:
+			c.stable = true
+			_noter("%s est stabilisé par ses compagnons." % c.nom)
+			continue
+		while not c.stable and not c.mort:
+			_jet_contre_la_mort(c)
+
+
+## Ce que le combat rend à la partie ([02] 2.1) : issue, morts, fuyards, PV, XP.
+func bilan() -> Dictionary:
+	var xp := 0
+	for c in combattants:
+		if c.camp != Combattant.MONSTRES:
+			continue
+		var fiche := catalogue.fiche(c.fiche_id)
+		var xp_fiche := int(fiche.valeur("xp_donnee", 0)) if fiche else 0
+		if c.mort or c.rendu:
+			xp += xp_fiche
+		elif c.sorti:
+			xp += xp_fiche / 2
+	return {
+		"issue": issue,
+		"rounds": round,
+		"morts": combattants.filter(func(c: Combattant) -> bool: return c.mort).map(func(c: Combattant) -> String: return c.id),
+		"fuyards": combattants.filter(func(c: Combattant) -> bool: return c.sorti).map(func(c: Combattant) -> String: return c.id),
+		"a_terre": combattants.filter(func(c: Combattant) -> bool: return c.est_present() and c.pv <= 0).map(func(c: Combattant) -> String: return c.id),
+		"pv": _pv_des_personnages(),
+		"xp": xp,
+	}
+
+
+func _pv_des_personnages() -> Dictionary:
+	var pv := {}
+	for c in combattants:
+		if c.est_personnage:
+			pv[c.id] = c.pv
+	return pv
+
+
+# --- IA ----------------------------------------------------------------------
+
+## Joue le tour de c avec l'IA puis le termine.
+func jouer_ia(c: Combattant) -> void:
+	if c == null or c != acteur():
+		return
+	if c.en_fuite:
+		_ia_fuir(c)
+	elif c.camp == Combattant.JOUEUR:
+		_ia_personnage(c)
+	else:
+		_ia_monstre(c)
+	if issue.is_empty() and acteur() == c:
+		finir_tour()
+
+
+## IA des monstres ([02] 2.7, version J1) : une créature qui a une attaque à distance
+## tire tant qu'elle n'est pas au contact ; la meute vise la cible qu'un allié touche
+## déjà ; sinon la cible la plus proche, puis la plus blessée.
+func _ia_monstre(c: Combattant) -> void:
+	var cibles := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout())
+	if cibles.is_empty():
+		cibles = ennemis_de(c)
+	if cibles.is_empty():
+		return
+	var tirs := c.attaques_a_distance()
+	if not tirs.is_empty() and ennemis_debout_au_contact(c).is_empty():
+		var tir := _meilleure_attaque(c, tirs)
+		var cible := _plus_faible(c, cibles)
+		if not _peut_viser(c, cible, tir):
+			_s_approcher(c, cible, int(tir["portee"]))
+		if c.est_debout() and _peut_viser(c, cible, tir) and ennemis_debout_au_contact(c).is_empty():
+			attaquer(c, cible, c.attaques.find(tir))
+			return
+	var cible := _plus_proche(c, cibles)
+	if c.profil == "meute":
+		var visees := cibles.filter(func(e: Combattant) -> bool: return allies_de(c).any(func(x: Combattant) -> bool: return x.est_debout() and au_contact(x, e)))
+		if not visees.is_empty():
+			cible = _plus_proche(c, visees)
+	var coup := _meilleure_attaque(c, c.attaques_au_contact())
+	if coup.is_empty():
+		return
+	if not au_contact(c, cible):
+		_s_approcher(c, cible, 1)
+	if c.est_debout() and au_contact(c, cible) and c.actions > 0:
+		attaquer(c, cible, c.attaques.find(coup))
+
+
+## IA d'un personnage du joueur (combat calculé, ou si le joueur la demande).
+func _ia_personnage(c: Combattant) -> void:
+	var cibles := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout())
+	if cibles.is_empty():
+		return
+	if c.pv * 2 <= c.pv_max and c.capacite(&"capacites-second-souffle") and int(c.ressources.get("capacites-second-souffle", 0)) > 0:
+		utiliser_capacite(c, &"capacites-second-souffle")
+	var distances := c.attaques_a_distance()
+	var contact := c.attaques_au_contact()
+	if not distances.is_empty() and (contact.is_empty() or _degats_moyens(distances[0]) > _degats_moyens(contact[0])):
+		var tir := _meilleure_attaque(c, distances)
+		var cible := _plus_faible(c, cibles)
+		if not _peut_viser(c, cible, tir):
+			_s_approcher(c, cible, int(tir["portee"]))
+		if _peut_viser(c, cible, tir):
+			attaquer(c, cible, c.attaques.find(tir))
+		return
+	var cible := _plus_proche(c, cibles)
+	if not au_contact(c, cible):
+		_s_approcher(c, cible, 1)
+	var coup := _meilleure_attaque(c, contact)
+	if coup.is_empty() or not c.est_debout():
+		return
+	var a_portee := cibles.filter(func(e: Combattant) -> bool: return e.est_present() and au_contact(c, e))
+	if a_portee.is_empty():
+		return
+	attaquer(c, _plus_faible(c, a_portee), c.attaques.find(coup))
+	var encore := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout() and au_contact(c, e))
+	if issue.is_empty() and not encore.is_empty() and c.capacite(&"capacites-fougue-action-supplementaire") \
+			and int(c.ressources.get("capacites-fougue-action-supplementaire", 0)) > 0:
+		utiliser_capacite(c, &"capacites-fougue-action-supplementaire")
+		attaquer(c, _plus_faible(c, encore), c.attaques.find(coup))
+
+
+## Moral brisé : se désengager si possible (action bonus avec Fuite agile, sinon
+## l'action), puis gagner le bord du plan et sortir.
+func _ia_fuir(c: Combattant) -> void:
+	if not ennemis_debout_au_contact(c).is_empty():
+		var id_desengager := &"capacites-se-desengager"
+		if utiliser_capacite(c, id_desengager, true) != "":
+			utiliser_capacite(c, id_desengager)
+	var accessibles := cases_accessibles(c)
+	var meilleure := c.case
+	var meilleur_score := 1000000
+	for case: Vector2i in accessibles:
+		var score := 0 if grille.est_au_bord(case) else 1000
+		score += int(accessibles[case]["cout"])
+		if score < meilleur_score or (score == meilleur_score and _avant(case, meilleure)):
+			meilleur_score = score
+			meilleure = case
+	if meilleure == c.case and not grille.est_au_bord(c.case):
+		# Pas de bord atteignable ce tour : s'éloigner du plus d'ennemis possible.
+		for case: Vector2i in accessibles:
+			var score := -_distance_aux_ennemis(c, case)
+			if score < meilleur_score:
+				meilleur_score = score
+				meilleure = case
+	deplacer(c, meilleure)
+	if c.est_debout() and grille.est_au_bord(c.case):
+		c.sorti = true
+		_noter("%s s'enfuit du plan." % c.nom)
+		evenement.emit(&"fuite", {"id": c.id})
+		_verifier_fin()
+
+
+func _distance_aux_ennemis(c: Combattant, case: Vector2i) -> int:
+	var total := 0
+	for e in ennemis_de(c):
+		total += grille.distance(case, e.case)
+	return total
+
+
+## Va vers la case accessible la plus proche de la cible (à « portee » cases au plus).
+func _s_approcher(c: Combattant, cible: Combattant, portee: int) -> void:
+	var accessibles := cases_accessibles(c)
+	var meilleure := c.case
+	var meilleure_distance := grille.distance(c.case, cible.case)
+	var meilleur_cout := 0
+	for case: Vector2i in accessibles:
+		var d := grille.distance(case, cible.case)
+		var cout: int = accessibles[case]["cout"]
+		var bonne := d <= portee and grille.ligne_de_vue(case, cible.case)
+		var meilleure_bonne := meilleure_distance <= portee and grille.ligne_de_vue(meilleure, cible.case)
+		var mieux := false
+		if bonne != meilleure_bonne:
+			mieux = bonne
+		elif bonne:
+			mieux = cout < meilleur_cout or (cout == meilleur_cout and _avant(case, meilleure))
+		else:
+			mieux = d < meilleure_distance or (d == meilleure_distance and (cout < meilleur_cout or (cout == meilleur_cout and _avant(case, meilleure))))
+		if mieux:
+			meilleure = case
+			meilleure_distance = d
+			meilleur_cout = cout
+	deplacer(c, meilleure)
+
+
+func _plus_proche(c: Combattant, liste: Array) -> Combattant:
+	var meilleur: Combattant = null
+	for e: Combattant in liste:
+		if meilleur == null:
+			meilleur = e
+			continue
+		var d := grille.distance(c.case, e.case)
+		var dm := grille.distance(c.case, meilleur.case)
+		if d < dm or (d == dm and e.pv < meilleur.pv):
+			meilleur = e
+	return meilleur
+
+
+func _plus_faible(c: Combattant, liste: Array) -> Combattant:
+	var meilleur: Combattant = null
+	for e: Combattant in liste:
+		if meilleur == null or e.pv < meilleur.pv or (e.pv == meilleur.pv and grille.distance(c.case, e.case) < grille.distance(c.case, meilleur.case)):
+			meilleur = e
+	return meilleur
+
+
+func _meilleure_attaque(_c: Combattant, liste: Array[Dictionary]) -> Dictionary:
+	var meilleure := {}
+	for attaque in liste:
+		if meilleure.is_empty() or _degats_moyens(attaque) > _degats_moyens(meilleure):
+			meilleure = attaque
+	return meilleure
+
+
+static func _degats_moyens(attaque: Dictionary) -> float:
+	var des_attaque: Vector3i = attaque["des"]
+	return des_attaque.x * (des_attaque.y + 1) / 2.0 + des_attaque.z
+
+
+func _noter(texte: String) -> void:
+	journal.append("R%d — %s" % [round, texte])

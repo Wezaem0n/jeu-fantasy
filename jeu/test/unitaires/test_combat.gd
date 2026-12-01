@@ -385,3 +385,22 @@ func _comme_la_reference(c: Combattant) -> void:
 	if c.personnage.classe == &"classes-guerrier":
 		c.ca_base = 19
 		c.attaques[0]["des"] = Vector3i(1, 8, 5)
+
+
+func test_un_tireur_degage_sa_ligne_de_tir() -> void:
+	var g := Combattant.depuis_personnage(_heros(), catalogue, reglages)
+	var gobelins := _monstres("monstres-gobelin", 2)
+	assert_false(gobelins[0].attaques_a_distance().is_empty(), "le gobelin a un arc")
+	g.case = Vector2i(15, 3)
+	gobelins[0].case = Vector2i(15, 12)
+	gobelins[1].case = Vector2i(15, 8)
+	var liste: Array[Combattant] = [g]
+	liste.append_array(gobelins)
+	var combat := _combat_place(liste)
+	assert_eq(combat.abri_depuis(gobelins[0].case, 1, gobelins[0], g), GrillePlan.DEMI_ABRI, "son allié est sur la ligne")
+	_tour_de(combat, gobelins[0])
+	combat.jouer_ia(gobelins[0])
+	assert_ne(gobelins[0].case, Vector2i(15, 12), "il s'est déplacé")
+	assert_eq(combat.abri_depuis(gobelins[0].case, 1, gobelins[0], g), 0, "ligne dégagée")
+	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("Gobelin") and (l.contains("touche") or l.contains("attaque"))))
+	assert_eq(gobelins[1].pv, gobelins[1].pv_max, "un tir ne blesse jamais un allié")

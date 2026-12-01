@@ -898,7 +898,7 @@ func _ia_monstre(c: Combattant) -> void:
 		var cible := _plus_faible(c, cibles)
 		if not _peut_viser(c, cible, tir):
 			_s_approcher(c, cible, int(tir["portee"]))
-		elif abri_depuis(c.case, c.taille, c, cible) > 0:
+		else:
 			_degager_la_ligne(c, cible, int(tir["portee"]))
 		if c.est_debout() and _peut_viser(c, cible, tir) and ennemis_debout_au_contact(c).is_empty():
 			attaquer(c, cible, c.attaques.find(tir))
@@ -982,28 +982,41 @@ func _ia_fuir(c: Combattant) -> void:
 		_verifier_fin()
 
 
-## Un tireur dont la cible est à l'abri cherche une case d'où la ligne est plus
-## dégagée, à portée et hors du contact des ennemis, au moindre coût.
+## Le tireur cherche dans son déplacement la case d'où sa cible a le moins d'abri,
+## à portée et sans se mettre au contact d'un ennemi ; à égalité, la case qui l'abrite
+## le mieux, puis la plus proche ([02] 2.7, Proposé). Rester sur place compte.
 func _degager_la_ligne(c: Combattant, cible: Combattant, portee: int) -> void:
 	var accessibles := cases_accessibles(c)
+	accessibles[c.case] = {"cout": 0}
 	var meilleure := c.case
-	var meilleur_abri := abri_depuis(c.case, c.taille, c, cible)
-	var meilleur_cout := 0
+	var meilleur_score := Vector3i(1000000, 0, 0)
 	for case: Vector2i in accessibles:
 		if _distance_empreintes(case, c.taille, cible.case, cible.taille) > portee:
 			continue
-		if ennemis_de(c).any(func(e: Combattant) -> bool: return e.est_debout() and _distance_empreintes(case, c.taille, e.case, e.taille) <= 1):
+		if case != c.case and ennemis_de(c).any(func(e: Combattant) -> bool: return e.est_debout() and _distance_empreintes(case, c.taille, e.case, e.taille) <= 1):
 			continue
-		var valeur := abri_depuis(case, c.taille, c, cible)
-		var cout: int = accessibles[case]["cout"]
-		# Rester sur place ne coûte rien : on ne bouge que pour un abri plus faible.
-		if valeur < meilleur_abri or (valeur == meilleur_abri and meilleure != c.case \
-				and (cout < meilleur_cout or (cout == meilleur_cout and _avant(case, meilleure)))):
+		var abri_cible := abri_depuis(case, c.taille, c, cible)
+		if abri_cible >= GrillePlan.ABRI_TOTAL:
+			continue
+		# Plus petit = meilleur : abri de la cible, puis abri du tireur (inversé), puis coût.
+		var score := Vector3i(abri_cible, -_abri_contre(c, case), int(accessibles[case]["cout"]))
+		if score < meilleur_score or (score == meilleur_score and _avant(case, meilleure)):
+			meilleur_score = score
 			meilleure = case
-			meilleur_abri = valeur
-			meilleur_cout = cout
 	if meilleure != c.case:
 		deplacer(c, meilleure)
+
+
+## L'abri d'une créature posée en « coin » face aux ennemis debout : le pire des cas.
+func _abri_contre(c: Combattant, coin: Vector2i) -> int:
+	var pire := GrillePlan.ABRI_TOTAL
+	for e in ennemis_de(c):
+		if not e.est_debout():
+			continue
+		for case_e in empreinte(e.case, e.taille):
+			for case_c in empreinte(coin, c.taille):
+				pire = mini(pire, grille.abri(case_e, case_c))
+	return pire
 
 
 func _distance_aux_ennemis(c: Combattant, case: Vector2i) -> int:

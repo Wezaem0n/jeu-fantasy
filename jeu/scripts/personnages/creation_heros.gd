@@ -15,6 +15,7 @@ extends RefCounted
 ## sagesse, charisme). C'est forcément un ordre des 6 positions 0 à 5.
 ##
 ## Plus tard (avec [03]) : historique, compétences, alignement, langues, équipement.
+## L'héritier ([03] R13) se crée de la même façon, avec ses propres séries.
 
 const NOMBRE_DE_SERIES: int = 3
 const VALEURS_PAR_SERIE: int = 6
@@ -31,7 +32,15 @@ const CLASSES_J1: Array[StringName] = [&"classes-guerrier", &"classes-magicien"]
 
 ## Les 3 séries de la seed, chacune de 6 valeurs entre 3 et 18, dans l'ordre du tirage.
 static func series(seed_partie: int) -> Array:
-	var flux := Hasard.flux(seed_partie, DOMAINE, ["heros_principal"])
+	return _tirer_series(Hasard.flux(seed_partie, DOMAINE, ["heros_principal"]))
+
+
+## Les 3 séries de l'héritier numéro « numero » ([03] R13 : même règle que la création).
+static func series_heritier(seed_partie: int, numero: int) -> Array:
+	return _tirer_series(Hasard.flux(seed_partie, DOMAINE, ["heritier", numero]))
+
+
+static func _tirer_series(flux: FluxHasard) -> Array:
 	var resultat: Array = []
 	for s in NOMBRE_DE_SERIES:
 		var serie: Array[int] = []
@@ -76,9 +85,14 @@ static func verifier(choix: Dictionary, catalogue: Catalogue) -> String:
 
 ## Le héros principal tel que la création le donne. Les choix doivent avoir été vérifiés.
 static func creer(choix: Dictionary, seed_partie: int, catalogue: Catalogue) -> Personnage:
+	return creer_depuis_series(choix, series(seed_partie), catalogue)
+
+
+## Comme creer(), avec des séries déjà tirées (celles de l'héritier, par exemple).
+static func creer_depuis_series(choix: Dictionary, series_tirees: Array, catalogue: Catalogue) -> Personnage:
 	var espece := catalogue.fiche(StringName(str(choix["espece"])))
 	var classe := catalogue.fiche(StringName(str(choix["classe"])))
-	var serie: Array = series(seed_partie)[int(choix["serie"])]
+	var serie: Array = series_tirees[int(choix["serie"])]
 	var placement: Array = choix["placement"]
 	var bonus: Dictionary = espece.valeur("bonus", {})
 	var heros := Personnage.new()
@@ -95,20 +109,11 @@ static func creer(choix: Dictionary, seed_partie: int, catalogue: Catalogue) -> 
 	return heros
 
 
-## L'héritier qui arrive à la capitale quand il ne reste aucun héros ([03] R13).
-## Provisoire, à confirmer avec [03] : même espèce et même classe que le héros mort ;
-## une série de 4d6 tirée par la seed (contexte « heritier », numéro), la plus haute
-## valeur sur la caractéristique principale de la classe, la suivante en Constitution,
-## les autres dans l'ordre de la fiche. Il reçoit la part d'XP du mort ; son niveau
-## suivra cette XP quand la table des niveaux sera codée ([03] 3.3).
-static func creer_heritier(attendu: Dictionary, seed_partie: int, numero: int, catalogue: Catalogue) -> Personnage:
-	var flux := Hasard.flux(seed_partie, DOMAINE, ["heritier", numero])
-	var valeurs: Array[int] = []
-	for v in VALEURS_PAR_SERIE:
-		valeurs.append(flux.caracteristique_4d6())
-	valeurs.sort()
-	valeurs.reverse()
-	var espece := catalogue.fiche(StringName(str(attendu.get("espece", ""))))
+## Les choix proposés par défaut à l'arrivée de l'héritier ([03] R13) : espèce et
+## classe du mort, nom « Héritier de … », première série, la plus haute valeur sur
+## la caractéristique principale de la classe, la suivante en Constitution, les
+## autres dans l'ordre de la fiche. Le joueur peut tout changer sauf l'espèce.
+static func choix_heritier_par_defaut(attendu: Dictionary, seed_partie: int, catalogue: Catalogue) -> Dictionary:
 	var classe := catalogue.fiche(StringName(str(attendu.get("classe", ""))))
 	var principale := str(classe.valeur("stat_principale", "force")) if classe else "force"
 	var ordre_des_caracs: Array[String] = [principale]
@@ -117,17 +122,29 @@ static func creer_heritier(attendu: Dictionary, seed_partie: int, numero: int, c
 	for nom_carac in Personnage.CARACTERISTIQUES:
 		if not ordre_des_caracs.has(nom_carac):
 			ordre_des_caracs.append(nom_carac)
-	var bonus: Dictionary = espece.valeur("bonus", {}) if espece else {}
-	var heritier := Personnage.new()
-	heritier.nom = "Héritier de %s" % attendu.get("nom_du_mort", "")
-	heritier.espece = StringName(str(attendu.get("espece", "")))
-	heritier.classe = StringName(str(attendu.get("classe", "")))
-	heritier.role = &"heros_principal"
+	var serie: Array = series_heritier(seed_partie, int(attendu.get("numero", 0)))[0]
+	var positions := range(VALEURS_PAR_SERIE)
+	# Positions de la série triées de la plus haute valeur à la plus basse (ordre stable).
+	positions.sort_custom(func(a: int, b: int) -> bool: return serie[a] > serie[b] or (serie[a] == serie[b] and a < b))
+	var placement: Array = []
+	placement.resize(VALEURS_PAR_SERIE)
+	for rang in ordre_des_caracs.size():
+		placement[Personnage.CARACTERISTIQUES.find(ordre_des_caracs[rang])] = positions[rang]
+	return {
+		"nom": "Héritier de %s" % attendu.get("nom_du_mort", ""),
+		"espece": str(attendu.get("espece", "")),
+		"classe": str(attendu.get("classe", "")),
+		"serie": 0,
+		"placement": placement,
+	}
+
+
+## L'héritier tel que le joueur l'a façonné. L'espèce est toujours celle du mort.
+static func creer_heritier(choix: Dictionary, attendu: Dictionary, seed_partie: int, catalogue: Catalogue) -> Personnage:
+	var propre := normaliser(choix)
+	propre["espece"] = str(attendu.get("espece", ""))
+	var heritier := creer_depuis_series(propre, series_heritier(seed_partie, int(attendu.get("numero", 0))), catalogue)
 	heritier.xp = int(attendu.get("xp", 0))
-	for i in ordre_des_caracs.size():
-		heritier.caracteristiques[ordre_des_caracs[i]] = valeurs[i] + int(bonus.get(ordre_des_caracs[i], 0))
-	heritier.pv_max = maxi(1, int(classe.valeur("pv_depart", 1) if classe else 1) + heritier.modificateur("constitution"))
-	heritier.pv = heritier.pv_max
 	return heritier
 
 

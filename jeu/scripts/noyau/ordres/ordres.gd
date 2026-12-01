@@ -9,6 +9,7 @@ static func types() -> Dictionary:
 		&"finir_journee": OrdreFinirJournee,
 		&"abandonner": OrdreAbandonner,
 		&"choisir_successeur": OrdreChoisirSuccesseur,
+		&"creer_heritier": OrdreCreerHeritier,
 	}
 
 

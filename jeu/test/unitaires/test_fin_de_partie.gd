@@ -60,6 +60,13 @@ func test_une_partie_d_essai_ne_se_termine_jamais_toute_seule() -> void:
 	assert_false(partie.est_terminee())
 
 
+## Fait mourir le héros d'une partie sans compagnon, puis passe à l'aube où l'héritier arrive.
+func _jusqu_a_l_heritier(partie: Partie) -> void:
+	partie.faire_mourir(partie.heros_principal(), "Noyé")
+	while not partie.heritier_a_creer():
+		assert_eq(partie.executer(OrdreFinirJournee.new()), "")
+
+
 func test_sans_compagnon_un_heritier_arrive_le_lendemain_a_la_capitale() -> void:
 	var partie := _partie()
 	partie.heros_principal().xp = 1000
@@ -68,14 +75,50 @@ func test_sans_compagnon_un_heritier_arrive_le_lendemain_a_la_capitale() -> void
 	assert_null(partie.heros_principal())
 	assert_eq(partie.heritier_attendu["jour_arrivee"], 2)
 	assert_string_contains(partie.executer(OrdreSeReposer.new(&"court")), "héritier")
+	var arrivees: Array = []
+	partie.bus.ecouter(&"heritier_arrive", func(d: Dictionary) -> void: arrivees.append(d))
 	assert_eq(partie.executer(OrdreFinirJournee.new()), "", "finir la journée reste possible")
+	assert_true(partie.heritier_a_creer(), "arrivé à l'aube du jour 2")
+	assert_eq(arrivees.size(), 1)
+	var defaut: Dictionary = arrivees[0]["choix_par_defaut"]
+	assert_eq(defaut["nom"], "Héritier de Aldric")
+	assert_eq(defaut["classe"], "classes-guerrier", "classe du mort par défaut")
+	assert_string_contains(partie.executer(OrdreFinirJournee.new()), "Crée d'abord l'héritier")
+	assert_eq(partie.executer(OrdreCreerHeritier.new(defaut)), "")
 	var heritier := partie.heros_principal()
-	assert_not_null(heritier, "arrivé à l'aube du jour 2")
 	assert_eq(heritier.nom, "Héritier de Aldric")
 	assert_eq(heritier.xp, 200, "20 % de l'XP du mort")
 	assert_eq(heritier.espece, &"especes-nain")
 	assert_eq(heritier.identifiant, "heros-2")
 	assert_true(partie.heritier_attendu.is_empty())
+	assert_eq(partie.horloge.actions_jouees, 0, "créer l'héritier ne coûte pas d'action")
+
+
+func test_le_joueur_faconne_l_heritier_mais_pas_son_espece() -> void:
+	var partie := _partie()
+	_jusqu_a_l_heritier(partie)
+	var choix := {"nom": "Brune", "espece": "especes-humain", "classe": "classes-magicien",
+		"serie": 2, "placement": [5, 4, 3, 2, 1, 0]}
+	assert_eq(partie.executer(OrdreCreerHeritier.new(choix)), "")
+	var heritier := partie.heros_principal()
+	assert_eq(heritier.nom, "Brune")
+	assert_eq(heritier.classe, &"classes-magicien")
+	assert_eq(heritier.espece, &"especes-nain", "l'espèce reste celle du mort")
+	var serie: Array = CreationHeros.series_heritier(SEED, 2)[2]
+	assert_eq(heritier.caracteristiques["force"], serie[5])
+
+
+func test_l_heritier_a_ses_propres_series() -> void:
+	assert_eq(CreationHeros.series_heritier(SEED, 2), CreationHeros.series_heritier(SEED, 2))
+	assert_ne(CreationHeros.series_heritier(SEED, 2), CreationHeros.series(SEED))
+	assert_ne(CreationHeros.series_heritier(SEED, 2), CreationHeros.series_heritier(SEED, 3))
+
+
+func test_un_heritier_mal_cree_est_refuse() -> void:
+	var partie := _partie()
+	_jusqu_a_l_heritier(partie)
+	assert_string_contains(partie.executer(OrdreCreerHeritier.new({"nom": "", "classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]})), "nom")
+	assert_true(partie.heritier_a_creer())
 
 
 func test_le_delai_de_l_heritier_vient_des_reglages() -> void:
@@ -84,9 +127,10 @@ func test_le_delai_de_l_heritier_vient_des_reglages() -> void:
 	partie.heros_principal().xp = 100
 	partie.faire_mourir(partie.heros_principal(), "Chute")
 	partie.executer(OrdreFinirJournee.new())
-	assert_null(partie.heros_principal(), "pas encore à l'aube du jour 2")
+	assert_false(partie.heritier_a_creer(), "pas encore à l'aube du jour 2")
 	partie.executer(OrdreFinirJournee.new())
-	assert_eq(partie.heros_principal().xp, 50)
+	assert_true(partie.heritier_a_creer())
+	assert_eq(partie.heritier_attendu["xp"], 50)
 
 
 func test_le_fichier_de_reglages_se_lit() -> void:
@@ -95,13 +139,16 @@ func test_le_fichier_de_reglages_se_lit() -> void:
 	assert_eq(reglages.valeur("succession.inconnu", 7), 7)
 
 
-func test_l_heritier_place_sa_meilleure_valeur_sur_la_caracteristique_de_sa_classe() -> void:
-	var attendu := {"espece": "especes-humain", "classe": "classes-magicien", "nom_du_mort": "X", "xp": 0}
-	var a := CreationHeros.creer_heritier(attendu, SEED, 2, catalogue)
-	var b := CreationHeros.creer_heritier(attendu, SEED, 2, catalogue)
+func test_par_defaut_l_heritier_met_sa_meilleure_valeur_sur_la_caracteristique_de_sa_classe() -> void:
+	var attendu := {"numero": 2, "espece": "especes-humain", "classe": "classes-magicien", "nom_du_mort": "X", "xp": 0}
+	var choix := CreationHeros.choix_heritier_par_defaut(attendu, SEED, catalogue)
+	assert_eq(CreationHeros.verifier(choix, catalogue), "")
+	var a := CreationHeros.creer_heritier(choix, attendu, SEED, catalogue)
+	var b := CreationHeros.creer_heritier(choix, attendu, SEED, catalogue)
 	assert_eq(a.vers_dict(), b.vers_dict(), "même seed, même héritier")
 	for nom_carac in Personnage.CARACTERISTIQUES:
 		assert_true(a.caracteristiques["intelligence"] >= a.caracteristiques[nom_carac], nom_carac)
+	assert_true(a.caracteristiques["constitution"] >= a.caracteristiques["force"], "la 2e valeur en Constitution")
 
 
 func test_un_compagnon_choisi_succede_au_heros_principal() -> void:
@@ -160,9 +207,11 @@ func test_succession_heritier_et_fin_survivent_a_la_sauvegarde() -> void:
 	assert_eq(Sauvegarde.ecrire(seule, chemin), OK)
 	rechargee = Sauvegarde.lire(chemin, catalogue)
 	assert_eq(rechargee.empreinte(), seule.empreinte())
-	rechargee.executer(OrdreFinirJournee.new())
-	seule.executer(OrdreFinirJournee.new())
+	for une_partie: Partie in [rechargee, seule]:
+		une_partie.executer(OrdreFinirJournee.new())
+		une_partie.executer(OrdreCreerHeritier.new(CreationHeros.choix_heritier_par_defaut(une_partie.heritier_attendu, SEED, catalogue)))
 	assert_eq(rechargee.empreinte(), seule.empreinte(), "même héritier après rechargement")
+	assert_not_null(seule.heros_principal())
 
 	seule.executer(OrdreAbandonner.new())
 	assert_eq(Sauvegarde.ecrire(seule, chemin), OK)

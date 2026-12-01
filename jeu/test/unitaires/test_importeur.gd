@@ -94,17 +94,23 @@ func test_le_catalogue_retrouve_les_fiches_par_id_et_par_categorie() -> void:
 func test_les_fiches_du_jeu_sont_a_jour_avec_l_export() -> void:
 	# Les fiches rangées dans donnees/fiches doivent correspondre à l'export de l'app.
 	var catalogue := Catalogue.depuis_dossier()
-	assert_eq(catalogue.categorie(&"monstres").size(), 72, "71 du catalogue + le chef de bande gobelin léger créé dans l'app")
+	assert_eq(catalogue.categorie(&"monstres").size(), 72, "avec le chef de bande gobelin léger de [02]")
 	assert_eq(catalogue.categorie(&"classes").size(), 6)
 	assert_eq(catalogue.categorie(&"especes").size(), 6)
 	assert_eq(catalogue.categorie(&"biomes").size(), 6)
 	assert_eq(catalogue.categorie(&"sorts").size(), 236)
-	for nom in ["monstres-loup", "monstres-gobelin", "monstres-ogre", "monstres-chef-bande-gobelin-leger", "classes-guerrier", "classes-magicien"]:
+	for nom in ["monstres-loup", "monstres-gobelin", "monstres-ogre", "monstres-chef-de-bande-gobelin-leger", "classes-guerrier", "classes-magicien"]:
 		assert_true(catalogue.a(StringName(nom)), nom)
 	for sort in catalogue.categorie(&"sorts"):
 		var etat := str(sort.valeur("etat_inflige", ""))
 		if not etat.is_empty():
 			assert_true(catalogue.a(StringName(etat)), "%s inflige %s" % [sort.identifiant, etat])
+	# Les liens des recettes de combat de [02] mènent à des fiches importées.
+	for monstre in catalogue.categorie(&"monstres"):
+		for champ in ["capacites", "immunites_etats"]:
+			for lien: Variant in monstre.valeur(champ, []):
+				assert_true(catalogue.a(StringName(str(lien))), "%s : %s %s" % [monstre.identifiant, champ, lien])
+	assert_eq(catalogue.fiche(&"monstres-loup").valeur("capacites"), ["capacites-tactique-de-meute", "capacites-morsure-qui-renverse"])
 
 
 func _vider(dossier: String) -> void:

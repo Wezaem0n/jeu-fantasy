@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_5g7pp"]
+
+[resource]
+script = ExtResource("1_5g7pp")
+identifiant = &"capacites-tactique-de-meute"
+categorie = &"capacites"
+nom = "Tactique de meute"
+sous_categorie = "Pouvoirs de monstre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Monstre"
+}
+fiche = {
+"classe": "monstre",
+"description": "Avantage si un allie non neutralise est au contact de la cible (D&D).",
+"effets": [{
+"brique": "modificateur",
+"chiffre": "avantage_attaque",
+"condition": ["allie_au_contact_cible"],
+"duree": {
+"type": "permanent"
+},
+"nom": "Tactique de meute",
+"quand": "toujours",
+"valeur": true
+}],
+"id": "tactique_de_meute",
+"licence": "srd",
+"nom": "Tactique de meute",
+"recharge": "illimitee",
+"statut": "Propose",
+"type": "passive",
+"utilisations": 0
+}

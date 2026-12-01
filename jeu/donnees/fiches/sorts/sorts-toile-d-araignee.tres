@@ -29,6 +29,7 @@ fiche = {
 "duree": 600,
 "ecole": "invocation",
 "etat_inflige": "etats-entrave",
+"forme_zone": "cube",
 "id": "toile_d_araignee",
 "licence": "srd",
 "moitie_si_reussite": false,
@@ -40,5 +41,5 @@ fiche = {
 "rituel": false,
 "sauvegarde_stat": "dexterite",
 "version": "v1",
-"zone": 2
+"zone": 4
 }

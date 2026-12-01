@@ -29,7 +29,8 @@ var morts: Array[Personnage] = []
 var villes: Array[StringName] = []
 ## Vrai quand le héros principal est mort et que le joueur doit choisir son successeur.
 var succession_en_attente: bool = false
-## L'héritier attendu à la capitale, ou {} : jour d'arrivée et ce qu'il hérite.
+## L'héritier attendu à la capitale, ou {} : numéro, jour d'arrivée, ce qu'il hérite,
+## et « arrive » = vrai quand il est là et que le joueur doit le créer.
 var heritier_attendu: Dictionary = {}
 ## {} tant que la partie continue ; sinon {type, jour, cause} (6.4).
 var fin: Dictionary = {}
@@ -83,6 +84,11 @@ func membre(identifiant: String) -> Personnage:
 		if personnage.identifiant == identifiant:
 			return personnage
 	return null
+
+
+## Vrai quand l'héritier est arrivé et attend que le joueur le crée (écran de création).
+func heritier_a_creer() -> bool:
+	return bool(heritier_attendu.get("arrive", false))
 
 
 func est_terminee() -> bool:
@@ -186,6 +192,8 @@ func _prevoir_heritier() -> void:
 	var delai := int(reglages.valeur("succession.delai_heritier_jours", 1))
 	var part := float(reglages.valeur("succession.part_xp_heritage", 0.2))
 	heritier_attendu = {
+		"numero": _numero_suivant,
+		"arrive": false,
 		"jour_arrivee": horloge.jour + delai,
 		"xp": floori(part * dernier.xp),
 		"espece": String(dernier.espece),
@@ -195,13 +203,13 @@ func _prevoir_heritier() -> void:
 	bus.annoncer(&"heritier_attendu", heritier_attendu.duplicate())
 
 
-func _faire_arriver_heritier() -> void:
-	var numero := _numero_suivant
-	var heritier := CreationHeros.creer_heritier(heritier_attendu, hasard.seed_partie, numero, catalogue)
+## L'héritier créé par le joueur (OrdreCreerHeritier) rejoint le groupe.
+func accueillir_heritier(heritier: Personnage) -> void:
+	heritier.role = &"heros_principal"
 	heritier.identifiant = _nouvel_identifiant()
 	groupe.append(heritier)
 	heritier_attendu = {}
-	bus.annoncer(&"heritier_arrive", {"identifiant": heritier.identifiant, "ville": String(villes[0])})
+	bus.annoncer(&"heritier_cree", {"identifiant": heritier.identifiant})
 
 
 func _nouvel_identifiant() -> String:
@@ -217,6 +225,8 @@ func executer(ordre: Ordre) -> String:
 		return "La partie est terminée."
 	if succession_en_attente and not ordre.possible_pendant_la_succession():
 		return "Choisis d'abord le compagnon qui succède au héros principal."
+	if heritier_a_creer() and not ordre.possible_pendant_la_succession():
+		return "Crée d'abord l'héritier arrivé à la capitale."
 	if lancement and groupe.is_empty() and not ordre.possible_sans_heros():
 		return "Aucun héros : l'héritier arrive à la capitale."
 	var raison := ordre.verifier(self)
@@ -274,7 +284,7 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	var heritier: Dictionary = donnees.get("heritier_attendu", {})
 	if not heritier.is_empty():
 		partie.heritier_attendu = heritier.duplicate()
-		for cle in ["jour_arrivee", "xp"]:
+		for cle in ["numero", "jour_arrivee", "xp"]:
 			partie.heritier_attendu[cle] = int(heritier.get(cle, 0))
 	var fin_lue: Dictionary = donnees.get("fin", {})
 	if not fin_lue.is_empty():
@@ -323,8 +333,11 @@ func _sur_nuit(jour: int) -> void:
 
 
 func _sur_aube(jour: int) -> void:
-	if not heritier_attendu.is_empty() and jour >= int(heritier_attendu["jour_arrivee"]) and not villes.is_empty():
-		_faire_arriver_heritier()
+	if not heritier_attendu.is_empty() and not heritier_a_creer() \
+			and jour >= int(heritier_attendu["jour_arrivee"]) and not villes.is_empty():
+		heritier_attendu["arrive"] = true
+		bus.annoncer(&"heritier_arrive", {"ville": String(villes[0]),
+			"choix_par_defaut": CreationHeros.choix_heritier_par_defaut(heritier_attendu, hasard.seed_partie, catalogue)})
 	bus.annoncer(&"aube", {"jour": jour})
 
 

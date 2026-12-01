@@ -27,6 +27,7 @@ fiche = {
 "portee": 6,
 "type_degats": "perforant"
 }],
+"capacites": [],
 "caracteristiques": {
 "charisme": 7,
 "constitution": 16,
@@ -59,6 +60,7 @@ fiche = {
 "vol": 0
 },
 "nom": "Ogre",
+"note_combat": "Aucun pouvoir ; taille 2 = Grande (2 x 2 cases).",
 "rang": "commun",
 "resistances": {
 "acide": 0,

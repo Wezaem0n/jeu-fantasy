@@ -1,17 +1,17 @@
 [gd_resource type="Resource" script_class="FicheData" format=3]
 
-[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_rf2q2"]
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_v3t7v"]
 
 [resource]
-script = ExtResource("1_rf2q2")
-identifiant = &"monstres-chef-bande-gobelin-leger"
+script = ExtResource("1_v3t7v")
+identifiant = &"monstres-chef-de-bande-gobelin-leger"
 categorie = &"monstres"
 nom = "Chef de bande gobelin léger"
-licence = "srd"
+sous_categorie = "Humanoïdes"
+licence = "nouveau"
 tri = "v1"
 catalogue = {
-"Créée dans l'app": "fmx2v5chefgob",
-"Variante de": "monstres-gobelin"
+"Statut": "Proposé (fil [02], J1)"
 }
 fiche = {
 "attaques": [{
@@ -27,6 +27,7 @@ fiche = {
 "portee": 16,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-fuite-agile"],
 "caracteristiques": {
 "charisme": 8,
 "constitution": 10,

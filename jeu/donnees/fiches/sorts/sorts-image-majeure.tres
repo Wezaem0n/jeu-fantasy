@@ -29,6 +29,7 @@ fiche = {
 "duree": 100,
 "ecole": "illusion",
 "etat_inflige": "",
+"forme_zone": "cube",
 "id": "image_majeure",
 "licence": "srd",
 "moitie_si_reussite": false,

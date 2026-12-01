@@ -27,7 +27,28 @@ fiche = {
 },
 "description": "Décharge : la cible perd sa réaction. Les dés augmentent aux niveaux 5, 11 et 17 du lanceur. Tour de magie : gratuit, à volonté.",
 "duree": 0,
+"duree_type": "instantane",
 "ecole": "evocation",
+"effets": [{
+"brique": "degats",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 1
+},
+"montee_tour_de_magie": true,
+"quand": "si_touche",
+"type": "foudre"
+}, {
+"brique": "modificateur",
+"chiffre": "reaction",
+"duree": {
+"type": "debut_du_prochain_tour_cible"
+},
+"nom": "Poigne electrique",
+"quand": "si_touche",
+"valeur": "aucune"
+}],
 "etat_inflige": "",
 "id": "poigne_electrique",
 "licence": "srd",

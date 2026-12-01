@@ -24,6 +24,16 @@ fiche = {
 "description": "Regagne 1d10 + niveau PV (moyenne 6 + niveau).",
 "duree": 0,
 "effet": "Regagne 1d10 + niveau PV (moyenne 6 + niveau).",
+"effets": [{
+"brique": "soin",
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 1
+},
+"plus_niveau": true,
+"quand": "toujours"
+}],
 "id": "second_souffle",
 "licence": "srd",
 "niveau_obtention": 1,

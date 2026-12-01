@@ -27,6 +27,7 @@ fiche = {
 "portee": 16,
 "type_degats": "perforant"
 }],
+"capacites": [],
 "caracteristiques": {
 "charisme": 5,
 "constitution": 15,
@@ -43,6 +44,7 @@ fiche = {
 "min": 2
 },
 "id": "squelette",
+"immunites_etats": ["etats-empoisonne", "etats-epuisement-6-niveaux"],
 "licence": "srd",
 "lien": {
 "difficulte": 12,
@@ -59,6 +61,7 @@ fiche = {
 "vol": 0
 },
 "nom": "Squelette",
+"note_combat": "Aucun pouvoir actif ; vulnerable au contondant et immunise au poison deja dans resistances. Ajouter immunite aux etats Empoisonne et Epuisement (D&D).",
 "rang": "commun",
 "resistances": {
 "acide": 0,

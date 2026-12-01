@@ -29,6 +29,7 @@ fiche = {
 "duree": 10,
 "ecole": "illusion",
 "etat_inflige": "",
+"forme_zone": "cube",
 "id": "illusion_mineure",
 "licence": "srd",
 "moitie_si_reussite": false,
@@ -40,5 +41,5 @@ fiche = {
 "rituel": false,
 "sauvegarde_stat": "",
 "version": "v1",
-"zone": 0
+"zone": 1
 }

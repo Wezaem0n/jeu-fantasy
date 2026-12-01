@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_vkuco"]
+
+[resource]
+script = ExtResource("1_vkuco")
+identifiant = &"capacites-morsure-venimeuse"
+categorie = &"capacites"
+nom = "Morsure venimeuse"
+sous_categorie = "Pouvoirs de monstre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Monstre"
+}
+fiche = {
+"classe": "monstre",
+"description": "+2d8 poison (Con DD 11, moitie si reussite) ; mis a 0 PV par le poison : stable mais empoisonne et paralyse 1 heure (SRD 5.1).",
+"effets": [{
+"brique": "declencheur",
+"condition": ["attaque_nommee:Morsure"],
+"effets": [{
+"brique": "degats",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 2
+},
+"moitie_si_reussite": true,
+"sauvegarde": {
+"dd": 11,
+"stat": "constitution"
+},
+"type": "poison"
+}, {
+"brique": "declencheur",
+"condition": ["poison_met_a_0"],
+"effets": [{
+"brique": "etat",
+"duree": {
+"type": "fin_action"
+},
+"etat": "etats-empoisonne",
+"stabilise": true
+}, {
+"brique": "etat",
+"duree": {
+"type": "fin_action"
+},
+"etat": "etats-paralyse"
+}],
+"evenement": "pv_a_0"
+}],
+"evenement": "attaque_touchee",
+"limite": "aucune",
+"quand": "toujours"
+}],
+"id": "morsure_venimeuse",
+"licence": "srd",
+"nom": "Morsure venimeuse",
+"recharge": "illimitee",
+"statut": "Propose",
+"type": "passive",
+"utilisations": 0
+}

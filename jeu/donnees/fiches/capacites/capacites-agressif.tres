@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_adwao"]
+
+[resource]
+script = ExtResource("1_adwao")
+identifiant = &"capacites-agressif"
+categorie = &"capacites"
+nom = "Agressif"
+sous_categorie = "Pouvoirs de monstre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Monstre"
+}
+fiche = {
+"classe": "monstre",
+"description": "En action bonus, se deplace de sa vitesse vers un ennemi qu'il voit (D&D).",
+"effets": [{
+"brique": "ressource",
+"quand": "toujours",
+"quantite": 1,
+"ressource": "action_bonus",
+"usage": ["foncer_vers_ennemi_vu"]
+}],
+"id": "agressif",
+"licence": "srd",
+"nom": "Agressif",
+"recharge": "illimitee",
+"statut": "Propose",
+"type": "action_bonus",
+"utilisations": 0
+}

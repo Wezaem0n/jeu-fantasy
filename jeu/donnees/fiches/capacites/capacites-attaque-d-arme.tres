@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ut32h"]
+
+[resource]
+script = ExtResource("1_ut32h")
+identifiant = &"capacites-attaque-d-arme"
+categorie = &"capacites"
+nom = "Attaque d'arme"
+sous_categorie = "Actions communes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Toutes"
+}
+fiche = {
+"classe": "commune",
+"description": "Attaque avec l'arme tenue : jet d'attaque contre la CA, degats de la fiche Arme + modificateur. Recette par defaut, aucun champ effets.",
+"effets": [],
+"id": "attaque_d_arme",
+"nom": "Attaque d'arme",
+"recharge": "illimitee",
+"resolution": "attaque",
+"statut": "Propose",
+"type": "action",
+"utilisations": 0
+}

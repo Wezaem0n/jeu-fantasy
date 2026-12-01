@@ -27,18 +27,45 @@ fiche = {
 },
 "description": "Réaction : +5 CA. Coût en mana : points de sort de D&D.",
 "duree": 1,
+"duree_type": "jusqu_au_debut_de_mon_tour",
 "ecole": "abjuration",
+"effets": [{
+"brique": "declencheur",
+"effets": [{
+"brique": "modificateur",
+"chiffre": "ca",
+"duree": {
+"type": "jusqu_au_debut_de_mon_tour"
+},
+"nom": "Bouclier",
+"retroactif": true,
+"valeur": 5
+}, {
+"brique": "modificateur",
+"chiffre": "immunite",
+"duree": {
+"type": "jusqu_au_debut_de_mon_tour"
+},
+"nom": "Bouclier",
+"valeur": "projectile_magique"
+}],
+"evenement": ["je_suis_touche", "cible_de_projectile_magique"],
+"limite": "aucune",
+"quand": "toujours"
+}],
 "etat_inflige": "",
 "id": "bouclier",
 "licence": "srd",
 "moitie_si_reussite": false,
 "niveau": 1,
 "nom": "Bouclier",
+"note_combat": "Le jeu propose Bouclier quand le jet ennemi touche et que +5 le ferait rater (jet connu avant le resultat, 2.5).",
 "par_niveau_sup": 0,
 "portee": 0,
 "resolution": "automatique",
 "rituel": false,
 "sauvegarde_stat": "",
+"type_action": "reaction",
 "version": "v1",
 "zone": 0
 }

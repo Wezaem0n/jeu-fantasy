@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ufw0q"]
+
+[resource]
+script = ExtResource("1_ufw0q")
+identifiant = &"capacites-aider"
+categorie = &"capacites"
+nom = "Aider"
+sous_categorie = "Actions communes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Toutes"
+}
+fiche = {
+"classe": "commune",
+"description": "Action commune D&D 2024, ecrite en briques (fil [02]).",
+"effets": [{
+"brique": "modificateur",
+"chiffre": "avantage_attaque",
+"duree": {
+"type": "debut_de_mon_prochain_tour"
+},
+"filtre": ["prochaine_attaque_allie_contre_cible"],
+"nom": "Aide",
+"quand": "toujours",
+"valeur": true
+}],
+"id": "aider",
+"nom": "Aider",
+"recharge": "illimitee",
+"statut": "Propose",
+"type": "action",
+"utilisations": 0
+}

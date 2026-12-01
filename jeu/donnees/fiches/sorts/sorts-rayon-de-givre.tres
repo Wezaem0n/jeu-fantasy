@@ -27,13 +27,35 @@ fiche = {
 },
 "description": "Rayon glacé : −2 cases de déplacement jusqu'à ton prochain tour. Les dés augmentent aux niveaux 5, 11 et 17 du lanceur. Tour de magie : gratuit, à volonté.",
 "duree": 0,
+"duree_type": "instantane",
 "ecole": "evocation",
+"effets": [{
+"brique": "degats",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 1
+},
+"montee_tour_de_magie": true,
+"quand": "si_touche",
+"type": "froid"
+}, {
+"brique": "modificateur",
+"chiffre": "vitesse",
+"duree": {
+"type": "jusqu_au_debut_de_mon_tour"
+},
+"nom": "Rayon de givre",
+"quand": "si_touche",
+"valeur": -2
+}],
 "etat_inflige": "",
 "id": "rayon_de_givre",
 "licence": "srd",
 "moitie_si_reussite": false,
 "niveau": 0,
 "nom": "Rayon de givre",
+"note_combat": "etat_inflige 'ralenti' retire : en D&D c'est -10 pieds, pas l'etat Ralenti (sort Lenteur).",
 "par_niveau_sup": 0,
 "portee": 12,
 "resolution": "attaque",

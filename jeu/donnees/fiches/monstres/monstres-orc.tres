@@ -27,6 +27,7 @@ fiche = {
 "portee": 6,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-agressif"],
 "caracteristiques": {
 "charisme": 10,
 "constitution": 16,

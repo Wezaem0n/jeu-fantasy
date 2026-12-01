@@ -27,13 +27,26 @@ fiche = {
 },
 "description": "CA de base 13 + Dex. Durée D&D : 8 heures (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
 "duree": 600,
+"duree_type": "crepuscule",
 "ecole": "abjuration",
+"effets": [{
+"brique": "modificateur",
+"chiffre": "ca_base",
+"duree": {
+"type": "crepuscule"
+},
+"filtre": ["sans_armure"],
+"nom": "Armure de mage",
+"quand": "toujours",
+"valeur": "13+dex"
+}],
 "etat_inflige": "",
 "id": "armure_de_mage",
 "licence": "srd",
 "moitie_si_reussite": false,
 "niveau": 1,
 "nom": "Armure de mage",
+"note_combat": "duree 600 tours remplacee par duree_type crepuscule (8 heures, conversion [01]).",
 "par_niveau_sup": 0,
 "portee": 1,
 "resolution": "automatique",

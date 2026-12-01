@@ -29,6 +29,7 @@ fiche = {
 "duree": 600,
 "ecole": "illusion",
 "etat_inflige": "",
+"forme_zone": "cube",
 "id": "terrain_hallucinatoire",
 "licence": "srd",
 "moitie_si_reussite": false,
@@ -40,5 +41,5 @@ fiche = {
 "rituel": false,
 "sauvegarde_stat": "",
 "version": "v1",
-"zone": 20
+"zone": 100
 }

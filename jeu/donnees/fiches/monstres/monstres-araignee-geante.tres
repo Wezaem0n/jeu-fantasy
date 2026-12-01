@@ -21,6 +21,7 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-morsure-venimeuse", "capacites-toile", "capacites-pattes-d-araignee"],
 "caracteristiques": {
 "charisme": 4,
 "constitution": 12,
@@ -53,7 +54,11 @@ fiche = {
 "vol": 0
 },
 "nom": "Araignée géante",
+"note_combat": "Toile en recharge 5-6 (charges : 1, regagnee sur 5 ou 6 au debut de son tour). Taille 2 = Grande.",
 "rang": "commun",
+"recharges": {
+"capacites-toile": "recharge_5_6"
+},
 "resistances": {
 "acide": 0,
 "contondant": 0,

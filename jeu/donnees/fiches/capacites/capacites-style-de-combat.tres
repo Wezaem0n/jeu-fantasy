@@ -28,10 +28,57 @@ fiche = {
 "licence": "srd",
 "niveau_obtention": 1,
 "nom": "Style de combat",
+"note_combat": "Le joueur choisit une variante a la creation ; seule celle-la est active.",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,
 "type": "passive",
 "utilisations": 0,
+"variantes": {
+"archerie": [{
+"brique": "modificateur",
+"chiffre": "attaque",
+"duree": {
+"type": "permanent"
+},
+"filtre": ["arme_a_distance"],
+"nom": "Archerie",
+"quand": "toujours",
+"valeur": 2
+}],
+"armes_a_deux_mains": [{
+"brique": "modificateur",
+"chiffre": "degats_min_de",
+"duree": {
+"type": "permanent"
+},
+"filtre": ["arme_deux_mains"],
+"nom": "Armes a deux mains",
+"quand": "toujours",
+"valeur": 3
+}],
+"defense": [{
+"brique": "modificateur",
+"chiffre": "ca",
+"duree": {
+"type": "permanent"
+},
+"filtre": ["porte_armure"],
+"nom": "Defense",
+"quand": "toujours",
+"valeur": 1
+}],
+"duel": [{
+"brique": "modificateur",
+"chiffre": "degats",
+"duree": {
+"type": "permanent"
+},
+"filtre": ["arme_une_main_seule"],
+"nom": "Duel",
+"quand": "toujours",
+"valeur": 2
+}]
+},
 "version": "v1"
 }

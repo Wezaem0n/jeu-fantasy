@@ -21,6 +21,7 @@ fiche = {
 "portee": 1,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-tenacite-des-morts-vivants"],
 "caracteristiques": {
 "charisme": 5,
 "constitution": 16,
@@ -37,6 +38,7 @@ fiche = {
 "min": 2
 },
 "id": "zombie",
+"immunites_etats": ["etats-empoisonne"],
 "licence": "srd",
 "lien": {
 "difficulte": 13,
@@ -53,6 +55,7 @@ fiche = {
 "vol": 0
 },
 "nom": "Zombie",
+"note_combat": "Ajouter immunite a l'etat Empoisonne (D&D).",
 "rang": "commun",
 "resistances": {
 "acide": 0,

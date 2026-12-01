@@ -27,13 +27,38 @@ fiche = {
 },
 "description": "Les créatures s'endorment (D&D 2024). Coût en mana : points de sort de D&D.",
 "duree": 10,
+"duree_type": "rounds",
 "ecole": "enchantement",
+"effets": [{
+"brique": "etat",
+"duree": {
+"type": "fin_du_prochain_tour_cible"
+},
+"etat": "etats-neutralise",
+"puis": {
+"sauvegarde": {
+"stat": "sagesse"
+},
+"si_echec": {
+"brique": "etat",
+"duree": {
+"type": "concentration"
+},
+"etat": "etats-inconscient",
+"fin_si": ["degats_subis", "secoue_par_allie"]
+}
+},
+"quand": "si_echec"
+}],
 "etat_inflige": "etats-inconscient",
+"filtre": "reussite automatique pour les creatures qui ne dorment pas (elfes, morts-vivants) ou immunisees a l'Epuisement (D&D 2024)",
+"forme_zone": "sphere",
 "id": "sommeil",
 "licence": "srd",
 "moitie_si_reussite": false,
 "niveau": 1,
 "nom": "Sommeil",
+"note_combat": "D&D 2024 : 1re sauvegarde ratee = Neutralise jusqu'a la fin de son prochain tour, 2e ratee = Inconscient (concentration, 1 minute).",
 "par_niveau_sup": 0,
 "portee": 12,
 "resolution": "sauvegarde",

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8ibka"]
+
+[resource]
+script = ExtResource("1_8ibka")
+identifiant = &"capacites-attaque-d-opportunite"
+categorie = &"capacites"
+nom = "Attaque d'opportunité"
+sous_categorie = "Actions communes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Toutes"
+}
+fiche = {
+"classe": "commune",
+"description": "Action commune D&D 2024, ecrite en briques (fil [02]).",
+"effets": [{
+"brique": "declencheur",
+"condition": ["ennemi_vu"],
+"effets": [{
+"brique": "attaque_corps_a_corps"
+}],
+"evenement": "sortie_allonge",
+"limite": "1_par_round",
+"quand": "toujours"
+}],
+"id": "attaque_d_opportunite",
+"nom": "Attaque d'opportunité",
+"recharge": "illimitee",
+"statut": "Propose",
+"type": "reaction",
+"utilisations": 0
+}

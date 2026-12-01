@@ -29,6 +29,7 @@ fiche = {
 "duree": 10,
 "ecole": "invocation",
 "etat_inflige": "etats-entrave",
+"forme_zone": "cube",
 "id": "tentacules_noirs",
 "licence": "srd",
 "moitie_si_reussite": false,
@@ -40,5 +41,5 @@ fiche = {
 "rituel": false,
 "sauvegarde_stat": "force",
 "version": "v1",
-"zone": 2
+"zone": 4
 }

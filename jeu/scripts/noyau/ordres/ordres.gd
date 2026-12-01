@@ -10,6 +10,7 @@ static func types() -> Dictionary:
 		&"abandonner": OrdreAbandonner,
 		&"choisir_successeur": OrdreChoisirSuccesseur,
 		&"creer_heritier": OrdreCreerHeritier,
+		&"combattre": OrdreCombattre,
 	}
 
 

@@ -64,3 +64,13 @@ func cases_de_zone(forme: String, origine: Vector2i, taille: int, _direction: Ve
 		"cible", "":
 			liste.append(origine)
 	return liste
+
+
+## Comme le moteur de référence : le joueur en ligne 3, les monstres « ecart » lignes
+## plus bas, sur deux lignes en quinconce, au milieu du plan.
+func cases_de_depart(camp: int, nombre: int, ecart: int) -> Array[Vector2i]:
+	var liste: Array[Vector2i] = []
+	for i in nombre:
+		var x := largeur / 2 - nombre / 2 + i
+		liste.append(Vector2i(x, 3) if camp == 0 else Vector2i(x, 3 + ecart + i % 2))
+	return liste

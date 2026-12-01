@@ -39,6 +39,12 @@ var journal_ordres: Array[Dictionary] = []
 ## Les chiffres des règles pas encore Validées. Pas sauvegardés : ils viennent du jeu.
 var reglages: Reglages
 var _numero_suivant: int = 1
+## Nombre de rencontres jouées : le numéro de la suivante choisit son flux de combat.
+var rencontres_jouees: int = 0
+## Crée le plan d'une rencontre : (partie, numéro) -> GrillePlan. Pas sauvegardé :
+## c'est du code du jeu. Vide tant que la grille n'est pas choisie (tâche 2.2) ;
+## les tests y mettent la grille d'essai.
+var fabrique_de_plan: Callable = Callable()
 
 const MAX_COMPAGNONS: int = 3
 const VILLE_DE_DEPART: StringName = &"ville-depart"
@@ -256,6 +262,7 @@ func vers_dict() -> Dictionary:
 		"heritier_attendu": heritier_attendu.duplicate(),
 		"fin": fin.duplicate(),
 		"numero_suivant": _numero_suivant,
+		"rencontres_jouees": rencontres_jouees,
 		"journal_ordres": journal_ordres.duplicate(true),
 	}
 
@@ -290,6 +297,7 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	if not fin_lue.is_empty():
 		partie.fin = {"type": str(fin_lue.get("type", "")), "jour": int(fin_lue.get("jour", 0)), "cause": str(fin_lue.get("cause", ""))}
 	partie._numero_suivant = int(donnees.get("numero_suivant", 1))
+	partie.rencontres_jouees = int(donnees.get("rencontres_jouees", 0))
 	for ordre: Dictionary in donnees.get("journal_ordres", []):
 		partie.journal_ordres.append(ordre)
 	return partie
@@ -298,7 +306,8 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 ## Rejoue une liste d'ordres depuis le début : même lancement + mêmes ordres = même partie.
 ## « depart » est un Lancement, ou une seed seule pour une partie d'essai sans héros.
 ## Sert aux tests et aux rapports de bug.
-static func rejouer(depart: Variant, ordres: Array, catalogue_du_jeu: Catalogue = null) -> Partie:
+static func rejouer(depart: Variant, ordres: Array, catalogue_du_jeu: Catalogue = null,
+		fabrique: Callable = Callable()) -> Partie:
 	var partie: Partie
 	if depart is Lancement:
 		partie = Partie.lancer(Lancement.depuis_dict((depart as Lancement).vers_dict()), catalogue_du_jeu)
@@ -306,6 +315,7 @@ static func rejouer(depart: Variant, ordres: Array, catalogue_du_jeu: Catalogue 
 		partie = Partie.new(int(depart), catalogue_du_jeu)
 	if partie == null:
 		return null
+	partie.fabrique_de_plan = fabrique
 	for donnees: Dictionary in ordres:
 		var raison := partie.executer(Ordres.depuis_dict(donnees))
 		if not raison.is_empty():

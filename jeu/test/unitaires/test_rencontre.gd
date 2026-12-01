@@ -1,0 +1,85 @@
+extends GutTest
+## L'ordre « combattre » : une rencontre résolue par le moteur de combat et rendue à
+## la partie (PV, XP, morts, temps). La grille d'essai remplace le plan en attendant
+## le choix de la grille (2.2).
+
+var catalogue: Catalogue
+
+
+func before_all() -> void:
+	catalogue = Catalogue.depuis_dossier()
+
+
+static func _plan_d_essai(_partie: Partie, _numero: int) -> GrillePlan:
+	return GrilleEssai.new()
+
+
+func _lancement(seed_partie: int) -> Lancement:
+	return Lancement.new(seed_partie, {"nom": "Aldric", "espece": "especes-humain", "classe": "classes-guerrier",
+		"serie": 0, "placement": [0, 1, 2, 3, 4, 5]})
+
+
+func _partie(seed_partie: int = 99) -> Partie:
+	var partie := Partie.lancer(_lancement(seed_partie), catalogue)
+	partie.fabrique_de_plan = _plan_d_essai
+	return partie
+
+
+func test_refuse_sans_plan_de_combat() -> void:
+	var partie := Partie.lancer(_lancement(99), catalogue)
+	var raison := partie.executer(OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 1}]))
+	assert_string_contains(raison, "grille")
+
+
+func test_refuse_une_rencontre_mal_formee() -> void:
+	var partie := _partie()
+	assert_ne(partie.executer(OrdreCombattre.new([])), "")
+	assert_ne(partie.executer(OrdreCombattre.new([{"fiche": "armes-baton", "nombre": 1}])), "", "pas un monstre")
+	assert_ne(partie.executer(OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 13}])), "")
+	assert_eq(partie.journal_ordres.size(), 0)
+
+
+func test_une_rencontre_coute_une_action_et_rend_son_bilan() -> void:
+	var partie := _partie()
+	var fins: Array = []
+	partie.bus.ecouter(&"combat_fini", func(d: Dictionary) -> void: fins.append(d))
+	var ordre := OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 1}])
+	var heros := partie.heros_principal()
+	assert_eq(partie.executer(ordre), "")
+	assert_eq(partie.horloge.actions_jouees, 1)
+	assert_eq(fins.size(), 1)
+	assert_eq(partie.rencontres_jouees, 1)
+	assert_false(ordre.journal_du_combat.is_empty())
+	if fins[0]["issue"] == "victoire":
+		assert_eq(heros.xp, 50, "XP du gobelin (fiche) au seul héros")
+		assert_between(heros.pv, 1, heros.pv_max)
+
+
+func test_meme_lancement_memes_ordres_meme_partie() -> void:
+	var partie := _partie(1234)
+	var composition := [{"fiche": "monstres-loup", "nombre": 1}]
+	partie.executer(OrdreCombattre.new(composition))
+	partie.executer(OrdreSeReposer.new(&"court"))
+	if not partie.est_terminee() and partie.heros_principal() and partie.heros_principal().pv > 0:
+		partie.executer(OrdreCombattre.new(composition))
+	var rejouee := Partie.rejouer(partie.lancement, partie.journal_ordres, catalogue, _plan_d_essai)
+	assert_eq(rejouee.empreinte(), partie.empreinte())
+	var rechargee := Partie.depuis_dict(partie.vers_dict(), catalogue)
+	assert_eq(rechargee.rencontres_jouees, partie.rencontres_jouees)
+	assert_eq(rechargee.empreinte(), partie.empreinte())
+
+
+func test_un_heros_principal_tue_ouvre_la_succession() -> void:
+	var trouve := false
+	for seed_partie in range(1, 40):
+		var partie := _partie(seed_partie)
+		partie.executer(OrdreCombattre.new([{"fiche": "monstres-ogre", "nombre": 1}]))
+		if partie.morts.is_empty():
+			continue
+		trouve = true
+		assert_true(partie.groupe.is_empty())
+		assert_false(partie.heritier_attendu.is_empty(), "sans compagnon, un héritier est attendu")
+		assert_false(partie.est_terminee(), "la ville tient : la partie continue")
+		assert_ne(partie.morts[0].cause_de_mort, "")
+		break
+	assert_true(trouve, "un ogre finit par tuer un Guerrier de niveau 1")

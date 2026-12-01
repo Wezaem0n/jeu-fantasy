@@ -61,3 +61,11 @@ func abri(_a: Vector2i, _b: Vector2i) -> int:
 func cases_de_zone(_forme: String, _origine: Vector2i, _taille: int, _direction: Vector2i) -> Array[Vector2i]:
 	push_error("GrillePlan.cases_de_zone() à définir par la grille retenue")
 	return []
+
+
+## Les cases de départ d'un camp (0 = le joueur, 1 = les monstres), « nombre » cases
+## libres, les deux camps séparés d'environ « ecart » cases. Le plan créé pour la case
+## (biome, structure) choisira plus tard ; en attendant, la grille décide.
+func cases_de_depart(_camp: int, _nombre: int, _ecart: int) -> Array[Vector2i]:
+	push_error("GrillePlan.cases_de_depart() à définir par la grille retenue")
+	return []

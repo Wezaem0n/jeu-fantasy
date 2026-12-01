@@ -18,5 +18,9 @@
       {"id": "monstres-sans-fiche", "nom": "Sans fiche", "tri": "v1", "licence": "generique", "catalogue": {}}
     ]
   },
-  "fiches_creees_dans_l_app": [{"id": "abc", "type": "ressource", "fiche": {}}]
+  "fiches_creees_dans_l_app": [
+    {"id": "abc", "type": "ressource", "fiche": {}},
+    {"id": "fmxchef", "type": "monstre", "from": "monstres-loup", "fiche": {"id": "chef_de_meute", "nom": "Chef de meute", "licence": "srd", "version": "v1", "fp": "1/2", "stats_combat": {"ca": 13, "pv_max": 16}}},
+    {"id": "fmxplus", "type": "monstre", "fiche": {"id": "plus_tard", "nom": "Plus tard", "version": "patch"}}
+  ]
 }

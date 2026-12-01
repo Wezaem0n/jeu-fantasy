@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/biome_data.gd" id="1_8y2oi"]
+[ext_resource type="Script" path="res://scripts/donnees/type_case_data.gd" id="2_nbn46"]
+
+[sub_resource type="Resource" id="Resource_ler83"]
+script = ExtResource("2_nbn46")
+nom = "Prairie"
+identifiant = &"prairie"
+proportion = 75.0
+franchissable_par = PackedStringArray("marche", "vol")
+nourriture = 2
+production = 1
+amenagements_possibles = PackedStringArray("ferme", "village")
+couleur = Color(0.6117647, 0.76862746, 0.41568628, 1)
+
+[sub_resource type="Resource" id="Resource_mikmv"]
+script = ExtResource("2_nbn46")
+nom = "Collines"
+identifiant = &"collines"
+proportion = 25.0
+cout_deplacement = 2
+franchissable_par = PackedStringArray("marche", "vol", "creusement")
+bonus_defense = 1
+bonus_vision = 1
+nourriture = 1
+production = 2
+amenagements_possibles = PackedStringArray("mine", "village")
+couleur = Color(0.6627451, 0.65882355, 0.36862746, 1)
+symbole = "rochers"
+
+[resource]
+script = ExtResource("1_8y2oi")
+nom = "Plaine"
+identifiant = &"plaine"
+description = "Prairies ouvertes et douces collines, idéales pour s'installer."
+part_de_la_carte = 30.0
+biomes_voisins = PackedStringArray("foret", "eau", "montagne", "desert", "marais", "toundra")
+types_cases = Array[ExtResource("2_nbn46")]([SubResource("Resource_ler83"), SubResource("Resource_mikmv")])

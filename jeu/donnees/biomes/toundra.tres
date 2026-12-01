@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/biome_data.gd" id="1_g8qj6"]
+[ext_resource type="Script" path="res://scripts/donnees/type_case_data.gd" id="2_tnhom"]
+
+[sub_resource type="Resource" id="Resource_rkaea"]
+script = ExtResource("2_tnhom")
+nom = "Neige"
+identifiant = &"neige"
+proportion = 60.0
+cout_deplacement = 2
+franchissable_par = PackedStringArray("marche", "vol")
+amenagements_possibles = PackedStringArray()
+couleur = Color(0.89411765, 0.9254902, 0.9490196, 1)
+symbole = "neige"
+
+[sub_resource type="Resource" id="Resource_lcoup"]
+script = ExtResource("2_tnhom")
+nom = "Toundra"
+identifiant = &"toundra"
+proportion = 40.0
+franchissable_par = PackedStringArray("marche", "vol")
+nourriture = 1
+amenagements_possibles = PackedStringArray("campement")
+couleur = Color(0.72156864, 0.76862746, 0.6901961, 1)
+symbole = "herbes"
+
+[resource]
+script = ExtResource("1_g8qj6")
+nom = "Toundra"
+identifiant = &"toundra"
+description = "Plaines gelées balayées par le vent, près des pôles."
+temperature_max = 0.14
+altitude_min = 0.3
+altitude_max = 0.82
+part_de_la_carte = 8.0
+biomes_voisins = PackedStringArray("montagne", "plaine", "foret", "eau")
+priorite = 80
+types_cases = Array[ExtResource("2_tnhom")]([SubResource("Resource_rkaea"), SubResource("Resource_lcoup")])

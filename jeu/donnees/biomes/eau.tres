@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/biome_data.gd" id="1_ir6cu"]
+[ext_resource type="Script" path="res://scripts/donnees/type_case_data.gd" id="2_b3tq1"]
+
+[sub_resource type="Resource" id="Resource_xsx0g"]
+script = ExtResource("2_b3tq1")
+nom = "Eau profonde"
+identifiant = &"eau_profonde"
+proportion = 85.0
+franchissable_par = PackedStringArray("nage", "vol")
+nourriture = 2
+monnaie_or = 1
+amenagements_possibles = PackedStringArray("port")
+couleur = Color(0.18039216, 0.43529412, 0.6901961, 1)
+symbole = "vagues"
+
+[sub_resource type="Resource" id="Resource_8q511"]
+script = ExtResource("2_b3tq1")
+nom = "Haut-fond"
+identifiant = &"haut_fond"
+proportion = 15.0
+cout_deplacement = 3
+franchissable_par = PackedStringArray("marche", "nage", "vol")
+bonus_defense = -1
+nourriture = 2
+amenagements_possibles = PackedStringArray()
+couleur = Color(0.30980393, 0.60784316, 0.81960785, 1)
+symbole = "vagues"
+
+[resource]
+script = ExtResource("1_ir6cu")
+nom = "Eau"
+identifiant = &"eau"
+description = "Mers et grands lacs. Infranchissable à pied, sauf sur les hauts-fonds."
+altitude_max = 0.3
+part_de_la_carte = 30.0
+biomes_voisins = PackedStringArray("plaine", "marais", "foret", "desert", "toundra")
+priorite = 100
+types_cases = Array[ExtResource("2_b3tq1")]([SubResource("Resource_xsx0g"), SubResource("Resource_8q511")])

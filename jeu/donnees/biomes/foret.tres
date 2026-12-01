@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="BiomeData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/biome_data.gd" id="1_efsm3"]
+[ext_resource type="Script" path="res://scripts/donnees/type_case_data.gd" id="2_llatd"]
+
+[sub_resource type="Resource" id="Resource_7aybq"]
+script = ExtResource("2_llatd")
+nom = "Forêt dense"
+identifiant = &"foret_dense"
+proportion = 70.0
+cout_deplacement = 2
+franchissable_par = PackedStringArray("marche", "vol")
+bonus_defense = 2
+bonus_vision = -1
+bloque_vue = true
+nourriture = 1
+production = 2
+amenagements_possibles = PackedStringArray("scierie")
+couleur = Color(0.18431373, 0.41960785, 0.20392157, 1)
+symbole = "arbres"
+
+[sub_resource type="Resource" id="Resource_er3nk"]
+script = ExtResource("2_llatd")
+nom = "Clairière"
+identifiant = &"clairiere"
+proportion = 30.0
+franchissable_par = PackedStringArray("marche", "vol")
+nourriture = 2
+production = 1
+amenagements_possibles = PackedStringArray("ferme", "village")
+couleur = Color(0.36078432, 0.6039216, 0.28235295, 1)
+symbole = "herbes"
+
+[resource]
+script = ExtResource("1_efsm3")
+nom = "Forêt"
+identifiant = &"foret"
+description = "Bois profonds où la lumière perce à peine."
+temperature_min = 0.14
+humidite_min = 0.5
+altitude_min = 0.3
+altitude_max = 0.82
+part_de_la_carte = 17.0
+biomes_voisins = PackedStringArray("plaine", "marais", "montagne", "eau")
+priorite = 40
+types_cases = Array[ExtResource("2_llatd")]([SubResource("Resource_7aybq"), SubResource("Resource_er3nk")])
+effets_de_nuit = "Les loups sortent la nuit."

@@ -83,3 +83,17 @@ func test_un_heros_principal_tue_ouvre_la_succession() -> void:
 		assert_ne(partie.morts[0].cause_de_mort, "")
 		break
 	assert_true(trouve, "un ogre finit par tuer un Guerrier de niveau 1")
+
+
+func test_estimation_avant_la_rencontre() -> void:
+	var partie := _partie(77)
+	var empreinte := partie.empreinte()
+	var facile := EstimationRencontre.estimer(partie, [{"fiche": "monstres-kobold", "nombre": 1}], 1)
+	var dure := EstimationRencontre.estimer(partie, [{"fiche": "monstres-ogre", "nombre": 1}], 1)
+	gut.p("kobold : %s ; ogre : %s" % [facile, dure])
+	assert_eq(partie.empreinte(), empreinte, "estimer ne change pas la partie")
+	assert_eq(facile["bande"], "favorable")
+	assert_eq(dure["bande"], "defavorable")
+	assert_true(dure["risque_de_mort"])
+	assert_false(dure["resolution_possible"])
+	assert_eq(EstimationRencontre.estimer(partie, [{"fiche": "monstres-ogre", "nombre": 1}], 1), dure, "même rencontre, même estimation")

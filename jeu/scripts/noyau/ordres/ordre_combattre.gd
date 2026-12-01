@@ -71,28 +71,9 @@ func verifier(partie: Partie) -> String:
 func appliquer(partie: Partie) -> void:
 	partie.rencontres_jouees += 1
 	var numero := partie.rencontres_jouees
-	var grille: GrillePlan = partie.fabrique_de_plan.call(partie, numero)
-	var liste: Array[Combattant] = []
-	var heros: Array[Combattant] = []
-	for p in partie.groupe:
-		if p.pv > 0:
-			var c := Combattant.depuis_personnage(p, partie.catalogue, partie.reglages)
-			heros.append(c)
-	var adversaires: Array[Combattant] = []
-	for groupe: Dictionary in monstres:
-		var fiche := partie.catalogue.fiche(StringName(str(groupe["fiche"])))
-		for n in int(groupe["nombre"]):
-			adversaires.append(Combattant.depuis_monstre(fiche, n + 1, partie.catalogue))
-	var cases_joueur := grille.cases_de_depart(0, heros.size(), ECART_DE_DEPART)
-	var cases_monstres := grille.cases_de_depart(1, adversaires.size(), ECART_DE_DEPART)
-	for i in heros.size():
-		heros[i].case = cases_joueur[i]
-	for i in adversaires.size():
-		adversaires[i].case = cases_monstres[i]
-	liste.append_array(heros)
-	liste.append_array(adversaires)
-	var combat := Combat.new(grille, liste, Hasard.flux(partie.hasard.seed_partie, "combat", [numero]), partie.catalogue, partie.reglages)
-	combat.poser_effets_permanents()
+	var combat := Combat.preparer(partie.fabrique_de_plan.call(partie, numero), partie.groupe, monstres,
+		Hasard.flux(partie.hasard.seed_partie, "combat", [numero]), partie.catalogue, partie.reglages, ECART_DE_DEPART)
+	var heros := combat.heros()
 	combat.jouer_jusqu_a_la_fin()
 	bilan = combat.bilan()
 	journal_du_combat = combat.journal

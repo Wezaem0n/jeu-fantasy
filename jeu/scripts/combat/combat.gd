@@ -44,6 +44,39 @@ func _init(grille_du_plan: GrillePlan, liste: Array[Combattant], flux_combat: Fl
 	reglages = reglages_du_jeu if reglages_du_jeu else Reglages.charger()
 
 
+## Prépare une rencontre : les personnages encore debout face aux monstres de la
+## composition ([{"fiche": id, "nombre": n}]), placés par la grille à « ecart » cases.
+## Les effets permanents des capacités sont posés ; il reste à commencer().
+static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage], composition: Array,
+		flux_combat: FluxHasard, catalogue_du_jeu: Catalogue, reglages_du_jeu: Reglages, ecart: int = 12) -> Combat:
+	var heros: Array[Combattant] = []
+	for p in personnages:
+		if p.pv > 0 and not p.mort:
+			heros.append(Combattant.depuis_personnage(p, catalogue_du_jeu, reglages_du_jeu))
+	var adversaires: Array[Combattant] = []
+	for groupe: Dictionary in composition:
+		var fiche := catalogue_du_jeu.fiche(StringName(str(groupe.get("fiche", ""))))
+		for n in int(groupe.get("nombre", 0)):
+			adversaires.append(Combattant.depuis_monstre(fiche, n + 1, catalogue_du_jeu))
+	var cases := grille_du_plan.cases_de_depart(0, heros.size(), ecart)
+	for i in heros.size():
+		heros[i].case = cases[i]
+	cases = grille_du_plan.cases_de_depart(1, adversaires.size(), ecart)
+	for i in adversaires.size():
+		adversaires[i].case = cases[i]
+	var liste: Array[Combattant] = []
+	liste.append_array(heros)
+	liste.append_array(adversaires)
+	var combat := Combat.new(grille_du_plan, liste, flux_combat, catalogue_du_jeu, reglages_du_jeu)
+	combat.poser_effets_permanents()
+	return combat
+
+
+## Les combattants du joueur.
+func heros() -> Array[Combattant]:
+	return combattants.filter(func(c: Combattant) -> bool: return c.camp == Combattant.JOUEUR)
+
+
 # --- Déroulement -------------------------------------------------------------
 
 ## Tire l'initiative (1d20 + Dextérité ; un seul jet pour les monstres d'une même

@@ -7,6 +7,7 @@ extends RefCounted
 ## - Une fiche qui n'est plus dans l'export n'est pas effacée : elle est signalée.
 ## - Les références entre fiches sont remises au format des ids de l'app
 ##   (ex. etat_inflige « a_terre » devient « etats-a-terre ») et vérifiées.
+##   Un lien vers un état qui n'est pas importé (trié Patch) est ignoré.
 ##
 ## Utilisation dans l'éditeur : ouvre outils/importer_fiches.gd et fais Fichier > Exécuter.
 
@@ -46,7 +47,7 @@ static func importer(
 				rapport.ignores += 1
 				continue
 			var id := str(element["id"])
-			var fiche := _normaliser(nom_categorie, id, element.get("fiche", {}) if element.get("fiche") is Dictionary else {}, tous_les_ids, rapport)
+			var fiche := _normaliser(nom_categorie, id, element.get("fiche", {}) if element.get("fiche") is Dictionary else {}, tous_les_ids, tris, rapport)
 			var dossier := dossier_sortie.path_join(nom_categorie)
 			DirAccess.make_dir_recursive_absolute(dossier)
 			var chemin := dossier.path_join(id + ".tres")
@@ -82,7 +83,7 @@ static func importer(
 
 
 ## Remet les références au format des ids de l'app et signale celles qui ne mènent nulle part.
-static func _normaliser(categorie: String, id: String, fiche_source: Dictionary, tous_les_ids: Dictionary, rapport: Dictionary) -> Dictionary:
+static func _normaliser(categorie: String, id: String, fiche_source: Dictionary, tous_les_ids: Dictionary, tris: PackedStringArray, rapport: Dictionary) -> Dictionary:
 	var fiche: Dictionary = _entiers(fiche_source.duplicate(true))
 	if categorie == "sorts":
 		var etat := str(fiche.get("etat_inflige", ""))
@@ -91,8 +92,11 @@ static func _normaliser(categorie: String, id: String, fiche_source: Dictionary,
 			fiche["etat_inflige"] = id_etat
 			if not tous_les_ids.has(id_etat):
 				rapport.erreurs.append("%s : état inconnu « %s »" % [id, etat])
-			elif str((tous_les_ids[id_etat] as Dictionary).get("tri", "")) != str((tous_les_ids[id] as Dictionary).get("tri", "")):
-				rapport.avertissements.append("%s (%s) inflige %s, trié %s" % [id, (tous_les_ids[id] as Dictionary).get("tri"), id_etat, (tous_les_ids[id_etat] as Dictionary).get("tri")])
+			elif not tris.has(str((tous_les_ids[id_etat] as Dictionary).get("tri", ""))):
+				# Décision de [00] (1er décembre) : un état hors du tri importé n'est pas
+				# suivi ; le sort applique l'effet décrit dans sa propre fiche.
+				fiche["etat_inflige"] = ""
+				rapport.avertissements.append("%s : lien vers %s ignoré (état trié %s)" % [id, id_etat, (tous_les_ids[id_etat] as Dictionary).get("tri")])
 	return fiche
 
 

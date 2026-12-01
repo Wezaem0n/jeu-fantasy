@@ -15,8 +15,8 @@ func after_all() -> void:
 
 func test_importe_seulement_les_fiches_v1() -> void:
 	var rapport := ImporteurFiches.importer(EXPORT_MINI, SORTIE)
-	assert_eq(rapport.crees, 7)
-	assert_eq(rapport.ignores, 1)
+	assert_eq(rapport.crees, 8)
+	assert_eq(rapport.ignores, 2)
 	assert_false(FileAccess.file_exists(SORTIE + "sorts/sorts-plus-tard.tres"))
 	var loup := load(SORTIE + "monstres/monstres-loup.tres") as FicheData
 	assert_eq(loup.nom, "Loup")
@@ -35,6 +35,14 @@ func test_les_etats_des_sorts_prennent_l_id_de_l_app() -> void:
 	assert_string_contains(rapport.erreurs[0], "inexistant")
 
 
+func test_un_etat_hors_v1_n_est_pas_suivi() -> void:
+	# Comme Lenteur et Ralenti dans l'app : le sort garde son propre effet.
+	var rapport := ImporteurFiches.importer(EXPORT_MINI, SORTIE)
+	var lenteur := load(SORTIE + "sorts/sorts-lenteur.tres") as FicheData
+	assert_eq(lenteur.valeur("etat_inflige"), "")
+	assert_true(Array(rapport.avertissements).any(func(a: String) -> bool: return a.contains("etats-ralenti")))
+
+
 func test_un_nouvel_import_garde_les_reglages_du_jeu() -> void:
 	ImporteurFiches.importer(EXPORT_MINI, SORTIE)
 	var chemin := SORTIE + "monstres/monstres-loup.tres"
@@ -42,7 +50,7 @@ func test_un_nouvel_import_garde_les_reglages_du_jeu() -> void:
 	loup.reglages_jeu = {"groupe": {"min": 3, "max": 5}}
 	ResourceSaver.save(loup, chemin)
 	var rapport := ImporteurFiches.importer(EXPORT_MINI, SORTIE)
-	assert_eq(rapport.mis_a_jour, 7)
+	assert_eq(rapport.mis_a_jour, 8)
 	var relu := ResourceLoader.load(chemin, "", ResourceLoader.CACHE_MODE_IGNORE) as FicheData
 	assert_eq(relu.reglages_jeu["groupe"]["max"], 5)
 	assert_eq(relu.valeur("groupe")["max"], 5, "le réglage du jeu passe avant la fiche")
@@ -62,12 +70,12 @@ func test_une_fiche_retiree_de_l_export_est_signalee_pas_effacee() -> void:
 func test_le_catalogue_retrouve_les_fiches_par_id_et_par_categorie() -> void:
 	ImporteurFiches.importer(EXPORT_MINI, SORTIE)
 	var catalogue := Catalogue.depuis_dossier(SORTIE)
-	assert_eq(catalogue.nombre(), 7)
+	assert_eq(catalogue.nombre(), 8)
 	assert_eq(catalogue.fiche(&"etats-charme").nom, "Charmé")
 	assert_null(catalogue.fiche(&"monstres-dragon"))
 	var sorts := catalogue.categorie(&"sorts")
 	assert_eq(sorts.map(func(f: FicheData) -> String: return String(f.identifiant)),
-		["sorts-amitie", "sorts-mysterieux", "sorts-onde-de-choc"], "toujours dans le même ordre")
+		["sorts-amitie", "sorts-lenteur", "sorts-mysterieux", "sorts-onde-de-choc"], "toujours dans le même ordre")
 	assert_false(catalogue.fiche(&"monstres-sans-fiche").est_remplie())
 
 
@@ -81,12 +89,9 @@ func test_les_fiches_du_jeu_sont_a_jour_avec_l_export() -> void:
 	assert_eq(catalogue.categorie(&"sorts").size(), 236)
 	for nom in ["monstres-loup", "monstres-gobelin", "monstres-ogre", "classes-guerrier", "classes-magicien"]:
 		assert_true(catalogue.a(StringName(nom)), nom)
-	# Signalé à [00] le 1er décembre : l'état Ralenti est trié « patch » alors que
-	# Lenteur et Rayon de givre, qui l'infligent, sont en V1. À retirer une fois corrigé.
-	const CONNUS := ["etats-ralenti"]
 	for sort in catalogue.categorie(&"sorts"):
 		var etat := str(sort.valeur("etat_inflige", ""))
-		if not etat.is_empty() and not etat in CONNUS:
+		if not etat.is_empty():
 			assert_true(catalogue.a(StringName(etat)), "%s inflige %s" % [sort.identifiant, etat])
 
 

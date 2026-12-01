@@ -28,7 +28,7 @@ fiche = {
 "description": "Jusqu'à 6 créatures : vitesse ÷2, −2 CA. Coût en mana : points de sort de D&D.",
 "duree": 10,
 "ecole": "transmutation",
-"etat_inflige": "etats-ralenti",
+"etat_inflige": "",
 "id": "lenteur",
 "licence": "srd",
 "moitie_si_reussite": false,

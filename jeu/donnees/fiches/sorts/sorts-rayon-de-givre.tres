@@ -28,7 +28,7 @@ fiche = {
 "description": "Rayon glacé : −2 cases de déplacement jusqu'à ton prochain tour. Les dés augmentent aux niveaux 5, 11 et 17 du lanceur. Tour de magie : gratuit, à volonté.",
 "duree": 0,
 "ecole": "evocation",
-"etat_inflige": "etats-ralenti",
+"etat_inflige": "",
 "id": "rayon_de_givre",
 "licence": "srd",
 "moitie_si_reussite": false,

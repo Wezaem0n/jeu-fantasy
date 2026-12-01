@@ -6,17 +6,22 @@ extends RefCounted
 ## la sauvegarde lit vers_dict() et recrée la partie avec depuis_dict().
 ## Les écrans ne la modifient que par executer(ordre).
 ##
-## Les systèmes à venir (carte, groupe, ville, quêtes, populations) s'ajouteront
+## Les systèmes à venir (carte, ville, quêtes, populations) s'ajouteront
 ## comme champs de la partie, chacun avec son vers_dict / charger_dict.
 
 ## À augmenter quand la forme de vers_dict() change sans rester compatible.
-const VERSION_FORMAT: int = 1
+const VERSION_FORMAT: int = 2
 
 var hasard: EtatHasard
 var horloge := Horloge.new()
 var bus := Bus.new()
 ## Les fiches du jeu. Pas sauvegardé : elles viennent des fichiers du jeu.
 var catalogue: Catalogue
+## Ce que le joueur a fixé à l'écran Nouvelle partie (null pour une partie d'essai
+## créée par Partie.new() dans les tests).
+var lancement: Lancement
+## Les personnages à niveau du joueur ; le premier est le héros principal.
+var groupe: Array[Personnage] = []
 ## Tous les ordres joués, dans l'ordre : de quoi rejouer la partie à l'identique.
 var journal_ordres: Array[Dictionary] = []
 
@@ -25,6 +30,29 @@ func _init(seed_partie: int = 0, catalogue_du_jeu: Catalogue = null) -> void:
 	hasard = EtatHasard.new(seed_partie)
 	catalogue = catalogue_du_jeu if catalogue_du_jeu else Catalogue.new()
 	_relier_horloge()
+
+
+## Lance une nouvelle partie depuis l'écran Nouvelle partie, ou null si le lancement
+## est refusé (la raison vient de Lancement.verifier(), que l'écran appelle avant).
+## Le lancement ne tire aucun dé de la partie : seule la création du héros tire,
+## dans son propre domaine.
+static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
+	var raison := depart.verifier(catalogue_du_jeu)
+	if not raison.is_empty():
+		push_error("Lancement refusé : %s" % raison)
+		return null
+	var partie := Partie.new(depart.seed_partie, catalogue_du_jeu)
+	partie.lancement = depart
+	partie.groupe.append(CreationHeros.creer(depart.heros, depart.seed_partie, catalogue_du_jeu))
+	return partie
+
+
+## Le héros principal, ou null s'il n'y en a pas (partie d'essai, ou en attendant un héritier).
+func heros_principal() -> Personnage:
+	for personnage in groupe:
+		if personnage.role == &"heros_principal":
+			return personnage
+	return null
 
 
 ## Vérifie puis applique un ordre. Renvoie "" s'il a été joué, sinon la raison du refus.
@@ -48,7 +76,9 @@ func vers_dict() -> Dictionary:
 	return {
 		"format": VERSION_FORMAT,
 		"hasard": hasard.vers_dict(),
+		"lancement": lancement.vers_dict() if lancement else {},
 		"horloge": horloge.vers_dict(),
+		"groupe": groupe.map(func(p: Personnage) -> Dictionary: return p.vers_dict()),
 		"journal_ordres": journal_ordres.duplicate(true),
 	}
 
@@ -63,16 +93,28 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 		return null
 	var partie := Partie.new(etat_hasard.seed_partie, catalogue_du_jeu)
 	partie.hasard = etat_hasard
+	var lancement_lu: Dictionary = donnees.get("lancement", {})
+	if not lancement_lu.is_empty():
+		partie.lancement = Lancement.depuis_dict(lancement_lu)
 	partie.horloge.charger_dict(donnees.get("horloge", {}))
+	for personnage: Dictionary in donnees.get("groupe", []):
+		partie.groupe.append(Personnage.depuis_dict(personnage))
 	for ordre: Dictionary in donnees.get("journal_ordres", []):
 		partie.journal_ordres.append(ordre)
 	return partie
 
 
-## Rejoue une liste d'ordres depuis le début, avec la même seed.
-## Sert aux tests (même seed + mêmes ordres = même partie) et aux rapports de bug.
-static func rejouer(seed_partie: int, ordres: Array, catalogue_du_jeu: Catalogue = null) -> Partie:
-	var partie := Partie.new(seed_partie, catalogue_du_jeu)
+## Rejoue une liste d'ordres depuis le début : même lancement + mêmes ordres = même partie.
+## « depart » est un Lancement, ou une seed seule pour une partie d'essai sans héros.
+## Sert aux tests et aux rapports de bug.
+static func rejouer(depart: Variant, ordres: Array, catalogue_du_jeu: Catalogue = null) -> Partie:
+	var partie: Partie
+	if depart is Lancement:
+		partie = Partie.lancer(Lancement.depuis_dict((depart as Lancement).vers_dict()), catalogue_du_jeu)
+	else:
+		partie = Partie.new(int(depart), catalogue_du_jeu)
+	if partie == null:
+		return null
 	for donnees: Dictionary in ordres:
 		var raison := partie.executer(Ordres.depuis_dict(donnees))
 		if not raison.is_empty():

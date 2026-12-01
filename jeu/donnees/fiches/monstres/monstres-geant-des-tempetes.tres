@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_vaqdd"]
+
+[resource]
+script = ExtResource("1_vaqdd")
+identifiant = &"monstres-geant-des-tempetes"
+categorie = &"monstres"
+nom = "Géant des tempêtes"
+sous_categorie = "Géants"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 45,
+"min": 15,
+"nom": "Épée à deux mains",
+"portee": 2,
+"type_degats": "tranchant"
+}, {
+"max": 96,
+"min": 12,
+"nom": "Éclair",
+"portee": 20,
+"type_degats": "foudre"
+}],
+"caracteristiques": {
+"charisme": 18,
+"constitution": 20,
+"dexterite": 14,
+"force": 29,
+"intelligence": 16,
+"sagesse": 18
+},
+"comportement": "passif",
+"description": "Le plus puissant des géants, sage et solitaire. Amphibie, contrôle la foudre. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "13",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "geant_des_tempetes",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 10,
+"nage": 10,
+"vol": 0
+},
+"nom": "Géant des tempêtes",
+"rang": "rare",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 100,
+"froid": 50,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 100,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 14,
+"ca": 16,
+"des_de_vie": "20d12+100",
+"energie_max": 0,
+"initiative": 2,
+"pv_max": 230
+},
+"taille": 3,
+"tirage": "plus_moins_2",
+"type_creature": "geant",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 10000
+}

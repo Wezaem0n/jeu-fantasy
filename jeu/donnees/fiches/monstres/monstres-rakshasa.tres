@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_67p2k"]
+
+[resource]
+script = ExtResource("1_67p2k")
+identifiant = &"monstres-rakshasa"
+categorie = &"monstres"
+nom = "Rakshasa"
+sous_categorie = "Fiélons"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Famille": "Autre",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 14,
+"min": 4,
+"nom": "Griffe",
+"portee": 1,
+"type_degats": "tranchant"
+}],
+"caracteristiques": {
+"charisme": 20,
+"constitution": 18,
+"dexterite": 17,
+"force": 14,
+"intelligence": 13,
+"sagesse": 16
+},
+"comportement": "embuscade",
+"description": "Fiélon à tête de tigre. Immunisé aux armes non magiques (en résistance ici) et aux sorts de niveau 6 ou moins, mais vulnérable aux armes perforantes bénies. Griffe maudite. Illusionniste. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "13",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "rakshasa",
+"licence": "srd",
+"lien": {
+"difficulte": 18,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 8,
+"nage": 0,
+"vol": 0
+},
+"nom": "Rakshasa",
+"rang": "rare",
+"resistances": {
+"acide": 0,
+"contondant": 50,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": -100,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 50
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 7,
+"ca": 16,
+"des_de_vie": "13d8+52",
+"energie_max": 0,
+"initiative": 3,
+"pv_max": 110
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "fielon",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 10000
+}

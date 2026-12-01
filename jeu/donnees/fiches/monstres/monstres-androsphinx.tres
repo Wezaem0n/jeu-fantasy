@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_og057"]
+
+[resource]
+script = ExtResource("1_og057")
+identifiant = &"monstres-androsphinx"
+categorie = &"monstres"
+nom = "Androsphinx"
+sous_categorie = "Monstruosités"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 26,
+"min": 8,
+"nom": "Griffe",
+"portee": 1,
+"type_degats": "tranchant"
+}, {
+"max": 80,
+"min": 8,
+"nom": "Rugissement",
+"portee": 20,
+"type_degats": "tonnerre"
+}],
+"caracteristiques": {
+"charisme": 23,
+"constitution": 20,
+"dexterite": 10,
+"force": 22,
+"intelligence": 16,
+"sagesse": 18
+},
+"comportement": "territorial",
+"description": "Gardien divin à tête d'homme. Rugissements de plus en plus puissants, sorts de clerc. Créature légendaire. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "17",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "androsphinx",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 8,
+"nage": 0,
+"vol": 12
+},
+"nom": "Androsphinx",
+"rang": "boss",
+"resistances": {
+"acide": 0,
+"contondant": 50,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 50,
+"poison": 0,
+"psychique": 100,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 50
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 20
+},
+"stats_combat": {
+"bonus_attaque": 12,
+"ca": 17,
+"des_de_vie": "19d10+95",
+"energie_max": 0,
+"initiative": 0,
+"pv_max": 199
+},
+"taille": 2,
+"tirage": "plus_moins_2",
+"type_creature": "monstruosite",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 18000
+}

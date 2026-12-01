@@ -7,6 +7,8 @@ static func types() -> Dictionary:
 	return {
 		&"se_reposer": OrdreSeReposer,
 		&"finir_journee": OrdreFinirJournee,
+		&"abandonner": OrdreAbandonner,
+		&"choisir_successeur": OrdreChoisirSuccesseur,
 	}
 
 

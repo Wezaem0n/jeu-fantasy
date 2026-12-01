@@ -21,6 +21,16 @@ var xp: int = 0
 var caracteristiques: Dictionary = {}
 var pv_max: int = 1
 var pv: int = 1
+## La mort est définitive, sauf résurrection (Validé). À 0 PV, un héros est
+## seulement à terre : c'est le combat qui décide de la mort ([02]).
+var mort: bool = false
+var cause_de_mort: String = ""
+var jour_de_mort: int = 0
+
+
+func _init() -> void:
+	for nom_carac in CARACTERISTIQUES:
+		caracteristiques[nom_carac] = 10
 
 
 ## Le modificateur de D&D : (valeur - 10) / 2, arrondi vers le bas.
@@ -33,7 +43,7 @@ func modificateur(caracteristique: String) -> int:
 
 
 func est_vivant() -> bool:
-	return pv > 0
+	return not mort
 
 
 func vers_dict() -> Dictionary:
@@ -48,6 +58,9 @@ func vers_dict() -> Dictionary:
 		"caracteristiques": caracteristiques.duplicate(),
 		"pv_max": pv_max,
 		"pv": pv,
+		"mort": mort,
+		"cause_de_mort": cause_de_mort,
+		"jour_de_mort": jour_de_mort,
 	}
 
 
@@ -65,4 +78,7 @@ static func depuis_dict(donnees: Dictionary) -> Personnage:
 		personnage.caracteristiques[nom_carac] = int(caracs.get(nom_carac, 10))
 	personnage.pv_max = int(donnees.get("pv_max", 1))
 	personnage.pv = int(donnees.get("pv", personnage.pv_max))
+	personnage.mort = bool(donnees.get("mort", false))
+	personnage.cause_de_mort = str(donnees.get("cause_de_mort", ""))
+	personnage.jour_de_mort = int(donnees.get("jour_de_mort", 0))
 	return personnage

@@ -31,6 +31,17 @@ func verifier(_partie: Partie) -> String:
 	return ""
 
 
+## Vrai si l'ordre reste possible quand aucun héros n'est vivant (en attendant
+## l'héritier, la carte n'offre que « Finir la journée »).
+func possible_sans_heros() -> bool:
+	return false
+
+
+## Vrai si l'ordre reste possible pendant que le joueur choisit un successeur.
+func possible_pendant_la_succession() -> bool:
+	return false
+
+
 ## Applique l'ordre. N'est appelé qu'après une vérification réussie.
 func appliquer(_partie: Partie) -> void:
 	pass

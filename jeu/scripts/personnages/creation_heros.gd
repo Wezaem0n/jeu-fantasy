@@ -82,7 +82,6 @@ static func creer(choix: Dictionary, seed_partie: int, catalogue: Catalogue) -> 
 	var placement: Array = choix["placement"]
 	var bonus: Dictionary = espece.valeur("bonus", {})
 	var heros := Personnage.new()
-	heros.identifiant = "heros-1"
 	heros.nom = str(choix["nom"]).strip_edges()
 	heros.espece = espece.identifiant
 	heros.classe = classe.identifiant
@@ -94,6 +93,42 @@ static func creer(choix: Dictionary, seed_partie: int, catalogue: Catalogue) -> 
 	heros.pv_max = maxi(1, int(classe.valeur("pv_depart", 1)) + heros.modificateur("constitution"))
 	heros.pv = heros.pv_max
 	return heros
+
+
+## L'héritier qui arrive à la capitale quand il ne reste aucun héros ([03] R13).
+## Provisoire, à confirmer avec [03] : même espèce et même classe que le héros mort ;
+## une série de 4d6 tirée par la seed (contexte « heritier », numéro), la plus haute
+## valeur sur la caractéristique principale de la classe, la suivante en Constitution,
+## les autres dans l'ordre de la fiche. Il reçoit la part d'XP du mort ; son niveau
+## suivra cette XP quand la table des niveaux sera codée ([03] 3.3).
+static func creer_heritier(attendu: Dictionary, seed_partie: int, numero: int, catalogue: Catalogue) -> Personnage:
+	var flux := Hasard.flux(seed_partie, DOMAINE, ["heritier", numero])
+	var valeurs: Array[int] = []
+	for v in VALEURS_PAR_SERIE:
+		valeurs.append(flux.caracteristique_4d6())
+	valeurs.sort()
+	valeurs.reverse()
+	var espece := catalogue.fiche(StringName(str(attendu.get("espece", ""))))
+	var classe := catalogue.fiche(StringName(str(attendu.get("classe", ""))))
+	var principale := str(classe.valeur("stat_principale", "force")) if classe else "force"
+	var ordre_des_caracs: Array[String] = [principale]
+	if principale != "constitution":
+		ordre_des_caracs.append("constitution")
+	for nom_carac in Personnage.CARACTERISTIQUES:
+		if not ordre_des_caracs.has(nom_carac):
+			ordre_des_caracs.append(nom_carac)
+	var bonus: Dictionary = espece.valeur("bonus", {}) if espece else {}
+	var heritier := Personnage.new()
+	heritier.nom = "Héritier de %s" % attendu.get("nom_du_mort", "")
+	heritier.espece = StringName(str(attendu.get("espece", "")))
+	heritier.classe = StringName(str(attendu.get("classe", "")))
+	heritier.role = &"heros_principal"
+	heritier.xp = int(attendu.get("xp", 0))
+	for i in ordre_des_caracs.size():
+		heritier.caracteristiques[ordre_des_caracs[i]] = valeurs[i] + int(bonus.get(ordre_des_caracs[i], 0))
+	heritier.pv_max = maxi(1, int(classe.valeur("pv_depart", 1) if classe else 1) + heritier.modificateur("constitution"))
+	heritier.pv = heritier.pv_max
+	return heritier
 
 
 static func _est_entier(valeur: Variant) -> bool:

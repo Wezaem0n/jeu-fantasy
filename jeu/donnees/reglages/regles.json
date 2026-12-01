@@ -1,0 +1,8 @@
+{
+  "_note": "Chiffres des règles encore Proposées ou Provisoires, gardés hors du code pour pouvoir les changer sans toucher aux scripts. Chaque valeur cite sa règle.",
+  "succession": {
+    "_regle": "Règles du jeu, Personnages : R13 (héritier), Proposé",
+    "delai_heritier_jours": 1,
+    "part_xp_heritage": 0.2
+  }
+}

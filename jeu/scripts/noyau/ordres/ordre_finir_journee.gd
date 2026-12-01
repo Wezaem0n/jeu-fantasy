@@ -7,5 +7,9 @@ func type() -> StringName:
 	return &"finir_journee"
 
 
+func possible_sans_heros() -> bool:
+	return true
+
+
 func appliquer(partie: Partie) -> void:
 	partie.horloge.finir_journee()

@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_nidmf"]
+
+[resource]
+script = ExtResource("1_nidmf")
+identifiant = &"liens-pacte"
+categorie = &"liens"
+nom = "Pacte"
+sous_categorie = "Liens avec les monstres"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Accord avec une créature intelligente (fée, fiélon, céleste, dragon, élémentaire) contre un prix.",
+"Inspiré de (D&D)": "Pactes d'occultiste, contrats des diables et sort Lien planaire (D&D)"
+}
+fiche = {
+"avantage": "",
+"cibles": "fee, fielon, celeste, dragon, elementaire",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "ordres",
+"cout_or": 0,
+"description": "Accord avec une créature intelligente (fée, fiélon, céleste, dragon, élémentaire) contre un prix.",
+"difficulte": 10,
+"difficulte_par_fp": 1,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "La créature fixe son prix : un service, un trésor, une âme… Si une clause n'est pas tenue, le pacte casse et elle devient hostile. Son attitude doit être au moins indifférente.",
+"entretien_or": 0,
+"famille": "lien_monstre",
+"id": "pacte",
+"inspire_de": "Pactes d'occultiste, contrats des diables et sort Lien planaire (D&D)",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 30,
+"methode": "persuasion",
+"modif_prix_pct": 0,
+"modificateurs": [{
+"condition": "Occultiste",
+"source": "classe",
+"valeur": 15
+}, {
+"condition": "Paladin ou clerc, avec un céleste",
+"source": "classe",
+"valeur": 10
+}, {
+"condition": "Tieffelin, avec un fiélon",
+"source": "espece",
+"valeur": 10
+}, {
+"condition": "Aâsimar, avec un céleste",
+"source": "espece",
+"valeur": 10
+}, {
+"condition": "Offrande ou trésor (selon sa valeur)",
+"source": "objet",
+"valeur": 15
+}, {
+"condition": "Monstre amical",
+"source": "attitude",
+"valeur": 25
+}, {
+"condition": "Monstre hostile",
+"source": "attitude",
+"valeur": -25
+}, {
+"condition": "Alignement opposé au sien",
+"source": "alignement",
+"valeur": -20
+}, {
+"condition": "Vaincu en combat puis épargné",
+"source": "etat_monstre",
+"valeur": 15
+}, {
+"condition": "Culte du Ver, rang Élu du Ver, avec un dragon",
+"source": "faction",
+"valeur": 20
+}, {
+"condition": "Infamie de −10 ou pire chez sa faction",
+"source": "reputation",
+"valeur": -20
+}],
+"niveau_min": 1,
+"nom": "Pacte",
+"nombre_max": 1,
+"rupture": "trahison",
+"seuil_trahison": 20,
+"sort_requis": "",
+"stat_utilisee": "charisme",
+"version": "v1"
+}

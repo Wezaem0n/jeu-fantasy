@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1qqfv"]
+
+[resource]
+script = ExtResource("1_1qqfv")
+identifiant = &"sorts-mur-de-vent"
+categorie = &"sorts"
+nom = "Mur de vent"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Évocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide, rôdeur",
+"concentration": true,
+"cout_energie": 5,
+"degats_type": "contondant",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 4
+},
+"description": "Mur de vent qui dévie les flèches. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "mur_de_vent",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 3,
+"nom": "Mur de vent",
+"par_niveau_sup": 0,
+"portee": 24,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "force",
+"version": "v1",
+"zone": 10
+}

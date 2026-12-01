@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_0hqq7"]
+
+[resource]
+script = ExtResource("1_0hqq7")
+identifiant = &"factions-cites-drows-de-l-outreterre"
+categorie = &"factions"
+nom = "Cités drows de l'Outreterre"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Cités souterraines d'elfes noirs dirigées par des prêtresses, cruelles et rusées.",
+"Inspiré de (D&D)": "Drows de D&D, culte de la Reine Araignée (Lolth, nom WotC)",
+"Membres": "Drows, araignées géantes, esclaves"
+}

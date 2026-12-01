@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_is6ur"]
+
+[resource]
+script = ExtResource("1_is6ur")
+identifiant = &"structures-taverne-auberge"
+categorie = &"structures"
+nom = "Taverne, auberge"
+sous_categorie = "Bâtiment de ville"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Bâtiment de ville",
+"Rôle possible dans le jeu": "Quêtes, PNJ, recrutement"
+}
+fiche = {
+"armure": 10,
+"boss": "",
+"cases": "case de ville",
+"cout": {
+"materiaux": "10 bois",
+"or": 60
+},
+"defenseurs": 0,
+"description": "Quêtes, PNJ et recrutement. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 2,
+"effets_zone": "aucun",
+"entretien": 1,
+"environnements": "toutes les zones constructibles",
+"fabricables": "repas, boissons",
+"famille": "batiment_de_ville",
+"frequence": 0,
+"id": "taverne_auberge",
+"licence": "generique",
+"niveau_max": 3,
+"niveau_min": 1,
+"niveaux": 2,
+"nom": "Taverne, auberge",
+"objectif_victoire": false,
+"pieges_detection": 50,
+"points_structure": 40,
+"prerequis": "hôtel de ville",
+"production": {
+"mana": 0,
+"nourriture": 1,
+"or": 2,
+"production": 0
+},
+"reapparition": 0,
+"recrutables": "compagnons de tout type",
+"salles": 0,
+"services": "quêtes, rumeurs, repos (soins complets au repos long)",
+"taille": 1,
+"version": "v1"
+}

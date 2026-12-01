@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ds086"]
+
+[resource]
+script = ExtResource("1_ds086")
+identifiant = &"villages-camp-de-gnolls"
+categorie = &"villages"
+nom = "Camp de gnolls"
+sous_categorie = "Une seule espèce"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Hostile",
+"Biomes": "plaines, désert",
+"Bâtiments": "Camp de gobelins, d'orcs ou de bandits",
+"Ce qu'il apporte": "Ennemi : primes, hyènes. Faction : Meutes de gnolls (pas encore en fiche).",
+"Ce qu'il est": "Des hyènes humanoïdes qui dévorent tout sur leur passage.",
+"Espèces": "Gnoll",
+"Faction": "Indépendant",
+"Habitants au départ": "20 à 100"
+}
+fiche = {
+"agressivite": 10,
+"apport": "Ennemi : primes, hyènes. Faction : Meutes de gnolls (pas encore en fiche).",
+"attitude_depart": "hostile",
+"batiments": "Camp de gobelins, d'orcs ou de bandits",
+"biomes": "plaines, désert",
+"commerce": false,
+"croissance": 7,
+"defense": 1,
+"description": "Des hyènes humanoïdes qui dévorent tout sur leur passage.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Gnoll",
+"part_pct": 100
+}],
+"evenements": "Raid de pillards, Pullulement",
+"expansion": 6,
+"faction": "",
+"id": "camp_gnolls",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Camp de gnolls",
+"par_carte_max": 3,
+"placement": "loin des villes",
+"population_max": 100,
+"population_min": 20,
+"recrutement": false,
+"richesse": 40,
+"soldats": 25,
+"type": "camp",
+"version": "v1"
+}

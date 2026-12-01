@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_38bm7"]
+
+[resource]
+script = ExtResource("1_38bm7")
+identifiant = &"factions-bregan-d-aerthe"
+categorie = &"factions"
+nom = "Bregan D'aerthe"
+sous_categorie = "Factions nommées de D&D (à renommer)"
+licence = "wotc"
+tri = "v1"
+catalogue = {
+"Alternative proposée": "Lames de l'Ombre",
+"Concept": "Mercenaires drows",
+"Dans notre jeu": "Cités drows de l'Outreterre",
+"Univers": "Royaumes oubliés"
+}

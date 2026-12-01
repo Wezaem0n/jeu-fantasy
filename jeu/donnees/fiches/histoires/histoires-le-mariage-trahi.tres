@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8trq1"]
+
+[resource]
+script = ExtResource("1_8trq1")
+identifiant = &"histoires-le-mariage-trahi"
+categorie = &"histoires"
+nom = "Le mariage trahi"
+sous_categorie = "Guerres et pouvoir"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "{VILLE_A} et {VILLE_B} unissent leurs familles. Mais {TRAITRE} prépare un poison pour le jour des noces.",
+"Fins": "Alliance sauvée ; Guerre fratricide",
+"Rareté": "Rare (25 % des parties)",
+"Rôles": "VILLE_A (ville), VILLE_B (ville), TRAITRE (pnj : conseiller)",
+"Étapes": "mois 0 : Mariage princier ; mois 2 : Mort d'un chef ; mois 4 : Guerre entre deux villes"
+}
+fiche = {
+"chance_pct": 25,
+"description": "{VILLE_A} et {VILLE_B} unissent leurs familles. Mais {TRAITRE} prépare un poison pour le jour des noces.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "mariage_princier",
+"si_joueur": "Escorter la mariée.",
+"texte": "Le mariage est annoncé entre {VILLE_A} et {VILLE_B}."
+}, {
+"delai_mois": 2,
+"evenement": "mort_d_un_chef",
+"si_joueur": "Trouver le vrai coupable : {TRAITRE}.",
+"texte": "Le chef de {VILLE_B} meurt pendant la fête. Tout accuse {VILLE_A}."
+}, {
+"delai_mois": 4,
+"evenement": "guerre_entre_villes",
+"si_joueur": "Prouver l'innocence de {VILLE_A} avant la bataille.",
+"texte": "{VILLE_B} déclare la guerre à {VILLE_A}."
+}],
+"fins": [{
+"condition": "{TRAITRE} est démasqué",
+"consequence": "{VILLE_A} et {VILLE_B} deviennent alliées.",
+"fin": "Alliance sauvée"
+}, {
+"condition": "Personne ne trouve {TRAITRE}",
+"consequence": "La guerre se règle par le calcul.",
+"fin": "Guerre fratricide"
+}],
+"id": "le_mariage_trahi",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "Le mariage trahi",
+"rarete": "rare",
+"roles": [{
+"filtre": "",
+"role": "VILLE_A",
+"type": "ville"
+}, {
+"filtre": "",
+"role": "VILLE_B",
+"type": "ville"
+}, {
+"filtre": "conseiller",
+"role": "TRAITRE",
+"type": "pnj"
+}],
+"seed_essai": 1,
+"theme": "intrigue",
+"version": "v1"
+}

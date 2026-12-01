@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_cj6cr"]
+
+[resource]
+script = ExtResource("1_cj6cr")
+identifiant = &"sorts-voyage-par-les-arbres"
+categorie = &"sorts"
+nom = "Voyage par les arbres"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Invocation"
+}
+fiche = {
+"cible": "soi",
+"classes": "druide, rôdeur",
+"concentration": true,
+"cout_energie": 7,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Passe d'un arbre à un autre. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "voyage_par_les_arbres",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Voyage par les arbres",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

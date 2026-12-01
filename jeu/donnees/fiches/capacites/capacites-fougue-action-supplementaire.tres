@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_vv38i"]
+
+[resource]
+script = ExtResource("1_vv38i")
+identifiant = &"capacites-fougue-action-supplementaire"
+categorie = &"capacites"
+nom = "Fougue (action supplémentaire)"
+sous_categorie = "Guerrier"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Guerrier"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "guerrier",
+"cout_energie": 0,
+"description": "Une action en plus ce tour (2 utilisations au niveau 17).",
+"duree": 0,
+"effet": "Une action en plus ce tour (2 utilisations au niveau 17).",
+"effets": [{
+"brique": "ressource",
+"quand": "toujours",
+"quantite": 1,
+"ressource": "action"
+}],
+"id": "fougue",
+"licence": "srd",
+"niveau_obtention": 2,
+"nom": "Fougue (action supplémentaire)",
+"pv_soignes": 0,
+"recharge": "repos_court",
+"resistance_pct": 0,
+"type": "action",
+"utilisations": 1,
+"version": "v1"
+}

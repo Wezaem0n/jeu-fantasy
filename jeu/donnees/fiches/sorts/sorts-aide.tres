@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sym6k"]
+
+[resource]
+script = ExtResource("1_sym6k")
+identifiant = &"sorts-aide"
+categorie = &"sorts"
+nom = "Aide"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Abjuration"
+}
+fiche = {
+"cible": "plusieurs",
+"classes": "barde, clerc, druide, paladin, rôdeur",
+"concentration": false,
+"cout_energie": 3,
+"degats_type": "soin",
+"des": {
+"bonus": 5,
+"faces": 0,
+"nombre": 0
+},
+"description": "+5 PV max à 3 créatures (+5 par niveau au-dessus). Durée D&D : 8 heures (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "abjuration",
+"etat_inflige": "",
+"id": "aide",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Aide",
+"par_niveau_sup": 0,
+"portee": 6,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_vbyqf"]
+
+[resource]
+script = ExtResource("1_vbyqf")
+identifiant = &"evenements-artefact-decouvert"
+categorie = &"evenements"
+nom = "Artefact découvert"
+sous_categorie = "Magie et mystères"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "La faction qui obtient l'artefact gagne +2 puissance.",
+"Ce qu'il est": "Des paysans trouvent une relique ancienne : toutes les factions la veulent.",
+"Inspiré de": "Objets magiques (SRD)",
+"Où": "ruines, collines, désert",
+"Quand": "À partir du mois 6",
+"Qui": "plusieurs factions",
+"Rareté": "Très rare (10 % des parties)"
+}
+fiche = {
+"acteurs": "factions",
+"biomes": "ruines, collines, désert",
+"chance_pct": 10,
+"comment_eviter": "",
+"condition": "—",
+"declencheur": "date_tiree",
+"description": "Des paysans trouvent une relique ancienne : toutes les factions la veulent.",
+"duree_mois": 3,
+"effets_carte": "La faction qui obtient l'artefact gagne +2 puissance.",
+"equite_1v1": "neutre",
+"especes": "",
+"evitable": false,
+"facteurs": "La faction la plus proche et la plus puissante l'obtient si le joueur ne fait rien.",
+"factions": "plusieurs factions",
+"factions_changees": "La faction qui l'a gagne en puissance",
+"famille": "magie",
+"id": "artefact_decouvert",
+"inspire_de": "Objets magiques (SRD)",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "village",
+"max_par_partie": 1,
+"modif_population_pct": 0,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 6,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Artefact découvert",
+"nombre_camps": 3,
+"preparation_mois": 0,
+"quete": "Récupérer l'artefact",
+"rarete": "tres_rare",
+"rayon": 0,
+"recurrent": false,
+"resolution": "quete",
+"structure_creee": "",
+"version": "v1"
+}

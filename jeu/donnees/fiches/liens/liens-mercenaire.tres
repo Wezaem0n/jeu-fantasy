@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_3lbxq"]
+
+[resource]
+script = ExtResource("1_3lbxq")
+identifiant = &"liens-mercenaire"
+categorie = &"liens"
+nom = "Mercenaire"
+sous_categorie = "Liens entre personnages"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Combattant loué pour une campagne, fidèle tant que la solde tombe.",
+"Inspiré de (D&D)": "Mercenaires du Guide du maître de D&D"
+}
+fiche = {
+"avantage": "",
+"cibles": "humanoide",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "ordres",
+"cout_or": 0,
+"description": "Combattant loué pour une campagne, fidèle tant que la solde tombe.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Solde de 4 po par jour, comme un vétéran (D&D). Si la paie s'arrête ou si une faction ennemie offre plus, il peut changer de camp.",
+"entretien_or": 4,
+"famille": "lien_personnage",
+"id": "mercenaire",
+"inspire_de": "Mercenaires du Guide du maître de D&D",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 30,
+"methode": "paiement",
+"modif_prix_pct": 0,
+"niveau_min": 1,
+"nom": "Mercenaire",
+"nombre_max": 20,
+"rupture": "paiement_arrete",
+"seuil_trahison": 15,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

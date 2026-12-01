@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_eokg8"]
+
+[resource]
+script = ExtResource("1_eokg8")
+identifiant = &"structures-chateau-ou-forteresse-en-ruine"
+categorie = &"structures"
+nom = "Château ou forteresse en ruine"
+sous_categorie = "Donjon"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Donjon",
+"Rôle possible dans le jeu": "Bandits, chevaliers déchus, boss"
+}
+fiche = {
+"armure": 0,
+"boss": "chevalier_de_la_mort",
+"cases": "case de colline ou de plaine",
+"cout": {
+"materiaux": "",
+"or": 0
+},
+"defenseurs": 0,
+"description": "Ruines fortifiées tenues par des bandits ou un chevalier déchu. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 0,
+"effets_zone": "aucun",
+"entretien": 0,
+"environnements": "collines, plaines, montagnes",
+"fabricables": "",
+"famille": "donjon",
+"frequence": 3,
+"id": "chateau_ou_forteresse_en_ruine",
+"licence": "generique",
+"niveau_max": 10,
+"niveau_min": 3,
+"niveaux": 1,
+"nom": "Château ou forteresse en ruine",
+"objectif_victoire": false,
+"pieges_detection": 50,
+"points_structure": 0,
+"prerequis": "",
+"production": {
+"mana": 0,
+"nourriture": 0,
+"or": 0,
+"production": 0
+},
+"reapparition": 10,
+"recrutables": "",
+"salles": 12,
+"services": "",
+"taille": 2,
+"version": "v1"
+}

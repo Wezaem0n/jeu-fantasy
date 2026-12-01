@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_88nuj"]
+
+[resource]
+script = ExtResource("1_88nuj")
+identifiant = &"evenements-siege-d-une-ville"
+categorie = &"evenements"
+nom = "Siège d'une ville"
+sous_categorie = "Guerres et conflits"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Routes coupées autour de la ville. Si elle tombe, elle change de faction.",
+"Ce qu'il est": "Une armée encercle une ville et coupe ses routes : les vivres baissent chaque mois jusqu'à la reddition ou la levée du siège.",
+"Inspiré de": "Guerre de siège (concept courant)",
+"Où": "tous les biomes habités",
+"Quand": "À partir du mois 6 (4 mois de préparation)",
+"Qui": "une faction agressive contre une ville voisine",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "tous les biomes habités",
+"chance_pct": 50,
+"comment_eviter": "Briser le siège en battant l'armée, ou faire entrer des vivres.",
+"condition": "Une faction d'agressivité 6 ou plus a deux fois plus de combattants qu'une ville voisine.",
+"declencheur": "condition",
+"description": "Une armée encercle une ville et coupe ses routes : les vivres baissent chaque mois jusqu'à la reddition ou la levée du siège.",
+"duree_mois": 3,
+"effets_carte": "Routes coupées autour de la ville. Si elle tombe, elle change de faction.",
+"equite_1v1": "neutre",
+"especes": "",
+"evitable": true,
+"facteurs": "Vivres de la ville contre patience de l'armée : la ville tient autant de mois que ses réserves de nourriture.",
+"factions": "une faction agressive contre une ville voisine",
+"factions_changees": "La ville peut changer de faction",
+"famille": "guerre",
+"id": "siege_ville",
+"inspire_de": "Guerre de siège (concept courant)",
+"intervalle_mois": 18,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 2,
+"modif_population_pct": -15,
+"modif_prix_pct": 50,
+"mois_max": 0,
+"mois_min": 6,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Siège d'une ville",
+"nombre_camps": 2,
+"preparation_mois": 4,
+"quete": "Faire passer un convoi de vivres",
+"rarete": "peu_commun",
+"rayon": 3,
+"recurrent": true,
+"resolution": "plan_si_joueur",
+"structure_creee": "",
+"version": "v1"
+}

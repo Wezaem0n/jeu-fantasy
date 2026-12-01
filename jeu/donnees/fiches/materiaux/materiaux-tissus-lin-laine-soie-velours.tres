@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_h1v7q"]
+
+[resource]
+script = ExtResource("1_h1v7q")
+identifiant = &"materiaux-tissus-lin-laine-soie-velours"
+categorie = &"materiaux"
+nom = "Tissus (lin, laine, soie, velours)"
+sous_categorie = "Textile"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Vêtements, robes de mage, capes",
+"Famille": "Textile",
+"Statut": "[Générique]"
+}
+fiche = {
+"description": "Vêtements, robes de mage, capes. Armure matelassée. Valeurs chiffrées provisoires : D&D décrit l'effet sans pourcentage.",
+"effets": [],
+"famille": "textile",
+"id": "tissus",
+"licence": "generique",
+"modif_armure_pct": -50,
+"modif_degats_pct": -50,
+"modif_durabilite_pct": -40,
+"multiplicateur_poids": 0.3,
+"multiplicateur_prix": 1,
+"nom": "Tissus (lin, laine, soie, velours)",
+"recolte": {
+"batiment": "atelier de tisserand",
+"environnements": "plaines, villes"
+},
+"version": "v1"
+}

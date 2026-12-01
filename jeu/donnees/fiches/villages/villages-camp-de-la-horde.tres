@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_jqgmi"]
+
+[resource]
+script = ExtResource("1_jqgmi")
+identifiant = &"villages-camp-de-la-horde"
+categorie = &"villages"
+nom = "Camp de la horde"
+sous_categorie = "Plusieurs espèces"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Hostile",
+"Biomes": "collines, plaines, montagnes",
+"Bâtiments": "Camp de gobelins, d'orcs ou de bandits",
+"Ce qu'il apporte": "Ennemi puissant : butin, chef de guerre à abattre.",
+"Ce qu'il est": "Orcs, demi-orcs, gobelins et un ogre ou deux : le camp d'une horde en formation.",
+"Espèces": "Orc 50 %, Demi-orc 20 %, Gobelin 25 %, Ogre 5 %",
+"Faction": "Horde orque",
+"Habitants au départ": "80 à 300"
+}
+fiche = {
+"agressivite": 9,
+"apport": "Ennemi puissant : butin, chef de guerre à abattre.",
+"attitude_depart": "hostile",
+"batiments": "Camp de gobelins, d'orcs ou de bandits",
+"biomes": "collines, plaines, montagnes",
+"commerce": false,
+"croissance": 5,
+"defense": 3,
+"description": "Orcs, demi-orcs, gobelins et un ogre ou deux : le camp d'une horde en formation.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Orc",
+"part_pct": 50
+}, {
+"espece": "Demi-orc",
+"part_pct": 20
+}, {
+"espece": "Gobelin",
+"part_pct": 25
+}, {
+"espece": "Ogre",
+"part_pct": 5
+}],
+"evenements": "Guerre des clans, Horde en marche",
+"expansion": 6,
+"faction": "horde_orque",
+"id": "camp_horde",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Camp de la horde",
+"par_carte_max": 2,
+"placement": "hauteurs",
+"population_max": 300,
+"population_min": 80,
+"recrutement": false,
+"richesse": 250,
+"soldats": 90,
+"type": "camp",
+"version": "v1"
+}

@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_li2nt"]
+
+[resource]
+script = ExtResource("1_li2nt")
+identifiant = &"villages-campement-de-centaures"
+categorie = &"villages"
+nom = "Campement de centaures"
+sous_categorie = "Une seule espèce"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Indifférent",
+"Biomes": "plaines et prairies, forêt ancienne",
+"Bâtiments": "Cercle de pierres, autel ancien",
+"Ce qu'il apporte": "Archers montés, pisteurs. Ils changent de case selon la saison (dans leur zone).",
+"Ce qu'il est": "Des tentes qui bougent avec les saisons : les centaures gardent la plaine.",
+"Espèces": "Centaure",
+"Faction": "Cercle druidique",
+"Habitants au départ": "20 à 80"
+}
+fiche = {
+"agressivite": 3,
+"apport": "Archers montés, pisteurs. Ils changent de case selon la saison (dans leur zone).",
+"attitude_depart": "indifferent",
+"batiments": "Cercle de pierres, autel ancien",
+"biomes": "plaines et prairies, forêt ancienne",
+"commerce": true,
+"croissance": 2,
+"defense": 1,
+"description": "Des tentes qui bougent avec les saisons : les centaures gardent la plaine.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Centaure",
+"part_pct": 100
+}],
+"evenements": "Incendie de forêt, Pullulement",
+"expansion": 1,
+"faction": "cercle_druidique",
+"id": "campement_centaures",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Campement de centaures",
+"par_carte_max": 2,
+"placement": "grande plaine",
+"population_max": 80,
+"population_min": 20,
+"recrutement": true,
+"richesse": 80,
+"soldats": 20,
+"type": "camp",
+"version": "v1"
+}

@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_33idq"]
+
+[resource]
+script = ExtResource("1_33idq")
+identifiant = &"histoires-la-horde"
+categorie = &"histoires"
+nom = "La horde"
+sous_categorie = "Guerres et pouvoir"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "Un chef de guerre, {CHEF}, unit les clans de {CLANS} et marche sur {CIBLE}.",
+"Fins": "La horde est brisée ; {CIBLE} est rasée",
+"Rareté": "Rare (25 % des parties)",
+"Rôles": "CHEF (pnj : chef de guerre), CLANS (faction : horde orque), CIBLE (ville)",
+"Étapes": "mois 0 : Guerre des clans ; mois 3 : Raid de pillards ; mois 6 : Horde en marche ; mois 8 : Réfugiés"
+}
+fiche = {
+"chance_pct": 25,
+"description": "Un chef de guerre, {CHEF}, unit les clans de {CLANS} et marche sur {CIBLE}.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "guerre_des_clans",
+"si_joueur": "Tuer {CHEF} tant qu'il est faible.",
+"texte": "Les clans de {CLANS} se battent entre eux. {CHEF} gagne."
+}, {
+"delai_mois": 3,
+"evenement": "raid_pillards",
+"si_joueur": "Défendre les villages.",
+"texte": "Les premiers raids frappent les villages autour de {CIBLE}."
+}, {
+"delai_mois": 6,
+"evenement": "horde_en_marche",
+"si_joueur": "Unir les villes voisines.",
+"texte": "{CHEF} lance toute la horde sur {CIBLE}."
+}, {
+"delai_mois": 8,
+"evenement": "refugies",
+"si_joueur": "Les accueillir.",
+"texte": "Les survivants fuient vers les villes voisines."
+}],
+"fins": [{
+"condition": "{CHEF} meurt",
+"consequence": "Les clans se dispersent, {CLANS} perd 3 de puissance.",
+"fin": "La horde est brisée"
+}, {
+"condition": "La horde gagne",
+"consequence": "Des ruines remplacent {CIBLE}. Une colonie de réfugiés apparaît.",
+"fin": "{CIBLE} est rasée"
+}],
+"id": "la_horde",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "La horde",
+"rarete": "rare",
+"roles": [{
+"filtre": "chef de guerre",
+"role": "CHEF",
+"type": "pnj"
+}, {
+"filtre": "horde orque",
+"role": "CLANS",
+"type": "faction"
+}, {
+"filtre": "",
+"role": "CIBLE",
+"type": "ville"
+}],
+"seed_essai": 1,
+"theme": "guerre",
+"version": "v1"
+}

@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_gov2v"]
+
+[resource]
+script = ExtResource("1_gov2v")
+identifiant = &"monstres-banshee"
+categorie = &"monstres"
+nom = "Banshee"
+sous_categorie = "Morts-vivants"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 20,
+"min": 5,
+"nom": "Toucher corrupteur",
+"portee": 1,
+"type_degats": "necrotique"
+}],
+"caracteristiques": {
+"charisme": 17,
+"constitution": 10,
+"dexterite": 14,
+"force": 1,
+"intelligence": 12,
+"sagesse": 11
+},
+"comportement": "territorial",
+"description": "Elfe morte de chagrin. Gémissement : les vivants proches tombent à 0 PV (Con DD 13), une fois par jour. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "4",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "banshee",
+"licence": "srd",
+"lien": {
+"difficulte": 14,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 0,
+"nage": 0,
+"vol": 8
+},
+"nom": "Banshee",
+"rang": "commun",
+"resistances": {
+"acide": 50,
+"contondant": 50,
+"feu": 50,
+"force": 0,
+"foudre": 50,
+"froid": 100,
+"necrotique": 100,
+"perforant": 50,
+"poison": 100,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 50,
+"tranchant": 50
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 4,
+"ca": 12,
+"des_de_vie": "13d8",
+"energie_max": 0,
+"initiative": 2,
+"pv_max": 58
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "mort_vivant",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 1100
+}

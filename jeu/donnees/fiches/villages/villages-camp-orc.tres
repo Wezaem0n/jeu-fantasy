@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_v6pvm"]
+
+[resource]
+script = ExtResource("1_v6pvm")
+identifiant = &"villages-camp-orc"
+categorie = &"villages"
+nom = "Camp orc"
+sous_categorie = "Une seule espèce"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Hostile",
+"Biomes": "collines, montagnes, plaines",
+"Bâtiments": "Camp de gobelins, d'orcs ou de bandits",
+"Ce qu'il apporte": "Ennemi : butin, réputation auprès des nains et des humains.",
+"Ce qu'il est": "Des tentes de peaux autour d'un totem : les guerriers y attendent la prochaine razzia.",
+"Espèces": "Orc",
+"Faction": "Horde orque",
+"Habitants au départ": "40 à 150"
+}
+fiche = {
+"agressivite": 9,
+"apport": "Ennemi : butin, réputation auprès des nains et des humains.",
+"attitude_depart": "hostile",
+"batiments": "Camp de gobelins, d'orcs ou de bandits",
+"biomes": "collines, montagnes, plaines",
+"commerce": false,
+"croissance": 6,
+"defense": 2,
+"description": "Des tentes de peaux autour d'un totem : les guerriers y attendent la prochaine razzia.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Orc",
+"part_pct": 100
+}],
+"evenements": "Raid de pillards, Guerre des clans, Horde en marche",
+"expansion": 5,
+"faction": "horde_orque",
+"id": "camp_orc",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Camp orc",
+"par_carte_max": 4,
+"placement": "hauteurs, loin des villes",
+"population_max": 150,
+"population_min": 40,
+"recrutement": false,
+"richesse": 100,
+"soldats": 30,
+"type": "camp",
+"version": "v1"
+}

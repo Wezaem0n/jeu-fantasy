@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xlcdp"]
+
+[resource]
+script = ExtResource("1_xlcdp")
+identifiant = &"factions-guilde-de-xanathar"
+categorie = &"factions"
+nom = "Guilde de Xanathar"
+sous_categorie = "Factions nommées de D&D (à renommer)"
+licence = "wotc"
+tri = "v1"
+catalogue = {
+"Alternative proposée": "Guilde de l'Œil",
+"Concept": "Pègre dirigée par un tyran-œil",
+"Dans notre jeu": "Guilde des voleurs",
+"Univers": "Royaumes oubliés"
+}

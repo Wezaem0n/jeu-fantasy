@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_iyoqb"]
+
+[resource]
+script = ExtResource("1_iyoqb")
+identifiant = &"structures-ferme-moulin-scierie-mine-carriere"
+categorie = &"structures"
+nom = "Ferme, moulin, scierie, mine, carrière"
+sous_categorie = "Bâtiment de ville"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Bâtiment de ville",
+"Rôle possible dans le jeu": "Ressources de case"
+}
+fiche = {
+"armure": 10,
+"boss": "",
+"cases": "case voisine de la ville avec une ressource",
+"cout": {
+"materiaux": "5 bois",
+"or": 50
+},
+"defenseurs": 0,
+"description": "Exploite la ressource de la case (ferme : nourriture ; scierie : bois ; mine, carrière : pierre et minerai). Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 2,
+"effets_zone": "aucun",
+"entretien": 0,
+"environnements": "toutes les zones constructibles",
+"fabricables": "nourriture, bois, pierre, minerai",
+"famille": "batiment_de_ville",
+"frequence": 0,
+"id": "ferme_moulin_scierie_mine_carriere",
+"licence": "generique",
+"niveau_max": 3,
+"niveau_min": 1,
+"niveaux": 3,
+"nom": "Ferme, moulin, scierie, mine, carrière",
+"objectif_victoire": false,
+"pieges_detection": 50,
+"points_structure": 30,
+"prerequis": "aucun",
+"production": {
+"mana": 0,
+"nourriture": 3,
+"or": 0,
+"production": 2
+},
+"reapparition": 0,
+"recrutables": "paysans, mineurs",
+"salles": 0,
+"services": "exploiter les ressources de la case",
+"taille": 1,
+"version": "v1"
+}

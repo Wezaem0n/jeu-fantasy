@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_2thpx"]
+
+[resource]
+script = ExtResource("1_2thpx")
+identifiant = &"materiaux-pierre-marbre-granit-obsidienne"
+categorie = &"materiaux"
+nom = "Pierre, marbre, granit, obsidienne"
+sous_categorie = "Minéral"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Constructions, armes d'obsidienne",
+"Famille": "Minéral",
+"Statut": "[Générique]"
+}
+fiche = {
+"description": "Constructions ; obsidienne : armes tranchantes mais fragiles. Valeurs chiffrées provisoires : D&D décrit l'effet sans pourcentage.",
+"effets": [],
+"famille": "mineral",
+"id": "pierre_marbre_granit_obsidienne",
+"licence": "generique",
+"modif_armure_pct": 0,
+"modif_degats_pct": -20,
+"modif_durabilite_pct": 30,
+"multiplicateur_poids": 2,
+"multiplicateur_prix": 0.5,
+"nom": "Pierre, marbre, granit, obsidienne",
+"recolte": {
+"batiment": "carrière",
+"environnements": "montagnes, collines, volcans (obsidienne)"
+},
+"version": "v1"
+}

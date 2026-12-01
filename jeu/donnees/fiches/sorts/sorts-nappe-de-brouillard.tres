@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_a4y5q"]
+
+[resource]
+script = ExtResource("1_a4y5q")
+identifiant = &"sorts-nappe-de-brouillard"
+categorie = &"sorts"
+nom = "Nappe de brouillard"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide, ensorceleur, magicien, rôdeur",
+"concentration": true,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Brouillard épais. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "nappe_de_brouillard",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Nappe de brouillard",
+"par_niveau_sup": 0,
+"portee": 24,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 4
+}

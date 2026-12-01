@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8pmx6"]
+
+[resource]
+script = ExtResource("1_8pmx6")
+identifiant = &"liens-protecteur"
+categorie = &"liens"
+nom = "Protecteur"
+sous_categorie = "Liens du groupe (cohésion)"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Affinité de +80 ou plus : il protège l'autre et impose un désavantage à qui l'attaque.",
+"Inspiré de (D&D)": "Styles de combat Protection et Interception de D&D"
+}
+fiche = {
+"avantage": "",
+"cibles": "heros_principal, personnage_secondaire",
+"classe_requise": "",
+"cohesion_max": 100,
+"cohesion_min": 80,
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Affinité de +80 ou plus : il protège l'autre et impose un désavantage à qui l'attaque.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Réaction : quand l'autre est attaqué à côté de lui, l'attaquant a un désavantage (50 % devient 25 %), ou le protecteur réduit les dégâts de 1d10 + maîtrise.",
+"entretien_or": 0,
+"famille": "lien_groupe",
+"id": "protecteur",
+"inspire_de": "Styles de combat Protection et Interception de D&D",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"modificateurs": [],
+"niveau_min": 1,
+"nom": "Protecteur",
+"nombre_max": 1,
+"portee_cases": 1,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

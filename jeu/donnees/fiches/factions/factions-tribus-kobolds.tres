@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_g5qd4"]
+
+[resource]
+script = ExtResource("1_g5qd4")
+identifiant = &"factions-tribus-kobolds"
+categorie = &"factions"
+nom = "Tribus kobolds"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Petits reptiliens rusés qui servent et vénèrent les dragons.",
+"Inspiré de (D&D)": "Kobolds de D&D, serviteurs des dragons",
+"Membres": "Kobolds"
+}

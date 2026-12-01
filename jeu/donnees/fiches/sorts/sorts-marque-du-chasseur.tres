@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_csalx"]
+
+[resource]
+script = ExtResource("1_csalx")
+identifiant = &"sorts-marque-du-chasseur"
+categorie = &"sorts"
+nom = "Marque du chasseur"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Divination"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "rôdeur",
+"concentration": true,
+"cout_energie": 2,
+"degats_type": "force",
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 1
+},
+"description": "+1d6 aux dégâts contre la cible marquée. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "divination",
+"etat_inflige": "",
+"id": "marque_du_chasseur",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Marque du chasseur",
+"par_niveau_sup": 0,
+"portee": 18,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8cde5"]
+
+[resource]
+script = ExtResource("1_8cde5")
+identifiant = &"batiments-forge"
+categorie = &"batiments"
+nom = "Forge"
+sous_categorie = "Niveau 3 · Village"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Artisanat",
+"Durée de construction": "20 jours (÷ 7 en 1 contre 1)",
+"Effet": "Fabrique et répare armes et armures : 5 po de travail par jour et par forgeron, matériaux à moitié prix.",
+"Entretien par jour": "2 po",
+"Il faut": "Une mine ou un entrepôt",
+"Niveau de ville": "Niveau 3 · Village",
+"Origine des chiffres": "Entretien et fabrication D&D, le reste provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "500 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

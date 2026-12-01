@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_brctc"]
+
+[resource]
+script = ExtResource("1_brctc")
+identifiant = &"materiaux-cuir-fourrure-peau"
+categorie = &"materiaux"
+nom = "Cuir, fourrure, peau"
+sous_categorie = "Matière animale"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Armures légères et intermédiaires",
+"Famille": "Matière animale",
+"Statut": "[SRD]"
+}
+fiche = {
+"description": "Armures légères (cuir, cuir clouté) et intermédiaires (peau). Fourrure : protège du froid.",
+"effets": [],
+"famille": "matiere_animale",
+"id": "cuir_fourrure_peau",
+"licence": "srd",
+"modif_armure_pct": 0,
+"modif_degats_pct": 0,
+"modif_durabilite_pct": -10,
+"multiplicateur_poids": 1,
+"multiplicateur_prix": 1,
+"nom": "Cuir, fourrure, peau",
+"recolte": {
+"batiment": "tannerie",
+"environnements": "forêts, plaines, toundra"
+},
+"version": "v1"
+}

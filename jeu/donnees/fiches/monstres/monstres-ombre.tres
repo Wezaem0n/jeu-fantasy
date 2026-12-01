@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ibi2e"]
+
+[resource]
+script = ExtResource("1_ibi2e")
+identifiant = &"monstres-ombre"
+categorie = &"monstres"
+nom = "Ombre"
+sous_categorie = "Morts-vivants"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 14,
+"min": 4,
+"nom": "Toucher",
+"portee": 1,
+"type_degats": "necrotique"
+}],
+"caracteristiques": {
+"charisme": 8,
+"constitution": 13,
+"dexterite": 14,
+"force": 6,
+"intelligence": 6,
+"sagesse": 10
+},
+"comportement": "embuscade",
+"description": "Ombre vivante. Son toucher réduit la Force ; à 0, la victime devient une ombre. Discrète dans le noir. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "1/2",
+"groupe": {
+"max": 6,
+"min": 2
+},
+"id": "ombre",
+"licence": "srd",
+"lien": {
+"difficulte": 12,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 8,
+"nage": 0,
+"vol": 0
+},
+"nom": "Ombre",
+"rang": "commun",
+"resistances": {
+"acide": 50,
+"contondant": 50,
+"feu": 50,
+"force": 0,
+"foudre": 50,
+"froid": 50,
+"necrotique": 100,
+"perforant": 50,
+"poison": 100,
+"psychique": 0,
+"radiant": -100,
+"tonnerre": 50,
+"tranchant": 50
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 4,
+"ca": 12,
+"des_de_vie": "3d8+3",
+"energie_max": 0,
+"initiative": 2,
+"pv_max": 16
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "mort_vivant",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 100
+}

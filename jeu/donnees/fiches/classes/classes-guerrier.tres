@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_55osy"]
+
+[resource]
+script = ExtResource("1_55osy")
+identifiant = &"classes-guerrier"
+categorie = &"classes"
+nom = "Guerrier"
+sous_categorie = "Classes de base"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Autres sous-classes (hors SRD)": "Maître de guerre, Chevalier occulte, Guerrier psi, Archer arcanique, Cavalier, Samouraï, Chevalier runique, Chevalier de l'écho [WotC], Chevalier du dragon pourpre [WotC]",
+"Rôle en combat": "Combattant polyvalent",
+"Sous-classe [SRD]": "Champion"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"critique": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"description": "Combattant polyvalent, à l'aise avec toutes les armes et armures. Style de combat, Second souffle (1d10 + niveau PV), Fougue (une action en plus), Attaque supplémentaire au niveau 5 (deux au 11, trois au 20).",
+"id": "guerrier",
+"incantation": {
+"carac": "",
+"sorts": "",
+"type": "aucune"
+},
+"licence": "srd",
+"maitrises": "toutes les armures, boucliers, armes simples et de guerre",
+"nom": "Guerrier",
+"progression": [{
+"capacites": "Style de combat, Second souffle",
+"niveau": 1
+}, {
+"capacites": "Fougue (1)",
+"niveau": 2
+}, {
+"capacites": "Archétype martial : Critique amélioré (Champion, 10 %)",
+"niveau": 3
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 4
+}, {
+"capacites": "Attaque supplémentaire (2 attaques)",
+"niveau": 5
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 6
+}, {
+"capacites": "Athlète remarquable (Champion)",
+"niveau": 7
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 8
+}, {
+"capacites": "Indomptable (1)",
+"niveau": 9
+}, {
+"capacites": "Style de combat en plus (Champion)",
+"niveau": 10
+}, {
+"capacites": "Attaque supplémentaire (3 attaques)",
+"niveau": 11
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 12
+}, {
+"capacites": "Indomptable (2)",
+"niveau": 13
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 14
+}, {
+"capacites": "Critique supérieur (Champion, 15 %)",
+"niveau": 15
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 16
+}, {
+"capacites": "Fougue (2), Indomptable (3)",
+"niveau": 17
+}, {
+"capacites": "Survivant (Champion)",
+"niveau": 18
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 19
+}, {
+"capacites": "Attaque supplémentaire (4 attaques)",
+"niveau": 20
+}],
+"pv_depart": 10,
+"pv_par_niveau": 6,
+"ressource": {
+"max": "",
+"nom": "",
+"recharge": ""
+},
+"role_combat": "encaisseur et dégâts",
+"sauvegardes": "force, constitution",
+"sous_classe": "Champion (niveau 3)",
+"stat_principale": "force",
+"type": "complete",
+"version": "v1"
+}

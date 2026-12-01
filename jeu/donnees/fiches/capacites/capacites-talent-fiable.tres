@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_71gvb"]
+
+[resource]
+script = ExtResource("1_71gvb")
+identifiant = &"capacites-talent-fiable"
+categorie = &"capacites"
+nom = "Talent fiable"
+sous_categorie = "Roublard"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Roublard"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "roublard",
+"cout_energie": 0,
+"description": "Un 9 ou moins au dé devient 10 sur une compétence maîtrisée.",
+"duree": 0,
+"effet": "Un 9 ou moins au dé devient 10 sur une compétence maîtrisée.",
+"id": "talent_fiable",
+"licence": "srd",
+"niveau_obtention": 7,
+"nom": "Talent fiable",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

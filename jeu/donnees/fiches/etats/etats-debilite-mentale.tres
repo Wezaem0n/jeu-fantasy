@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_y0qkl"]
+
+[resource]
+script = ExtResource("1_y0qkl")
+identifiant = &"etats-debilite-mentale"
+categorie = &"etats"
+nom = "Débilité mentale"
+sous_categorie = "Malédiction"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Intelligence et charisme réduits au minimum",
+"Famille": "Malédiction",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "impossible",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Int et Cha à 1, ne peut plus lancer de sorts. Jet tous les 30 jours.",
+"duree": 0,
+"famille": "malediction",
+"fin": "levee_de_malediction",
+"id": "debilite_mentale",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Débilité mentale",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "intelligence",
+"version": "v1"
+}

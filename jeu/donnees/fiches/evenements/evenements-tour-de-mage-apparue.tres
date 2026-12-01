@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_aucv3"]
+
+[resource]
+script = ExtResource("1_aucv3")
+identifiant = &"evenements-tour-de-mage-apparue"
+categorie = &"evenements"
+nom = "Tour de mage apparue"
+sous_categorie = "Magie et mystères"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Une Tour de mage apparaît : on peut y apprendre des sorts, ou la piller si le mage est mauvais.",
+"Ce qu'il est": "Une tour surgit en une nuit : un mage puissant s'y installe pour ses expériences.",
+"Inspiré de": "Tour de mage (catalogue Structures)",
+"Où": "tous",
+"Quand": "À partir du mois 6",
+"Qui": "Académie des mages",
+"Rareté": "Rare (25 % des parties)"
+}
+fiche = {
+"acteurs": "factions",
+"biomes": "tous",
+"chance_pct": 25,
+"comment_eviter": "",
+"condition": "—",
+"declencheur": "date_tiree",
+"description": "Une tour surgit en une nuit : un mage puissant s'y installe pour ses expériences.",
+"duree_mois": 0,
+"effets_carte": "Une Tour de mage apparaît : on peut y apprendre des sorts, ou la piller si le mage est mauvais.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": false,
+"facteurs": "—",
+"factions": "Académie des mages",
+"factions_changees": "Académie des mages +1 ville",
+"famille": "magie",
+"id": "tour_de_mage_apparue",
+"inspire_de": "Tour de mage (catalogue Structures)",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "case_sauvage",
+"max_par_partie": 1,
+"modif_population_pct": 0,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 6,
+"monstres": "",
+"monstres_apparus": "golems, élémentaires liés",
+"nom": "Tour de mage apparue",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Devenir l'apprenti du mage, ou le voler",
+"rarete": "rare",
+"rayon": 0,
+"recurrent": false,
+"resolution": "quete",
+"structure_creee": "Tour de mage",
+"version": "v1"
+}

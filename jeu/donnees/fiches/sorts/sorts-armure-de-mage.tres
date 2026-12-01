@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_2pkof"]
+
+[resource]
+script = ExtResource("1_2pkof")
+identifiant = &"sorts-armure-de-mage"
+categorie = &"sorts"
+nom = "Armure de mage"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Abjuration"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "ensorceleur, magicien",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "CA de base 13 + Dex. Durée D&D : 8 heures (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"duree_type": "crepuscule",
+"ecole": "abjuration",
+"effets": [{
+"brique": "modificateur",
+"chiffre": "ca_base",
+"duree": {
+"type": "crepuscule"
+},
+"filtre": ["sans_armure"],
+"nom": "Armure de mage",
+"quand": "toujours",
+"valeur": "13+dex"
+}],
+"etat_inflige": "",
+"id": "armure_de_mage",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Armure de mage",
+"note_combat": "duree 600 tours remplacee par duree_type crepuscule (8 heures, conversion [01]).",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

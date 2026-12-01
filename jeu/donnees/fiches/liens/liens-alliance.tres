@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_7avdi"]
+
+[resource]
+script = ExtResource("1_7avdi")
+identifiant = &"liens-alliance"
+categorie = &"liens"
+nom = "Alliance"
+sous_categorie = "Relations entre factions"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Les deux factions s'entraident : vision partagée, troupes prêtées, prix réduits.",
+"Inspiré de (D&D)": "Alliances de factions de D&D (ex. Alliance des Seigneurs)"
+}
+fiche = {
+"avantage": "",
+"cibles": "faction",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "conseil",
+"cout_or": 0,
+"description": "Les deux factions s'entraident : vision partagée, troupes prêtées, prix réduits.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Servir une faction rapporte aussi la moitié du gain chez ses alliés.",
+"entretien_or": 0,
+"famille": "relation_faction",
+"id": "alliance",
+"inspire_de": "Alliances de factions de D&D (ex. Alliance des Seigneurs)",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": -10,
+"niveau_min": 1,
+"nom": "Alliance",
+"nombre_max": 1,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

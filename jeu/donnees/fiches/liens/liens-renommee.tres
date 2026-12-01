@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_emvbs"]
+
+[resource]
+script = ExtResource("1_emvbs")
+identifiant = &"liens-renommee"
+categorie = &"liens"
+nom = "Renommée"
+sous_categorie = "Réputation"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Ta place dans une faction, de 0 à 50, avec un rang à 1, 3, 10, 25 et 50.",
+"Inspiré de (D&D)": "Renommée (Renown) du Guide du maître de D&D"
+}
+fiche = {
+"avantage": "",
+"cibles": "faction",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Ta place dans une faction, de 0 à 50, avec un rang à 1, 3, 10, 25 et 50.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "+1 par mission accomplie pour la faction, +2 à +5 pour un service important. Chaque rang donne des avantages.",
+"entretien_or": 0,
+"famille": "reputation",
+"id": "renommee",
+"inspire_de": "Renommée (Renown) du Guide du maître de D&D",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"niveau_min": 1,
+"nom": "Renommée",
+"nombre_max": 1,
+"rupture": "trahison",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_k0mio"]
+
+[resource]
+script = ExtResource("1_k0mio")
+identifiant = &"capacites-second-souffle"
+categorie = &"capacites"
+nom = "Second souffle"
+sous_categorie = "Guerrier"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Guerrier"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "guerrier",
+"cout_energie": 0,
+"description": "Regagne 1d10 + niveau PV (moyenne 6 + niveau).",
+"duree": 0,
+"effet": "Regagne 1d10 + niveau PV (moyenne 6 + niveau).",
+"effets": [{
+"brique": "soin",
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 1
+},
+"plus_niveau": true,
+"quand": "toujours"
+}],
+"id": "second_souffle",
+"licence": "srd",
+"niveau_obtention": 1,
+"nom": "Second souffle",
+"pv_soignes": 6,
+"recharge": "repos_court",
+"resistance_pct": 0,
+"type": "action_bonus",
+"utilisations": 2,
+"version": "v1"
+}

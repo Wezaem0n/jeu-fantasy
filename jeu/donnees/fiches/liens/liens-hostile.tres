@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_bqi64"]
+
+[resource]
+script = ExtResource("1_bqi64")
+identifiant = &"liens-hostile"
+categorie = &"liens"
+nom = "Hostile"
+sous_categorie = "Attitude des PNJ (D&D)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Refuse d'aider, peut mentir, attaquer ou appeler la garde. Désavantage pour le persuader.",
+"Inspiré de (D&D)": "Attitude Hostile du Guide du maître et de l'action Influence (D&D 2024)"
+}
+fiche = {
+"avantage": "desavantage",
+"cibles": "toutes",
+"classe_requise": "",
+"combat_possible": true,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Refuse d'aider, peut mentir, attaquer ou appeler la garde. Désavantage pour le persuader.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Prix +50 % s'il accepte de vendre. Devient indifférent après un service rendu ou une persuasion réussie.",
+"entretien_or": 0,
+"famille": "attitude",
+"id": "hostile",
+"inspire_de": "Attitude Hostile du Guide du maître et de l'action Influence (D&D 2024)",
+"int_max_cible": 0,
+"licence": "srd",
+"loyaute_initiale": 50,
+"methode": "automatique",
+"modif_prix_pct": 50,
+"niveau_min": 1,
+"nom": "Hostile",
+"nombre_max": 1,
+"rupture": "jamais",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

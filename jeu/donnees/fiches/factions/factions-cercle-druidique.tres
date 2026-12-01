@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_gykri"]
+
+[resource]
+script = ExtResource("1_gykri")
+identifiant = &"factions-cercle-druidique"
+categorie = &"factions"
+nom = "Cercle druidique"
+sous_categorie = "Ordres et temples"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "Royaume elfique",
+"Concept": "Druides et rôdeurs qui protègent l'équilibre de la nature.",
+"Ennemis (guerre)": "Légion des morts",
+"Inspiré de (D&D)": "Enclave d'Émeraude (Emerald Enclave, nom WotC) et cercles druidiques du SRD",
+"Membres": "Elfes des bois, humains, firbolgs, druides, rôdeurs"
+}
+fiche = {
+"agressivite": 3,
+"alignement": "neutre",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "forêts, marais, toundra, jungle",
+"chef": "L'archidruide",
+"classes": "Druide, rôdeur",
+"description": "Druides et rôdeurs qui protègent l'équilibre de la nature.",
+"diplomatie": 5,
+"especes": "Elfes des bois, humains, firbolgs",
+"expansion": 1,
+"gain_mission": 1,
+"id": "cercle_druidique",
+"ideaux": "Équilibre, cycle de la vie, respect des bêtes.",
+"inspire_de": "Enclave d'Émeraude (Emerald Enclave, nom WotC) et cercles druidiques du SRD",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Bêtes (apprivoisement facilité), dryades et êtres sylvestres par pacte",
+"nom": "Cercle druidique",
+"objectifs": "Garder l'équilibre de la nature et chasser ceux qui la détruisent.",
+"perte_trahison": 10,
+"puissance": 5,
+"rangs": [{
+"avantage": "Les bêtes du cercle ne t'attaquent plus",
+"nom": "Ami des bêtes",
+"seuil": 1
+}, {
+"avantage": "Herbes et potions −10 %",
+"nom": "Gardien",
+"seuil": 3
+}, {
+"avantage": "Difficulté d'apprivoisement −2",
+"nom": "Protecteur",
+"seuil": 10
+}, {
+"avantage": "Un bosquet sacré et des bêtes alliées",
+"nom": "Druide du cercle",
+"seuil": 25
+}, {
+"avantage": "Les forêts se lèvent pour toi",
+"nom": "Archidruide",
+"seuil": 50
+}],
+"recrutables": "Druides, rôdeurs, bêtes alliées",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "mefiance"
+}, {
+"faction": "clans_nains",
+"relation": "neutralite"
+}, {
+"faction": "royaume_elfique",
+"relation": "alliance"
+}, {
+"faction": "communes_halfelines",
+"relation": "paix"
+}, {
+"faction": "horde_orque",
+"relation": "hostilite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "hostilite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "hostilite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "paix"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "paix"
+}, {
+"faction": "academie_des_mages",
+"relation": "mefiance"
+}, {
+"faction": "culte_du_ver",
+"relation": "hostilite"
+}, {
+"faction": "legion_des_morts",
+"relation": "guerre"
+}],
+"remise_max_pct": 10,
+"reputation_depart": 0,
+"services": "Herbes, potions, apprentissage du dressage, guérison",
+"taille": 1000,
+"type": "cercle_druidique",
+"version": "v1",
+"villes_depart": 1
+}

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_6t0wx"]
+
+[resource]
+script = ExtResource("1_6t0wx")
+identifiant = &"dons-faveur-epique-prouesse-martiale"
+categorie = &"dons"
+nom = "Faveur épique : prouesse martiale"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Transforme un échec en réussite",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"degats": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 1,
+"initiative": 0,
+"intelligence": 0,
+"pv_par_niveau": 0,
+"sagesse": 0
+},
+"categorie": "faveur_epique",
+"competences": 0,
+"description": "Une fois par tour, une attaque ratée touche quand même. +1 à une caractéristique (30 maximum). Valeurs D&D 2024 (SRD 5.2).",
+"effet": "Une fois par tour, une attaque ratée touche quand même. +1 à une caractéristique (30 maximum).",
+"id": "faveur_epique_prouesse_martiale",
+"licence": "srd",
+"niveau_min": 19,
+"nom": "Faveur épique : prouesse martiale",
+"prerequis": "Niveau 19",
+"version": "v1"
+}

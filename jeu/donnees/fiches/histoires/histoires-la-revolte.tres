@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sinvg"]
+
+[resource]
+script = ExtResource("1_sinvg")
+identifiant = &"histoires-la-revolte"
+categorie = &"histoires"
+nom = "La révolte"
+sous_categorie = "Guerres et pouvoir"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "Les paysans de {VILLAGE} ont faim. {MENEUR} les pousse à se soulever contre {SEIGNEUR}.",
+"Fins": "Village libre ; Révolte écrasée",
+"Rareté": "Commun (80 % des parties)",
+"Rôles": "VILLAGE (village), MENEUR (pnj : meneur paysan), SEIGNEUR (faction : royaume des)",
+"Étapes": "mois 0 : Famine ; mois 2 : Révolte paysanne ; mois 4 : Sécession d'un village"
+}
+fiche = {
+"chance_pct": 80,
+"description": "Les paysans de {VILLAGE} ont faim. {MENEUR} les pousse à se soulever contre {SEIGNEUR}.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "famine",
+"si_joueur": "Livrer du grain.",
+"texte": "La récolte de {VILLAGE} est perdue."
+}, {
+"delai_mois": 2,
+"evenement": "revolte_paysanne",
+"si_joueur": "Choisir un camp.",
+"texte": "{MENEUR} soulève {VILLAGE} contre {SEIGNEUR}."
+}, {
+"delai_mois": 4,
+"evenement": "secession_village",
+"si_joueur": "Le prendre sous ta protection.",
+"texte": "{VILLAGE} se déclare libre."
+}],
+"fins": [{
+"condition": "La révolte gagne",
+"consequence": "{VILLAGE} devient neutre et amical envers le joueur s'il l'a aidé.",
+"fin": "Village libre"
+}, {
+"condition": "{SEIGNEUR} gagne",
+"consequence": "{VILLAGE} perd 30 % d'habitants.",
+"fin": "Révolte écrasée"
+}],
+"id": "la_revolte",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "La révolte",
+"rarete": "commun",
+"roles": [{
+"filtre": "",
+"role": "VILLAGE",
+"type": "village"
+}, {
+"filtre": "meneur paysan",
+"role": "MENEUR",
+"type": "pnj"
+}, {
+"filtre": "royaume des",
+"role": "SEIGNEUR",
+"type": "faction"
+}],
+"seed_essai": 1,
+"theme": "intrigue",
+"version": "v1"
+}

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_buhxu"]
+
+[resource]
+script = ExtResource("1_buhxu")
+identifiant = &"dons-faveur-epique-voyage-dimensionnel"
+categorie = &"dons"
+nom = "Faveur épique : voyage dimensionnel"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Téléportation courte après une action",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"degats": 0,
+"deplacement": 0,
+"dexterite": 1,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"pv_par_niveau": 0,
+"sagesse": 0
+},
+"categorie": "faveur_epique",
+"competences": 0,
+"description": "Après une attaque ou un sort, se téléporte de 6 cases. Valeurs D&D 2024 (SRD 5.2).",
+"effet": "Après une attaque ou un sort, se téléporte de 6 cases.",
+"id": "faveur_epique_voyage_dimensionnel",
+"licence": "srd",
+"niveau_min": 19,
+"nom": "Faveur épique : voyage dimensionnel",
+"prerequis": "Niveau 19",
+"version": "v1"
+}

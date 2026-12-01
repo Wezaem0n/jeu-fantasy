@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_tgsgo"]
+
+[resource]
+script = ExtResource("1_tgsgo")
+identifiant = &"factions-guilde-des-marchands"
+categorie = &"factions"
+nom = "Guilde des marchands"
+sous_categorie = "Guildes et compagnies"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "Royaume des Hommes, Clans nains des montagnes, Communes halfelines, Compagnie de mercenaires",
+"Concept": "Réseau de commerçants qui tient les routes, les marchés et les prix.",
+"Ennemis (guerre)": "Bandits et brigands",
+"Inspiré de (D&D)": "Guildes marchandes du Guide du maître de D&D",
+"Membres": "Humains, halfelins, nains, gnomes"
+}
+fiche = {
+"agressivite": 1,
+"alignement": "loyal_neutre",
+"attitude_depart": "amical",
+"base": "",
+"biomes": "toutes les villes et routes commerciales",
+"chef": "Le conseil des maîtres marchands",
+"classes": "Toutes, surtout barde et roublard",
+"description": "Réseau de commerçants qui tient les routes, les marchés et les prix.",
+"diplomatie": 9,
+"especes": "Humains, halfelins, nains, gnomes",
+"expansion": 5,
+"gain_mission": 1,
+"id": "guilde_des_marchands",
+"ideaux": "Profit, contrat, réputation.",
+"inspire_de": "Guildes marchandes du Guide du maître de D&D",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Chameaux, mules et chevaux de trait",
+"nom": "Guilde des marchands",
+"objectifs": "Contrôler le commerce, sécuriser les routes et faire du profit.",
+"perte_trahison": 10,
+"puissance": 5,
+"rangs": [{
+"avantage": "Accès aux marchés",
+"nom": "Client",
+"seuil": 1
+}, {
+"avantage": "−5 %, revente +5 %",
+"nom": "Partenaire",
+"seuil": 3
+}, {
+"avantage": "−10 %, objets peu communs, prêts",
+"nom": "Associé",
+"seuil": 10
+}, {
+"avantage": "−20 %, un comptoir à toi",
+"nom": "Maître marchand",
+"seuil": 25
+}, {
+"avantage": "−25 %, objets rares, influence sur les prix",
+"nom": "Prince marchand",
+"seuil": 50
+}],
+"recrutables": "Gardes de caravane, porteurs",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "alliance"
+}, {
+"faction": "clans_nains",
+"relation": "alliance"
+}, {
+"faction": "royaume_elfique",
+"relation": "paix"
+}, {
+"faction": "communes_halfelines",
+"relation": "alliance"
+}, {
+"faction": "horde_orque",
+"relation": "hostilite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "hostilite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "mefiance"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "alliance"
+}, {
+"faction": "bandits",
+"relation": "guerre"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "paix"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "paix"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "paix"
+}, {
+"faction": "culte_du_ver",
+"relation": "hostilite"
+}, {
+"faction": "legion_des_morts",
+"relation": "hostilite"
+}],
+"remise_max_pct": 25,
+"reputation_depart": 0,
+"services": "Achat et revente, prêts, caravanes, comptoirs, objets rares",
+"taille": 3000,
+"type": "guilde",
+"version": "v1",
+"villes_depart": 0
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_oey76"]
+
+[resource]
+script = ExtResource("1_oey76")
+identifiant = &"sorts-charme-personne"
+categorie = &"sorts"
+nom = "Charme-personne"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, druide, ensorceleur, magicien, occultiste",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Charme un humanoïde. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "enchantement",
+"etat_inflige": "etats-charme",
+"id": "charme_personne",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Charme-personne",
+"par_niveau_sup": 0,
+"portee": 6,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

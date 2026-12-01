@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_822wj"]
+
+[resource]
+script = ExtResource("1_822wj")
+identifiant = &"capacites-tueur-d-ennemis"
+categorie = &"capacites"
+nom = "Tueur d'ennemis"
+sous_categorie = "Rôdeur"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Rôdeur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "rôdeur",
+"cout_energie": 0,
+"description": "Dé de la marque du chasseur : d10 au lieu de d6.",
+"duree": 0,
+"effet": "Dé de la marque du chasseur : d10 au lieu de d6.",
+"id": "tueur_d_ennemis",
+"licence": "srd",
+"niveau_obtention": 20,
+"nom": "Tueur d'ennemis",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ynbl4"]
+
+[resource]
+script = ExtResource("1_ynbl4")
+identifiant = &"liens-compagnon"
+categorie = &"liens"
+nom = "Compagnon"
+sous_categorie = "Liens entre personnages"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Un personnage secondaire qui te suit et combat avec toi, avec sa loyauté.",
+"Inspiré de (D&D)": "Loyauté des PNJ du Guide du maître de D&D (0 à 20, ici × 5)"
+}
+fiche = {
+"avantage": "",
+"cibles": "humanoide",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "ordres",
+"cout_or": 0,
+"description": "Un personnage secondaire qui te suit et combat avec toi, avec sa loyauté.",
+"difficulte": 15,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Loyauté de départ = moitié du Charisme du chef × 5. +5 à +20 si tu l'aides à atteindre son but, −5 à −20 si tu le mets en danger ou le maltraites. À 50 ou plus, il risque sa vie pour toi ; à 0, il part.",
+"entretien_or": 0,
+"famille": "lien_personnage",
+"id": "compagnon",
+"inspire_de": "Loyauté des PNJ du Guide du maître de D&D (0 à 20, ici × 5)",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 40,
+"methode": "persuasion",
+"modif_prix_pct": 0,
+"niveau_min": 1,
+"nom": "Compagnon",
+"nombre_max": 4,
+"rupture": "loyaute_zero",
+"seuil_trahison": 10,
+"sort_requis": "",
+"stat_utilisee": "charisme",
+"version": "v1"
+}

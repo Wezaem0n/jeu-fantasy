@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ii3e3"]
+
+[resource]
+script = ExtResource("1_ii3e3")
+identifiant = &"equipement-focaliseurs-de-magie"
+categorie = &"equipement"
+nom = "Focaliseurs de magie"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Éléments": "Baguette, Bâton, Orbe, Cristal, Symbole sacré, Branche de gui, Totem, Grimoire"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "focaliseur",
+"charges": 0,
+"competence": "lancer des sorts",
+"description": "Focaliseurs D&D : remplacent les composantes matérielles sans coût. Arcaniques : Baguette (10 or), Bâton (5 or), Orbe (20 or), Cristal (10 or). Divins : Symbole sacré (5 or). Druidiques : Branche de gui (1 or), Totem (1 or). Grimoire (50 or) pour le magicien.",
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "main_secondaire",
+"enchantement": 0,
+"id": "focaliseurs_de_magie",
+"licence": "srd",
+"materiau": "",
+"nom": "Baguette",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 0.5,
+"prerequis": "",
+"prix": 10,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

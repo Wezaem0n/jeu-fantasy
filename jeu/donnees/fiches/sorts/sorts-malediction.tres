@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_nrj0r"]
+
+[resource]
+script = ExtResource("1_nrj0r")
+identifiant = &"sorts-malediction"
+categorie = &"sorts"
+nom = "Malédiction"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Nécromancie"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, clerc, magicien",
+"concentration": true,
+"cout_energie": 5,
+"degats_type": "necrotique",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 1
+},
+"description": "Malédiction au choix (désavantage, perte de tour ou +1d8 nécrotique). Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "necromancie",
+"etat_inflige": "etats-malediction-sort",
+"id": "malediction",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Malédiction",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

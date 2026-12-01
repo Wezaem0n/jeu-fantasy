@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_a8ie6"]
+
+[resource]
+script = ExtResource("1_a8ie6")
+identifiant = &"etats-faim-et-soif"
+categorie = &"etats"
+nom = "Faim et soif"
+sous_categorie = "Environnement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Épuisement progressif",
+"Famille": "Environnement",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Un niveau d'épuisement par jour sans nourriture ou eau.",
+"duree": 0,
+"famille": "environnement",
+"fin": "soin",
+"id": "faim_et_soif",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Faim et soif",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "",
+"version": "v1"
+}

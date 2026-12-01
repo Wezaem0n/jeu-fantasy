@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8d0hl"]
+
+[resource]
+script = ExtResource("1_8d0hl")
+identifiant = &"armes-arbalete-lourde"
+categorie = &"armes"
+nom = "Arbalète lourde"
+sous_categorie = "De guerre, distance"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre, distance",
+"Dégâts": "Perforant",
+"Portée": "Distance longue"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 10,
+"degats_type": "perforant",
+"description": "Arbalète lourde à recharger. Portée 20 cases, 80 au maximum. Maîtrise D&D 5.2 : Poussée (repousse de 2 cases).",
+"famille": "arbalete",
+"id": "arbalete_lourde",
+"licence": "srd",
+"mains": "deux",
+"maitrise_arme": "repousser",
+"materiau": "acier",
+"nom": "Arbalète lourde",
+"poids": 9,
+"portee": {
+"max": 20,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 50,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "dexterite",
+"version": "v1"
+}

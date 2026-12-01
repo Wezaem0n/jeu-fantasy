@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_i0f65"]
+
+[resource]
+script = ExtResource("1_i0f65")
+identifiant = &"sorts-benediction"
+categorie = &"sorts"
+nom = "Bénédiction"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "plusieurs",
+"classes": "clerc, paladin",
+"concentration": true,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Jusqu'à 3 alliés : +1d4 aux attaques et sauvegardes. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "enchantement",
+"etat_inflige": "",
+"id": "benediction",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Bénédiction",
+"par_niveau_sup": 0,
+"portee": 6,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

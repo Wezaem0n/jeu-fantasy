@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_hs3w1"]
+
+[resource]
+script = ExtResource("1_hs3w1")
+identifiant = &"monstres-feu-follet"
+categorie = &"monstres"
+nom = "Feu follet"
+sous_categorie = "Morts-vivants"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 16,
+"min": 2,
+"nom": "Choc",
+"portee": 1,
+"type_degats": "foudre"
+}],
+"caracteristiques": {
+"charisme": 11,
+"constitution": 10,
+"dexterite": 28,
+"force": 1,
+"intelligence": 13,
+"sagesse": 14
+},
+"comportement": "embuscade",
+"description": "Lumière trompeuse des marais. Invisibilité, se nourrit de la peur et achève les mourants. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "2",
+"groupe": {
+"max": 3,
+"min": 1
+},
+"id": "feu_follet",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 0,
+"nage": 0,
+"vol": 10
+},
+"nom": "Feu follet",
+"rang": "commun",
+"resistances": {
+"acide": 50,
+"contondant": 50,
+"feu": 50,
+"force": 0,
+"foudre": 100,
+"froid": 50,
+"necrotique": 50,
+"perforant": 50,
+"poison": 100,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 50,
+"tranchant": 50
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 20
+},
+"stats_combat": {
+"bonus_attaque": 4,
+"ca": 19,
+"des_de_vie": "9d4",
+"energie_max": 0,
+"initiative": 9,
+"pv_max": 22
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "mort_vivant",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 450
+}

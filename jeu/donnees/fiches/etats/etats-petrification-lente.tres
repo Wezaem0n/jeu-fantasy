@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_gmliq"]
+
+[resource]
+script = ExtResource("1_gmliq")
+identifiant = &"etats-petrification-lente"
+categorie = &"etats"
+nom = "Pétrification lente"
+sous_categorie = "Malédiction"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Se change en pierre en quelques tours",
+"Famille": "Malédiction",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Entravé, puis pétrifié après un 2e échec.",
+"duree": 2,
+"famille": "malediction",
+"fin": "jet_de_sauvegarde",
+"id": "petrification_lente",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": -100,
+"nom": "Pétrification lente",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 12,
+"sauvegarde_stat": "constitution",
+"version": "v1"
+}

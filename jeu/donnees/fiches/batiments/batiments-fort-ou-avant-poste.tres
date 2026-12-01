@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4wpeu"]
+
+[resource]
+script = ExtResource("1_4wpeu")
+identifiant = &"batiments-fort-ou-avant-poste"
+categorie = &"batiments"
+nom = "Fort ou avant-poste"
+sous_categorie = "Niveau 4 · Bourg"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Militaire",
+"Durée de construction": "100 jours (÷ 7 en 1 contre 1)",
+"Effet": "Tient une zone loin de la ville, garnison, vétérans.",
+"Entretien par jour": "50 po",
+"Il faut": "Caserne",
+"Niveau de ville": "Niveau 4 · Bourg",
+"Origine des chiffres": "D&D (Guide du maître)",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "15 000 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_burwe"]
+
+[resource]
+script = ExtResource("1_burwe")
+identifiant = &"etats-vampirisme"
+categorie = &"etats"
+nom = "Vampirisme"
+sous_categorie = "Malédiction"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Puissance accrue, brûle au soleil, soif de sang",
+"Famille": "Malédiction",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Puissant, régénère, mais brûle au soleil et doit boire du sang.",
+"duree": 0,
+"famille": "malediction",
+"fin": "permanent",
+"id": "vampirisme",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Vampirisme",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "",
+"version": "v1"
+}

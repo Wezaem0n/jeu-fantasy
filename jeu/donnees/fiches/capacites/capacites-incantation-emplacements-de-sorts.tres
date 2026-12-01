@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_k82ny"]
+
+[resource]
+script = ExtResource("1_k82ny")
+identifiant = &"capacites-incantation-emplacements-de-sorts"
+categorie = &"capacites"
+nom = "Incantation (emplacements de sorts)"
+sous_categorie = "Classes de lanceurs"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Classes de lanceurs"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "classes de lanceurs",
+"cout_energie": 0,
+"description": "Emplacements de sorts selon le niveau, récupérés au repos long.",
+"duree": 0,
+"effet": "Emplacements de sorts selon le niveau, récupérés au repos long.",
+"id": "incantation",
+"licence": "srd",
+"niveau_obtention": 1,
+"nom": "Incantation (emplacements de sorts)",
+"pv_soignes": 0,
+"recharge": "repos_long",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

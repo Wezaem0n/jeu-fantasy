@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_jp3th"]
+
+[resource]
+script = ExtResource("1_jp3th")
+identifiant = &"capacites-restauration-arcanique"
+categorie = &"capacites"
+nom = "Restauration arcanique"
+sous_categorie = "Magicien"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Magicien"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "magicien",
+"cout_energie": 0,
+"description": "Repos court : récupère des emplacements dont le total = moitié du niveau.",
+"duree": 0,
+"effet": "Repos court : récupère des emplacements dont le total = moitié du niveau.",
+"id": "restauration_arcanique",
+"licence": "srd",
+"niveau_obtention": 1,
+"nom": "Restauration arcanique",
+"pv_soignes": 0,
+"recharge": "repos_long",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 1,
+"version": "v1"
+}

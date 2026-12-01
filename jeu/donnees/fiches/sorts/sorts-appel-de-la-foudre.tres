@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8wil0"]
+
+[resource]
+script = ExtResource("1_8wil0")
+identifiant = &"sorts-appel-de-la-foudre"
+categorie = &"sorts"
+nom = "Appel de la foudre"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide",
+"concentration": true,
+"cout_energie": 5,
+"degats_type": "foudre",
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 3
+},
+"description": "Nuage d'orage : un éclair par tour. Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "appel_de_la_foudre",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 3,
+"nom": "Appel de la foudre",
+"par_niveau_sup": 1,
+"portee": 24,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 1
+}

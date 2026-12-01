@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_j4dn7"]
+
+[resource]
+script = ExtResource("1_j4dn7")
+identifiant = &"histoires-la-ruee-vers-l-or"
+categorie = &"histoires"
+nom = "La ruée vers l'or"
+sous_categorie = "Économie et découvertes"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "On trouve de l'or près de {LIEU}. Un village de mineurs naît, et {BANDITS} arrivent.",
+"Fins": "La mine prospère ; Le repaire",
+"Rareté": "Peu commun (50 % des parties)",
+"Rôles": "LIEU (lieu : mine abandonnee), BANDITS (faction : bandit), VILLE (ville)",
+"Étapes": "mois 0 : Ruée vers l'or ; mois 2 : Caravane attaquée ; mois 4 : Raid de pillards"
+}
+fiche = {
+"chance_pct": 50,
+"description": "On trouve de l'or près de {LIEU}. Un village de mineurs naît, et {BANDITS} arrivent.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "ruee_vers_l_or",
+"si_joueur": "Réclamer la mine.",
+"texte": "De l'or est trouvé près de {LIEU}."
+}, {
+"delai_mois": 2,
+"evenement": "caravane_attaquee",
+"si_joueur": "Escorter les convois.",
+"texte": "{BANDITS} attaquent l'or en route vers {VILLE}."
+}, {
+"delai_mois": 4,
+"evenement": "raid_pillards",
+"si_joueur": "Défendre la mine.",
+"texte": "{BANDITS} attaquent le village de mineurs."
+}],
+"fins": [{
+"condition": "Les bandits sont chassés",
+"consequence": "{VILLE} gagne +20 % d'or par mois.",
+"fin": "La mine prospère"
+}, {
+"condition": "Les bandits gagnent",
+"consequence": "La mine devient un repaire de {BANDITS}.",
+"fin": "Le repaire"
+}],
+"id": "la_ruee_vers_l_or",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "La ruée vers l'or",
+"rarete": "peu_commun",
+"roles": [{
+"filtre": "mine abandonnee",
+"role": "LIEU",
+"type": "lieu"
+}, {
+"filtre": "bandit",
+"role": "BANDITS",
+"type": "faction"
+}, {
+"filtre": "",
+"role": "VILLE",
+"type": "ville"
+}],
+"seed_essai": 1,
+"theme": "economie",
+"version": "v1"
+}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_fg3ga"]
+
+[resource]
+script = ExtResource("1_fg3ga")
+identifiant = &"liens-mentor"
+categorie = &"liens"
+nom = "Mentor"
+sous_categorie = "Liens entre personnages"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Un maître qui t'enseigne : capacités, sorts ou dons plus rapides à apprendre.",
+"Inspiré de (D&D)": "Entraînement du Guide du maître de D&D"
+}

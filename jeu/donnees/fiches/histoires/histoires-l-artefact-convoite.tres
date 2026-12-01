@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_h8vw2"]
+
+[resource]
+script = ExtResource("1_h8vw2")
+identifiant = &"histoires-l-artefact-convoite"
+categorie = &"histoires"
+nom = "L'artefact convoité"
+sous_categorie = "Économie et découvertes"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "{OBJET} est découvert près de {LIEU}. {FACTION_A} et {FACTION_B} le veulent, et des aventuriers aussi.",
+"Fins": "Au joueur ; À une faction",
+"Rareté": "Rare (25 % des parties)",
+"Rôles": "OBJET (objet), LIEU (lieu : ruine), FACTION_A (faction), FACTION_B (faction)",
+"Étapes": "mois 0 : Artefact découvert ; mois 1 : Aventuriers rivaux ; mois 4 : Guerre entre deux villes"
+}
+fiche = {
+"chance_pct": 25,
+"description": "{OBJET} est découvert près de {LIEU}. {FACTION_A} et {FACTION_B} le veulent, et des aventuriers aussi.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "artefact_decouvert",
+"si_joueur": "Le récupérer en premier.",
+"texte": "Des paysans trouvent {OBJET} près de {LIEU}."
+}, {
+"delai_mois": 1,
+"evenement": "aventuriers_rivaux",
+"si_joueur": "Les devancer ou les rejoindre.",
+"texte": "Un groupe d'aventuriers part le chercher."
+}, {
+"delai_mois": 4,
+"evenement": "guerre_entre_villes",
+"si_joueur": "Choisir à qui le donner.",
+"texte": "{FACTION_A} et {FACTION_B} se battent pour {OBJET}."
+}],
+"fins": [{
+"condition": "Le joueur garde {OBJET}",
+"consequence": "Les deux factions perdent 3 de réputation avec lui.",
+"fin": "Au joueur"
+}, {
+"condition": "Une faction l'obtient",
+"consequence": "Elle gagne 2 de puissance.",
+"fin": "À une faction"
+}],
+"id": "l_artefact_convoite",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "L'artefact convoité",
+"rarete": "rare",
+"roles": [{
+"filtre": "",
+"role": "OBJET",
+"type": "objet"
+}, {
+"filtre": "ruine",
+"role": "LIEU",
+"type": "lieu"
+}, {
+"filtre": "",
+"role": "FACTION_A",
+"type": "faction"
+}, {
+"filtre": "",
+"role": "FACTION_B",
+"type": "faction"
+}],
+"seed_essai": 1,
+"theme": "quete",
+"version": "v1"
+}

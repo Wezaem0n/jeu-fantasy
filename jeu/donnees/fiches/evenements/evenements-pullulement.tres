@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ov7g7"]
+
+[resource]
+script = ExtResource("1_ov7g7")
+identifiant = &"evenements-pullulement"
+categorie = &"evenements"
+nom = "Pullulement"
+sous_categorie = "Monstres"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les rencontres avec cette espèce sont deux fois plus fréquentes dans la zone. Les fermes voisines produisent moins.",
+"Ce qu'il est": "Une espèce atteint le plafond de sa zone : affamée, elle sort de son territoire et attaque les fermes et les routes.",
+"Inspiré de": "Règle des populations (reproduction, plafond)",
+"Où": "tous",
+"Quand": "À partir du mois 2",
+"Qui": "bêtes à reproduction rapide : rats, loups, araignées géantes, sangliers",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "monstres",
+"biomes": "tous",
+"chance_pct": 80,
+"comment_eviter": "Chasser l'espèce pour faire baisser sa population.",
+"condition": "Une espèce est au plafond de population de sa zone deux mois de suite.",
+"declencheur": "condition",
+"description": "Une espèce atteint le plafond de sa zone : affamée, elle sort de son territoire et attaque les fermes et les routes.",
+"duree_mois": 1,
+"effets_carte": "Les rencontres avec cette espèce sont deux fois plus fréquentes dans la zone. Les fermes voisines produisent moins.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "Population de l'espèce au-dessus du plafond.",
+"factions": "",
+"factions_changees": "",
+"famille": "monstres",
+"id": "pullulement",
+"inspire_de": "Règle des populations (reproduction, plafond)",
+"intervalle_mois": 6,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 6,
+"modif_population_pct": 0,
+"modif_prix_pct": 10,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "bêtes à reproduction rapide : rats, loups, araignées géantes, sangliers",
+"monstres_apparus": "",
+"nom": "Pullulement",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Prime de chasse : payée par tête",
+"rarete": "commun",
+"rayon": 6,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_h883p"]
+
+[resource]
+script = ExtResource("1_h883p")
+identifiant = &"factions-tribus-d-hommes-lezards"
+categorie = &"factions"
+nom = "Tribus d'hommes-lézards"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Chasseurs pragmatiques des marais, ni bons ni mauvais.",
+"Inspiré de (D&D)": "Hommes-lézards du SRD",
+"Membres": "Hommes-lézards"
+}

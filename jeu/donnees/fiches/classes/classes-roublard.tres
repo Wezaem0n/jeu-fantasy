@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_cks1q"]
+
+[resource]
+script = ExtResource("1_cks1q")
+identifiant = &"classes-roublard"
+categorie = &"classes"
+nom = "Roublard"
+sous_categorie = "Classes de base"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Autres sous-classes (hors SRD)": "Assassin, Escroc arcanique, Lame psychique, Enquêteur, Cerveau, Éclaireur, Bretteur, Fantôme",
+"Rôle en combat": "Furtivité, dégâts critiques",
+"Sous-classe [SRD]": "Voleur"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"critique": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"description": "Spécialiste de la furtivité. Attaque sournoise : +1d6 par tranche de 2 niveaux (jusqu'à 10d6). Expertise : double maîtrise sur deux compétences. Ruse : se cacher, foncer ou se désengager en action bonus. Esquive instinctive : divise des dégâts par deux.",
+"id": "roublard",
+"incantation": {
+"carac": "",
+"sorts": "",
+"type": "aucune"
+},
+"licence": "srd",
+"maitrises": "armures légères, armes simples, arbalète de poing, épée longue, rapière, épée courte, outils de voleur",
+"nom": "Roublard",
+"progression": [{
+"capacites": "Expertise, Attaque sournoise (1d6), Argot des voleurs",
+"niveau": 1
+}, {
+"capacites": "Ruse",
+"niveau": 2
+}, {
+"capacites": "Voleur : Mains lestes, Monte-en-l'air ; sournoise 2d6",
+"niveau": 3
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 4
+}, {
+"capacites": "Esquive instinctive ; sournoise 3d6",
+"niveau": 5
+}, {
+"capacites": "Expertise",
+"niveau": 6
+}, {
+"capacites": "Évasion ; sournoise 4d6",
+"niveau": 7
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 8
+}, {
+"capacites": "Discrétion suprême (Voleur) ; sournoise 5d6",
+"niveau": 9
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 10
+}, {
+"capacites": "Talent fiable ; sournoise 6d6",
+"niveau": 11
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 12
+}, {
+"capacites": "Utilisation d'objets magiques (Voleur) ; sournoise 7d6",
+"niveau": 13
+}, {
+"capacites": "Perception aveugle",
+"niveau": 14
+}, {
+"capacites": "Esprit fuyant ; sournoise 8d6",
+"niveau": 15
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 16
+}, {
+"capacites": "Réflexes de voleur (Voleur) ; sournoise 9d6",
+"niveau": 17
+}, {
+"capacites": "Insaisissable",
+"niveau": 18
+}, {
+"capacites": "Amélioration de caractéristiques ; sournoise 10d6",
+"niveau": 19
+}, {
+"capacites": "Coup de chance",
+"niveau": 20
+}],
+"pv_depart": 8,
+"pv_par_niveau": 5,
+"ressource": {
+"max": "",
+"nom": "",
+"recharge": ""
+},
+"role_combat": "furtivité, dégâts critiques",
+"sauvegardes": "dexterite, intelligence",
+"sous_classe": "Voleur (niveau 3)",
+"stat_principale": "dexterite",
+"type": "complete",
+"version": "v1"
+}

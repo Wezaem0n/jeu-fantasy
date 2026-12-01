@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_m0gle"]
+
+[resource]
+script = ExtResource("1_m0gle")
+identifiant = &"factions-vol-metallique"
+categorie = &"factions"
+nom = "Vol métallique"
+sous_categorie = "Puissances monstrueuses et planaires"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Dragons d'or, d'argent, de bronze, de cuivre et d'airain, protecteurs discrets.",
+"Inspiré de (D&D)": "Dragons métalliques de D&D, enfants de Bahamut",
+"Membres": "Dragons métalliques"
+}

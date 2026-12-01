@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_t6q0l"]
+
+[resource]
+script = ExtResource("1_t6q0l")
+identifiant = &"dons-defense"
+categorie = &"dons"
+nom = "Défense"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Bonus d'armure",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 1,
+"charisme": 0,
+"constitution": 0,
+"degats": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"pv_par_niveau": 0,
+"sagesse": 0
+},
+"categorie": "style_de_combat",
+"competences": 0,
+"description": "+1 CA avec une armure. Valeurs D&D 2024 (SRD 5.2).",
+"effet": "+1 CA avec une armure.",
+"id": "defense",
+"licence": "srd",
+"niveau_min": 1,
+"nom": "Défense",
+"prerequis": "Style de combat",
+"version": "v1"
+}

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kgabk"]
+
+[resource]
+script = ExtResource("1_kgabk")
+identifiant = &"sorts-illusion-mineure"
+categorie = &"sorts"
+nom = "Illusion mineure"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Illusion"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, ensorceleur, magicien, occultiste",
+"concentration": false,
+"cout_energie": 0,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Son ou image immobile. Tour de magie : gratuit, à volonté.",
+"duree": 10,
+"ecole": "illusion",
+"etat_inflige": "",
+"forme_zone": "cube",
+"id": "illusion_mineure",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Illusion mineure",
+"par_niveau_sup": 0,
+"portee": 6,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 1
+}

@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sweq2"]
+
+[resource]
+script = ExtResource("1_sweq2")
+identifiant = &"sorts-sommeil"
+categorie = &"sorts"
+nom = "Sommeil"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, ensorceleur, magicien",
+"concentration": true,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Les créatures s'endorment (D&D 2024). Coût en mana : points de sort de D&D.",
+"duree": 10,
+"duree_type": "rounds",
+"ecole": "enchantement",
+"effets": [{
+"brique": "etat",
+"duree": {
+"type": "fin_du_prochain_tour_cible"
+},
+"etat": "etats-neutralise",
+"puis": {
+"sauvegarde": {
+"stat": "sagesse"
+},
+"si_echec": {
+"brique": "etat",
+"duree": {
+"type": "concentration"
+},
+"etat": "etats-inconscient",
+"fin_si": ["degats_subis", "secoue_par_allie"]
+}
+},
+"quand": "si_echec"
+}],
+"etat_inflige": "etats-inconscient",
+"filtre": "reussite automatique pour les creatures qui ne dorment pas (elfes, morts-vivants) ou immunisees a l'Epuisement (D&D 2024)",
+"forme_zone": "sphere",
+"id": "sommeil",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Sommeil",
+"note_combat": "D&D 2024 : 1re sauvegarde ratee = Neutralise jusqu'a la fin de son prochain tour, 2e ratee = Inconscient (concentration, 1 minute).",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 1
+}

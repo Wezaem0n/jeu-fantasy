@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_0645m"]
+
+[resource]
+script = ExtResource("1_0645m")
+identifiant = &"etats-peste-des-egouts"
+categorie = &"etats"
+nom = "Peste des égouts"
+sous_categorie = "Maladie"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Fatigue, soins réduits",
+"Famille": "Maladie",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Épuisement, les dés de vie ne soignent que moitié.",
+"duree": 0,
+"famille": "maladie",
+"fin": "jet_de_sauvegarde",
+"id": "peste_des_egouts",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Peste des égouts",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 11,
+"sauvegarde_stat": "constitution",
+"version": "v1"
+}

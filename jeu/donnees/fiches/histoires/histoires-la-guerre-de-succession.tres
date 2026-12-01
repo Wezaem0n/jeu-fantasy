@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_tmfpn"]
+
+[resource]
+script = ExtResource("1_tmfpn")
+identifiant = &"histoires-la-guerre-de-succession"
+categorie = &"histoires"
+nom = "La guerre de succession"
+sous_categorie = "Guerres et pouvoir"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "Le chef de {VILLE} meurt. {HERITIER} et {RIVAL} se disputent le trône, et {VOISIN} en profite pour attaquer.",
+"Fins": "{HERITIER} règne ; {RIVAL} règne ; {VILLE} tombe",
+"Rareté": "Peu commun (50 % des parties)",
+"Rôles": "VILLE (ville), HERITIER (pnj : héritier), RIVAL (pnj : capitaine de la garde), VOISIN (faction : peuples)",
+"Étapes": "mois 0 : Mort d'un chef ; mois 2 : Usurpateur ; mois 4 : Guerre entre deux villes ; mois 6 : Traité de paix"
+}
+fiche = {
+"chance_pct": 50,
+"description": "Le chef de {VILLE} meurt. {HERITIER} et {RIVAL} se disputent le trône, et {VOISIN} en profite pour attaquer.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "mort_d_un_chef",
+"si_joueur": "Enquêter : la mort était-elle naturelle ?",
+"texte": "Le chef de {VILLE} meurt sans avoir désigné d'héritier."
+}, {
+"delai_mois": 2,
+"evenement": "usurpateur",
+"si_joueur": "Protéger {HERITIER} ou aider {RIVAL}.",
+"texte": "{RIVAL} prend le pouvoir par la force et chasse {HERITIER}."
+}, {
+"delai_mois": 4,
+"evenement": "guerre_entre_villes",
+"si_joueur": "Défendre {VILLE} ou rejoindre {VOISIN}.",
+"texte": "{VOISIN} attaque {VILLE}, affaiblie par la crise."
+}, {
+"delai_mois": 6,
+"evenement": "traite_de_paix",
+"si_joueur": "Escorter l'ambassadeur.",
+"texte": "Épuisés, les deux camps signent la paix."
+}],
+"fins": [{
+"condition": "Le joueur a aidé {HERITIER}",
+"consequence": "{VILLE} devient alliée du joueur.",
+"fin": "{HERITIER} règne"
+}, {
+"condition": "{RIVAL} a gardé le pouvoir",
+"consequence": "{VILLE} devient agressive (+3) et hostile au joueur.",
+"fin": "{RIVAL} règne"
+}, {
+"condition": "{VOISIN} gagne la guerre",
+"consequence": "{VILLE} passe à {VOISIN}.",
+"fin": "{VILLE} tombe"
+}],
+"id": "la_guerre_de_succession",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "La guerre de succession",
+"rarete": "peu_commun",
+"roles": [{
+"filtre": "",
+"role": "VILLE",
+"type": "ville"
+}, {
+"filtre": "héritier",
+"role": "HERITIER",
+"type": "pnj"
+}, {
+"filtre": "capitaine de la garde",
+"role": "RIVAL",
+"type": "pnj"
+}, {
+"filtre": "peuples",
+"role": "VOISIN",
+"type": "faction"
+}],
+"seed_essai": 1,
+"theme": "intrigue",
+"version": "v1"
+}

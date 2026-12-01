@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_resjj"]
+
+[resource]
+script = ExtResource("1_resjj")
+identifiant = &"factions-compagnie-de-mercenaires"
+categorie = &"factions"
+nom = "Compagnie de mercenaires"
+sous_categorie = "Guildes et compagnies"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "Guilde des marchands",
+"Concept": "Soldats de métier qui se battent pour le plus offrant.",
+"Ennemis (guerre)": "—",
+"Inspiré de (D&D)": "Poing enflammé (Flaming Fist, nom WotC) et mercenaires du SRD",
+"Membres": "Toutes espèces, guerriers"
+}
+fiche = {
+"agressivite": 6,
+"alignement": "neutre",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "partout où il y a une guerre",
+"chef": "Le capitaine de la compagnie",
+"classes": "Guerrier, barbare, rôdeur",
+"description": "Soldats de métier qui se battent pour le plus offrant.",
+"diplomatie": 5,
+"especes": "Toutes espèces",
+"expansion": 2,
+"gain_mission": 1,
+"id": "compagnie_de_mercenaires",
+"ideaux": "Paie, contrat, camaraderie.",
+"inspire_de": "Poing enflammé (Flaming Fist, nom WotC) et mercenaires du SRD",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Chevaux de guerre",
+"nom": "Compagnie de mercenaires",
+"objectifs": "Se battre pour le plus offrant et revenir vivant.",
+"perte_trahison": 10,
+"puissance": 5,
+"rangs": [{
+"avantage": "Contrats de garde",
+"nom": "Recrue",
+"seuil": 1
+}, {
+"avantage": "Une part de la solde, −5 % sur les mercenaires",
+"nom": "Soldat",
+"seuil": 3
+}, {
+"avantage": "Troupes louées −10 %",
+"nom": "Vétéran",
+"seuil": 10
+}, {
+"avantage": "Une compagnie à commander",
+"nom": "Lieutenant",
+"seuil": 25
+}, {
+"avantage": "Toute la compagnie suit tes ordres",
+"nom": "Capitaine",
+"seuil": 50
+}],
+"recrutables": "Mercenaires, vétérans, arbalétriers, cavaliers",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "neutralite"
+}, {
+"faction": "clans_nains",
+"relation": "neutralite"
+}, {
+"faction": "royaume_elfique",
+"relation": "mefiance"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "alliance"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "mefiance"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "neutralite"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "mefiance"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "neutralite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "hostilite"
+}],
+"remise_max_pct": 10,
+"reputation_depart": 0,
+"services": "Location de troupes, gardes du corps, escortes",
+"taille": 1500,
+"type": "mercenaires",
+"version": "v1",
+"villes_depart": 0
+}

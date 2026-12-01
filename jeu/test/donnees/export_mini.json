@@ -1,0 +1,26 @@
+{
+  "source": "Export d'essai pour les tests de l'importeur",
+  "categories": {
+    "etats": [
+      {"id": "etats-a-terre", "nom": "À terre", "tri": "v1", "licence": "srd", "catalogue": {}, "fiche": {"attaques_faites": "desavantage", "duree": 1}},
+      {"id": "etats-charme", "nom": "Charmé", "tri": "v1", "licence": "srd", "catalogue": {}, "fiche": {"duree": 10}},
+      {"id": "etats-ralenti", "nom": "Ralenti", "tri": "patch", "licence": "generique", "catalogue": {}, "fiche": {}}
+    ],
+    "sorts": [
+      {"id": "sorts-onde-de-choc", "nom": "Onde de choc", "tri": "v1", "licence": "srd", "catalogue": {"Niveau": "1"}, "fiche": {"niveau": 1, "etat_inflige": "a_terre", "des": {"nombre": 2, "faces": 8, "bonus": 0}}},
+      {"id": "sorts-amitie", "nom": "Amitié", "tri": "v1", "licence": "srd", "catalogue": {}, "fiche": {"niveau": 0, "etat_inflige": "charme"}},
+      {"id": "sorts-mysterieux", "nom": "Mystérieux", "tri": "v1", "licence": "srd", "catalogue": {}, "fiche": {"etat_inflige": "inexistant"}},
+      {"id": "sorts-lenteur", "nom": "Lenteur", "tri": "v1", "licence": "srd", "catalogue": {}, "fiche": {"niveau": 3, "etat_inflige": "ralenti"}},
+      {"id": "sorts-plus-tard", "nom": "Plus tard", "tri": "patch", "licence": "srd", "catalogue": {}, "fiche": {}}
+    ],
+    "monstres": [
+      {"id": "monstres-loup", "nom": "Loup", "sous_categorie": "Bêtes", "tri": "v1", "licence": "srd", "catalogue": {"Statut": "[SRD]"}, "fiche": {"fp": "1/4", "groupe": {"min": 2, "max": 6}}},
+      {"id": "monstres-sans-fiche", "nom": "Sans fiche", "tri": "v1", "licence": "generique", "catalogue": {}}
+    ]
+  },
+  "fiches_creees_dans_l_app": [
+    {"id": "abc", "type": "ressource", "fiche": {}},
+    {"id": "fmxchef", "type": "monstre", "from": "monstres-loup", "fiche": {"id": "chef_de_meute", "nom": "Chef de meute", "licence": "srd", "version": "v1", "fp": "1/2", "stats_combat": {"ca": 13, "pv_max": 16}}},
+    {"id": "fmxplus", "type": "monstre", "fiche": {"id": "plus_tard", "nom": "Plus tard", "version": "patch"}}
+  ]
+}

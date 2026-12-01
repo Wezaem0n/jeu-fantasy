@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_pk8mp"]
+
+[resource]
+script = ExtResource("1_pk8mp")
+identifiant = &"structures-caserne-terrain-d-entrainement"
+categorie = &"structures"
+nom = "Caserne, terrain d'entraînement"
+sous_categorie = "Bâtiment de ville"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Bâtiment de ville",
+"Rôle possible dans le jeu": "Recruter guerriers et compagnons"
+}
+fiche = {
+"armure": 15,
+"boss": "",
+"cases": "case de ville",
+"cout": {
+"materiaux": "10 pierres, 10 bois",
+"or": 120
+},
+"defenseurs": 2,
+"description": "Recrute guerriers et compagnons. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 4,
+"effets_zone": "les recrues gagnent de l'XP chaque tour",
+"entretien": 2,
+"environnements": "toutes les zones constructibles",
+"fabricables": "",
+"famille": "batiment_de_ville",
+"frequence": 0,
+"id": "caserne_terrain_d_entrainement",
+"licence": "generique",
+"niveau_max": 3,
+"niveau_min": 1,
+"niveaux": 3,
+"nom": "Caserne, terrain d'entraînement",
+"objectif_victoire": false,
+"pieges_detection": 50,
+"points_structure": 120,
+"prerequis": "hôtel de ville",
+"production": {
+"mana": 0,
+"nourriture": 0,
+"or": 0,
+"production": 0
+},
+"reapparition": 0,
+"recrutables": "guerriers, gardes, compagnons combattants",
+"salles": 0,
+"services": "recruter et entraîner",
+"taille": 1,
+"version": "v1"
+}

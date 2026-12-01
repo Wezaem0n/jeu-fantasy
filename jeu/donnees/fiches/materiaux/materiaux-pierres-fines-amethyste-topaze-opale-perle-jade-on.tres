@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ol4tf"]
+
+[resource]
+script = ExtResource("1_ol4tf")
+identifiant = &"materiaux-pierres-fines-amethyste-topaze-opale-perle-jade-on"
+categorie = &"materiaux"
+nom = "Pierres fines (améthyste, topaze, opale, perle, jade, onyx, ambre, grenat, jaspe, quartz)"
+sous_categorie = "Gemme"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Monnaie d'échange, bijoux, sertissage",
+"Famille": "Gemme",
+"Statut": "[SRD]"
+}
+fiche = {
+"description": "Gemmes de 10 à 500 or : monnaie d'échange, bijoux, sertissage. Perle de 100 or pour Identification.",
+"effets": [],
+"famille": "gemme",
+"id": "pierres_fines",
+"licence": "srd",
+"modif_armure_pct": 0,
+"modif_degats_pct": 0,
+"modif_durabilite_pct": 0,
+"multiplicateur_poids": 1,
+"multiplicateur_prix": 10,
+"nom": "Pierres fines (améthyste, topaze, opale, perle, jade, onyx, ambre, grenat, jaspe, quartz)",
+"recolte": {
+"batiment": "mine, puis joaillier",
+"environnements": "montagnes, côtes (perle)"
+},
+"version": "v1"
+}

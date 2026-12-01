@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sxmhb"]
+
+[resource]
+script = ExtResource("1_sxmhb")
+identifiant = &"classes-magicien"
+categorie = &"classes"
+nom = "Magicien"
+sous_categorie = "Classes de base"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Autres sous-classes (hors SRD)": "Abjurateur, Devin, Illusionniste, Invocateur, Enchanteur, Nécromancien, Transmutateur, Chanteur de lame, Magie de guerre, Scribe, Chronurgie [WotC], Graviturgie [WotC]",
+"Rôle en combat": "Magie savante, sorts variés",
+"Sous-classe [SRD]": "Évocateur"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"critique": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"description": "Érudit de la magie, qui apprend ses sorts dans un grimoire. Restauration arcanique : récupère des emplacements au repos court. Sorts : lanceur complet à l'Intelligence, le plus grand choix de sorts.",
+"id": "magicien",
+"incantation": {
+"carac": "intelligence",
+"sorts": "grimoire",
+"type": "complete"
+},
+"licence": "srd",
+"maitrises": "dague, fléchette, fronde, bâton, arbalète légère",
+"nom": "Magicien",
+"progression": [{
+"capacites": "Incantation, Restauration arcanique, grimoire de 6 sorts",
+"niveau": 1
+}, {
+"capacites": "École d'évocation : Évocateur savant, Sculpter les sorts",
+"niveau": 2
+}, {
+"capacites": "—",
+"niveau": 3
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 4
+}, {
+"capacites": "—",
+"niveau": 5
+}, {
+"capacites": "Tour de magie puissant (Évocation)",
+"niveau": 6
+}, {
+"capacites": "—",
+"niveau": 7
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 8
+}, {
+"capacites": "—",
+"niveau": 9
+}, {
+"capacites": "Évocation renforcée (Évocation)",
+"niveau": 10
+}, {
+"capacites": "—",
+"niveau": 11
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 12
+}, {
+"capacites": "—",
+"niveau": 13
+}, {
+"capacites": "Surcharge (Évocation)",
+"niveau": 14
+}, {
+"capacites": "—",
+"niveau": 15
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 16
+}, {
+"capacites": "—",
+"niveau": 17
+}, {
+"capacites": "Maîtrise des sorts",
+"niveau": 18
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 19
+}, {
+"capacites": "Sorts de prédilection",
+"niveau": 20
+}],
+"pv_depart": 6,
+"pv_par_niveau": 4,
+"ressource": {
+"max": "",
+"nom": "",
+"recharge": ""
+},
+"role_combat": "magie savante, sorts variés",
+"sauvegardes": "intelligence, sagesse",
+"sous_classe": "École d'évocation (niveau 2)",
+"stat_principale": "intelligence",
+"type": "complete",
+"version": "v1"
+}

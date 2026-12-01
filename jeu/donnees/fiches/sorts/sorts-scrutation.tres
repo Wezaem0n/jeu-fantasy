@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_huq7c"]
+
+[resource]
+script = ExtResource("1_huq7c")
+identifiant = &"sorts-scrutation"
+categorie = &"sorts"
+nom = "Scrutation"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Divination"
+}
+fiche = {
+"cible": "soi",
+"classes": "barde, clerc, druide, magicien, occultiste",
+"concentration": true,
+"cout_energie": 7,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Observe une créature à distance. Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "divination",
+"etat_inflige": "",
+"id": "scrutation",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Scrutation",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

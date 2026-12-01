@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_a10ny"]
+
+[resource]
+script = ExtResource("1_a10ny")
+identifiant = &"villages-terrier-kobold"
+categorie = &"villages"
+nom = "Terrier kobold"
+sous_categorie = "Une seule espèce"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Hostile",
+"Biomes": "montagnes, souterrains, collines",
+"Bâtiments": "Antre de monstre, grotte, nid",
+"Ce qu'il apporte": "Ennemi : pièges, minerai. Mène au repaire du dragon.",
+"Ce qu'il est": "Des galeries pleines de pièges, au service d'un dragon qu'ils vénèrent.",
+"Espèces": "Kobold",
+"Faction": "Culte du Ver",
+"Habitants au départ": "30 à 150"
+}
+fiche = {
+"agressivite": 5,
+"apport": "Ennemi : pièges, minerai. Mène au repaire du dragon.",
+"attitude_depart": "hostile",
+"batiments": "Antre de monstre, grotte, nid",
+"biomes": "montagnes, souterrains, collines",
+"commerce": false,
+"croissance": 8,
+"defense": 3,
+"description": "Des galeries pleines de pièges, au service d'un dragon qu'ils vénèrent.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Kobold",
+"part_pct": 100
+}],
+"evenements": "Réveil d'un dragon",
+"expansion": 4,
+"faction": "culte_du_ver",
+"id": "terrier_kobold",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Terrier kobold",
+"par_carte_max": 4,
+"placement": "près d'un repaire de dragon si possible",
+"population_max": 150,
+"population_min": 30,
+"recrutement": false,
+"richesse": 120,
+"soldats": 25,
+"type": "repaire",
+"version": "v1"
+}

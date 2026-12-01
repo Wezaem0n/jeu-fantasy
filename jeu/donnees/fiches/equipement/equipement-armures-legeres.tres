@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_e63g0"]
+
+[resource]
+script = ExtResource("1_e63g0")
+identifiant = &"equipement-armures-legeres"
+categorie = &"equipement"
+nom = "Armures légères"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Éléments": "Matelassée, Cuir, Cuir clouté"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 11,
+"categorie": "armure",
+"charges": 0,
+"competence": "",
+"description": "Armures légères D&D : CA de base + modificateur de Dex complet. Matelassée CA 11 (désavantage en Discrétion, 5 or, 4 kg), Cuir CA 11 (10 or, 4,5 kg), Cuir clouté CA 12 (45 or, 6,5 kg). La fiche décrit l'armure de cuir.",
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "torse",
+"enchantement": 0,
+"id": "armure_cuir",
+"licence": "srd",
+"materiau": "cuir_fourrure_peau",
+"nom": "Armure de cuir",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 4.5,
+"prerequis": "maîtrise des armures légères",
+"prix": 10,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "legere",
+"version": "v1"
+}

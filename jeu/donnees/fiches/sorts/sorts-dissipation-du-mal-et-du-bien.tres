@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_u1sgf"]
+
+[resource]
+script = ExtResource("1_u1sgf")
+identifiant = &"sorts-dissipation-du-mal-et-du-bien"
+categorie = &"sorts"
+nom = "Dissipation du mal et du bien"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Abjuration"
+}
+fiche = {
+"cible": "soi",
+"classes": "clerc, paladin",
+"concentration": true,
+"cout_energie": 7,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Bannit fiélons et autres. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "abjuration",
+"etat_inflige": "",
+"id": "dissipation_du_mal_et_du_bien",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Dissipation du mal et du bien",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

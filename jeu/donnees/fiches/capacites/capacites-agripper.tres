@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_d2iiw"]
+
+[resource]
+script = ExtResource("1_d2iiw")
+identifiant = &"capacites-agripper"
+categorie = &"capacites"
+nom = "Agripper"
+sous_categorie = "Actions communes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Toutes"
+}
+fiche = {
+"classe": "commune",
+"description": "Action commune D&D 2024, ecrite en briques (fil [02]).",
+"effets": [{
+"brique": "etat",
+"etat": "etats-agrippe",
+"filtre": ["cible_taille_max_plus_1"],
+"quand": "si_echec",
+"sauvegarde": {
+"dd": "8+maitrise+force",
+"stat": "force_ou_dexterite"
+}
+}],
+"id": "agripper",
+"nom": "Agripper",
+"recharge": "illimitee",
+"statut": "Propose",
+"type": "attaque",
+"utilisations": 0
+}

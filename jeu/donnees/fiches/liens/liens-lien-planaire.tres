@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_n3pg3"]
+
+[resource]
+script = ExtResource("1_n3pg3")
+identifiant = &"liens-lien-planaire"
+categorie = &"liens"
+nom = "Lien planaire"
+sous_categorie = "Liens avec les monstres"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Sort : force un céleste, un élémentaire, une fée ou un fiélon à servir 24 heures.",
+"Inspiré de (D&D)": "Sort Lien planaire (SRD, niveau 5)"
+}

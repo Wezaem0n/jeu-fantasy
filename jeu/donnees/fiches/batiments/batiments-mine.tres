@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_g0ai2"]
+
+[resource]
+script = ExtResource("1_g0ai2")
+identifiant = &"batiments-mine"
+categorie = &"batiments"
+nom = "Mine"
+sous_categorie = "Niveau 3 · Village"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Production",
+"Durée de construction": "20 jours (÷ 7 en 1 contre 1)",
+"Effet": "1 fer (ou argent, or, gemmes selon le filon) par travailleur, 10 travailleurs.",
+"Entretien par jour": "1 po",
+"Il faut": "Case avec un filon",
+"Niveau de ville": "Niveau 3 · Village",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "300 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

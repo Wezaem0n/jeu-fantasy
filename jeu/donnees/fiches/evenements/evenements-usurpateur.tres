@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_t4h3e"]
+
+[resource]
+script = ExtResource("1_t4h3e")
+identifiant = &"evenements-usurpateur"
+categorie = &"evenements"
+nom = "Usurpateur"
+sous_categorie = "Diplomatie et pouvoir"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "La ville devient plus agressive (+3) et moins diplomate (−3).",
+"Ce qu'il est": "Un capitaine ambitieux renverse le chef d'une ville et prend le pouvoir par la force.",
+"Inspiré de": "Concept courant",
+"Où": "tous les biomes habités",
+"Quand": "À partir du mois 6",
+"Qui": "toutes",
+"Rareté": "Rare (25 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "tous les biomes habités",
+"chance_pct": 25,
+"comment_eviter": "Révéler le complot au chef.",
+"condition": "Une ville vient de perdre une guerre ou son chef est mort sans héritier clair.",
+"declencheur": "condition",
+"description": "Un capitaine ambitieux renverse le chef d'une ville et prend le pouvoir par la force.",
+"duree_mois": 0,
+"effets_carte": "La ville devient plus agressive (+3) et moins diplomate (−3).",
+"equite_1v1": "neutre",
+"especes": "",
+"evitable": true,
+"facteurs": "Gardes loyaux contre conjurés.",
+"factions": "toutes",
+"factions_changees": "Agressivité et diplomatie de la ville changées",
+"famille": "politique",
+"id": "usurpateur",
+"inspire_de": "Concept courant",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 2,
+"modif_population_pct": 0,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 6,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Usurpateur",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Rétablir l'héritier légitime",
+"rarete": "rare",
+"rayon": 0,
+"recurrent": false,
+"resolution": "quete",
+"structure_creee": "",
+"version": "v1"
+}

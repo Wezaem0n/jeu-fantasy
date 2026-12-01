@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_rtc4t"]
+
+[resource]
+script = ExtResource("1_rtc4t")
+identifiant = &"sorts-bourrasque"
+categorie = &"sorts"
+nom = "Bourrasque"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Évocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide, ensorceleur, magicien",
+"concentration": true,
+"cout_energie": 3,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Ligne de vent qui repousse de 3 cases. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "bourrasque",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Bourrasque",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "force",
+"version": "v1",
+"zone": 12
+}

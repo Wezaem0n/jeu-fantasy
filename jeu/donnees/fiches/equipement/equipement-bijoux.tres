@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wcrx2"]
+
+[resource]
+script = ExtResource("1_wcrx2")
+identifiant = &"equipement-bijoux"
+categorie = &"equipement"
+nom = "Bijoux"
+sous_categorie = "Équipement"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Statut": "[Générique]",
+"Éléments": "Anneaux, Amulettes, Colliers, Broches, Diadèmes, Boucles d'oreille"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "bijou",
+"charges": 0,
+"competence": "",
+"description": "Bijoux : Anneaux, Amulettes, Colliers, Broches, Diadèmes, Boucles d'oreille. D&D les traite comme objets d'art (25 or à 7 500 or selon la qualité). Sans magie, aucun effet en combat. Provisoire : D&D ne chiffre pas cette valeur.",
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "anneau",
+"enchantement": 0,
+"id": "bijoux",
+"licence": "generique",
+"materiau": "",
+"nom": "Anneau",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 0,
+"prerequis": "",
+"prix": 25,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

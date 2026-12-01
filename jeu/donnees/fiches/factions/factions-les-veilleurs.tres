@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_obtvk"]
+
+[resource]
+script = ExtResource("1_obtvk")
+identifiant = &"factions-les-veilleurs"
+categorie = &"factions"
+nom = "Les Veilleurs"
+sous_categorie = "Ordres et temples"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Réseau secret d'espions bienveillants qui protègent les faibles des tyrans.",
+"Inspiré de (D&D)": "Ménestrels (Harpers, nom WotC)",
+"Membres": "Toutes espèces, bardes, roublards"
+}

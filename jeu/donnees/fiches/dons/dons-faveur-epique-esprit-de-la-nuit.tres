@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_dqlxx"]
+
+[resource]
+script = ExtResource("1_dqlxx")
+identifiant = &"dons-faveur-epique-esprit-de-la-nuit"
+categorie = &"dons"
+nom = "Faveur épique : esprit de la nuit"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Invisible dans l'ombre",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"degats": 0,
+"deplacement": 0,
+"dexterite": 1,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"pv_par_niveau": 0,
+"sagesse": 0
+},
+"categorie": "faveur_epique",
+"competences": 0,
+"description": "Invisible dans l'obscurité, résistance à tout sauf psychique et radiant dans l'ombre. Valeurs D&D 2024 (SRD 5.2).",
+"effet": "Invisible dans l'obscurité, résistance à tout sauf psychique et radiant dans l'ombre.",
+"id": "faveur_epique_esprit_de_la_nuit",
+"licence": "srd",
+"niveau_min": 19,
+"nom": "Faveur épique : esprit de la nuit",
+"prerequis": "Niveau 19",
+"version": "v1"
+}

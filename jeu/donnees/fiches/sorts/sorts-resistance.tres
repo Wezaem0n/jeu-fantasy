@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_hr41q"]
+
+[resource]
+script = ExtResource("1_hr41q")
+identifiant = &"sorts-resistance"
+categorie = &"sorts"
+nom = "Résistance"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Abjuration"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "clerc, druide",
+"concentration": true,
+"cout_energie": 0,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Réduit de 1d4 les dégâts d'un type choisi. Tour de magie : gratuit, à volonté.",
+"duree": 10,
+"ecole": "abjuration",
+"etat_inflige": "",
+"id": "resistance",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Résistance",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

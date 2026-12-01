@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_62iwi"]
+
+[resource]
+script = ExtResource("1_62iwi")
+identifiant = &"factions-les-enfers"
+categorie = &"factions"
+nom = "Les Enfers"
+sous_categorie = "Puissances monstrueuses et planaires"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Diables ordonnés qui achètent les âmes par contrat.",
+"Inspiré de (D&D)": "Neuf Enfers de D&D (Baator, nom WotC)",
+"Membres": "Diables, diablotins, tieffelins"
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_c1knd"]
+
+[resource]
+script = ExtResource("1_c1knd")
+identifiant = &"sorts-lumieres-dansantes"
+categorie = &"sorts"
+nom = "Lumières dansantes"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Évocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, ensorceleur, magicien",
+"concentration": true,
+"cout_energie": 0,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Jusqu'à quatre lumières flottantes que l'on déplace. Tour de magie : gratuit, à volonté.",
+"duree": 10,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "lumieres_dansantes",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Lumières dansantes",
+"par_niveau_sup": 0,
+"portee": 24,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

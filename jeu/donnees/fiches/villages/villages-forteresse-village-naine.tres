@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_e6alc"]
+
+[resource]
+script = ExtResource("1_e6alc")
+identifiant = &"villages-forteresse-village-naine"
+categorie = &"villages"
+nom = "Forteresse-village naine"
+sous_categorie = "Une seule espèce"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Indifférent",
+"Biomes": "montagnes, collines",
+"Bâtiments": "Ferme, moulin, scierie, mine, carrière ; Forge, arsenal ; Muraille, tour de guet, porte fortifiée",
+"Ce qu'il apporte": "Armes et armures de qualité, fer et pierre, guerriers nains.",
+"Ce qu'il est": "Un village taillé dans la montagne, derrière une porte de pierre, au-dessus d'une mine.",
+"Espèces": "Nain",
+"Faction": "Clans nains des montagnes",
+"Habitants au départ": "150 à 600"
+}
+fiche = {
+"agressivite": 3,
+"apport": "Armes et armures de qualité, fer et pierre, guerriers nains.",
+"attitude_depart": "indifferent",
+"batiments": "Ferme, moulin, scierie, mine, carrière ; Forge, arsenal ; Muraille, tour de guet, porte fortifiée",
+"biomes": "montagnes, collines",
+"commerce": true,
+"croissance": 3,
+"defense": 6,
+"description": "Un village taillé dans la montagne, derrière une porte de pierre, au-dessus d'une mine.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Nain",
+"part_pct": 100
+}],
+"evenements": "Guerre entre deux villes (contre orcs ou gobelins), Séisme, Ruée vers l'or",
+"expansion": 3,
+"faction": "clans_nains",
+"id": "forteresse_naine",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Forteresse-village naine",
+"par_carte_max": 3,
+"placement": "flanc de montagne, près d'un filon",
+"population_max": 600,
+"population_min": 150,
+"recrutement": true,
+"richesse": 800,
+"soldats": 60,
+"type": "forteresse",
+"version": "v1"
+}

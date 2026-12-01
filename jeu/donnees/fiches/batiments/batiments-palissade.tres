@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sdi5p"]
+
+[resource]
+script = ExtResource("1_sdi5p")
+identifiant = &"batiments-palissade"
+categorie = &"batiments"
+nom = "Palissade"
+sous_categorie = "Niveau 1 · Campement"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Défense",
+"Durée de construction": "10 jours (÷ 7 en 1 contre 1)",
+"Effet": "Défense légère, peut brûler.",
+"Entretien par jour": "0",
+"Il faut": "—",
+"Niveau de ville": "Niveau 1 · Campement",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "100 po par case",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

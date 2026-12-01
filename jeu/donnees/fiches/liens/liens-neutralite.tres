@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_03oks"]
+
+[resource]
+script = ExtResource("1_03oks")
+identifiant = &"liens-neutralite"
+categorie = &"liens"
+nom = "Neutralité"
+sous_categorie = "Relations entre factions"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Aucun lien particulier entre les deux factions.",
+"Inspiré de (D&D)": "Diplomatie façon Civilization"
+}
+fiche = {
+"avantage": "",
+"cibles": "faction",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Aucun lien particulier entre les deux factions.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "",
+"entretien_or": 0,
+"famille": "relation_faction",
+"id": "neutralite",
+"inspire_de": "Diplomatie façon Civilization",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"niveau_min": 1,
+"nom": "Neutralité",
+"nombre_max": 1,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

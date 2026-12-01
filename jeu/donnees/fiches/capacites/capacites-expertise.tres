@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xo3fd"]
+
+[resource]
+script = ExtResource("1_xo3fd")
+identifiant = &"capacites-expertise"
+categorie = &"capacites"
+nom = "Expertise"
+sous_categorie = "Barde"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Barde, Roublard"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "barde, roublard",
+"cout_energie": 0,
+"description": "Double le bonus de maîtrise sur 2 compétences (roublard niveau 1, barde niveau 2).",
+"duree": 0,
+"effet": "Double le bonus de maîtrise sur 2 compétences (roublard niveau 1, barde niveau 2).",
+"id": "expertise",
+"licence": "srd",
+"niveau_obtention": 1,
+"nom": "Expertise",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

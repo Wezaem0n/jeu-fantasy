@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ngkq4"]
+
+[resource]
+script = ExtResource("1_ngkq4")
+identifiant = &"sorts-tempete-de-neige"
+categorie = &"sorts"
+nom = "Tempête de neige"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide, ensorceleur, magicien, rôdeur",
+"concentration": true,
+"cout_energie": 5,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Neige fondue et verglas. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "invocation",
+"etat_inflige": "etats-a-terre",
+"id": "tempete_de_neige",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Tempête de neige",
+"par_niveau_sup": 0,
+"portee": 30,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 8
+}

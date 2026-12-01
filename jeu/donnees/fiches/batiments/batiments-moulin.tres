@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_7b5aq"]
+
+[resource]
+script = ExtResource("1_7b5aq")
+identifiant = &"batiments-moulin"
+categorie = &"batiments"
+nom = "Moulin"
+sous_categorie = "Niveau 3 · Village"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Nourriture",
+"Durée de construction": "20 jours (÷ 7 en 1 contre 1)",
+"Effet": "+20 % de nourriture pour les fermes voisines.",
+"Entretien par jour": "1 po",
+"Il faut": "Une ferme",
+"Niveau de ville": "Niveau 3 · Village",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "300 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

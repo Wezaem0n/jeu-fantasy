@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sg5rj"]
+
+[resource]
+script = ExtResource("1_sg5rj")
+identifiant = &"armes-epee-a-deux-mains"
+categorie = &"armes"
+nom = "Épée à deux mains"
+sous_categorie = "De guerre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre",
+"Dégâts": "Tranchant",
+"Portée": "Corps à corps"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 12,
+"degats_type": "tranchant",
+"description": "Grande lame lourde (2d6). Maîtrise D&D 5.2 : Écorchure (dégâts = modificateur même en cas d'échec).",
+"famille": "epee",
+"id": "epee_a_deux_mains",
+"licence": "srd",
+"mains": "deux",
+"maitrise_arme": "entaille",
+"materiau": "acier",
+"nom": "Épée à deux mains",
+"poids": 3,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 50,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

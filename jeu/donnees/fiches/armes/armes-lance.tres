@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_5qgq0"]
+
+[resource]
+script = ExtResource("1_5qgq0")
+identifiant = &"armes-lance"
+categorie = &"armes"
+nom = "Lance"
+sous_categorie = "Simple"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "Simple",
+"Dégâts": "Perforant",
+"Portée": "Corps à corps ou lancer"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "simple",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 8
+},
+"degats_max": 6,
+"degats_type": "perforant",
+"description": "Hampe et pointe de fer, lançable (4 cases, 12 au maximum). Maîtrise D&D 5.2 : Sape (désavantage à sa prochaine attaque).",
+"famille": "lance",
+"id": "lance",
+"licence": "srd",
+"mains": "polyvalente",
+"maitrise_arme": "affaiblissement",
+"materiau": "acier",
+"nom": "Lance",
+"poids": 1.5,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 4,
+"prerequis": {
+"force_min": 0
+},
+"prix": 1,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

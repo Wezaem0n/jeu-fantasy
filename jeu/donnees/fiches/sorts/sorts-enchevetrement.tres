@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_r5kh5"]
+
+[resource]
+script = ExtResource("1_r5kh5")
+identifiant = &"sorts-enchevetrement"
+categorie = &"sorts"
+nom = "Enchevêtrement"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide",
+"concentration": true,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Plantes qui entravent. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "invocation",
+"etat_inflige": "etats-entrave",
+"id": "enchevetrement",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Enchevêtrement",
+"par_niveau_sup": 0,
+"portee": 18,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "force",
+"version": "v1",
+"zone": 2
+}

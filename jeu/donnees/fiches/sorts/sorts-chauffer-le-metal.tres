@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1lv31"]
+
+[resource]
+script = ExtResource("1_1lv31")
+identifiant = &"sorts-chauffer-le-metal"
+categorie = &"sorts"
+nom = "Chauffer le métal"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, druide",
+"concentration": true,
+"cout_energie": 3,
+"degats_type": "feu",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 2
+},
+"description": "Rend un objet de métal brûlant. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "chauffer_le_metal",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Chauffer le métal",
+"par_niveau_sup": 1,
+"portee": 12,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

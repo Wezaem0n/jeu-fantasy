@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_h015s"]
+
+[resource]
+script = ExtResource("1_h015s")
+identifiant = &"batiments-carriere"
+categorie = &"batiments"
+nom = "Carrière"
+sous_categorie = "Niveau 2 · Hameau"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Production",
+"Durée de construction": "15 jours (÷ 7 en 1 contre 1)",
+"Effet": "2 pierres par travailleur, 10 travailleurs.",
+"Entretien par jour": "5 pa",
+"Il faut": "Case de colline ou de montagne",
+"Niveau de ville": "Niveau 2 · Hameau",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "150 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

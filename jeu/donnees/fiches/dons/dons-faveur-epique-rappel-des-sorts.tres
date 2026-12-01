@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ri5g3"]
+
+[resource]
+script = ExtResource("1_ri5g3")
+identifiant = &"dons-faveur-epique-rappel-des-sorts"
+categorie = &"dons"
+nom = "Faveur épique : rappel des sorts"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Lance un sort sans le dépenser",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"degats": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 1,
+"pv_par_niveau": 0,
+"sagesse": 0
+},
+"categorie": "faveur_epique",
+"competences": 0,
+"description": "Lance un sort de niveau 1 à 4 sans emplacement, une fois par repos long. Valeurs D&D 2024 (SRD 5.2).",
+"effet": "Lance un sort de niveau 1 à 4 sans emplacement, une fois par repos long.",
+"id": "faveur_epique_rappel_des_sorts",
+"licence": "srd",
+"niveau_min": 19,
+"nom": "Faveur épique : rappel des sorts",
+"prerequis": "Niveau 19, sorts",
+"version": "v1"
+}

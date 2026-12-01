@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_eas1q"]
+
+[resource]
+script = ExtResource("1_eas1q")
+identifiant = &"etats-entrave"
+categorie = &"etats"
+nom = "Entravé"
+sous_categorie = "État"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Vitesse nulle, plus facile à toucher",
+"Famille": "État",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "desavantage",
+"attaques_subies": "avantage",
+"degats_par_tour": 0,
+"description": "Vitesse 0, désavantage aux sauvegardes de Dex. DD provisoire.",
+"duree": 10,
+"famille": "etat",
+"fin": "jet_de_sauvegarde",
+"id": "entrave",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": -100,
+"nom": "Entravé",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 12,
+"sauvegarde_stat": "force",
+"version": "v1"
+}

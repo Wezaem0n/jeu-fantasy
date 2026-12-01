@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ra6h5"]
+
+[resource]
+script = ExtResource("1_ra6h5")
+identifiant = &"histoires-la-malediction-de-la-lune"
+categorie = &"histoires"
+nom = "La malédiction de la lune"
+sous_categorie = "Monstres et invasions"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "À {VILLAGE}, {SUSPECT} cache un secret. À chaque pleine lune, un habitant disparaît.",
+"Fins": "Le loup est démasqué ; La meute",
+"Rareté": "Peu commun (50 % des parties)",
+"Rôles": "VILLAGE (village), SUSPECT (pnj : villageois), LOUP (monstre : loup-garou)",
+"Étapes": "mois 0 : Lune de sang ; mois 1 : Lycanthropie ; mois 4 : Village maudit"
+}
+fiche = {
+"chance_pct": 50,
+"description": "À {VILLAGE}, {SUSPECT} cache un secret. À chaque pleine lune, un habitant disparaît.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "lune_de_sang",
+"si_joueur": "—",
+"texte": "La lune devient rouge au-dessus de {VILLAGE}."
+}, {
+"delai_mois": 1,
+"evenement": "lycanthropie",
+"si_joueur": "Enquêter : qui est le loup-garou ?",
+"texte": "Un habitant de {VILLAGE} disparaît. On parle d'un {LOUP}."
+}, {
+"delai_mois": 4,
+"evenement": "village_maudit",
+"si_joueur": "Démasquer {SUSPECT}.",
+"texte": "Les habitants se méfient les uns des autres."
+}],
+"fins": [{
+"condition": "Le joueur trouve {SUSPECT}",
+"consequence": "{VILLAGE} est sauvé. On peut soigner ou tuer {SUSPECT}.",
+"fin": "Le loup est démasqué"
+}, {
+"condition": "Personne ne l'arrête",
+"consequence": "{VILLAGE} devient un repaire de lycanthropes.",
+"fin": "La meute"
+}],
+"id": "la_malediction_de_la_lune",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "La malédiction de la lune",
+"rarete": "peu_commun",
+"roles": [{
+"filtre": "",
+"role": "VILLAGE",
+"type": "village"
+}, {
+"filtre": "villageois",
+"role": "SUSPECT",
+"type": "pnj"
+}, {
+"filtre": "loup-garou",
+"role": "LOUP",
+"type": "monstre"
+}],
+"seed_essai": 1,
+"theme": "mystere",
+"version": "v1"
+}

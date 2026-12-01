@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wgg7x"]
+
+[resource]
+script = ExtResource("1_wgg7x")
+identifiant = &"sorts-flamme-sacree"
+categorie = &"sorts"
+nom = "Flamme sacrée"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Évocation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "clerc",
+"concentration": false,
+"cout_energie": 0,
+"degats_type": "radiant",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 1
+},
+"description": "Flamme divine qui ignore le couvert. Les dés augmentent aux niveaux 5, 11 et 17 du lanceur. Tour de magie : gratuit, à volonté.",
+"duree": 0,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "flamme_sacree",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Flamme sacrée",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 0
+}

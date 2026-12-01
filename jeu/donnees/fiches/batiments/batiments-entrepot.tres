@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_7xbyt"]
+
+[resource]
+script = ExtResource("1_7xbyt")
+identifiant = &"batiments-entrepot"
+categorie = &"batiments"
+nom = "Entrepôt"
+sous_categorie = "Niveau 2 · Hameau"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Stockage",
+"Durée de construction": "10 jours (÷ 7 en 1 contre 1)",
+"Effet": "Stocke 500 de plus de chaque ressource.",
+"Entretien par jour": "1 pa",
+"Il faut": "—",
+"Niveau de ville": "Niveau 2 · Hameau",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "200 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

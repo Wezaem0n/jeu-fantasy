@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_t4p8c"]
+
+[resource]
+script = ExtResource("1_t4p8c")
+identifiant = &"histoires-la-bete-de-la-region"
+categorie = &"histoires"
+nom = "La bête de la région"
+sous_categorie = "Monstres et invasions"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "Une bête, {BETE}, prolifère autour de {VILLAGE}. On offre une prime, mais à trop chasser, l'espèce disparaît.",
+"Fins": "Équilibre ; Disparition",
+"Rareté": "Commun (80 % des parties)",
+"Rôles": "BETE (monstre : betes), VILLAGE (village)",
+"Étapes": "mois 0 : Pullulement ; mois 1 : Prime sur un monstre ; mois 4 : Extinction locale"
+}
+fiche = {
+"chance_pct": 80,
+"description": "Une bête, {BETE}, prolifère autour de {VILLAGE}. On offre une prime, mais à trop chasser, l'espèce disparaît.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "pullulement",
+"si_joueur": "Chasser.",
+"texte": "Les {BETE} sont partout autour de {VILLAGE}."
+}, {
+"delai_mois": 1,
+"evenement": "prime_monstre",
+"si_joueur": "Gagner la prime.",
+"texte": "{VILLAGE} paie par tête de {BETE}."
+}, {
+"delai_mois": 4,
+"evenement": "extinction_locale",
+"si_joueur": "Épargner les deux derniers.",
+"texte": "Il ne reste presque plus de {BETE}."
+}],
+"fins": [{
+"condition": "Il en reste au moins 2",
+"consequence": "Les {BETE} se reproduisent à nouveau, lentement.",
+"fin": "Équilibre"
+}, {
+"condition": "Il en reste 0 ou 1",
+"consequence": "Plus de {BETE} dans la zone. Leurs proies se multiplient.",
+"fin": "Disparition"
+}],
+"id": "la_bete_de_la_region",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "La bête de la région",
+"rarete": "commun",
+"roles": [{
+"filtre": "betes",
+"role": "BETE",
+"type": "monstre"
+}, {
+"filtre": "",
+"role": "VILLAGE",
+"type": "village"
+}],
+"seed_essai": 1,
+"theme": "monstres",
+"version": "v1"
+}

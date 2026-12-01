@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xjem8"]
+
+[resource]
+script = ExtResource("1_xjem8")
+identifiant = &"liens-charme"
+categorie = &"liens"
+nom = "Charme"
+sous_categorie = "Liens avec les monstres"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Sort : la cible te considère comme un ami, sans t'obéir.",
+"Inspiré de (D&D)": "Sorts Charme-personne et Charme de monstre (SRD)"
+}
+fiche = {
+"avantage": "avantage",
+"cibles": "toutes",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "conseil",
+"cout_or": 0,
+"description": "Sort : la cible te considère comme un ami, sans t'obéir.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 1,
+"duree_unite": "heures",
+"effet": "La cible résiste avec la Sagesse. Le charme casse si tu l'attaques. À la fin, elle sait qu'elle a été charmée et devient hostile.",
+"entretien_or": 0,
+"famille": "lien_monstre",
+"id": "charme",
+"inspire_de": "Sorts Charme-personne et Charme de monstre (SRD)",
+"int_max_cible": 0,
+"licence": "srd",
+"loyaute_initiale": 60,
+"methode": "sort",
+"modif_prix_pct": 0,
+"niveau_min": 1,
+"nom": "Charme",
+"nombre_max": 1,
+"rupture": "fin_de_duree",
+"seuil_trahison": 0,
+"sort_requis": "sorts-charme-personne, sorts-charme-de-monstre",
+"stat_utilisee": "sagesse",
+"version": "v1"
+}

@@ -1,0 +1,110 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ubr4e"]
+
+[resource]
+script = ExtResource("1_ubr4e")
+identifiant = &"monstres-dragon-de-cuivre"
+categorie = &"monstres"
+nom = "Dragon de cuivre"
+sous_categorie = "Dragons"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 26,
+"min": 8,
+"nom": "Morsure",
+"portee": 2,
+"type_degats": "perforant"
+}, {
+"max": 18,
+"min": 8,
+"nom": "Griffe",
+"portee": 1,
+"type_degats": "tranchant"
+}, {
+"max": 22,
+"min": 8,
+"nom": "Queue",
+"portee": 3,
+"type_degats": "contondant"
+}, {
+"max": 96,
+"min": 12,
+"nom": "Souffle",
+"portee": 12,
+"type_degats": "acide"
+}],
+"caracteristiques": {
+"charisme": 17,
+"constitution": 21,
+"dexterite": 12,
+"force": 23,
+"intelligence": 18,
+"sagesse": 15
+},
+"comportement": "passif",
+"description": "Valeurs du dragon de cuivre adulte (souffle en ligne). Second souffle : ralentissement. Grimpe partout, créature légendaire. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "14",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "dragon_de_cuivre",
+"licence": "srd",
+"lien": {
+"difficulte": 19,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 8,
+"nage": 0,
+"vol": 16
+},
+"nom": "Dragon de cuivre",
+"rang": "rare",
+"resistances": {
+"acide": 100,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 20
+},
+"stats_combat": {
+"bonus_attaque": 11,
+"ca": 18,
+"des_de_vie": "16d12+80",
+"energie_max": 0,
+"initiative": 1,
+"pv_max": 184
+},
+"taille": 3,
+"tirage": "plus_moins_2",
+"type_creature": "dragon",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 11500
+}

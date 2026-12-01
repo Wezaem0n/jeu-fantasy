@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_a6jtr"]
+
+[resource]
+script = ExtResource("1_a6jtr")
+identifiant = &"sorts-main-arcanique"
+categorie = &"sorts"
+nom = "Main arcanique"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Évocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "magicien",
+"concentration": true,
+"cout_energie": 7,
+"degats_type": "force",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 5
+},
+"description": "Grande main de force. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "main_arcanique",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Main arcanique",
+"par_niveau_sup": 2,
+"portee": 24,
+"resolution": "attaque",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

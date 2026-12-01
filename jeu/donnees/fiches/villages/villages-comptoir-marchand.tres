@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1kx6w"]
+
+[resource]
+script = ExtResource("1_1kx6w")
+identifiant = &"villages-comptoir-marchand"
+categorie = &"villages"
+nom = "Comptoir marchand"
+sous_categorie = "Plusieurs espèces"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Amical",
+"Biomes": "côtes, rivières, plaines",
+"Bâtiments": "Marché, comptoir commercial ; Port, chantier naval ; Guilde (voleurs, marchands, aventuriers)",
+"Ce qu'il apporte": "Achat et revente à bon prix, contrats d'escorte.",
+"Ce qu'il est": "Un poste de commerce fortifié, tenu par la Guilde des marchands.",
+"Espèces": "Humain 50 %, Halfelin 25 %, Nain 25 %",
+"Faction": "Guilde des marchands",
+"Habitants au départ": "60 à 200"
+}
+fiche = {
+"agressivite": 1,
+"apport": "Achat et revente à bon prix, contrats d'escorte.",
+"attitude_depart": "amical",
+"batiments": "Marché, comptoir commercial ; Port, chantier naval ; Guilde (voleurs, marchands, aventuriers)",
+"biomes": "côtes, rivières, plaines",
+"commerce": true,
+"croissance": 4,
+"defense": 2,
+"description": "Un poste de commerce fortifié, tenu par la Guilde des marchands.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Humain",
+"part_pct": 50
+}, {
+"espece": "Halfelin",
+"part_pct": 25
+}, {
+"espece": "Nain",
+"part_pct": 25
+}],
+"evenements": "Route commerciale ouverte, Caravane attaquée, Pénurie",
+"expansion": 3,
+"faction": "guilde_des_marchands",
+"id": "comptoir_marchand",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Comptoir marchand",
+"par_carte_max": 3,
+"placement": "port ou route commerciale",
+"population_max": 200,
+"population_min": 60,
+"recrutement": false,
+"richesse": 2000,
+"soldats": 15,
+"type": "comptoir",
+"version": "v1"
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_3wm3e"]
+
+[resource]
+script = ExtResource("1_3wm3e")
+identifiant = &"sorts-aura-magique"
+categorie = &"sorts"
+nom = "Aura magique"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Illusion"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "magicien",
+"concentration": false,
+"cout_energie": 3,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Cache ou fausse l'aura magique. Durée D&D : 24 heures ou plus (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "illusion",
+"etat_inflige": "",
+"id": "aura_magique",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Aura magique",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

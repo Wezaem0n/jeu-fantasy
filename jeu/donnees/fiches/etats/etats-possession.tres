@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_3u2ne"]
+
+[resource]
+script = ExtResource("1_3u2ne")
+identifiant = &"etats-possession"
+categorie = &"etats"
+nom = "Possession"
+sous_categorie = "Malédiction"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Un esprit contrôle le corps",
+"Famille": "Malédiction",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "impossible",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Un esprit contrôle le corps. DD provisoire.",
+"duree": 0,
+"famille": "malediction",
+"fin": "jet_de_sauvegarde",
+"id": "possession",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Possession",
+"perte_tour_pct": 100,
+"sauvegarde_dd": 15,
+"sauvegarde_stat": "charisme",
+"version": "v1"
+}

@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_btul1"]
+
+[resource]
+script = ExtResource("1_btul1")
+identifiant = &"liens-rancune"
+categorie = &"liens"
+nom = "Rancune"
+sous_categorie = "Liens du groupe (cohésion)"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Affinité de −60 ou moins : refuse de soigner ou d'aider l'autre, −10 % s'ils sont côte à côte.",
+"Inspiré de (D&D)": "Défauts des historiques de D&D"
+}
+fiche = {
+"avantage": "",
+"bonus_reussite_pct": -10,
+"cibles": "heros_principal, personnage_secondaire",
+"classe_requise": "",
+"cohesion_max": -60,
+"cohesion_min": -100,
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Affinité de −60 ou moins : refuse de soigner ou d'aider l'autre, −10 % s'ils sont côte à côte.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Si la loyauté de l'un tombe sous son seuil de trahison, il peut attaquer l'autre ou quitter le groupe.",
+"entretien_or": 0,
+"famille": "lien_groupe",
+"id": "rancune",
+"inspire_de": "Défauts des historiques de D&D",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"modificateurs": [],
+"niveau_min": 1,
+"nom": "Rancune",
+"nombre_max": 0,
+"portee_cases": 1,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

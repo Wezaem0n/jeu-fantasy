@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_vjpyd"]
+
+[resource]
+script = ExtResource("1_vjpyd")
+identifiant = &"factions-culte-demoniaque"
+categorie = &"factions"
+nom = "Culte démoniaque"
+sous_categorie = "Cultes et forces du mal"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Fous qui ouvrent des portails vers les Abysses pour servir les princes démons.",
+"Inspiré de (D&D)": "Cultes des princes démons de D&D",
+"Membres": "Cultistes, démons"
+}

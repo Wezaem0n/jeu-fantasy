@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_k0gkk"]
+
+[resource]
+script = ExtResource("1_k0gkk")
+identifiant = &"structures-mine-abandonnee-forteresse-naine-perdue"
+categorie = &"structures"
+nom = "Mine abandonnée, forteresse naine perdue"
+sous_categorie = "Donjon"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Donjon",
+"Rôle possible dans le jeu": "Matériaux rares, monstres souterrains"
+}
+fiche = {
+"armure": 0,
+"boss": "ombre_des_roches",
+"cases": "case de montagne",
+"cout": {
+"materiaux": "",
+"or": 0
+},
+"defenseurs": 0,
+"description": "Galeries naines oubliées : matériaux rares (mithral, adamantine) et monstres souterrains. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 0,
+"effets_zone": "aucun",
+"entretien": 0,
+"environnements": "montagnes, collines, souterrains",
+"fabricables": "",
+"famille": "donjon",
+"frequence": 3,
+"id": "mine_abandonnee_forteresse_naine_perdue",
+"licence": "generique",
+"niveau_max": 9,
+"niveau_min": 3,
+"niveaux": 1,
+"nom": "Mine abandonnée, forteresse naine perdue",
+"objectif_victoire": false,
+"pieges_detection": 40,
+"points_structure": 0,
+"prerequis": "",
+"production": {
+"mana": 0,
+"nourriture": 0,
+"or": 0,
+"production": 0
+},
+"reapparition": 12,
+"recrutables": "",
+"salles": 10,
+"services": "",
+"taille": 2,
+"version": "v1"
+}

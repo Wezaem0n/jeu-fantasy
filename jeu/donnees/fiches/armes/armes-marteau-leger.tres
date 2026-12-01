@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_5afda"]
+
+[resource]
+script = ExtResource("1_5afda")
+identifiant = &"armes-marteau-leger"
+categorie = &"armes"
+nom = "Marteau léger"
+sous_categorie = "Simple"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "Simple",
+"Dégâts": "Contondant",
+"Portée": "Corps à corps ou lancer"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "simple",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 4,
+"degats_type": "contondant",
+"description": "Petit marteau léger, lançable (4 cases, 12 au maximum). Maîtrise D&D 5.2 : Coup double (attaque de l'arme légère en plus).",
+"famille": "masse",
+"id": "marteau_leger",
+"licence": "srd",
+"mains": "une",
+"maitrise_arme": "coup_bas",
+"materiau": "acier",
+"nom": "Marteau léger",
+"poids": 1,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 4,
+"prerequis": {
+"force_min": 0
+},
+"prix": 2,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

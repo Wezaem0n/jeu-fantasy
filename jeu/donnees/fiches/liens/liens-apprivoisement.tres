@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kd7xb"]
+
+[resource]
+script = ExtResource("1_kd7xb")
+identifiant = &"liens-apprivoisement"
+categorie = &"liens"
+nom = "Apprivoisement"
+sous_categorie = "Liens avec les monstres"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Gagner une bête ou une monstruosité peu intelligente par le dressage et la nourriture.",
+"Inspiré de (D&D)": "D&D n'a pas de règle d'apprivoisement : inspiré du Dressage (Sagesse) et du sort Amitié avec les animaux"
+}
+fiche = {
+"avantage": "",
+"cibles": "bete, monstruosite",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "ordres",
+"cout_or": 0,
+"description": "Gagner une bête ou une monstruosité peu intelligente par le dressage et la nourriture.",
+"difficulte": 10,
+"difficulte_par_fp": 1,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Nourriture selon la taille du monstre : 5 pc par jour pour une bête moyenne (fourrage D&D), plus pour une grande. Hors combat seulement. Désavantage si la bête est blessée ou affamée, avantage si on la nourrit d'abord ou si elle est jeune.",
+"entretien_or": 0.05,
+"famille": "lien_monstre",
+"id": "apprivoisement",
+"inspire_de": "D&D n'a pas de règle d'apprivoisement : inspiré du Dressage (Sagesse) et du sort Amitié avec les animaux",
+"int_max_cible": 3,
+"licence": "generique",
+"loyaute_initiale": 40,
+"methode": "dressage",
+"modif_prix_pct": 0,
+"modificateurs": [{
+"condition": "Rôdeur",
+"source": "classe",
+"valeur": 10
+}, {
+"condition": "Rôdeur maître des bêtes (remplace le +10 du rôdeur)",
+"source": "classe",
+"valeur": 20
+}, {
+"condition": "Druide",
+"source": "classe",
+"valeur": 10
+}, {
+"condition": "Elfe des bois ou firbolg (parlent aux bêtes)",
+"source": "espece",
+"valeur": 5
+}, {
+"condition": "Ami des bêtes",
+"source": "particularite",
+"valeur": 25
+}, {
+"condition": "Cercle druidique, rang Protecteur ou plus",
+"source": "faction",
+"valeur": 10
+}, {
+"condition": "Amitié avec les animaux lancé avant",
+"source": "sort",
+"valeur": 20
+}, {
+"condition": "Communication avec les animaux lancé avant",
+"source": "sort",
+"valeur": 10
+}, {
+"condition": "Nourriture préférée du monstre",
+"source": "objet",
+"valeur": 10
+}, {
+"condition": "Jeune ou nouveau-né",
+"source": "etat_monstre",
+"valeur": 20
+}, {
+"condition": "Blessé (moins de la moitié de ses PV)",
+"source": "etat_monstre",
+"valeur": -20
+}, {
+"condition": "Affamé",
+"source": "etat_monstre",
+"valeur": -10
+}, {
+"condition": "Attaqué par le héros pendant ce combat",
+"source": "etat_monstre",
+"valeur": -30
+}, {
+"condition": "Anomalie (1 %)",
+"source": "etat_monstre",
+"valeur": -20
+}, {
+"condition": "Hors de son biome (perdu)",
+"source": "lieu",
+"valeur": 10
+}, {
+"condition": "Près de son repaire ou de ses petits",
+"source": "lieu",
+"valeur": -15
+}, {
+"condition": "Le héros a déjà lié un monstre de la même espèce",
+"source": "lien_existant",
+"valeur": 10
+}],
+"niveau_min": 1,
+"nom": "Apprivoisement",
+"nombre_max": 1,
+"rupture": "loyaute_zero",
+"seuil_trahison": 10,
+"sort_requis": "",
+"stat_utilisee": "sagesse",
+"version": "v1"
+}

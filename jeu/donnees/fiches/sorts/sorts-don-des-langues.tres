@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_bugvr"]
+
+[resource]
+script = ExtResource("1_bugvr")
+identifiant = &"sorts-don-des-langues"
+categorie = &"sorts"
+nom = "Don des langues"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Divination"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, clerc, ensorceleur, magicien, occultiste",
+"concentration": false,
+"cout_energie": 5,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Comprend et parle toutes les langues. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "divination",
+"etat_inflige": "",
+"id": "don_des_langues",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Don des langues",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

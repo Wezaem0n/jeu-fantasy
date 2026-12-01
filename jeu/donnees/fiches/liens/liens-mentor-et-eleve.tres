@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_6lt0b"]
+
+[resource]
+script = ExtResource("1_6lt0b")
+identifiant = &"liens-mentor-et-eleve"
+categorie = &"liens"
+nom = "Mentor et élève"
+sous_categorie = "Liens du groupe (cohésion)"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Affinité de +40 ou plus et au moins 3 niveaux d'écart : l'élève gagne 10 % d'expérience en plus.",
+"Inspiré de (D&D)": "Entraînement du Guide du maître de D&D"
+}
+fiche = {
+"avantage": "",
+"cibles": "heros_principal, personnage_secondaire",
+"classe_requise": "",
+"cohesion_max": 100,
+"cohesion_min": 40,
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Affinité de +40 ou plus et au moins 3 niveaux d'écart : l'élève gagne 10 % d'expérience en plus.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "L'élève apprend aussi une compétence du mentor deux fois plus vite.",
+"entretien_or": 0,
+"famille": "lien_groupe",
+"id": "mentor_et_eleve",
+"inspire_de": "Entraînement du Guide du maître de D&D",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"modificateurs": [],
+"niveau_min": 1,
+"nom": "Mentor et élève",
+"nombre_max": 1,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1",
+"xp_bonus_pct": 10
+}

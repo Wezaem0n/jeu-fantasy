@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_huhj2"]
+
+[resource]
+script = ExtResource("1_huhj2")
+identifiant = &"particularites-il-de-faucon"
+categorie = &"particularites"
+nom = "Œil de faucon"
+sous_categorie = "Bonus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Vision et portée augmentées",
+"Type": "Bonus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"cible": "toutes",
+"description": "Vision +4 cases, +5 % de chance à distance. Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "Vision +4 cases, +5 % de chance à distance.",
+"id": "il_de_faucon",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 5,
+"modif_degats_pct": 0,
+"modif_deplacement": 0,
+"modif_initiative": 0,
+"modif_pv_pct": 0,
+"nom": "Œil de faucon",
+"origine": "anomalie_benie",
+"poids": 5,
+"type": "bonus",
+"version": "v1"
+}

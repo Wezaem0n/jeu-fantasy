@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4d2oo"]
+
+[resource]
+script = ExtResource("1_4d2oo")
+identifiant = &"evenements-lune-de-sang"
+categorie = &"evenements"
+nom = "Lune de sang"
+sous_categorie = "Magie et mystères"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Pendant 3 tours, les morts-vivants et les lycanthropes ont l'avantage. Les nécromanciens lèvent deux fois plus de morts.",
+"Ce qu'il est": "Pendant une nuit, la lune devient rouge : les morts-vivants et les lycanthropes sont plus forts.",
+"Inspiré de": "Concept courant",
+"Où": "tous",
+"Quand": "À partir du mois 2",
+"Qui": "Tout le monde dans la zone",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "tout_le_monde",
+"biomes": "tous",
+"chance_pct": 50,
+"comment_eviter": "",
+"condition": "—",
+"declencheur": "date_tiree",
+"description": "Pendant une nuit, la lune devient rouge : les morts-vivants et les lycanthropes sont plus forts.",
+"duree_mois": 0,
+"effets_carte": "Pendant 3 tours, les morts-vivants et les lycanthropes ont l'avantage. Les nécromanciens lèvent deux fois plus de morts.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": false,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "magie",
+"id": "lune_de_sang",
+"inspire_de": "Concept courant",
+"intervalle_mois": 12,
+"licence": "generique",
+"lieu": "carte_entiere",
+"max_par_partie": 3,
+"modif_population_pct": 0,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "",
+"monstres_apparus": "morts-vivants en plus autour des sources",
+"nom": "Lune de sang",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "",
+"rarete": "peu_commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

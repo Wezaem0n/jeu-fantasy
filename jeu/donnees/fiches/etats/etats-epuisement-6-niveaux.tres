@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ne3mx"]
+
+[resource]
+script = ExtResource("1_ne3mx")
+identifiant = &"etats-epuisement-6-niveaux"
+categorie = &"etats"
+nom = "Épuisement (6 niveaux)"
+sous_categorie = "État"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Malus croissants jusqu'à la mort",
+"Famille": "État",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Par niveau : −2 aux jets d20 et −1 case de déplacement (D&D 2024). Mort au niveau 6. Un repos long retire un niveau.",
+"duree": 0,
+"famille": "etat",
+"fin": "repos_long",
+"id": "epuisement",
+"licence": "srd",
+"modif_attaque": -2,
+"modif_ca": 0,
+"modif_deplacement_pct": -17,
+"nom": "Épuisement (6 niveaux)",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "",
+"version": "v1"
+}

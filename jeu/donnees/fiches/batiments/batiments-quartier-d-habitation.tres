@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_vokio"]
+
+[resource]
+script = ExtResource("1_vokio")
+identifiant = &"batiments-quartier-d-habitation"
+categorie = &"batiments"
+nom = "Quartier d'habitation"
+sous_categorie = "Niveau 3 · Village"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Habitat",
+"Durée de construction": "30 jours (÷ 7 en 1 contre 1)",
+"Effet": "Loge 100 habitants.",
+"Entretien par jour": "1 po",
+"Il faut": "—",
+"Niveau de ville": "Niveau 3 · Village",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "1 000 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

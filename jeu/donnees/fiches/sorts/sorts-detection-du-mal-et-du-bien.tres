@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_riypj"]
+
+[resource]
+script = ExtResource("1_riypj")
+identifiant = &"sorts-detection-du-mal-et-du-bien"
+categorie = &"sorts"
+nom = "Détection du mal et du bien"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Divination"
+}
+fiche = {
+"cible": "soi",
+"classes": "clerc, paladin",
+"concentration": true,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Sent fiélons, célestes, morts-vivants… Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "divination",
+"etat_inflige": "",
+"id": "detection_du_mal_et_du_bien",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Détection du mal et du bien",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 6
+}

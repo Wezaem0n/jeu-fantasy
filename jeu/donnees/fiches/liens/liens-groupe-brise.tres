@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_k1quf"]
+
+[resource]
+script = ExtResource("1_k1quf")
+identifiant = &"liens-groupe-brise"
+categorie = &"liens"
+nom = "Groupe brisé"
+sous_categorie = "Liens du groupe (cohésion)"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Cohésion de −60 ou moins : −10 % à toutes les chances, désavantage à l'initiative, des membres peuvent partir.",
+"Inspiré de (D&D)": "Loyauté des PNJ du Guide du maître (un PNJ à 0 de loyauté part ou trahit)"
+}
+fiche = {
+"avantage": "",
+"bonus_initiative": -2,
+"bonus_reussite_pct": -10,
+"chance_depart_pct": 10,
+"cibles": "heros_principal, personnage_secondaire",
+"classe_requise": "",
+"cohesion_max": -60,
+"cohesion_min": -100,
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Cohésion de −60 ou moins : −10 % à toutes les chances, désavantage à l'initiative, des membres peuvent partir.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Chaque semaine, 10 % de chances que le personnage secondaire le moins loyal quitte le groupe (le héros principal ne part jamais), ou trahisse si sa loyauté est sous son seuil de trahison.",
+"entretien_or": 0,
+"famille": "cohesion",
+"id": "groupe_brise",
+"inspire_de": "Loyauté des PNJ du Guide du maître (un PNJ à 0 de loyauté part ou trahit)",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"modificateurs": [],
+"niveau_min": 1,
+"nom": "Groupe brisé",
+"nombre_max": 0,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

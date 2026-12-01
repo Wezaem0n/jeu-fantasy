@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_eff4l"]
+
+[resource]
+script = ExtResource("1_eff4l")
+identifiant = &"factions-eglise-de-la-lumiere"
+categorie = &"factions"
+nom = "Église de la Lumière"
+sous_categorie = "Ordres et temples"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "Royaume des Hommes, Ordre des paladins",
+"Concept": "Clergé du soleil et de la vie, qui soigne et combat les morts-vivants.",
+"Ennemis (guerre)": "Horde orque, Légions gobelinoïdes, Culte du Ver, Légion des morts",
+"Inspiré de (D&D)": "Temples du Guide du maître, domaines de la Lumière et de la Vie",
+"Membres": "Humains, nains, aâsimars, clercs"
+}
+fiche = {
+"agressivite": 2,
+"alignement": "loyal_bon",
+"attitude_depart": "amical",
+"base": "",
+"biomes": "villes (temples)",
+"chef": "Le grand prêtre",
+"classes": "Clerc, paladin",
+"description": "Clergé du soleil et de la vie, qui soigne et combat les morts-vivants.",
+"diplomatie": 7,
+"especes": "Humains, nains, aâsimars",
+"expansion": 3,
+"gain_mission": 1,
+"id": "eglise_de_la_lumiere",
+"ideaux": "Lumière, charité, vérité.",
+"inspire_de": "Temples du Guide du maître, domaines de la Lumière et de la Vie",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Créatures célestes par pacte (pégases)",
+"nom": "Église de la Lumière",
+"objectifs": "Soigner, protéger les fidèles et détruire les morts-vivants.",
+"perte_trahison": 10,
+"puissance": 6,
+"rangs": [{
+"avantage": "Soins au temple",
+"nom": "Fidèle",
+"seuil": 1
+}, {
+"avantage": "Soins et eau bénite −10 %",
+"nom": "Acolyte",
+"seuil": 3
+}, {
+"avantage": "Levée de malédiction, −15 %",
+"nom": "Prêtre",
+"seuil": 10
+}, {
+"avantage": "Résurrection, un temple à toi",
+"nom": "Haut prêtre",
+"seuil": 25
+}, {
+"avantage": "Faveur divine, −20 %",
+"nom": "Élu de la Lumière",
+"seuil": 50
+}],
+"recrutables": "Acolytes, prêtres, gardes du temple",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "alliance"
+}, {
+"faction": "clans_nains",
+"relation": "paix"
+}, {
+"faction": "royaume_elfique",
+"relation": "paix"
+}, {
+"faction": "communes_halfelines",
+"relation": "paix"
+}, {
+"faction": "horde_orque",
+"relation": "guerre"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "guerre"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "paix"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "hostilite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "hostilite"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "alliance"
+}, {
+"faction": "cercle_druidique",
+"relation": "paix"
+}, {
+"faction": "academie_des_mages",
+"relation": "paix"
+}, {
+"faction": "culte_du_ver",
+"relation": "guerre"
+}, {
+"faction": "legion_des_morts",
+"relation": "guerre"
+}],
+"remise_max_pct": 20,
+"reputation_depart": 0,
+"services": "Soins, résurrection, levée de malédiction, eau bénite",
+"taille": 5000,
+"type": "ordre_religieux",
+"version": "v1",
+"villes_depart": 1
+}

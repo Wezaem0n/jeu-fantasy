@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_xfrmh"]
+
+[resource]
+script = ExtResource("1_xfrmh")
+identifiant = &"sorts-caresse-du-vampire"
+categorie = &"sorts"
+nom = "Caresse du vampire"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Nécromancie"
+}
+fiche = {
+"cible": "soi",
+"classes": "magicien, occultiste",
+"concentration": true,
+"cout_energie": 5,
+"degats_type": "necrotique",
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 3
+},
+"description": "Se soigne de la moitié des dégâts. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "necromancie",
+"etat_inflige": "",
+"id": "caresse_du_vampire",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Caresse du vampire",
+"par_niveau_sup": 1,
+"portee": 0,
+"resolution": "attaque",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

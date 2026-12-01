@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_euh0w"]
+
+[resource]
+script = ExtResource("1_euh0w")
+identifiant = &"sorts-couleurs-dansantes"
+categorie = &"sorts"
+nom = "Couleurs dansantes"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Illusion"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, ensorceleur, magicien",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Cône de couleurs qui aveugle. Coût en mana : points de sort de D&D.",
+"duree": 1,
+"duree_type": "fin_de_mon_prochain_tour",
+"ecole": "illusion",
+"effets": [{
+"brique": "etat",
+"duree": {
+"type": "fin_de_mon_prochain_tour"
+},
+"etat": "etats-aveugle",
+"quand": "si_echec"
+}],
+"etat_inflige": "etats-aveugle",
+"forme_zone": "cone",
+"id": "couleurs_dansantes",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Couleurs dansantes",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "constitution",
+"version": "v1",
+"zone": 3
+}

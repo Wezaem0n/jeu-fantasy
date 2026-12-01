@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_dde7n"]
+
+[resource]
+script = ExtResource("1_dde7n")
+identifiant = &"materiaux-fer-acier"
+categorie = &"materiaux"
+nom = "Fer, acier"
+sous_categorie = "Métal commun"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Base de presque toutes les armes et armures",
+"Famille": "Métal commun",
+"Statut": "[Générique]"
+}
+fiche = {
+"description": "Fer affiné par le forgeron, la base de presque toutes les armes et armures. Matériau de référence : tout est neutre.",
+"effets": [],
+"famille": "metal_commun",
+"id": "acier",
+"licence": "generique",
+"modif_armure_pct": 0,
+"modif_degats_pct": 0,
+"modif_durabilite_pct": 0,
+"multiplicateur_poids": 1,
+"multiplicateur_prix": 1,
+"nom": "Acier",
+"recolte": {
+"batiment": "mine, puis forge",
+"environnements": "montagnes, collines"
+},
+"version": "v1"
+}

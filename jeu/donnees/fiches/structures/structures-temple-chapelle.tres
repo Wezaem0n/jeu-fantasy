@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kh2xp"]
+
+[resource]
+script = ExtResource("1_kh2xp")
+identifiant = &"structures-temple-chapelle"
+categorie = &"structures"
+nom = "Temple, chapelle"
+sous_categorie = "Bâtiment de ville"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Bâtiment de ville",
+"Rôle possible dans le jeu": "Soins, résurrection, clercs et paladins"
+}
+fiche = {
+"armure": 14,
+"boss": "",
+"cases": "case de ville",
+"cout": {
+"materiaux": "20 pierres",
+"or": 200
+},
+"defenseurs": 1,
+"description": "Soins et résurrection. D&D (DMG) : un temple coûte 25 000 or. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 5,
+"effets_zone": "soin de 1 PV par tour aux alliés de la ville",
+"entretien": 2,
+"environnements": "toutes les zones constructibles",
+"fabricables": "eau bénite",
+"famille": "batiment_de_ville",
+"frequence": 0,
+"id": "temple_chapelle",
+"licence": "generique",
+"niveau_max": 3,
+"niveau_min": 1,
+"niveaux": 3,
+"nom": "Temple, chapelle",
+"objectif_victoire": false,
+"pieges_detection": 50,
+"points_structure": 100,
+"prerequis": "hôtel de ville",
+"production": {
+"mana": 2,
+"nourriture": 0,
+"or": 0,
+"production": 0
+},
+"reapparition": 0,
+"recrutables": "clercs, paladins",
+"salles": 0,
+"services": "soins, retrait des malédictions, résurrection (contre or et diamants)",
+"taille": 1,
+"version": "v1"
+}

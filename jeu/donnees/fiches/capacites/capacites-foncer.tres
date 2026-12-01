@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ngbum"]
+
+[resource]
+script = ExtResource("1_ngbum")
+identifiant = &"capacites-foncer"
+categorie = &"capacites"
+nom = "Foncer"
+sous_categorie = "Actions communes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Toutes"
+}
+fiche = {
+"classe": "commune",
+"description": "Action commune D&D 2024, ecrite en briques (fil [02]).",
+"effets": [{
+"brique": "ressource",
+"quand": "toujours",
+"quantite": "vitesse",
+"ressource": "deplacement"
+}],
+"id": "foncer",
+"nom": "Foncer",
+"recharge": "illimitee",
+"statut": "Propose",
+"type": "action",
+"utilisations": 0
+}

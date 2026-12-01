@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_agtdw"]
+
+[resource]
+script = ExtResource("1_agtdw")
+identifiant = &"evenements-grande-foire"
+categorie = &"evenements"
+nom = "Grande foire"
+sous_categorie = "Économie et commerce"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Prix −10 % et objets rares en vente pendant un mois.",
+"Ce qu'il est": "Les marchands de toute la région se retrouvent dans une ville pour une grande foire.",
+"Inspiré de": "Concept courant",
+"Où": "plaines, rivières, côtes",
+"Quand": "À partir du mois 2",
+"Qui": "Guilde des marchands",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "plaines, rivières, côtes",
+"chance_pct": 80,
+"comment_eviter": "",
+"condition": "Une ville avec un marché.",
+"declencheur": "date_tiree",
+"description": "Les marchands de toute la région se retrouvent dans une ville pour une grande foire.",
+"duree_mois": 1,
+"effets_carte": "Prix −10 % et objets rares en vente pendant un mois.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": false,
+"facteurs": "—",
+"factions": "Guilde des marchands",
+"factions_changees": "",
+"famille": "economie",
+"id": "grande_foire",
+"inspire_de": "Concept courant",
+"intervalle_mois": 12,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 4,
+"modif_population_pct": 0,
+"modif_prix_pct": -10,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Grande foire",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Concours, vol à la tire, marchand en danger",
+"rarete": "commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

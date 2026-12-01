@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_7275r"]
+
+[resource]
+script = ExtResource("1_7275r")
+identifiant = &"factions-duergars-des-profondeurs"
+categorie = &"factions"
+nom = "Duergars des profondeurs"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Nains gris des profondeurs, esclavagistes et rivaux des clans nains.",
+"Inspiré de (D&D)": "Duergars du SRD",
+"Membres": "Duergars"
+}

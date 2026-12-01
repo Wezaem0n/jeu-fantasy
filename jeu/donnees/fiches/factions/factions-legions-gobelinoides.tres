@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_gmjjw"]
+
+[resource]
+script = ExtResource("1_gmjjw")
+identifiant = &"factions-legions-gobelinoides"
+categorie = &"factions"
+nom = "Légions gobelinoïdes"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "Culte du Ver",
+"Concept": "Armée disciplinée de hobgobelins qui commande gobelins et gobelours.",
+"Ennemis (guerre)": "Royaume des Hommes, Clans nains des montagnes, Royaume elfique, Église de la Lumière, Ordre des paladins",
+"Inspiré de (D&D)": "Légions hobgobelines de D&D (dieu Maglubiyet, nom WotC)",
+"Membres": "Hobgobelins, gobelins, gobelours, worgs"
+}
+fiche = {
+"agressivite": 7,
+"alignement": "loyal_mauvais",
+"attitude_depart": "hostile",
+"base": "",
+"biomes": "forêt tempérée, collines, souterrains",
+"chef": "Le seigneur de guerre hobgobelin",
+"classes": "Guerrier, roublard, magicien (magie de guerre)",
+"description": "Armée disciplinée de hobgobelins qui commande gobelins et gobelours.",
+"diplomatie": 3,
+"especes": "Hobgobelins, gobelins, gobelours",
+"expansion": 6,
+"gain_mission": 1,
+"id": "legions_gobelinoides",
+"ideaux": "Discipline, hiérarchie, conquête.",
+"inspire_de": "Légions hobgobelines de D&D (dieu Maglubiyet, nom WotC)",
+"jouable_1v1": true,
+"licence": "generique",
+"liens_monstres": "Worgs, loups",
+"nom": "Légions gobelinoïdes",
+"objectifs": "Bâtir un empire par la conquête et soumettre les autres peuples.",
+"perte_trahison": 10,
+"puissance": 6,
+"rangs": [{
+"avantage": "Les gobelins ne t'attaquent plus à vue",
+"nom": "Serviteur",
+"seuil": 1
+}, {
+"avantage": "Ration et équipement de la légion",
+"nom": "Soldat",
+"seuil": 3
+}, {
+"avantage": "Une escouade de gobelins",
+"nom": "Sergent",
+"seuil": 10
+}, {
+"avantage": "Une compagnie et ses worgs",
+"nom": "Capitaine",
+"seuil": 25
+}, {
+"avantage": "Toute la légion obéit",
+"nom": "Seigneur de guerre",
+"seuil": 50
+}],
+"recrutables": "Soldats hobgobelins, archers gobelins, gobelours",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "guerre"
+}, {
+"faction": "clans_nains",
+"relation": "guerre"
+}, {
+"faction": "royaume_elfique",
+"relation": "guerre"
+}, {
+"faction": "communes_halfelines",
+"relation": "hostilite"
+}, {
+"faction": "horde_orque",
+"relation": "mefiance"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "hostilite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "paix"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "guerre"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "guerre"
+}, {
+"faction": "cercle_druidique",
+"relation": "hostilite"
+}, {
+"faction": "academie_des_mages",
+"relation": "hostilite"
+}, {
+"faction": "culte_du_ver",
+"relation": "alliance"
+}, {
+"faction": "legion_des_morts",
+"relation": "hostilite"
+}],
+"remise_max_pct": 0,
+"reputation_depart": 0,
+"services": "Soldats disciplinés, espions gobelins, embuscades",
+"taille": 25000,
+"type": "tribu",
+"version": "v1",
+"villes_depart": 3
+}

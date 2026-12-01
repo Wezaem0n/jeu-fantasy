@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_77wf0"]
+
+[resource]
+script = ExtResource("1_77wf0")
+identifiant = &"armes-maillet"
+categorie = &"armes"
+nom = "Maillet"
+sous_categorie = "De guerre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre",
+"Dégâts": "Contondant",
+"Portée": "Corps à corps"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 12,
+"degats_type": "contondant",
+"description": "Masse énorme à deux mains (2d6). Maîtrise D&D 5.2 : Renversement (jet de Con ou à terre).",
+"famille": "masse",
+"id": "maillet",
+"licence": "srd",
+"mains": "deux",
+"maitrise_arme": "renversement",
+"materiau": "acier",
+"nom": "Maillet",
+"poids": 5,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 10,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

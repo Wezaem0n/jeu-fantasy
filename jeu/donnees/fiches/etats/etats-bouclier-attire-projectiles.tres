@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ub84e"]
+
+[resource]
+script = ExtResource("1_ub84e")
+identifiant = &"etats-bouclier-attire-projectiles"
+categorie = &"etats"
+nom = "Bouclier attire-projectiles"
+sous_categorie = "Objet maudit"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Attire les tirs ennemis",
+"Famille": "Objet maudit",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "avantage",
+"degats_par_tour": 0,
+"description": "+2 CA au contact, mais les tirs à distance proches le visent.",
+"duree": 0,
+"famille": "objet_maudit",
+"fin": "levee_de_malediction",
+"id": "bouclier_attire_projectiles",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 2,
+"modif_deplacement_pct": 0,
+"nom": "Bouclier attire-projectiles",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "",
+"version": "v1"
+}

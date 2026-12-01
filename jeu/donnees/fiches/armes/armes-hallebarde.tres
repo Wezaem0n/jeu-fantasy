@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_oa2mr"]
+
+[resource]
+script = ExtResource("1_oa2mr")
+identifiant = &"armes-hallebarde"
+categorie = &"armes"
+nom = "Hallebarde"
+sous_categorie = "De guerre, hast"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre, hast",
+"Dégâts": "Tranchant",
+"Portée": "2 cases"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 10,
+"degats_type": "tranchant",
+"description": "Hache sur hampe, allonge 2 cases, lourde. Maîtrise D&D 5.2 : Enchaînement (attaque une 2e cible adjacente).",
+"famille": "hast",
+"id": "hallebarde",
+"licence": "srd",
+"mains": "deux",
+"maitrise_arme": "saignement",
+"materiau": "acier",
+"nom": "Hallebarde",
+"poids": 3,
+"portee": {
+"max": 2,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 20,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

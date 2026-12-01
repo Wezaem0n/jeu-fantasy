@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4t0j7"]
+
+[resource]
+script = ExtResource("1_4t0j7")
+identifiant = &"sorts-image-miroir"
+categorie = &"sorts"
+nom = "Image miroir"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Illusion"
+}
+fiche = {
+"cible": "soi",
+"classes": "ensorceleur, magicien, occultiste",
+"concentration": false,
+"cout_energie": 3,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Trois doubles illusoires. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "illusion",
+"etat_inflige": "",
+"id": "image_miroir",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Image miroir",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

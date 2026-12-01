@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ffj26"]
+
+[resource]
+script = ExtResource("1_ffj26")
+identifiant = &"structures-hotel-de-ville-palais"
+categorie = &"structures"
+nom = "Hôtel de ville, palais"
+sous_categorie = "Bâtiment de ville"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Bâtiment de ville",
+"Rôle possible dans le jeu": "Cœur de la ville, à détruire en 1 contre 1"
+}
+fiche = {
+"armure": 18,
+"boss": "",
+"cases": "case de ville",
+"cout": {
+"materiaux": "",
+"or": 0
+},
+"defenseurs": 4,
+"description": "Cœur de la ville. Le détruire fait perdre la partie en 1 contre 1. D&D (DMG) : un palais coûte 500 000 or et 1 200 jours. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 0,
+"effets_zone": "+1 case de vision autour de la ville",
+"entretien": 0,
+"environnements": "toutes les zones constructibles",
+"fabricables": "",
+"famille": "batiment_de_ville",
+"frequence": 0,
+"id": "hotel_de_ville_palais",
+"licence": "generique",
+"niveau_max": 3,
+"niveau_min": 1,
+"niveaux": 5,
+"nom": "Hôtel de ville, palais",
+"objectif_victoire": true,
+"pieges_detection": 50,
+"points_structure": 500,
+"prerequis": "aucun (bâtiment de départ)",
+"production": {
+"mana": 0,
+"nourriture": 2,
+"or": 5,
+"production": 2
+},
+"reapparition": 0,
+"recrutables": "",
+"salles": 0,
+"services": "gouverner, lever des impôts, débloquer les autres bâtiments",
+"taille": 1,
+"version": "v1"
+}

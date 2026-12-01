@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_a5yfq"]
+
+[resource]
+script = ExtResource("1_a5yfq")
+identifiant = &"batiments-alchimiste"
+categorie = &"batiments"
+nom = "Alchimiste"
+sous_categorie = "Niveau 4 · Bourg"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Magie",
+"Durée de construction": "40 jours (÷ 7 en 1 contre 1)",
+"Effet": "Potions (une potion de soins vaut 50 po).",
+"Entretien par jour": "2 po",
+"Il faut": "Marché",
+"Niveau de ville": "Niveau 4 · Bourg",
+"Origine des chiffres": "Prix des potions D&D, le reste provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "2 000 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

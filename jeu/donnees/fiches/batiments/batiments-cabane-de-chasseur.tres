@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_6pw4p"]
+
+[resource]
+script = ExtResource("1_6pw4p")
+identifiant = &"batiments-cabane-de-chasseur"
+categorie = &"batiments"
+nom = "Cabane de chasseur"
+sous_categorie = "Niveau 1 · Campement"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Nourriture",
+"Durée de construction": "5 jours (÷ 7 en 1 contre 1)",
+"Effet": "4 nourriture et 1 peau par travailleur, 5 travailleurs.",
+"Entretien par jour": "1 pa",
+"Il faut": "Case de forêt ou de prairie",
+"Niveau de ville": "Niveau 1 · Campement",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "50 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1djjv"]
+
+[resource]
+script = ExtResource("1_1djjv")
+identifiant = &"liens-hostilite"
+categorie = &"liens"
+nom = "Hostilité"
+sous_categorie = "Relations entre factions"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Pas de guerre ouverte, mais escarmouches, sabotage et prix très hauts.",
+"Inspiré de (D&D)": "Factions rivales de D&D"
+}
+fiche = {
+"avantage": "",
+"cibles": "faction",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Pas de guerre ouverte, mais escarmouches, sabotage et prix très hauts.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Servir une faction fait perdre la moitié du gain chez ses ennemis hostiles.",
+"entretien_or": 0,
+"famille": "relation_faction",
+"id": "hostilite",
+"inspire_de": "Factions rivales de D&D",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 50,
+"niveau_min": 1,
+"nom": "Hostilité",
+"nombre_max": 1,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

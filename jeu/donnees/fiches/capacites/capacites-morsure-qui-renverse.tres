@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ei7e7"]
+
+[resource]
+script = ExtResource("1_ei7e7")
+identifiant = &"capacites-morsure-qui-renverse"
+categorie = &"capacites"
+nom = "Morsure qui renverse"
+sous_categorie = "Pouvoirs de monstre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Monstre"
+}
+fiche = {
+"classe": "monstre",
+"description": "Morsure : a terre sur echec de Force DD 11 (SRD 5.1 ; la 2024 supprime la sauvegarde).",
+"effets": [{
+"brique": "declencheur",
+"condition": ["attaque_nommee:Morsure", "cible_taille_max:2"],
+"effets": [{
+"brique": "etat",
+"etat": "etats-a-terre",
+"sauvegarde": {
+"dd": 11,
+"stat": "force"
+}
+}],
+"evenement": "attaque_touchee",
+"limite": "aucune",
+"quand": "toujours"
+}],
+"id": "morsure_qui_renverse",
+"licence": "srd",
+"nom": "Morsure qui renverse",
+"recharge": "illimitee",
+"statut": "Propose",
+"type": "passive",
+"utilisations": 0
+}

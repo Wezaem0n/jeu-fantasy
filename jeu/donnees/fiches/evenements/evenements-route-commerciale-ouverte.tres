@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_vp3jl"]
+
+[resource]
+script = ExtResource("1_vp3jl")
+identifiant = &"evenements-route-commerciale-ouverte"
+categorie = &"evenements"
+nom = "Route commerciale ouverte"
+sous_categorie = "Économie et commerce"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Une route relie les deux villes : déplacement plus rapide, prix −5 % dans chaque ville.",
+"Ce qu'il est": "Deux villes ouvrent une route : les caravanes y passent chaque mois.",
+"Inspiré de": "Concept courant",
+"Où": "tous les biomes habités",
+"Quand": "À partir du mois 2",
+"Qui": "Guilde des marchands",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "tous les biomes habités",
+"chance_pct": 80,
+"comment_eviter": "Les bandits peuvent couper la route.",
+"condition": "Deux villes en paix à moins de 15 cases.",
+"declencheur": "condition",
+"description": "Deux villes ouvrent une route : les caravanes y passent chaque mois.",
+"duree_mois": 0,
+"effets_carte": "Une route relie les deux villes : déplacement plus rapide, prix −5 % dans chaque ville.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "—",
+"factions": "Guilde des marchands",
+"factions_changees": "",
+"famille": "economie",
+"id": "route_commerciale",
+"inspire_de": "Concept courant",
+"intervalle_mois": 6,
+"licence": "generique",
+"lieu": "route",
+"max_par_partie": 6,
+"modif_population_pct": 0,
+"modif_prix_pct": -5,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Route commerciale ouverte",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Escorter une caravane",
+"rarete": "commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

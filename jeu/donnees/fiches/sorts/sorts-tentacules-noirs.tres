@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8vn1l"]
+
+[resource]
+script = ExtResource("1_8vn1l")
+identifiant = &"sorts-tentacules-noirs"
+categorie = &"sorts"
+nom = "Tentacules noirs"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "magicien",
+"concentration": true,
+"cout_energie": 6,
+"degats_type": "contondant",
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 3
+},
+"description": "Tentacules qui agrippent. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "invocation",
+"etat_inflige": "etats-entrave",
+"forme_zone": "cube",
+"id": "tentacules_noirs",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 4,
+"nom": "Tentacules noirs",
+"par_niveau_sup": 0,
+"portee": 18,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "force",
+"version": "v1",
+"zone": 4
+}

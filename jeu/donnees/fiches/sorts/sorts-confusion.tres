@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_itvq6"]
+
+[resource]
+script = ExtResource("1_itvq6")
+identifiant = &"sorts-confusion"
+categorie = &"sorts"
+nom = "Confusion"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, druide, ensorceleur, magicien",
+"concentration": true,
+"cout_energie": 6,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Comportement aléatoire. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "enchantement",
+"etat_inflige": "",
+"id": "confusion",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 4,
+"nom": "Confusion",
+"par_niveau_sup": 0,
+"portee": 18,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 2
+}

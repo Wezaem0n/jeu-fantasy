@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kvx2f"]
+
+[resource]
+script = ExtResource("1_kvx2f")
+identifiant = &"histoires-les-colons"
+categorie = &"histoires"
+nom = "Les colons"
+sous_categorie = "Peuples et aventuriers"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "Des colons de l'espèce {ESPECE} partent de {VILLE} fonder un village. Sur la case choisie vivent des {MONSTRE}.",
+"Fins": "Colonie prospère ; Colonie perdue",
+"Rareté": "Commun (80 % des parties)",
+"Rôles": "ESPECE (espece), VILLE (ville), MONSTRE (monstre)",
+"Étapes": "mois 0 : Fondation d'une colonie ; mois 1 : Nid de monstres ; mois 12 : Sécession d'un village"
+}
+fiche = {
+"chance_pct": 80,
+"description": "Des colons de l'espèce {ESPECE} partent de {VILLE} fonder un village. Sur la case choisie vivent des {MONSTRE}.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "fondation_colonie",
+"si_joueur": "Les escorter.",
+"texte": "Des colons ({ESPECE}) quittent {VILLE}."
+}, {
+"delai_mois": 1,
+"evenement": "nid_de_monstres",
+"si_joueur": "Nettoyer la case.",
+"texte": "Des {MONSTRE} attaquent le chantier."
+}, {
+"delai_mois": 12,
+"evenement": "secession_village",
+"si_joueur": "La soutenir ou non.",
+"texte": "La colonie veut être libre de {VILLE}."
+}],
+"fins": [{
+"condition": "La case est nettoyée",
+"consequence": "Un nouveau village de l'espèce {ESPECE} apparaît, amical envers le joueur.",
+"fin": "Colonie prospère"
+}, {
+"condition": "Les monstres gagnent",
+"consequence": "Les colons meurent ou reviennent à {VILLE}.",
+"fin": "Colonie perdue"
+}],
+"id": "les_colons",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "Les colons",
+"rarete": "commun",
+"roles": [{
+"filtre": "",
+"role": "ESPECE",
+"type": "espece"
+}, {
+"filtre": "",
+"role": "VILLE",
+"type": "ville"
+}, {
+"filtre": "",
+"role": "MONSTRE",
+"type": "monstre"
+}],
+"seed_essai": 1,
+"theme": "peuplement",
+"version": "v1"
+}

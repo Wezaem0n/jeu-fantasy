@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_pwo1j"]
+
+[resource]
+script = ExtResource("1_pwo1j")
+identifiant = &"histoires-la-tour-du-mage"
+categorie = &"histoires"
+nom = "La tour du mage"
+sous_categorie = "Économie et découvertes"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il est": "Une tour surgit dans la région {LIEU}. {MAGE} y fait des expériences dangereuses.",
+"Fins": "Apprenti ; Catastrophe",
+"Rareté": "Rare (25 % des parties)",
+"Rôles": "MAGE (pnj : magicien), LIEU (biome), CREATURES (monstre : elementaire)",
+"Étapes": "mois 0 : Tour de mage apparue ; mois 3 : Zone de magie sauvage ; mois 6 : Ouverture d'une faille"
+}
+fiche = {
+"chance_pct": 25,
+"description": "Une tour surgit dans la région {LIEU}. {MAGE} y fait des expériences dangereuses.",
+"equite_1v1": "neutre",
+"etapes": [{
+"delai_mois": 0,
+"evenement": "tour_de_mage_apparue",
+"si_joueur": "Rencontrer {MAGE}.",
+"texte": "Une tour apparaît en une nuit dans la région {LIEU}."
+}, {
+"delai_mois": 3,
+"evenement": "zone_magie_sauvage",
+"si_joueur": "Trouver ce que fait {MAGE}.",
+"texte": "La magie devient folle autour de la tour."
+}, {
+"delai_mois": 6,
+"evenement": "ouverture_faille",
+"si_joueur": "Arrêter {MAGE} ou l'aider à refermer la faille.",
+"texte": "L'expérience rate : une faille s'ouvre, des {CREATURES} en sortent."
+}],
+"fins": [{
+"condition": "Le joueur aide {MAGE}",
+"consequence": "{MAGE} enseigne des sorts au joueur.",
+"fin": "Apprenti"
+}, {
+"condition": "Rien n'est fait",
+"consequence": "La faille reste ouverte : source de {CREATURES}.",
+"fin": "Catastrophe"
+}],
+"id": "la_tour_du_mage",
+"inspire_de": "Événements du catalogue",
+"licence": "generique",
+"max_par_partie": 1,
+"mois_min": 1,
+"nom": "La tour du mage",
+"rarete": "rare",
+"roles": [{
+"filtre": "magicien",
+"role": "MAGE",
+"type": "pnj"
+}, {
+"filtre": "",
+"role": "LIEU",
+"type": "biome"
+}, {
+"filtre": "elementaire",
+"role": "CREATURES",
+"type": "monstre"
+}],
+"seed_essai": 1,
+"theme": "mystere",
+"version": "v1"
+}

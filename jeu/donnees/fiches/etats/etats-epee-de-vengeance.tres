@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_pla4m"]
+
+[resource]
+script = ExtResource("1_pla4m")
+identifiant = &"etats-epee-de-vengeance"
+categorie = &"etats"
+nom = "Épée de vengeance"
+sous_categorie = "Objet maudit"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Forte, mais pousse à la fureur",
+"Famille": "Objet maudit",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "+1, mais oblige à attaquer celui qui l'a blessé.",
+"duree": 0,
+"famille": "objet_maudit",
+"fin": "levee_de_malediction",
+"id": "epee_de_vengeance",
+"licence": "srd",
+"modif_attaque": 1,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Épée de vengeance",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 15,
+"sauvegarde_stat": "sagesse",
+"version": "v1"
+}

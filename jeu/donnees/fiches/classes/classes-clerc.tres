@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_joyih"]
+
+[resource]
+script = ExtResource("1_joyih")
+identifiant = &"classes-clerc"
+categorie = &"classes"
+nom = "Clerc"
+sous_categorie = "Classes de base"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Autres sous-classes (hors SRD)": "Lumière, Ruse, Guerre, Savoir, Nature, Tempête, Forge, Tombe, Ordre, Paix, Crépuscule, Mort, Arcanes",
+"Rôle en combat": "Soin, protection, magie divine",
+"Sous-classe [SRD]": "Domaine de la Vie"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"critique": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"description": "Serviteur d'un dieu, guérisseur et protecteur. Canalisation divine : renvoi des morts-vivants. Sorts : lanceur complet à la Sagesse, sorts de soin.",
+"id": "clerc",
+"incantation": {
+"carac": "sagesse",
+"sorts": "prepares",
+"type": "complete"
+},
+"licence": "srd",
+"maitrises": "armures légères et intermédiaires, boucliers, armes simples",
+"nom": "Clerc",
+"progression": [{
+"capacites": "Incantation ; Domaine de la Vie : armures lourdes, Disciple de la vie",
+"niveau": 1
+}, {
+"capacites": "Conduit divin (1) : Renvoi des morts-vivants, Préservation de la vie (Vie)",
+"niveau": 2
+}, {
+"capacites": "—",
+"niveau": 3
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 4
+}, {
+"capacites": "Destruction des morts-vivants (FP 1/2)",
+"niveau": 5
+}, {
+"capacites": "Conduit divin (2) ; Guérisseur béni (Vie)",
+"niveau": 6
+}, {
+"capacites": "—",
+"niveau": 7
+}, {
+"capacites": "Amélioration de caractéristiques ; Destruction (FP 1) ; Frappe divine 1d8 (Vie)",
+"niveau": 8
+}, {
+"capacites": "—",
+"niveau": 9
+}, {
+"capacites": "Intervention divine",
+"niveau": 10
+}, {
+"capacites": "Destruction (FP 2)",
+"niveau": 11
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 12
+}, {
+"capacites": "—",
+"niveau": 13
+}, {
+"capacites": "Destruction (FP 3) ; Frappe divine 2d8 (Vie)",
+"niveau": 14
+}, {
+"capacites": "—",
+"niveau": 15
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 16
+}, {
+"capacites": "Destruction (FP 4) ; Guérison suprême (Vie)",
+"niveau": 17
+}, {
+"capacites": "Conduit divin (3)",
+"niveau": 18
+}, {
+"capacites": "Amélioration de caractéristiques",
+"niveau": 19
+}, {
+"capacites": "Intervention divine améliorée",
+"niveau": 20
+}],
+"pv_depart": 8,
+"pv_par_niveau": 5,
+"ressource": {
+"max": "",
+"nom": "",
+"recharge": ""
+},
+"role_combat": "soin, protection, magie divine",
+"sauvegardes": "sagesse, charisme",
+"sous_classe": "Domaine de la Vie (niveau 1)",
+"stat_principale": "sagesse",
+"type": "complete",
+"version": "v1"
+}

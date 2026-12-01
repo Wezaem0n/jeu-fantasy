@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_iyvuw"]
+
+[resource]
+script = ExtResource("1_iyvuw")
+identifiant = &"evenements-seisme"
+categorie = &"evenements"
+nom = "Séisme"
+sous_categorie = "Catastrophes et saisons"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les murailles des villes proches perdent un niveau. Une entrée vers les souterrains (donjon) apparaît.",
+"Ce qu'il est": "La terre tremble : des murs tombent et une crevasse s'ouvre sur les souterrains.",
+"Inspiré de": "Concept courant",
+"Où": "montagnes, collines",
+"Quand": "À partir du mois 3",
+"Qui": "Tout le monde dans la zone",
+"Rareté": "Rare (25 % des parties)"
+}
+fiche = {
+"acteurs": "tout_le_monde",
+"biomes": "montagnes, collines",
+"chance_pct": 25,
+"comment_eviter": "",
+"condition": "—",
+"declencheur": "date_tiree",
+"description": "La terre tremble : des murs tombent et une crevasse s'ouvre sur les souterrains.",
+"duree_mois": 0,
+"effets_carte": "Les murailles des villes proches perdent un niveau. Une entrée vers les souterrains (donjon) apparaît.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": false,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "catastrophe",
+"id": "seisme",
+"inspire_de": "Concept courant",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "region",
+"max_par_partie": 1,
+"modif_population_pct": -5,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 3,
+"monstres": "",
+"monstres_apparus": "créatures des souterrains qui remontent",
+"nom": "Séisme",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Explorer la crevasse",
+"rarete": "rare",
+"rayon": 8,
+"recurrent": false,
+"resolution": "automatique",
+"structure_creee": "Mine abandonnée, forteresse naine perdue",
+"version": "v1"
+}

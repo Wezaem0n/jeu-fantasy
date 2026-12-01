@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_sh0dj"]
+
+[resource]
+script = ExtResource("1_sh0dj")
+identifiant = &"factions-royaume-elfique"
+categorie = &"factions"
+nom = "Royaume elfique"
+sous_categorie = "Peuples et royaumes"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Alliés": "Cercle druidique, Académie des mages",
+"Concept": "Elfes des forêts anciennes, gardiens de la magie et de la mémoire du monde.",
+"Ennemis (guerre)": "Horde orque, Légions gobelinoïdes, Culte du Ver, Légion des morts",
+"Inspiré de (D&D)": "Elfes de D&D, ennemis des drows et des orcs",
+"Membres": "Hauts-elfes, elfes des bois"
+}
+fiche = {
+"agressivite": 2,
+"alignement": "chaotique_bon",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "forêt ancienne et féerique, forêt tempérée",
+"chef": "Le souverain elfe et son conseil",
+"classes": "Rôdeur, magicien, druide, barde",
+"description": "Elfes des forêts anciennes, gardiens de la magie et de la mémoire du monde.",
+"diplomatie": 7,
+"especes": "Hauts-elfes, elfes des bois",
+"expansion": 2,
+"gain_mission": 1,
+"id": "royaume_elfique",
+"ideaux": "Liberté, beauté, mémoire, magie.",
+"inspire_de": "Elfes de D&D, ennemis des drows et des orcs",
+"jouable_1v1": true,
+"licence": "generique",
+"liens_monstres": "Chevaux elfiques, licornes et aigles géants par pacte",
+"nom": "Royaume elfique",
+"objectifs": "Protéger les forêts anciennes, garder les savoirs magiques, empêcher le retour des drows.",
+"perte_trahison": 10,
+"puissance": 8,
+"rangs": [{
+"avantage": "Passage libre dans leurs forêts",
+"nom": "Ami des elfes",
+"seuil": 1
+}, {
+"avantage": "Repos et soins chez les elfes, −5 %",
+"nom": "Hôte de la cour",
+"seuil": 3
+}, {
+"avantage": "Arc elfique, −10 %",
+"nom": "Gardien sylvestre",
+"seuil": 10
+}, {
+"avantage": "Un bosquet et des archers",
+"nom": "Seigneur elfe",
+"seuil": 25
+}, {
+"avantage": "Magie elfique ancienne, −10 %",
+"nom": "Ami des étoiles",
+"seuil": 50
+}],
+"recrutables": "Archers elfes, gardes sylvestres, mages",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "paix"
+}, {
+"faction": "clans_nains",
+"relation": "mefiance"
+}, {
+"faction": "communes_halfelines",
+"relation": "paix"
+}, {
+"faction": "horde_orque",
+"relation": "guerre"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "guerre"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "paix"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "mefiance"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "mefiance"
+}, {
+"faction": "bandits",
+"relation": "hostilite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "paix"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "paix"
+}, {
+"faction": "cercle_druidique",
+"relation": "alliance"
+}, {
+"faction": "academie_des_mages",
+"relation": "alliance"
+}, {
+"faction": "culte_du_ver",
+"relation": "guerre"
+}, {
+"faction": "legion_des_morts",
+"relation": "guerre"
+}],
+"remise_max_pct": 10,
+"reputation_depart": 0,
+"services": "Arcs et armures elfiques, apprentissage de la magie, guérison",
+"taille": 15000,
+"type": "royaume",
+"version": "v1",
+"villes_depart": 2
+}

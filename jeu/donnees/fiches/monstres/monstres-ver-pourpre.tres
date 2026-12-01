@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_djmfw"]
+
+[resource]
+script = ExtResource("1_djmfw")
+identifiant = &"monstres-ver-pourpre"
+categorie = &"monstres"
+nom = "Ver pourpre"
+sous_categorie = "Monstruosités"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 33,
+"min": 12,
+"nom": "Morsure",
+"portee": 2,
+"type_degats": "perforant"
+}, {
+"max": 99,
+"min": 24,
+"nom": "Dard",
+"portee": 2,
+"type_degats": "poison"
+}],
+"caracteristiques": {
+"charisme": 4,
+"constitution": 22,
+"dexterite": 7,
+"force": 28,
+"intelligence": 1,
+"sagesse": 8
+},
+"comportement": "agressif",
+"description": "Ver géant qui avale ses proies. Dard : 3d6+9 + 12d6 poison. Perception par les vibrations 12 cases. Taille gigantesque dans D&D (plus de 3 cases), ramenée à 3. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "15",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "ver_pourpre",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 6,
+"marche": 10,
+"nage": 0,
+"vol": 0
+},
+"nom": "Ver pourpre",
+"rang": "rare",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 14,
+"ca": 18,
+"des_de_vie": "15d20+90",
+"energie_max": 0,
+"initiative": -2,
+"pv_max": 247
+},
+"taille": 3,
+"tirage": "plus_moins_2",
+"type_creature": "monstruosite",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 13000
+}

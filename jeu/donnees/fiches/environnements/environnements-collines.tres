@@ -1,0 +1,165 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wflx4"]
+
+[resource]
+script = ExtResource("1_wflx4")
+identifiant = &"environnements-collines"
+categorie = &"environnements"
+nom = "Collines"
+sous_categorie = "Environnement D&D"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Famille": "Environnement D&D",
+"Statut": "[SRD]"
+}
+fiche = {
+"cases": [{
+"bonus_ca": 1,
+"cout_deplacement": 2,
+"mana": 0,
+"modif_vision": 1,
+"nom": "Colline",
+"nourriture": 1,
+"or": 0,
+"production": 2,
+"proportion_pct": 70
+}, {
+"bonus_ca": 0,
+"cout_deplacement": 1,
+"mana": 0,
+"modif_vision": 0,
+"nom": "Vallon",
+"nourriture": 2,
+"or": 0,
+"production": 1,
+"proportion_pct": 30
+}],
+"description": "Environnement D&D de collines. Provisoire : génération, rendements des cases et ressources (D&D ne les chiffre pas). Terrain difficile = coût 2 (règle D&D).",
+"famille": "terrestre",
+"generation": {
+"altitude": {
+"max": 60,
+"min": 30
+},
+"humidite": {
+"max": 70,
+"min": 30
+},
+"part_carte_pct": 12,
+"temperature": {
+"max": 70,
+"min": 20
+}
+},
+"id": "collines",
+"licence": "srd",
+"nom": "Collines",
+"rencontres": [{
+"groupe_max": 4,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "ogre",
+"niveau_max": 4,
+"niveau_min": 2,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 10,
+"groupe_min": 3,
+"moment": "toujours",
+"monstre": "orc",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 8,
+"groupe_min": 3,
+"moment": "toujours",
+"monstre": "gobelin",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 8,
+"groupe_min": 2,
+"moment": "toujours",
+"monstre": "hobgobelin",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 3,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "geant_des_collines",
+"niveau_max": 7,
+"niveau_min": 5,
+"poids": 10,
+"rang": "elite"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "ettin",
+"niveau_max": 6,
+"niveau_min": 4,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 4,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "hippogriffe",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 3,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "cocatrix",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "chimere",
+"niveau_max": 8,
+"niveau_min": 6,
+"poids": 2,
+"rang": "elite"
+}, {
+"groupe_max": 2,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "manticore",
+"niveau_max": 5,
+"niveau_min": 3,
+"poids": 2,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "dragon_de_cuivre",
+"niveau_max": 16,
+"niveau_min": 14,
+"poids": 2,
+"rang": "rare"
+}],
+"ressources": [{
+"frequence_pct": 30,
+"id": "pierre_marbre_granit_obsidienne",
+"rendement": 2
+}],
+"version": "v1"
+}

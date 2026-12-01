@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_k3nlx"]
+
+[resource]
+script = ExtResource("1_k3nlx")
+identifiant = &"capacites-intervention-divine"
+categorie = &"capacites"
+nom = "Intervention divine"
+sous_categorie = "Clerc"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Clerc"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "clerc",
+"cout_energie": 0,
+"description": "Lance un sort de clerc de niveau 5 ou moins sans emplacement. Au niveau 20, effet de Souhait.",
+"duree": 0,
+"effet": "Lance un sort de clerc de niveau 5 ou moins sans emplacement. Au niveau 20, effet de Souhait.",
+"id": "intervention_divine",
+"licence": "srd",
+"niveau_obtention": 10,
+"nom": "Intervention divine",
+"pv_soignes": 0,
+"recharge": "repos_long",
+"resistance_pct": 0,
+"type": "action",
+"utilisations": 1,
+"version": "v1"
+}

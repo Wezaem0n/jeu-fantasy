@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_nqeo5"]
+
+[resource]
+script = ExtResource("1_nqeo5")
+identifiant = &"monstres-vampire"
+categorie = &"monstres"
+nom = "Vampire"
+sous_categorie = "Morts-vivants"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 12,
+"min": 5,
+"nom": "Coup",
+"portee": 1,
+"type_degats": "contondant"
+}, {
+"max": 28,
+"min": 8,
+"nom": "Morsure",
+"portee": 1,
+"type_degats": "necrotique"
+}],
+"caracteristiques": {
+"charisme": 18,
+"constitution": 18,
+"dexterite": 18,
+"force": 18,
+"intelligence": 17,
+"sagesse": 15
+},
+"comportement": "embuscade",
+"description": "Seigneur mort-vivant. Morsure : 1d6+4 + 3d6 nécrotique, soigne le vampire. Régénération 20, charme, change de forme. Craint le soleil et l'eau courante. Créature légendaire. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "13",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "vampire",
+"licence": "srd",
+"lien": {
+"difficulte": 18,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 6,
+"nage": 0,
+"vol": 0
+},
+"nom": "Vampire",
+"rang": "rare",
+"resistances": {
+"acide": 0,
+"contondant": 50,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 50,
+"perforant": 50,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 50
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 20
+},
+"stats_combat": {
+"bonus_attaque": 9,
+"ca": 16,
+"des_de_vie": "17d8+68",
+"energie_max": 0,
+"initiative": 4,
+"pv_max": 144
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "mort_vivant",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 10000
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wllc5"]
+
+[resource]
+script = ExtResource("1_wllc5")
+identifiant = &"sorts-nuage-puant"
+categorie = &"sorts"
+nom = "Nuage puant"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, ensorceleur, magicien",
+"concentration": true,
+"cout_energie": 5,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Nuage qui fait perdre son action. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "invocation",
+"etat_inflige": "etats-empoisonne",
+"id": "nuage_puant",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Nuage puant",
+"par_niveau_sup": 0,
+"portee": 18,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "constitution",
+"version": "v1",
+"zone": 4
+}

@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_2070p"]
+
+[resource]
+script = ExtResource("1_2070p")
+identifiant = &"armes-epee-courte"
+categorie = &"armes"
+nom = "Épée courte"
+sous_categorie = "De guerre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre",
+"Dégâts": "Perforant",
+"Portée": "Corps à corps"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 6,
+"degats_type": "perforant",
+"description": "Lame courte et légère, finesse. Maîtrise D&D 5.2 : Ouverture (avantage à la prochaine attaque).",
+"famille": "epee",
+"id": "epee_courte",
+"licence": "srd",
+"mains": "une",
+"maitrise_arme": "coup_bas",
+"materiau": "acier",
+"nom": "Épée courte",
+"poids": 1,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 10,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "au_choix",
+"version": "v1"
+}

@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_rr5si"]
+
+[resource]
+script = ExtResource("1_rr5si")
+identifiant = &"armes-javeline"
+categorie = &"armes"
+nom = "Javeline"
+sous_categorie = "Simple"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "Simple",
+"Dégâts": "Perforant",
+"Portée": "Corps à corps ou lancer"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "simple",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 6,
+"degats_type": "perforant",
+"description": "Lance de jet (6 cases, 24 au maximum). Maîtrise D&D 5.2 : Ralentissement (−2 cases de déplacement).",
+"famille": "lance",
+"id": "javeline",
+"licence": "srd",
+"mains": "une",
+"maitrise_arme": "ralentissement",
+"materiau": "acier",
+"nom": "Javeline",
+"poids": 1,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 6,
+"prerequis": {
+"force_min": 0
+},
+"prix": 0.5,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

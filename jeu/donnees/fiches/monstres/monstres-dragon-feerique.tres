@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_68t82"]
+
+[resource]
+script = ExtResource("1_68t82")
+identifiant = &"monstres-dragon-feerique"
+categorie = &"monstres"
+nom = "Dragon féerique"
+sous_categorie = "Dragons"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 1,
+"min": 1,
+"nom": "Morsure",
+"portee": 1,
+"type_degats": "perforant"
+}],
+"caracteristiques": {
+"charisme": 16,
+"constitution": 13,
+"dexterite": 20,
+"force": 3,
+"intelligence": 14,
+"sagesse": 12
+},
+"comportement": "passif",
+"description": "Minuscule dragon farceur (valeurs du plus âgé, violet). Invisibilité, souffle qui rend euphorique (Sag DD 11), magie innée selon la couleur. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "1",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "dragon_feerique",
+"licence": "srd",
+"lien": {
+"difficulte": 12,
+"loyaute_initiale": 30,
+"methode": "pacte",
+"possible": true,
+"seuil_trahison": 20,
+"stat_utilisee": "charisme"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 2,
+"nage": 0,
+"vol": 12
+},
+"nom": "Dragon féerique",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 7,
+"ca": 15,
+"des_de_vie": "4d4+4",
+"energie_max": 0,
+"initiative": 5,
+"pv_max": 14
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "dragon",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 200
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4vw27"]
+
+[resource]
+script = ExtResource("1_4vw27")
+identifiant = &"sorts-druidisme"
+categorie = &"sorts"
+nom = "Druidisme"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide",
+"concentration": false,
+"cout_energie": 0,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Petits effets de nature : prédire la météo, faire éclore une fleur. Tour de magie : gratuit, à volonté.",
+"duree": 0,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "druidisme",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Druidisme",
+"par_niveau_sup": 0,
+"portee": 6,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

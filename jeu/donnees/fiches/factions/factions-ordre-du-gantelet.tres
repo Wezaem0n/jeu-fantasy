@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_5wh1y"]
+
+[resource]
+script = ExtResource("1_5wh1y")
+identifiant = &"factions-ordre-du-gantelet"
+categorie = &"factions"
+nom = "Ordre du Gantelet (Order of the Gauntlet)"
+sous_categorie = "Factions nommées de D&D (à renommer)"
+licence = "wotc"
+tri = "v1"
+catalogue = {
+"Alternative proposée": "Ordre de la Main d'argent",
+"Concept": "Chevaliers sacrés contre le mal",
+"Dans notre jeu": "Ordre des paladins",
+"Univers": "Royaumes oubliés"
+}

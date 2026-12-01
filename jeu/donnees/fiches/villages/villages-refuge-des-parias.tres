@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_pthoy"]
+
+[resource]
+script = ExtResource("1_pthoy")
+identifiant = &"villages-refuge-des-parias"
+categorie = &"villages"
+nom = "Refuge des parias"
+sous_categorie = "Plusieurs espèces"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Indifférent",
+"Biomes": "marais, collines, ruines",
+"Bâtiments": "Taverne, auberge ; Guilde (voleurs, marchands, aventuriers)",
+"Ce qu'il apporte": "Espions, sorciers, marché noir.",
+"Ce qu'il est": "Ceux que les villes rejettent vivent ici ensemble : tieffelins, demi-orcs, changelins.",
+"Espèces": "Tieffelin 40 %, Demi-orc 35 %, Changelin 25 %",
+"Faction": "Guilde des voleurs",
+"Habitants au départ": "30 à 120"
+}
+fiche = {
+"agressivite": 2,
+"apport": "Espions, sorciers, marché noir.",
+"attitude_depart": "indifferent",
+"batiments": "Taverne, auberge ; Guilde (voleurs, marchands, aventuriers)",
+"biomes": "marais, collines, ruines",
+"commerce": true,
+"croissance": 3,
+"defense": 1,
+"description": "Ceux que les villes rejettent vivent ici ensemble : tieffelins, demi-orcs, changelins.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Tieffelin",
+"part_pct": 40
+}, {
+"espece": "Demi-orc",
+"part_pct": 35
+}, {
+"espece": "Changelin",
+"part_pct": 25
+}],
+"evenements": "Prophète, Réfugiés",
+"expansion": 2,
+"faction": "guilde_des_voleurs",
+"id": "refuge_parias",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Refuge des parias",
+"par_carte_max": 2,
+"placement": "loin des villes",
+"population_max": 120,
+"population_min": 30,
+"recrutement": true,
+"richesse": 150,
+"soldats": 12,
+"type": "hameau",
+"version": "v1"
+}

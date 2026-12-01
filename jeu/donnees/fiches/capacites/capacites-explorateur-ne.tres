@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_rhsll"]
+
+[resource]
+script = ExtResource("1_rhsll")
+identifiant = &"capacites-explorateur-ne"
+categorie = &"capacites"
+nom = "Explorateur-né"
+sous_categorie = "Rôdeur"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Rôdeur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "rôdeur",
+"cout_energie": 0,
+"description": "Expertise dans une compétence, 2 langues.",
+"duree": 0,
+"effet": "Expertise dans une compétence, 2 langues.",
+"id": "explorateur_ne",
+"licence": "srd",
+"niveau_obtention": 1,
+"nom": "Explorateur-né",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

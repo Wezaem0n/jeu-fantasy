@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_1k22t"]
+
+[resource]
+script = ExtResource("1_1k22t")
+identifiant = &"villages-village-humain-de-fermiers"
+categorie = &"villages"
+nom = "Village humain de fermiers"
+sous_categorie = "Une seule espèce"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Indifférent",
+"Biomes": "plaines, collines, rivières",
+"Bâtiments": "Ferme, moulin ; Temple, chapelle ; Taverne, auberge",
+"Ce qu'il apporte": "Nourriture, miliciens à recruter, quêtes simples.",
+"Ce qu'il est": "Fermes, moulin et chapelle autour d'une place : le village le plus courant.",
+"Espèces": "Humain",
+"Faction": "Royaume des Hommes",
+"Habitants au départ": "80 à 300"
+}
+fiche = {
+"agressivite": 2,
+"apport": "Nourriture, miliciens à recruter, quêtes simples.",
+"attitude_depart": "indifferent",
+"batiments": "Ferme, moulin ; Temple, chapelle ; Taverne, auberge",
+"biomes": "plaines, collines, rivières",
+"commerce": true,
+"croissance": 6,
+"defense": 1,
+"description": "Fermes, moulin et chapelle autour d'une place : le village le plus courant.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Humain",
+"part_pct": 100
+}],
+"evenements": "Raid de pillards, Famine, Révolte paysanne, Fondation d'une colonie",
+"expansion": 6,
+"faction": "royaume_des_hommes",
+"id": "village_humain",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Village humain de fermiers",
+"par_carte_max": 8,
+"placement": "près d'une rivière ou d'une route",
+"population_max": 300,
+"population_min": 80,
+"recrutement": true,
+"richesse": 150,
+"soldats": 10,
+"type": "village",
+"version": "v1"
+}

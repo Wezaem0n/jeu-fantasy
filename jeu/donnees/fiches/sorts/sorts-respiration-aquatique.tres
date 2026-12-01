@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_jeqva"]
+
+[resource]
+script = ExtResource("1_jeqva")
+identifiant = &"sorts-respiration-aquatique"
+categorie = &"sorts"
+nom = "Respiration aquatique"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "plusieurs",
+"classes": "druide, ensorceleur, magicien, rôdeur",
+"concentration": false,
+"cout_energie": 5,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Respire sous l'eau (10 créatures). Durée D&D : 24 heures ou plus (plafonnée à 600 tours). Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "respiration_aquatique",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Respiration aquatique",
+"par_niveau_sup": 0,
+"portee": 6,
+"resolution": "automatique",
+"rituel": true,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

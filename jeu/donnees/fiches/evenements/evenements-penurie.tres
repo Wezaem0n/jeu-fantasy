@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_gsswn"]
+
+[resource]
+script = ExtResource("1_gsswn")
+identifiant = &"evenements-penurie"
+categorie = &"evenements"
+nom = "Pénurie"
+sous_categorie = "Économie et commerce"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Le prix de la ressource double. Les objets fabriqués avec augmentent de 25 %.",
+"Ce qu'il est": "Une ressource (fer, bois, sel, herbes) manque dans une ville : son prix s'envole.",
+"Inspiré de": "Prix D&D ±10 % (règles Économie)",
+"Où": "tous les biomes habités",
+"Quand": "À partir du mois 1",
+"Qui": "—",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "tous les biomes habités",
+"chance_pct": 80,
+"comment_eviter": "Rouvrir la source ou la route.",
+"condition": "La mine, la forêt ou la ferme qui fournit la ressource est détruite, ou sa route est coupée.",
+"declencheur": "condition",
+"description": "Une ressource (fer, bois, sel, herbes) manque dans une ville : son prix s'envole.",
+"duree_mois": 2,
+"effets_carte": "Le prix de la ressource double. Les objets fabriqués avec augmentent de 25 %.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "economie",
+"id": "penurie",
+"inspire_de": "Prix D&D ±10 % (règles Économie)",
+"intervalle_mois": 3,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 6,
+"modif_population_pct": 0,
+"modif_prix_pct": 100,
+"mois_max": 0,
+"mois_min": 1,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Pénurie",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Livrer la ressource (gros bénéfice)",
+"rarete": "commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

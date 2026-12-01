@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_n6rdl"]
+
+[resource]
+script = ExtResource("1_n6rdl")
+identifiant = &"sorts-projectile-magique"
+categorie = &"sorts"
+nom = "Projectile magique"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Évocation"
+}
+fiche = {
+"cible": "plusieurs",
+"classes": "ensorceleur, magicien",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "force",
+"des": {
+"bonus": 3,
+"faces": 4,
+"nombre": 3
+},
+"description": "3 fléchettes de 1d4+1 qui touchent toujours. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"duree_type": "instantane",
+"ecole": "evocation",
+"effets": [{
+"brique": "degats",
+"des": {
+"bonus": 1,
+"faces": 4,
+"nombre": 1
+},
+"par_niveau_sup_repetitions": 1,
+"quand": "toujours",
+"repartition_libre": true,
+"repetitions": 3,
+"type": "force"
+}],
+"etat_inflige": "",
+"id": "projectile_magique",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Projectile magique",
+"note_combat": "3 flechettes reparties librement, +1 flechette par niveau de sort au-dessus. Bloque par Bouclier.",
+"par_niveau_sup": 1,
+"portee": 24,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

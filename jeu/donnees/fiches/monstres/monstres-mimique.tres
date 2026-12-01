@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_05avi"]
+
+[resource]
+script = ExtResource("1_05avi")
+identifiant = &"monstres-mimique"
+categorie = &"monstres"
+nom = "Mimique"
+sous_categorie = "Monstruosités"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 11,
+"min": 4,
+"nom": "Pseudopode",
+"portee": 1,
+"type_degats": "contondant"
+}, {
+"max": 19,
+"min": 5,
+"nom": "Morsure",
+"portee": 1,
+"type_degats": "perforant"
+}],
+"caracteristiques": {
+"charisme": 8,
+"constitution": 15,
+"dexterite": 12,
+"force": 17,
+"intelligence": 5,
+"sagesse": 13
+},
+"comportement": "embuscade",
+"description": "Prend la forme d'un coffre ou d'une porte. Colle à ce qui le touche. Morsure : 1d8+3 + 1d8 acide. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "2",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "mimique",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 3,
+"nage": 0,
+"vol": 0
+},
+"nom": "Mimique",
+"rang": "commun",
+"resistances": {
+"acide": 100,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 5,
+"ca": 12,
+"des_de_vie": "9d8+18",
+"energie_max": 0,
+"initiative": 1,
+"pv_max": 58
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "monstruosite",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 450
+}

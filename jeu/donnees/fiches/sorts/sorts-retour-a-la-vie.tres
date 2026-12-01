@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_buvto"]
+
+[resource]
+script = ExtResource("1_buvto")
+identifiant = &"sorts-retour-a-la-vie"
+categorie = &"sorts"
+nom = "Retour à la vie"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Nécromancie"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "clerc, druide, paladin, rôdeur",
+"concentration": false,
+"cout_energie": 5,
+"degats_type": "soin",
+"des": {
+"bonus": 1,
+"faces": 0,
+"nombre": 0
+},
+"description": "Ramène à 1 PV une créature morte depuis moins d'une minute (diamant 300 or). Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "necromancie",
+"etat_inflige": "",
+"id": "retour_a_la_vie",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Retour à la vie",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_81ai7"]
+
+[resource]
+script = ExtResource("1_81ai7")
+identifiant = &"monstres-demi-liche"
+categorie = &"monstres"
+nom = "Demi-liche"
+sous_categorie = "Morts-vivants"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [],
+"caracteristiques": {
+"charisme": 20,
+"constitution": 10,
+"dexterite": 20,
+"force": 1,
+"intelligence": 20,
+"sagesse": 17
+},
+"comportement": "territorial",
+"description": "Crâne d'une liche, couvert de gemmes. Hurlement qui tue (0 PV, Con DD 15), piège les âmes. N'attaque que par ses actions légendaires (pas d'attaque simple). Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "18",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "demi_liche",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 0,
+"nage": 0,
+"vol": 6
+},
+"nom": "Demi-liche",
+"rang": "boss",
+"resistances": {
+"acide": 0,
+"contondant": 100,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 100,
+"perforant": 100,
+"poison": 100,
+"psychique": 100,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 100
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 20
+},
+"stats_combat": {
+"bonus_attaque": 0,
+"ca": 20,
+"des_de_vie": "20d4",
+"energie_max": 0,
+"initiative": 5,
+"pv_max": 50
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "mort_vivant",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 20000
+}

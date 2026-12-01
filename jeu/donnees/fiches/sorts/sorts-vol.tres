@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wevjb"]
+
+[resource]
+script = ExtResource("1_wevjb")
+identifiant = &"sorts-vol"
+categorie = &"sorts"
+nom = "Vol"
+sous_categorie = "Niveau 3"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "3",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "ensorceleur, magicien, occultiste",
+"concentration": true,
+"cout_energie": 5,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Vitesse de vol 12 cases. Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "vol",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 3,
+"nom": "Vol",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

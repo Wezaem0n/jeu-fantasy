@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_nisqn"]
+
+[resource]
+script = ExtResource("1_nisqn")
+identifiant = &"batiments-tour-de-mage"
+categorie = &"batiments"
+nom = "Tour de mage"
+sous_categorie = "Niveau 4 · Bourg"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Magie",
+"Durée de construction": "100 jours (÷ 7 en 1 contre 1)",
+"Effet": "Magiciens, objets magiques communs et peu communs.",
+"Entretien par jour": "25 po",
+"Il faut": "Bibliothèque",
+"Niveau de ville": "Niveau 4 · Bourg",
+"Origine des chiffres": "D&D (tour fortifiée, Guide du maître)",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "15 000 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

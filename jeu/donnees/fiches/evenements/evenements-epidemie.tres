@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ujv3r"]
+
+[resource]
+script = ExtResource("1_ujv3r")
+identifiant = &"evenements-epidemie"
+categorie = &"evenements"
+nom = "Épidémie"
+sous_categorie = "Catastrophes et saisons"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Les habitants baissent. Les héros qui entrent peuvent attraper la maladie (fiche État : Peste des égouts, Fièvre ricanante).",
+"Ce qu'il est": "Une maladie se répand de ville en ville le long des routes.",
+"Inspiré de": "Maladies du SRD (catalogue États)",
+"Où": "villes, marais, égouts",
+"Quand": "À partir du mois 4",
+"Qui": "Tout le monde dans la zone",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "tout_le_monde",
+"biomes": "villes, marais, égouts",
+"chance_pct": 50,
+"comment_eviter": "Mettre la ville en quarantaine (commerce coupé) ou soigner les malades (temple, sort Restauration partielle).",
+"condition": "Plus probable après une famine, une guerre ou une inondation.",
+"declencheur": "date_tiree",
+"description": "Une maladie se répand de ville en ville le long des routes.",
+"duree_mois": 3,
+"effets_carte": "Les habitants baissent. Les héros qui entrent peuvent attraper la maladie (fiche État : Peste des égouts, Fièvre ricanante).",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "Chaque mois, la maladie gagne une ville reliée par une route.",
+"factions": "",
+"factions_changees": "",
+"famille": "catastrophe",
+"id": "epidemie",
+"inspire_de": "Maladies du SRD (catalogue États)",
+"intervalle_mois": 24,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 2,
+"modif_population_pct": -20,
+"modif_prix_pct": 30,
+"mois_max": 0,
+"mois_min": 4,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Épidémie",
+"nombre_camps": 2,
+"preparation_mois": 0,
+"quete": "Trouver le remède (herbes rares, prêtre)",
+"rarete": "peu_commun",
+"rayon": 10,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

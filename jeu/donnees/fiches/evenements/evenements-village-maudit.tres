@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_v2wri"]
+
+[resource]
+script = ExtResource("1_v2wri")
+identifiant = &"evenements-village-maudit"
+categorie = &"evenements"
+nom = "Village maudit"
+sous_categorie = "Magie et mystères"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Le village produit 50 % de moins et perd des habitants chaque mois. Il donne un état Malédiction aux héros qui y dorment.",
+"Ce qu'il est": "Une sorcière maudit un village : ses récoltes pourrissent et ses habitants dépérissent.",
+"Inspiré de": "Guenaudes et malédictions (SRD)",
+"Où": "marais, forêt tempérée",
+"Quand": "À partir du mois 2",
+"Qui": "guenaude",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "village",
+"biomes": "marais, forêt tempérée",
+"chance_pct": 50,
+"comment_eviter": "Tuer la guenaude ou lever la malédiction.",
+"condition": "Un village à moins de 6 cases d'un marais.",
+"declencheur": "date_tiree",
+"description": "Une sorcière maudit un village : ses récoltes pourrissent et ses habitants dépérissent.",
+"duree_mois": 0,
+"effets_carte": "Le village produit 50 % de moins et perd des habitants chaque mois. Il donne un état Malédiction aux héros qui y dorment.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "magie",
+"id": "village_maudit",
+"inspire_de": "Guenaudes et malédictions (SRD)",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "village",
+"max_par_partie": 2,
+"modif_population_pct": -5,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "guenaude",
+"monstres_apparus": "une guenaude et ses serviteurs",
+"nom": "Village maudit",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Lever la malédiction",
+"rarete": "peu_commun",
+"rayon": 0,
+"recurrent": false,
+"resolution": "quete",
+"structure_creee": "",
+"version": "v1"
+}

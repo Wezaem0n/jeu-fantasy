@@ -1,0 +1,187 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8bmqj"]
+
+[resource]
+script = ExtResource("1_8bmqj")
+identifiant = &"biomes-montagnes"
+categorie = &"biomes"
+nom = "Montagnes"
+sous_categorie = "Biomes de la carte"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Monstres rares ou boss": "Roc, Dragon rouge, Géant des nuages",
+"Monstres typiques": "Aigle géant, Gargouille, Géant de pierre, Troll, Harpie, Vouivre, Griffon, Kobold"
+}
+fiche = {
+"cases": [{
+"bonus_ca": 1,
+"cout_deplacement": 2,
+"mana": 0,
+"modif_vision": 2,
+"nom": "Pente rocheuse",
+"nourriture": 0,
+"or": 1,
+"production": 2,
+"proportion_pct": 50
+}, {
+"bonus_ca": 0,
+"cout_deplacement": 2,
+"mana": 0,
+"modif_vision": 1,
+"nom": "Col",
+"nourriture": 0,
+"or": 0,
+"production": 1,
+"proportion_pct": 30
+}, {
+"bonus_ca": 2,
+"cout_deplacement": 5,
+"mana": 0,
+"modif_vision": 3,
+"nom": "Pic infranchissable",
+"nourriture": 0,
+"or": 1,
+"production": 0,
+"proportion_pct": 20
+}],
+"description": "Sommets escarpés, air raréfié, mines naines et antres de dragons. Provisoire : génération, rendements des cases et ressources (D&D ne les chiffre pas). Terrain difficile = coût 2 (règle D&D).",
+"famille": "terrestre",
+"generation": {
+"altitude": {
+"max": 100,
+"min": 70
+},
+"humidite": {
+"max": 70,
+"min": 20
+},
+"part_carte_pct": 10,
+"temperature": {
+"max": 50,
+"min": 0
+}
+},
+"id": "montagnes",
+"licence": "generique",
+"nom": "Montagnes",
+"rencontres": [{
+"groupe_max": 2,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "aigle_geant",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 4,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "gargouille",
+"niveau_max": 4,
+"niveau_min": 2,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 3,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "geant_de_pierre",
+"niveau_max": 9,
+"niveau_min": 7,
+"poids": 10,
+"rang": "elite"
+}, {
+"groupe_max": 3,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "troll",
+"niveau_max": 7,
+"niveau_min": 5,
+"poids": 10,
+"rang": "elite"
+}, {
+"groupe_max": 6,
+"groupe_min": 2,
+"moment": "toujours",
+"monstre": "harpie",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 2,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "vouivre",
+"niveau_max": 8,
+"niveau_min": 6,
+"poids": 10,
+"rang": "elite"
+}, {
+"groupe_max": 4,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "griffon",
+"niveau_max": 4,
+"niveau_min": 2,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 12,
+"groupe_min": 4,
+"moment": "toujours",
+"monstre": "kobold",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "roc",
+"niveau_max": 13,
+"niveau_min": 11,
+"poids": 2,
+"rang": "rare"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "dragon_rouge",
+"niveau_max": 19,
+"niveau_min": 17,
+"poids": 1,
+"rang": "boss"
+}, {
+"groupe_max": 2,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "geant_des_nuages",
+"niveau_max": 11,
+"niveau_min": 9,
+"poids": 2,
+"rang": "elite"
+}],
+"ressources": [{
+"frequence_pct": 30,
+"id": "acier",
+"rendement": 2
+}, {
+"frequence_pct": 30,
+"id": "pierre_marbre_granit_obsidienne",
+"rendement": 2
+}, {
+"frequence_pct": 5,
+"id": "pierres_precieuses",
+"rendement": 1
+}, {
+"frequence_pct": 2,
+"id": "mithral",
+"rendement": 1
+}],
+"version": "v1"
+}

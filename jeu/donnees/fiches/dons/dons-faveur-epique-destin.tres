@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_14g1s"]
+
+[resource]
+script = ExtResource("1_14g1s")
+identifiant = &"dons-faveur-epique-destin"
+categorie = &"dons"
+nom = "Faveur épique : destin"
+sous_categorie = "Dons du SRD"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Modifie le résultat d'un allié ou ennemi",
+"Statut": "[SRD]"
+}
+fiche = {
+"bonus": {
+"attaque": 0,
+"ca": 0,
+"charisme": 0,
+"constitution": 0,
+"degats": 0,
+"deplacement": 0,
+"dexterite": 0,
+"force": 0,
+"initiative": 0,
+"intelligence": 0,
+"pv_par_niveau": 0,
+"sagesse": 1
+},
+"categorie": "faveur_epique",
+"competences": 0,
+"description": "Ajoute ou retire 2d4 à un jet vu, une fois par repos. Valeurs D&D 2024 (SRD 5.2).",
+"effet": "Ajoute ou retire 2d4 à un jet vu, une fois par repos.",
+"id": "faveur_epique_destin",
+"licence": "srd",
+"niveau_min": 19,
+"nom": "Faveur épique : destin",
+"prerequis": "Niveau 19",
+"version": "v1"
+}

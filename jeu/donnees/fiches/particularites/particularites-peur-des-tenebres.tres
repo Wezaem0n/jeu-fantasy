@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ce6uq"]
+
+[resource]
+script = ExtResource("1_ce6uq")
+identifiant = &"particularites-peur-des-tenebres"
+categorie = &"particularites"
+nom = "Peur des ténèbres"
+sous_categorie = "Malus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Malus la nuit et sous terre",
+"Type": "Malus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"cible": "toutes",
+"description": "−10 % de chance la nuit et sous terre. Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "−10 % de chance la nuit et sous terre.",
+"id": "peur_des_tenebres",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 0,
+"modif_degats_pct": 0,
+"modif_deplacement": 0,
+"modif_initiative": 0,
+"modif_pv_pct": 0,
+"nom": "Peur des ténèbres",
+"origine": "anomalie_compensee",
+"poids": 5,
+"type": "malus",
+"version": "v1"
+}

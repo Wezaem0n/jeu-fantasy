@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kh8u6"]
+
+[resource]
+script = ExtResource("1_kh8u6")
+identifiant = &"sorts-graisse"
+categorie = &"sorts"
+nom = "Graisse"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "magicien",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Sol glissant. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"duree_type": "rounds",
+"ecole": "invocation",
+"effets": [{
+"a_l_entree": [{
+"brique": "etat",
+"etat": "etats-a-terre",
+"sauvegarde": {
+"stat": "dexterite"
+}
+}],
+"brique": "zone",
+"duree": {
+"type": "rounds",
+"valeur": 10
+},
+"fin_tour_dedans": [{
+"brique": "etat",
+"etat": "etats-a-terre",
+"sauvegarde": {
+"stat": "dexterite"
+}
+}],
+"forme": "cube",
+"quand": "toujours",
+"taille": 2,
+"terrain": "difficile"
+}],
+"etat_inflige": "etats-a-terre",
+"forme_zone": "cube",
+"id": "graisse",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Graisse",
+"note_combat": "zone 1 corrigee en 2 : carre de 3 m (D&D). Sauvegarde a l'apparition, en entrant et en finissant son tour dedans.",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 2
+}

@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8jh7a"]
+
+[resource]
+script = ExtResource("1_8jh7a")
+identifiant = &"particularites-vie-courte"
+categorie = &"particularites"
+nom = "Vie courte"
+sous_categorie = "Malus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Vieillit et meurt plus vite",
+"Type": "Malus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"cible": "personnage",
+"description": "Durée de vie divisée par deux. Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "Durée de vie divisée par deux.",
+"id": "vie_courte",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 0,
+"modif_degats_pct": 0,
+"modif_deplacement": 0,
+"modif_initiative": 0,
+"modif_pv_pct": 0,
+"nom": "Vie courte",
+"origine": "anomalie_compensee",
+"poids": 5,
+"type": "malus",
+"version": "v1"
+}

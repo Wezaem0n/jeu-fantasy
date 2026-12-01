@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_hghok"]
+
+[resource]
+script = ExtResource("1_hghok")
+identifiant = &"liens-groupe-soude"
+categorie = &"liens"
+nom = "Groupe soudé"
+sous_categorie = "Liens du groupe (cohésion)"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Cohésion de +60 ou plus : +10 % à toutes les chances de réussite, avantage contre la peur et le charme, une action coordonnée par combat.",
+"Inspiré de (D&D)": "Sort Bénédiction (+1d4, environ +10 %) et Inspiration de D&D"
+}
+fiche = {
+"avantage": "",
+"bonus_initiative": 1,
+"bonus_reussite_pct": 10,
+"cibles": "heros_principal, personnage_secondaire",
+"classe_requise": "",
+"cohesion_max": 100,
+"cohesion_min": 60,
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Cohésion de +60 ou plus : +10 % à toutes les chances de réussite, avantage contre la peur et le charme, une action coordonnée par combat.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Action coordonnée : une fois par combat, deux membres du groupe côte à côte agissent au même moment. Avantage aux résistances contre les états Effrayé et Charmé.",
+"entretien_or": 0,
+"famille": "cohesion",
+"id": "groupe_soude",
+"inspire_de": "Sort Bénédiction (+1d4, environ +10 %) et Inspiration de D&D",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"modificateurs": [],
+"niveau_min": 1,
+"nom": "Groupe soudé",
+"nombre_max": 0,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_v17so"]
+
+[resource]
+script = ExtResource("1_v17so")
+identifiant = &"sorts-brume-mortelle"
+categorie = &"sorts"
+nom = "Brume mortelle"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "ensorceleur, magicien",
+"concentration": true,
+"cout_energie": 7,
+"degats_type": "poison",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 5
+},
+"description": "Brouillard toxique qui avance. Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "brume_mortelle",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 5,
+"nom": "Brume mortelle",
+"par_niveau_sup": 1,
+"portee": 24,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "constitution",
+"version": "v1",
+"zone": 4
+}

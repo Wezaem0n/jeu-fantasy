@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_132gq"]
+
+[resource]
+script = ExtResource("1_132gq")
+identifiant = &"liens-famille"
+categorie = &"liens"
+nom = "Famille"
+sous_categorie = "Liens entre personnages"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Parents, enfants, fratrie : ils aident volontiers, mais peuvent être enlevés ou menacés.",
+"Inspiré de (D&D)": "Liens d'historique de D&D"
+}

@@ -1,0 +1,239 @@
+class_name Combattant
+extends RefCounted
+## Une créature sur le plan de combat : héros, compagnon ou monstre.
+##
+## Ses chiffres de base ne changent pas pendant le combat ; CA, attaque et vitesse se
+## recalculent à chaque lecture à partir des modificateurs actifs (règle commune de
+## [02] : rien n'est écrit en dur, rien n'est à défaire quand un effet tombe).
+
+const JOUEUR: StringName = &"joueur"
+const MONSTRES: StringName = &"monstres"
+## Rangs de fiche qui font d'un monstre le chef de son groupe (moral).
+const RANGS_DE_CHEF: Array[String] = ["elite", "chef", "boss"]
+
+var id: String = ""
+var nom: String = ""
+var camp: StringName = MONSTRES
+## Vrai pour un personnage à niveau du joueur : à 0 PV il tombe et lutte contre la mort.
+var est_personnage: bool = false
+var personnage: Personnage
+## Fiche d'origine : les monstres d'une même fiche partagent leur jet d'initiative.
+var fiche_id: StringName = &""
+var niveau: int = 1
+var maitrise: int = 2
+
+var pv: int = 1
+var pv_max: int = 1
+var ca_base: int = 10
+var vitesse_base: int = 6 ## en cases de 1,5 m
+var caracteristiques: Dictionary = {}
+var sauvegardes_maitrisees: Array[String] = []
+## {nom, bonus, des (Vector3i), portee, type, qualite}
+var attaques: Array[Dictionary] = []
+## Les fiches Capacité de la créature (pouvoirs, actions de classe).
+var capacites: Array[FicheData] = []
+var profil: String = "agressif"
+var intelligence: int = 10
+var type_creature: String = ""
+var est_chef: bool = false
+var taille: int = 1
+## Type de dégâts -> % retiré (50 = résistance, 100 = immunité, −100 = vulnérabilité).
+var resistances: Dictionary = {}
+var immunites_etats: Array = []
+
+var case: Vector2i = Vector2i.ZERO
+var initiative: int = 0
+## Id d'état (etats-a-terre…) -> {fin, round, source}.
+var etats: Dictionary = {}
+## Modificateurs actifs : {nom, chiffre, valeur, condition, fin, round, source}.
+var modificateurs: Array[Dictionary] = []
+
+# Ce qu'il reste à jouer ce tour-ci.
+var actions: int = 0
+var actions_bonus: int = 0
+var reaction: bool = true
+var deplacement: int = 0
+## Utilisations limitées : clé -> nombre restant (second souffle, fougue, recharges).
+var ressources: Dictionary = {}
+## Effets limités à 1 fois par tour déjà utilisés ce tour (id de brique).
+var deja_ce_tour: Dictionary = {}
+
+var jets_reussis: int = 0
+var jets_rates: int = 0
+var stable: bool = false
+var mort: bool = false
+var sorti: bool = false ## a quitté le plan (fuite)
+var en_fuite: bool = false ## moral brisé : cherche à sortir
+var rendu: bool = false
+var surpris: bool = false
+var cause_de_mort: String = ""
+
+
+## Encore dans le combat : ni mort, ni sorti, ni rendu (peut être à terre à 0 PV).
+func est_present() -> bool:
+	return not mort and not sorti and not rendu
+
+
+## Conscient et capable d'agir.
+func est_debout() -> bool:
+	return est_present() and pv > 0 and not a_etat(&"etats-inconscient") and not a_etat(&"etats-neutralise")
+
+
+func a_etat(etat: StringName) -> bool:
+	return etats.has(etat)
+
+
+func modificateur_de(carac: String) -> int:
+	return Personnage.modificateur_de(int(caracteristiques.get(carac, 10)))
+
+
+## Bonus à une sauvegarde : modificateur, plus la maîtrise si la classe la maîtrise.
+func bonus_sauvegarde(carac: String) -> int:
+	return modificateur_de(carac) + (maitrise if sauvegardes_maitrisees.has(carac) else 0)
+
+
+## Somme des modificateurs actifs d'un chiffre (ca, attaque, degats, vitesse…).
+## Deux effets du même nom ne se cumulent pas : on garde le plus fort.
+func total_modificateurs(chiffre: String) -> int:
+	var par_nom := {}
+	for modif in modificateurs:
+		if modif.get("chiffre") == chiffre and (modif.get("valeur") is int or modif.get("valeur") is float):
+			var nom_modif: String = modif.get("nom", "")
+			par_nom[nom_modif] = maxi(int(par_nom.get(nom_modif, -1000)), int(modif["valeur"]))
+	var total := 0
+	for valeur: int in par_nom.values():
+		total += valeur
+	return total
+
+
+func a_modificateur(chiffre: String, valeur: Variant = null) -> bool:
+	for modif in modificateurs:
+		if modif.get("chiffre") == chiffre and (valeur == null or modif.get("valeur") == valeur):
+			return true
+	return false
+
+
+func ca() -> int:
+	return ca_base + total_modificateurs("ca")
+
+
+func vitesse() -> int:
+	var v := maxi(0, vitesse_base + total_modificateurs("vitesse"))
+	if a_etat(&"etats-entrave") or a_etat(&"etats-agrippe"):
+		return 0
+	return v
+
+
+## Les dégâts après résistance, vulnérabilité ou immunité.
+func degats_apres_resistance(degats: int, type_degats: String) -> int:
+	var retire := int(resistances.get(type_degats, 0))
+	if retire >= 100:
+		return 0
+	if retire <= -100:
+		return degats * 2
+	if retire >= 50:
+		return degats / 2
+	return degats
+
+
+func capacite(id_capacite: StringName) -> FicheData:
+	for fiche in capacites:
+		if fiche.identifiant == id_capacite:
+			return fiche
+	return null
+
+
+func attaques_au_contact() -> Array[Dictionary]:
+	return attaques.filter(func(a: Dictionary) -> bool: return int(a["portee"]) <= 1)
+
+
+func attaques_a_distance() -> Array[Dictionary]:
+	return attaques.filter(func(a: Dictionary) -> bool: return int(a["portee"]) > 1)
+
+
+## Un monstre tiré de sa fiche de l'app (stats_combat, attaques, capacités).
+static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) -> Combattant:
+	var c := Combattant.new()
+	c.id = "%s-%d" % [fiche.identifiant, numero]
+	c.nom = fiche.nom if numero <= 1 else "%s %d" % [fiche.nom, numero]
+	c.camp = MONSTRES
+	c.fiche_id = fiche.identifiant
+	var stats: Dictionary = fiche.valeur("stats_combat", {})
+	c.pv_max = maxi(1, int(stats.get("pv_max", 1)))
+	c.pv = c.pv_max
+	c.ca_base = int(stats.get("ca", 10))
+	c.vitesse_base = int((fiche.valeur("mouvement", {}) as Dictionary).get("marche", 6))
+	c.caracteristiques = (fiche.valeur("caracteristiques", {}) as Dictionary).duplicate()
+	var bonus_attaque := int(stats.get("bonus_attaque", 0))
+	for attaque: Dictionary in fiche.valeur("attaques", []):
+		var nom_attaque := str(attaque.get("nom", "Attaque"))
+		var des_attaque := RegleReussite.des_depuis_texte(nom_attaque)
+		if des_attaque == Vector3i.ZERO:
+			des_attaque = RegleReussite.des_depuis_bornes(int(attaque.get("min", 1)), int(attaque.get("max", 1)))
+		c.attaques.append({"nom": nom_attaque.get_slice(" (", 0), "bonus": bonus_attaque, "des": des_attaque,
+			"portee": int(attaque.get("portee", 1)), "type": str(attaque.get("type_degats", "contondant")), "qualite": ""})
+	for id_capacite: Variant in fiche.valeur("capacites", []):
+		var capacite_fiche := catalogue.fiche(StringName(str(id_capacite)))
+		if capacite_fiche:
+			c.capacites.append(capacite_fiche)
+	c.profil = str(fiche.valeur("comportement", "agressif"))
+	c.intelligence = int(c.caracteristiques.get("intelligence", 10))
+	c.type_creature = str(fiche.valeur("type_creature", ""))
+	c.est_chef = RANGS_DE_CHEF.has(str(fiche.valeur("rang", "")))
+	c.taille = int(fiche.valeur("taille", 1))
+	c.resistances = (fiche.valeur("resistances", {}) as Dictionary).duplicate()
+	c.immunites_etats = (fiche.valeur("immunites_etats", []) as Array).duplicate()
+	var recharges: Dictionary = fiche.valeur("recharges", {})
+	for id_capacite: String in recharges:
+		c.ressources[id_capacite] = 1
+	return c
+
+
+## Un personnage du joueur. Son équipement de J1 vient des réglages (paquetage de
+## classe, Provisoire) en attendant l'inventaire de [03].
+static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reglages) -> Combattant:
+	var c := Combattant.new()
+	c.id = p.identifiant
+	c.nom = p.nom
+	c.camp = JOUEUR
+	c.est_personnage = true
+	c.personnage = p
+	c.niveau = p.niveau
+	c.maitrise = RegleReussite.maitrise(p.niveau)
+	c.pv_max = p.pv_max
+	c.pv = p.pv
+	c.caracteristiques = p.caracteristiques.duplicate()
+	c.intelligence = int(c.caracteristiques.get("intelligence", 10))
+	var espece := catalogue.fiche(p.espece)
+	c.vitesse_base = int(espece.valeur("deplacement", 6)) if espece else 6
+	var classe := catalogue.fiche(p.classe)
+	if classe:
+		for carac in str(classe.valeur("sauvegardes", "")).split(","):
+			if not carac.strip_edges().is_empty():
+				c.sauvegardes_maitrisees.append(carac.strip_edges())
+	var paquetage: Dictionary = reglages.valeur("paquetage_j1.%s" % p.classe, {})
+	c.ca_base = int(paquetage.get("ca_fixe", 10)) + (c.modificateur_de("dexterite") if bool(paquetage.get("ca_plus_dex", true)) else 0)
+	var arme := catalogue.fiche(StringName(str(paquetage.get("arme", ""))))
+	if arme:
+		var carac_arme := str(arme.valeur("stat_attaque", "force"))
+		c.attaques.append({"nom": arme.nom, "bonus": c.modificateur_de(carac_arme) + c.maitrise,
+			"des": Vector3i(1, int(arme.valeur("degats_max", 4)), c.modificateur_de(carac_arme) + int(paquetage.get("bonus_degats", 0))),
+			"portee": int((arme.valeur("portee", {}) as Dictionary).get("max", 1)),
+			"type": str(arme.valeur("degats_type", "contondant")), "qualite": str(arme.valeur("qualite", "ordinaire"))})
+	for id_sort: Variant in paquetage.get("sorts_d_attaque", []):
+		var sort := catalogue.fiche(StringName(str(id_sort)))
+		if sort and str(sort.valeur("resolution", "")) == "attaque":
+			var des_sort: Dictionary = sort.valeur("des", {})
+			var carac_sort := str((classe.valeur("incantation", {}) as Dictionary).get("carac", "intelligence")) if classe else "intelligence"
+			c.attaques.append({"nom": sort.nom, "bonus": c.modificateur_de(carac_sort) + c.maitrise,
+				"des": Vector3i(int(des_sort.get("nombre", 1)), int(des_sort.get("faces", 4)), int(des_sort.get("bonus", 0))),
+				"portee": int(sort.valeur("portee", 1)), "type": str(sort.valeur("degats_type", "force")), "qualite": ""})
+	# Capacités de classe du paquetage, gardées si le niveau D&D les donne déjà ;
+	# leurs utilisations viennent de la fiche (rendues par les repos, fil [01]).
+	for id_capacite: Variant in paquetage.get("capacites", []):
+		var capacite_fiche := catalogue.fiche(StringName(str(id_capacite)))
+		if capacite_fiche and int(capacite_fiche.valeur("niveau_obtention", 1)) <= RegleReussite.niveau_dnd(p.niveau):
+			c.capacites.append(capacite_fiche)
+			if int(capacite_fiche.valeur("utilisations", 0)) > 0:
+				c.ressources[String(capacite_fiche.identifiant)] = int(capacite_fiche.valeur("utilisations", 0))
+	return c

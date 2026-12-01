@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_tnlew"]
+
+[resource]
+script = ExtResource("1_tnlew")
+identifiant = &"sorts-envoutement"
+categorie = &"sorts"
+nom = "Envoûtement"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "plusieurs",
+"classes": "barde, occultiste",
+"concentration": true,
+"cout_energie": 3,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Fascine les créatures. Coût en mana : points de sort de D&D.",
+"duree": 10,
+"ecole": "enchantement",
+"etat_inflige": "",
+"id": "envoutement",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Envoûtement",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

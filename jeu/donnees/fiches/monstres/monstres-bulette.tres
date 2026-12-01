@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_57ct6"]
+
+[resource]
+script = ExtResource("1_57ct6")
+identifiant = &"monstres-bulette"
+categorie = &"monstres"
+nom = "Bulette"
+sous_categorie = "Monstruosités"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 52,
+"min": 8,
+"nom": "Morsure",
+"portee": 1,
+"type_degats": "perforant"
+}],
+"caracteristiques": {
+"charisme": 5,
+"constitution": 21,
+"dexterite": 11,
+"force": 19,
+"intelligence": 2,
+"sagesse": 10
+},
+"comportement": "agressif",
+"description": "Requin de terre. Saut mortel qui renverse. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "5",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "bulette",
+"licence": "srd",
+"lien": {
+"difficulte": 15,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": true,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 8,
+"marche": 8,
+"nage": 0,
+"vol": 0
+},
+"nom": "Bulette",
+"rang": "elite",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 7,
+"ca": 17,
+"des_de_vie": "9d10+45",
+"energie_max": 0,
+"initiative": 0,
+"pv_max": 94
+},
+"taille": 2,
+"tirage": "plus_moins_2",
+"type_creature": "monstruosite",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 1800
+}

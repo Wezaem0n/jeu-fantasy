@@ -1,0 +1,35 @@
+{
+  "_note": "Chiffres des règles encore Proposées ou Provisoires, gardés hors du code pour pouvoir les changer sans toucher aux scripts. Chaque valeur cite sa règle.",
+  "succession": {
+    "_regle": "Règles du jeu, Personnages : R13 (héritier), Proposé",
+    "delai_heritier_jours": 1,
+    "part_xp_heritage": 0.2
+  },
+  "paquetage_j1": {
+    "_regle": "Provisoire : équipement de départ de J1 en attendant l'inventaire de [03] (R11) et les armures de l'app. Chiffres de D&D : cotte de mailles 16 + bouclier 2 ; sans armure 10 + Dex.",
+    "classes-guerrier": {
+      "arme": "armes-epee-longue",
+      "ca_fixe": 18,
+      "ca_plus_dex": false,
+      "bonus_degats": 0,
+      "capacites": [
+        "capacites-second-souffle",
+        "capacites-fougue-action-supplementaire"
+      ]
+    },
+    "classes-magicien": {
+      "arme": "armes-baton",
+      "ca_fixe": 10,
+      "ca_plus_dex": true,
+      "sorts_d_attaque": [
+        "sorts-trait-de-feu"
+      ]
+    }
+  },
+  "combat": {
+    "_regle": "[02] 2.8 et 2.7, Proposé",
+    "rounds_max": 100,
+    "chance_jet_contre_la_mort": 55,
+    "dd_moral": 10
+  }
+}

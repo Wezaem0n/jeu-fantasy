@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_c06ls"]
+
+[resource]
+script = ExtResource("1_c06ls")
+identifiant = &"capacites-destruction-des-morts-vivants"
+categorie = &"capacites"
+nom = "Destruction des morts-vivants"
+sous_categorie = "Clerc"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Clerc"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "clerc",
+"cout_energie": 0,
+"description": "Renvoi brûlant (D&D 2024) : les morts-vivants renvoyés subissent des dégâts radiants (Sag × 1d8).",
+"duree": 0,
+"effet": "Renvoi brûlant (D&D 2024) : les morts-vivants renvoyés subissent des dégâts radiants (Sag × 1d8).",
+"id": "destruction_des_morts_vivants",
+"licence": "srd",
+"niveau_obtention": 5,
+"nom": "Destruction des morts-vivants",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_3xsbs"]
+
+[resource]
+script = ExtResource("1_3xsbs")
+identifiant = &"etats-froid-extreme"
+categorie = &"etats"
+nom = "Froid extrême"
+sous_categorie = "Environnement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "Épuisement sans protection",
+"Famille": "Environnement",
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Sous −18 °C : sauvegarde de Con DD 10 par heure ou épuisement.",
+"duree": 0,
+"famille": "environnement",
+"fin": "fin_de_duree",
+"id": "froid_extreme",
+"licence": "srd",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Froid extrême",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 10,
+"sauvegarde_stat": "constitution",
+"version": "v1"
+}

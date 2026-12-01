@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_bu7b3"]
+
+[resource]
+script = ExtResource("1_bu7b3")
+identifiant = &"sorts-fracassement"
+categorie = &"sorts"
+nom = "Fracassement"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Évocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, ensorceleur, magicien, occultiste",
+"concentration": false,
+"cout_energie": 3,
+"degats_type": "tonnerre",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 3
+},
+"description": "Bruit qui brise. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "fracassement",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 2,
+"nom": "Fracassement",
+"par_niveau_sup": 1,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "constitution",
+"version": "v1",
+"zone": 2
+}

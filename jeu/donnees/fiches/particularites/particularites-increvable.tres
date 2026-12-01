@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_dyrk8"]
+
+[resource]
+script = ExtResource("1_dyrk8")
+identifiant = &"particularites-increvable"
+categorie = &"particularites"
+nom = "Increvable"
+sous_categorie = "Bonus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Survit une fois par combat à un coup mortel",
+"Type": "Bonus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"cible": "personnage",
+"description": "Une fois par combat, reste à 1 PV au lieu de 0. Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "Une fois par combat, reste à 1 PV au lieu de 0.",
+"id": "increvable",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 0,
+"modif_degats_pct": 0,
+"modif_deplacement": 0,
+"modif_initiative": 0,
+"modif_pv_pct": 0,
+"nom": "Increvable",
+"origine": "anomalie_benie",
+"poids": 3,
+"type": "bonus",
+"version": "v1"
+}

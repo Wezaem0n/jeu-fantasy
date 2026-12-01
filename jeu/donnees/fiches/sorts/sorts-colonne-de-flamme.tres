@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8b4td"]
+
+[resource]
+script = ExtResource("1_8b4td")
+identifiant = &"sorts-colonne-de-flamme"
+categorie = &"sorts"
+nom = "Colonne de flamme"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Évocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "clerc",
+"concentration": false,
+"cout_energie": 7,
+"degats_type": "feu",
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 5
+},
+"description": "+5d6 radiant. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"ecole": "evocation",
+"etat_inflige": "",
+"id": "colonne_de_flamme",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 5,
+"nom": "Colonne de flamme",
+"par_niveau_sup": 1,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "dexterite",
+"version": "v1",
+"zone": 2
+}

@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_uhnq0"]
+
+[resource]
+script = ExtResource("1_uhnq0")
+identifiant = &"villages-village-elfe-sylvestre"
+categorie = &"villages"
+nom = "Village elfe sylvestre"
+sous_categorie = "Une seule espèce"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Indifférent",
+"Biomes": "forêt ancienne et féerique, forêt tempérée",
+"Bâtiments": "Source sacrée, puits magique, arbre-cœur ; Académie de magie, bibliothèque, scriptorium",
+"Ce qu'il apporte": "Archers et rôdeurs, sorts, herbes rares. Commerce seulement si amical.",
+"Ce qu'il est": "Des maisons dans les arbres, invisibles depuis le sol, gardées par des archers.",
+"Espèces": "Elfe",
+"Faction": "Royaume elfique",
+"Habitants au départ": "50 à 200"
+}
+fiche = {
+"agressivite": 2,
+"apport": "Archers et rôdeurs, sorts, herbes rares. Commerce seulement si amical.",
+"attitude_depart": "indifferent",
+"batiments": "Source sacrée, puits magique, arbre-cœur ; Académie de magie, bibliothèque, scriptorium",
+"biomes": "forêt ancienne et féerique, forêt tempérée",
+"commerce": false,
+"croissance": 2,
+"defense": 4,
+"description": "Des maisons dans les arbres, invisibles depuis le sol, gardées par des archers.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Elfe",
+"part_pct": 100
+}],
+"evenements": "Incendie de forêt, Guerre entre deux villes (contre orcs)",
+"expansion": 2,
+"faction": "royaume_elfique",
+"id": "village_elfe",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Village elfe sylvestre",
+"par_carte_max": 3,
+"placement": "au cœur d'une forêt",
+"population_max": 200,
+"population_min": 50,
+"recrutement": true,
+"richesse": 300,
+"soldats": 25,
+"type": "village",
+"version": "v1"
+}

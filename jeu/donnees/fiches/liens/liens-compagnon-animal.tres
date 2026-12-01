@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_df07h"]
+
+[resource]
+script = ExtResource("1_df07h")
+identifiant = &"liens-compagnon-animal"
+categorie = &"liens"
+nom = "Compagnon animal"
+sous_categorie = "Liens avec les monstres"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Une bête liée par magie qui combat aux côtés du rôdeur.",
+"Inspiré de (D&D)": "Rôdeur Maître des bêtes, compagnon primordial (D&D)"
+}
+fiche = {
+"avantage": "",
+"cibles": "bete",
+"classe_requise": "Rôdeur maître des bêtes, niveau 3",
+"combat_possible": false,
+"controle": "ordres",
+"cout_or": 0,
+"description": "Une bête liée par magie qui combat aux côtés du rôdeur.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Agit juste après le rôdeur. Ses PV et son attaque montent avec le niveau du rôdeur. S'il meurt, le rôdeur peut le rappeler après un repos long.",
+"entretien_or": 0,
+"famille": "lien_monstre",
+"id": "compagnon_animal",
+"inspire_de": "Rôdeur Maître des bêtes, compagnon primordial (D&D)",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 100,
+"methode": "capacite",
+"modif_prix_pct": 0,
+"niveau_min": 3,
+"nom": "Compagnon animal",
+"nombre_max": 1,
+"rupture": "mort_du_maitre",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

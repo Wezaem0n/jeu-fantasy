@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_x6601"]
+
+[resource]
+script = ExtResource("1_x6601")
+identifiant = &"armes-marteau-de-guerre"
+categorie = &"armes"
+nom = "Marteau de guerre"
+sous_categorie = "De guerre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre",
+"Dégâts": "Contondant",
+"Portée": "Corps à corps"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 10
+},
+"degats_max": 8,
+"degats_type": "contondant",
+"description": "Marteau lourd, à une ou deux mains. Maîtrise D&D 5.2 : Poussée (repousse de 2 cases).",
+"famille": "masse",
+"id": "marteau_de_guerre",
+"licence": "srd",
+"mains": "polyvalente",
+"maitrise_arme": "repousser",
+"materiau": "acier",
+"nom": "Marteau de guerre",
+"poids": 2.5,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 15,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

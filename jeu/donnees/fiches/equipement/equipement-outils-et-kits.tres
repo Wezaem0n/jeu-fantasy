@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_pqf6e"]
+
+[resource]
+script = ExtResource("1_pqf6e")
+identifiant = &"equipement-outils-et-kits"
+categorie = &"equipement"
+nom = "Outils et kits"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Éléments": "Outils de voleur, d'herboriste, d'alchimiste, de forgeron, de menuisier, de cartographe, de soigneur, kit de déguisement, kit d'empoisonneur"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "outil",
+"charges": 0,
+"competence": "Dextérité (crocheter, désamorcer)",
+"description": "Outils D&D : de voleur 25 or, d'herboriste 5 or (potions de soins), d'alchimiste 50 or, de forgeron 20 or, de menuisier 8 or, de cartographe 15 or, de soigneur 5 or, kit de déguisement 25 or, kit d'empoisonneur 50 or. La maîtrise ajoute le bonus de maîtrise au jet.",
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "outils_et_kits",
+"licence": "srd",
+"materiau": "",
+"nom": "Outils de voleur",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 0.5,
+"prerequis": "",
+"prix": 25,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_qjtxb"]
+
+[resource]
+script = ExtResource("1_qjtxb")
+identifiant = &"sorts-contact-glacial"
+categorie = &"sorts"
+nom = "Contact glacial"
+sous_categorie = "Niveau 0 (mineurs)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "0",
+"École": "Nécromancie"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "ensorceleur, magicien, occultiste",
+"concentration": false,
+"cout_energie": 0,
+"degats_type": "necrotique",
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 1
+},
+"description": "Main spectrale : la cible ne peut plus regagner de PV jusqu'à ton prochain tour. Les dés augmentent aux niveaux 5, 11 et 17 du lanceur. Tour de magie : gratuit, à volonté.",
+"duree": 1,
+"ecole": "necromancie",
+"etat_inflige": "",
+"id": "contact_glacial",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 0,
+"nom": "Contact glacial",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "attaque",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

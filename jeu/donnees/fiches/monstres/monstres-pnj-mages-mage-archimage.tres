@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_u6cnt"]
+
+[resource]
+script = ExtResource("1_u6cnt")
+identifiant = &"monstres-pnj-mages-mage-archimage"
+categorie = &"monstres"
+nom = "PNJ mages (mage, archimage)"
+sous_categorie = "Humanoïdes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 6,
+"min": 3,
+"nom": "Dague",
+"portee": 1,
+"type_degats": "perforant"
+}, {
+"max": 48,
+"min": 8,
+"nom": "Boule de feu",
+"portee": 20,
+"type_degats": "feu"
+}],
+"caracteristiques": {
+"charisme": 11,
+"constitution": 11,
+"dexterite": 14,
+"force": 9,
+"intelligence": 17,
+"sagesse": 12
+},
+"comportement": "prudent",
+"description": "Valeurs du mage (magicien de niveau 9 : boule de feu, cône de froid, invisibilité supérieure). Archimage : FP 12, 99 PV, CA 17 avec armure du mage, sorts jusqu'au niveau 9, résistance à la magie. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "6",
+"groupe": {
+"max": 1,
+"min": 1
+},
+"id": "pnj_mages",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 6,
+"nage": 0,
+"vol": 0
+},
+"nom": "PNJ mages (mage, archimage)",
+"rang": "elite",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 0
+},
+"stats_combat": {
+"bonus_attaque": 5,
+"ca": 12,
+"des_de_vie": "9d8",
+"energie_max": 0,
+"initiative": 2,
+"pv_max": 40
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "humanoide",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 2300
+}

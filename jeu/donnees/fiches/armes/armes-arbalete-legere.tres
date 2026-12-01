@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_gqgix"]
+
+[resource]
+script = ExtResource("1_gqgix")
+identifiant = &"armes-arbalete-legere"
+categorie = &"armes"
+nom = "Arbalète légère"
+sous_categorie = "Simple, distance"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "Simple, distance",
+"Dégâts": "Perforant",
+"Portée": "Distance moyenne"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "simple",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 8,
+"degats_type": "perforant",
+"description": "Arbalète à recharger (chargement). Portée 16 cases, 64 au maximum avec désavantage. Maîtrise D&D 5.2 : Ralentissement (−2 cases de déplacement).",
+"famille": "arbalete",
+"id": "arbalete_legere",
+"licence": "srd",
+"mains": "deux",
+"maitrise_arme": "ralentissement",
+"materiau": "acier",
+"nom": "Arbalète légère",
+"poids": 2.5,
+"portee": {
+"max": 16,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 25,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "dexterite",
+"version": "v1"
+}

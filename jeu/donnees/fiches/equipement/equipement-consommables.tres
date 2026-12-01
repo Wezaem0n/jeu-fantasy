@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_uofwn"]
+
+[resource]
+script = ExtResource("1_uofwn")
+identifiant = &"equipement-consommables"
+categorie = &"equipement"
+nom = "Consommables"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Éléments": "Potions (soin, soin supérieur, force de géant, invisibilité, résistance), Parchemins de sort, Munitions, Huiles, Poisons, Antitoxine, Eau bénite, Feu alchimique, Rations"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "consommable",
+"charges": 1,
+"competence": "",
+"description": "Consommables D&D : Potion de soins 2d4+2 (50 or), supérieure 4d4+4 (peu commune), Force de géant, Invisibilité, Résistance ; Parchemins de sort ; Munitions ; Huiles ; Poisons (ex. poison basique 1d4) ; Antitoxine (avantage contre le poison) ; Eau bénite (2d8 radiant aux fiélons et morts-vivants) ; Feu grégeois (1d4 feu par tour). Empilable par 20 (provisoire).",
+"duree": 0,
+"effet": "soigne 2d4 + 2 PV (4 à 10)",
+"empilable": 20,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "consommables",
+"licence": "srd",
+"materiau": "",
+"nom": "Potion de soins",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 0.5,
+"prerequis": "",
+"prix": 50,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

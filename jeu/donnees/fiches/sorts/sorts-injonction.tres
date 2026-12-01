@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_y6y8r"]
+
+[resource]
+script = ExtResource("1_y6y8r")
+identifiant = &"sorts-injonction"
+categorie = &"sorts"
+nom = "Injonction"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Enchantement"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "clerc, paladin",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Ordre d'un mot (fuis, à terre, approche…). Coût en mana : points de sort de D&D.",
+"duree": 1,
+"ecole": "enchantement",
+"etat_inflige": "",
+"id": "injonction",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Injonction",
+"par_niveau_sup": 0,
+"portee": 12,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "sagesse",
+"version": "v1",
+"zone": 0
+}

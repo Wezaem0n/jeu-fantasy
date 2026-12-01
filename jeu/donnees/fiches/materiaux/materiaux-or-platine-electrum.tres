@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_6hnsf"]
+
+[resource]
+script = ExtResource("1_6hnsf")
+identifiant = &"materiaux-or-platine-electrum"
+categorie = &"materiaux"
+nom = "Or, platine, électrum"
+sous_categorie = "Métal précieux"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet habituel dans D&D": "Monnaie, bijoux, composantes de sort",
+"Famille": "Métal précieux",
+"Statut": "[SRD]"
+}
+fiche = {
+"description": "Trop mou pour combattre : monnaie (1 pp = 10 po, 1 pe = 0,5 po), bijoux, composantes de sort. Valeurs chiffrées provisoires : D&D décrit l'effet sans pourcentage.",
+"effets": [],
+"famille": "metal_precieux",
+"id": "or_platine_electrum",
+"licence": "srd",
+"modif_armure_pct": -20,
+"modif_degats_pct": -20,
+"modif_durabilite_pct": -30,
+"multiplicateur_poids": 1.5,
+"multiplicateur_prix": 10,
+"nom": "Or",
+"recolte": {
+"batiment": "mine, puis orfèvre",
+"environnements": "montagnes, rivières"
+},
+"version": "v1"
+}

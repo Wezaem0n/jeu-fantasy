@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_s5hif"]
+
+[resource]
+script = ExtResource("1_s5hif")
+identifiant = &"factions-magiciens-rouges-de-thay"
+categorie = &"factions"
+nom = "Magiciens rouges de Thay"
+sous_categorie = "Factions nommées de D&D (à renommer)"
+licence = "wotc"
+tri = "v1"
+catalogue = {
+"Alternative proposée": "Mages écarlates",
+"Concept": "Mages tyrans et nécromanciens",
+"Dans notre jeu": "Légion des morts",
+"Univers": "Royaumes oubliés"
+}

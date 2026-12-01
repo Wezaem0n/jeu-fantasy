@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wwley"]
+
+[resource]
+script = ExtResource("1_wwley")
+identifiant = &"particularites-sang-draconique"
+categorie = &"particularites"
+nom = "Sang draconique"
+sous_categorie = "Bonus"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Résistance à un élément, souffle mineur",
+"Type": "Bonus"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 1,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"cible": "toutes",
+"description": "Résistance 50 % à un élément, souffle de 2d6 une fois par repos. Particularité inventée pour le jeu : tout est provisoire.",
+"effet": "Résistance 50 % à un élément, souffle de 2d6 une fois par repos.",
+"id": "sang_draconique",
+"licence": "generique",
+"modif_ca": 0,
+"modif_chance": 0,
+"modif_degats_pct": 0,
+"modif_deplacement": 0,
+"modif_initiative": 0,
+"modif_pv_pct": 0,
+"nom": "Sang draconique",
+"origine": "anomalie_benie",
+"poids": 3,
+"type": "bonus",
+"version": "v1"
+}

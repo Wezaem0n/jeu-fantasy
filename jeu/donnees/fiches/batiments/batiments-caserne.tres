@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_bqx0p"]
+
+[resource]
+script = ExtResource("1_bqx0p")
+identifiant = &"batiments-caserne"
+categorie = &"batiments"
+nom = "Caserne"
+sous_categorie = "Niveau 3 · Village"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Catégorie": "Militaire",
+"Durée de construction": "40 jours (÷ 7 en 1 contre 1)",
+"Effet": "Recrute gardes, éclaireurs et brutes.",
+"Entretien par jour": "5 po",
+"Il faut": "Une forge",
+"Niveau de ville": "Niveau 3 · Village",
+"Origine des chiffres": "Provisoire",
+"Paiement": "moitié en or, moitié en matériaux",
+"Prix": "2 000 po",
+"Référence": "Économie du jeu, onglet Catalogue des bâtiments"
+}

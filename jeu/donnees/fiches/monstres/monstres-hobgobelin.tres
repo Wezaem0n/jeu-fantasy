@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_p70nf"]
+
+[resource]
+script = ExtResource("1_p70nf")
+identifiant = &"monstres-hobgobelin"
+categorie = &"monstres"
+nom = "Hobgobelin"
+sous_categorie = "Humanoïdes"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]"
+}
+fiche = {
+"attaques": [{
+"max": 9,
+"min": 2,
+"nom": "Épée longue",
+"portee": 1,
+"type_degats": "tranchant"
+}, {
+"max": 9,
+"min": 2,
+"nom": "Arc long",
+"portee": 20,
+"type_degats": "perforant"
+}],
+"capacites": ["capacites-avantage-martial"],
+"caracteristiques": {
+"charisme": 9,
+"constitution": 12,
+"dexterite": 12,
+"force": 13,
+"intelligence": 10,
+"sagesse": 10
+},
+"comportement": "agressif",
+"description": "Soldat discipliné. Avantage martial : +2d6 si un allié est au contact de la cible. Provisoire : rang, comportement, groupe et lien (D&D ne les chiffre pas).",
+"fp": "1/2",
+"groupe": {
+"max": 8,
+"min": 2
+},
+"id": "hobgobelin",
+"licence": "srd",
+"lien": {
+"difficulte": 13,
+"loyaute_initiale": 40,
+"methode": "apprivoiser",
+"possible": false,
+"seuil_trahison": 10,
+"stat_utilisee": "sagesse"
+},
+"mouvement": {
+"fouissement": 0,
+"marche": 6,
+"nage": 0,
+"vol": 0
+},
+"nom": "Hobgobelin",
+"rang": "commun",
+"resistances": {
+"acide": 0,
+"contondant": 0,
+"feu": 0,
+"force": 0,
+"foudre": 0,
+"froid": 0,
+"necrotique": 0,
+"perforant": 0,
+"poison": 0,
+"psychique": 0,
+"radiant": 0,
+"tonnerre": 0,
+"tranchant": 0
+},
+"sens": {
+"odorat": 0,
+"vision": 12,
+"vision_nuit": 12
+},
+"stats_combat": {
+"bonus_attaque": 3,
+"ca": 18,
+"des_de_vie": "2d8+2",
+"energie_max": 0,
+"initiative": 1,
+"pv_max": 11
+},
+"taille": 1,
+"tirage": "plus_moins_2",
+"type_creature": "humanoide",
+"variante": "",
+"variante_de": "",
+"version": "v1",
+"xp_donnee": 100
+}

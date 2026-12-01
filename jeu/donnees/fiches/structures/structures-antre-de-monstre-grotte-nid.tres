@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_tc2uy"]
+
+[resource]
+script = ExtResource("1_tc2uy")
+identifiant = &"structures-antre-de-monstre-grotte-nid"
+categorie = &"structures"
+nom = "Antre de monstre, grotte, nid"
+sous_categorie = "Donjon"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Famille": "Donjon",
+"Rôle possible dans le jeu": "Apprivoisement, œufs à récupérer"
+}
+fiche = {
+"armure": 0,
+"boss": "",
+"cases": "case sauvage",
+"cout": {
+"materiaux": "",
+"or": 0
+},
+"defenseurs": 0,
+"description": "Grotte ou nid d'une créature : on peut y apprivoiser le monstre ou récupérer des œufs. Le monstre vient des rencontres du biome. Provisoire : coûts, production, défense et réglages du donjon (D&D ne les chiffre pas pour ce jeu).",
+"duree": 0,
+"effets_zone": "aucun",
+"entretien": 0,
+"environnements": "partout",
+"fabricables": "",
+"famille": "donjon",
+"frequence": 8,
+"id": "antre_de_monstre_grotte_nid",
+"licence": "generique",
+"niveau_max": 6,
+"niveau_min": 1,
+"niveaux": 1,
+"nom": "Antre de monstre, grotte, nid",
+"objectif_victoire": false,
+"pieges_detection": 60,
+"points_structure": 0,
+"prerequis": "",
+"production": {
+"mana": 0,
+"nourriture": 0,
+"or": 0,
+"production": 0
+},
+"reapparition": 5,
+"recrutables": "",
+"salles": 3,
+"services": "",
+"taille": 1,
+"version": "v1"
+}

@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_n3nyp"]
+
+[resource]
+script = ExtResource("1_n3nyp")
+identifiant = &"villages-bourg-halfelin"
+categorie = &"villages"
+nom = "Bourg halfelin"
+sous_categorie = "Une seule espèce"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Amical",
+"Biomes": "plaines, collines, rivières",
+"Bâtiments": "Ferme, moulin ; Taverne, auberge ; Marché, comptoir commercial",
+"Ce qu'il apporte": "Nourriture bon marché, éclaireurs et frondeurs halfelins.",
+"Ce qu'il est": "Des maisons creusées dans les collines, des vergers et la meilleure cuisine de la région.",
+"Espèces": "Halfelin",
+"Faction": "Communes halfelines",
+"Habitants au départ": "60 à 250"
+}
+fiche = {
+"agressivite": 0,
+"apport": "Nourriture bon marché, éclaireurs et frondeurs halfelins.",
+"attitude_depart": "amical",
+"batiments": "Ferme, moulin ; Taverne, auberge ; Marché, comptoir commercial",
+"biomes": "plaines, collines, rivières",
+"commerce": true,
+"croissance": 5,
+"defense": 1,
+"description": "Des maisons creusées dans les collines, des vergers et la meilleure cuisine de la région.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Halfelin",
+"part_pct": 100
+}],
+"evenements": "Grande foire, Raid de pillards, Famine",
+"expansion": 4,
+"faction": "communes_halfelines",
+"id": "bourg_halfelin",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Bourg halfelin",
+"par_carte_max": 4,
+"placement": "collines douces, loin des montagnes",
+"population_max": 250,
+"population_min": 60,
+"recrutement": true,
+"richesse": 200,
+"soldats": 8,
+"type": "village",
+"version": "v1"
+}

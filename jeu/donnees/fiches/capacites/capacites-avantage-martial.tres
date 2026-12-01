@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_giw3x"]
+
+[resource]
+script = ExtResource("1_giw3x")
+identifiant = &"capacites-avantage-martial"
+categorie = &"capacites"
+nom = "Avantage martial"
+sous_categorie = "Pouvoirs de monstre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Monstre"
+}
+fiche = {
+"classe": "monstre",
+"description": "+2d6 degats une fois par tour si un allie non neutralise est au contact de la cible (SRD 5.1).",
+"effets": [{
+"brique": "declencheur",
+"condition": ["allie_au_contact_cible"],
+"effets": [{
+"brique": "degats",
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 2
+},
+"type": "comme_arme"
+}],
+"evenement": "attaque_touchee",
+"limite": "1_par_tour",
+"quand": "toujours"
+}],
+"id": "avantage_martial",
+"licence": "srd",
+"nom": "Avantage martial",
+"recharge": "illimitee",
+"statut": "Propose",
+"type": "passive",
+"utilisations": 0
+}

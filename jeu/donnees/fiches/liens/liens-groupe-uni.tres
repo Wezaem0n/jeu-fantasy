@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_5bmio"]
+
+[resource]
+script = ExtResource("1_5bmio")
+identifiant = &"liens-groupe-uni"
+categorie = &"liens"
+nom = "Groupe uni"
+sous_categorie = "Liens du groupe (cohésion)"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Effet": "Cohésion de +20 à +59 : +5 % à toutes les chances de réussite et +1 à l'initiative.",
+"Inspiré de (D&D)": "Inspiration de D&D"
+}
+fiche = {
+"avantage": "",
+"bonus_initiative": 1,
+"bonus_reussite_pct": 5,
+"cibles": "heros_principal, personnage_secondaire",
+"classe_requise": "",
+"cohesion_max": 59,
+"cohesion_min": 20,
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "Cohésion de +20 à +59 : +5 % à toutes les chances de réussite et +1 à l'initiative.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "",
+"entretien_or": 0,
+"famille": "cohesion",
+"id": "groupe_uni",
+"inspire_de": "Inspiration de D&D",
+"int_max_cible": 0,
+"licence": "generique",
+"loyaute_initiale": 50,
+"methode": "evenement",
+"modif_prix_pct": 0,
+"modificateurs": [],
+"niveau_min": 1,
+"nom": "Groupe uni",
+"nombre_max": 0,
+"rupture": "evenement",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

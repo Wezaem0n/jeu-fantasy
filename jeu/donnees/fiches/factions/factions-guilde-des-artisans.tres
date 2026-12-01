@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_rjwso"]
+
+[resource]
+script = ExtResource("1_rjwso")
+identifiant = &"factions-guilde-des-artisans"
+categorie = &"factions"
+nom = "Guilde des artisans"
+sous_categorie = "Guildes et compagnies"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Forgerons, menuisiers et alchimistes qui fixent la qualité et les prix des objets.",
+"Inspiré de (D&D)": "Guildes d'artisans du Guide du maître",
+"Membres": "Nains, gnomes, humains"
+}

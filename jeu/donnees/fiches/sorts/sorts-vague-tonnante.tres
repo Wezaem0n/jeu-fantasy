@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_os35q"]
+
+[resource]
+script = ExtResource("1_os35q")
+identifiant = &"sorts-vague-tonnante"
+categorie = &"sorts"
+nom = "Vague tonnante"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "1",
+"École": "Évocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "barde, druide, ensorceleur, magicien",
+"concentration": false,
+"cout_energie": 2,
+"degats_type": "tonnerre",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 2
+},
+"description": "Repousse de 2 cases. Coût en mana : points de sort de D&D.",
+"duree": 0,
+"duree_type": "instantane",
+"ecole": "evocation",
+"effets": [{
+"brique": "degats",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 2
+},
+"moitie_si_reussite": true,
+"par_niveau_sup": 1,
+"quand": "toujours",
+"type": "tonnerre"
+}, {
+"brique": "deplacement",
+"cases": 2,
+"depuis": "lanceur",
+"mode": "pousser",
+"quand": "si_echec"
+}],
+"etat_inflige": "",
+"forme_zone": "cube",
+"id": "vague_tonnante",
+"licence": "srd",
+"moitie_si_reussite": true,
+"niveau": 1,
+"nom": "Vague tonnante",
+"note_combat": "Cube de 4,5 m partant du lanceur. Bruit audible a 60 m : peut attirer les monstres voisins (etiquette donjon).",
+"origine": "lanceur",
+"par_niveau_sup": 1,
+"portee": 0,
+"resolution": "sauvegarde",
+"rituel": false,
+"sauvegarde_stat": "constitution",
+"version": "v1",
+"zone": 3
+}

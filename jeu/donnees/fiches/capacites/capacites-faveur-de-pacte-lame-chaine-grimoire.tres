@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ulvyk"]
+
+[resource]
+script = ExtResource("1_ulvyk")
+identifiant = &"capacites-faveur-de-pacte-lame-chaine-grimoire"
+categorie = &"capacites"
+nom = "Faveur de pacte (lame, chaîne, grimoire)"
+sous_categorie = "Occultiste"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Occultiste"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "occultiste",
+"cout_energie": 0,
+"description": "Lame, chaîne (familier) ou grimoire.",
+"duree": 0,
+"effet": "Lame, chaîne (familier) ou grimoire.",
+"id": "faveur_de_pacte",
+"licence": "srd",
+"niveau_obtention": 1,
+"nom": "Faveur de pacte (lame, chaîne, grimoire)",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

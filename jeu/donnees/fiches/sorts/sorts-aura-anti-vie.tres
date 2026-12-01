@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_nsubu"]
+
+[resource]
+script = ExtResource("1_nsubu")
+identifiant = &"sorts-aura-anti-vie"
+categorie = &"sorts"
+nom = "Aura anti-vie"
+sous_categorie = "Niveau 5"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "5",
+"École": "Abjuration"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide",
+"concentration": true,
+"cout_energie": 7,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Repousse les créatures vivantes. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "abjuration",
+"etat_inflige": "",
+"id": "aura_anti_vie",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 5,
+"nom": "Aura anti-vie",
+"par_niveau_sup": 0,
+"portee": 0,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 2
+}

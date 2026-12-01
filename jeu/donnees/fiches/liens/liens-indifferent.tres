@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_p0wjc"]
+
+[resource]
+script = ExtResource("1_p0wjc")
+identifiant = &"liens-indifferent"
+categorie = &"liens"
+nom = "Indifférent"
+sous_categorie = "Attitude des PNJ (D&D)"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Effet": "N'aide que si on le paie ou le convainc. Persuasion normale.",
+"Inspiré de (D&D)": "Attitude Indifférente du Guide du maître (D&D)"
+}
+fiche = {
+"avantage": "",
+"cibles": "toutes",
+"classe_requise": "",
+"combat_possible": false,
+"controle": "aucun",
+"cout_or": 0,
+"description": "N'aide que si on le paie ou le convainc. Persuasion normale.",
+"difficulte": 0,
+"difficulte_par_fp": 0,
+"duree": 0,
+"duree_unite": "permanent",
+"effet": "Attitude de base de la plupart des PNJ que tu ne connais pas.",
+"entretien_or": 0,
+"famille": "attitude",
+"id": "indifferent",
+"inspire_de": "Attitude Indifférente du Guide du maître (D&D)",
+"int_max_cible": 0,
+"licence": "srd",
+"loyaute_initiale": 50,
+"methode": "automatique",
+"modif_prix_pct": 0,
+"niveau_min": 1,
+"nom": "Indifférent",
+"nombre_max": 1,
+"rupture": "jamais",
+"seuil_trahison": 0,
+"sort_requis": "",
+"stat_utilisee": "",
+"version": "v1"
+}

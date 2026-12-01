@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_irkhh"]
+
+[resource]
+script = ExtResource("1_irkhh")
+identifiant = &"factions-ruche-des-tyrans-ils"
+categorie = &"factions"
+nom = "Ruche des tyrans-œils"
+sous_categorie = "Cultes et forces du mal"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Tyrans flottants à dix yeux, paranoïaques, qui règnent sur des esclaves.",
+"Inspiré de (D&D)": "Beholders (nom WotC)",
+"Membres": "Tyrans-œils, esclaves"
+}

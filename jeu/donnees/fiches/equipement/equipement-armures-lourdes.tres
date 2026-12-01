@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_d5ghd"]
+
+[resource]
+script = ExtResource("1_d5ghd")
+identifiant = &"equipement-armures-lourdes"
+categorie = &"equipement"
+nom = "Armures lourdes"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Statut": "[SRD]",
+"Éléments": "Broigne, Cotte de mailles, Clibanion, Harnois"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 16,
+"categorie": "armure",
+"charges": 0,
+"competence": "",
+"description": "Armures lourdes D&D : CA fixe, sans Dex, désavantage en Discrétion. Sans la Force demandée, −2 cases de déplacement. Broigne CA 14 (30 or), Cotte de mailles CA 16 (For 13, 75 or, 27,5 kg), Clibanion CA 17 (For 15, 200 or), Harnois CA 18 (For 15, 1 500 or). La fiche décrit la cotte de mailles. Désavantage traduit en −5 en Discrétion (provisoire).",
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "torse",
+"enchantement": 0,
+"id": "armures_lourdes",
+"licence": "srd",
+"materiau": "acier",
+"nom": "Cotte de mailles",
+"penalites": {
+"deplacement": 0,
+"discretion": -5
+},
+"poids": 27.5,
+"prerequis": "maîtrise des armures lourdes, Force 13",
+"prix": 75,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "lourde",
+"version": "v1"
+}

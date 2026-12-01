@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ddt6h"]
+
+[resource]
+script = ExtResource("1_ddt6h")
+identifiant = &"liens-piete"
+categorie = &"liens"
+nom = "Piété"
+sous_categorie = "Réputation"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Ta faveur auprès d'un dieu, de 0 à 50, comme la Renommée.",
+"Inspiré de (D&D)": "Piété (Piety) du Guide du maître de D&D"
+}

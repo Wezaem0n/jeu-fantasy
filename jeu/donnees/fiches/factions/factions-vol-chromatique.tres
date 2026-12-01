@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_3no65"]
+
+[resource]
+script = ExtResource("1_3no65")
+identifiant = &"factions-vol-chromatique"
+categorie = &"factions"
+nom = "Vol chromatique"
+sous_categorie = "Puissances monstrueuses et planaires"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Dragons rouges, bleus, verts, noirs et blancs, avides de trésors et de domination.",
+"Inspiré de (D&D)": "Dragons chromatiques de D&D, enfants de Tiamat",
+"Membres": "Dragons chromatiques, kobolds"
+}

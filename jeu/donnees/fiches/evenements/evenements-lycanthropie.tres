@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_2pxlb"]
+
+[resource]
+script = ExtResource("1_2pxlb")
+identifiant = &"evenements-lycanthropie"
+categorie = &"evenements"
+nom = "Lycanthropie"
+sous_categorie = "Monstres"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "Le village perd des habitants chaque mois. S'il n'est pas sauvé, il devient un repaire de lycanthropes.",
+"Ce qu'il est": "Un loup-garou se cache parmi les habitants d'un village. Chaque pleine lune, quelqu'un disparaît.",
+"Inspiré de": "Lycanthropie (SRD)",
+"Où": "forêt tempérée, collines, marais",
+"Quand": "À partir du mois 1",
+"Qui": "loup-garou",
+"Rareté": "Peu commun (50 % des parties)"
+}
+fiche = {
+"acteurs": "village",
+"biomes": "forêt tempérée, collines, marais",
+"chance_pct": 50,
+"comment_eviter": "Démasquer le loup-garou (enquête).",
+"condition": "Un village de forêt.",
+"declencheur": "date_tiree",
+"description": "Un loup-garou se cache parmi les habitants d'un village. Chaque pleine lune, quelqu'un disparaît.",
+"duree_mois": 0,
+"effets_carte": "Le village perd des habitants chaque mois. S'il n'est pas sauvé, il devient un repaire de lycanthropes.",
+"equite_1v1": "symetrique",
+"especes": "",
+"evitable": true,
+"facteurs": "Chaque mois sans solution, 1 habitant sur 20 est mordu et devient lycanthrope.",
+"factions": "",
+"factions_changees": "",
+"famille": "monstres",
+"id": "lycanthropie",
+"inspire_de": "Lycanthropie (SRD)",
+"intervalle_mois": 0,
+"licence": "generique",
+"lieu": "village",
+"max_par_partie": 1,
+"modif_population_pct": -5,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 1,
+"monstres": "loup-garou",
+"monstres_apparus": "loups-garous",
+"nom": "Lycanthropie",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Enquête : trouver qui est le loup-garou",
+"rarete": "peu_commun",
+"rayon": 0,
+"recurrent": false,
+"resolution": "quete",
+"structure_creee": "",
+"version": "v1"
+}

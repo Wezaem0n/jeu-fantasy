@@ -1,0 +1,215 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_8dhju"]
+
+[resource]
+script = ExtResource("1_8dhju")
+identifiant = &"biomes-ruines-cimetieres-tertres"
+categorie = &"biomes"
+nom = "Ruines, cimetières, tertres"
+sous_categorie = "Biomes de la carte"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Monstres rares ou boss": "Liche, Vampire, Chevalier de la mort, Demi-liche",
+"Monstres typiques": "Squelette, Zombie, Goule, Blême, Ombre, Spectre, Nécrophage, Banshee, Fantôme, Mimique, Armure animée"
+}
+fiche = {
+"cases": [{
+"bonus_ca": 2,
+"cout_deplacement": 2,
+"mana": 1,
+"modif_vision": -1,
+"nom": "Ruines",
+"nourriture": 0,
+"or": 2,
+"production": 1,
+"proportion_pct": 50
+}, {
+"bonus_ca": 1,
+"cout_deplacement": 1,
+"mana": 1,
+"modif_vision": -1,
+"nom": "Cimetière",
+"nourriture": 0,
+"or": 1,
+"production": 0,
+"proportion_pct": 30
+}, {
+"bonus_ca": 1,
+"cout_deplacement": 2,
+"mana": 2,
+"modif_vision": -2,
+"nom": "Tertre funéraire",
+"nourriture": 0,
+"or": 2,
+"production": 0,
+"proportion_pct": 20
+}],
+"description": "Lieux des morts ; les morts-vivants sortent surtout la nuit. Provisoire : génération, rendements des cases et ressources (D&D ne les chiffre pas). Terrain difficile = coût 2 (règle D&D).",
+"famille": "terrestre",
+"generation": {
+"altitude": {
+"max": 60,
+"min": 10
+},
+"humidite": {
+"max": 80,
+"min": 30
+},
+"part_carte_pct": 3,
+"temperature": {
+"max": 70,
+"min": 10
+}
+},
+"id": "ruines_cimetieres_tertres",
+"licence": "generique",
+"nom": "Ruines, cimetières, tertres",
+"rencontres": [{
+"groupe_max": 8,
+"groupe_min": 2,
+"moment": "nuit",
+"monstre": "squelette",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 10,
+"groupe_min": 2,
+"moment": "nuit",
+"monstre": "zombie",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 6,
+"groupe_min": 2,
+"moment": "nuit",
+"monstre": "goule",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 4,
+"groupe_min": 1,
+"moment": "nuit",
+"monstre": "bleme",
+"niveau_max": 4,
+"niveau_min": 2,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 6,
+"groupe_min": 2,
+"moment": "nuit",
+"monstre": "ombre",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 4,
+"groupe_min": 1,
+"moment": "nuit",
+"monstre": "spectre",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 3,
+"groupe_min": 1,
+"moment": "nuit",
+"monstre": "necrophage",
+"niveau_max": 5,
+"niveau_min": 3,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "nuit",
+"monstre": "banshee",
+"niveau_max": 6,
+"niveau_min": 4,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "nuit",
+"monstre": "fantome",
+"niveau_max": 6,
+"niveau_min": 4,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "mimique",
+"niveau_max": 4,
+"niveau_min": 2,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 2,
+"groupe_min": 1,
+"moment": "toujours",
+"monstre": "armure_animee",
+"niveau_max": 3,
+"niveau_min": 1,
+"poids": 10,
+"rang": "commun"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "nuit",
+"monstre": "liche",
+"niveau_max": 23,
+"niveau_min": 21,
+"poids": 1,
+"rang": "boss"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "nuit",
+"monstre": "vampire",
+"niveau_max": 15,
+"niveau_min": 13,
+"poids": 2,
+"rang": "rare"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "nuit",
+"monstre": "chevalier_de_la_mort",
+"niveau_max": 19,
+"niveau_min": 17,
+"poids": 1,
+"rang": "boss"
+}, {
+"groupe_max": 1,
+"groupe_min": 1,
+"moment": "nuit",
+"monstre": "demi_liche",
+"niveau_max": 20,
+"niveau_min": 18,
+"poids": 1,
+"rang": "boss"
+}],
+"ressources": [{
+"frequence_pct": 20,
+"id": "ectoplasme_poussiere_d_os_ame_capturee",
+"rendement": 1
+}, {
+"frequence_pct": 10,
+"id": "or_platine_electrum",
+"rendement": 1
+}],
+"version": "v1"
+}

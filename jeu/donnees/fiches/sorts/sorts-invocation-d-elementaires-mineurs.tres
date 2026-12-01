@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_cp6yx"]
+
+[resource]
+script = ExtResource("1_cp6yx")
+identifiant = &"sorts-invocation-d-elementaires-mineurs"
+categorie = &"sorts"
+nom = "Invocation d'élémentaires mineurs"
+sous_categorie = "Niveau 4"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "4",
+"École": "Invocation"
+}
+fiche = {
+"cible": "zone",
+"classes": "druide, magicien",
+"concentration": true,
+"cout_energie": 6,
+"degats_type": "feu",
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 2
+},
+"description": "Aura élémentaire : +2d8 aux attaques (type au choix). Coût en mana : points de sort de D&D.",
+"duree": 100,
+"ecole": "invocation",
+"etat_inflige": "",
+"id": "invocation_d_elementaires_mineurs",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 4,
+"nom": "Invocation d'élémentaires mineurs",
+"par_niveau_sup": 2,
+"portee": 0,
+"resolution": "attaque",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 3
+}

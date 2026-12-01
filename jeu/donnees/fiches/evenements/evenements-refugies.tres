@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_puauy"]
+
+[resource]
+script = ExtResource("1_puauy")
+identifiant = &"evenements-refugies"
+categorie = &"evenements"
+nom = "Réfugiés"
+sous_categorie = "Peuplement et religion"
+licence = "nouveau"
+tri = "v1"
+catalogue = {
+"Ce qu'il change": "La ville la plus proche (parfois celle du joueur) peut les accueillir : +habitants, mais −nourriture.",
+"Ce qu'il est": "Des habitants chassés par une guerre ou une catastrophe arrivent aux portes d'une ville.",
+"Inspiré de": "Concept courant",
+"Où": "tous les biomes habités",
+"Quand": "À partir du mois 2",
+"Qui": "celles de la ville détruite",
+"Rareté": "Commun (80 % des parties)"
+}
+fiche = {
+"acteurs": "villes",
+"biomes": "tous les biomes habités",
+"chance_pct": 80,
+"comment_eviter": "",
+"condition": "Une ville ou un village vient d'être pillé, ou touché par une famine ou une éruption.",
+"declencheur": "condition",
+"description": "Des habitants chassés par une guerre ou une catastrophe arrivent aux portes d'une ville.",
+"duree_mois": 0,
+"effets_carte": "La ville la plus proche (parfois celle du joueur) peut les accueillir : +habitants, mais −nourriture.",
+"equite_1v1": "symetrique",
+"especes": "celles de la ville détruite",
+"evitable": false,
+"facteurs": "—",
+"factions": "",
+"factions_changees": "",
+"famille": "peuplement",
+"id": "refugies",
+"inspire_de": "Concept courant",
+"intervalle_mois": 3,
+"licence": "generique",
+"lieu": "ville",
+"max_par_partie": 6,
+"modif_population_pct": 15,
+"modif_prix_pct": 0,
+"mois_max": 0,
+"mois_min": 2,
+"monstres": "",
+"monstres_apparus": "",
+"nom": "Réfugiés",
+"nombre_camps": 1,
+"preparation_mois": 0,
+"quete": "Les accueillir ou les refuser (réputation)",
+"rarete": "commun",
+"rayon": 0,
+"recurrent": true,
+"resolution": "automatique",
+"structure_creee": "",
+"version": "v1"
+}

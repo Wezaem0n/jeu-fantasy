@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_i7sl0"]
+
+[resource]
+script = ExtResource("1_i7sl0")
+identifiant = &"capacites-esquive-instinctive"
+categorie = &"capacites"
+nom = "Esquive instinctive"
+sous_categorie = "Roublard"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Roublard"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "roublard",
+"cout_energie": 0,
+"description": "Réaction : moitié des dégâts d'une attaque.",
+"duree": 0,
+"effet": "Réaction : moitié des dégâts d'une attaque.",
+"id": "esquive_instinctive",
+"licence": "srd",
+"niveau_obtention": 5,
+"nom": "Esquive instinctive",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 50,
+"type": "reaction",
+"utilisations": 0,
+"version": "v1"
+}

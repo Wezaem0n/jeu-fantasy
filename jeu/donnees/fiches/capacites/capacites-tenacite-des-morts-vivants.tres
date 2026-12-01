@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_veex6"]
+
+[resource]
+script = ExtResource("1_veex6")
+identifiant = &"capacites-tenacite-des-morts-vivants"
+categorie = &"capacites"
+nom = "Ténacité des morts-vivants"
+sous_categorie = "Pouvoirs de monstre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Classe": "Monstre"
+}
+fiche = {
+"classe": "monstre",
+"description": "A 0 PV : sauvegarde de Constitution DD 5 + degats subis ; reussie, reste a 1 PV. Sauf degats radiants ou coup critique (D&D).",
+"effets": [{
+"brique": "declencheur",
+"condition": ["degats_non_radiants", "coup_non_critique"],
+"effets": [{
+"brique": "soin",
+"fixe": 1,
+"quand": "si_reussite",
+"sauvegarde": {
+"dd": "5+degats_subis",
+"stat": "constitution"
+}
+}],
+"evenement": "pv_a_0",
+"limite": "aucune",
+"quand": "toujours"
+}],
+"id": "tenacite_des_morts_vivants",
+"licence": "srd",
+"nom": "Ténacité des morts-vivants",
+"recharge": "illimitee",
+"statut": "Propose",
+"type": "passive",
+"utilisations": 0
+}

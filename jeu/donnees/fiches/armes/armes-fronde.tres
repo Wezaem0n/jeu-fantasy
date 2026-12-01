@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_hg2jd"]
+
+[resource]
+script = ExtResource("1_hg2jd")
+identifiant = &"armes-fronde"
+categorie = &"armes"
+nom = "Fronde"
+sous_categorie = "Simple, distance"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "Simple, distance",
+"Dégâts": "Contondant",
+"Portée": "Distance moyenne"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "simple",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 0
+},
+"degats_max": 4,
+"degats_type": "contondant",
+"description": "Lanière de cuir qui lance des billes. Portée 6 cases, 24 au maximum. Maîtrise D&D 5.2 : Ralentissement (−2 cases de déplacement).",
+"famille": "jet",
+"id": "fronde",
+"licence": "srd",
+"mains": "une",
+"maitrise_arme": "ralentissement",
+"materiau": "",
+"nom": "Fronde",
+"poids": 0,
+"portee": {
+"max": 6,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 0.1,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "dexterite",
+"version": "v1"
+}

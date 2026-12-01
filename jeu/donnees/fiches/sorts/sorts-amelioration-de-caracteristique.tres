@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_11mss"]
+
+[resource]
+script = ExtResource("1_11mss")
+identifiant = &"sorts-amelioration-de-caracteristique"
+categorie = &"sorts"
+nom = "Amélioration de caractéristique"
+sous_categorie = "Niveau 2"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Niveau": "2",
+"École": "Transmutation"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "barde, clerc, druide, ensorceleur, rôdeur",
+"concentration": true,
+"cout_energie": 3,
+"degats_type": "",
+"des": {
+"bonus": 0,
+"faces": 0,
+"nombre": 0
+},
+"description": "Avantage aux tests d'une caractéristique. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "transmutation",
+"etat_inflige": "",
+"id": "amelioration_de_caracteristique",
+"licence": "srd",
+"moitie_si_reussite": false,
+"niveau": 2,
+"nom": "Amélioration de caractéristique",
+"par_niveau_sup": 0,
+"portee": 1,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

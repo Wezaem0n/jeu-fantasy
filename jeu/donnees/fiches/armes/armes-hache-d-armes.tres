@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_cuutq"]
+
+[resource]
+script = ExtResource("1_cuutq")
+identifiant = &"armes-hache-d-armes"
+categorie = &"armes"
+nom = "Hache d'armes"
+sous_categorie = "De guerre"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Catégorie": "De guerre",
+"Dégâts": "Tranchant",
+"Portée": "Corps à corps"
+}
+fiche = {
+"amelioration": "",
+"bonus_precision": 0,
+"categorie": "guerre",
+"critique": {
+"chance": 5
+},
+"degats_deux_mains": {
+"max": 10
+},
+"degats_max": 8,
+"degats_type": "tranchant",
+"description": "Hache de guerre à une ou deux mains. Maîtrise D&D 5.2 : Renversement (jet de Con ou à terre).",
+"famille": "hache",
+"id": "hache_d_armes",
+"licence": "srd",
+"mains": "polyvalente",
+"maitrise_arme": "renversement",
+"materiau": "acier",
+"nom": "Hache d'armes",
+"poids": 2,
+"portee": {
+"max": 1,
+"min": 1
+},
+"portee_lancer": 0,
+"prerequis": {
+"force_min": 0
+},
+"prix": 10,
+"qualite": "ordinaire",
+"rarete": "commune",
+"stat_attaque": "force",
+"version": "v1"
+}

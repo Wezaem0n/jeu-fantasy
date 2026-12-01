@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_pkjt0"]
+
+[resource]
+script = ExtResource("1_pkjt0")
+identifiant = &"villages-bourg-carrefour"
+categorie = &"villages"
+nom = "Bourg-carrefour"
+sous_categorie = "Plusieurs espèces"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Attitude": "Indifférent",
+"Biomes": "plaines, collines, rivières",
+"Bâtiments": "Marché, comptoir commercial ; Taverne, auberge ; Temple, chapelle ; Forge, arsenal ; Muraille, tour de guet, porte fortifiée",
+"Ce qu'il apporte": "Tout se trouve ici : marché complet, recrues de plusieurs espèces, guilde.",
+"Ce qu'il est": "Un bourg au croisement de deux routes, où toutes les espèces amies du royaume se mélangent.",
+"Espèces": "Humain 60 %, Halfelin 15 %, Nain 15 %, Gnome 10 %",
+"Faction": "Royaume des Hommes",
+"Habitants au départ": "300 à 1200"
+}
+fiche = {
+"agressivite": 2,
+"apport": "Tout se trouve ici : marché complet, recrues de plusieurs espèces, guilde.",
+"attitude_depart": "indifferent",
+"batiments": "Marché, comptoir commercial ; Taverne, auberge ; Temple, chapelle ; Forge, arsenal ; Muraille, tour de guet, porte fortifiée",
+"biomes": "plaines, collines, rivières",
+"commerce": true,
+"croissance": 6,
+"defense": 3,
+"description": "Un bourg au croisement de deux routes, où toutes les espèces amies du royaume se mélangent.",
+"distance_min": 6,
+"equite_1v1": "symetrique",
+"especes": [{
+"espece": "Humain",
+"part_pct": 60
+}, {
+"espece": "Halfelin",
+"part_pct": 15
+}, {
+"espece": "Nain",
+"part_pct": 15
+}, {
+"espece": "Gnome",
+"part_pct": 10
+}],
+"evenements": "Grande foire, Épidémie, Guerre entre deux villes",
+"expansion": 6,
+"faction": "royaume_des_hommes",
+"id": "bourg_carrefour",
+"inspire_de": "Espèces du catalogue, règles de la ville",
+"licence": "generique",
+"nom": "Bourg-carrefour",
+"par_carte_max": 3,
+"placement": "croisement de routes",
+"population_max": 1200,
+"population_min": 300,
+"recrutement": true,
+"richesse": 1500,
+"soldats": 60,
+"type": "bourg",
+"version": "v1"
+}

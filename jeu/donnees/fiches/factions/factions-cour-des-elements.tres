@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_hea0x"]
+
+[resource]
+script = ExtResource("1_hea0x")
+identifiant = &"factions-cour-des-elements"
+categorie = &"factions"
+nom = "Cour des Éléments"
+sous_categorie = "Puissances monstrueuses et planaires"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Concept": "Princes des plans élémentaires et leurs serviteurs génies.",
+"Inspiré de (D&D)": "Plans élémentaires de D&D",
+"Membres": "Élémentaires, génies, méphites"
+}

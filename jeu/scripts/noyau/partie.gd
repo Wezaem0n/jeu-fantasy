@@ -38,6 +38,9 @@ var fin: Dictionary = {}
 var journal_ordres: Array[Dictionary] = []
 ## Les chiffres des règles pas encore Validées. Pas sauvegardés : ils viennent du jeu.
 var reglages: Reglages
+## La sauvegarde continue branchée sur cette partie (SauvegardeContinue), ou null.
+## La partie la garde en vie ; elle-même ne tient la partie que par une référence faible.
+var sauvegarde_continue: RefCounted
 var _numero_suivant: int = 1
 ## Nombre de rencontres jouées : le numéro de la suivante choisit son flux de combat.
 var rencontres_jouees: int = 0
@@ -65,6 +68,11 @@ func _init(seed_partie: int = 0, catalogue_du_jeu: Catalogue = null) -> void:
 ## Plan de pleine nature de 30 × 30 cases sans décor (Provisoire, [02] 2.2).
 static func plan_par_defaut(_partie: Partie, _numero: int) -> GrillePlan:
 	return GrilleCarree.new(30, 30)
+
+
+## Le mode de sauvegarde (D1) : « heroique » par défaut, « recit » en option.
+func mode_sauvegarde() -> StringName:
+	return lancement.mode_sauvegarde if lancement else &"heroique"
 
 
 ## Lance une nouvelle partie depuis l'écran Nouvelle partie, ou null si le lancement

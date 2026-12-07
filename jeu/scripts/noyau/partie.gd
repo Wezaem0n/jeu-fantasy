@@ -38,6 +38,9 @@ var fin: Dictionary = {}
 var journal_ordres: Array[Dictionary] = []
 ## Les chiffres des règles pas encore Validées. Pas sauvegardés : ils viennent du jeu.
 var reglages: Reglages
+## La carte du monde (CarteMonde), calculée à la première demande depuis la seed :
+## pas sauvegardée, elle se refait toujours pareil.
+var _monde: CarteMonde
 ## La sauvegarde continue branchée sur cette partie (SauvegardeContinue), ou null.
 ## La partie la garde en vie ; elle-même ne tient la partie que par une référence faible.
 var sauvegarde_continue: RefCounted
@@ -68,6 +71,13 @@ func _init(seed_partie: int = 0, catalogue_du_jeu: Catalogue = null) -> void:
 ## Plan de pleine nature de 30 × 30 cases sans décor (Provisoire, [02] 2.2).
 static func plan_par_defaut(_partie: Partie, _numero: int) -> GrillePlan:
 	return GrilleCarree.new(30, 30)
+
+
+## La carte du monde de la partie (6.8) : biomes, anneaux et zones de population.
+func monde() -> CarteMonde:
+	if _monde == null:
+		_monde = CarteMonde.generer(hasard.seed_partie, catalogue, reglages)
+	return _monde
 
 
 ## Le mode de sauvegarde (D1) : « heroique » par défaut, « recit » en option.

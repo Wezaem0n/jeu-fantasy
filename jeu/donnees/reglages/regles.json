@@ -36,6 +36,14 @@
     "chance_jet_contre_la_mort": 55,
     "dd_moral": 10
   },
+  "carte": {
+    "_regle": "Règles du jeu, Le temps et la carte : hexagone de rayon 60 autour de la ville, 10 anneaux de 6 cases (Proposé) ; zones de 15 à 40 cases de même biome et de même anneau (Validé : zone = biome ou morceau de biome ; Proposé : découpage). Fréquence du bruit : Provisoire (fil [06]), réglée pour que moins de 3 % des cases tombent dans des zones de moins de 15 cases.",
+    "rayon": 60,
+    "largeur_anneau": 6,
+    "zone_min_cases": 15,
+    "zone_max_cases": 40,
+    "frequence_bruit": 0.012
+  },
   "sauvegarde": {
     "_regle": "D1 (Alexandre, 1er décembre) : sauvegarde continue (Héroïque) par défaut ; mode Récit en option, choisi au lancement, qui permet de revenir à l'aube d'un des 3 derniers jours. « continue » coupe seulement l'écriture automatique (réglage technique).",
     "continue": true,

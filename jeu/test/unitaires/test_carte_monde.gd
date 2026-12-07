@@ -1,0 +1,97 @@
+extends GutTest
+## La carte du monde tirée de la seed (6.8) et ses zones de population.
+
+const SEED := 20261207
+
+var catalogue: Catalogue
+var carte: CarteMonde
+
+
+func before_all() -> void:
+	catalogue = Catalogue.depuis_dossier()
+	carte = CarteMonde.generer(SEED, catalogue, Reglages.charger())
+
+
+func test_hexagone_de_rayon_60_et_10_anneaux() -> void:
+	assert_eq(carte.cases.size(), 3 * 60 * 61 + 1)
+	assert_eq(carte.anneau(Vector2i.ZERO), 0, "la ville de départ")
+	assert_eq(carte.anneau(Vector2i(1, 0)), 1)
+	assert_eq(carte.anneau(Vector2i(6, 0)), 1)
+	assert_eq(carte.anneau(Vector2i(7, -7)), 2)
+	assert_eq(carte.anneau(Vector2i(0, 60)), 10)
+	assert_false(carte.contient(Vector2i(61, 0)))
+
+
+func test_meme_seed_meme_carte_autre_seed_autre_carte() -> void:
+	var meme := CarteMonde.generer(SEED, catalogue, Reglages.charger())
+	assert_eq(meme.empreinte(), carte.empreinte())
+	assert_ne(CarteMonde.generer(SEED + 1, catalogue, Reglages.charger()).empreinte(), carte.empreinte())
+
+
+func test_les_biomes_viennent_des_fiches_environnement_de_v1() -> void:
+	var parts := {}
+	for c: Dictionary in carte.cases.values():
+		parts[c["biome"]] = parts.get(c["biome"], 0) + 1
+	for biome: StringName in parts:
+		assert_not_null(catalogue.fiche(biome))
+	assert_false(parts.has(&"environnements-urbain-ville-village-ruines-de-ville"), "l'urbain vient des structures")
+	for biome: StringName in [&"environnements-prairies-et-plaines", &"environnements-foret-temperee-ancienne-feerique-morte",
+			&"environnements-collines", &"environnements-montagnes"]:
+		var attendu := float((catalogue.fiche(biome).valeur("generation") as Dictionary)["part_carte_pct"]) / 67.0
+		assert_almost_eq(float(parts.get(biome, 0)) / carte.cases.size(), attendu, 0.03, "part de %s proche de sa fiche" % biome)
+
+
+func test_chaque_case_a_un_type_de_sa_fiche() -> void:
+	for case_axiale: Vector2i in [Vector2i.ZERO, Vector2i(10, -3), Vector2i(-40, 25)]:
+		var c: Dictionary = carte.cases[case_axiale]
+		var noms: Array = (catalogue.fiche(c["biome"]).valeur("cases") as Array).map(func(t: Dictionary) -> String: return t["nom"])
+		assert_has(noms, c["type"])
+
+
+func test_zones_de_meme_biome_et_meme_anneau_d_un_seul_tenant() -> void:
+	var dans_une_zone := 0
+	for zone: Dictionary in carte.zones:
+		var cases_zone: Array = zone["cases"]
+		assert_lte(cases_zone.size(), 40)
+		dans_une_zone += cases_zone.size()
+		var siennes := {}
+		var ecarts := 0
+		for case_axiale: Vector2i in cases_zone:
+			siennes[case_axiale] = true
+			if carte.biome(case_axiale) != zone["biome"] or carte.anneau(case_axiale) != zone["anneau"] \
+					or carte.zone_de(case_axiale) != zone["numero"]:
+				ecarts += 1
+		assert_eq(ecarts, 0, "zone %d : même biome, même anneau" % zone["numero"])
+		# D'un seul tenant : un parcours depuis la première case les atteint toutes.
+		var atteintes := {cases_zone[0]: true}
+		var file: Array = [cases_zone[0]]
+		while not file.is_empty():
+			for voisine in CarteMonde.voisines(file.pop_back()):
+				if siennes.has(voisine) and not atteintes.has(voisine):
+					atteintes[voisine] = true
+					file.append(voisine)
+		assert_eq(atteintes.size(), cases_zone.size(), "zone %d d'un seul tenant" % zone["numero"])
+	assert_eq(dans_une_zone, carte.cases.size() - 1, "toutes les cases sauf la ville")
+	assert_eq(carte.zone_de(Vector2i.ZERO), -1)
+
+
+func test_peu_de_petites_zones() -> void:
+	var cases_petites := 0
+	for zone: Dictionary in carte.zones:
+		if (zone["cases"] as Array).size() < 15:
+			cases_petites += (zone["cases"] as Array).size()
+			# Une petite zone est une région entière, ou un reste qui ferait passer
+			# chacune de ses voisines de même région au-dessus de 40 cases.
+			for case_axiale: Vector2i in zone["cases"]:
+				for voisine in CarteMonde.voisines(case_axiale):
+					if carte.contient(voisine) and carte.biome(voisine) == zone["biome"] \
+							and carte.anneau(voisine) == zone["anneau"] and carte.zone_de(voisine) != zone["numero"]:
+						var autre: Array = carte.zones[carte.zone_de(voisine)]["cases"]
+						assert_gt(autre.size() + (zone["cases"] as Array).size(), 40)
+	assert_lt(float(cases_petites) / carte.cases.size(), 0.05, "moins de 5 % des cases en petites zones")
+
+
+func test_la_partie_donne_sa_carte() -> void:
+	var partie := Partie.new(SEED, catalogue)
+	assert_eq(partie.monde().empreinte(), carte.empreinte())
+	assert_same(partie.monde(), partie.monde(), "calculée une seule fois")

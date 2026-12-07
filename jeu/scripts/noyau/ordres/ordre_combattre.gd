@@ -90,6 +90,11 @@ func verifier(partie: Partie) -> String:
 			return "Ce groupe n'est pas sur votre case."
 		if Population.effectif(cible) == 0:
 			return "Il ne reste personne dans ce groupe."
+		var quete := partie.quete_du_groupe(cible)
+		if not quete.is_empty():
+			var raison_site := QueteJ1.raison_combat(quete, cible)
+			if not raison_site.is_empty():
+				return raison_site
 	var liste_monstres := composition(partie)
 	if liste_monstres.is_empty():
 		return "Aucun monstre dans la rencontre."
@@ -129,6 +134,7 @@ func appliquer(partie: Partie) -> void:
 						partie.population().retirer(groupe, id, 1)
 						break
 		partie.rencontre_en_attente = -1
+		partie.noter_combat(groupe, str(bilan["issue"]))
 	partie.bus.annoncer(&"combat_fini", {"rencontre": numero, "issue": bilan["issue"], "xp": bilan["xp"],
 		"morts": bilan["morts"], "jour": partie.horloge.jour, "groupe": groupe})
 	if cout > 0:

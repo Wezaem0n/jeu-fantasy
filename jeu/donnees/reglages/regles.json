@@ -130,5 +130,34 @@
       {"objet": "pierre", "nom": "Pierre", "prix_po": 1, "quantite": "1d10xville", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true},
       {"objet": "fer", "nom": "Fer", "prix_po": 2, "quantite": "1d10xville", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true}
     ]
+  },
+  "quetes": {
+    "_regle": "Quête de J1 de [04] (4.1, 4.2 ; Proposé ou Provisoire) : un donjon de 3 à 6 salles à 4 à 6 cases de la ville, un gobelin en salle 1, le chef de bande gobelin léger au fond, un captif 1 fois sur 2. Délai = 2 × (aller-retour + 1 jour par 4 salles), entre 7 et 60 jours, compté à l'acceptation ; accepter avant 7 jours. Or = points de menace × 0,5 po ± 10 % (Validé : ± 10 %). XP au retour = 0,25 × l'XP du niveau du héros principal, pour chaque héros. Parler ne coûte aucune action ; Perspicacité DD 10 révèle les salles et le chef, Persuasion DD 12 (avantage si le donneur est amical) porte la prime à × 1,25 ; un test ne se retente pas. Échec (échéance passée, fuite du site, abandon) : renommée −1 et la bande pille la ferme (7 jours d'arrêt). Chef enfui : moitié de l'or, quête réussie. Captif libéré : candidat compagnon sans prime. Provisoire (fil [06]) : bonus d'un test = modificateur de la caractéristique, sans maîtrise de compétence ; terrain = coût de la case du site ; les salles se font dans l'ordre, 1 action chacune ; le pillage arrête la ferme sans vider les réserves ; captif de niveau 1.",
+    "taille_j1": "moyenne",
+    "tailles": {"petite": {"xp": 0.10, "or_par_point": 0.25, "renommee": 1}, "moyenne": {"xp": 0.25, "or_par_point": 0.5, "renommee": 2}, "majeure": {"xp": 0.50, "or_par_point": 1.0, "renommee": 3}},
+    "variation_or": 0.1,
+    "delai_min_jours": 7,
+    "delai_max_jours": 60,
+    "salles_par_jour": 4,
+    "accepter_sous_jours": 7,
+    "renommee_echec": -1,
+    "arret_ferme_pillee_jours": 7,
+    "part_or_chef_enfui": 0.5,
+    "test_details": {"caracteristique": "sagesse", "dd": 10},
+    "test_negocier": {"caracteristique": "charisme", "dd": 12, "facteur_prime": 1.25},
+    "donjon_j1": {
+      "salles_min": 3, "salles_max": 6, "distance_min": 4, "distance_max": 6, "chance_captif": 0.5,
+      "premiere_salle": ["monstres-gobelin", 1],
+      "chef": "monstres-chef-de-bande-gobelin-leger",
+      "contenus": ["vide", "piege", "coffre", "gobelins", "gobelins", "loups"],
+      "groupes": {"gobelins": ["monstres-gobelin", 1, 2], "loups": ["monstres-loup", 1, 2]},
+      "noms": ["la grotte du Vallon", "la vieille mine", "le tertre aux ronces"],
+      "biome_prefere": "biomes-ruines-cimetieres-tertres",
+      "cases_exclues": ["Ruisseau", "Pic infranchissable"]
+    },
+    "donneurs_j1": [
+      {"id": "pnj-marchand", "role": "marchand de passage", "faction": "guilde_des_marchands", "attitude": "amical", "motif": "Ces gobelins ont pillé ma dernière caravane."},
+      {"id": "pnj-pretre", "role": "gardien du sanctuaire", "faction": "eglise_de_la_lumiere", "attitude": "amical", "motif": "Ils ont profané la tombe d'un pèlerin."}
+    ]
   }
 }

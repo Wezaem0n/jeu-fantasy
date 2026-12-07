@@ -61,6 +61,13 @@ static func de_depart(reglages: Reglages, carte: CarteMonde) -> Ville:
 	return ville
 
 
+## Arrête tous les bâtiments de ce type pendant quelques aubes (ferme pillée, fil [04]).
+func arreter(id: StringName, jours: int) -> void:
+	for b in batiments:
+		if b["id"] == id:
+			b["arret"] = maxi(int(b.get("arret", 0)), jours)
+
+
 func spec(id: StringName, reglages: Reglages) -> Dictionary:
 	return reglages.valeur("ville.batiments", {}).get(String(id), {})
 
@@ -200,6 +207,12 @@ func aube(tresor: int, reglages: Reglages, carte: CarteMonde, catalogue: Catalog
 	var impots := (habitants - int(travail["travailleurs"])) * int(reglages.valeur("ville.impots_pc", {}).get(String(taux_impots), 10))
 	bilan["entretien_pc"] = entretien
 	bilan["impots_pc"] = impots
+	# Les bâtiments arrêtés (ferme pillée) reprennent après leurs jours d'arrêt.
+	for b in batiments:
+		if int(b.get("arret", 0)) > 0:
+			b["arret"] = int(b["arret"]) - 1
+			if b["arret"] == 0:
+				b.erase("arret")
 	dernier_bilan = bilan
 	return tresor - entretien + maxi(0, impots)
 
@@ -210,7 +223,8 @@ func _repartir_le_travail(reglages: Reglages, carte: CarteMonde, catalogue: Cata
 	var dispo := habitants
 	var produit: Dictionary = {}
 	var cible := ceilf(habitants * (1.0 + float(reglages.valeur("ville.surplus_de_nourriture_vise", 0.1))))
-	var producteurs := batiments.filter(func(b: Dictionary) -> bool: return spec(b["id"], reglages).has("produit"))
+	var producteurs := batiments.filter(func(b: Dictionary) -> bool:
+		return spec(b["id"], reglages).has("produit") and int(b.get("arret", 0)) <= 0)
 	var nourriciers := producteurs.filter(func(b: Dictionary) -> bool: return (spec(b["id"], reglages)["produit"] as Dictionary).has("nourriture"))
 	var autres := producteurs.filter(func(b: Dictionary) -> bool: return not (spec(b["id"], reglages)["produit"] as Dictionary).has("nourriture"))
 	var travailleurs := 0
@@ -257,7 +271,11 @@ func vers_dict() -> Dictionary:
 		"niveau": String(niveau), "case": [case_ville.x, case_ville.y], "habitants": habitants,
 		"arrivees_en_attente": arrivees_en_attente, "taux_impots": String(taux_impots), "prosperite": prosperite,
 		"stocks": stocks.duplicate(),
-		"batiments": batiments.map(func(b: Dictionary) -> Dictionary: return {"id": String(b["id"]), "case": [b["case"].x, b["case"].y]}),
+		"batiments": batiments.map(func(b: Dictionary) -> Dictionary:
+			var texte := {"id": String(b["id"]), "case": [b["case"].x, b["case"].y]}
+			if b.has("arret"):
+				texte["arret"] = b["arret"]
+			return texte),
 		"chantiers": chantiers.map(func(c: Dictionary) -> Dictionary: return {"id": String(c["id"]), "case": [c["case"].x, c["case"].y], "jours_restants": c["jours_restants"]}),
 		"enclos": enclos.map(func(c: Vector2i) -> Array: return [c.x, c.y]),
 	}
@@ -276,7 +294,10 @@ static func depuis_dict(donnees: Dictionary) -> Ville:
 	for r in RESSOURCES:
 		ville.stocks[r] = int(stocks_lus.get(r, 0))
 	for b: Dictionary in donnees.get("batiments", []):
-		ville.batiments.append({"id": StringName(str(b["id"])), "case": Vector2i(int(b["case"][0]), int(b["case"][1]))})
+		var batiment := {"id": StringName(str(b["id"])), "case": Vector2i(int(b["case"][0]), int(b["case"][1]))}
+		if b.has("arret"):
+			batiment["arret"] = int(b["arret"])
+		ville.batiments.append(batiment)
 	for ch: Dictionary in donnees.get("chantiers", []):
 		ville.chantiers.append({"id": StringName(str(ch["id"])), "case": Vector2i(int(ch["case"][0]), int(ch["case"][1])),
 			"jours_restants": int(ch["jours_restants"])})

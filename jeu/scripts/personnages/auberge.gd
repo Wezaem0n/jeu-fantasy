@@ -45,7 +45,6 @@ static func tirer_candidats(seed_partie: int, ville: StringName, jour: int, nive
 		catalogue: Catalogue, reglages: Reglages) -> Array[Dictionary]:
 	var flux := Hasard.flux(seed_partie, DOMAINE, [String(ville), jour])
 	var nombre := flux.entier(int(reglages.valeur("auberge.candidats_min", 1)), int(reglages.valeur("auberge.candidats_max", 2)))
-	var noms: Array = reglages.valeur("auberge.noms", ["Compagnon"])
 	var candidats: Array[Dictionary] = []
 	for i in nombre:
 		var niveau := 1
@@ -56,19 +55,27 @@ static func tirer_candidats(seed_partie: int, ville: StringName, jour: int, nive
 			niveau = int(au_jour_1[flux.choisir_pondere(poids)][0])
 		else:
 			niveau = niveau_d_arrivee(flux, jour, niveau_moyen, reglages)
-		var espece := catalogue.fiche(StringName(str(flux.choisir(CreationHeros.ESPECES_J1))))
-		var classe := catalogue.fiche(StringName(str(flux.choisir(CreationHeros.CLASSES_J1))))
-		var serie: Array = []
-		for v in CreationHeros.VALEURS_PAR_SERIE:
-			serie.append(flux.caracteristique_4d6())
-		var choix := {"nom": str(flux.choisir(noms)), "espece": String(espece.identifiant), "classe": String(classe.identifiant),
-			"serie": 0, "placement": CreationHeros.placement_par_defaut(serie, classe)}
-		var p := CreationHeros.creer_depuis_series(choix, [serie], catalogue)
-		p.role = &"compagnon"
 		# Clé propre au candidat : ses tirages de PV par rang ne changent pas quand il
 		# reçoit son identifiant dans le groupe.
-		p.cle_hasard = "candidat-%s-%d-%d" % [ville, jour, i + 1]
-		p.xp = Progression.xp_pour_niveau(niveau)
-		Progression.appliquer(p, seed_partie, catalogue)
+		var p := creer_compagnon(flux, "candidat-%s-%d-%d" % [ville, jour, i + 1], niveau, seed_partie, catalogue, reglages)
 		candidats.append({"personnage": p.vers_dict(), "prime_po": prime_po(niveau)})
 	return candidats
+
+
+## Un compagnon du jour 1 tiré du flux : espèce, classe, caractéristiques, nom.
+static func creer_compagnon(flux: FluxHasard, cle: String, niveau: int, seed_partie: int,
+		catalogue: Catalogue, reglages: Reglages) -> Personnage:
+	var noms: Array = reglages.valeur("auberge.noms", ["Compagnon"])
+	var espece := catalogue.fiche(StringName(str(flux.choisir(CreationHeros.ESPECES_J1))))
+	var classe := catalogue.fiche(StringName(str(flux.choisir(CreationHeros.CLASSES_J1))))
+	var serie: Array = []
+	for v in CreationHeros.VALEURS_PAR_SERIE:
+		serie.append(flux.caracteristique_4d6())
+	var choix := {"nom": str(flux.choisir(noms)), "espece": String(espece.identifiant), "classe": String(classe.identifiant),
+		"serie": 0, "placement": CreationHeros.placement_par_defaut(serie, classe)}
+	var p := CreationHeros.creer_depuis_series(choix, [serie], catalogue)
+	p.role = &"compagnon"
+	p.cle_hasard = cle
+	p.xp = Progression.xp_pour_niveau(niveau)
+	Progression.appliquer(p, seed_partie, catalogue)
+	return p

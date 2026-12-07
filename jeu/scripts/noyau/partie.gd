@@ -65,6 +65,10 @@ var candidats_auberge: Array[Dictionary] = []
 var marchand: Marchand
 ## Le sac du groupe : [{objet, etat, nombre}] (Provisoire, en attendant l'inventaire de [03], R11).
 var sac: Array[Dictionary] = []
+## Les quêtes offertes au joueur (QueteJ1 : dictionnaires sauvegardés tels quels).
+var quetes: Array[Dictionary] = []
+## La renommée auprès de chaque faction (fil [04]).
+var renommee: Dictionary = {}
 ## Crée le plan d'une rencontre : (partie, numéro) -> GrillePlan. Pas sauvegardé :
 ## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
 ## du biome et les salles de donjon ([02] 2.9) prendront la place.
@@ -97,6 +101,9 @@ func monde() -> CarteMonde:
 func population() -> Population:
 	if _population == null:
 		_population = Population.creer(monde(), catalogue, reglages)
+		# Les salles des sites de quête rejoignent la population dès qu'elle est posée.
+		for q in quetes:
+			QueteJ1.placer_le_site(q, _population, monde())
 	return _population
 
 
@@ -115,6 +122,78 @@ func peut_gouverner() -> String:
 
 
 ## Le mode de sauvegarde (D1) : « heroique » par défaut, « recit » en option.
+func quete(id: String) -> Dictionary:
+	for q in quetes:
+		if q["id"] == id:
+			return q
+	return {}
+
+
+## La quête dont ce groupe de monstres garde le site, ou {}.
+func quete_du_groupe(groupe_monstres: Dictionary) -> Dictionary:
+	for q in quetes:
+		if str(groupe_monstres.get("site", "")) == str(q["site"]["id"]):
+			return q
+	return {}
+
+
+## Après un combat contre un groupe : une salle de site est faite quand plus aucun monstre
+## n'y combat (tués, rendus ou enfuis) ; fuir le site fait échouer la quête (R17).
+func noter_combat(id_groupe: int, issue: String) -> void:
+	if id_groupe < 0 or id_groupe >= population().groupes.size():
+		return
+	var cible: Dictionary = population().groupes[id_groupe]
+	var q := quete_du_groupe(cible)
+	if q.is_empty() or q["statut"] not in ["offerte", "acceptee"]:
+		return
+	var salle := int(cible["salle"])
+	if issue == "victoire" or issue == "monstres_fuient":
+		if not (q["salles_faites"] as Array).has(salle):
+			(q["salles_faites"] as Array).append(salle)
+		bus.annoncer(&"groupe_detruit", {"quete": q["id"], "salle": salle})
+		if salle == QueteJ1.derniere_salle(q):
+			q["chef_enfui"] = Population.effectif(cible) > 0
+			_liberer_le_captif(q)
+		if QueteJ1.salles_habitees(q).all(func(s: int) -> bool: return (q["salles_faites"] as Array).has(s)):
+			bus.annoncer(&"site_nettoye", {"quete": q["id"], "site": q["site"]["id"]})
+			if q["statut"] == "acceptee":
+				q["statut"] = "objectif_rempli"
+	elif issue == "heros_fuient" and q["statut"] == "acceptee":
+		echouer_quete(q, "fuite du site")
+
+
+func _liberer_le_captif(q: Dictionary) -> void:
+	var fond: Dictionary = (q["site"]["salles"] as Array).back()
+	if not bool(fond.get("captif", false)) or bool(fond.get("libere", false)):
+		return
+	fond["libere"] = true
+	var flux := Hasard.flux(hasard.seed_partie, QueteJ1.DOMAINE, [str(q["id"]), "captif"])
+	var captif := Auberge.creer_compagnon(flux, "captif-%s" % q["id"], 1, hasard.seed_partie, catalogue, reglages)
+	candidats_auberge.append({"personnage": captif.vers_dict(), "prime_po": 0})
+	bus.annoncer(&"captif_libere", {"quete": q["id"], "nom": captif.nom})
+
+
+func echouer_quete(q: Dictionary, cause: String) -> void:
+	q["statut"] = "echouee"
+	q["cause_echec"] = cause
+	q["pillage_a_venir"] = true
+	var faction := str(q["donneur"].get("faction", ""))
+	renommee[faction] = int(renommee.get(faction, 0)) + int(reglages.valeur("quetes.renommee_echec", -1))
+	bus.annoncer(&"quete_echouee", {"quete": q["id"], "cause": cause})
+
+
+## L'échéance se vérifie à l'aube ; la bande d'une quête échouée pille la ferme (fil [04]).
+func _quetes_a_l_aube(jour: int) -> void:
+	for q in quetes:
+		if q["statut"] == "acceptee" and jour > int(q["echeance"]):
+			echouer_quete(q, "echeance depassee")
+		if bool(q["pillage_a_venir"]):
+			q["pillage_a_venir"] = false
+			if ville and villes.has(VILLE_DE_DEPART):
+				ville.arreter(&"batiments-ferme", int(reglages.valeur("quetes.arret_ferme_pillee_jours", 7)))
+				bus.annoncer(&"ferme_pillee", {"quete": q["id"], "jour": jour})
+
+
 ## Commercer (fil [05], Proposé : aucune action) : le héros principal doit être dans sa ville.
 func peut_commercer() -> String:
 	if marchand == null or ville == null or not villes.has(VILLE_DE_DEPART):
@@ -168,6 +247,7 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 	partie.ville = Ville.de_depart(partie.reglages, partie.monde())
 	partie.marchand = Marchand.new()
 	partie.marchand.nouvelle_semaine(depart.seed_partie, VILLE_DE_DEPART, 1, partie.reglages, partie.ville.habitants)
+	partie.quetes.append(QueteJ1.generer(depart.seed_partie, partie.monde(), partie.ville.case_ville, partie.reglages))
 	partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
 		catalogue_du_jeu, partie.reglages)
 	return partie
@@ -400,6 +480,8 @@ func vers_dict() -> Dictionary:
 		"rencontre_en_attente": rencontre_en_attente,
 		"marchand": marchand.vers_dict() if marchand else {},
 		"sac": sac.duplicate(true),
+		"quetes": quetes.duplicate(true),
+		"renommee": renommee.duplicate(),
 	}
 	# La population n'est écrite qu'une fois posée : avant, la seed suffit à la refaire.
 	if _population:
@@ -457,6 +539,11 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 		partie.marchand = Marchand.depuis_dict(marchand_lu)
 	for ligne: Dictionary in donnees.get("sac", []):
 		partie.sac.append({"objet": str(ligne["objet"]), "etat": str(ligne["etat"]), "nombre": int(ligne["nombre"])})
+	for q: Dictionary in donnees.get("quetes", []):
+		partie.quetes.append(QueteJ1.depuis_dict(q))
+	var renommee_lue: Dictionary = donnees.get("renommee", {})
+	for faction: String in renommee_lue:
+		partie.renommee[faction] = int(renommee_lue[faction])
 	if donnees.get("population") is Dictionary:
 		partie._population = Population.depuis_dict(donnees["population"])
 	return partie
@@ -522,6 +609,7 @@ func _sur_nuit(jour: int) -> void:
 
 
 func _sur_aube(jour: int) -> void:
+	_quetes_a_l_aube(jour)
 	# La ville n'avance qu'à l'aube ([01]) ; elle a disparu si elle est perdue.
 	if ville and villes.has(VILLE_DE_DEPART):
 		tresor_pc = ville.aube(tresor_pc, reglages, monde(), catalogue)

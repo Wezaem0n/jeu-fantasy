@@ -515,6 +515,22 @@ func retirer(id_groupe: int, espece: StringName, nombre: int) -> void:
 		membres.erase(espece)
 
 
+## Pose un groupe à part (salle d'un site de quête) ; renvoie son id. « site » et « salle »
+## le rattachent à son site (fil [04]).
+func ajouter_groupe(zone: int, case_axiale: Vector2i, membres: Dictionary, chef: StringName = &"",
+		site: String = "", salle: int = 0) -> int:
+	var groupe := {"id": groupes.size(), "zone": zone, "case": case_axiale, "repaire": true, "chef": chef,
+		"membres": membres.duplicate()}
+	if not site.is_empty():
+		groupe["site"] = site
+		groupe["salle"] = salle
+	groupes.append(groupe)
+	if not _par_zone.has(zone):
+		_par_zone[zone] = []
+	(_par_zone[zone] as Array).append(groupe)
+	return int(groupe["id"])
+
+
 func _indexer() -> void:
 	_par_zone.clear()
 	for groupe in groupes:
@@ -529,8 +545,12 @@ func vers_dict() -> Dictionary:
 		var membres: Dictionary = {}
 		for id: StringName in groupe["membres"]:
 			membres[String(id)] = groupe["membres"][id]
-		liste.append({"id": groupe["id"], "zone": groupe["zone"], "case": [groupe["case"].x, groupe["case"].y],
-			"repaire": groupe["repaire"], "chef": String(groupe["chef"]), "membres": membres})
+		var texte := {"id": groupe["id"], "zone": groupe["zone"], "case": [groupe["case"].x, groupe["case"].y],
+			"repaire": groupe["repaire"], "chef": String(groupe["chef"]), "membres": membres}
+		if groupe.has("site"):
+			texte["site"] = groupe["site"]
+			texte["salle"] = groupe["salle"]
+		liste.append(texte)
 	var plafonds_texte: Dictionary = {}
 	for zone: int in plafonds:
 		var p: Dictionary = {}
@@ -559,9 +579,13 @@ static func depuis_dict(donnees: Dictionary) -> Population:
 		var membres: Dictionary = {}
 		for id: String in g["membres"]:
 			membres[StringName(id)] = int(g["membres"][id])
-		population.groupes.append({"id": int(g["id"]), "zone": int(g["zone"]),
+		var groupe := {"id": int(g["id"]), "zone": int(g["zone"]),
 			"case": Vector2i(int(g["case"][0]), int(g["case"][1])), "repaire": bool(g["repaire"]),
-			"chef": StringName(str(g["chef"])), "membres": membres})
+			"chef": StringName(str(g["chef"])), "membres": membres}
+		if g.has("site"):
+			groupe["site"] = str(g["site"])
+			groupe["salle"] = int(g["salle"])
+		population.groupes.append(groupe)
 	var plafonds_lus: Dictionary = donnees.get("plafonds", {})
 	for zone: String in plafonds_lus:
 		var p: Dictionary = {}

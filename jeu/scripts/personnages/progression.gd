@@ -59,7 +59,8 @@ static func palier(niveau: int) -> int:
 static func pv_du_rang(p: Personnage, numero_rang: int, seed_partie: int, catalogue: Catalogue) -> int:
 	var classe := catalogue.fiche(p.classe) if catalogue.a(p.classe) else null
 	var faces := int(classe.valeur("pv_depart", 6)) if classe else 6
-	var flux := Hasard.flux(seed_partie, DOMAINE, [p.identifiant, numero_rang])
+	var cle := p.cle_hasard if not p.cle_hasard.is_empty() else p.identifiant
+	var flux := Hasard.flux(seed_partie, DOMAINE, [cle, numero_rang])
 	return maxi(1, flux.de(faces) + p.modificateur("constitution"))
 
 

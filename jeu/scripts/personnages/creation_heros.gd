@@ -115,21 +115,8 @@ static func creer_depuis_series(choix: Dictionary, series_tirees: Array, catalog
 ## autres dans l'ordre de la fiche. Le joueur peut tout changer sauf l'espèce.
 static func choix_heritier_par_defaut(attendu: Dictionary, seed_partie: int, catalogue: Catalogue) -> Dictionary:
 	var classe := catalogue.fiche(StringName(str(attendu.get("classe", ""))))
-	var principale := str(classe.valeur("stat_principale", "force")) if classe else "force"
-	var ordre_des_caracs: Array[String] = [principale]
-	if principale != "constitution":
-		ordre_des_caracs.append("constitution")
-	for nom_carac in Personnage.CARACTERISTIQUES:
-		if not ordre_des_caracs.has(nom_carac):
-			ordre_des_caracs.append(nom_carac)
 	var serie: Array = series_heritier(seed_partie, int(attendu.get("numero", 0)))[0]
-	var positions := range(VALEURS_PAR_SERIE)
-	# Positions de la série triées de la plus haute valeur à la plus basse (ordre stable).
-	positions.sort_custom(func(a: int, b: int) -> bool: return serie[a] > serie[b] or (serie[a] == serie[b] and a < b))
-	var placement: Array = []
-	placement.resize(VALEURS_PAR_SERIE)
-	for rang in ordre_des_caracs.size():
-		placement[Personnage.CARACTERISTIQUES.find(ordre_des_caracs[rang])] = positions[rang]
+	var placement := placement_par_defaut(serie, classe)
 	return {
 		"nom": "Héritier de %s" % attendu.get("nom_du_mort", ""),
 		"espece": str(attendu.get("espece", "")),
@@ -137,6 +124,27 @@ static func choix_heritier_par_defaut(attendu: Dictionary, seed_partie: int, cat
 		"serie": 0,
 		"placement": placement,
 	}
+
+
+## Le placement proposé par défaut : la plus haute valeur sur la caractéristique
+## principale de la classe, la suivante en Constitution, les autres dans l'ordre de
+## la fiche. placement[i] = position dans la série de la valeur de la i-ème caractéristique.
+static func placement_par_defaut(serie: Array, classe: FicheData) -> Array:
+	var principale := str(classe.valeur("stat_principale", "force")) if classe else "force"
+	var ordre_des_caracs: Array[String] = [principale]
+	if principale != "constitution":
+		ordre_des_caracs.append("constitution")
+	for nom_carac in Personnage.CARACTERISTIQUES:
+		if not ordre_des_caracs.has(nom_carac):
+			ordre_des_caracs.append(nom_carac)
+	var positions := range(serie.size())
+	# Positions de la série triées de la plus haute valeur à la plus basse (ordre stable).
+	positions.sort_custom(func(a: int, b: int) -> bool: return serie[a] > serie[b] or (serie[a] == serie[b] and a < b))
+	var placement: Array = []
+	placement.resize(serie.size())
+	for rang in ordre_des_caracs.size():
+		placement[Personnage.CARACTERISTIQUES.find(ordre_des_caracs[rang])] = positions[rang]
+	return placement
 
 
 ## L'héritier tel que le joueur l'a façonné. L'espèce est toujours celle du mort.

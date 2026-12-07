@@ -35,5 +35,18 @@
   "sauvegarde": {
     "_regle": "Règles du jeu, La seed et la sauvegarde : sauvegarde continue (Proposé, fil [06]). Le mode (D1) est À décider : en attendant, la sauvegarde continue est le comportement par défaut, réglable ici (demande de [00]).",
     "continue": true
+  },
+  "ville": {
+    "_regle": "Provisoire (doc [06], tranche J1) : la bourse de la ville de départ paie la prime du premier compagnon, en attendant l'économie de [05].",
+    "tresor_depart_po": 500
+  },
+  "auberge": {
+    "_regle": "Provisoire (doc [06] tranche J1 ; [03] R2, Proposé ; détail à venir de [03]) : 1 à 2 candidats dès le jour 1, niveau du marché 0,5 à 1,0 × le niveau du joueur normal du jour (niveau L au jour 0,18 × (L² − 1)). Prime = le plus grand de 50 × N et 5 × N² po (Proposé). Salaire 3 × 1,06^N po par jour (Validé), payé à l'aube ; impayé, le compagnon s'en va (Provisoire).",
+    "candidats_min": 1,
+    "candidats_max": 2,
+    "niveaux_jour_1": [[1, 17], [2, 78], [3, 5]],
+    "marche_min": 0.5,
+    "marche_max": 1.0,
+    "noms": ["Bran", "Edda", "Garreth", "Ilse", "Joran", "Kaela", "Merrik", "Nessa", "Orrin", "Talia", "Wendel", "Ysolde"]
   }
 }

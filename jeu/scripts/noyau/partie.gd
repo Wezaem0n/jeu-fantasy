@@ -41,6 +41,11 @@ var reglages: Reglages
 var _numero_suivant: int = 1
 ## Nombre de rencontres jouées : le numéro de la suivante choisit son flux de combat.
 var rencontres_jouees: int = 0
+## Trésor de la capitale, en pièces de cuivre (1 po = 100 pc) pour compter juste.
+## (Provisoire : en attendant l'économie de la ville, fil [05].)
+var tresor_pc: int = 0
+## Les candidats de l'auberge de la capitale : [{personnage (dict), prime_po}].
+var candidats_auberge: Array[Dictionary] = []
 ## Crée le plan d'une rencontre : (partie, numéro) -> GrillePlan. Pas sauvegardé :
 ## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
 ## du biome et les salles de donjon ([02] 2.9) prendront la place.
@@ -77,6 +82,9 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 	var heros := CreationHeros.creer(depart.heros, depart.seed_partie, catalogue_du_jeu)
 	heros.identifiant = partie._nouvel_identifiant()
 	partie.groupe.append(heros)
+	partie.tresor_pc = int(partie.reglages.valeur("ville.tresor_depart_po", 0)) * 100
+	partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
+		catalogue_du_jeu, partie.reglages)
 	return partie
 
 
@@ -280,6 +288,8 @@ func vers_dict() -> Dictionary:
 		"fin": fin.duplicate(),
 		"numero_suivant": _numero_suivant,
 		"rencontres_jouees": rencontres_jouees,
+		"tresor_pc": tresor_pc,
+		"candidats_auberge": candidats_auberge.duplicate(true),
 		"journal_ordres": journal_ordres.duplicate(true),
 	}
 
@@ -315,6 +325,11 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 		partie.fin = {"type": str(fin_lue.get("type", "")), "jour": int(fin_lue.get("jour", 0)), "cause": str(fin_lue.get("cause", ""))}
 	partie._numero_suivant = int(donnees.get("numero_suivant", 1))
 	partie.rencontres_jouees = int(donnees.get("rencontres_jouees", 0))
+	partie.tresor_pc = int(donnees.get("tresor_pc", 0))
+	for candidat: Dictionary in donnees.get("candidats_auberge", []):
+		# Repasser par Personnage remet les nombres du JSON en entiers.
+		partie.candidats_auberge.append({"personnage": Personnage.depuis_dict(candidat.get("personnage", {})).vers_dict(),
+			"prime_po": int(candidat.get("prime_po", 0))})
 	for ordre: Dictionary in donnees.get("journal_ordres", []):
 		partie.journal_ordres.append(ordre)
 	return partie
@@ -380,12 +395,27 @@ func _sur_nuit(jour: int) -> void:
 
 
 func _sur_aube(jour: int) -> void:
+	_payer_les_salaires()
 	if not heritier_attendu.is_empty() and not heritier_a_creer() \
 			and jour >= int(heritier_attendu["jour_arrivee"]) and not villes.is_empty():
 		heritier_attendu["arrive"] = true
 		bus.annoncer(&"heritier_arrive", {"ville": String(villes[0]),
 			"choix_par_defaut": CreationHeros.choix_heritier_par_defaut(heritier_attendu, hasard.seed_partie, catalogue)})
 	bus.annoncer(&"aube", {"jour": jour})
+
+
+## Les salaires des compagnons, à l'aube (3 × 1,06^N po par jour, Validé). Impayé,
+## le compagnon s'en va (Provisoire, en attendant [03] et [05]).
+func _payer_les_salaires() -> void:
+	for p in groupe.duplicate():
+		if p.role != &"compagnon" or p.mort:
+			continue
+		var salaire := Auberge.salaire_pc(p.niveau)
+		if tresor_pc >= salaire:
+			tresor_pc -= salaire
+		else:
+			groupe.erase(p)
+			bus.annoncer(&"compagnon_parti", {"identifiant": p.identifiant, "raison": "salaire impayé"})
 
 
 func _sur_fin_de_mois(mois: int) -> void:

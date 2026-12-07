@@ -31,7 +31,8 @@
     }
   },
   "combat": {
-    "_regle": "[02] 2.8 et 2.7, Proposé",
+    "_regle": "[02] 2.8 et 2.7, Proposé. Létalité en réglage tant que la carte attend Alexandre : « jets_contre_la_mort » (D&D, par défaut) ou « mort_rare » (variante R5 de [02] : pas de jet pendant le combat, laissé pour mort après une défaite, coup massif à 2 × PV max).",
+    "letalite": "jets_contre_la_mort",
     "rounds_max": 100,
     "chance_jet_contre_la_mort": 55,
     "dd_moral": 10
@@ -161,7 +162,7 @@
     ]
   },
   "nuit": {
-    "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Provisoire (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité selon le type tant que les fiches n'ont pas le champ « agressivite » ; le camp est toujours caché ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
+    "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Provisoire (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité lue dans le champ « Agressivité (%) » des fiches ([01], Proposé), la valeur par type ne sert que de repli ; le camp est toujours caché ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
     "distance_max": 2,
     "part_de_la_chance": 0.5,
     "discretion_du_camp_base": 10,

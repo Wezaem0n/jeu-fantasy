@@ -38,7 +38,8 @@ func test_aucune_rencontre_en_ville() -> void:
 
 func test_agressivite_selon_la_fiche_ou_le_type() -> void:
 	var partie := _partie(3)
-	assert_eq(partie.agressivite(&"monstres-loup"), 50, "Bêtes : 50 % (Provisoire, en attendant le champ des fiches)")
+	assert_eq(partie.agressivite(&"monstres-loup"), 50, "champ Agressivité (%) de la fiche")
+	assert_eq(partie.agressivite(&"monstres-gobelin"), 50, "gobelin : 50 % par la fiche (25 par type)")
 	assert_eq(partie.agressivite(&"inconnu"), 0)
 
 

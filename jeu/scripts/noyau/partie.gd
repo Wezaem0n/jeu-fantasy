@@ -122,6 +122,14 @@ func peut_gouverner() -> String:
 
 
 ## Le mode de sauvegarde (D1) : « heroique » par défaut, « recit » en option.
+## D2 (Validé) : dès qu'un héros est présent, le combat se joue sur le plan (écran de
+## combat, CombatJoue) ; sinon il est calculé. L'écran rend un OrdreCombattre « joué ».
+## Provisoire : le combat de nuit reste calculé tant que la carte ne s'arrête pas la nuit.
+func combat_sur_le_plan(ordre: OrdreCombattre) -> bool:
+	return not ordre.joue and ordre.verifier(self).is_empty() \
+		and groupe.any(func(p: Personnage) -> bool: return p.pv > 0)
+
+
 func quete(id: String) -> Dictionary:
 	for q in quetes:
 		if q["id"] == id:
@@ -609,11 +617,14 @@ func _sur_nuit(jour: int) -> void:
 	_test_de_rencontre_de_nuit(jour)
 
 
-## L'agressivité d'un monstre (%) : sa fiche, sinon celle de son type (Provisoire).
+## L'agressivité d'un monstre (%) : le champ « Agressivité (%) » de sa fiche ([01],
+## Proposé), sinon la valeur de son type en repli.
 func agressivite(fiche_monstre: StringName) -> int:
 	if not catalogue.a(fiche_monstre):
 		return 0
 	var fiche := catalogue.fiche(fiche_monstre)
+	if fiche.catalogue.has("Agressivité (%)"):
+		return int(fiche.catalogue["Agressivité (%)"])
 	var par_type: Dictionary = reglages.valeur("nuit.agressivite_par_type", {})
 	return int(fiche.valeur("agressivite", par_type.get(fiche.sous_categorie, 0)))
 

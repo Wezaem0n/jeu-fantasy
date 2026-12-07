@@ -21,6 +21,11 @@ const MAX_MONSTRES: int = 12
 ## Écart de départ entre les deux camps, en cases (moteur de référence de [02]).
 const ECART_DE_DEPART: int = 12
 
+## Combat joué (D2) : les décisions du joueur, dans l'ordre (Combat.appliquer_decision).
+## Vide en combat calculé : l'IA joue tout.
+var joue: bool = false
+var decisions: Array = []
+
 ## [{"fiche": "monstres-loup", "nombre": 2}, …] : composition d'essai, sans groupe.
 var monstres: Array = []
 ## Le groupe de monstres visé (id dans Population), ou -1.
@@ -45,13 +50,19 @@ func type() -> StringName:
 
 
 func parametres() -> Dictionary:
-	if groupe >= 0:
-		return {"groupe": groupe}
-	return {"monstres": monstres.duplicate(true)}
+	var donnees := {"groupe": groupe} if groupe >= 0 else {"monstres": monstres.duplicate(true)}
+	if joue:
+		donnees["joue"] = true
+		donnees["decisions"] = decisions.duplicate(true)
+	return donnees
 
 
 func charger_parametres(donnees: Dictionary) -> void:
 	groupe = int(donnees.get("groupe", -1))
+	joue = bool(donnees.get("joue", false))
+	decisions = []
+	for d: Dictionary in donnees.get("decisions", []):
+		decisions.append(OrdreCombattre.decision_normalisee(d))
 	monstres = []
 	for groupe: Dictionary in donnees.get("monstres", []):
 		monstres.append({"fiche": str(groupe.get("fiche", "")), "nombre": int(groupe.get("nombre", 0))})
@@ -114,14 +125,48 @@ func verifier(partie: Partie) -> String:
 	return ""
 
 
+## Les nombres d'une décision relue du JSON remis en entiers.
+static func decision_normalisee(d: Dictionary) -> Dictionary:
+	var propre := {"type": str(d.get("type", ""))}
+	if d.has("case"):
+		propre["case"] = [int(d["case"][0]), int(d["case"][1])]
+	if d.has("cible"):
+		propre["cible"] = str(d["cible"])
+	if d.has("attaque"):
+		propre["attaque"] = int(d["attaque"])
+	if d.has("id"):
+		propre["id"] = str(d["id"])
+	if d.has("bonus"):
+		propre["bonus"] = bool(d["bonus"])
+	return propre
+
+
+## Le combat tel qu'il va se jouer : même plan, mêmes dés (flux « combat » du numéro de la
+## rencontre). L'écran de combat le prépare pour le jouer au clic ; l'ordre, pour le rejouer.
+func preparer_combat(partie: Partie) -> Combat:
+	var numero := partie.rencontres_jouees + 1
+	return Combat.preparer(partie.fabrique_de_plan.call(partie, numero), partie.groupe, composition(partie),
+		Hasard.flux(partie.hasard.seed_partie, "combat", [numero]), partie.catalogue, partie.reglages, ECART_DE_DEPART)
+
+
+## Joue le combat : les décisions du joueur s'il est joué, l'IA pour tout le reste.
+static func derouler(combat: Combat, liste_decisions: Array) -> void:
+	combat.avancer_jusqu_au_joueur()
+	for d: Dictionary in liste_decisions:
+		if combat.est_fini():
+			break
+		combat.appliquer_decision(d)
+		combat.avancer_jusqu_au_joueur()
+	combat.jouer_jusqu_a_la_fin()
+
+
 func appliquer(partie: Partie) -> void:
+	var cout := actions(partie)
+	var combat := preparer_combat(partie)
 	partie.rencontres_jouees += 1
 	var numero := partie.rencontres_jouees
-	var cout := actions(partie)
-	var combat := Combat.preparer(partie.fabrique_de_plan.call(partie, numero), partie.groupe, composition(partie),
-		Hasard.flux(partie.hasard.seed_partie, "combat", [numero]), partie.catalogue, partie.reglages, ECART_DE_DEPART)
 	var heros := combat.heros()
-	combat.jouer_jusqu_a_la_fin()
+	OrdreCombattre.derouler(combat, decisions if joue else [])
 	bilan = combat.bilan()
 	journal_du_combat = combat.journal
 	_rendre_a_la_partie(partie, heros)

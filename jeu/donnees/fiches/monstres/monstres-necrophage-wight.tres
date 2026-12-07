@@ -11,6 +11,7 @@ sous_categorie = "Morts-vivants"
 licence = "srd"
 tri = "v1"
 catalogue = {
+"Agressivité (%)": 100,
 "Statut": "[SRD]"
 }
 fiche = {

@@ -19,6 +19,8 @@ extends RefCounted
 ## Un quatrième bruit choisit le type de case dans le biome (champ « cases »).
 
 const DOMAINE: String = "carte"
+## 1 case = 3 km ; un héros à pied fait 8 cases par jour, 2 par action (Validé).
+const POINTS_PAR_JOUR: int = 8
 const DIRECTIONS: Array[Vector2i] = [
 	Vector2i(1, 0), Vector2i(1, -1), Vector2i(0, -1),
 	Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(0, 1),

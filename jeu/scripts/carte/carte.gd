@@ -26,11 +26,14 @@ var graine: int = 0
 ## Pour chaque case Vector2i : {"biome": BiomeData, "type": TypeCaseData}.
 var _cases: Dictionary = {}
 var _biomes_tries: Array[BiomeData] = []
+## Vrai quand la carte vient d'une partie (afficher_monde), faux pour l'ancien générateur.
+var _carte_de_partie: bool = false
 
 
 func generer(nouvelle_graine: int) -> void:
 	graine = nouvelle_graine
 	_cases.clear()
+	_carte_de_partie = false
 
 	_biomes_tries = biomes.duplicate()
 	_biomes_tries.sort_custom(func(a: BiomeData, b: BiomeData) -> bool: return a.priorite > b.priorite)
@@ -75,6 +78,63 @@ func generer(nouvelle_graine: int) -> void:
 
 	queue_redraw()
 	carte_generee.emit()
+
+
+## Couleur et symbole de chaque environnement de l'app, pour le dessin seulement.
+const ASPECT_DES_ENVIRONNEMENTS := {
+	&"environnements-prairies-et-plaines": [Color(0.61, 0.77, 0.42), "herbes"],
+	&"environnements-foret-temperee-ancienne-feerique-morte": [Color(0.18, 0.42, 0.2), "arbres"],
+	&"environnements-collines": [Color(0.66, 0.66, 0.37), "rochers"],
+	&"environnements-montagnes": [Color(0.54, 0.5, 0.45), "montagne"],
+}
+
+
+## Montre la carte d'une partie (CarteMonde, tirée de la seed) au lieu d'en générer une.
+## Les terrains et leurs coûts viennent des fiches Environnement de l'app ; la
+## ville de départ (axial 0, 0) tombe en coordonnées décalées (0, 0).
+func afficher_monde(monde: CarteMonde, catalogue: Catalogue) -> void:
+	graine = monde.seed_partie
+	_cases.clear()
+	_carte_de_partie = true
+	var biomes_faits: Dictionary = {}
+	for case_axiale: Vector2i in monde.cases:
+		var infos: Dictionary = monde.cases[case_axiale]
+		var id_biome: StringName = infos["biome"]
+		if not biomes_faits.has(id_biome):
+			biomes_faits[id_biome] = _biome_depuis_fiche(catalogue.fiche(id_biome))
+		var biome: BiomeData = biomes_faits[id_biome]
+		var type_case: TypeCaseData = biome.types_cases[0] if not biome.types_cases.is_empty() else null
+		for t in biome.types_cases:
+			if t.nom == infos["type"]:
+				type_case = t
+		_cases[GrilleHex.axial_vers_case(case_axiale)] = {"biome": biome, "type": type_case}
+	queue_redraw()
+	carte_generee.emit()
+
+
+static func _biome_depuis_fiche(fiche: FicheData) -> BiomeData:
+	var biome := BiomeData.new()
+	biome.nom = fiche.nom
+	biome.identifiant = fiche.identifiant
+	var aspect: Array = ASPECT_DES_ENVIRONNEMENTS.get(fiche.identifiant, [Color.GRAY, "aucun"])
+	var cases: Array = fiche.valeur("cases", [])
+	for i in cases.size():
+		var donnees: Dictionary = cases[i]
+		var type_case := TypeCaseData.new()
+		type_case.nom = str(donnees.get("nom", ""))
+		type_case.cout_deplacement = int(donnees.get("cout_deplacement", 1))
+		type_case.bonus_defense = int(donnees.get("bonus_ca", 0))
+		type_case.bonus_vision = int(donnees.get("modif_vision", 0))
+		type_case.nourriture = int(donnees.get("nourriture", 0))
+		type_case.production = int(donnees.get("production", 0))
+		type_case.proportion = float(donnees.get("proportion_pct", 0))
+		# Le premier type garde la couleur du biome, les suivants sont plus clairs.
+		type_case.couleur = (aspect[0] as Color).lightened(0.12 * i)
+		type_case.symbole = aspect[1] if i == 0 else "aucun"
+		if fiche.identifiant == &"environnements-montagnes" and type_case.nom == "Pic":
+			type_case.symbole = "pic"
+		biome.types_cases.append(type_case)
+	return biome
 
 
 func case_existe(case_carte: Vector2i) -> bool:
@@ -140,6 +200,9 @@ static func chemin_depuis(atteignables: Dictionary, arrivee: Vector2i) -> Array[
 
 ## Une case franchissable à pied, la plus proche possible du centre de la carte.
 func case_de_depart() -> Vector2i:
+	# Carte d'une partie : la ville de départ, au centre.
+	if _carte_de_partie:
+		return Vector2i.ZERO
 	var centre := Vector2i(largeur / 2, hauteur / 2)
 	var meilleure := centre
 	var meilleure_distance := 1_000_000
@@ -158,11 +221,16 @@ func case_de_depart() -> Vector2i:
 ## Rectangle (en pixels) qui contient toute la carte, utile pour la caméra.
 func limites_en_pixels() -> Rect2:
 	var marge := GrilleHex.TAILLE
-	var fin := GrilleHex.case_vers_pixel(Vector2i(largeur - 1, hauteur - 1))
-	return Rect2(
-		Vector2(-marge, -marge),
-		Vector2(fin.x + GrilleHex.largeur_case() * 0.5 + marge * 2.0, fin.y + marge * 2.0)
-	)
+	var limites := Rect2()
+	var premiere := true
+	for case_carte: Vector2i in _cases:
+		var p := GrilleHex.case_vers_pixel(case_carte)
+		if premiere:
+			limites = Rect2(p, Vector2.ZERO)
+			premiere = false
+		else:
+			limites = limites.expand(p)
+	return limites.grow(marge * 1.5)
 
 
 func _draw() -> void:

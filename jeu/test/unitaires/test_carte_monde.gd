@@ -95,3 +95,19 @@ func test_la_partie_donne_sa_carte() -> void:
 	var partie := Partie.new(SEED, catalogue)
 	assert_eq(partie.monde().empreinte(), carte.empreinte())
 	assert_same(partie.monde(), partie.monde(), "calculée une seule fois")
+
+
+func test_la_scene_de_carte_montre_la_carte_de_la_partie() -> void:
+	var dessin: Carte = autofree(Carte.new())
+	dessin.afficher_monde(carte, catalogue)
+	assert_eq(dessin.case_de_depart(), Vector2i.ZERO, "le héros part de la ville")
+	var compte := 0
+	for case_axiale: Vector2i in [Vector2i(5, -2), Vector2i(-30, 11), Vector2i(17, 40)]:
+		var case_dessin := GrilleHex.axial_vers_case(case_axiale)
+		assert_true(dessin.case_existe(case_dessin))
+		var type_fiche: Dictionary = (catalogue.fiche(carte.biome(case_axiale)).valeur("cases") as Array).filter(
+			func(t: Dictionary) -> bool: return t["nom"] == carte.cases[case_axiale]["type"])[0]
+		assert_eq(dessin.cout_pour_entrer(case_dessin), int(type_fiche["cout_deplacement"]), "coût de la fiche")
+		compte += 1
+	assert_eq(compte, 3)
+	assert_eq(GrilleHex.case_vers_axial(GrilleHex.axial_vers_case(Vector2i(-7, -13))), Vector2i(-7, -13))

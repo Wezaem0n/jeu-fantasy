@@ -8,9 +8,7 @@ const DOSSIERS_PERMIS := ["res://scripts/cosmetique/"]
 ## Fichiers du hasard lui-même.
 const FICHIERS_DU_HASARD := ["res://scripts/noyau/hasard.gd", "res://scripts/noyau/flux_hasard.gd"]
 ## Fichiers en attente de correction, avec la tâche qui s'en charge.
-const EXCEPTIONS_TEMPORAIRES := {
-	"res://scripts/prototype_carte.gd": "tâche 6.8 : la nouvelle carte doit passer par Hasard",
-}
+const EXCEPTIONS_TEMPORAIRES := {}
 
 var _interdits := RegEx.create_from_string(
 	"(?<![\\w.])(randi|randf|randi_range|randf_range|randfn|randomize|seed)\\s*\\(|\\.randomize\\s*\\(|\\.shuffle\\s*\\(|\\.pick_random\\s*\\(|RandomNumberGenerator"

@@ -6,7 +6,10 @@ extends Node2D
 ##   - Clic gauche sur une case en surbrillance : y aller.
 ##   - Échap : désélectionner.
 ##   - Espace ou Entrée : finir le tour (le héros récupère ses points de mouvement).
-##   - R : nouvelle carte.
+##   - R : nouvelle carte (nouvelle seed).
+##
+## La carte est celle d'une partie (CarteMonde, tâche 6.8) : tirée de la seed par
+## Hasard, biomes et coûts pris dans les fiches Environnement, ville au centre.
 
 @onready var carte: Carte = $Carte
 @onready var surbrillance: Surbrillance = $Surbrillance
@@ -18,6 +21,8 @@ extends Node2D
 @onready var bouton_nouvelle_carte: Button = %BoutonNouvelleCarte
 
 var tour: int = 1
+var catalogue: Catalogue
+var monde: CarteMonde
 
 
 func _ready() -> void:
@@ -28,7 +33,11 @@ func _ready() -> void:
 
 
 func nouvelle_carte() -> void:
-	carte.generer(randi())
+	if catalogue == null:
+		catalogue = Catalogue.depuis_dossier()
+	monde = CarteMonde.generer(Hasard.seed_aleatoire(), catalogue, Reglages.charger())
+	carte.afficher_monde(monde, catalogue)
+	heros.points_mouvement_max = CarteMonde.POINTS_PAR_JOUR
 	tour = 1
 	heros.selectionne = false
 	heros.nouveau_tour()
@@ -129,5 +138,8 @@ func _mettre_a_jour_interface() -> void:
 	if type_case.est_franchissable("marche"):
 		cout = "coût %d" % type_case.cout_deplacement
 	texte_case.text = "%s — %s (%s)" % [biome.nom, type_case.nom, cout]
+	if monde:
+		var axiale := GrilleHex.case_vers_axial(case_carte)
+		texte_case.text += "  ·  anneau %d, zone %d" % [monde.anneau(axiale), monde.zone_de(axiale)]
 	if type_case.bonus_defense != 0:
 		texte_case.text += "  ·  défense %+d" % type_case.bonus_defense

@@ -38,6 +38,10 @@ var fin: Dictionary = {}
 var journal_ordres: Array[Dictionary] = []
 ## Les chiffres des règles pas encore Validées. Pas sauvegardés : ils viennent du jeu.
 var reglages: Reglages
+## Où se trouve le groupe du joueur sur la carte (coordonnées axiales) ; (0, 0) = la ville de départ.
+var position: Vector2i = Vector2i.ZERO
+## Le groupe de monstres rencontré pendant la dernière marche (id), ou -1.
+var rencontre_en_attente: int = -1
 ## La carte du monde (CarteMonde), calculée à la première demande depuis la seed :
 ## pas sauvegardée, elle se refait toujours pareil.
 var _monde: CarteMonde
@@ -338,6 +342,8 @@ func vers_dict() -> Dictionary:
 		"tresor_pc": tresor_pc,
 		"candidats_auberge": candidats_auberge.duplicate(true),
 		"journal_ordres": journal_ordres.duplicate(true),
+		"position": [position.x, position.y],
+		"rencontre_en_attente": rencontre_en_attente,
 	}
 	# La population n'est écrite qu'une fois posée : avant, la seed suffit à la refaire.
 	if _population:
@@ -382,6 +388,9 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 			"prime_po": int(candidat.get("prime_po", 0))})
 	for ordre: Dictionary in donnees.get("journal_ordres", []):
 		partie.journal_ordres.append(ordre)
+	var position_lue: Array = donnees.get("position", [0, 0])
+	partie.position = Vector2i(int(position_lue[0]), int(position_lue[1]))
+	partie.rencontre_en_attente = int(donnees.get("rencontre_en_attente", -1))
 	if donnees.get("population") is Dictionary:
 		partie._population = Population.depuis_dict(donnees["population"])
 	return partie

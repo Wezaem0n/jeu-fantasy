@@ -4,9 +4,12 @@ extends Ordre
 ## avec l'IA ([02] 2.1 à 2.8). Coûte l'action en cours, quelle que soit la durée en
 ## rounds ([01], Proposé).
 ##
-## En attendant la carte (6.8) et ses groupes posés sur les cases, l'ordre porte la
-## composition de la rencontre. Le combat joué au clic viendra avec l'écran de combat :
-## ses décisions seront notées comme des ordres de combat.
+## L'ordre vise un groupe de monstres posé sur la case du joueur (Population) : les
+## monstres tués ou rendus quittent le groupe pour de bon (pas de respawn, Validé), les
+## fuyards y restent. Si ce groupe vient d'être rencontré pendant la marche, le combat se
+## joue dans l'action de la marche ; sinon il coûte 1 action. Sans groupe, l'ordre peut
+## porter une composition (parties d'essai et tests). Le combat joué au clic viendra
+## avec l'écran de combat : ses décisions seront notées comme des ordres de combat.
 ##
 ## Après le combat : chaque héros garde ses PV ; un héros stabilisé à 0 PV reprend
 ## 1 PV à la fin de l'action suivante (D&D 1d4 heures converti par [01], Proposé) ;
@@ -18,16 +21,23 @@ const MAX_MONSTRES: int = 12
 ## Écart de départ entre les deux camps, en cases (moteur de référence de [02]).
 const ECART_DE_DEPART: int = 12
 
-## [{"fiche": "monstres-loup", "nombre": 2}, …]
+## [{"fiche": "monstres-loup", "nombre": 2}, …] : composition d'essai, sans groupe.
 var monstres: Array = []
+## Le groupe de monstres visé (id dans Population), ou -1.
+var groupe: int = -1
 
 ## Le bilan du dernier combat joué par cet ordre (pour l'écran), pas sauvegardé.
 var bilan: Dictionary = {}
 var journal_du_combat: Array[String] = []
 
 
-func _init(composition: Array = []) -> void:
+func _init(composition: Array = [], id_groupe: int = -1) -> void:
 	monstres = composition.duplicate(true)
+	groupe = id_groupe
+
+
+static func contre_groupe(id_groupe: int) -> OrdreCombattre:
+	return OrdreCombattre.new([], id_groupe)
 
 
 func type() -> StringName:
@@ -35,30 +45,61 @@ func type() -> StringName:
 
 
 func parametres() -> Dictionary:
+	if groupe >= 0:
+		return {"groupe": groupe}
 	return {"monstres": monstres.duplicate(true)}
 
 
 func charger_parametres(donnees: Dictionary) -> void:
+	groupe = int(donnees.get("groupe", -1))
 	monstres = []
 	for groupe: Dictionary in donnees.get("monstres", []):
 		monstres.append({"fiche": str(groupe.get("fiche", "")), "nombre": int(groupe.get("nombre", 0))})
 
 
+## Les actions que coûte ce combat : 0 pour le groupe rencontré pendant la marche.
+func actions(partie: Partie) -> int:
+	return 0 if groupe >= 0 and groupe == partie.rencontre_en_attente else 1
+
+
+## La composition du combat : celle du groupe visé, ou celle de l'essai.
+func composition(partie: Partie) -> Array:
+	if groupe < 0:
+		return monstres
+	var liste: Array = []
+	var membres: Dictionary = partie.population().groupes[groupe]["membres"]
+	var ids: Array = membres.keys()
+	ids.sort()
+	for id: StringName in ids:
+		liste.append({"fiche": String(id), "nombre": int(membres[id])})
+	return liste
+
+
 func verifier(partie: Partie) -> String:
 	if partie.groupe.is_empty():
 		return "Aucun héros pour combattre."
-	if partie.horloge.actions_restantes() < 1:
+	if partie.horloge.actions_restantes() < actions(partie):
 		return "Plus d'action aujourd'hui."
-	if monstres.is_empty():
+	if groupe >= 0:
+		if groupe >= partie.population().groupes.size():
+			return "Groupe de monstres inconnu."
+		var cible: Dictionary = partie.population().groupes[groupe]
+		if cible["case"] != partie.position:
+			return "Ce groupe n'est pas sur votre case."
+		if Population.effectif(cible) == 0:
+			return "Il ne reste personne dans ce groupe."
+	var liste_monstres := composition(partie)
+	if liste_monstres.is_empty():
 		return "Aucun monstre dans la rencontre."
 	var total := 0
-	for groupe: Dictionary in monstres:
-		var fiche := partie.catalogue.fiche(StringName(str(groupe.get("fiche", "")))) if partie.catalogue.a(StringName(str(groupe.get("fiche", "")))) else null
+	for ligne: Dictionary in liste_monstres:
+		var id := StringName(str(ligne.get("fiche", "")))
+		var fiche := partie.catalogue.fiche(id) if partie.catalogue.a(id) else null
 		if fiche == null or fiche.categorie != &"monstres":
-			return "Monstre inconnu : %s." % groupe.get("fiche", "")
-		if int(groupe.get("nombre", 0)) < 1:
+			return "Monstre inconnu : %s." % ligne.get("fiche", "")
+		if int(ligne.get("nombre", 0)) < 1:
 			return "Nombre de monstres invalide."
-		total += int(groupe.get("nombre", 0))
+		total += int(ligne.get("nombre", 0))
 	if total > MAX_MONSTRES:
 		return "Au plus %d monstres par rencontre." % MAX_MONSTRES
 	if partie.groupe.all(func(p: Personnage) -> bool: return p.pv <= 0):
@@ -69,16 +110,23 @@ func verifier(partie: Partie) -> String:
 func appliquer(partie: Partie) -> void:
 	partie.rencontres_jouees += 1
 	var numero := partie.rencontres_jouees
-	var combat := Combat.preparer(partie.fabrique_de_plan.call(partie, numero), partie.groupe, monstres,
+	var cout := actions(partie)
+	var combat := Combat.preparer(partie.fabrique_de_plan.call(partie, numero), partie.groupe, composition(partie),
 		Hasard.flux(partie.hasard.seed_partie, "combat", [numero]), partie.catalogue, partie.reglages, ECART_DE_DEPART)
 	var heros := combat.heros()
 	combat.jouer_jusqu_a_la_fin()
 	bilan = combat.bilan()
 	journal_du_combat = combat.journal
 	_rendre_a_la_partie(partie, heros)
+	if groupe >= 0:
+		for c in combat.combattants:
+			if c.camp == Combattant.MONSTRES and (c.mort or c.rendu):
+				partie.population().retirer(groupe, c.fiche_id, 1)
+		partie.rencontre_en_attente = -1
 	partie.bus.annoncer(&"combat_fini", {"rencontre": numero, "issue": bilan["issue"], "xp": bilan["xp"],
-		"morts": bilan["morts"], "jour": partie.horloge.jour})
-	partie.horloge.terminer_actions(1)
+		"morts": bilan["morts"], "jour": partie.horloge.jour, "groupe": groupe})
+	if cout > 0:
+		partie.horloge.terminer_actions(cout)
 
 
 func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:

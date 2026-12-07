@@ -13,6 +13,7 @@ static func types() -> Dictionary:
 		&"creer_heritier": OrdreCreerHeritier,
 		&"combattre": OrdreCombattre,
 		&"recruter_compagnon": OrdreRecruterCompagnon,
+		&"marcher": OrdreMarcher,
 	}
 
 

@@ -131,9 +131,11 @@ func _generer_biomes(frequence: float) -> void:
 	for index in liste.size():
 		var case_axiale := liste[index]
 		var fiche := environnements[choix[index]]
+		var type_case := _type_de_case(fiche, rangs[3][index])
 		cases[case_axiale] = {
 			"biome": fiche.identifiant,
-			"type": _type_de_case(fiche, rangs[3][index]),
+			"type": type_case,
+			"cout": _cout_du_type(fiche, type_case),
 			"anneau": anneau(case_axiale),
 			"zone": -1,
 		}
@@ -193,6 +195,18 @@ static func _ecart(gen: Dictionary, temperature: float, humidite: float, altitud
 		hors += maxf(0.0, maxf(mini_ - v, v - maxi_))
 		centre += absf(v - (mini_ + maxi_) / 2.0) / maxf(1.0, maxi_ - mini_)
 	return hors + 5.0 * centre
+
+
+static func _cout_du_type(fiche: FicheData, nom_type: String) -> int:
+	for t: Dictionary in fiche.valeur("cases", []):
+		if str(t.get("nom", "")) == nom_type:
+			return maxi(1, int(t.get("cout_deplacement", 1)))
+	return 1
+
+
+## Le coût pour entrer sur la case, en points de marche (fiche Environnement).
+func cout(case_axiale: Vector2i) -> int:
+	return int(cases[case_axiale]["cout"]) if cases.has(case_axiale) else 999
 
 
 static func _type_de_case(fiche: FicheData, valeur: float) -> String:

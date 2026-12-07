@@ -31,6 +31,15 @@ static func salaire_pc(niveau: int) -> int:
 	return roundi(300.0 * pow(1.06, niveau))
 
 
+## Règle d'arrivée des compagnons ([03] R2, Proposé) : le plus grand de
+## √(niveau moyen² − 670) et du marché (0,5 à 1,0 × le niveau du joueur normal du jour).
+static func niveau_d_arrivee(flux: FluxHasard, jour: int, niveau_moyen: float, reglages: Reglages) -> int:
+	var marche := lerpf(float(reglages.valeur("auberge.marche_min", 0.5)), float(reglages.valeur("auberge.marche_max", 1.0)), flux.reel()) \
+		* niveau_du_joueur_normal(jour)
+	var rattrapage := sqrt(maxf(0.0, niveau_moyen * niveau_moyen - 670.0))
+	return clampi(roundi(maxf(rattrapage, marche)), 1, Progression.NIVEAU_MAX)
+
+
 ## Les candidats d'une ville au jour donné, chacun {personnage (dict), prime_po}.
 static func tirer_candidats(seed_partie: int, ville: StringName, jour: int, niveau_moyen: float,
 		catalogue: Catalogue, reglages: Reglages) -> Array[Dictionary]:
@@ -46,10 +55,7 @@ static func tirer_candidats(seed_partie: int, ville: StringName, jour: int, nive
 			var poids: Array = au_jour_1.map(func(ligne: Array) -> int: return int(ligne[1]))
 			niveau = int(au_jour_1[flux.choisir_pondere(poids)][0])
 		else:
-			var marche := lerpf(float(reglages.valeur("auberge.marche_min", 0.5)), float(reglages.valeur("auberge.marche_max", 1.0)), flux.reel()) \
-				* niveau_du_joueur_normal(jour)
-			var rattrapage := sqrt(maxf(0.0, niveau_moyen * niveau_moyen - 670.0))
-			niveau = clampi(roundi(maxf(rattrapage, marche)), 1, Progression.NIVEAU_MAX)
+			niveau = niveau_d_arrivee(flux, jour, niveau_moyen, reglages)
 		var espece := catalogue.fiche(StringName(str(flux.choisir(CreationHeros.ESPECES_J1))))
 		var classe := catalogue.fiche(StringName(str(flux.choisir(CreationHeros.CLASSES_J1))))
 		var serie: Array = []

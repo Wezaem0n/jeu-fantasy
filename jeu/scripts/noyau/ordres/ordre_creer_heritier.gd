@@ -35,9 +35,7 @@ func possible_pendant_la_succession() -> bool:
 func verifier(partie: Partie) -> String:
 	if not partie.heritier_a_creer():
 		return "Aucun héritier n'attend à la capitale."
-	var complet := choix.duplicate(true)
-	complet["espece"] = str(partie.heritier_attendu.get("espece", ""))
-	return CreationHeros.verifier(complet, partie.catalogue)
+	return CreationHeros.verifier(choix, partie.catalogue)
 
 
 func appliquer(partie: Partie) -> void:

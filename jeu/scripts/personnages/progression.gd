@@ -91,3 +91,30 @@ static func appliquer(p: Personnage, seed_partie: int, catalogue: Catalogue) -> 
 		p.pv += nouveau_max - p.pv_max
 	p.pv_max = nouveau_max
 	return gagnes
+
+
+## L'XP d'un niveau fractionnaire (40,5 = mi-chemin entre les niveaux 40 et 41).
+static func xp_pour_niveau_fractionnaire(niveau: float) -> int:
+	var entier := clampi(floori(niveau), 1, NIVEAU_MAX)
+	if entier >= NIVEAU_MAX:
+		return xp_pour_niveau(NIVEAU_MAX)
+	var fraction := niveau - entier
+	return xp_pour_niveau(entier) + floori(fraction * (xp_pour_niveau(entier + 1) - xp_pour_niveau(entier)))
+
+
+## Le niveau fractionnaire d'une XP (l'inverse du précédent).
+static func niveau_fractionnaire(xp: int) -> float:
+	var niveau := niveau_pour_xp(xp)
+	if niveau >= NIVEAU_MAX:
+		return float(NIVEAU_MAX)
+	var bas := xp_pour_niveau(niveau)
+	return niveau + float(xp - bas) / float(xp_pour_niveau(niveau + 1) - bas)
+
+
+## Remet niveau et PV max d'accord avec l'XP, à la hausse comme à la baisse
+## (résurrection : niveau × 0,975). Les PV actuels ne dépassent pas le nouveau max.
+static func recalculer(p: Personnage, seed_partie: int, catalogue: Catalogue) -> void:
+	var pv_niveau_1 := p.pv_max - pv_max_au_niveau(p, 0, p.niveau, seed_partie, catalogue)
+	p.niveau = niveau_pour_xp(p.xp)
+	p.pv_max = pv_max_au_niveau(p, pv_niveau_1, p.niveau, seed_partie, catalogue)
+	p.pv = mini(p.pv, p.pv_max)

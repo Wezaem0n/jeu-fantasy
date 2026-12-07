@@ -70,7 +70,7 @@ func test_un_heros_principal_tue_ouvre_la_succession() -> void:
 			continue
 		trouve = true
 		assert_true(partie.groupe.is_empty())
-		assert_false(partie.heritier_attendu.is_empty(), "sans compagnon, un héritier est attendu")
+		assert_false(partie.heritier_attendu.is_empty(), "un nouveau héros est attendu")
 		assert_false(partie.est_terminee(), "la ville tient : la partie continue")
 		assert_ne(partie.morts[0].cause_de_mort, "")
 		break

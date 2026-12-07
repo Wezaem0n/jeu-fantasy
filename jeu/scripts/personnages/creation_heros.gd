@@ -147,10 +147,9 @@ static func placement_par_defaut(serie: Array, classe: FicheData) -> Array:
 	return placement
 
 
-## L'héritier tel que le joueur l'a façonné. L'espèce est toujours celle du mort.
+## Le nouveau héros tel que le joueur l'a créé (R13 : création libre), avec l'XP prévue.
 static func creer_heritier(choix: Dictionary, attendu: Dictionary, seed_partie: int, catalogue: Catalogue) -> Personnage:
 	var propre := normaliser(choix)
-	propre["espece"] = str(attendu.get("espece", ""))
 	var heritier := creer_depuis_series(propre, series_heritier(seed_partie, int(attendu.get("numero", 0))), catalogue)
 	heritier.xp = int(attendu.get("xp", 0))
 	return heritier

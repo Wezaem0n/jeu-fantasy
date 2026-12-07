@@ -31,5 +31,9 @@
     "rounds_max": 100,
     "chance_jet_contre_la_mort": 55,
     "dd_moral": 10
+  },
+  "sauvegarde": {
+    "_regle": "Règles du jeu, La seed et la sauvegarde : sauvegarde continue (Proposé, fil [06]). Le mode (D1) est À décider : en attendant, la sauvegarde continue est le comportement par défaut, réglable ici (demande de [00]).",
+    "continue": true
   }
 }

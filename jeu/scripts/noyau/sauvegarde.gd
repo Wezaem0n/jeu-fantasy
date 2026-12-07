@@ -8,8 +8,8 @@ extends RefCounted
 ##   toujours une partie entière.
 ## - La copie précédente est gardée en « .bak » : elle ne sert que si le fichier
 ##   principal est abîmé, jamais à revenir en arrière.
-## Quand sauvegarder et ce que le joueur peut recharger dépendent de la décision D1 :
-## ce n'est pas codé ici.
+## Quand sauvegarder : SauvegardeContinue. Ce que le joueur peut recharger dépend de
+## la décision D1 : ce n'est pas codé.
 
 const DOSSIER: String = "user://parties/"
 const NOM_FICHIER: String = "partie.sav"

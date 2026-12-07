@@ -257,6 +257,7 @@ func executer(ordre: Ordre) -> String:
 	journal_ordres.append(ordre.vers_dict())
 	ordre.appliquer(self)
 	_evaluer_fin()
+	bus.annoncer(&"ordre_joue", {"type": String(ordre.type()), "jour": horloge.jour})
 	return ""
 
 

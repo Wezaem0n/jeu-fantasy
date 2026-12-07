@@ -139,3 +139,92 @@ func test_la_population_suit_la_sauvegarde() -> void:
 	var relue := Sauvegarde.lire(CHEMIN, catalogue)
 	assert_eq(relue.empreinte(), partie.empreinte())
 	assert_eq(relue.population().compteurs(groupe["zone"]), partie.population().compteurs(groupe["zone"]))
+
+
+func _total(pop: Population) -> int:
+	var total := 0
+	for groupe in pop.groupes:
+		total += Population.effectif(groupe)
+	return total
+
+
+func test_taux_de_reproduction_selon_le_fp() -> void:
+	var regl := Reglages.charger()
+	assert_eq(Population.taux_mensuel({"f": 0.25, "rang": "commun"}, regl), 0.30)
+	assert_eq(Population.taux_mensuel({"f": 2.0, "rang": "commun"}, regl), 0.15)
+	assert_eq(Population.taux_mensuel({"f": 4.0, "rang": "elite"}, regl), 0.08)
+	assert_eq(Population.taux_mensuel({"f": 8.0, "rang": "elite"}, regl), 0.04)
+	assert_eq(Population.taux_mensuel({"f": 13.0, "rang": "elite"}, regl), 0.01)
+	assert_false(Population.se_reproduit({"type": "Morts-vivants"}))
+	assert_true(Population.se_reproduit({"type": "Bêtes"}))
+
+
+func test_au_plafond_rien_ne_nait_et_une_fois_par_mois() -> void:
+	var pop := Population.depuis_dict(population.vers_dict())
+	var avant := _total(pop)
+	var bilan := pop.mise_a_jour_du_mois(carte, catalogue, Reglages.charger(), 1)
+	assert_gt(bilan["naissances"], 0, "à 80 % du plafond, les espèces se reproduisent un peu")
+	assert_eq(_total(pop), avant + bilan["naissances"] + bilan["fournees"])
+	assert_eq(pop.mise_a_jour_du_mois(carte, catalogue, Reglages.charger(), 1)["naissances"], 0, "un mois ne compte qu'une fois")
+	for i in range(2, 40):
+		pop.mise_a_jour_du_mois(carte, catalogue, Reglages.charger(), i)
+	var depasse := 0
+	for zone: int in pop.plafonds:
+		var comptes := pop.compteurs(zone)
+		for id: StringName in comptes:
+			if pop.plafonds[zone].has(id) and comptes[id] > int(pop.plafonds[zone][id]) + 1:
+				depasse += 1
+	assert_eq(depasse, 0, "la population ne dépasse pas le plafond de la zone")
+
+
+func test_une_espece_seule_ne_se_reproduit_pas_et_la_chasse_se_rattrape() -> void:
+	var pop := Population.depuis_dict(population.vers_dict())
+	var par_biome := Population.especes_des_biomes(catalogue)
+	# Une espèce qui se reproduit, dans une zone : on en tue presque tout.
+	var cible := {}
+	for groupe in pop.groupes:
+		var biome := String(carte.zones[groupe["zone"]]["biome"])
+		for id: StringName in groupe["membres"]:
+			if Population.se_reproduit(par_biome[biome][String(id)]) and pop.compteur(groupe["zone"], id) >= 6 \
+					and float(par_biome[biome][String(id)]["f"]) <= 0.5:
+				cible = {"zone": groupe["zone"], "id": id}
+				break
+		if not cible.is_empty():
+			break
+	assert_false(cible.is_empty())
+	var zone: int = cible["zone"]
+	var id: StringName = cible["id"]
+	for groupe: Dictionary in pop.groupes_de_la_zone(zone):
+		if groupe["membres"].has(id):
+			pop.retirer(groupe["id"], id, int(groupe["membres"][id]))
+	var seul := Population.depuis_dict(pop.vers_dict())
+	# Il en reste 1 : rien ne naît.
+	for groupe: Dictionary in seul.groupes_de_la_zone(zone):
+		if groupe["membres"].is_empty() or groupe["chef"] == &"":
+			groupe["membres"][id] = 1
+			break
+	seul._indexer()
+	for i in range(1, 4):
+		seul.mise_a_jour_du_mois(carte, catalogue, Reglages.charger(), i)
+	assert_eq(seul.compteur(zone, id), 1, "règle des 2 individus")
+	# Il en reste 2 : la population remonte vers le plafond.
+	var deux := Population.depuis_dict(seul.vers_dict())
+	for groupe: Dictionary in deux.groupes_de_la_zone(zone):
+		if groupe["membres"].has(id):
+			groupe["membres"][id] = 2
+	for i in range(1, 25):
+		deux.mise_a_jour_du_mois(carte, catalogue, Reglages.charger(), i)
+	assert_gt(deux.compteur(zone, id), 2, "deux individus repeuplent la zone")
+
+
+func test_la_fin_du_mois_met_la_population_a_jour() -> void:
+	var partie := Partie.lancer(Lancement.new(SEED, {"nom": "Aldric", "espece": "especes-humain",
+		"classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), catalogue)
+	var bilans: Array = []
+	partie.bus.ecouter(&"population_mise_a_jour", func(b: Dictionary) -> void: bilans.append(b))
+	for i in 30:
+		partie.executer(OrdreFinirJournee.new())
+	assert_eq(partie.horloge.jour, 31)
+	assert_eq(bilans.size(), 1)
+	assert_eq(partie.population().dernier_mois, 1)
+	assert_eq(bilans[0]["mois"], 1)

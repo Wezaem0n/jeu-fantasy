@@ -477,4 +477,8 @@ func _payer_les_salaires() -> void:
 
 
 func _sur_fin_de_mois(mois: int) -> void:
+	# La population est posée au plus tard à la première fin de mois, pour que ses
+	# mises à jour soient toujours les mêmes, quel que soit le moment où on la regarde.
+	var bilan := population().mise_a_jour_du_mois(monde(), catalogue, reglages, mois)
+	bus.annoncer(&"population_mise_a_jour", bilan.merged({"mois": mois}))
 	bus.annoncer(&"fin_de_mois", {"mois": mois})

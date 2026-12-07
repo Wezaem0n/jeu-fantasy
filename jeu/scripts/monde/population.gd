@@ -46,6 +46,10 @@ var plafonds: Dictionary = {}
 var especes: Dictionary = {}
 ## zone → les cases des repaires (Array[Vector2i]).
 var sites: Dictionary = {}
+## zone → {espèce sans reproduction: lot de départ}, pour les fournées des sources.
+var lots_source: Dictionary = {}
+## Les mises à jour mensuelles déjà faites (numéro du dernier mois).
+var dernier_mois: int = 0
 var _par_zone: Dictionary = {}
 
 
@@ -306,6 +310,12 @@ func _peupler_zone(carte: CarteMonde, zone: Dictionary, nombre: int, possibles: 
 	for id: StringName in comptes:
 		plafonds_zone[id] = ceili(comptes[id] / part_plafond)
 	plafonds[numero] = plafonds_zone
+	var lots: Dictionary = {}
+	for id: StringName in comptes:
+		if habitats.has(String(id)) and not se_reproduit(habitats[String(id)]):
+			lots[id] = comptes[id]
+	if not lots.is_empty():
+		lots_source[numero] = lots
 
 
 ## Près de la ville, à 2 ou 3 cases : une seule créature de FP ¼ ou moins.
@@ -339,6 +349,126 @@ static func _faibles(liste_especes: Array[StringName], habitats: Dictionary) -> 
 			du_biome.append(StringName(id))
 	du_biome.sort()
 	return du_biome
+
+
+## Ne se reproduisent pas (Proposé) : morts-vivants, élémentaires, créatures
+## artificielles, fiélons et célestes ; ils viennent d'une source.
+const TYPES_SANS_REPRODUCTION: Array[String] = ["Morts-vivants", "Élémentaires", "Créatures artificielles", "Fiélons", "Célestes"]
+
+
+static func se_reproduit(espece: Dictionary) -> bool:
+	return not TYPES_SANS_REPRODUCTION.has(str(espece.get("type", "")))
+
+
+## Taux de reproduction par mois (Provisoire) : 30 % (FP ½ et moins), 15 % (1 à 2),
+## 8 % (3 à 5), 4 % (6 à 10), 1 % au-delà et pour les rares et boss (très lent, Validé).
+static func taux_mensuel(espece: Dictionary, reglages: Reglages) -> float:
+	var taux: Array = reglages.valeur("population.taux_par_mois", [0.30, 0.15, 0.08, 0.04, 0.01])
+	var f := float(espece["f"])
+	if espece["rang"] in ["rare", "boss"] or f > 10.0:
+		return float(taux[4])
+	if f <= 0.5:
+		return float(taux[0])
+	if f <= 2.0:
+		return float(taux[1])
+	if f <= 5.0:
+		return float(taux[2])
+	return float(taux[3])
+
+
+## La fin du mois (Règles du jeu, Validé : calcul d'un coup, à un moment fixe) :
+## - reproduction (Proposé) : dans chaque zone, une espèce d'au moins 2 individus a
+##   taux × N × (1 − N ÷ plafond) naissances, arrondies par la seed ; elles complètent
+##   d'abord les groupes de la zone, puis forment de nouveaux groupes ;
+## - sources (Proposé) : une espèce sans reproduction reçoit une fournée de 25 % de son
+##   lot de départ, sans le dépasser, tant que son maître vit (Provisoire : les maîtres
+##   ne sont pas encore posés, ils vivent tous).
+## Renvoie {naissances, fournees, nouveaux_groupes}.
+func mise_a_jour_du_mois(carte: CarteMonde, catalogue: Catalogue, reglages: Reglages, mois: int) -> Dictionary:
+	var bilan := {"naissances": 0, "fournees": 0, "nouveaux_groupes": 0}
+	if mois <= dernier_mois:
+		return bilan
+	dernier_mois = mois
+	var par_biome := especes_des_biomes(catalogue)
+	var part_fournee := float(reglages.valeur("population.part_fournee_source", 0.25))
+	for zone in carte.zones:
+		var numero: int = zone["numero"]
+		if not _par_zone.has(numero):
+			continue
+		var habitats: Dictionary = par_biome.get(String(zone["biome"]), {})
+		var flux := Hasard.flux(carte.seed_partie, DOMAINE + ".mois", [mois, numero])
+		var totaux := compteurs(numero)
+		var ids: Array = totaux.keys()
+		ids.sort()
+		for id: StringName in ids:
+			var espece: Dictionary = habitats.get(String(id), {})
+			if espece.is_empty():
+				continue
+			var n: int = totaux[id]
+			var ajout := 0
+			if se_reproduit(espece):
+				if n < 2:
+					continue
+				var plafond := maxf(1.0, float((plafonds.get(numero, {}) as Dictionary).get(id, ceili(n / 0.8))))
+				var exact := taux_mensuel(espece, reglages) * n * (1.0 - n / plafond)
+				ajout = floori(maxf(0.0, exact))
+				if flux.reel() < maxf(0.0, exact) - ajout:
+					ajout += 1
+				bilan["naissances"] += ajout
+			else:
+				var lot := int((lots_source.get(numero, {}) as Dictionary).get(id, 0))
+				ajout = mini(ceili(part_fournee * lot), lot - n)
+				if ajout <= 0:
+					continue
+				bilan["fournees"] += ajout
+			if ajout > 0:
+				bilan["nouveaux_groupes"] += _placer_naissances(carte, zone, espece, ajout, flux, reglages)
+	return bilan
+
+
+## Les naissances complètent les groupes de l'espèce dans la zone, puis forment de
+## nouveaux groupes (taille maximale de la fiche, doublée dès l'anneau 4). Renvoie le
+## nombre de nouveaux groupes.
+func _placer_naissances(carte: CarteMonde, zone: Dictionary, espece: Dictionary, nombre: int,
+		flux: FluxHasard, reglages: Reglages) -> int:
+	var numero: int = zone["numero"]
+	var id: StringName = espece["id"]
+	var taille_max := int(reglages.valeur("population.taille_max_groupe", 8))
+	var gmax: int = espece["gmax"]
+	if int(zone["anneau"]) >= int(reglages.valeur("population.bande_des_l_anneau", 4)) and espece["rang"] in ["commun", "elite"] \
+			and not (float(espece["f"]) >= 6.0 and gmax == 1):
+		gmax *= int(reglages.valeur("population.bande_facteur", 2))
+	gmax = mini(gmax, taille_max)
+	var reste := nombre
+	for groupe: Dictionary in _par_zone.get(numero, []):
+		if reste == 0:
+			break
+		var membres: Dictionary = groupe["membres"]
+		if not membres.has(id) or int(membres[id]) == 0:
+			continue
+		var place := mini(gmax - int(membres[id]), taille_max - effectif(groupe))
+		if place > 0:
+			var mis := mini(place, reste)
+			membres[id] = int(membres[id]) + mis
+			reste -= mis
+	var nouveaux := 0
+	var cases_zone: Array = (zone["cases"] as Array).filter(
+		func(c: Vector2i) -> bool: return CarteMonde.distance(c, Vector2i.ZERO) >= 2)
+	while reste > 0 and not cases_zone.is_empty():
+		var taille := mini(gmax, reste)
+		var en_repaire := flux.reel() < float(reglages.valeur("population.part_repaires", 2.0 / 3.0))
+		var sites_zone: Array = sites.get(numero, [])
+		var case_groupe: Vector2i = sites_zone[flux.entier(0, sites_zone.size() - 1)] if en_repaire and not sites_zone.is_empty() \
+			else cases_zone[flux.entier(0, cases_zone.size() - 1)]
+		var groupe := {"id": groupes.size(), "zone": numero, "case": case_groupe,
+			"repaire": en_repaire and not sites_zone.is_empty(), "chef": &"", "membres": {id: taille}}
+		groupes.append(groupe)
+		if not _par_zone.has(numero):
+			_par_zone[numero] = []
+		(_par_zone[numero] as Array).append(groupe)
+		reste -= taille
+		nouveaux += 1
+	return nouveaux
 
 
 ## Le compteur d'une espèce dans une zone (Validé) : la somme des effectifs de ses groupes.
@@ -413,7 +543,14 @@ func vers_dict() -> Dictionary:
 	var sites_texte: Dictionary = {}
 	for zone: int in sites:
 		sites_texte[str(zone)] = (sites[zone] as Array).map(func(c: Vector2i) -> Array: return [c.x, c.y])
-	return {"groupes": liste, "plafonds": plafonds_texte, "especes": especes_texte, "sites": sites_texte}
+	var lots_texte: Dictionary = {}
+	for zone: int in lots_source:
+		var l: Dictionary = {}
+		for id: StringName in lots_source[zone]:
+			l[String(id)] = lots_source[zone][id]
+		lots_texte[str(zone)] = l
+	return {"groupes": liste, "plafonds": plafonds_texte, "especes": especes_texte, "sites": sites_texte,
+		"lots_source": lots_texte, "dernier_mois": dernier_mois}
 
 
 static func depuis_dict(donnees: Dictionary) -> Population:
@@ -443,5 +580,12 @@ static func depuis_dict(donnees: Dictionary) -> Population:
 		for c: Array in sites_lus[zone]:
 			liste.append(Vector2i(int(c[0]), int(c[1])))
 		population.sites[int(zone)] = liste
+	var lots_lus: Dictionary = donnees.get("lots_source", {})
+	for zone: String in lots_lus:
+		var l: Dictionary = {}
+		for id: String in lots_lus[zone]:
+			l[StringName(id)] = int(lots_lus[zone][id])
+		population.lots_source[int(zone)] = l
+	population.dernier_mois = int(donnees.get("dernier_mois", 0))
 	population._indexer()
 	return population

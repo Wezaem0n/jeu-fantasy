@@ -152,12 +152,12 @@ fiche = {
 "age": "dragonnet",
 "fp": 4,
 "groupe_max": 1,
-"rang": "boss"
+"rang": "commun"
 }, {
 "age": "jeune",
 "fp": 10,
 "groupe_max": 1,
-"rang": "boss"
+"rang": "elite"
 }, {
 "age": "adulte",
 "fp": 17,

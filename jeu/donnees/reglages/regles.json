@@ -45,7 +45,7 @@
     "frequence_bruit": 0.012
   },
   "population": {
-    "_regle": "Règles du jeu, Le monde et les populations de monstres (modèle de [05], Proposé) : stock de groupes par anneau réparti au prorata des cases des zones ; 3 à 8 espèces par zone ; rencontres moyennes ou difficiles pour 4 héros au niveau 10p − 5 ; 8 créatures au plus ; communs et élites jusqu'à 2 fois la taille dès l'anneau 4 ; 2 groupes sur 3 en repaire ; effectifs de départ à 80 % du plafond (Provisoire). Un site de repaire pour 3 groupes : Provisoire (fil [06]).",
+    "_regle": "Règles du jeu, Le monde et les populations de monstres (modèle de [05], Proposé) : stock de groupes par anneau réparti au prorata des cases des zones ; 3 à 8 espèces par zone ; rencontres moyennes ou difficiles pour 4 héros au niveau 10p − 5 ; 8 créatures au plus ; communs et élites jusqu'à 2 fois la taille dès l'anneau 4 ; 2 groupes sur 3 en repaire ; effectifs de départ à 80 % du plafond (Provisoire). Un site de repaire pour 3 groupes : Provisoire (fil [06]). Fin de mois : naissances = taux × N × (1 − N ÷ plafond) si N ≥ 2, taux 30/15/8/4/1 % selon le FP (Provisoire) ; sources : fournée de 25 % du lot de départ (Proposé).",
     "stock_par_anneau": [22, 60, 100, 150, 195, 240, 280, 325, 365, 410],
     "especes_min": 3,
     "especes_max": 8,
@@ -55,7 +55,9 @@
     "bande_facteur": 2,
     "part_repaires": 0.6667,
     "groupes_par_site": 3,
-    "part_du_plafond_au_depart": 0.8
+    "part_du_plafond_au_depart": 0.8,
+    "taux_par_mois": [0.30, 0.15, 0.08, 0.04, 0.01],
+    "part_fournee_source": 0.25
   },
   "sauvegarde": {
     "_regle": "D1 (Alexandre, 1er décembre) : sauvegarde continue (Héroïque) par défaut ; mode Récit en option, choisi au lancement, qui permet de revenir à l'aube d'un des 3 derniers jours. « continue » coupe seulement l'écriture automatique (réglage technique).",

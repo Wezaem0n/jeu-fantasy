@@ -11,6 +11,7 @@ sous_categorie = "Niveau 5"
 licence = "srd"
 tri = "v1"
 catalogue = {
+"Durée en jeu": "30 jours (décomptés à l'aube) (Proposé, fil [01])",
 "Niveau": "5",
 "École": "Enchantement"
 }

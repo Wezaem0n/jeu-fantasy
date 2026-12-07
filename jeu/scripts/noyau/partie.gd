@@ -145,6 +145,17 @@ func faire_mourir(personnage: Personnage, cause: String) -> void:
 	_evaluer_fin()
 
 
+## Donne de l'XP à un personnage du groupe et le fait monter de niveau si la table
+## le permet (Progression). Annonce chaque niveau gagné sur le bus.
+func donner_xp(personnage: Personnage, montant: int) -> void:
+	if montant <= 0 or personnage.mort:
+		return
+	personnage.xp += montant
+	for niveau in Progression.appliquer(personnage, hasard.seed_partie, catalogue):
+		bus.annoncer(&"niveau_gagne", {"identifiant": personnage.identifiant, "niveau": niveau,
+			"rang": Progression.rang(niveau), "pv_max": personnage.pv_max})
+
+
 ## Le compagnon choisi devient héros principal ([03] R12). Il garde ses paires de
 ## cohésion ; celles avec le mort seront retirées quand la cohésion sera codée.
 func nommer_heros_principal(compagnon: Personnage) -> void:

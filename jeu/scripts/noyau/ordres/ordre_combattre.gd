@@ -93,7 +93,7 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 	if not survivants.is_empty():
 		var part := int(bilan["xp"]) / survivants.size()
 		for p in survivants:
-			p.xp += part
+			partie.donner_xp(p, part)
 	# Les morts en dernier : la succession lit le groupe tel qu'il est après le combat.
 	for c in heros:
 		if c.mort:

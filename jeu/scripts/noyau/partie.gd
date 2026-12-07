@@ -167,7 +167,7 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 	partie.tresor_pc = int(partie.reglages.valeur("ville.tresor_depart_po", 0)) * 100
 	partie.ville = Ville.de_depart(partie.reglages, partie.monde())
 	partie.marchand = Marchand.new()
-	partie.marchand.nouvelle_semaine(depart.seed_partie, VILLE_DE_DEPART, 1, partie.reglages)
+	partie.marchand.nouvelle_semaine(depart.seed_partie, VILLE_DE_DEPART, 1, partie.reglages, partie.ville.habitants)
 	partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
 		catalogue_du_jeu, partie.reglages)
 	return partie
@@ -529,7 +529,7 @@ func _sur_aube(jour: int) -> void:
 		# Le marchand change de semaine aux jours 1, 8, 15… (fil [05], 5.8).
 		var semaine := Marchand.semaine_du_jour(jour, reglages)
 		if marchand and semaine != marchand.semaine:
-			marchand.nouvelle_semaine(hasard.seed_partie, VILLE_DE_DEPART, semaine, reglages)
+			marchand.nouvelle_semaine(hasard.seed_partie, VILLE_DE_DEPART, semaine, reglages, ville.habitants)
 			bus.annoncer(&"marchand_nouvelle_semaine", {"semaine": semaine, "jour": jour})
 	_payer_les_salaires()
 	if not heritier_attendu.is_empty() and not heritier_a_creer() and jour >= int(heritier_attendu["jour_arrivee"]):

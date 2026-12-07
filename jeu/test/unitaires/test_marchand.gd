@@ -122,3 +122,18 @@ func test_sauvegarde_et_rejeu() -> void:
 	assert_eq(partie.dans_le_sac("torche", "neuf"), 3)
 	assert_eq(Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue).empreinte(),
 		partie.empreinte())
+
+
+func test_stock_de_materiaux_selon_la_taille_de_la_ville() -> void:
+	var r := Reglages.charger()
+	var petit := Marchand.new()
+	petit.nouvelle_semaine(11, &"ville-depart", 1, r, 10)
+	var grand := Marchand.new()
+	grand.nouvelle_semaine(11, &"ville-depart", 1, r, 100)
+	for objet in ["bois", "pierre", "fer"]:
+		assert_eq(petit.en_stock(objet, "neuf") % 10, 0, "1d10 × 10 pour 10 habitants")
+		assert_eq(grand.en_stock(objet, "neuf"), petit.en_stock(objet, "neuf") * 5, "1d10 × 50 pour 100 habitants")
+	# Un objet racheté en bon état se revend au prix du neuf × 50 ÷ 75, jamais plus que le neuf.
+	petit.variation = 0.0
+	assert_eq(petit.prix_de_vente_pc("chemise-de-mailles", "bon", r), 4000)
+	assert_eq(petit.prix_de_vente_pc("chemise-de-mailles", "neuf", r), 6000)

@@ -99,7 +99,7 @@
     "noms": ["Bran", "Edda", "Garreth", "Ilse", "Joran", "Kaela", "Merrik", "Nessa", "Orrin", "Talia", "Wendel", "Ysolde"]
   },
   "marchand": {
-    "_regle": "Marchand de J1 (fil [05], 5.8) : prix D&D × variation de −10 à +10 % retirée à chaque aube de semaine (jours 1, 8, 15…) × type de lieu (Validé) ; la ville de départ compte comme un hameau : matières premières −10 %, objets fabriqués +20 % (Proposé). Bourse remise à 500 po chaque semaine, rachat dans cette limite (Provisoire). Rachat selon l'état : neuf 75 %, bon 50 %, usé 30 %, abîmé 10 %, cassé 5 % (Validé). Stock tiré chaque semaine (Provisoire). Commercer ne coûte aucune action (Proposé). Provisoire (fil [06]) : un objet racheté se revend au prix du neuf × état ÷ 75 % ; les armures sans fiche propre prennent le prix D&D de la description de leur famille. Matériaux (fil [05], Proposé) : bois 1 po, pierre 1 po, fer 2 po l'unité, revendus à 50 % ; ils entrent dans les réserves de la ville et en sortent (Provisoire : stock de 1d10 × 10 unités, prix soumis à la variation et au type de lieu comme le reste).",
+    "_regle": "Marchand de J1 (fil [05], 5.8) : prix D&D × variation de −10 à +10 % retirée à chaque aube de semaine (jours 1, 8, 15…) × type de lieu (Validé) ; la ville de départ compte comme un hameau : matières premières −10 %, objets fabriqués +20 % (Proposé). Bourse remise à 500 po chaque semaine, rachat dans cette limite (Provisoire). Rachat selon l'état : neuf 75 %, bon 50 %, usé 30 %, abîmé 10 %, cassé 5 % (Validé). Stock tiré chaque semaine (Provisoire). Commercer ne coûte aucune action (Proposé). Un objet racheté se revend au prix du neuf × état ÷ 75 %, au plus le prix du neuf (fil [05], Proposé). Provisoire (fil [06]) : les armures sans fiche propre prennent le prix D&D de la description de leur famille. Matériaux (fil [05], Proposé) : bois 1 po, pierre 1 po, fer 2 po l'unité, revendus à 50 % ; ils entrent dans les réserves de la ville et en sortent Stock de 1d10 × max(10, habitants ÷ 2) unités de chacun par semaine ; leurs prix suivent la variation et le type de lieu comme le reste (fil [05], Proposé).",
     "bourse_po": 500,
     "variation_max": 0.1,
     "jours_par_semaine": 7,
@@ -126,9 +126,9 @@
       {"objet": "corde-15m", "nom": "Corde de chanvre (15 m)", "prix_po": 1, "quantite": "1d4"},
       {"objet": "outils-de-voleur", "nom": "Outils de voleur", "prix_po": 25, "quantite": "1d4"},
       {"objet": "potion-de-soins", "nom": "Potion de soins", "prix_po": 50, "quantite": "1d4"},
-      {"objet": "bois", "nom": "Bois", "prix_po": 1, "quantite": "1d10x10", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true},
-      {"objet": "pierre", "nom": "Pierre", "prix_po": 1, "quantite": "1d10x10", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true},
-      {"objet": "fer", "nom": "Fer", "prix_po": 2, "quantite": "1d10x10", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true}
+      {"objet": "bois", "nom": "Bois", "prix_po": 1, "quantite": "1d10xville", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true},
+      {"objet": "pierre", "nom": "Pierre", "prix_po": 1, "quantite": "1d10xville", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true},
+      {"objet": "fer", "nom": "Fer", "prix_po": 2, "quantite": "1d10xville", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true}
     ]
   }
 }

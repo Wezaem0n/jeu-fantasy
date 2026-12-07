@@ -21,7 +21,8 @@ static func semaine_du_jour(jour: int, reglages: Reglages) -> int:
 
 
 ## Le début d'une semaine : variation, bourse et stock (flux « marchand », [ville, semaine]).
-func nouvelle_semaine(seed_partie: int, ville: StringName, numero: int, reglages: Reglages) -> void:
+## « habitants » : la taille de la ville, pour le stock de matériaux.
+func nouvelle_semaine(seed_partie: int, ville: StringName, numero: int, reglages: Reglages, habitants: int = 0) -> void:
 	semaine = numero
 	var flux := Hasard.flux(seed_partie, DOMAINE, [String(ville), numero])
 	var amplitude := float(reglages.valeur("marchand.variation_max", 0.1))
@@ -30,7 +31,17 @@ func nouvelle_semaine(seed_partie: int, ville: StringName, numero: int, reglages
 	stock.clear()
 	for ligne: Dictionary in reglages.valeur("marchand.stock", []):
 		var quantite := str(ligne.get("quantite", "1"))
-		var nombre := flux.des(1, 10) * 10 if quantite == "1d10x10" else flux.des(1, 4) if quantite == "1d4" else int(quantite)
+		var nombre := 0
+		match quantite:
+			"1d4":
+				nombre = flux.des(1, 4)
+			"1d10x10":
+				nombre = flux.des(1, 10) * 10
+			"1d10xville":
+				# Matériaux (fil [05], Proposé) : 1d10 × max(10, habitants ÷ 2).
+				nombre = flux.des(1, 10) * maxi(10, habitants / 2)
+			_:
+				nombre = int(quantite)
 		stock.append({"objet": str(ligne["objet"]), "etat": "neuf", "nombre": nombre})
 
 
@@ -81,7 +92,7 @@ static func est_ressource_de_ville(objet: String, reglages: Reglages) -> bool:
 
 
 ## Ce que le joueur paie pour un objet du stock (pc, par objet) : prix du neuf, réduit
-## selon l'état pour un objet racheté (Provisoire : × état ÷ 75 %).
+## selon l'état pour un objet racheté (fil [05], Proposé : × état ÷ 75 %, au plus le prix du neuf).
 func prix_de_vente_pc(objet: String, etat: String, reglages: Reglages) -> int:
 	var part := part_de_rachat(etat, reglages) / maxf(0.01, part_de_rachat("neuf", reglages))
 	return maxi(1, roundi(prix_local_pc(objet, reglages) * minf(1.0, part)))

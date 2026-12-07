@@ -38,6 +38,8 @@ var fin: Dictionary = {}
 var journal_ordres: Array[Dictionary] = []
 ## Les chiffres des règles pas encore Validées. Pas sauvegardés : ils viennent du jeu.
 var reglages: Reglages
+## La ville de départ (Ville), ou null pour une partie d'essai.
+var ville: Ville
 ## Où se trouve le groupe du joueur sur la carte (coordonnées axiales) ; (0, 0) = la ville de départ.
 var position: Vector2i = Vector2i.ZERO
 ## Le groupe de monstres rencontré pendant la dernière marche (id), ou -1.
@@ -94,6 +96,20 @@ func population() -> Population:
 	return _population
 
 
+## Gouverner (Validé) : 1 action = 1 ordre, seulement quand le héros principal est dans sa ville.
+## "" si c'est possible, sinon la raison.
+func peut_gouverner() -> String:
+	if ville == null or not villes.has(VILLE_DE_DEPART):
+		return "Vous n'avez pas de ville."
+	if heros_principal() == null:
+		return "Seul le héros principal gouverne."
+	if position != ville.case_ville:
+		return "Le héros principal doit être dans sa ville pour gouverner."
+	if horloge.actions_restantes() < 1:
+		return "Plus d'action aujourd'hui."
+	return ""
+
+
 ## Le mode de sauvegarde (D1) : « heroique » par défaut, « recit » en option.
 func mode_sauvegarde() -> StringName:
 	return lancement.mode_sauvegarde if lancement else &"heroique"
@@ -115,6 +131,7 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 	heros.identifiant = partie._nouvel_identifiant()
 	partie.groupe.append(heros)
 	partie.tresor_pc = int(partie.reglages.valeur("ville.tresor_depart_po", 0)) * 100
+	partie.ville = Ville.de_depart(partie.reglages, partie.monde())
 	partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
 		catalogue_du_jeu, partie.reglages)
 	return partie
@@ -342,6 +359,7 @@ func vers_dict() -> Dictionary:
 		"tresor_pc": tresor_pc,
 		"candidats_auberge": candidats_auberge.duplicate(true),
 		"journal_ordres": journal_ordres.duplicate(true),
+		"ville": ville.vers_dict() if ville else {},
 		"position": [position.x, position.y],
 		"rencontre_en_attente": rencontre_en_attente,
 	}
@@ -387,7 +405,12 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 		partie.candidats_auberge.append({"personnage": Personnage.depuis_dict(candidat.get("personnage", {})).vers_dict(),
 			"prime_po": int(candidat.get("prime_po", 0))})
 	for ordre: Dictionary in donnees.get("journal_ordres", []):
-		partie.journal_ordres.append(ordre)
+		# Repasser par l'ordre remet les nombres du JSON dans leur type (entiers, cases).
+		var relu := Ordres.depuis_dict(ordre)
+		partie.journal_ordres.append(relu.vers_dict() if relu else ordre)
+	var ville_lue: Dictionary = donnees.get("ville", {})
+	if not ville_lue.is_empty():
+		partie.ville = Ville.depuis_dict(ville_lue)
 	var position_lue: Array = donnees.get("position", [0, 0])
 	partie.position = Vector2i(int(position_lue[0]), int(position_lue[1]))
 	partie.rencontre_en_attente = int(donnees.get("rencontre_en_attente", -1))
@@ -456,6 +479,10 @@ func _sur_nuit(jour: int) -> void:
 
 
 func _sur_aube(jour: int) -> void:
+	# La ville n'avance qu'à l'aube ([01]) ; elle a disparu si elle est perdue.
+	if ville and villes.has(VILLE_DE_DEPART):
+		tresor_pc = ville.aube(tresor_pc, reglages, monde(), catalogue)
+		bus.annoncer(&"aube_ville", ville.dernier_bilan.duplicate(true).merged({"jour": jour}))
 	_payer_les_salaires()
 	if not heritier_attendu.is_empty() and not heritier_a_creer() and jour >= int(heritier_attendu["jour_arrivee"]):
 		faire_arriver_heritier()

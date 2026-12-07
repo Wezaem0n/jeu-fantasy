@@ -23,7 +23,9 @@ func test_hexagone_de_rayon_60_et_10_anneaux() -> void:
 
 
 func test_meme_seed_meme_carte_autre_seed_autre_carte() -> void:
+	CarteMonde.vider_le_cache()
 	var meme := CarteMonde.generer(SEED, catalogue, Reglages.charger())
+	assert_ne(meme, carte, "recalculée, pas reprise du cache")
 	assert_eq(meme.empreinte(), carte.empreinte())
 	assert_ne(CarteMonde.generer(SEED + 1, catalogue, Reglages.charger()).empreinte(), carte.empreinte())
 

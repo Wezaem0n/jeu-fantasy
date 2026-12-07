@@ -27,6 +27,8 @@ const DIRECTIONS: Array[Vector2i] = [
 ]
 
 var seed_partie: int = 0
+## Les fiches qui ont servi à la générer (pas sauvegardé).
+var catalogue: Catalogue
 var rayon: int = 60
 var largeur_anneau: int = 6
 ## Les fiches Biome utilisées, triées par id.
@@ -37,8 +39,22 @@ var cases: Dictionary = {}
 var zones: Array[Dictionary] = []
 
 
+## Les cartes déjà calculées : une carte ne change jamais une fois générée, et la même
+## seed redonne la même carte, donc on peut la réutiliser (parties rechargées, tests).
+static var _cartes_en_cache: Dictionary = {}
+const TAILLE_DU_CACHE: int = 6
+
+
+static func vider_le_cache() -> void:
+	_cartes_en_cache.clear()
+
+
 static func generer(seed_de_partie: int, catalogue: Catalogue, reglages: Reglages) -> CarteMonde:
+	var cle := "%d|%d|%s" % [seed_de_partie, catalogue.get_instance_id(), JSON.stringify(reglages.valeur("carte", {}))]
+	if _cartes_en_cache.has(cle):
+		return _cartes_en_cache[cle]
 	var carte := CarteMonde.new()
+	carte.catalogue = catalogue
 	carte.seed_partie = seed_de_partie
 	carte.rayon = int(reglages.valeur("carte.rayon", 60))
 	carte.largeur_anneau = int(reglages.valeur("carte.largeur_anneau", 6))
@@ -51,6 +67,9 @@ static func generer(seed_de_partie: int, catalogue: Catalogue, reglages: Reglage
 	carte._generer_biomes(float(reglages.valeur("carte.frequence_bruit", 0.012)))
 	carte.zones = DecoupageZones.decouper(carte,
 		int(reglages.valeur("carte.zone_min_cases", 15)), int(reglages.valeur("carte.zone_max_cases", 40)))
+	if _cartes_en_cache.size() >= TAILLE_DU_CACHE:
+		_cartes_en_cache.erase(_cartes_en_cache.keys()[0])
+	_cartes_en_cache[cle] = carte
 	return carte
 
 

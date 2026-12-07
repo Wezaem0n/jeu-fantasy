@@ -14,6 +14,8 @@ static func types() -> Dictionary:
 		&"combattre": OrdreCombattre,
 		&"recruter_compagnon": OrdreRecruterCompagnon,
 		&"marcher": OrdreMarcher,
+		&"construire": OrdreConstruire,
+		&"changer_impots": OrdreChangerImpots,
 	}
 
 

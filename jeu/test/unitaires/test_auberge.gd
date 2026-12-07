@@ -58,7 +58,9 @@ func test_recruter_puis_payer_les_salaires() -> void:
 	assert_eq(partie.horloge.actions_jouees, 1)
 	var avant := partie.tresor_pc
 	partie.executer(OrdreFinirJournee.new())
-	assert_eq(partie.tresor_pc, avant - Auberge.salaire_pc(compagnon.niveau), "salaire payé à l'aube")
+	var ville: Dictionary = partie.ville.dernier_bilan
+	assert_eq(partie.tresor_pc, avant + int(ville["impots_pc"]) - int(ville["entretien_pc"]) - Auberge.salaire_pc(compagnon.niveau),
+		"salaire payé à l'aube, après les impôts et l'entretien de la ville")
 	var rejouee := Partie.rejouer(partie.lancement, partie.journal_ordres, catalogue)
 	assert_eq(rejouee.empreinte(), partie.empreinte())
 	assert_eq(Partie.depuis_dict(partie.vers_dict(), catalogue).empreinte(), partie.empreinte())

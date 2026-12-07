@@ -65,9 +65,29 @@
     "recit_aubes_gardees": 3
   },
   "ville": {
-    "_regle": "Provisoire (doc [06], tranche J1) : la bourse de la ville de départ paie la prime du premier compagnon, en attendant l'économie de [05].",
-    "tresor_depart_po": 500
+    "_regle": "Ville de départ de J1 (fil [05], « La ville de départ de J1 » et 5.4 ; Provisoire sauf mention) : campement de rayon 1, feu de camp, 2 maisons, ferme sur une case de prairie voisine, sanctuaire offert ; 10 habitants, 500 po, 100 nourriture, 20 bois, 10 pierre ; plafond 100 par ressource, 1 000 pour la nourriture. Arrivées = attraction × prospérité (campement 2 par jour) avec surplus de nourriture et logements libres (Validé) ; 1 nourriture par habitant (Validé) ; impôts bas 5 pc, moyen 1 pa (Validé), haut 2 pa ; famine 1 sur 10 par jour. Chiffres des bâtiments repris du catalogue (Économie du jeu). Provisoire (fil [06]) : en J1 tout se paie en or, les matériaux ne sont pas encore chiffrés.",
+    "tresor_depart_po": 500,
+    "habitants_depart": 10,
+    "stocks_depart": {"nourriture": 100, "bois": 20, "pierre": 10, "fer": 0, "cuir": 0},
+    "batiments_depart": ["batiments-feu-de-camp", "batiments-maison", "batiments-maison", "batiments-ferme", "batiments-sanctuaire"],
+    "attraction_par_jour": {"campement": 2, "hameau": 5, "village": 15, "bourg": 20, "ville": 25, "cite": 30},
+    "rayon_du_territoire": {"campement": 1, "hameau": 1, "village": 2, "bourg": 3, "ville": 4, "cite": 5},
+    "places_de_chantier": {"campement": 1},
+    "impots_pc": {"bas": 5, "moyen": 10, "haut": 20},
+    "prosperite_impots": {"bas": 1.25, "moyen": 1.0, "haut": 0.5},
+    "surplus_de_nourriture_vise": 0.1,
+    "part_famine": 0.1,
+    "batiments": {
+      "batiments-feu-de-camp": {"prix_po": 0, "jours": 0, "entretien_pc": 0, "stock": 100, "stock_nourriture": 1000},
+      "batiments-maison": {"prix_po": 50, "jours": 5, "entretien_pc": 0, "loge": 5, "hors_chantier": true},
+      "batiments-ferme": {"prix_po": 100, "jours": 10, "entretien_pc": 50, "travailleurs": 20, "produit": {"nourriture": 10}, "valeur": "nourriture", "biomes": ["biomes-plaines-et-prairies"]},
+      "batiments-cabane-de-chasseur": {"prix_po": 50, "jours": 5, "entretien_pc": 10, "travailleurs": 5, "produit": {"nourriture": 4, "cuir": 1}, "valeur": "nourriture", "biomes": ["biomes-foret-temperee", "biomes-foret-ancienne-et-feerique", "biomes-plaines-et-prairies"]},
+      "batiments-camp-de-bucherons": {"prix_po": 50, "jours": 5, "entretien_pc": 10, "travailleurs": 10, "produit": {"bois": 1}, "valeur": "production", "biomes": ["biomes-foret-temperee", "biomes-foret-ancienne-et-feerique"]},
+      "batiments-palissade": {"prix_po_par_case": 100, "jours": 10, "entretien_pc": 0},
+      "batiments-sanctuaire": {"prix_po": 100, "jours": 10, "entretien_pc": 0, "_note": "offert au départ en J1, sans entretien (bilan de [05] : +3 pa par jour) ; 1 pa au catalogue"}
+    }
   },
+
   "auberge": {
     "_regle": "Provisoire (doc [06] tranche J1 ; [03] R2, Proposé ; détail à venir de [03]) : 1 à 2 candidats dès le jour 1, niveau du marché 0,5 à 1,0 × le niveau du joueur normal du jour (niveau L au jour 0,18 × (L² − 1)). Prime = le plus grand de 50 × N et 5 × N² po (Proposé). Salaire 3 × 1,06^N po par jour (Validé), payé à l'aube ; impayé, le compagnon s'en va (Provisoire).",
     "candidats_min": 1,

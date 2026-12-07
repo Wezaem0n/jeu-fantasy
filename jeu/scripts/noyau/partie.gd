@@ -41,6 +41,9 @@ var reglages: Reglages
 ## La carte du monde (CarteMonde), calculée à la première demande depuis la seed :
 ## pas sauvegardée, elle se refait toujours pareil.
 var _monde: CarteMonde
+## Les monstres du monde (Population), posés à la première demande depuis la seed,
+## puis sauvegardés : ils changent (monstres tués, naissances).
+var _population: Population
 ## La sauvegarde continue branchée sur cette partie (SauvegardeContinue), ou null.
 ## La partie la garde en vie ; elle-même ne tient la partie que par une référence faible.
 var sauvegarde_continue: RefCounted
@@ -78,6 +81,13 @@ func monde() -> CarteMonde:
 	if _monde == null:
 		_monde = CarteMonde.generer(hasard.seed_partie, catalogue, reglages)
 	return _monde
+
+
+## Les groupes de monstres et les compteurs par espèce et par zone.
+func population() -> Population:
+	if _population == null:
+		_population = Population.creer(monde(), catalogue, reglages)
+	return _population
 
 
 ## Le mode de sauvegarde (D1) : « heroique » par défaut, « recit » en option.
@@ -313,7 +323,7 @@ func empreinte() -> String:
 
 
 func vers_dict() -> Dictionary:
-	return {
+	var donnees := {
 		"format": VERSION_FORMAT,
 		"hasard": hasard.vers_dict(),
 		"lancement": lancement.vers_dict() if lancement else {},
@@ -329,6 +339,10 @@ func vers_dict() -> Dictionary:
 		"candidats_auberge": candidats_auberge.duplicate(true),
 		"journal_ordres": journal_ordres.duplicate(true),
 	}
+	# La population n'est écrite qu'une fois posée : avant, la seed suffit à la refaire.
+	if _population:
+		donnees["population"] = _population.vers_dict()
+	return donnees
 
 
 ## Recrée une partie sauvegardée, ou null si la sauvegarde est incompatible.
@@ -368,6 +382,8 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 			"prime_po": int(candidat.get("prime_po", 0))})
 	for ordre: Dictionary in donnees.get("journal_ordres", []):
 		partie.journal_ordres.append(ordre)
+	if donnees.get("population") is Dictionary:
+		partie._population = Population.depuis_dict(donnees["population"])
 	return partie
 
 

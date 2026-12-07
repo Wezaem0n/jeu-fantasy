@@ -28,16 +28,19 @@ func test_meme_seed_meme_carte_autre_seed_autre_carte() -> void:
 	assert_ne(CarteMonde.generer(SEED + 1, catalogue, Reglages.charger()).empreinte(), carte.empreinte())
 
 
-func test_les_biomes_viennent_des_fiches_environnement_de_v1() -> void:
+func test_les_biomes_viennent_des_fiches_biome_de_v1() -> void:
 	var parts := {}
 	for c: Dictionary in carte.cases.values():
 		parts[c["biome"]] = parts.get(c["biome"], 0) + 1
 	for biome: StringName in parts:
 		assert_not_null(catalogue.fiche(biome))
-	assert_false(parts.has(&"environnements-urbain-ville-village-ruines-de-ville"), "l'urbain vient des structures")
-	for biome: StringName in [&"environnements-prairies-et-plaines", &"environnements-foret-temperee-ancienne-feerique-morte",
-			&"environnements-collines", &"environnements-montagnes"]:
-		var attendu := float((catalogue.fiche(biome).valeur("generation") as Dictionary)["part_carte_pct"]) / 67.0
+	var total_parts := 0.0
+	for fiche in carte.biomes:
+		total_parts += float((fiche.valeur("generation") as Dictionary)["part_carte_pct"])
+	assert_eq(carte.biomes.size(), 6, "les 6 biomes de V1")
+	for fiche in carte.biomes:
+		var biome := fiche.identifiant
+		var attendu := float((fiche.valeur("generation") as Dictionary)["part_carte_pct"]) / total_parts
 		assert_almost_eq(float(parts.get(biome, 0)) / carte.cases.size(), attendu, 0.03, "part de %s proche de sa fiche" % biome)
 
 

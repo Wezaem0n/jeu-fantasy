@@ -9,7 +9,7 @@ extends Node2D
 ##   - R : nouvelle carte (nouvelle seed).
 ##
 ## La carte est celle d'une partie (CarteMonde, tâche 6.8) : tirée de la seed par
-## Hasard, biomes et coûts pris dans les fiches Environnement, ville au centre.
+## Hasard, biomes et coûts pris dans les fiches Biome, ville au centre.
 
 @onready var carte: Carte = $Carte
 @onready var surbrillance: Surbrillance = $Surbrillance

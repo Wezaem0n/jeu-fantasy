@@ -67,12 +67,11 @@ func test_un_chemin_qui_saute_une_case_est_refuse() -> void:
 
 func test_rencontrer_un_groupe_et_le_combattre() -> void:
 	var partie := _partie()
-	var proche: Dictionary = {}
+	var proche: Dictionary = partie.population().groupes[0]
 	for g in partie.population().groupes:
-		if CarteMonde.distance(g["case"], Vector2i.ZERO) == 2:
+		if CarteMonde.distance(g["case"], Vector2i.ZERO) < CarteMonde.distance(proche["case"], Vector2i.ZERO):
 			proche = g
-			break
-	assert_false(proche.is_empty(), "un groupe à 2 cases de la ville")
+	assert_lte(CarteMonde.distance(proche["case"], Vector2i.ZERO), 6, "un groupe près de la ville")
 	_marcher_vers(partie, proche["case"])
 	assert_gte(partie.rencontre_en_attente, 0, "la marche s'arrête sur un groupe")
 	var id := partie.rencontre_en_attente

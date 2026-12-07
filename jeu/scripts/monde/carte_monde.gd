@@ -1,7 +1,7 @@
 class_name CarteMonde
 extends RefCounted
 ## La carte du monde d'une partie, sans dessin (tâche 6.8) : elle se recalcule
-## toujours pareil depuis la seed et les fiches Environnement, donc elle n'est pas
+## toujours pareil depuis la seed et les fiches Biome, donc elle n'est pas
 ## écrite dans la sauvegarde.
 ##
 ## Règles du jeu, « Le temps et la carte » :
@@ -25,15 +25,12 @@ const DIRECTIONS: Array[Vector2i] = [
 	Vector2i(1, 0), Vector2i(1, -1), Vector2i(0, -1),
 	Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(0, 1),
 ]
-## Provisoire : l'environnement urbain (ville, village, ruines) n'est pas un terrain
-## naturel ; ses cases viendront des structures et des villages.
-const ENVIRONNEMENTS_HORS_TERRAIN: Array[StringName] = [&"environnements-urbain-ville-village-ruines-de-ville"]
 
 var seed_partie: int = 0
 var rayon: int = 60
 var largeur_anneau: int = 6
-## Les fiches Environnement utilisées, triées par id.
-var environnements: Array[FicheData] = []
+## Les fiches Biome utilisées, triées par id.
+var biomes: Array[FicheData] = []
 ## Pour chaque case axiale : {biome: StringName, type: String, anneau: int, zone: int}.
 var cases: Dictionary = {}
 ## Les zones, par numéro (index) : {numero, biome, anneau, cases: Array[Vector2i]}.
@@ -45,12 +42,11 @@ static func generer(seed_de_partie: int, catalogue: Catalogue, reglages: Reglage
 	carte.seed_partie = seed_de_partie
 	carte.rayon = int(reglages.valeur("carte.rayon", 60))
 	carte.largeur_anneau = int(reglages.valeur("carte.largeur_anneau", 6))
-	for fiche in catalogue.categorie(&"environnements"):
-		if fiche.tri == "v1" and fiche.valeur("generation") is Dictionary \
-				and not ENVIRONNEMENTS_HORS_TERRAIN.has(fiche.identifiant):
-			carte.environnements.append(fiche)
-	if carte.environnements.is_empty():
-		push_error("Aucune fiche Environnement de V1 pour générer la carte.")
+	for fiche in catalogue.categorie(&"biomes"):
+		if fiche.tri == "v1" and fiche.valeur("generation") is Dictionary:
+			carte.biomes.append(fiche)
+	if carte.biomes.is_empty():
+		push_error("Aucune fiche Biome de V1 pour générer la carte.")
 		return carte
 	carte._generer_biomes(float(reglages.valeur("carte.frequence_bruit", 0.012)))
 	carte.zones = DecoupageZones.decouper(carte,
@@ -130,7 +126,7 @@ func _generer_biomes(frequence: float) -> void:
 	var choix := _choisir_biomes(rangs)
 	for index in liste.size():
 		var case_axiale := liste[index]
-		var fiche := environnements[choix[index]]
+		var fiche := biomes[choix[index]]
 		var type_case := _type_de_case(fiche, rangs[3][index])
 		cases[case_axiale] = {
 			"biome": fiche.identifiant,
@@ -146,15 +142,15 @@ func _generer_biomes(frequence: float) -> void:
 ## « part_carte_pct » de sa fiche (sinon les Montagnes, 30 % des altitudes, en prennent 30 %).
 func _choisir_biomes(rangs: Array) -> PackedInt32Array:
 	var n: int = (rangs[0] as Array).size()
-	var nb := environnements.size()
+	var nb := biomes.size()
 	var scores := PackedFloat32Array()
 	scores.resize(n * nb)
 	var cibles: Array[float] = []
 	var total_parts := 0.0
-	for fiche in environnements:
+	for fiche in biomes:
 		total_parts += maxf(0.0, float((fiche.valeur("generation") as Dictionary).get("part_carte_pct", 10)))
 	for b in nb:
-		var gen: Dictionary = environnements[b].valeur("generation")
+		var gen: Dictionary = biomes[b].valeur("generation")
 		cibles.append(maxf(0.0, float(gen.get("part_carte_pct", 10))) / maxf(1.0, total_parts))
 		for index in n:
 			scores[index * nb + b] = _ecart(gen, rangs[2][index] * 100.0, rangs[1][index] * 100.0, rangs[0][index] * 100.0)
@@ -204,7 +200,7 @@ static func _cout_du_type(fiche: FicheData, nom_type: String) -> int:
 	return 1
 
 
-## Le coût pour entrer sur la case, en points de marche (fiche Environnement).
+## Le coût pour entrer sur la case, en points de marche (fiche Biome).
 func cout(case_axiale: Vector2i) -> int:
 	return int(cases[case_axiale]["cout"]) if cases.has(case_axiale) else 999
 

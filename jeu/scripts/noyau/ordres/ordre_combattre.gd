@@ -71,7 +71,9 @@ func composition(partie: Partie) -> Array:
 	var ids: Array = membres.keys()
 	ids.sort()
 	for id: StringName in ids:
-		liste.append({"fiche": String(id), "nombre": int(membres[id])})
+		# Une variante (âge de dragon, profil de PNJ) se bat avec les chiffres de sa fiche
+		# en attendant les siennes (Provisoire).
+		liste.append({"fiche": String(Population.fiche_de(id)), "variante": Population.variante_de(id), "nombre": int(membres[id])})
 	return liste
 
 
@@ -121,7 +123,11 @@ func appliquer(partie: Partie) -> void:
 	if groupe >= 0:
 		for c in combat.combattants:
 			if c.camp == Combattant.MONSTRES and (c.mort or c.rendu):
-				partie.population().retirer(groupe, c.fiche_id, 1)
+				var membres: Dictionary = partie.population().groupes[groupe]["membres"]
+				for id: StringName in membres.keys():
+					if Population.fiche_de(id) == c.fiche_id and int(membres[id]) > 0:
+						partie.population().retirer(groupe, id, 1)
+						break
 		partie.rencontre_en_attente = -1
 	partie.bus.annoncer(&"combat_fini", {"rencontre": numero, "issue": bilan["issue"], "xp": bilan["xp"],
 		"morts": bilan["morts"], "jour": partie.horloge.jour, "groupe": groupe})

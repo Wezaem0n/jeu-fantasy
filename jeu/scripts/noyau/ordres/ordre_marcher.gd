@@ -2,7 +2,7 @@ class_name OrdreMarcher
 extends Ordre
 ## Marcher sur la carte du monde pendant 1 action (Règles du jeu, « Le temps et la carte ») :
 ## 1 case = 3 km, 8 cases par jour, soit 2 points de marche par action (Validé) ;
-## chaque case coûte le « cout_deplacement » de son type dans la fiche Environnement
+## chaque case coûte le « cout_deplacement » de son type dans la fiche Biome
 ## (terrain difficile = 2, D&D).
 ##
 ## Le chemin donné peut être plus long : le groupe avance tant que ses 2 points le

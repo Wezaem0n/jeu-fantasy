@@ -82,15 +82,17 @@ func generer(nouvelle_graine: int) -> void:
 
 ## Couleur et symbole de chaque environnement de l'app, pour le dessin seulement.
 const ASPECT_DES_ENVIRONNEMENTS := {
-	&"environnements-prairies-et-plaines": [Color(0.61, 0.77, 0.42), "herbes"],
-	&"environnements-foret-temperee-ancienne-feerique-morte": [Color(0.18, 0.42, 0.2), "arbres"],
-	&"environnements-collines": [Color(0.66, 0.66, 0.37), "rochers"],
-	&"environnements-montagnes": [Color(0.54, 0.5, 0.45), "montagne"],
+	&"biomes-plaines-et-prairies": [Color(0.61, 0.77, 0.42), "herbes"],
+	&"biomes-foret-temperee": [Color(0.18, 0.42, 0.2), "arbres"],
+	&"biomes-foret-ancienne-et-feerique": [Color(0.16, 0.36, 0.33), "arbres"],
+	&"biomes-collines": [Color(0.66, 0.66, 0.37), "rochers"],
+	&"biomes-montagnes": [Color(0.54, 0.5, 0.45), "montagne"],
+	&"biomes-ruines-cimetieres-tertres": [Color(0.47, 0.44, 0.5), "rochers"],
 }
 
 
 ## Montre la carte d'une partie (CarteMonde, tirée de la seed) au lieu d'en générer une.
-## Les terrains et leurs coûts viennent des fiches Environnement de l'app ; la
+## Les terrains et leurs coûts viennent des fiches Biome de l'app ; la
 ## ville de départ (axial 0, 0) tombe en coordonnées décalées (0, 0).
 func afficher_monde(monde: CarteMonde, catalogue: Catalogue) -> void:
 	graine = monde.seed_partie
@@ -131,7 +133,7 @@ static func _biome_depuis_fiche(fiche: FicheData) -> BiomeData:
 		# Le premier type garde la couleur du biome, les suivants sont plus clairs.
 		type_case.couleur = (aspect[0] as Color).lightened(0.12 * i)
 		type_case.symbole = aspect[1] if i == 0 else "aucun"
-		if fiche.identifiant == &"environnements-montagnes" and type_case.nom == "Pic":
+		if fiche.identifiant == &"biomes-montagnes" and type_case.cout_deplacement >= 5:
 			type_case.symbole = "pic"
 		biome.types_cases.append(type_case)
 	return biome

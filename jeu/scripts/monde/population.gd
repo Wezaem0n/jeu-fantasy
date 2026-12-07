@@ -10,8 +10,8 @@ extends RefCounted
 ##   195, 240, 280, 325, 365, 410) se répartit entre ses zones au prorata de leurs cases ;
 ##   chaque zone reçoit 3 à 8 espèces de son biome, utilisables dans l'anneau ; chaque
 ##   groupe est une rencontre moyenne ou difficile pour 4 héros au milieu de l'anneau
-##   (niveau 10p − 5), 8 créatures au plus ; une zone qui ne reçoit qu'un groupe le
-##   reçoit d'au moins 2 individus, sinon l'espèce ne s'y reproduit pas (règle N ≥ 2) ; dès l'anneau 4,
+##   (niveau 10p − 5), 8 créatures au plus (un élite seul se pose normalement : la
+##   règle N ≥ 2 porte sur la reproduction, en comptant toute l'espèce dans la zone) ; dès l'anneau 4,
 ##   communs et élites jusqu'à 2 fois la taille maximale de la fiche ; groupe composé =
 ##   un chef (FP au moins 2p − 4) et une escorte d'une autre espèce ; plancher FP p − 1.
 ##   Le plafond d'une espèce dans une zone = ses effectifs de départ ÷ 0,8.
@@ -20,9 +20,12 @@ extends RefCounted
 ##   petit ; pas d'araignée géante à moins de 4 cases.
 ##
 ## Provisoire (fil [06]) :
-## - biomes et tailles de groupe viennent de donnees/population/habitats.json ([05]) ;
+## - espèces, tailles de groupe et variantes viennent du champ « rencontres » des fiches
+##   Biome de l'app (Proposé, [05]) ; le rang donné par la fiche fait foi ;
+## - le moteur de combat joue une variante avec les chiffres de sa fiche (un dragonnet
+##   rouge se bat comme le dragon de la fiche) en attendant leurs fiches ;
 ## - les individus rares et boss (nommés) ne sont pas posés ici : ils viendront avec
-##   les histoires ; les espèces des ruines attendent les structures ;
+##   les histoires ;
 ## - « petit groupe » près de la ville = 2 ou 3 créatures de FP ¼ ou moins (2 loups,
 ##   3 gobelins), lecture à confirmer avec [05] ;
 ## - un site de repaire par tranche de 3 groupes en repaire, au moins un par zone dans
@@ -32,7 +35,6 @@ extends RefCounted
 ## redonne les mêmes groupes, quel que soit le moment où la population est calculée.
 
 const DOMAINE: String = "population"
-const FICHIER_HABITATS: String = "res://donnees/population/habitats.json"
 const ARAIGNEE_GEANTE: StringName = &"monstres-araignee-geante"
 
 ## Les groupes : {id, zone, case: Vector2i, repaire: bool, chef: StringName (ou &""),
@@ -50,7 +52,7 @@ var _par_zone: Dictionary = {}
 ## Pose toute la population d'une carte.
 static func creer(carte: CarteMonde, catalogue: Catalogue, reglages: Reglages) -> Population:
 	var population := Population.new()
-	var habitats := charger_habitats()
+	var par_biome := especes_des_biomes(catalogue)
 	var stocks: Array = reglages.valeur("population.stock_par_anneau", [22, 60, 100, 150, 195, 240, 280, 325, 365, 410])
 	var zones_par_anneau: Dictionary = {}
 	for zone in carte.zones:
@@ -66,7 +68,7 @@ static func creer(carte: CarteMonde, catalogue: Catalogue, reglages: Reglages) -
 		for zone: Dictionary in zones_par_anneau[p]:
 			var cle := "%s:%d" % [zone["biome"], p]
 			if not rencontres_possibles.has(cle):
-				rencontres_possibles[cle] = rencontres_de(zone["biome"], p, habitats, catalogue, reglages)
+				rencontres_possibles[cle] = rencontres_de(p, par_biome.get(String(zone["biome"]), {}), reglages)
 			if not (rencontres_possibles[cle] as Array).is_empty():
 				habitables.append(zone)
 		var stock: int = int(stocks[p - 1]) if p - 1 < stocks.size() else int(stocks.back())
@@ -74,18 +76,87 @@ static func creer(carte: CarteMonde, catalogue: Catalogue, reglages: Reglages) -
 		for i in habitables.size():
 			var zone: Dictionary = habitables[i]
 			population._peupler_zone(carte, zone, parts[i], rencontres_possibles["%s:%d" % [zone["biome"], p]],
-				habitats, catalogue, reglages)
+				par_biome.get(String(zone["biome"]), {}), reglages)
 	population._indexer()
 	return population
 
 
-static func charger_habitats() -> Dictionary:
-	var texte := FileAccess.get_file_as_string(FICHIER_HABITATS)
-	var donnees: Variant = JSON.parse_string(texte)
-	if not donnees is Dictionary:
-		push_error("Habitats des monstres illisibles : %s" % FICHIER_HABITATS)
-		return {}
-	return (donnees as Dictionary).get("monstres", {})
+static var _cache_especes: Dictionary = {}
+
+
+## Les espèces qu'on peut poser dans chaque biome, lues dans le champ « rencontres » des
+## fiches Biome de l'app (Proposé, [05]) : biome → {id → {id, base (fiche Monstre),
+## variante, fp, f, xp, gmin, gmax, rang, type}}. Les âges des dragons et les profils de
+## PNJ (sous-champs « ages » et « profils ») remplacent leur fiche ; une variante a pour
+## id « fiche#variante ».
+static func especes_des_biomes(catalogue: Catalogue) -> Dictionary:
+	var cle := catalogue.get_instance_id()
+	if _cache_especes.has(cle):
+		return _cache_especes[cle]
+	var par_biome: Dictionary = {}
+	for biome in catalogue.categorie(&"biomes"):
+		if biome.tri != "v1":
+			continue
+		var connues: Dictionary = {}
+		for r: Dictionary in biome.valeur("rencontres", []):
+			var fiche := _fiche_monstre(catalogue, str(r.get("monstre", "")))
+			if fiche == null:
+				continue
+			var gmin := int(r.get("groupe_min", 1))
+			var formes: Array = []
+			for age: Dictionary in r.get("ages", []):
+				formes.append({"nom": str(age["age"]), "fp": age["fp"], "rang": age.get("rang", r.get("rang")), "gmax": age.get("groupe_max", 1)})
+			for profil: Dictionary in r.get("profils", []):
+				formes.append({"nom": str(profil["profil"]), "fp": profil["fp"], "rang": profil.get("rang", r.get("rang")), "gmax": profil.get("groupe_max", 1)})
+			if formes.is_empty():
+				formes.append({"nom": "", "fp": str(fiche.valeur("fp", "0")), "rang": r.get("rang", "commun"), "gmax": r.get("groupe_max", 1)})
+			for forme: Dictionary in formes:
+				var fp := _fp_texte(forme["fp"])
+				var id := String(fiche.identifiant) if forme["nom"].is_empty() else "%s#%s" % [fiche.identifiant, forme["nom"]]
+				var gmax := maxi(1, int(forme["gmax"]))
+				connues[id] = {
+					"id": StringName(id), "base": fiche.identifiant, "variante": forme["nom"],
+					"fp": fp, "f": DifficulteRencontre.fp_en_nombre(fp), "xp": DifficulteRencontre.xp_du_fp(fp),
+					"gmin": clampi(gmin, 1, gmax), "gmax": gmax, "rang": str(forme["rang"]), "type": fiche.sous_categorie,
+				}
+		par_biome[String(biome.identifiant)] = connues
+	_cache_especes[cle] = par_biome
+	return par_biome
+
+
+## « loup » → monstres-loup ; « pnj_combattants » → la fiche dont l'id commence ainsi.
+static func _fiche_monstre(catalogue: Catalogue, id_app: String) -> FicheData:
+	var id := "monstres-" + id_app.replace("_", "-")
+	if catalogue.a(StringName(id)):
+		return catalogue.fiche(StringName(id))
+	for fiche in catalogue.categorie(&"monstres"):
+		if String(fiche.identifiant).begins_with(id + "-"):
+			return fiche
+	return null
+
+
+## 0,125 → « 1/8 », 3 → « 3 », « 1/4 » reste « 1/4 ».
+static func _fp_texte(fp: Variant) -> String:
+	if fp is String:
+		return fp
+	var f := float(fp)
+	if is_equal_approx(f, 0.125):
+		return "1/8"
+	if is_equal_approx(f, 0.25):
+		return "1/4"
+	if is_equal_approx(f, 0.5):
+		return "1/2"
+	return str(int(f))
+
+
+## La fiche d'une espèce posée (« monstres-dragon-rouge#jeune » → « monstres-dragon-rouge »).
+static func fiche_de(id: StringName) -> StringName:
+	return StringName(String(id).get_slice("#", 0))
+
+
+## La variante d'une espèce posée (« jeune »), ou "".
+static func variante_de(id: StringName) -> String:
+	return String(id).get_slice("#", 1) if "#" in String(id) else ""
 
 
 ## Le stock d'un anneau réparti au prorata des cases (plus forts restes, ordre fixe).
@@ -110,8 +181,7 @@ static func _repartir(stock: int, zones: Array) -> Array[int]:
 
 ## Les rencontres moyennes ou difficiles qu'un biome peut fournir dans l'anneau p,
 ## pour 4 héros au niveau 10p − 5 : [{chef, membres: {id: n}, xp_bruts}].
-static func rencontres_de(biome: StringName, p: int, habitats: Dictionary, catalogue: Catalogue,
-		reglages: Reglages) -> Array[Dictionary]:
+static func rencontres_de(p: int, habitats: Dictionary, reglages: Reglages) -> Array[Dictionary]:
 	var heros := int(reglages.valeur("population.heros_de_reference", 4))
 	var seuils := DifficulteRencontre.seuils_du_groupe(10.0 * p - 5.0, heros)
 	var plancher := maxf(0.0, p - 1.0)
@@ -121,19 +191,17 @@ static func rencontres_de(biome: StringName, p: int, habitats: Dictionary, catal
 	var pool: Array[Dictionary] = []
 	for id: String in habitats.keys():
 		var h: Dictionary = habitats[id]
-		var fiche := catalogue.fiche(StringName(id))
-		if fiche == null or not (h["biomes"] as Array).has(String(biome)) or h["rang"] in ["rare", "boss"]:
-			continue
-		var fp := str(fiche.valeur("fp", "0"))
-		pool.append({"id": StringName(id), "f": DifficulteRencontre.fp_en_nombre(fp),
-			"xp": DifficulteRencontre.xp_du_fp(fp), "gmin": int(h["groupe"][0]), "gmax": int(h["groupe"][1]), "rang": h["rang"]})
+		if not h["rang"] in ["rare", "boss"]:
+			pool.append(h)
 	pool.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a["id"]) < String(b["id"]))
 	var liste: Array[Dictionary] = []
 	for m in pool:
 		if m["f"] < plancher:
 			continue
 		var gmax: int = m["gmax"]
-		if p >= bande_des and m["rang"] in ["commun", "elite"]:
+		if m["f"] >= 6.0 and m["gmax"] == 1:
+			pass
+		elif p >= bande_des and m["rang"] in ["commun", "elite"]:
 			gmax *= bande_facteur
 		for k in range(m["gmin"], mini(gmax, taille_max) + 1):
 			var d := DifficulteRencontre.difficulte(m["xp"] * k * DifficulteRencontre.multiplicateur(k, heros), seuils)
@@ -154,7 +222,7 @@ static func rencontres_de(biome: StringName, p: int, habitats: Dictionary, catal
 
 
 func _peupler_zone(carte: CarteMonde, zone: Dictionary, nombre: int, possibles: Array[Dictionary],
-		habitats: Dictionary, catalogue: Catalogue, reglages: Reglages) -> void:
+		habitats: Dictionary, reglages: Reglages) -> void:
 	var numero: int = zone["numero"]
 	var p: int = zone["anneau"]
 	var flux := Hasard.flux(carte.seed_partie, DOMAINE, [numero])
@@ -206,17 +274,16 @@ func _peupler_zone(carte: CarteMonde, zone: Dictionary, nombre: int, possibles: 
 		var distance := CarteMonde.distance(case_groupe, Vector2i.ZERO)
 		var tiree: Dictionary = {}
 		if distance <= 3:
-			tiree = _creature_seule(liste_especes, zone["biome"], habitats, catalogue, flux)
+			tiree = _creature_seule(liste_especes, habitats, flux)
 		elif distance <= 6:
 			vus_pres += 1
 			if petits < ceili(vus_pres / 2.0):
-				tiree = _petit_groupe(liste_especes, zone["biome"], habitats, catalogue, flux)
+				tiree = _petit_groupe(liste_especes, habitats, flux)
 				if not tiree.is_empty():
 					petits += 1
 		if tiree.is_empty():
 			var permises := rencontres.filter(func(r: Dictionary) -> bool:
-				return (distance >= 4 or not (r["membres"] as Dictionary).has(ARAIGNEE_GEANTE)) \
-					and (nombre > 1 or Population.effectif(r) >= 2))
+				return distance >= 4 or not (r["membres"] as Dictionary).has(ARAIGNEE_GEANTE))
 			if permises.is_empty():
 				continue
 			tiree = permises[flux.entier(0, permises.size() - 1)]
@@ -242,37 +309,33 @@ func _peupler_zone(carte: CarteMonde, zone: Dictionary, nombre: int, possibles: 
 
 
 ## Près de la ville, à 2 ou 3 cases : une seule créature de FP ¼ ou moins.
-static func _creature_seule(liste_especes: Array[StringName], biome: StringName, habitats: Dictionary,
-		catalogue: Catalogue, flux: FluxHasard) -> Dictionary:
-	var faibles := _faibles(liste_especes, biome, habitats, catalogue)
+static func _creature_seule(liste_especes: Array[StringName], habitats: Dictionary, flux: FluxHasard) -> Dictionary:
+	var faibles := _faibles(liste_especes, habitats)
 	if faibles.is_empty():
 		return {}
 	return {"chef": &"", "membres": {faibles[flux.entier(0, faibles.size() - 1)]: 1}}
 
 
 ## Près de la ville, de 4 à 6 cases : 2 ou 3 créatures de FP ¼ ou moins (Provisoire).
-static func _petit_groupe(liste_especes: Array[StringName], biome: StringName, habitats: Dictionary,
-		catalogue: Catalogue, flux: FluxHasard) -> Dictionary:
-	var faibles := _faibles(liste_especes, biome, habitats, catalogue).filter(
-		func(id: StringName) -> bool: return int(habitats[String(id)]["groupe"][1]) >= 2)
+static func _petit_groupe(liste_especes: Array[StringName], habitats: Dictionary, flux: FluxHasard) -> Dictionary:
+	var faibles := _faibles(liste_especes, habitats).filter(
+		func(id: StringName) -> bool: return int(habitats[String(id)]["gmax"]) >= 2)
 	if faibles.is_empty():
 		return {}
 	var id: StringName = faibles[flux.entier(0, faibles.size() - 1)]
-	return {"chef": &"", "membres": {id: flux.entier(2, mini(3, int(habitats[String(id)]["groupe"][1])))}}
+	return {"chef": &"", "membres": {id: flux.entier(2, mini(3, int(habitats[String(id)]["gmax"])))}}
 
 
 ## Les espèces de FP ¼ ou moins de la zone, sinon de son biome.
-static func _faibles(liste_especes: Array[StringName], biome: StringName, habitats: Dictionary, catalogue: Catalogue) -> Array:
+static func _faibles(liste_especes: Array[StringName], habitats: Dictionary) -> Array:
 	var est_faible := func(id: StringName) -> bool:
-		var fiche := catalogue.fiche(id)
-		return fiche != null and habitats.has(String(id)) and id != ARAIGNEE_GEANTE \
-			and DifficulteRencontre.fp_en_nombre(str(fiche.valeur("fp", "0"))) <= 0.25
+		return habitats.has(String(id)) and id != ARAIGNEE_GEANTE and float(habitats[String(id)]["f"]) <= 0.25
 	var dans_la_zone := liste_especes.filter(est_faible)
 	if not dans_la_zone.is_empty():
 		return dans_la_zone
 	var du_biome: Array = []
 	for id: String in habitats:
-		if (habitats[id]["biomes"] as Array).has(String(biome)) and habitats[id]["rang"] == "commun" and est_faible.call(StringName(id)):
+		if habitats[id]["rang"] == "commun" and est_faible.call(StringName(id)):
 			du_biome.append(StringName(id))
 	du_biome.sort()
 	return du_biome

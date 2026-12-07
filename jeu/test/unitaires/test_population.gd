@@ -96,15 +96,32 @@ func test_autour_de_la_ville() -> void:
 		assert_gte(d, 2, "aucun groupe à 1 case de la ville")
 		if d <= 3:
 			assert_eq(Population.effectif(groupe), 1, "une seule créature à 2 ou 3 cases")
-			assert_lte(DifficulteRencontre.fp_en_nombre(str(catalogue.fiche(membres.keys()[0]).valeur("fp"))), 0.25)
+			assert_lte(_fp(groupe, membres.keys()[0]), 0.25)
 		if d < 4:
 			assert_false(membres.has(Population.ARAIGNEE_GEANTE), "pas d'araignée géante à moins de 4 cases")
 		if d >= 4 and d <= 6:
 			a_4_6 += 1
 			if membres.size() == 1 and Population.effectif(groupe) <= 3 and \
-					DifficulteRencontre.fp_en_nombre(str(catalogue.fiche(membres.keys()[0]).valeur("fp"))) <= 0.25:
+					_fp(groupe, membres.keys()[0]) <= 0.25:
 				petits += 1
 	assert_gte(petits * 2, a_4_6, "au moins un groupe sur deux reste petit de 4 à 6 cases")
+
+
+func _fp(groupe: Dictionary, id: StringName) -> float:
+	var biome := String(carte.biome(groupe["case"]))
+	return float(Population.especes_des_biomes(catalogue)[biome][String(id)]["f"])
+
+
+func test_les_variantes_de_05_sont_posees() -> void:
+	var variantes := 0
+	for groupe in population.groupes:
+		for id: StringName in groupe["membres"]:
+			if not Population.variante_de(id).is_empty():
+				variantes += 1
+				assert_true(catalogue.a(Population.fiche_de(id)), "la variante garde sa fiche")
+	assert_gt(variantes, 0, "âges des dragons et profils de PNJ")
+	var plaines: Dictionary = Population.especes_des_biomes(catalogue)["biomes-plaines-et-prairies"]
+	assert_true(plaines.has("monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-#bandit"))
 
 
 func test_meme_seed_meme_population() -> void:

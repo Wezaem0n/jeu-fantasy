@@ -116,3 +116,15 @@ func test_la_ville_suit_la_sauvegarde() -> void:
 	relue.executer(OrdreFinirJournee.new())
 	partie.executer(OrdreFinirJournee.new())
 	assert_eq(relue.empreinte(), partie.empreinte())
+
+
+func test_la_ferme_de_depart_jamais_sur_l_eau_ni_sur_un_pic() -> void:
+	var reglages := Reglages.charger()
+	var exclus: Array = reglages.valeur("ville.types_de_case_exclus_du_repli", [])
+	assert_eq(exclus, ["Ruisseau", "Pic infranchissable"])
+	for seed_carte in [1, 2, 3, 4]:
+		var carte := CarteMonde.generer(seed_carte, catalogue, reglages)
+		var ville := Ville.de_depart(reglages, carte)
+		for b in ville.batiments:
+			if b["case"] != Ville.SANS_CASE:
+				assert_false(exclus.has(carte.cases[b["case"]]["type"]), "seed %d : %s" % [seed_carte, b["id"]])

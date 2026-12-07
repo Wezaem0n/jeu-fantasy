@@ -61,6 +61,10 @@ var rencontres_jouees: int = 0
 var tresor_pc: int = 0
 ## Les candidats de l'auberge de la capitale : [{personnage (dict), prime_po}].
 var candidats_auberge: Array[Dictionary] = []
+## Le marchand de la ville de départ (Marchand), ou null pour une partie d'essai.
+var marchand: Marchand
+## Le sac du groupe : [{objet, etat, nombre}] (Provisoire, en attendant l'inventaire de [03], R11).
+var sac: Array[Dictionary] = []
 ## Crée le plan d'une rencontre : (partie, numéro) -> GrillePlan. Pas sauvegardé :
 ## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
 ## du biome et les salles de donjon ([02] 2.9) prendront la place.
@@ -111,6 +115,36 @@ func peut_gouverner() -> String:
 
 
 ## Le mode de sauvegarde (D1) : « heroique » par défaut, « recit » en option.
+## Commercer (fil [05], Proposé : aucune action) : le héros principal doit être dans sa ville.
+func peut_commercer() -> String:
+	if marchand == null or ville == null or not villes.has(VILLE_DE_DEPART):
+		return "Pas de marchand ici."
+	if heros_principal() == null:
+		return "Il faut un héros principal pour commercer."
+	if position != ville.case_ville:
+		return "Le marchand est en ville."
+	return ""
+
+
+## Combien le sac contient de cet objet dans cet état.
+func dans_le_sac(objet: String, etat: String) -> int:
+	for ligne in sac:
+		if ligne["objet"] == objet and ligne["etat"] == etat:
+			return int(ligne["nombre"])
+	return 0
+
+
+func changer_le_sac(objet: String, etat: String, nombre: int) -> void:
+	for ligne in sac:
+		if ligne["objet"] == objet and ligne["etat"] == etat:
+			ligne["nombre"] = int(ligne["nombre"]) + nombre
+			if ligne["nombre"] <= 0:
+				sac.erase(ligne)
+			return
+	if nombre > 0:
+		sac.append({"objet": objet, "etat": etat, "nombre": nombre})
+
+
 func mode_sauvegarde() -> StringName:
 	return lancement.mode_sauvegarde if lancement else &"heroique"
 
@@ -132,6 +166,8 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 	partie.groupe.append(heros)
 	partie.tresor_pc = int(partie.reglages.valeur("ville.tresor_depart_po", 0)) * 100
 	partie.ville = Ville.de_depart(partie.reglages, partie.monde())
+	partie.marchand = Marchand.new()
+	partie.marchand.nouvelle_semaine(depart.seed_partie, VILLE_DE_DEPART, 1, partie.reglages)
 	partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
 		catalogue_du_jeu, partie.reglages)
 	return partie
@@ -362,6 +398,8 @@ func vers_dict() -> Dictionary:
 		"ville": ville.vers_dict() if ville else {},
 		"position": [position.x, position.y],
 		"rencontre_en_attente": rencontre_en_attente,
+		"marchand": marchand.vers_dict() if marchand else {},
+		"sac": sac.duplicate(true),
 	}
 	# La population n'est écrite qu'une fois posée : avant, la seed suffit à la refaire.
 	if _population:
@@ -414,6 +452,11 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	var position_lue: Array = donnees.get("position", [0, 0])
 	partie.position = Vector2i(int(position_lue[0]), int(position_lue[1]))
 	partie.rencontre_en_attente = int(donnees.get("rencontre_en_attente", -1))
+	var marchand_lu: Dictionary = donnees.get("marchand", {})
+	if not marchand_lu.is_empty():
+		partie.marchand = Marchand.depuis_dict(marchand_lu)
+	for ligne: Dictionary in donnees.get("sac", []):
+		partie.sac.append({"objet": str(ligne["objet"]), "etat": str(ligne["etat"]), "nombre": int(ligne["nombre"])})
 	if donnees.get("population") is Dictionary:
 		partie._population = Population.depuis_dict(donnees["population"])
 	return partie
@@ -483,6 +526,11 @@ func _sur_aube(jour: int) -> void:
 	if ville and villes.has(VILLE_DE_DEPART):
 		tresor_pc = ville.aube(tresor_pc, reglages, monde(), catalogue)
 		bus.annoncer(&"aube_ville", ville.dernier_bilan.duplicate(true).merged({"jour": jour}))
+		# Le marchand change de semaine aux jours 1, 8, 15… (fil [05], 5.8).
+		var semaine := Marchand.semaine_du_jour(jour, reglages)
+		if marchand and semaine != marchand.semaine:
+			marchand.nouvelle_semaine(hasard.seed_partie, VILLE_DE_DEPART, semaine, reglages)
+			bus.annoncer(&"marchand_nouvelle_semaine", {"semaine": semaine, "jour": jour})
 	_payer_les_salaires()
 	if not heritier_attendu.is_empty() and not heritier_a_creer() and jour >= int(heritier_attendu["jour_arrivee"]):
 		faire_arriver_heritier()

@@ -49,10 +49,12 @@ static func de_depart(reglages: Reglages, carte: CarteMonde) -> Ville:
 		if spec.has("biomes"):
 			case_batiment = ville._meilleure_case_libre(StringName(id), reglages, carte, null)
 			if case_batiment == SANS_CASE:
-				# Provisoire : sans case du bon biome autour de la ville, le bâtiment de départ
-				# prend la première case voisine libre (la ville de J1 doit pouvoir se nourrir).
+				# Sans case du bon biome autour de la ville, le bâtiment de départ prend la
+				# première case voisine libre, jamais sur l'eau ni sur un pic (fil [05], Proposé).
+				var exclus: Array = reglages.valeur("ville.types_de_case_exclus_du_repli", [])
 				for voisine in CarteMonde.voisines(ville.case_ville):
-					if not ville.case_occupee(voisine):
+					if carte.cases.has(voisine) and not ville.case_occupee(voisine) \
+							and not exclus.has(carte.cases[voisine]["type"]):
 						case_batiment = voisine
 						break
 		ville.batiments.append({"id": StringName(id), "case": case_batiment})

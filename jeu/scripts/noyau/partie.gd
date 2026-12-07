@@ -606,6 +606,65 @@ func _sur_crepuscule(jour: int, non_jouees: int) -> void:
 
 func _sur_nuit(jour: int) -> void:
 	bus.annoncer(&"nuit", {"jour": jour})
+	_test_de_rencontre_de_nuit(jour)
+
+
+## L'agressivité d'un monstre (%) : sa fiche, sinon celle de son type (Provisoire).
+func agressivite(fiche_monstre: StringName) -> int:
+	if not catalogue.a(fiche_monstre):
+		return 0
+	var fiche := catalogue.fiche(fiche_monstre)
+	var par_type: Dictionary = reglages.valeur("nuit.agressivite_par_type", {})
+	return int(fiche.valeur("agressivite", par_type.get(fiche.sous_categorie, 0)))
+
+
+## Le test de rencontre de nuit ([01] 1.4, cas 4) : un groupe errant agressif proche peut
+## venir ; s'il repère le camp caché, le combat se joue sans coûter d'action.
+func _test_de_rencontre_de_nuit(jour: int) -> void:
+	if lancement == null or ville == null or position == ville.case_ville or est_terminee() or heritier_a_creer():
+		return
+	if not groupe.any(func(p: Personnage) -> bool: return p.pv > 0):
+		return
+	var portee := int(reglages.valeur("nuit.distance_max", 2))
+	var proches: Array[Dictionary] = []
+	for g in population().groupes:
+		if g.has("site") or bool(g["repaire"]) or Population.effectif(g) == 0:
+			continue
+		if CarteMonde.distance(g["case"], position) <= portee:
+			proches.append(g)
+	proches.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var da := CarteMonde.distance(a["case"], position)
+		var db := CarteMonde.distance(b["case"], position)
+		return da < db or (da == db and int(a["id"]) < int(b["id"])))
+	var flux := Hasard.flux(hasard.seed_partie, "nuit", [jour])
+	var discretion := int(reglages.valeur("nuit.discretion_du_camp_base", 10))
+	var meilleur := -99
+	for p in groupe:
+		if p.pv > 0:
+			meilleur = maxi(meilleur, p.modificateur("dexterite"))
+	discretion += meilleur
+	for g in proches:
+		var ids: Array = g["membres"].keys()
+		ids.sort()
+		var fiche_id := Population.fiche_de(ids[0])
+		var chance := roundi(agressivite(fiche_id) * float(reglages.valeur("nuit.part_de_la_chance", 0.5)))
+		if chance <= 0 or not flux.reussite(chance):
+			continue
+		# Camp caché : la Perception du monstre contre la Discrétion du camp, avantage au camp.
+		var sagesse := 10
+		if catalogue.a(fiche_id):
+			sagesse = int((catalogue.fiche(fiche_id).valeur("caracteristiques", {}) as Dictionary).get("sagesse", 10))
+		var repere := flux.reussite(RegleReussite.chance(Personnage.modificateur_de(sagesse), discretion, -1))
+		bus.annoncer(&"rencontre_de_nuit", {"jour": jour, "groupe": g["id"], "repere": repere})
+		if not repere:
+			return
+		g["case"] = position
+		rencontre_en_attente = int(g["id"])
+		var combat := OrdreCombattre.contre_groupe(int(g["id"]))
+		if combat.verifier(self).is_empty():
+			combat.appliquer(self)
+		rencontre_en_attente = -1
+		return
 
 
 func _sur_aube(jour: int) -> void:

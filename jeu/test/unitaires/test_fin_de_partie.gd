@@ -112,20 +112,31 @@ func test_creation_libre_du_nouveau_heros() -> void:
 
 
 func test_le_niveau_vient_de_l_xp_du_mort_ou_de_la_regle_d_arrivee() -> void:
+	# Sans compagnon vivant : max(20 % de l'XP du mort, 0,5 × joueur normal du jour), sans rattrapage.
 	var partie := _partie()
 	partie.donner_xp(partie.heros_principal(), Progression.xp_pour_niveau(40))
 	var xp_du_mort := partie.heros_principal().xp
 	partie.faire_mourir(partie.heros_principal(), "Dragon")
-	var niveau_arrivee: int = Progression.niveau_pour_xp(partie.heritier_attendu["xp"])
-	assert_eq(partie.heritier_attendu["xp"], maxi(floori(0.2 * xp_du_mort), Progression.xp_pour_niveau(niveau_arrivee)),
-		"max(20 % de l'XP du mort, règle d'arrivée)")
-	assert_gte(partie.heritier_attendu["xp"], floori(0.2 * xp_du_mort), "jamais moins de 20 % de l'XP du mort")
-	assert_gte(niveau_arrivee, 30, "sans compagnon, la règle d'arrivée part du niveau du mort : √(40² − 670) ≈ 30")
+	assert_eq(partie.heritier_attendu["xp"], floori(0.2 * xp_du_mort), "le mort ne compte pas dans le niveau moyen : 20 % de son XP")
+	assert_lt(Progression.niveau_pour_xp(partie.heritier_attendu["xp"]), 30, "pas de rattrapage √(40² − 670) sans compagnon")
 	var debut := _partie()
 	debut.faire_mourir(debut.heros_principal(), "Loup")
-	assert_eq(debut.heritier_attendu["xp"], Progression.xp_pour_niveau(Progression.niveau_pour_xp(debut.heritier_attendu["xp"])),
-		"un mort sans XP : le niveau du marché, au début du niveau")
-	assert_gte(Progression.niveau_pour_xp(debut.heritier_attendu["xp"]), 2)
+	var normal := Auberge.niveau_du_joueur_normal(debut.horloge.jour + 10)
+	assert_eq(debut.heritier_attendu["xp"], Progression.xp_pour_niveau(maxi(1, floori(0.5 * normal))),
+		"un mort sans XP et sans compagnon : 0,5 × joueur normal, au début du niveau")
+
+
+func test_avec_compagnons_le_niveau_moyen_est_celui_des_vivants() -> void:
+	var partie := _partie()
+	partie.donner_xp(partie.heros_principal(), Progression.xp_pour_niveau(60))
+	var compagnon := _compagnon("Ysolde")
+	compagnon.xp = Progression.xp_pour_niveau(45)
+	compagnon.niveau = 45
+	partie.ajouter_compagnon(compagnon)
+	partie.faire_mourir(partie.heros_principal(), "Dragon")
+	var niveau: int = Progression.niveau_pour_xp(partie.heritier_attendu["xp"])
+	assert_gte(niveau, roundi(sqrt(45.0 * 45.0 - 670.0)), "rattrapage sur le niveau 45 du compagnon")
+	assert_lt(niveau, roundi(sqrt(60.0 * 60.0 - 670.0)), "pas sur le niveau 60 du mort")
 
 
 func test_l_heritier_a_ses_propres_series() -> void:

@@ -1,12 +1,13 @@
 {
   "_note": "Chiffres des règles encore Proposées ou Provisoires, gardés hors du code pour pouvoir les changer sans toucher aux scripts. Chaque valeur cite sa règle.",
   "succession": {
-    "_regle": "Règles du jeu, Personnages : R12 (Validé, une seule vie) et R13 (Proposé) : le nouveau héros arrive quand le joueur renonce ou au plus tard après les 10 jours de Rappel à la vie ; niveau = max(règle d'arrivée des compagnons, 20 % de l'XP du mort). Résurrection : 500 + 5 × N² po, niveau × 0,975 (Proposé).",
+    "_regle": "Règles du jeu, Personnages : R12 (Validé, une seule vie) et R13 (Proposé) : le nouveau héros arrive quand le joueur renonce ou au plus tard après les 10 jours de Rappel à la vie ; niveau = max(règle d'arrivée avec le niveau moyen des seuls compagnons vivants, 20 % de l'XP du mort) ; sans compagnon vivant, max(20 % de l'XP du mort, 0,5 × joueur normal du jour), sans rattrapage. Résurrection : 500 + 5 × N² po, niveau × 0,975 (Proposé).",
     "delai_rappel_a_la_vie_jours": 10,
     "resurrection_base_po": 500,
     "resurrection_par_niveau_carre_po": 5,
     "resurrection_facteur_niveau": 0.975,
-    "part_xp_heritage": 0.2
+    "part_xp_heritage": 0.2,
+    "part_joueur_normal_sans_compagnon": 0.5
   },
   "paquetage_j1": {
     "_regle": "Provisoire : équipement de départ de J1 en attendant l'inventaire de [03] (R11) et les armures de l'app. Chiffres de D&D : cotte de mailles 16 + bouclier 2 ; sans armure 10 + Dex.",

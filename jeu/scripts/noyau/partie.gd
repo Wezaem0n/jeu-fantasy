@@ -209,15 +209,21 @@ func _prevoir_heritier(mort: Personnage) -> void:
 	if villes.is_empty() or not heritier_attendu.is_empty():
 		return
 	var delai := int(reglages.valeur("succession.delai_rappel_a_la_vie_jours", 10))
-	# Niveau = le plus grand de la règle d'arrivée des compagnons et de 20 % de l'XP du mort.
-	var niveau_moyen := float(mort.niveau)
-	if not _compagnons_vivants().is_empty():
-		niveau_moyen = 0.0
-		for compagnon in _compagnons_vivants():
+	# Niveau ([03] R13, Proposé) = le plus grand de la règle d'arrivée et de 20 % de l'XP
+	# du mort. Le mort ne compte jamais dans le niveau moyen : seuls les compagnons vivants.
+	# Sans compagnon vivant, pas de rattrapage : 0,5 × le niveau du joueur normal du jour.
+	var vivants := _compagnons_vivants()
+	var niveau_arrivee := 1
+	if vivants.is_empty():
+		var part_normal := float(reglages.valeur("succession.part_joueur_normal_sans_compagnon", 0.5))
+		niveau_arrivee = clampi(floori(part_normal * Auberge.niveau_du_joueur_normal(horloge.jour + delai)), 1, Progression.NIVEAU_MAX)
+	else:
+		var niveau_moyen := 0.0
+		for compagnon in vivants:
 			niveau_moyen += compagnon.niveau
-		niveau_moyen /= _compagnons_vivants().size()
-	var flux := Hasard.flux(hasard.seed_partie, CreationHeros.DOMAINE, ["heritier", _numero_suivant, "niveau"])
-	var niveau_arrivee := Auberge.niveau_d_arrivee(flux, horloge.jour + delai, niveau_moyen, reglages)
+		niveau_moyen /= vivants.size()
+		var flux := Hasard.flux(hasard.seed_partie, CreationHeros.DOMAINE, ["heritier", _numero_suivant, "niveau"])
+		niveau_arrivee = Auberge.niveau_d_arrivee(flux, horloge.jour + delai, niveau_moyen, reglages)
 	var part := float(reglages.valeur("succession.part_xp_heritage", 0.2))
 	heritier_attendu = {
 		"numero": _numero_suivant,

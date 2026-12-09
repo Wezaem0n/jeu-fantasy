@@ -174,6 +174,12 @@
     "torche_vive": 4,
     "torche_faible": 4
   },
+  "cachette": {
+    "_regle": "Se cacher ([02] 2.3, D&D 2024 ; Provisoire, fil [06]) : action (action bonus avec Fuite agile), possible dans les hautes herbes ou les broussailles, ou hors de la vue de tous les ennemis (obscurité), jamais au contact d'un ennemi. Jet de Discrétion (Dextérité, plus la maîtrise pour les classes discrètes et les monstres d'embuscade ou à Fuite agile) contre DD 15 ; le total devient la difficulté pour le trouver. Caché : on ne le voit pas (désavantage pour l'attaquer, avantage pour lui). Il est trouvé par un ennemi au contact, ou qui le voit à la lumière avec une Perception passive (10 + Sagesse, −5 en lumière faible, hautes herbes ou broussailles) au moins égale à son jet ; hors des herbes et broussailles, il suffit d'être vu à la lumière. Attaquer, lancer un sort, agripper ou bousculer le révèle. L'IA va au bruit quand elle ne voit personne. Pas encore : l'action Chercher, l'IA des héros qui se cache, l'embuscade de l'araignée.",
+    "dd": 15,
+    "malus_vue_obscurcie": 5,
+    "classes_discretes": ["classes-roublard", "classes-rodeur"]
+  },
   "nuit": {
     "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Provisoire (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité lue dans le champ « Agressivité (%) » des fiches ([01], Proposé), la valeur par type ne sert que de repli ; le camp est toujours caché ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
     "distance_max": 2,

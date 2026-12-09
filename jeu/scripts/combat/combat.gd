@@ -117,9 +117,15 @@ func lumiere_vue(observateur: Combattant, case: Vector2i) -> int:
 	return niveau
 
 
-## L'observateur voit-il la créature ? Il faut qu'au moins une case qu'elle occupe ne soit
-## pas dans l'obscurité pour lui. Pas encore : se cacher (fil [06], étape suivante).
+## L'observateur voit-il la créature ? Pas si elle est cachée de lui ; sinon il faut qu'au
+## moins une case qu'elle occupe ne soit pas dans l'obscurité pour lui.
 func voit(observateur: Combattant, cible: Combattant) -> bool:
+	if cible.cache > 0 and observateur.camp != cible.camp:
+		return false
+	return _eclaire_pour(observateur, cible)
+
+
+func _eclaire_pour(observateur: Combattant, cible: Combattant) -> bool:
 	if observateur.a_etat(&"etats-aveugle"):
 		return false
 	if lumiere >= VIVE:
@@ -128,6 +134,81 @@ func voit(observateur: Combattant, cible: Combattant) -> bool:
 		if lumiere_vue(observateur, case) >= FAIBLE:
 			return true
 	return false
+
+
+## Se cacher ([02] 2.3, D&D 2024 ; Provisoire, fil [06]) : dans les hautes herbes ou les
+## broussailles, ou hors de la vue de tous les ennemis (obscurité), jamais au contact d'un
+## ennemi. Jet de Discrétion contre DD 15 ; le total devient la difficulté pour le trouver.
+func raison_cachette(c: Combattant) -> String:
+	if c.cache > 0:
+		return "Déjà caché."
+	if not ennemis_debout_au_contact(c).is_empty():
+		return "Impossible de se cacher au contact d'un ennemi."
+	if not en_cachette(c) and ennemis_de(c).any(func(e: Combattant) -> bool: return e.est_debout() and _eclaire_pour(e, c)):
+		return "Il faut des hautes herbes, des broussailles ou l'obscurité pour se cacher."
+	return ""
+
+
+## Toutes les cases de la créature sont des hautes herbes ou des broussailles.
+func en_cachette(c: Combattant) -> bool:
+	var g := grille as GrilleCarree
+	if g == null:
+		return false
+	for case in Combat.empreinte(c.case, c.taille):
+		if not [GrilleCarree.HAUTES_HERBES, GrilleCarree.BROUSSAILLES].has(g.decor.get(case, &"")):
+			return false
+	return true
+
+
+## Discrétion : Dextérité, plus la maîtrise pour les classes discrètes et les monstres
+## d'embuscade ou à Fuite agile (Provisoire : les fiches n'ont pas encore de compétences).
+func discretion(c: Combattant) -> int:
+	var maitrise_ := false
+	if c.est_personnage and c.personnage:
+		maitrise_ = (reglages.valeur("cachette.classes_discretes", []) as Array).has(String(c.personnage.classe))
+	else:
+		maitrise_ = c.profil == "embuscade" or c.capacite(&"capacites-fuite-agile") != null
+	return c.modificateur_de("dexterite") + (c.maitrise if maitrise_ else 0)
+
+
+## Perception passive de l'observateur envers la cible : 10 + Sagesse, −5 si la cible est
+## en vue légèrement obscurcie pour lui (lumière faible, hautes herbes, broussailles).
+func perception_passive(observateur: Combattant, cible: Combattant) -> int:
+	var valeur := 10 + observateur.modificateur_de("sagesse")
+	var faible := Combat.empreinte(cible.case, cible.taille).all(func(case: Vector2i) -> bool: return lumiere_vue(observateur, case) <= FAIBLE)
+	if faible or en_cachette(cible):
+		valeur -= int(reglages.valeur("cachette.malus_vue_obscurcie", 5))
+	return valeur
+
+
+func _se_cacher(c: Combattant) -> void:
+	var jet := flux.des(1, 20, discretion(c))
+	var dd := int(reglages.valeur("cachette.dd", 15))
+	if jet < dd:
+		_noter("%s ne parvient pas à se cacher (Discrétion %d contre %d)." % [c.nom, jet, dd])
+		return
+	c.cache = jet
+	_noter("%s se cache (Discrétion %d)." % [c.nom, jet])
+	_verifier_les_cachettes()
+
+
+## Une créature cachée est trouvée par un ennemi debout au contact, ou qui la voit à la
+## lumière et dont la Perception passive atteint son jet ; hors des herbes et des
+## broussailles, il suffit qu'un ennemi la voie à la lumière.
+func _verifier_les_cachettes() -> void:
+	for c in combattants:
+		if c.cache <= 0:
+			continue
+		if not c.est_debout():
+			c.cache = 0
+			continue
+		for e in ennemis_de(c):
+			if not e.est_debout():
+				continue
+			if au_contact(e, c) or (_eclaire_pour(e, c) and (not en_cachette(c) or perception_passive(e, c) >= c.cache)):
+				c.cache = 0
+				_noter("%s repère %s." % [e.nom, c.nom])
+				break
 
 
 ## Un camp voit-il la créature (l'un de ses membres debout la voit) ?
@@ -360,6 +441,7 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 	c.actions -= 1
 	c.mana -= cout
 	_noter("%s lance %s (%d mana, reste %d)." % [c.nom, fiche.nom, cout, c.mana])
+	c.cache = 0
 	var des: Dictionary = fiche.valeur("des", {})
 	var degats := flux.des(int(des.get("nombre", 0)), int(des.get("faces", 1)), int(des.get("bonus", 0))) \
 		if int(des.get("nombre", 0)) > 0 else 0
@@ -435,6 +517,7 @@ func manoeuvre(c: Combattant, id_capacite: StringName, cible: Combattant, option
 			"fin": "debut_tour", "proprietaire": c.id, "origine": String(id_capacite)})
 		_noter("%s aide contre %s." % [c.nom, cible.nom])
 		return ""
+	c.cache = 0
 	var dd := 8 + c.modificateur_de("force") + c.maitrise
 	var bonus := maxi(cible.bonus_sauvegarde("force"), cible.bonus_sauvegarde("dexterite"))
 	var chance := RegleReussite.chance(bonus, dd)
@@ -492,6 +575,7 @@ func _commencer_tour(c: Combattant) -> bool:
 	c.deplacement = c.vitesse()
 	_expirer(c, "debut_tour")
 	_verifier_les_prises()
+	_verifier_les_cachettes()
 	# Recharge 5-6 des pouvoirs qui en ont une (toile de l'araignée).
 	for cle: String in c.ressources.keys():
 		if c.ressources[cle] == 0 and _a_recharge_5_6(c, cle) and flux.de(6) >= 5:
@@ -748,6 +832,7 @@ func deplacer(c: Combattant, destination: Vector2i) -> String:
 		c.deplacement -= cout_pas
 	evenement.emit(&"deplacement", {"id": c.id, "case": c.case})
 	_verifier_les_prises()
+	_verifier_les_cachettes()
 	return ""
 
 
@@ -838,6 +923,8 @@ func attaquer(c: Combattant, cible: Combattant, index_attaque: int = 0) -> Strin
 func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) -> Dictionary:
 	var chance := chance_de_toucher(a, cible, attaque)
 	var touche := flux.reussite(chance)
+	# Attaquer révèle l'attaquant caché (après l'avantage de ce coup).
+	a.cache = 0
 	var resultat := {"touche": touche, "critique": false, "degats": 0, "chance": chance}
 	if not touche:
 		_noter("%s attaque %s (%s, %d %%) : raté." % [a.nom, cible.nom, attaque["nom"], chance])
@@ -936,6 +1023,9 @@ func utiliser_capacite(c: Combattant, id_capacite: StringName, en_action_bonus: 
 	var type_cout := "action_bonus" if en_action_bonus else str(fiche.valeur("type", "action"))
 	if en_action_bonus and not _action_bonus_permise(c, String(fiche.valeur("id", cle))):
 		return "Pas d'action bonus pour cela."
+	var cacher := fiche.identifiant == &"capacites-se-cacher"
+	if cacher and not raison_cachette(c).is_empty():
+		return raison_cachette(c)
 	if donne_une_action:
 		type_cout = "gratuit"
 	match type_cout:
@@ -950,6 +1040,9 @@ func utiliser_capacite(c: Combattant, id_capacite: StringName, en_action_bonus: 
 	if c.ressources.has(cle):
 		c.ressources[cle] = int(c.ressources[cle]) - 1
 	_noter("%s utilise %s." % [c.nom, fiche.nom])
+	if cacher:
+		_se_cacher(c)
+		return ""
 	for brique: Dictionary in effets:
 		if str(brique.get("quand", "toujours")) == "toujours":
 			_appliquer_brique(brique, c, c, {}, cle)
@@ -1262,6 +1355,7 @@ func _ia_monstre(c: Combattant) -> void:
 			_degager_la_ligne(c, cible, int(tir["portee"]))
 		if c.est_debout() and _peut_viser(c, cible, tir) and ennemis_debout_au_contact(c).is_empty():
 			attaquer(c, cible, c.attaques.find(tir))
+			_tenter_de_se_cacher(c)
 			return
 	var cible := _plus_proche(c, cibles)
 	if c.profil == "meute":
@@ -1312,11 +1406,16 @@ func _ia_personnage(c: Combattant) -> void:
 		attaquer(c, _plus_faible(c, encore), c.attaques.find(coup))
 
 
+## Fuite agile : après un tir, se cacher en action bonus si l'endroit s'y prête.
+func _tenter_de_se_cacher(c: Combattant) -> void:
+	if issue.is_empty() and c.est_debout() and c.actions_bonus > 0 and _action_bonus_permise(c, "se_cacher") \
+			and raison_cachette(c).is_empty():
+		utiliser_capacite(c, &"capacites-se-cacher", true)
+
+
 ## Le camp ne vise que ce que ses unités voient ([02] 2.3) ; s'il ne voit personne, il va
 ## vers les bruits (toutes les cibles restent connues : se cacher viendra ensuite).
 func _cibles_vues(c: Combattant, cibles: Array) -> Array:
-	if lumiere >= VIVE:
-		return cibles
 	var vues := cibles.filter(func(e: Combattant) -> bool: return camp_voit(c.camp, e))
 	return vues if not vues.is_empty() else cibles
 

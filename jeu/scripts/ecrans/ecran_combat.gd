@@ -186,6 +186,8 @@ func _rafraichir() -> void:
 	_titre.text = "Round %d" % combat.round + ["  ·  Obscurité", "  ·  Lumière faible", ""][combat.lumiere]
 	if c:
 		var mana_texte := ", %d mana" % c.mana if not c.sorts.is_empty() else ""
+		if c.cache > 0:
+			mana_texte += ", caché (%d)" % c.cache
 		_etat.text = "%s : %d/%d PV%s\nDéplacement : %d case(s)  ·  Action : %s  ·  Action bonus : %s" % [c.nom,
 			c.pv, c.pv_max, mana_texte, c.deplacement, "oui" if c.actions > 0 else "non", "oui" if c.actions_bonus > 0 else "non"]
 	else:

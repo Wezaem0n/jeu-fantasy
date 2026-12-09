@@ -80,7 +80,8 @@ func finir_avec_l_ia() -> void:
 
 ## Les actions courantes qu'on joue sans viser personne (fiches Capacité « commune »).
 ## Aider, Agripper et Bousculer, qui visent quelqu'un, viendront ensuite (Provisoire).
-const ACTIONS_COMMUNES: Array[StringName] = [&"capacites-esquiver", &"capacites-se-desengager", &"capacites-foncer"]
+const ACTIONS_COMMUNES: Array[StringName] = [&"capacites-esquiver", &"capacites-se-desengager", &"capacites-foncer",
+	&"capacites-se-cacher"]
 
 
 ## Les capacités que le héros actif peut utiliser maintenant (les siennes, puis les actions
@@ -100,6 +101,8 @@ func capacites_jouables() -> Array[Dictionary]:
 	for fiche in fiches:
 		var cle := String(fiche.identifiant)
 		if c.ressources.has(cle) and int(c.ressources[cle]) <= 0:
+			continue
+		if fiche.identifiant == &"capacites-se-cacher" and not combat.raison_cachette(c).is_empty():
 			continue
 		var effets: Array = fiche.valeur("effets", [])
 		var cout := str(fiche.valeur("type", "action"))

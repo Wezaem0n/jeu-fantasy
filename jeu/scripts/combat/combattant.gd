@@ -78,6 +78,8 @@ var carac_incantation: String = "intelligence"
 ## faible sur 4 de plus ; [02] 2.3 et D&D).
 var vision_nuit: int = 0
 var torche: bool = false
+## Caché (action Se cacher) : le total de son jet de Discrétion, 0 s'il ne l'est pas.
+var cache: int = 0
 
 
 ## Encore dans le combat : ni mort, ni sorti, ni rendu (peut être à terre à 0 PV).

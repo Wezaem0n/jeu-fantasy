@@ -108,6 +108,8 @@ func _draw() -> void:
 		# Un ennemi que personne ne voit : on l'entend, il reste un jeton estompé.
 		if c.camp != Combattant.JOUEUR and not combat.camp_voit(Combattant.JOUEUR, c):
 			couleur.a = 0.35
+		elif c.cache > 0:
+			couleur.a = 0.6
 		draw_circle(centre, rayon, couleur)
 		if c.torche:
 			draw_circle(rect.position + Vector2(rect.size.x * 0.85, rect.size.y * 0.15), maxf(2.0, t * 0.12), Color(1.0, 0.6, 0.1))

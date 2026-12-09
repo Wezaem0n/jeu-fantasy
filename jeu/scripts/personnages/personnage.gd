@@ -30,6 +30,8 @@ var jour_de_mort: int = 0
 ## attente). D&D : 1 PV au bout de 1d4 heures, que [01] convertit en « fin de
 ## l'action suivante » (Proposé).
 var reprise_dans: int = 0
+## Mana dépensé depuis le dernier repos long (la réserve vient du niveau et de la classe).
+var mana_depense: int = 0
 ## Clé fixe de ses tirages personnels (PV par rang), donnée à sa création : elle ne
 ## change pas quand il rejoint le groupe et reçoit un identifiant. Vide = l'identifiant.
 var cle_hasard: String = ""
@@ -69,6 +71,7 @@ func vers_dict() -> Dictionary:
 		"cause_de_mort": cause_de_mort,
 		"jour_de_mort": jour_de_mort,
 		"reprise_dans": reprise_dans,
+		"mana_depense": mana_depense,
 		"cle_hasard": cle_hasard,
 	}
 
@@ -91,5 +94,6 @@ static func depuis_dict(donnees: Dictionary) -> Personnage:
 	personnage.cause_de_mort = str(donnees.get("cause_de_mort", ""))
 	personnage.jour_de_mort = int(donnees.get("jour_de_mort", 0))
 	personnage.reprise_dans = int(donnees.get("reprise_dans", 0))
+	personnage.mana_depense = int(donnees.get("mana_depense", 0))
 	personnage.cle_hasard = str(donnees.get("cle_hasard", ""))
 	return personnage

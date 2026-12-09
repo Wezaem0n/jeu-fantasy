@@ -67,6 +67,13 @@ var en_fuite: bool = false ## moral brisé : cherche à sortir
 var rendu: bool = false
 var surpris: bool = false
 var cause_de_mort: String = ""
+## Sorts à mana (fiches Sort) : mana disponible au début du combat et maintenant, niveau
+## de sort maximum, caractéristique d'incantation.
+var sorts: Array[FicheData] = []
+var mana_depart: int = 0
+var mana: int = 0
+var sort_max: int = 0
+var carac_incantation: String = "intelligence"
 
 
 ## Encore dans le combat : ni mort, ni sorti, ni rendu (peut être à terre à 0 PV).
@@ -228,6 +235,14 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 			c.attaques.append({"nom": sort.nom, "bonus": c.modificateur_de(carac_sort) + c.maitrise,
 				"des": Vector3i(int(des_sort.get("nombre", 1)), int(des_sort.get("faces", 4)), int(des_sort.get("bonus", 0))),
 				"portee": int(sort.valeur("portee", 1)), "type": str(sort.valeur("degats_type", "force")), "qualite": ""})
+	c.carac_incantation = str((classe.valeur("incantation", {}) as Dictionary).get("carac", "intelligence")) if classe else "intelligence"
+	c.mana = Mana.disponible(p, catalogue, reglages)
+	c.mana_depart = c.mana
+	c.sort_max = Mana.sort_max(p, catalogue, reglages)
+	for id_sort: Variant in paquetage.get("sorts", []):
+		var fiche_sort := catalogue.fiche(StringName(str(id_sort)))
+		if fiche_sort:
+			c.sorts.append(fiche_sort)
 	# Capacités de classe du paquetage, gardées si le niveau D&D les donne déjà ;
 	# leurs utilisations viennent de la fiche (rendues par les repos, fil [01]).
 	for id_capacite: Variant in paquetage.get("capacites", []):

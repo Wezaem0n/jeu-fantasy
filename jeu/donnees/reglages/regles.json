@@ -27,6 +27,11 @@
       "ca_plus_dex": true,
       "sorts_d_attaque": [
         "sorts-trait-de-feu"
+      ],
+      "sorts": [
+        "sorts-projectile-magique",
+        "sorts-mains-brulantes",
+        "sorts-vague-tonnante"
       ]
     }
   },
@@ -189,5 +194,11 @@
     },
     "repli": {"Forêt tempérée": "Forêt dense", "Forêt ancienne": "Forêt dense", "Forêt ancienne et féerique": "Forêt dense", "Clairière féerique": "Clairière", "Cercle de champignons": "Clairière", "Plaines et prairies": "Prairie", "Collines": "Colline", "Montagnes": "Affleurement rocheux", "Pente rocheuse": "Affleurement rocheux", "Col": "Affleurement rocheux", "Pic infranchissable": "Affleurement rocheux", "Tertre funéraire": "Colline basse", "Ruines, cimetières, tertres": "Ruines"},
     "par_defaut": "Prairie"
+  },
+  "mana": {
+    "_regle": "Mana (Règles du jeu, Validé) : coût d'un sort selon son niveau, 0 = gratuit, 1 = 2, 2 = 3, 3 = 5 … 9 = 13 ; repos long = toute la réserve, moyen = la moitié, court = Occultiste seulement. Réserve par niveau ([03], Provisoire : mana_par_niveau.json) : points de sort D&D du niveau D&D égal au rang, 1/5 par niveau du rang arrondi en dessous ; sort maximum au niveau de rang. Lanceurs complets et demi-lanceurs selon le champ incantation.type de la classe. Provisoire (fil [06]) : la magie de pacte de l'Occultiste suit la table des lanceurs complets en attendant la sienne ; sorts du Magicien de J1 dans paquetage_j1.",
+    "cout_par_niveau": [0, 2, 3, 5, 6, 7, 9, 10, 11, 13],
+    "complete": {"mana": [4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 7, 9, 10, 12, 14, 14, 15, 15, 16, 17, 19, 21, 23, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 44, 46, 49, 51, 54, 57, 58, 59, 61, 62, 64, 65, 67, 69, 71, 73, 73, 73, 73, 73, 73, 75, 77, 79, 81, 83, 83, 83, 83, 83, 83, 85, 87, 89, 91, 94, 94, 94, 94, 94, 94, 96, 99, 101, 104, 107, 108, 109, 111, 112, 114, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133], "sort_max": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]},
+    "demi": {"mana": [0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 9, 10, 12, 14, 14, 14, 14, 14, 14, 14, 15, 15, 16, 17, 17, 17, 17, 17, 17, 19, 21, 23, 25, 27, 27, 27, 27, 27, 27, 28, 29, 30, 31, 32, 32, 32, 32, 32, 32, 33, 34, 35, 36, 38, 38, 38, 38, 38, 38, 39, 40, 41, 42, 44, 44, 44, 44, 44, 44, 46, 49, 51, 54, 57, 57, 57, 57, 57, 57, 58, 59, 61, 62, 64, 64, 64, 64, 64, 64], "sort_max": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]}
   }
 }

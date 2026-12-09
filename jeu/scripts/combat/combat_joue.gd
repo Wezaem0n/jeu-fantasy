@@ -115,6 +115,24 @@ func utiliser(id_capacite: String) -> String:
 	return decider({"type": "capacite", "id": id_capacite})
 
 
+## Les sorts à mana du héros actif : [{id, nom, cout, possible}].
+func sorts_jouables() -> Array[Dictionary]:
+	var c := heros_actif()
+	var liste: Array[Dictionary] = []
+	if c == null:
+		return liste
+	for fiche in c.sorts:
+		var niveau := int(fiche.valeur("niveau", 1))
+		var cout := Mana.cout(niveau, combat.reglages)
+		liste.append({"id": String(fiche.identifiant), "nom": fiche.nom, "cout": cout,
+			"possible": c.actions > 0 and c.mana >= cout and niveau <= c.sort_max})
+	return liste
+
+
+func lancer_sort(id_sort: String, case_visee: Vector2i) -> String:
+	return decider({"type": "sort", "id": id_sort, "case": [case_visee.x, case_visee.y]})
+
+
 ## Les manœuvres visées du héros actif (Aider, Agripper, Bousculer) : [{id, nom, option}].
 func manoeuvres_jouables() -> Array[Dictionary]:
 	var c := heros_actif()

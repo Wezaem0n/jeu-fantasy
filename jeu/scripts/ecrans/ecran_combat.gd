@@ -16,6 +16,8 @@ var joue: CombatJoue
 var attaque_choisie: int = -1
 ## Une manœuvre visée choisie ({id, option}) : le prochain clic sur un ennemi la joue.
 var manoeuvre_choisie: Dictionary = {}
+## Le sort choisi (id) : le prochain clic sur une case le lance.
+var sort_choisi: String = ""
 
 var plan: PlanDeCombat
 var _titre: Label
@@ -130,7 +132,12 @@ func _cliquer(case_plan: Vector2i) -> void:
 	if c == null:
 		return
 	var occupant := joue.combat.occupant(case_plan)
-	if occupant and occupant.camp != c.camp and not manoeuvre_choisie.is_empty():
+	if not sort_choisi.is_empty():
+		var id_sort := sort_choisi
+		sort_choisi = ""
+		plan.zone_apercu = []
+		_jouer(joue.lancer_sort(id_sort, case_plan))
+	elif occupant and occupant.camp != c.camp and not manoeuvre_choisie.is_empty():
 		var choix := manoeuvre_choisie
 		manoeuvre_choisie = {}
 		_jouer(joue.utiliser_contre(choix["id"], occupant, choix["option"]))
@@ -142,6 +149,14 @@ func _cliquer(case_plan: Vector2i) -> void:
 
 func _survoler(case_plan: Vector2i) -> void:
 	var c := joue.heros_actif()
+	plan.zone_apercu = []
+	if c and not sort_choisi.is_empty() and joue.combat.grille.contient(case_plan):
+		var fiche := joue.combat.sort_de(c, StringName(sort_choisi))
+		if fiche:
+			plan.zone_apercu = joue.combat.cases_du_sort(c, fiche, case_plan)
+			var raison := joue.combat.raison_sort(c, StringName(sort_choisi), case_plan)
+			_survol.text = fiche.nom + (" : " + raison if not raison.is_empty() else "")
+			return
 	var occupant := joue.combat.occupant(case_plan) if joue.combat.grille.contient(case_plan) else null
 	if occupant == null:
 		_survol.text = ""
@@ -170,8 +185,9 @@ func _rafraichir() -> void:
 	plan.queue_redraw()
 	_titre.text = "Round %d" % combat.round
 	if c:
-		_etat.text = "%s : %d/%d PV\nDéplacement : %d case(s)  ·  Action : %s  ·  Action bonus : %s" % [c.nom,
-			c.pv, c.pv_max, c.deplacement, "oui" if c.actions > 0 else "non", "oui" if c.actions_bonus > 0 else "non"]
+		var mana_texte := ", %d mana" % c.mana if not c.sorts.is_empty() else ""
+		_etat.text = "%s : %d/%d PV%s\nDéplacement : %d case(s)  ·  Action : %s  ·  Action bonus : %s" % [c.nom,
+			c.pv, c.pv_max, mana_texte, c.deplacement, "oui" if c.actions > 0 else "non", "oui" if c.actions_bonus > 0 else "non"]
 	else:
 		_etat.text = ""
 	for enfant in _attaques.get_children():
@@ -195,6 +211,18 @@ func _rafraichir() -> void:
 		b.text = "%s (%s)" % [cap["nom"], cout.get(cap["cout"], cap["cout"])]
 		var id_cap: String = cap["id"]
 		b.pressed.connect(func() -> void: _jouer(joue.utiliser(id_cap)))
+		_capacites.add_child(b)
+	for s in joue.sorts_jouables():
+		var b := Button.new()
+		b.toggle_mode = true
+		b.text = "%s (%d mana) : viser" % [s["nom"], s["cout"]]
+		b.disabled = not s["possible"]
+		b.button_pressed = sort_choisi == s["id"]
+		var id_sort: String = s["id"]
+		b.pressed.connect(func() -> void:
+			sort_choisi = "" if sort_choisi == id_sort else id_sort
+			manoeuvre_choisie = {}
+			_rafraichir())
 		_capacites.add_child(b)
 	for m in joue.manoeuvres_jouables():
 		var b := Button.new()

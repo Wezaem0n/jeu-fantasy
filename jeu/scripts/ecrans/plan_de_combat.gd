@@ -23,6 +23,8 @@ var combat: Combat
 ## Les cases où le héros actif peut aller ({case: …}, Combat.cases_accessibles).
 var accessibles: Dictionary = {}
 var survolee: Vector2i = Vector2i(-1, -1)
+## Les cases que toucherait le sort choisi, lancé vers la case survolée.
+var zone_apercu: Array[Vector2i] = []
 
 
 func taille_de_case() -> float:
@@ -67,6 +69,8 @@ func _draw() -> void:
 			draw_rect(Rect2(Vector2(case_decor) * t, Vector2(t, t)), COULEURS_DECOR.get(g.decor[case_decor], Color.GRAY))
 	for case_ok: Vector2i in accessibles:
 		draw_rect(Rect2(Vector2(case_ok) * t, Vector2(t, t)), ACCESSIBLE)
+	for case_zone in zone_apercu:
+		draw_rect(Rect2(Vector2(case_zone) * t, Vector2(t, t)), Color(1.0, 0.45, 0.1, 0.35))
 	for x in largeur + 1:
 		draw_line(Vector2(x * t, 0), Vector2(x * t, hauteur * t), TRAIT)
 	for y in hauteur + 1:

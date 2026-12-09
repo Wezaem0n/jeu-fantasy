@@ -193,6 +193,7 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 	for c in heros:
 		var p := c.personnage
 		p.pv = maxi(0, c.pv)
+		p.mana_depense += maxi(0, c.mana_depart - c.mana)
 		if not c.mort:
 			survivants.append(p)
 			# 2 fins d'action : celle du combat, puis la suivante.

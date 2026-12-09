@@ -185,6 +185,11 @@ func appliquer_decision(decision: Dictionary) -> String:
 				raison = manoeuvre(c, StringName(str(decision.get("id", ""))), visee, str(decision.get("option", "pousser")))
 			else:
 				raison = utiliser_capacite(c, StringName(str(decision.get("id", ""))), bool(decision.get("bonus", false)))
+		"sort":
+			var case_sort: Array = decision.get("case", [])
+			if case_sort.size() != 2:
+				return "Case invalide."
+			raison = lancer_sort(c, StringName(str(decision.get("id", ""))), Vector2i(int(case_sort[0]), int(case_sort[1])))
 		"finir":
 			finir_tour()
 		"ia":
@@ -218,6 +223,118 @@ func _tour_suivant() -> void:
 
 
 ## Prépare le tour de c. Faux si c ne peut pas jouer ce tour (à terre, surpris…).
+# --- Sorts à mana (recette par défaut des fiches Sort) ------------------------------------
+
+func sort_de(c: Combattant, id_sort: StringName) -> FicheData:
+	for fiche in c.sorts:
+		if fiche.identifiant == id_sort:
+			return fiche
+	return null
+
+
+## Les cases touchées par ce sort lancé vers « case_visee » : cône, cube et ligne partent
+## du lanceur vers la case ; sphère et cylindre se centrent sur la case ; sans zone, la case.
+func cases_du_sort(c: Combattant, fiche: FicheData, case_visee: Vector2i) -> Array[Vector2i]:
+	var forme := str(fiche.valeur("forme_zone", ""))
+	var taille := int(fiche.valeur("zone", 0))
+	if forme.is_empty() or taille <= 0:
+		return [case_visee] as Array[Vector2i]
+	var ecart := case_visee - c.case
+	match forme:
+		"cone", "ligne", "mur":
+			return grille.cases_de_zone(forme, c.case, taille, ecart)
+		"cube":
+			if int(fiche.valeur("portee", 0)) <= 0:
+				return grille.cases_de_zone(forme, c.case, taille, Vector2i(signi(ecart.x), signi(ecart.y)))
+			return grille.cases_de_zone(forme, case_visee, taille, Vector2i.ZERO)
+	return grille.cases_de_zone(forme, case_visee, taille, Vector2i.ZERO)
+
+
+## "" si c peut lancer ce sort vers cette case maintenant, sinon la raison.
+func raison_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> String:
+	if c != acteur():
+		return "Ce n'est pas son tour."
+	var fiche := sort_de(c, id_sort)
+	if fiche == null:
+		return "Sort inconnu."
+	if c.actions <= 0:
+		return "Plus d'action ce tour."
+	var niveau := int(fiche.valeur("niveau", 1))
+	if niveau > c.sort_max:
+		return "Sort de niveau %d : pas encore à sa portée." % niveau
+	if c.mana < Mana.cout(niveau, reglages):
+		return "Pas assez de mana (%d sur %d)." % [c.mana, Mana.cout(niveau, reglages)]
+	if not grille.contient(case_visee):
+		return "Case hors du plan."
+	var portee := int(fiche.valeur("portee", 0))
+	var forme := str(fiche.valeur("forme_zone", ""))
+	var depuis_soi := forme in ["cone", "ligne", "mur"] or (forme == "cube" and portee <= 0)
+	if depuis_soi:
+		if case_visee == c.case:
+			return "Choisis une direction."
+		return ""
+	if grille.distance(c.case, case_visee) > portee:
+		return "Hors de portée (%d cases)." % portee
+	if not grille.ligne_de_vue(c.case, case_visee):
+		return "Hors de vue."
+	if forme.is_empty() or int(fiche.valeur("zone", 0)) <= 0:
+		var cible := occupant(case_visee)
+		if cible == null or cible == c:
+			return "Il faut viser une créature."
+	return ""
+
+
+## Lance un sort ([02], recette par défaut) : « automatique » touche sans jet (Projectile
+## magique : toutes les fléchettes sur la cible, Provisoire) ; « sauvegarde » : chaque créature
+## de la zone sauvegarde contre DD 8 + maîtrise + caractéristique d'incantation, moitié des
+## dégâts si réussi quand la fiche le dit, état infligé si raté. Les dégâts sont tirés une
+## fois pour toute la zone (D&D). Coûte l'action et le mana du niveau du sort.
+func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> String:
+	var raison := raison_sort(c, id_sort, case_visee)
+	if not raison.is_empty():
+		return raison
+	var fiche := sort_de(c, id_sort)
+	var cout := Mana.cout(int(fiche.valeur("niveau", 1)), reglages)
+	c.actions -= 1
+	c.mana -= cout
+	_noter("%s lance %s (%d mana, reste %d)." % [c.nom, fiche.nom, cout, c.mana])
+	var des: Dictionary = fiche.valeur("des", {})
+	var degats := flux.des(int(des.get("nombre", 0)), int(des.get("faces", 1)), int(des.get("bonus", 0))) \
+		if int(des.get("nombre", 0)) > 0 else 0
+	var type_degats := str(fiche.valeur("degats_type", "force"))
+	var cases := cases_du_sort(c, fiche, case_visee)
+	var touches: Array[Combattant] = []
+	for autre in combattants:
+		if not autre.est_present() or (autre == c and str(fiche.valeur("forme_zone", "")) != "sphere"):
+			continue
+		for case_prise in empreinte(autre.case, autre.taille):
+			if cases.has(case_prise):
+				touches.append(autre)
+				break
+	match str(fiche.valeur("resolution", "")):
+		"automatique":
+			for cible in touches:
+				infliger_degats(cible, degats, type_degats, false, c)
+		"sauvegarde":
+			var dd := 8 + c.maitrise + c.modificateur_de(c.carac_incantation)
+			var stat := str(fiche.valeur("sauvegarde_stat", "dexterite"))
+			for cible in touches:
+				var chance := RegleReussite.chance(cible.bonus_sauvegarde(stat), dd)
+				var reussie := flux.reussite(chance)
+				_noter("%s : sauvegarde de %s DD %d (%d %%) %s." % [cible.nom, stat, dd, chance, "réussie" if reussie else "ratée"])
+				var montant := degats / 2 if reussie and bool(fiche.valeur("moitie_si_reussite", false)) else (0 if reussie else degats)
+				if montant > 0:
+					infliger_degats(cible, montant, type_degats, false, c)
+				var etat := str(fiche.valeur("etat_inflige", ""))
+				if not reussie and not etat.is_empty() and cible.est_present():
+					cible.etats[StringName(etat)] = {"source": c.id, "round": round, "origine": String(id_sort)}
+		_:
+			_noter("%s : effet pas encore joué (Provisoire)." % fiche.nom)
+	evenement.emit(&"sort", {"id": c.id, "sort": String(id_sort), "cases": cases.size(), "touches": touches.size()})
+	_verifier_fin()
+	return ""
+
+
 # --- Actions communes visées : Aider, Agripper, Bousculer (D&D 2024) ------------------
 
 const MANOEUVRES: Array[StringName] = [&"capacites-aider", &"capacites-agripper", &"capacites-bousculer"]

@@ -1,8 +1,8 @@
 class_name OrdreSeReposer
 extends Ordre
 ## Se reposer sur place : repos court = 1 action, moyen = 2, long = 4 (règle Validée).
-## Les effets du repos sur les héros (PV, mana, charges) viendront avec les fiches
-## de personnage ([03]) : ici, l'ordre consomme le temps et l'annonce sur le bus.
+## Mana (Validé) : repos long = tout, moyen = la moitié, court = magie de pacte seulement.
+## Les autres effets du repos (PV, charges) viendront avec les fiches de personnage ([03]).
 
 const DUREES: Dictionary = {&"court": 1, &"moyen": 2, &"long": 4}
 
@@ -38,5 +38,7 @@ func verifier(partie: Partie) -> String:
 
 
 func appliquer(partie: Partie) -> void:
+	for p in partie.groupe:
+		Mana.recuperer(p, duree, partie.catalogue, partie.reglages)
 	partie.bus.annoncer(&"repos", {"duree": String(duree), "jour": partie.horloge.jour})
 	partie.horloge.terminer_actions(actions())

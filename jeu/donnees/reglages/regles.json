@@ -27,6 +27,11 @@
       "ca_plus_dex": true,
       "sorts_d_attaque": [
         "sorts-trait-de-feu"
+      ],
+      "sorts": [
+        "sorts-projectile-magique",
+        "sorts-mains-brulantes",
+        "sorts-vague-tonnante"
       ]
     }
   },
@@ -161,11 +166,61 @@
       {"id": "pnj-pretre", "role": "gardien du sanctuaire", "faction": "eglise_de_la_lumiere", "attitude": "amical", "motif": "Ils ont profané la tombe d'un pèlerin."}
     ]
   },
+  "lumiere": {
+    "_regle": "Lumière en combat ([02] 2.3 et decor_j1.json, D&D ; Provisoire, fil [06]) : le jour, vive, mais faible sous le couvert dense (toute la Forêt dense, lisière de la Clairière) ; la nuit, faible à découvert (lune ; ténèbres si nuit sans lune) et ténèbres sous le couvert (Forêt dense, lisière de la Clairière, abords des arbres du Bosquet et du Ruisseau, fond du Vallon), avec le feu du camp (vive 4 cases, faible 4 de plus) au milieu des héros ; obscurité dans un site (donjon). Torche : vive sur 4 cases, faible sur 4 de plus ; quand le plan a des ténèbres, chaque héros ou humanoïde sans vision dans le noir en porte une (la main prise n'est pas encore comptée ; pas de torche pour les bêtes et les autres créatures). Vision dans le noir, à sa portée : obscurité vue comme lumière faible, faible comme vive. On ne voit pas une créature dans l'obscurité : désavantage pour l'attaquer, avantage pour elle. Chaque camp vise d'abord ce que ses unités voient, sinon il va au bruit. Pas encore : torches murales du donjon, sorts de lumière et de ténèbres.",
+    "jour": {"ouvert": "vive", "leger": "vive", "dense": "faible"},
+    "nuit": {"ouvert": "faible", "leger": "obscurite", "dense": "obscurite"},
+    "donjon": {"ouvert": "obscurite", "leger": "obscurite", "dense": "obscurite"},
+    "nuit_sans_lune": false,
+    "feu_de_camp": true,
+    "feu_vive": 4,
+    "feu_faible": 4,
+    "couvert": {"Forêt dense": "dense_partout", "Clairière": "dense_lisiere", "Bosquet": "leger_arbres", "Ruisseau": "leger_arbres", "Vallon": "leger_fond"},
+    "lisiere": 3,
+    "fond_du_vallon": [11, 18],
+    "torche_vive": 4,
+    "torche_faible": 4
+  },
+  "cachette": {
+    "_regle": "Se cacher ([02] 2.3, D&D 2024 ; Provisoire, fil [06]) : action (action bonus avec Fuite agile), possible dans les hautes herbes ou les broussailles, ou hors de la vue de tous les ennemis (obscurité), jamais au contact d'un ennemi. Jet de Discrétion (Dextérité, plus la maîtrise pour les classes discrètes et les monstres d'embuscade ou à Fuite agile) contre DD 15 ; le total devient la difficulté pour le trouver. Caché : on ne le voit pas (désavantage pour l'attaquer, avantage pour lui). Il est trouvé par un ennemi au contact, ou qui le voit à la lumière avec une Perception passive (10 + Sagesse, −5 en lumière faible, hautes herbes ou broussailles) au moins égale à son jet ; hors des herbes et broussailles, il suffit d'être vu à la lumière. Attaquer, lancer un sort, agripper ou bousculer le révèle. L'IA va au bruit quand elle ne voit personne. Pas encore : l'action Chercher, l'IA des héros qui se cache, l'embuscade de l'araignée.",
+    "dd": 15,
+    "malus_vue_obscurcie": 5,
+    "classes_discretes": ["classes-roublard", "classes-rodeur"]
+  },
   "nuit": {
     "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Provisoire (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité lue dans le champ « Agressivité (%) » des fiches ([01], Proposé), la valeur par type ne sert que de repli ; le camp est toujours caché ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
     "distance_max": 2,
     "part_de_la_chance": 0.5,
     "discretion_du_camp_base": 10,
     "agressivite_par_type": {"Bêtes": 50, "Humanoïdes": 25, "Monstruosités": 50, "Morts-vivants": 50, "Géants": 25, "Dragons": 25, "Fées": 0, "Plantes": 0, "Créatures artificielles": 0, "Célestes": 0, "Fiélons": 50, "Élémentaires": 25}
+  },
+  "plan": {
+    "_regle": "Plan de combat d'une case de carte ([02], decor_j1.json ; Proposé, densités Provisoires) : 30 × 30 cases, chaque élément couvre la part donnée du plan, en amas ; même case, même plan (tiré de la seed et de la case). Les zones de déploiement restent libres d'obstacles infranchissables et un chemin libre relie les deux camps. Provisoire (fil [06]) : Ruines et Cimetière, et le repli des types de case que [02] n'a pas encore décrits ; pas encore de relief (pentes), de lumière ni d'eau profonde nageable (elle compte comme terrain difficile).",
+    "taille": 30,
+    "amas_min": 2,
+    "amas_max": 9,
+    "elements": {"arbre": "arbre", "rocher_haut": "rocher", "colonne": "rocher", "rocher_bas": "muret", "caisse_meuble": "muret", "broussailles": "broussailles", "hautes_herbes": "hautes_herbes", "eboulis": "difficile", "gravats": "difficile", "eau_peu_profonde": "eau", "eau_profonde": "eau_profonde"},
+    "types_de_case": {
+      "Prairie": {"hautes_herbes": 20, "broussailles": 3, "rocher_bas": 2, "arbre": 1},
+      "Bosquet": {"arbre": 12, "broussailles": 15, "hautes_herbes": 10},
+      "Colline basse": {"hautes_herbes": 15, "rocher_bas": 4, "rocher_haut": 1},
+      "Forêt dense": {"arbre": 25, "broussailles": 25, "rocher_bas": 3},
+      "Clairière": {"arbre": 6, "broussailles": 8, "hautes_herbes": 20},
+      "Ruisseau": {"eau_peu_profonde": 8, "eau_profonde": 2, "arbre": 10, "broussailles": 10, "rocher_bas": 4},
+      "Colline": {"hautes_herbes": 10, "rocher_bas": 6, "rocher_haut": 3, "eboulis": 4},
+      "Vallon": {"hautes_herbes": 20, "broussailles": 6, "eau_peu_profonde": 3},
+      "Affleurement rocheux": {"rocher_haut": 10, "rocher_bas": 10, "eboulis": 10},
+      "Ruines": {"rocher_haut": 6, "gravats": 10, "rocher_bas": 5, "hautes_herbes": 10},
+      "Cimetière": {"rocher_bas": 8, "hautes_herbes": 12, "arbre": 2, "broussailles": 4}
+    },
+    "salle_de_donjon": {"_regle": "Salle de donjon ([02] decor_j1.json ; Provisoire, fil [06]) : pièce de 8 à 14 cases de côté murée au milieu du plan, héros entrant par le haut, monstres au fond ; colonnes 3 %, caisses 5 %, gravats 5 % ; ténèbres, 1 salle habitée sur 2 éclairée par deux torches murales (vive 4, faible 4). Pas encore : estrade, fosses, portes et couloirs.", "cote_min": 8, "cote_max": 14, "elements": {"colonne": 3, "caisse_meuble": 5, "gravats": 5}, "salles_eclairees_pct": 50},
+    "repli": {"Forêt tempérée": "Forêt dense", "Forêt ancienne": "Forêt dense", "Forêt ancienne et féerique": "Forêt dense", "Clairière féerique": "Clairière", "Cercle de champignons": "Clairière", "Plaines et prairies": "Prairie", "Collines": "Colline", "Montagnes": "Affleurement rocheux", "Pente rocheuse": "Affleurement rocheux", "Col": "Affleurement rocheux", "Pic infranchissable": "Affleurement rocheux", "Tertre funéraire": "Colline basse", "Ruines, cimetières, tertres": "Ruines"},
+    "par_defaut": "Prairie"
+  },
+  "mana": {
+    "_regle": "Mana (Règles du jeu, Validé) : coût d'un sort selon son niveau, 0 = gratuit, 1 = 2, 2 = 3, 3 = 5 … 9 = 13 ; repos long = toute la réserve, moyen = la moitié, court = Occultiste seulement. Réserve par niveau ([03], Provisoire : mana_par_niveau.json) : points de sort D&D du niveau D&D égal au rang, 1/5 par niveau du rang arrondi en dessous ; sort maximum au niveau de rang. Lanceurs complets et demi-lanceurs selon le champ incantation.type de la classe. Provisoire (fil [06]) : la magie de pacte de l'Occultiste suit la table des lanceurs complets en attendant la sienne ; sorts du Magicien de J1 dans paquetage_j1.",
+    "cout_par_niveau": [0, 2, 3, 5, 6, 7, 9, 10, 11, 13],
+    "complete": {"mana": [4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 7, 9, 10, 12, 14, 14, 15, 15, 16, 17, 19, 21, 23, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 44, 46, 49, 51, 54, 57, 58, 59, 61, 62, 64, 65, 67, 69, 71, 73, 73, 73, 73, 73, 73, 75, 77, 79, 81, 83, 83, 83, 83, 83, 83, 85, 87, 89, 91, 94, 94, 94, 94, 94, 94, 96, 99, 101, 104, 107, 108, 109, 111, 112, 114, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133], "sort_max": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]},
+    "demi": {"mana": [0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 9, 10, 12, 14, 14, 14, 14, 14, 14, 14, 15, 15, 16, 17, 17, 17, 17, 17, 17, 19, 21, 23, 25, 27, 27, 27, 27, 27, 27, 28, 29, 30, 31, 32, 32, 32, 32, 32, 32, 33, 34, 35, 36, 38, 38, 38, 38, 38, 38, 39, 40, 41, 42, 44, 44, 44, 44, 44, 44, 46, 49, 51, 54, 57, 57, 57, 57, 57, 57, 58, 59, 61, 62, 64, 64, 64, 64, 64, 64], "sort_max": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]}
   }
 }

@@ -138,6 +138,8 @@ static func decision_normalisee(d: Dictionary) -> Dictionary:
 		propre["id"] = str(d["id"])
 	if d.has("bonus"):
 		propre["bonus"] = bool(d["bonus"])
+	if d.has("option"):
+		propre["option"] = str(d["option"])
 	return propre
 
 
@@ -145,8 +147,12 @@ static func decision_normalisee(d: Dictionary) -> Dictionary:
 ## rencontre). L'écran de combat le prépare pour le jouer au clic ; l'ordre, pour le rejouer.
 func preparer_combat(partie: Partie) -> Combat:
 	var numero := partie.rencontres_jouees + 1
-	return Combat.preparer(partie.fabrique_de_plan.call(partie, numero), partie.groupe, composition(partie),
-		Hasard.flux(partie.hasard.seed_partie, "combat", [numero]), partie.catalogue, partie.reglages, ECART_DE_DEPART)
+	partie.groupe_en_combat = groupe
+	var plan: GrillePlan = partie.fabrique_de_plan.call(partie, numero)
+	partie.groupe_en_combat = -1
+	return Combat.preparer(plan, partie.groupe, composition(partie),
+		Hasard.flux(partie.hasard.seed_partie, "combat", [numero]), partie.catalogue, partie.reglages, ECART_DE_DEPART,
+		partie.eclairage_du_combat(groupe))
 
 
 ## Joue le combat : les décisions du joueur s'il est joué, l'IA pour tout le reste.
@@ -191,6 +197,7 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 	for c in heros:
 		var p := c.personnage
 		p.pv = maxi(0, c.pv)
+		p.mana_depense += maxi(0, c.mana_depart - c.mana)
 		if not c.mort:
 			survivants.append(p)
 			# 2 fins d'action : celle du combat, puis la suivante.

@@ -73,6 +73,10 @@ var renommee: Dictionary = {}
 ## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
 ## du biome et les salles de donjon ([02] 2.9) prendront la place.
 var fabrique_de_plan: Callable = Partie.plan_par_defaut
+## Vrai pendant le combat du test de rencontre de nuit (lumière faible), pas sauvegardé.
+var combat_de_nuit: bool = false
+## Le groupe de monstres du combat qu'on prépare (salle de donjon), pas sauvegardé.
+var groupe_en_combat: int = -1
 
 const MAX_COMPAGNONS: int = 3
 const VILLE_DE_DEPART: StringName = &"ville-depart"
@@ -85,9 +89,17 @@ func _init(seed_partie: int = 0, catalogue_du_jeu: Catalogue = null) -> void:
 	_relier_horloge()
 
 
-## Plan de pleine nature de 30 × 30 cases sans décor (Provisoire, [02] 2.2).
-static func plan_par_defaut(_partie: Partie, _numero: int) -> GrillePlan:
-	return GrilleCarree.new(30, 30)
+## Le plan du combat : celui de la case où se trouve le groupe ([02], décor selon le type
+## de case ; même case, même plan). Une partie d'essai sans lancement se bat sur un plan vide.
+static func plan_par_defaut(partie: Partie, _numero: int) -> GrillePlan:
+	if partie.lancement == null or not partie.monde().contient(partie.position):
+		return GrilleCarree.new(30, 30)
+	var id := partie.groupe_en_combat
+	if id >= 0 and id < partie.population().groupes.size() and partie.population().groupes[id].has("site"):
+		var site: Dictionary = partie.population().groupes[id]
+		return GenerateurPlan.salle_de_donjon(partie.hasard.seed_partie, site["case"], int(site.get("salle", 0)), partie.reglages)
+	return GenerateurPlan.pour_case(partie.hasard.seed_partie, partie.position,
+		str(partie.monde().cases[partie.position]["type"]), partie.reglages, OrdreCombattre.ECART_DE_DEPART)
 
 
 ## La carte du monde de la partie (6.8) : biomes, anneaux et zones de population.
@@ -125,6 +137,27 @@ func peut_gouverner() -> String:
 ## D2 (Validé) : dès qu'un héros est présent, le combat se joue sur le plan (écran de
 ## combat, CombatJoue) ; sinon il est calculé. L'écran rend un OrdreCombattre « joué ».
 ## Provisoire : le combat de nuit reste calculé tant que la carte ne s'arrête pas la nuit.
+## Lumière d'un combat ([02] 2.3 et decor_j1.json ; Provisoire, fil [06]), section
+## « lumiere » des réglages : obscurité dans un site (donjon) ; la nuit, lumière faible à
+## découvert (ténèbres si nuit sans lune) et ténèbres sous le couvert, avec le feu du camp ;
+## le jour, vive, sauf sous le couvert dense (faible).
+## {moment, ouvert, leger, dense, feu}.
+func eclairage_du_combat(id_groupe: int) -> Dictionary:
+	var niveaux := {"obscurite": Combat.OBSCURITE, "faible": Combat.FAIBLE, "vive": Combat.VIVE}
+	var moment := "jour"
+	if id_groupe >= 0 and id_groupe < population().groupes.size() and population().groupes[id_groupe].has("site"):
+		moment = "donjon"
+	elif combat_de_nuit:
+		moment = "nuit"
+	var regle: Dictionary = reglages.valeur("lumiere.%s" % moment, {})
+	var eclairage := {"moment": moment, "feu": moment == "nuit" and bool(reglages.valeur("lumiere.feu_de_camp", true))}
+	for zone in ["ouvert", "leger", "dense"]:
+		eclairage[zone] = int(niveaux.get(str(regle.get(zone, "vive")), Combat.VIVE))
+	if moment == "nuit" and bool(reglages.valeur("lumiere.nuit_sans_lune", false)):
+		eclairage["ouvert"] = Combat.OBSCURITE
+	return eclairage
+
+
 func combat_sur_le_plan(ordre: OrdreCombattre) -> bool:
 	return not ordre.joue and ordre.verifier(self).is_empty() \
 		and groupe.any(func(p: Personnage) -> bool: return p.pv > 0)
@@ -672,8 +705,10 @@ func _test_de_rencontre_de_nuit(jour: int) -> void:
 		g["case"] = position
 		rencontre_en_attente = int(g["id"])
 		var combat := OrdreCombattre.contre_groupe(int(g["id"]))
+		combat_de_nuit = true
 		if combat.verifier(self).is_empty():
 			combat.appliquer(self)
+		combat_de_nuit = false
 		rencontre_en_attente = -1
 		return
 

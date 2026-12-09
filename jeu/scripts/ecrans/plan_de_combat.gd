@@ -8,7 +8,9 @@ signal case_survolee(case_plan: Vector2i)
 
 const COULEURS_DECOR := {
 	&"mur": Color(0.22, 0.2, 0.2), &"rocher": Color(0.38, 0.35, 0.32), &"muret": Color(0.55, 0.45, 0.32),
-	&"broussailles": Color(0.3, 0.45, 0.25), &"difficile": Color(0.35, 0.42, 0.5),
+	&"broussailles": Color(0.3, 0.45, 0.25), &"difficile": Color(0.5, 0.47, 0.42),
+	&"arbre": Color(0.16, 0.32, 0.16), &"hautes_herbes": Color(0.62, 0.68, 0.42),
+	&"eau": Color(0.45, 0.62, 0.8), &"eau_profonde": Color(0.22, 0.38, 0.62),
 }
 const FOND := Color(0.78, 0.74, 0.62)
 const TRAIT := Color(0, 0, 0, 0.12)
@@ -16,11 +18,15 @@ const ACCESSIBLE := Color(0.25, 0.55, 0.95, 0.28)
 const HEROS := Color(0.2, 0.42, 0.85)
 const MONSTRES := Color(0.78, 0.22, 0.2)
 const ACTIF := Color(1.0, 0.82, 0.1)
+const OMBRE := Color(0.05, 0.05, 0.15, 0.35)
+const NOIR := Color(0.02, 0.02, 0.06, 0.82)
 
 var combat: Combat
 ## Les cases où le héros actif peut aller ({case: …}, Combat.cases_accessibles).
 var accessibles: Dictionary = {}
 var survolee: Vector2i = Vector2i(-1, -1)
+## Les cases que toucherait le sort choisi, lancé vers la case survolée.
+var zone_apercu: Array[Vector2i] = []
 
 
 func taille_de_case() -> float:
@@ -63,8 +69,22 @@ func _draw() -> void:
 	if g:
 		for case_decor: Vector2i in g.decor:
 			draw_rect(Rect2(Vector2(case_decor) * t, Vector2(t, t)), COULEURS_DECOR.get(g.decor[case_decor], Color.GRAY))
+	# Ce que voit le camp du joueur ([02] 2.3) : l'obscurité en noir, la lumière faible en ombre.
+	if not combat.tout_en_vive():
+		var yeux := combat.combattants.filter(func(x: Combattant) -> bool: return x.camp == Combattant.JOUEUR and x.est_debout())
+		for x in largeur:
+			for y in hauteur:
+				var vue := Combat.OBSCURITE
+				for o: Combattant in yeux:
+					vue = maxi(vue, combat.lumiere_vue(o, Vector2i(x, y)))
+					if vue == Combat.VIVE:
+						break
+				if vue < Combat.VIVE:
+					draw_rect(Rect2(Vector2(x, y) * t, Vector2(t, t)), OMBRE if vue == Combat.FAIBLE else NOIR)
 	for case_ok: Vector2i in accessibles:
 		draw_rect(Rect2(Vector2(case_ok) * t, Vector2(t, t)), ACCESSIBLE)
+	for case_zone in zone_apercu:
+		draw_rect(Rect2(Vector2(case_zone) * t, Vector2(t, t)), Color(1.0, 0.45, 0.1, 0.35))
 	for x in largeur + 1:
 		draw_line(Vector2(x * t, 0), Vector2(x * t, hauteur * t), TRAIT)
 	for y in hauteur + 1:
@@ -85,7 +105,14 @@ func _draw() -> void:
 			continue
 		if c.pv <= 0:
 			couleur = couleur.darkened(0.55)
+		# Un ennemi que personne ne voit : on l'entend, il reste un jeton estompé.
+		if c.camp != Combattant.JOUEUR and not combat.camp_voit(Combattant.JOUEUR, c):
+			couleur.a = 0.35
+		elif c.cache > 0:
+			couleur.a = 0.6
 		draw_circle(centre, rayon, couleur)
+		if c.torche:
+			draw_circle(rect.position + Vector2(rect.size.x * 0.85, rect.size.y * 0.15), maxf(2.0, t * 0.12), Color(1.0, 0.6, 0.1))
 		if c == combat.acteur():
 			draw_arc(centre, rayon + 2.0, 0, TAU, 32, ACTIF, 3.0)
 		var initiale := c.nom.substr(0, 1).to_upper()

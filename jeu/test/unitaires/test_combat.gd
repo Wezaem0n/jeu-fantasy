@@ -404,3 +404,82 @@ func test_un_tireur_degage_sa_ligne_de_tir() -> void:
 	assert_eq(combat.abri_depuis(gobelins[0].case, 1, gobelins[0], g), 0, "ligne dégagée")
 	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("Gobelin") and (l.contains("touche") or l.contains("attaque"))))
 	assert_eq(gobelins[1].pv, gobelins[1].pv_max, "un tir ne blesse jamais un allié")
+
+
+# --- Aider, Agripper, Bousculer (D&D 2024) -----------------------------------------
+
+func _duel(numero: int) -> Array:
+	var g := Combattant.depuis_personnage(_heros(), catalogue, reglages)
+	var gobelin := _monstres("monstres-gobelin", 1)[0]
+	g.case = Vector2i(10, 10)
+	gobelin.case = Vector2i(11, 10)
+	var combat := _combat_place([g, gobelin] as Array[Combattant], numero)
+	_tour_de(combat, g)
+	return [combat, g, gobelin]
+
+
+func test_manoeuvre_au_contact_seulement() -> void:
+	var r := _duel(1)
+	var combat: Combat = r[0]
+	var g: Combattant = r[1]
+	var gobelin: Combattant = r[2]
+	gobelin.case = Vector2i(14, 10)
+	assert_string_contains(combat.manoeuvre(g, &"capacites-agripper", gobelin), "contact")
+	assert_eq(g.actions, 1, "refusée : l'action reste")
+
+
+func test_agripper_puis_la_prise_cesse_quand_on_s_eloigne() -> void:
+	var agrippes := 0
+	for n in 30:
+		var r := _duel(100 + n)
+		var combat: Combat = r[0]
+		var g: Combattant = r[1]
+		var gobelin: Combattant = r[2]
+		assert_eq(combat.manoeuvre(g, &"capacites-agripper", gobelin), "")
+		assert_eq(g.actions, 0)
+		if gobelin.a_etat(&"etats-agrippe"):
+			agrippes += 1
+			assert_eq(gobelin.vitesse(), 0, "agrippé : vitesse 0")
+			assert_eq(combat.deplacer(g, Vector2i(8, 10)), "")
+			assert_false(gobelin.a_etat(&"etats-agrippe"), "la prise cesse à plus d'une case")
+	# DD 8 + Force + maîtrise contre la meilleure sauvegarde du gobelin (Dex +2).
+	assert_between(agrippes, 10, 28)
+
+
+func test_bousculer_repousse_ou_met_a_terre() -> void:
+	var pousses := 0
+	var a_terre := 0
+	for n in 30:
+		var r := _duel(200 + n)
+		var combat: Combat = r[0]
+		var g: Combattant = r[1]
+		var gobelin: Combattant = r[2]
+		var option := "pousser" if n % 2 == 0 else "a_terre"
+		assert_eq(combat.manoeuvre(g, &"capacites-bousculer", gobelin, option), "")
+		if gobelin.case == Vector2i(12, 10):
+			pousses += 1
+		if gobelin.a_etat(&"etats-a-terre"):
+			a_terre += 1
+	assert_gt(pousses, 0, "repoussé d'une case")
+	assert_gt(a_terre, 0, "mis à terre")
+
+
+func test_aider_donne_l_avantage_au_prochain_allie_une_fois() -> void:
+	var g := Combattant.depuis_personnage(_heros(), catalogue, reglages)
+	var m := Combattant.depuis_personnage(_heros("classes-magicien", 7), catalogue, reglages)
+	m.id = "allie"
+	var gobelin := _monstres("monstres-gobelin", 1)[0]
+	g.case = Vector2i(10, 10)
+	m.case = Vector2i(12, 10)
+	gobelin.case = Vector2i(11, 10)
+	var combat := _combat_place([g, m, gobelin] as Array[Combattant], 3)
+	_tour_de(combat, g)
+	var attaque := m.attaques_au_contact()[0] if not m.attaques_au_contact().is_empty() else m.attaques[0]
+	var sans := combat.chance_de_toucher(m, gobelin, attaque)
+	assert_eq(combat.manoeuvre(g, &"capacites-aider", gobelin), "")
+	assert_gt(combat.chance_de_toucher(m, gobelin, attaque), sans, "avantage pour l'allié")
+	assert_eq(combat.chance_de_toucher(g, gobelin, g.attaques[0]), combat.chance_de_toucher(g, gobelin, g.attaques[0]),
+		"pas pour l'aidant lui-même")
+	_tour_de(combat, m)
+	assert_eq(combat.attaquer(m, gobelin, m.attaques.find(attaque)), "")
+	assert_eq(combat.chance_de_toucher(m, gobelin, attaque), sans, "l'aide ne sert qu'une fois")

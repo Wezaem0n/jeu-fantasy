@@ -21,6 +21,10 @@ extends RefCounted
 signal evenement(nom: StringName, donnees: Dictionary)
 
 const ISSUES_VICTOIRE: Array[String] = ["victoire", "monstres_fuient"]
+## Niveaux de lumière ([02] 2.3, D&D) : obscurité, lumière faible, lumière vive.
+const OBSCURITE: int = 0
+const FAIBLE: int = 1
+const VIVE: int = 2
 
 var grille: GrillePlan
 var catalogue: Catalogue
@@ -34,6 +38,14 @@ var index_tour: int = -1
 var issue: String = ""
 var journal: Array[String] = []
 var _moral_teste: Dictionary = {}
+## Lumière du plan à découvert, sous un couvert léger et sous un couvert dense (cases de
+## GrilleCarree.couvert) ; « moment » : jour, nuit ou donjon (affichage).
+var lumiere: int = VIVE
+var lumiere_leger: int = VIVE
+var lumiere_dense: int = VIVE
+var moment: String = "jour"
+## Sources de lumière fixes (feu de camp) : [{case, vive, faible}].
+var sources: Array[Dictionary] = []
 
 
 func _init(grille_du_plan: GrillePlan, liste: Array[Combattant], flux_combat: FluxHasard,
@@ -49,7 +61,8 @@ func _init(grille_du_plan: GrillePlan, liste: Array[Combattant], flux_combat: Fl
 ## composition ([{"fiche": id, "nombre": n}]), placés par la grille à « ecart » cases.
 ## Les effets permanents des capacités sont posés ; il reste à commencer().
 static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage], composition: Array,
-		flux_combat: FluxHasard, catalogue_du_jeu: Catalogue, reglages_du_jeu: Reglages, ecart: int = 12) -> Combat:
+		flux_combat: FluxHasard, catalogue_du_jeu: Catalogue, reglages_du_jeu: Reglages, ecart: int = 12,
+		eclairage: Dictionary = {}) -> Combat:
 	var heros: Array[Combattant] = []
 	for p in personnages:
 		if p.pv > 0 and not p.mort:
@@ -59,6 +72,8 @@ static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage],
 		var fiche := catalogue_du_jeu.fiche(StringName(str(groupe.get("fiche", ""))))
 		for n in int(groupe.get("nombre", 0)):
 			adversaires.append(Combattant.depuis_monstre(fiche, n + 1, catalogue_du_jeu))
+	if grille_du_plan is GrilleCarree and (grille_du_plan as GrilleCarree).ecart_de_depart >= 0:
+		ecart = (grille_du_plan as GrilleCarree).ecart_de_depart
 	var cases := grille_du_plan.cases_de_depart(0, heros.map(func(c: Combattant) -> int: return c.taille), ecart)
 	for i in heros.size():
 		heros[i].case = cases[i]
@@ -69,8 +84,176 @@ static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage],
 	liste.append_array(heros)
 	liste.append_array(adversaires)
 	var combat := Combat.new(grille_du_plan, liste, flux_combat, catalogue_du_jeu, reglages_du_jeu)
+	combat.moment = str(eclairage.get("moment", "jour"))
+	if grille_du_plan is GrilleCarree:
+		combat.sources.append_array((grille_du_plan as GrilleCarree).lumieres)
+	combat.eclairer(int(eclairage.get("ouvert", VIVE)), int(eclairage.get("leger", -1)), int(eclairage.get("dense", -1)))
+	if bool(eclairage.get("feu", false)) and not heros.is_empty():
+		# Le feu du camp, au milieu des héros (decor_j1.json, Camp de nuit ; Provisoire : pas un obstacle).
+		var somme := Vector2i.ZERO
+		for h in heros:
+			somme += h.case
+		combat.sources.append({"case": somme / heros.size() + Vector2i(0, 1),
+			"vive": int(reglages_du_jeu.valeur("lumiere.feu_vive", 4)), "faible": int(reglages_du_jeu.valeur("lumiere.feu_faible", 4))})
 	combat.poser_effets_permanents()
 	return combat
+
+
+## Pose la lumière du plan. S'il y fait noir quelque part, chaque héros ou humanoïde sans
+## vision dans le noir allume une torche (Provisoire, fil [06] : la main qu'elle prend n'est pas
+## encore comptée ; les bêtes et les autres créatures n'en portent pas).
+func eclairer(ouvert: int, leger: int = -1, dense: int = -1) -> void:
+	lumiere = clampi(ouvert, OBSCURITE, VIVE)
+	lumiere_leger = lumiere if leger < 0 else clampi(leger, OBSCURITE, VIVE)
+	lumiere_dense = lumiere if dense < 0 else clampi(dense, OBSCURITE, VIVE)
+	for c in combattants:
+		c.torche = mini(lumiere, mini(lumiere_leger, lumiere_dense)) == OBSCURITE and c.vision_nuit <= 0 \
+			and (c.est_personnage or c.type_creature == "humanoide")
+
+
+## Tout le plan est en lumière vive : rien à calculer.
+func tout_en_vive() -> bool:
+	if lumiere < VIVE:
+		return false
+	var g := grille as GrilleCarree
+	if g == null or g.couvert.is_empty():
+		return true
+	return lumiere_leger >= VIVE and lumiere_dense >= VIVE
+
+
+## La lumière qui tombe sur une case : l'ambiante, ou celle des torches portées.
+func lumiere_de_la_case(case: Vector2i) -> int:
+	var niveau := lumiere
+	var g := grille as GrilleCarree
+	if g and g.couvert.has(case):
+		niveau = lumiere_dense if g.couvert[case] == &"dense" else lumiere_leger
+	if niveau >= VIVE:
+		return VIVE
+	var vive := int(reglages.valeur("lumiere.torche_vive", 4))
+	var faible := int(reglages.valeur("lumiere.torche_faible", 4))
+	for c in combattants:
+		if c.torche and c.est_present():
+			var d := _distance_empreintes(c.case, c.taille, case, 1)
+			if d <= vive:
+				return VIVE
+			if d <= vive + faible:
+				niveau = FAIBLE
+	for source in sources:
+		var d := grille.distance(source["case"], case)
+		if d <= int(source["vive"]):
+			return VIVE
+		if d <= int(source["vive"]) + int(source["faible"]):
+			niveau = FAIBLE
+	return niveau
+
+
+## La lumière d'une case telle que l'observateur la voit : la vision dans le noir, à sa
+## portée, voit l'obscurité comme une lumière faible et la lumière faible comme vive (D&D).
+func lumiere_vue(observateur: Combattant, case: Vector2i) -> int:
+	var niveau := lumiere_de_la_case(case)
+	if niveau < VIVE and observateur.vision_nuit > 0 \
+			and _distance_empreintes(observateur.case, observateur.taille, case, 1) <= observateur.vision_nuit:
+		niveau += 1
+	return niveau
+
+
+## L'observateur voit-il la créature ? Pas si elle est cachée de lui ; sinon il faut qu'au
+## moins une case qu'elle occupe ne soit pas dans l'obscurité pour lui.
+func voit(observateur: Combattant, cible: Combattant) -> bool:
+	if cible.cache > 0 and observateur.camp != cible.camp:
+		return false
+	return _eclaire_pour(observateur, cible)
+
+
+func _eclaire_pour(observateur: Combattant, cible: Combattant) -> bool:
+	if observateur.a_etat(&"etats-aveugle"):
+		return false
+	if tout_en_vive():
+		return true
+	for case in Combat.empreinte(cible.case, cible.taille):
+		if lumiere_vue(observateur, case) >= FAIBLE:
+			return true
+	return false
+
+
+## Se cacher ([02] 2.3, D&D 2024 ; Provisoire, fil [06]) : dans les hautes herbes ou les
+## broussailles, ou hors de la vue de tous les ennemis (obscurité), jamais au contact d'un
+## ennemi. Jet de Discrétion contre DD 15 ; le total devient la difficulté pour le trouver.
+func raison_cachette(c: Combattant) -> String:
+	if c.cache > 0:
+		return "Déjà caché."
+	if not ennemis_debout_au_contact(c).is_empty():
+		return "Impossible de se cacher au contact d'un ennemi."
+	if not en_cachette(c) and ennemis_de(c).any(func(e: Combattant) -> bool: return e.est_debout() and _eclaire_pour(e, c)):
+		return "Il faut des hautes herbes, des broussailles ou l'obscurité pour se cacher."
+	return ""
+
+
+## Toutes les cases de la créature sont des hautes herbes ou des broussailles.
+func en_cachette(c: Combattant) -> bool:
+	var g := grille as GrilleCarree
+	if g == null:
+		return false
+	for case in Combat.empreinte(c.case, c.taille):
+		if not [GrilleCarree.HAUTES_HERBES, GrilleCarree.BROUSSAILLES].has(g.decor.get(case, &"")):
+			return false
+	return true
+
+
+## Discrétion : Dextérité, plus la maîtrise pour les classes discrètes et les monstres
+## d'embuscade ou à Fuite agile (Provisoire : les fiches n'ont pas encore de compétences).
+func discretion(c: Combattant) -> int:
+	var maitrise_ := false
+	if c.est_personnage and c.personnage:
+		maitrise_ = (reglages.valeur("cachette.classes_discretes", []) as Array).has(String(c.personnage.classe))
+	else:
+		maitrise_ = c.profil == "embuscade" or c.capacite(&"capacites-fuite-agile") != null
+	return c.modificateur_de("dexterite") + (c.maitrise if maitrise_ else 0)
+
+
+## Perception passive de l'observateur envers la cible : 10 + Sagesse, −5 si la cible est
+## en vue légèrement obscurcie pour lui (lumière faible, hautes herbes, broussailles).
+func perception_passive(observateur: Combattant, cible: Combattant) -> int:
+	var valeur := 10 + observateur.modificateur_de("sagesse")
+	var faible := Combat.empreinte(cible.case, cible.taille).all(func(case: Vector2i) -> bool: return lumiere_vue(observateur, case) <= FAIBLE)
+	if faible or en_cachette(cible):
+		valeur -= int(reglages.valeur("cachette.malus_vue_obscurcie", 5))
+	return valeur
+
+
+func _se_cacher(c: Combattant) -> void:
+	var jet := flux.des(1, 20, discretion(c))
+	var dd := int(reglages.valeur("cachette.dd", 15))
+	if jet < dd:
+		_noter("%s ne parvient pas à se cacher (Discrétion %d contre %d)." % [c.nom, jet, dd])
+		return
+	c.cache = jet
+	_noter("%s se cache (Discrétion %d)." % [c.nom, jet])
+	_verifier_les_cachettes()
+
+
+## Une créature cachée est trouvée par un ennemi debout au contact, ou qui la voit à la
+## lumière et dont la Perception passive atteint son jet ; hors des herbes et des
+## broussailles, il suffit qu'un ennemi la voie à la lumière.
+func _verifier_les_cachettes() -> void:
+	for c in combattants:
+		if c.cache <= 0:
+			continue
+		if not c.est_debout():
+			c.cache = 0
+			continue
+		for e in ennemis_de(c):
+			if not e.est_debout():
+				continue
+			if au_contact(e, c) or (_eclaire_pour(e, c) and (not en_cachette(c) or perception_passive(e, c) >= c.cache)):
+				c.cache = 0
+				_noter("%s repère %s." % [e.nom, c.nom])
+				break
+
+
+## Un camp voit-il la créature (l'un de ses membres debout la voit) ?
+func camp_voit(camp: StringName, cible: Combattant) -> bool:
+	return combattants.any(func(x: Combattant) -> bool: return x.camp == camp and x.est_debout() and voit(x, cible))
 
 
 ## Les combattants du joueur.
@@ -177,7 +360,19 @@ func appliquer_decision(decision: Dictionary) -> String:
 					cible = autre
 			raison = attaquer(c, cible, int(decision.get("attaque", 0)))
 		"capacite":
-			raison = utiliser_capacite(c, StringName(str(decision.get("id", ""))), bool(decision.get("bonus", false)))
+			if decision.has("cible"):
+				var visee: Combattant = null
+				for autre in combattants:
+					if autre.id == str(decision["cible"]):
+						visee = autre
+				raison = manoeuvre(c, StringName(str(decision.get("id", ""))), visee, str(decision.get("option", "pousser")))
+			else:
+				raison = utiliser_capacite(c, StringName(str(decision.get("id", ""))), bool(decision.get("bonus", false)))
+		"sort":
+			var case_sort: Array = decision.get("case", [])
+			if case_sort.size() != 2:
+				return "Case invalide."
+			raison = lancer_sort(c, StringName(str(decision.get("id", ""))), Vector2i(int(case_sort[0]), int(case_sort[1])))
 		"finir":
 			finir_tour()
 		"ia":
@@ -211,6 +406,254 @@ func _tour_suivant() -> void:
 
 
 ## Prépare le tour de c. Faux si c ne peut pas jouer ce tour (à terre, surpris…).
+# --- Sorts à mana (recette par défaut des fiches Sort) ------------------------------------
+
+func sort_de(c: Combattant, id_sort: StringName) -> FicheData:
+	for fiche in c.sorts:
+		if fiche.identifiant == id_sort:
+			return fiche
+	return null
+
+
+## Les cases touchées par ce sort lancé vers « case_visee » : cône, cube et ligne partent
+## du lanceur vers la case ; sphère et cylindre se centrent sur la case ; sans zone, la case.
+func cases_du_sort(c: Combattant, fiche: FicheData, case_visee: Vector2i) -> Array[Vector2i]:
+	var forme := str(fiche.valeur("forme_zone", ""))
+	var taille := int(fiche.valeur("zone", 0))
+	if forme.is_empty() or taille <= 0:
+		return [case_visee] as Array[Vector2i]
+	var ecart := case_visee - c.case
+	match forme:
+		"cone", "ligne", "mur":
+			return grille.cases_de_zone(forme, c.case, taille, ecart)
+		"cube":
+			if int(fiche.valeur("portee", 0)) <= 0:
+				return grille.cases_de_zone(forme, c.case, taille, Vector2i(signi(ecart.x), signi(ecart.y)))
+			return grille.cases_de_zone(forme, case_visee, taille, Vector2i.ZERO)
+	return grille.cases_de_zone(forme, case_visee, taille, Vector2i.ZERO)
+
+
+## "" si c peut lancer ce sort vers cette case maintenant, sinon la raison.
+func raison_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> String:
+	if c != acteur():
+		return "Ce n'est pas son tour."
+	var fiche := sort_de(c, id_sort)
+	if fiche == null:
+		return "Sort inconnu."
+	if c.actions <= 0:
+		return "Plus d'action ce tour."
+	var niveau := int(fiche.valeur("niveau", 1))
+	if niveau > c.sort_max:
+		return "Sort de niveau %d : pas encore à sa portée." % niveau
+	if c.mana < Mana.cout(niveau, reglages):
+		return "Pas assez de mana (%d sur %d)." % [c.mana, Mana.cout(niveau, reglages)]
+	if not grille.contient(case_visee):
+		return "Case hors du plan."
+	var portee := int(fiche.valeur("portee", 0))
+	var forme := str(fiche.valeur("forme_zone", ""))
+	var depuis_soi := forme in ["cone", "ligne", "mur"] or (forme == "cube" and portee <= 0)
+	if depuis_soi:
+		if case_visee == c.case:
+			return "Choisis une direction."
+		return ""
+	if grille.distance(c.case, case_visee) > portee:
+		return "Hors de portée (%d cases)." % portee
+	if not grille.ligne_de_vue(c.case, case_visee):
+		return "Hors de vue."
+	if forme.is_empty() or int(fiche.valeur("zone", 0)) <= 0:
+		var cible := occupant(case_visee)
+		if cible == null or cible == c:
+			return "Il faut viser une créature."
+	return ""
+
+
+## Lance un sort ([02], recette par défaut) : « automatique » touche sans jet (Projectile
+## magique : dard par dard, le surplus passe à l'ennemi le plus proche, Provisoire) ; « sauvegarde » : chaque créature
+## de la zone sauvegarde contre DD 8 + maîtrise + caractéristique d'incantation, moitié des
+## dégâts si réussi quand la fiche le dit, état infligé si raté. Les dégâts sont tirés une
+## fois pour toute la zone (D&D). Coûte l'action et le mana du niveau du sort.
+func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> String:
+	var raison := raison_sort(c, id_sort, case_visee)
+	if not raison.is_empty():
+		return raison
+	var fiche := sort_de(c, id_sort)
+	var cout := Mana.cout(int(fiche.valeur("niveau", 1)), reglages)
+	c.actions -= 1
+	c.mana -= cout
+	_noter("%s lance %s (%d mana, reste %d)." % [c.nom, fiche.nom, cout, c.mana])
+	c.cache = 0
+	var des: Dictionary = fiche.valeur("des", {})
+	var degats := flux.des(int(des.get("nombre", 0)), int(des.get("faces", 1)), int(des.get("bonus", 0))) \
+		if int(des.get("nombre", 0)) > 0 else 0
+	var type_degats := str(fiche.valeur("degats_type", "force"))
+	var cases := cases_du_sort(c, fiche, case_visee)
+	var touches: Array[Combattant] = []
+	for autre in combattants:
+		if not autre.est_present() or (autre == c and str(fiche.valeur("forme_zone", "")) != "sphere"):
+			continue
+		for case_prise in empreinte(autre.case, autre.taille):
+			if cases.has(case_prise):
+				touches.append(autre)
+				break
+	var dards := _dards(fiche)
+	match str(fiche.valeur("resolution", "")):
+		"automatique" when not dards.is_empty() and touches.size() == 1:
+			_lancer_les_dards(c, fiche, touches[0], dards)
+		"automatique":
+			for cible in touches:
+				infliger_degats(cible, degats, type_degats, false, c)
+		"sauvegarde":
+			var dd := 8 + c.maitrise + c.modificateur_de(c.carac_incantation)
+			var stat := str(fiche.valeur("sauvegarde_stat", "dexterite"))
+			for cible in touches:
+				var chance := RegleReussite.chance(cible.bonus_sauvegarde(stat), dd)
+				var reussie := flux.reussite(chance)
+				_noter("%s : sauvegarde de %s DD %d (%d %%) %s." % [cible.nom, stat, dd, chance, "réussie" if reussie else "ratée"])
+				var montant := degats / 2 if reussie and bool(fiche.valeur("moitie_si_reussite", false)) else (0 if reussie else degats)
+				if montant > 0:
+					infliger_degats(cible, montant, type_degats, false, c)
+				var etat := str(fiche.valeur("etat_inflige", ""))
+				if not reussie and not etat.is_empty() and cible.est_present():
+					cible.etats[StringName(etat)] = {"source": c.id, "round": round, "origine": String(id_sort)}
+				# Briques « deplacement » du sort sur une sauvegarde ratée (Vague tonnante : repousse).
+				for brique: Dictionary in fiche.valeur("effets", []):
+					if brique.get("brique") == "deplacement" and str(brique.get("mode", "")) == "pousser" \
+							and str(brique.get("quand", "si_echec")) == "si_echec" and not reussie and cible.est_present():
+						pousser(c, cible, int(brique.get("cases", 1)))
+		_:
+			_noter("%s : effet pas encore joué (Provisoire)." % fiche.nom)
+	evenement.emit(&"sort", {"id": c.id, "sort": String(id_sort), "cases": cases.size(), "touches": touches.size()})
+	_verifier_fin()
+	return ""
+
+
+## La brique de dégâts répétée et répartie librement d'un sort (Projectile magique), ou {}.
+static func _dards(fiche: FicheData) -> Dictionary:
+	for brique: Dictionary in fiche.valeur("effets", []):
+		if brique.get("brique") == "degats" and int(brique.get("repetitions", 1)) > 1 and bool(brique.get("repartition_libre", false)):
+			return brique
+	return {}
+
+
+## Les dards touchent la cible un par un ; ceux qui restent quand elle tombe vont à l'ennemi
+## debout le plus proche du lanceur, à portée et en vue (Provisoire, fil [06] : le joueur ne
+## répartit pas encore lui-même).
+func _lancer_les_dards(c: Combattant, fiche: FicheData, cible: Combattant, brique: Dictionary) -> void:
+	var des: Dictionary = brique.get("des", {})
+	var portee := int(fiche.valeur("portee", 24))
+	var visee := cible
+	for i in int(brique.get("repetitions", 1)):
+		if not visee.est_present() or visee.pv <= 0:
+			var autres := ennemis_de(c).filter(func(e: Combattant) -> bool:
+				return e.est_debout() and grille.distance(c.case, e.case) <= portee and grille.ligne_de_vue(c.case, e.case))
+			if autres.is_empty():
+				break
+			visee = _plus_proche(c, autres)
+		var montant := flux.des(int(des.get("nombre", 1)), int(des.get("faces", 4)), int(des.get("bonus", 0)))
+		infliger_degats(visee, montant, str(brique.get("type", fiche.valeur("degats_type", "force"))), false, c)
+
+
+# --- Actions communes visées : Aider, Agripper, Bousculer (D&D 2024) ------------------
+
+const MANOEUVRES: Array[StringName] = [&"capacites-aider", &"capacites-agripper", &"capacites-bousculer"]
+
+
+## "" si c peut faire cette manœuvre contre la cible maintenant, sinon la raison.
+func raison_manoeuvre(c: Combattant, id_capacite: StringName, cible: Combattant) -> String:
+	if c != acteur():
+		return "Ce n'est pas son tour."
+	if not MANOEUVRES.has(id_capacite):
+		return "Capacité inconnue."
+	if c.actions <= 0:
+		return "Plus d'action ce tour."
+	if cible == null or cible.camp == c.camp or not cible.est_present():
+		return "Il faut viser un ennemi."
+	if not au_contact(c, cible):
+		return "La cible doit être au contact."
+	if id_capacite != &"capacites-aider" and cible.taille > c.taille + 1:
+		return "La cible est trop grande."
+	if id_capacite == &"capacites-agripper" and cible.immunites_etats.has("etats-agrippe"):
+		return "La cible ne peut pas être agrippée."
+	return ""
+
+
+## Aider, Agripper ou Bousculer une cible au contact (coûte l'action). Agripper et Bousculer :
+## sauvegarde de Force ou de Dextérité (la meilleure) contre DD 8 + Force + maîtrise.
+## option de Bousculer : « pousser » (1 case) ou « a_terre ».
+func manoeuvre(c: Combattant, id_capacite: StringName, cible: Combattant, option: String = "pousser") -> String:
+	var raison := raison_manoeuvre(c, id_capacite, cible)
+	if not raison.is_empty():
+		return raison
+	c.actions -= 1
+	var fiche := catalogue.fiche(id_capacite)
+	if id_capacite == &"capacites-aider":
+		cible.modificateurs.append({"nom": "Aide", "chiffre": "aide_contre", "camp": c.camp, "valeur": true,
+			"fin": "debut_tour", "proprietaire": c.id, "origine": String(id_capacite)})
+		_noter("%s aide contre %s." % [c.nom, cible.nom])
+		return ""
+	c.cache = 0
+	var dd := 8 + c.modificateur_de("force") + c.maitrise
+	var bonus := maxi(cible.bonus_sauvegarde("force"), cible.bonus_sauvegarde("dexterite"))
+	var chance := RegleReussite.chance(bonus, dd)
+	var resiste := flux.reussite(chance)
+	_noter("%s tente %s contre %s : sauvegarde DD %d (%d %%) %s." % [c.nom, fiche.nom if fiche else "une manœuvre",
+		cible.nom, dd, chance, "réussie" if resiste else "ratée"])
+	if resiste:
+		return ""
+	if id_capacite == &"capacites-agripper":
+		cible.etats[&"etats-agrippe"] = {"source": c.id, "round": round, "origine": String(id_capacite)}
+		_noter("%s est agrippé." % cible.nom)
+	elif option == "a_terre":
+		cible.etats[&"etats-a-terre"] = {"source": c.id, "round": round, "origine": String(id_capacite)}
+		_noter("%s tombe à terre." % cible.nom)
+	else:
+		pousser(c, cible, 1)
+	return ""
+
+
+## Repousse la cible d'au plus « cases » cases, en s'éloignant de la source ; elle s'arrête
+## devant un obstacle, une autre créature ou le bord. Renvoie les cases parcourues.
+func pousser(source: Combattant, cible: Combattant, cases: int) -> int:
+	var direction := Vector2i(signi(cible.case.x - source.case.x), signi(cible.case.y - source.case.y))
+	var faites := 0
+	while faites < cases and direction != Vector2i.ZERO:
+		var arrivee := cible.case + direction
+		var libre := true
+		for case_prise in empreinte(arrivee, cible.taille):
+			var autre := occupant(case_prise)
+			if not grille.contient(case_prise) or (grille is GrilleCarree and not (grille as GrilleCarree).est_franchissable(case_prise)) \
+					or (autre != null and autre != cible):
+				libre = false
+		if not libre:
+			break
+		cible.case = arrivee
+		faites += 1
+	if faites > 0:
+		_noter("%s est repoussé de %d case(s)." % [cible.nom, faites])
+		evenement.emit(&"deplacement", {"id": cible.id, "case": cible.case})
+		_verifier_les_prises()
+		_verifier_les_cachettes()
+	else:
+		_noter("%s ne peut pas reculer." % cible.nom)
+	return faites
+
+
+## Une prise cesse quand celui qui agrippe tombe ou s'éloigne (Provisoire : il ne traîne
+## pas sa prise en se déplaçant).
+func _verifier_les_prises() -> void:
+	for c in combattants:
+		if not c.a_etat(&"etats-agrippe"):
+			continue
+		var source_id := str(c.etats[&"etats-agrippe"].get("source", ""))
+		var source: Combattant = null
+		for autre in combattants:
+			if autre.id == source_id:
+				source = autre
+		if source == null or not source.est_debout() or not c.est_present() or distance_entre(source, c) > 1:
+			c.etats.erase(&"etats-agrippe")
+			_noter("%s n'est plus agrippé." % c.nom)
+
+
 func _commencer_tour(c: Combattant) -> bool:
 	c.actions = 1
 	c.actions_bonus = 1
@@ -218,6 +661,8 @@ func _commencer_tour(c: Combattant) -> bool:
 	c.deja_ce_tour = {}
 	c.deplacement = c.vitesse()
 	_expirer(c, "debut_tour")
+	_verifier_les_prises()
+	_verifier_les_cachettes()
 	# Recharge 5-6 des pouvoirs qui en ont une (toile de l'araignée).
 	for cle: String in c.ressources.keys():
 		if c.ressources[cle] == 0 and _a_recharge_5_6(c, cle) and flux.de(6) >= 5:
@@ -473,6 +918,8 @@ func deplacer(c: Combattant, destination: Vector2i) -> String:
 		c.case = pas
 		c.deplacement -= cout_pas
 	evenement.emit(&"deplacement", {"id": c.id, "case": c.case})
+	_verifier_les_prises()
+	_verifier_les_cachettes()
 	return ""
 
 
@@ -523,6 +970,18 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 	for modif in a.modificateurs:
 		if modif.get("chiffre") == "avantage_attaque" and _conditions_vraies(modif.get("condition", []), a, cible, attaque, {}):
 			avantages += 1
+	# Aider : la prochaine attaque d'un allié de l'aidant contre cette cible a l'avantage.
+	if cible.modificateurs.any(func(m: Dictionary) -> bool: return m.get("chiffre") == "aide_contre" and m.get("camp") == a.camp \
+			and m.get("proprietaire") != a.id):
+		avantages += 1
+	# Lumière (D&D 2024) : cible qu'on ne voit pas, désavantage ; attaquant qu'elle ne voit pas, avantage.
+	if not voit(a, cible):
+		desavantages += 1
+	if not voit(cible, a):
+		avantages += 1
+	# Agrippé : désavantage contre toute autre cible que celui qui l'agrippe (D&D 2024).
+	if a.a_etat(&"etats-agrippe") and str(a.etats[&"etats-agrippe"].get("source", "")) != cible.id:
+		desavantages += 1
 	return RegleReussite.combiner(avantages, desavantages)
 
 
@@ -541,6 +1000,9 @@ func attaquer(c: Combattant, cible: Combattant, index_attaque: int = 0) -> Strin
 		return "Cible hors de portée ou hors de vue."
 	c.actions -= 1
 	_resoudre_attaque(c, cible, attaque)
+	# L'aide ne sert qu'une fois.
+	cible.modificateurs = cible.modificateurs.filter(func(m: Dictionary) -> bool:
+		return not (m.get("chiffre") == "aide_contre" and m.get("camp") == c.camp and m.get("proprietaire") != c.id))
 	_verifier_fin()
 	return ""
 
@@ -548,6 +1010,8 @@ func attaquer(c: Combattant, cible: Combattant, index_attaque: int = 0) -> Strin
 func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) -> Dictionary:
 	var chance := chance_de_toucher(a, cible, attaque)
 	var touche := flux.reussite(chance)
+	# Attaquer révèle l'attaquant caché (après l'avantage de ce coup).
+	a.cache = 0
 	var resultat := {"touche": touche, "critique": false, "degats": 0, "chance": chance}
 	if not touche:
 		_noter("%s attaque %s (%s, %d %%) : raté." % [a.nom, cible.nom, attaque["nom"], chance])
@@ -646,6 +1110,9 @@ func utiliser_capacite(c: Combattant, id_capacite: StringName, en_action_bonus: 
 	var type_cout := "action_bonus" if en_action_bonus else str(fiche.valeur("type", "action"))
 	if en_action_bonus and not _action_bonus_permise(c, String(fiche.valeur("id", cle))):
 		return "Pas d'action bonus pour cela."
+	var cacher := fiche.identifiant == &"capacites-se-cacher"
+	if cacher and not raison_cachette(c).is_empty():
+		return raison_cachette(c)
 	if donne_une_action:
 		type_cout = "gratuit"
 	match type_cout:
@@ -660,6 +1127,9 @@ func utiliser_capacite(c: Combattant, id_capacite: StringName, en_action_bonus: 
 	if c.ressources.has(cle):
 		c.ressources[cle] = int(c.ressources[cle]) - 1
 	_noter("%s utilise %s." % [c.nom, fiche.nom])
+	if cacher:
+		_se_cacher(c)
+		return ""
 	for brique: Dictionary in effets:
 		if str(brique.get("quand", "toujours")) == "toujours":
 			_appliquer_brique(brique, c, c, {}, cle)
@@ -961,6 +1431,7 @@ func _ia_monstre(c: Combattant) -> void:
 		cibles = ennemis_de(c)
 	if cibles.is_empty():
 		return
+	cibles = _cibles_vues(c, cibles)
 	var tirs := c.attaques_a_distance()
 	if not tirs.is_empty() and ennemis_debout_au_contact(c).is_empty():
 		var tir := _meilleure_attaque(c, tirs)
@@ -971,6 +1442,7 @@ func _ia_monstre(c: Combattant) -> void:
 			_degager_la_ligne(c, cible, int(tir["portee"]))
 		if c.est_debout() and _peut_viser(c, cible, tir) and ennemis_debout_au_contact(c).is_empty():
 			attaquer(c, cible, c.attaques.find(tir))
+			_tenter_de_se_cacher(c)
 			return
 	var cible := _plus_proche(c, cibles)
 	if c.profil == "meute":
@@ -991,8 +1463,11 @@ func _ia_personnage(c: Combattant) -> void:
 	var cibles := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout())
 	if cibles.is_empty():
 		return
+	cibles = _cibles_vues(c, cibles)
 	if c.pv * 2 <= c.pv_max and c.capacite(&"capacites-second-souffle") and int(c.ressources.get("capacites-second-souffle", 0)) > 0:
 		utiliser_capacite(c, &"capacites-second-souffle")
+	if _ia_sort(c, cibles):
+		return
 	var distances := c.attaques_a_distance()
 	var contact := c.attaques_au_contact()
 	if not distances.is_empty() and (contact.is_empty() or _degats_moyens(distances[0]) > _degats_moyens(contact[0])):
@@ -1018,6 +1493,60 @@ func _ia_personnage(c: Combattant) -> void:
 			and int(c.ressources.get("capacites-fougue-action-supplementaire", 0)) > 0:
 		utiliser_capacite(c, &"capacites-fougue-action-supplementaire")
 		attaquer(c, _plus_faible(c, encore), c.attaques.find(coup))
+
+
+## Sorts à mana d'un héros joué par l'IA (Provisoire, fil [06]) : une zone qui prend au
+## moins 2 ennemis et aucun allié, sinon Projectile magique pour achever un ennemi debout
+## que les dégâts moyens suffisent à tuer. Sans déplacement préalable.
+func _ia_sort(c: Combattant, cibles: Array) -> bool:
+	if c.sorts.is_empty() or c.actions <= 0:
+		return false
+	var meilleur := {}
+	var meilleur_score := 0
+	for fiche in c.sorts:
+		var id := fiche.identifiant
+		var zone := not str(fiche.valeur("forme_zone", "")).is_empty() and int(fiche.valeur("zone", 0)) > 0
+		var des: Dictionary = fiche.valeur("des", {})
+		var moyenne := int(des.get("nombre", 0)) * (int(des.get("faces", 1)) + 1) / 2 + int(des.get("bonus", 0))
+		for e: Combattant in cibles:
+			if not raison_sort(c, id, e.case).is_empty():
+				continue
+			var score := 0
+			if zone:
+				var cases := cases_du_sort(c, fiche, e.case)
+				var ennemis := 0
+				var allies := 0
+				for autre in combattants:
+					if not autre.est_present() or autre == c:
+						continue
+					if Combat.empreinte(autre.case, autre.taille).any(func(x: Vector2i) -> bool: return cases.has(x)):
+						if autre.camp == c.camp:
+							allies += 1
+						elif autre.est_debout():
+							ennemis += 1
+				score = ennemis * 10 if ennemis >= 2 and allies == 0 else 0
+			elif e.est_debout() and e.pv <= moyenne:
+				score = 5
+			if score > meilleur_score:
+				meilleur_score = score
+				meilleur = {"id": id, "case": e.case}
+	if meilleur.is_empty():
+		return false
+	return lancer_sort(c, meilleur["id"], meilleur["case"]).is_empty()
+
+
+## Fuite agile : après un tir, se cacher en action bonus si l'endroit s'y prête.
+func _tenter_de_se_cacher(c: Combattant) -> void:
+	if issue.is_empty() and c.est_debout() and c.actions_bonus > 0 and _action_bonus_permise(c, "se_cacher") \
+			and raison_cachette(c).is_empty():
+		utiliser_capacite(c, &"capacites-se-cacher", true)
+
+
+## Le camp ne vise que ce que ses unités voient ([02] 2.3) ; s'il ne voit personne, il va
+## vers les bruits (toutes les cibles restent connues : se cacher viendra ensuite).
+func _cibles_vues(c: Combattant, cibles: Array) -> Array:
+	var vues := cibles.filter(func(e: Combattant) -> bool: return camp_voit(c.camp, e))
+	return vues if not vues.is_empty() else cibles
 
 
 ## Moral brisé : se désengager si possible (action bonus avec Fuite agile, sinon

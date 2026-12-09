@@ -18,6 +18,10 @@ const ROCHER := &"rocher"         ## rocher haut, tronc, colonne : idem
 const MURET := &"muret"           ## muret, caisse, chariot : difficile, demi-abri
 const BROUSSAILLES := &"broussailles" ## difficile, vue légèrement obscurcie
 const DIFFICILE := &"difficile"   ## eau peu profonde, boue, gravats, neige
+const ARBRE := &"arbre"           ## tronc : comme un rocher haut (infranchissable, bloque la vue)
+const HAUTES_HERBES := &"hautes_herbes" ## normal, vue légèrement obscurcie (cachette, pas encore jouée)
+const EAU := &"eau"               ## eau peu profonde : difficile
+const EAU_PROFONDE := &"eau_profonde" ## nage : difficile en attendant la nage (Provisoire)
 
 ## Demi-angle d'un cône D&D : largeur au bout = longueur, soit atan(1/2).
 const DEMI_ANGLE_CONE := 26.57
@@ -26,6 +30,13 @@ var largeur: int = 30
 var hauteur: int = 30
 ## Case -> type de décor (constantes ci-dessus). Les cases absentes sont libres.
 var decor: Dictionary = {}
+## Case -> &"dense" ou &"leger" : sous le couvert des arbres ([02], champ « nuit » de
+## decor_j1.json). Dense : faible le jour, ténèbres la nuit ; léger : ténèbres la nuit.
+var couvert: Dictionary = {}
+## Sources de lumière fixes du plan (torches murales) : [{case, vive, faible}].
+var lumieres: Array[Dictionary] = []
+## Écart de départ entre les camps imposé par le plan (salle de donjon), ou -1.
+var ecart_de_depart: int = -1
 var _cache_abri: Dictionary = {}
 
 
@@ -52,11 +63,11 @@ func est_franchissable(case: Vector2i) -> bool:
 
 
 func est_difficile(case: Vector2i) -> bool:
-	return decor.get(case, &"") in [MURET, BROUSSAILLES, DIFFICILE]
+	return decor.get(case, &"") in [MURET, BROUSSAILLES, DIFFICILE, EAU, EAU_PROFONDE]
 
 
 func _bloque_la_vue(case: Vector2i) -> bool:
-	return decor.get(case, &"") in [MUR, ROCHER]
+	return decor.get(case, &"") in [MUR, ROCHER, ARBRE]
 
 
 func distance(a: Vector2i, b: Vector2i) -> int:
@@ -298,12 +309,28 @@ func cases_de_depart(camp: int, tailles: Array, ecart: int) -> Array[Vector2i]:
 		var case := Vector2i(x, y)
 		while not _place_libre(case, t, prises) and case.x < largeur - t:
 			case.x += 1
+		if not _place_libre(case, t, prises):
+			case = _place_proche(Vector2i(1, y), t, prises)
 		for dy in t:
 			for dx in t:
 				prises[case + Vector2i(dx, dy)] = true
 		liste.append(case)
 		x = case.x + t
 	return liste
+
+
+## Plus de place sur le rang (salle étroite) : la première place libre sur les rangs les
+## plus proches, de gauche à droite.
+func _place_proche(depart: Vector2i, t: int, prises: Dictionary) -> Vector2i:
+	for ecart_rang in hauteur:
+		for sens in [1, -1]:
+			var y: int = depart.y + ecart_rang * sens
+			if y < 0 or y > hauteur - t:
+				continue
+			for x in range(0, largeur - t + 1):
+				if _place_libre(Vector2i(x, y), t, prises):
+					return Vector2i(x, y)
+	return depart
 
 
 func _place_libre(coin: Vector2i, t: int, prises: Dictionary) -> bool:

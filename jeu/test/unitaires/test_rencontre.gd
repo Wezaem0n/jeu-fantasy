@@ -118,3 +118,13 @@ func test_finir_la_journee_fait_aussi_reprendre_1_pv() -> void:
 	heros.reprise_dans = 1
 	partie.executer(OrdreFinirJournee.new())
 	assert_eq(heros.pv, 1)
+
+
+func test_estimation_dans_la_salle_du_donjon() -> void:
+	var partie := Partie.lancer(Lancement.new(7, {"nom": "Ilse", "espece": "especes-humain",
+		"classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), catalogue)
+	var id := partie.population().ajouter_groupe(-1, partie.position, {&"monstres-gobelin": 2}, &"", "site-essai", 1)
+	var estimation := EstimationRencontre.estimer(partie, [{"fiche": "monstres-gobelin", "nombre": 2}], 1, id)
+	assert_eq(int(estimation["essais"]), 20)
+	assert_eq(partie.groupe_en_combat, -1)
+	assert_eq(EstimationRencontre.estimer(partie, [{"fiche": "monstres-gobelin", "nombre": 2}], 1, id), estimation, "même estimation")

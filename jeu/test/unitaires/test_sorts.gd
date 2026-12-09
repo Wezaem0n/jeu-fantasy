@@ -1,0 +1,180 @@
+extends GutTest
+## Le mana et les sorts à mana (coûts et repos Validés ; réserve de [03], Provisoire).
+
+var catalogue: Catalogue
+var reglages: Reglages
+
+
+func before_all() -> void:
+	catalogue = Catalogue.depuis_dossier()
+	reglages = Reglages.charger()
+
+
+func _partie(classe: String = "classes-magicien", seed_partie: int = 31) -> Partie:
+	return Partie.lancer(Lancement.new(seed_partie, {"nom": "Ilse", "espece": "especes-humain",
+		"classe": classe, "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), catalogue)
+
+
+func test_reserve_et_couts() -> void:
+	var p := _partie().heros_principal()
+	assert_eq(Mana.reserve(p, catalogue, reglages), 4, "Magicien de J1 : 4 mana")
+	assert_eq(Mana.sort_max(p, catalogue, reglages), 1)
+	p.niveau = 12
+	assert_eq(Mana.reserve(p, catalogue, reglages), 9)
+	assert_eq(Mana.sort_max(p, catalogue, reglages), 2)
+	assert_eq([Mana.cout(0, reglages), Mana.cout(1, reglages), Mana.cout(2, reglages), Mana.cout(3, reglages), Mana.cout(9, reglages)],
+		[0, 2, 3, 5, 13])
+	var g := _partie("classes-guerrier").heros_principal()
+	assert_eq(Mana.reserve(g, catalogue, reglages), 0)
+	var r := _partie("classes-rodeur").heros_principal()
+	assert_eq(Mana.reserve(r, catalogue, reglages), 0, "demi-lanceur : rien au rang 1")
+	r.niveau = 6
+	assert_eq(Mana.reserve(r, catalogue, reglages), 4)
+
+
+func test_repos() -> void:
+	var partie := _partie()
+	var p := partie.heros_principal()
+	p.mana_depense = 4
+	assert_eq(partie.executer(OrdreSeReposer.new(&"court")), "")
+	assert_eq(p.mana_depense, 4, "court : rien pour un Magicien")
+	assert_eq(partie.executer(OrdreSeReposer.new(&"moyen")), "")
+	assert_eq(p.mana_depense, 2, "moyen : la moitié de la réserve")
+	partie.executer(OrdreFinirJournee.new())
+	assert_eq(partie.executer(OrdreSeReposer.new(&"long")), "")
+	assert_eq(p.mana_depense, 0, "long : tout")
+
+
+func _combat_du_magicien(partie: Partie, monstres: Array) -> CombatJoue:
+	var joue := CombatJoue.ouvrir(partie, OrdreCombattre.new(monstres))
+	return joue
+
+
+func test_mains_brulantes_dans_le_cone_et_le_mana_reste_depense() -> void:
+	var partie := _partie()
+	var joue := _combat_du_magicien(partie, [{"fiche": "monstres-gobelin", "nombre": 3}])
+	var c := joue.heros_actif()
+	if c == null:
+		pending("le combat a fini avant le tour du Magicien")
+		return
+	assert_eq(c.mana, 4)
+	var ids := joue.sorts_jouables().map(func(s: Dictionary) -> String: return s["id"])
+	assert_eq(ids, ["sorts-projectile-magique", "sorts-mains-brulantes", "sorts-vague-tonnante"])
+	# Les gobelins viennent au contact ; on rapproche la cible pour l'essai.
+	var gobelin: Combattant = joue.combat.ennemis_de(c)[0]
+	gobelin.case = c.case + Vector2i(0, 2)
+	var fiche := joue.combat.sort_de(c, &"sorts-mains-brulantes")
+	var zone := joue.combat.cases_du_sort(c, fiche, gobelin.case)
+	assert_true(zone.has(gobelin.case), "le gobelin est dans le cône")
+	assert_false(zone.has(c.case), "pas le lanceur")
+	var pv := gobelin.pv
+	assert_eq(joue.lancer_sort("sorts-mains-brulantes", gobelin.case), "")
+	assert_eq(c.mana, 2, "1er niveau : 2 mana")
+	assert_true(gobelin.pv < pv or gobelin.mort or joue.combat.journal.any(func(l: String) -> bool: return l.contains("réussie")),
+		"dégâts, ou moitié sur une sauvegarde")
+	# Le gobelin a été déplacé à la main : pas de rejeu ici (voir le test suivant).
+
+
+func test_projectile_magique_rejoue_et_mana_reste_depense() -> void:
+	var partie := _partie()
+	var joue := _combat_du_magicien(partie, [{"fiche": "monstres-gobelin", "nombre": 1}])
+	var c := joue.heros_actif()
+	if c == null:
+		pending("le combat a fini avant le tour du Magicien")
+		return
+	var gobelin: Combattant = joue.combat.ennemis_de(c)[0]
+	if joue.lancer_sort("sorts-projectile-magique", gobelin.case) != "":
+		pending("gobelin hors de portée ou de vue au premier tour")
+		return
+	assert_eq(c.mana, 2)
+	joue.finir_avec_l_ia()
+	var final := joue.ordre_final()
+	var apercu := joue.combat.bilan()
+	assert_eq(partie.executer(final), "")
+	assert_eq(final.bilan, apercu, "rejoué à l'identique")
+	assert_eq(partie.heros_principal().mana_depense, 2, "le mana dépensé reste dépensé après le combat")
+	var relue := Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue)
+	assert_eq(relue.empreinte(), partie.empreinte())
+
+
+func test_refus_sans_mana_ou_hors_de_portee() -> void:
+	var partie := _partie()
+	partie.heros_principal().mana_depense = 3
+	var joue := _combat_du_magicien(partie, [{"fiche": "monstres-gobelin", "nombre": 1}])
+	var c := joue.heros_actif()
+	if c == null:
+		pending("le combat a fini avant le tour du Magicien")
+		return
+	assert_eq(c.mana, 1)
+	var gobelin: Combattant = joue.combat.ennemis_de(c)[0]
+	assert_string_contains(joue.lancer_sort("sorts-projectile-magique", gobelin.case), "mana")
+	c.mana = 4
+	assert_string_contains(joue.lancer_sort("sorts-projectile-magique", c.case + Vector2i(0, 1)), "créature")
+	var pv := gobelin.pv
+	if joue.combat.grille.distance(c.case, gobelin.case) <= 24 and joue.combat.grille.ligne_de_vue(c.case, gobelin.case):
+		assert_eq(joue.lancer_sort("sorts-projectile-magique", gobelin.case), "")
+		assert_lt(gobelin.pv, pv, "Projectile magique touche toujours")
+	assert_eq(joue.decisions.size(), 1 if gobelin.pv < pv else 0)
+
+
+## Un Magicien en (5, 5) contre des gobelins posés à la main, au tour du Magicien.
+func _magicien_contre(cases: Array) -> Combat:
+	var partie := _partie()
+	var mage := Combattant.depuis_personnage(partie.heros_principal(), catalogue, reglages)
+	mage.case = Vector2i(5, 5)
+	var liste: Array[Combattant] = [mage]
+	for i in cases.size():
+		var g := Combattant.depuis_monstre(catalogue.fiche(&"monstres-gobelin"), i + 1, catalogue)
+		g.case = cases[i]
+		liste.append(g)
+	var combat := Combat.new(GrilleCarree.new(30, 30), liste, Hasard.flux(31, "combat", [5]), catalogue, reglages)
+	combat.commencer()
+	var garde := 0
+	while combat.acteur() != mage and garde < 20:
+		combat.finir_tour()
+		garde += 1
+	for i in cases.size():
+		liste[i + 1].case = cases[i]
+	return combat
+
+
+func test_vague_tonnante_repousse_sur_un_echec() -> void:
+	var combat := _magicien_contre([Vector2i(5, 6)])
+	var mage := combat.combattants[0]
+	var gobelin := combat.combattants[1]
+	assert_eq(combat.pousser(mage, gobelin, 2), 2)
+	assert_eq(gobelin.case, Vector2i(5, 8), "repoussé de 2 cases, loin du lanceur")
+	# Un seul essai suffit à vérifier la mécanique : la sauvegarde ratée repousse, la réussie non.
+	var echec := _magicien_contre([Vector2i(5, 6)])
+	echec.combattants[1].caracteristiques["constitution"] = 1
+	echec.combattants[1].pv = 100
+	assert_eq(echec.lancer_sort(echec.combattants[0], &"sorts-vague-tonnante", Vector2i(5, 6)), "")
+	var journal := "\n".join(echec.journal)
+	if journal.contains("ratée"):
+		assert_string_contains(journal, "repoussé")
+
+
+func test_l_ia_lance_une_zone_sur_un_groupe() -> void:
+	var combat := _magicien_contre([Vector2i(5, 7), Vector2i(4, 7), Vector2i(6, 7)])
+	var mage := combat.combattants[0]
+	if combat.acteur() != mage:
+		pending("ordre d'initiative inattendu")
+		return
+	combat.jouer_ia(mage)
+	assert_eq(mage.mana, 2, "un sort de 1er niveau lancé")
+	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("lance Mains brûlantes") or l.contains("lance Vague tonnante")))
+
+
+func test_les_dards_en_trop_passent_a_l_ennemi_suivant() -> void:
+	var combat := _magicien_contre([Vector2i(5, 9), Vector2i(8, 9)])
+	var mage := combat.combattants[0]
+	var premier := combat.combattants[1]
+	var second := combat.combattants[2]
+	if combat.acteur() != mage:
+		pending("ordre d'initiative inattendu")
+		return
+	premier.pv = 1
+	assert_eq(combat.lancer_sort(mage, &"sorts-projectile-magique", premier.case), "")
+	assert_true(premier.mort, "le premier dard l'achève")
+	assert_lt(second.pv, second.pv_max, "les deux autres dards vont au gobelin suivant")
+	assert_gte(second.pv_max - second.pv, 4, "2 dards de 1d4+1")

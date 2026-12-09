@@ -78,6 +78,89 @@ func finir_avec_l_ia() -> void:
 			combat.jouer_jusqu_a_la_fin()
 
 
+## Les actions courantes qu'on joue sans viser personne (fiches Capacité « commune »).
+## Aider, Agripper et Bousculer, qui visent quelqu'un, viendront ensuite (Provisoire).
+const ACTIONS_COMMUNES: Array[StringName] = [&"capacites-esquiver", &"capacites-se-desengager", &"capacites-foncer",
+	&"capacites-se-cacher"]
+
+
+## Les capacités que le héros actif peut utiliser maintenant (les siennes, puis les actions
+## courantes) : [{id, nom, cout}], cout = « action », « action_bonus » ou « gratuit ».
+func capacites_jouables() -> Array[Dictionary]:
+	var c := heros_actif()
+	var liste: Array[Dictionary] = []
+	if c == null:
+		return liste
+	var fiches: Array[FicheData] = []
+	for fiche in c.capacites:
+		if str(fiche.valeur("type", "")) in ["action", "action_bonus"]:
+			fiches.append(fiche)
+	for id in ACTIONS_COMMUNES:
+		if combat.catalogue.a(id) and c.capacite(id) == null:
+			fiches.append(combat.catalogue.fiche(id))
+	for fiche in fiches:
+		var cle := String(fiche.identifiant)
+		if c.ressources.has(cle) and int(c.ressources[cle]) <= 0:
+			continue
+		if fiche.identifiant == &"capacites-se-cacher" and not combat.raison_cachette(c).is_empty():
+			continue
+		var effets: Array = fiche.valeur("effets", [])
+		var cout := str(fiche.valeur("type", "action"))
+		if effets.any(func(e: Dictionary) -> bool: return e.get("brique") == "ressource" and e.get("ressource") == "action"):
+			cout = "gratuit"
+		if (cout == "action" and c.actions <= 0) or (cout == "action_bonus" and c.actions_bonus <= 0):
+			continue
+		liste.append({"id": cle, "nom": fiche.nom, "cout": cout})
+	return liste
+
+
+func utiliser(id_capacite: String) -> String:
+	return decider({"type": "capacite", "id": id_capacite})
+
+
+## Les sorts à mana du héros actif : [{id, nom, cout, possible}].
+func sorts_jouables() -> Array[Dictionary]:
+	var c := heros_actif()
+	var liste: Array[Dictionary] = []
+	if c == null:
+		return liste
+	for fiche in c.sorts:
+		var niveau := int(fiche.valeur("niveau", 1))
+		var cout := Mana.cout(niveau, combat.reglages)
+		liste.append({"id": String(fiche.identifiant), "nom": fiche.nom, "cout": cout,
+			"possible": c.actions > 0 and c.mana >= cout and niveau <= c.sort_max})
+	return liste
+
+
+func lancer_sort(id_sort: String, case_visee: Vector2i) -> String:
+	return decider({"type": "sort", "id": id_sort, "case": [case_visee.x, case_visee.y]})
+
+
+## Les manœuvres visées du héros actif (Aider, Agripper, Bousculer) : [{id, nom, option}].
+func manoeuvres_jouables() -> Array[Dictionary]:
+	var c := heros_actif()
+	var liste: Array[Dictionary] = []
+	if c == null or c.actions <= 0:
+		return liste
+	for id in Combat.MANOEUVRES:
+		if not combat.catalogue.a(id):
+			continue
+		var nom := combat.catalogue.fiche(id).nom
+		if id == &"capacites-bousculer":
+			liste.append({"id": String(id), "nom": nom + " (repousser)", "option": "pousser"})
+			liste.append({"id": String(id), "nom": nom + " (à terre)", "option": "a_terre"})
+		else:
+			liste.append({"id": String(id), "nom": nom, "option": ""})
+	return liste
+
+
+func utiliser_contre(id_capacite: String, cible: Combattant, option: String = "") -> String:
+	var decision := {"type": "capacite", "id": id_capacite, "cible": cible.id if cible else ""}
+	if not option.is_empty():
+		decision["option"] = option
+	return decider(decision)
+
+
 ## La première attaque de c qui peut viser cette cible maintenant, ou -1.
 func meilleure_attaque_contre(c: Combattant, cible: Combattant) -> int:
 	var meilleure := -1

@@ -14,6 +14,8 @@ const ISSUES := {"victoire": "Victoire", "defaite": "Défaite", "monstres_fuient
 var joue: CombatJoue
 ## Index de l'attaque choisie pour le héros actif (-1 : la meilleure qui porte).
 var attaque_choisie: int = -1
+## Une manœuvre visée choisie ({id, option}) : le prochain clic sur un ennemi la joue.
+var manoeuvre_choisie: Dictionary = {}
 
 var plan: PlanDeCombat
 var _titre: Label
@@ -128,7 +130,11 @@ func _cliquer(case_plan: Vector2i) -> void:
 	if c == null:
 		return
 	var occupant := joue.combat.occupant(case_plan)
-	if occupant and occupant.camp != c.camp:
+	if occupant and occupant.camp != c.camp and not manoeuvre_choisie.is_empty():
+		var choix := manoeuvre_choisie
+		manoeuvre_choisie = {}
+		_jouer(joue.utiliser_contre(choix["id"], occupant, choix["option"]))
+	elif occupant and occupant.camp != c.camp:
 		_jouer(joue.attaquer(occupant, attaque_choisie))
 	elif occupant == null:
 		_jouer(joue.deplacer(case_plan))
@@ -189,6 +195,17 @@ func _rafraichir() -> void:
 		b.text = "%s (%s)" % [cap["nom"], cout.get(cap["cout"], cap["cout"])]
 		var id_cap: String = cap["id"]
 		b.pressed.connect(func() -> void: _jouer(joue.utiliser(id_cap)))
+		_capacites.add_child(b)
+	for m in joue.manoeuvres_jouables():
+		var b := Button.new()
+		b.toggle_mode = true
+		b.text = "%s : viser" % m["nom"]
+		b.button_pressed = manoeuvre_choisie.get("id") == m["id"] and manoeuvre_choisie.get("option") == m["option"]
+		var choix: Dictionary = m
+		b.pressed.connect(func() -> void:
+			manoeuvre_choisie = {} if manoeuvre_choisie.get("id") == choix["id"] and manoeuvre_choisie.get("option") == choix["option"] \
+				else {"id": choix["id"], "option": choix["option"]}
+			_rafraichir())
 		_capacites.add_child(b)
 	for b in [_bouton_finir, _bouton_ia_tour, _bouton_ia_tout]:
 		b.disabled = c == null

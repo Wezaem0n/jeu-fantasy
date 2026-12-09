@@ -115,6 +115,31 @@ func utiliser(id_capacite: String) -> String:
 	return decider({"type": "capacite", "id": id_capacite})
 
 
+## Les manœuvres visées du héros actif (Aider, Agripper, Bousculer) : [{id, nom, option}].
+func manoeuvres_jouables() -> Array[Dictionary]:
+	var c := heros_actif()
+	var liste: Array[Dictionary] = []
+	if c == null or c.actions <= 0:
+		return liste
+	for id in Combat.MANOEUVRES:
+		if not combat.catalogue.a(id):
+			continue
+		var nom := combat.catalogue.fiche(id).nom
+		if id == &"capacites-bousculer":
+			liste.append({"id": String(id), "nom": nom + " (repousser)", "option": "pousser"})
+			liste.append({"id": String(id), "nom": nom + " (à terre)", "option": "a_terre"})
+		else:
+			liste.append({"id": String(id), "nom": nom, "option": ""})
+	return liste
+
+
+func utiliser_contre(id_capacite: String, cible: Combattant, option: String = "") -> String:
+	var decision := {"type": "capacite", "id": id_capacite, "cible": cible.id if cible else ""}
+	if not option.is_empty():
+		decision["option"] = option
+	return decider(decision)
+
+
 ## La première attaque de c qui peut viser cette cible maintenant, ou -1.
 func meilleure_attaque_contre(c: Combattant, cible: Combattant) -> int:
 	var meilleure := -1

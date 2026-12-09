@@ -138,6 +138,8 @@ static func decision_normalisee(d: Dictionary) -> Dictionary:
 		propre["id"] = str(d["id"])
 	if d.has("bonus"):
 		propre["bonus"] = bool(d["bonus"])
+	if d.has("option"):
+		propre["option"] = str(d["option"])
 	return propre
 
 

@@ -177,7 +177,14 @@ func appliquer_decision(decision: Dictionary) -> String:
 					cible = autre
 			raison = attaquer(c, cible, int(decision.get("attaque", 0)))
 		"capacite":
-			raison = utiliser_capacite(c, StringName(str(decision.get("id", ""))), bool(decision.get("bonus", false)))
+			if decision.has("cible"):
+				var visee: Combattant = null
+				for autre in combattants:
+					if autre.id == str(decision["cible"]):
+						visee = autre
+				raison = manoeuvre(c, StringName(str(decision.get("id", ""))), visee, str(decision.get("option", "pousser")))
+			else:
+				raison = utiliser_capacite(c, StringName(str(decision.get("id", ""))), bool(decision.get("bonus", false)))
 		"finir":
 			finir_tour()
 		"ia":
@@ -211,6 +218,93 @@ func _tour_suivant() -> void:
 
 
 ## Prépare le tour de c. Faux si c ne peut pas jouer ce tour (à terre, surpris…).
+# --- Actions communes visées : Aider, Agripper, Bousculer (D&D 2024) ------------------
+
+const MANOEUVRES: Array[StringName] = [&"capacites-aider", &"capacites-agripper", &"capacites-bousculer"]
+
+
+## "" si c peut faire cette manœuvre contre la cible maintenant, sinon la raison.
+func raison_manoeuvre(c: Combattant, id_capacite: StringName, cible: Combattant) -> String:
+	if c != acteur():
+		return "Ce n'est pas son tour."
+	if not MANOEUVRES.has(id_capacite):
+		return "Capacité inconnue."
+	if c.actions <= 0:
+		return "Plus d'action ce tour."
+	if cible == null or cible.camp == c.camp or not cible.est_present():
+		return "Il faut viser un ennemi."
+	if not au_contact(c, cible):
+		return "La cible doit être au contact."
+	if id_capacite != &"capacites-aider" and cible.taille > c.taille + 1:
+		return "La cible est trop grande."
+	if id_capacite == &"capacites-agripper" and cible.immunites_etats.has("etats-agrippe"):
+		return "La cible ne peut pas être agrippée."
+	return ""
+
+
+## Aider, Agripper ou Bousculer une cible au contact (coûte l'action). Agripper et Bousculer :
+## sauvegarde de Force ou de Dextérité (la meilleure) contre DD 8 + Force + maîtrise.
+## option de Bousculer : « pousser » (1 case) ou « a_terre ».
+func manoeuvre(c: Combattant, id_capacite: StringName, cible: Combattant, option: String = "pousser") -> String:
+	var raison := raison_manoeuvre(c, id_capacite, cible)
+	if not raison.is_empty():
+		return raison
+	c.actions -= 1
+	var fiche := catalogue.fiche(id_capacite)
+	if id_capacite == &"capacites-aider":
+		cible.modificateurs.append({"nom": "Aide", "chiffre": "aide_contre", "camp": c.camp, "valeur": true,
+			"fin": "debut_tour", "proprietaire": c.id, "origine": String(id_capacite)})
+		_noter("%s aide contre %s." % [c.nom, cible.nom])
+		return ""
+	var dd := 8 + c.modificateur_de("force") + c.maitrise
+	var bonus := maxi(cible.bonus_sauvegarde("force"), cible.bonus_sauvegarde("dexterite"))
+	var chance := RegleReussite.chance(bonus, dd)
+	var resiste := flux.reussite(chance)
+	_noter("%s tente %s contre %s : sauvegarde DD %d (%d %%) %s." % [c.nom, fiche.nom if fiche else "une manœuvre",
+		cible.nom, dd, chance, "réussie" if resiste else "ratée"])
+	if resiste:
+		return ""
+	if id_capacite == &"capacites-agripper":
+		cible.etats[&"etats-agrippe"] = {"source": c.id, "round": round, "origine": String(id_capacite)}
+		_noter("%s est agrippé." % cible.nom)
+	elif option == "a_terre":
+		cible.etats[&"etats-a-terre"] = {"source": c.id, "round": round, "origine": String(id_capacite)}
+		_noter("%s tombe à terre." % cible.nom)
+	else:
+		var direction := Vector2i(signi(cible.case.x - c.case.x), signi(cible.case.y - c.case.y))
+		var arrivee := cible.case + direction
+		var libre := true
+		for case_prise in empreinte(arrivee, cible.taille):
+			var autre := occupant(case_prise)
+			if not grille.contient(case_prise) or (grille is GrilleCarree and not (grille as GrilleCarree).est_franchissable(case_prise)) \
+					or (autre != null and autre != cible):
+				libre = false
+		if libre:
+			cible.case = arrivee
+			_noter("%s est repoussé." % cible.nom)
+			evenement.emit(&"deplacement", {"id": cible.id, "case": cible.case})
+			_verifier_les_prises()
+		else:
+			_noter("%s ne peut pas reculer." % cible.nom)
+	return ""
+
+
+## Une prise cesse quand celui qui agrippe tombe ou s'éloigne (Provisoire : il ne traîne
+## pas sa prise en se déplaçant).
+func _verifier_les_prises() -> void:
+	for c in combattants:
+		if not c.a_etat(&"etats-agrippe"):
+			continue
+		var source_id := str(c.etats[&"etats-agrippe"].get("source", ""))
+		var source: Combattant = null
+		for autre in combattants:
+			if autre.id == source_id:
+				source = autre
+		if source == null or not source.est_debout() or not c.est_present() or distance_entre(source, c) > 1:
+			c.etats.erase(&"etats-agrippe")
+			_noter("%s n'est plus agrippé." % c.nom)
+
+
 func _commencer_tour(c: Combattant) -> bool:
 	c.actions = 1
 	c.actions_bonus = 1
@@ -218,6 +312,7 @@ func _commencer_tour(c: Combattant) -> bool:
 	c.deja_ce_tour = {}
 	c.deplacement = c.vitesse()
 	_expirer(c, "debut_tour")
+	_verifier_les_prises()
 	# Recharge 5-6 des pouvoirs qui en ont une (toile de l'araignée).
 	for cle: String in c.ressources.keys():
 		if c.ressources[cle] == 0 and _a_recharge_5_6(c, cle) and flux.de(6) >= 5:
@@ -473,6 +568,7 @@ func deplacer(c: Combattant, destination: Vector2i) -> String:
 		c.case = pas
 		c.deplacement -= cout_pas
 	evenement.emit(&"deplacement", {"id": c.id, "case": c.case})
+	_verifier_les_prises()
 	return ""
 
 
@@ -523,6 +619,13 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 	for modif in a.modificateurs:
 		if modif.get("chiffre") == "avantage_attaque" and _conditions_vraies(modif.get("condition", []), a, cible, attaque, {}):
 			avantages += 1
+	# Aider : la prochaine attaque d'un allié de l'aidant contre cette cible a l'avantage.
+	if cible.modificateurs.any(func(m: Dictionary) -> bool: return m.get("chiffre") == "aide_contre" and m.get("camp") == a.camp \
+			and m.get("proprietaire") != a.id):
+		avantages += 1
+	# Agrippé : désavantage contre toute autre cible que celui qui l'agrippe (D&D 2024).
+	if a.a_etat(&"etats-agrippe") and str(a.etats[&"etats-agrippe"].get("source", "")) != cible.id:
+		desavantages += 1
 	return RegleReussite.combiner(avantages, desavantages)
 
 
@@ -541,6 +644,9 @@ func attaquer(c: Combattant, cible: Combattant, index_attaque: int = 0) -> Strin
 		return "Cible hors de portée ou hors de vue."
 	c.actions -= 1
 	_resoudre_attaque(c, cible, attaque)
+	# L'aide ne sert qu'une fois.
+	cible.modificateurs = cible.modificateurs.filter(func(m: Dictionary) -> bool:
+		return not (m.get("chiffre") == "aide_contre" and m.get("camp") == c.camp and m.get("proprietaire") != c.id))
 	_verifier_fin()
 	return ""
 

@@ -192,3 +192,27 @@ func test_capacites_jouables_au_clic() -> void:
 	var final := joue.ordre_final()
 	assert_eq(partie.executer(final), "")
 	assert_eq(final.bilan, apercu, "rejoué à l'identique, capacités comprises")
+
+
+func test_manoeuvre_jouee_et_rejouee() -> void:
+	var partie := _partie(3)
+	var joue := CombatJoue.ouvrir(partie, OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 1}]))
+	var faite := false
+	var tours := 0
+	while not joue.combat.est_fini() and tours < 60:
+		tours += 1
+		var c := joue.heros_actif()
+		var gobelin: Combattant = joue.combat.ennemis_de(c)[0]
+		if not faite and joue.combat.au_contact(c, gobelin):
+			assert_eq(joue.utiliser_contre("capacites-bousculer", gobelin, "a_terre"), "")
+			faite = true
+			if joue.heros_actif() == c:
+				assert_eq(joue.finir_tour(), "")
+			continue
+		_jouer_un_tour(joue)
+	assert_true(faite, "la manœuvre a été jouée")
+	var apercu := joue.combat.bilan()
+	var final := joue.ordre_final()
+	assert_eq(partie.executer(final), "")
+	assert_eq(final.bilan, apercu)
+	assert_true(joue.decisions.any(func(d: Dictionary) -> bool: return d.get("option") == "a_terre"))

@@ -8,7 +8,9 @@ signal case_survolee(case_plan: Vector2i)
 
 const COULEURS_DECOR := {
 	&"mur": Color(0.22, 0.2, 0.2), &"rocher": Color(0.38, 0.35, 0.32), &"muret": Color(0.55, 0.45, 0.32),
-	&"broussailles": Color(0.3, 0.45, 0.25), &"difficile": Color(0.35, 0.42, 0.5),
+	&"broussailles": Color(0.3, 0.45, 0.25), &"difficile": Color(0.5, 0.47, 0.42),
+	&"arbre": Color(0.16, 0.32, 0.16), &"hautes_herbes": Color(0.62, 0.68, 0.42),
+	&"eau": Color(0.45, 0.62, 0.8), &"eau_profonde": Color(0.22, 0.38, 0.62),
 }
 const FOND := Color(0.78, 0.74, 0.62)
 const TRAIT := Color(0, 0, 0, 0.12)

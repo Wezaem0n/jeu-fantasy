@@ -85,9 +85,13 @@ func _init(seed_partie: int = 0, catalogue_du_jeu: Catalogue = null) -> void:
 	_relier_horloge()
 
 
-## Plan de pleine nature de 30 × 30 cases sans décor (Provisoire, [02] 2.2).
-static func plan_par_defaut(_partie: Partie, _numero: int) -> GrillePlan:
-	return GrilleCarree.new(30, 30)
+## Le plan du combat : celui de la case où se trouve le groupe ([02], décor selon le type
+## de case ; même case, même plan). Une partie d'essai sans lancement se bat sur un plan vide.
+static func plan_par_defaut(partie: Partie, _numero: int) -> GrillePlan:
+	if partie.lancement == null or not partie.monde().contient(partie.position):
+		return GrilleCarree.new(30, 30)
+	return GenerateurPlan.pour_case(partie.hasard.seed_partie, partie.position,
+		str(partie.monde().cases[partie.position]["type"]), partie.reglages, OrdreCombattre.ECART_DE_DEPART)
 
 
 ## La carte du monde de la partie (6.8) : biomes, anneaux et zones de population.

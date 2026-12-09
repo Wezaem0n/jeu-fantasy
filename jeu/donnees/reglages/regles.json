@@ -167,5 +167,27 @@
     "part_de_la_chance": 0.5,
     "discretion_du_camp_base": 10,
     "agressivite_par_type": {"Bêtes": 50, "Humanoïdes": 25, "Monstruosités": 50, "Morts-vivants": 50, "Géants": 25, "Dragons": 25, "Fées": 0, "Plantes": 0, "Créatures artificielles": 0, "Célestes": 0, "Fiélons": 50, "Élémentaires": 25}
+  },
+  "plan": {
+    "_regle": "Plan de combat d'une case de carte ([02], decor_j1.json ; Proposé, densités Provisoires) : 30 × 30 cases, chaque élément couvre la part donnée du plan, en amas ; même case, même plan (tiré de la seed et de la case). Les zones de déploiement restent libres d'obstacles infranchissables et un chemin libre relie les deux camps. Provisoire (fil [06]) : Ruines et Cimetière, et le repli des types de case que [02] n'a pas encore décrits ; pas encore de relief (pentes), de lumière ni d'eau profonde nageable (elle compte comme terrain difficile).",
+    "taille": 30,
+    "amas_min": 2,
+    "amas_max": 9,
+    "elements": {"arbre": "arbre", "rocher_haut": "rocher", "colonne": "rocher", "rocher_bas": "muret", "caisse_meuble": "muret", "broussailles": "broussailles", "hautes_herbes": "hautes_herbes", "eboulis": "difficile", "gravats": "difficile", "eau_peu_profonde": "eau", "eau_profonde": "eau_profonde"},
+    "types_de_case": {
+      "Prairie": {"hautes_herbes": 20, "broussailles": 3, "rocher_bas": 2, "arbre": 1},
+      "Bosquet": {"arbre": 12, "broussailles": 15, "hautes_herbes": 10},
+      "Colline basse": {"hautes_herbes": 15, "rocher_bas": 4, "rocher_haut": 1},
+      "Forêt dense": {"arbre": 25, "broussailles": 25, "rocher_bas": 3},
+      "Clairière": {"arbre": 6, "broussailles": 8, "hautes_herbes": 20},
+      "Ruisseau": {"eau_peu_profonde": 8, "eau_profonde": 2, "arbre": 10, "broussailles": 10, "rocher_bas": 4},
+      "Colline": {"hautes_herbes": 10, "rocher_bas": 6, "rocher_haut": 3, "eboulis": 4},
+      "Vallon": {"hautes_herbes": 20, "broussailles": 6, "eau_peu_profonde": 3},
+      "Affleurement rocheux": {"rocher_haut": 10, "rocher_bas": 10, "eboulis": 10},
+      "Ruines": {"rocher_haut": 6, "gravats": 10, "rocher_bas": 5, "hautes_herbes": 10},
+      "Cimetière": {"rocher_bas": 8, "hautes_herbes": 12, "arbre": 2, "broussailles": 4}
+    },
+    "repli": {"Forêt tempérée": "Forêt dense", "Forêt ancienne": "Forêt dense", "Forêt ancienne et féerique": "Forêt dense", "Clairière féerique": "Clairière", "Cercle de champignons": "Clairière", "Plaines et prairies": "Prairie", "Collines": "Colline", "Montagnes": "Affleurement rocheux", "Pente rocheuse": "Affleurement rocheux", "Col": "Affleurement rocheux", "Pic infranchissable": "Affleurement rocheux", "Tertre funéraire": "Colline basse", "Ruines, cimetières, tertres": "Ruines"},
+    "par_defaut": "Prairie"
   }
 }

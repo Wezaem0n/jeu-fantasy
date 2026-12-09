@@ -18,6 +18,10 @@ const ROCHER := &"rocher"         ## rocher haut, tronc, colonne : idem
 const MURET := &"muret"           ## muret, caisse, chariot : difficile, demi-abri
 const BROUSSAILLES := &"broussailles" ## difficile, vue légèrement obscurcie
 const DIFFICILE := &"difficile"   ## eau peu profonde, boue, gravats, neige
+const ARBRE := &"arbre"           ## tronc : comme un rocher haut (infranchissable, bloque la vue)
+const HAUTES_HERBES := &"hautes_herbes" ## normal, vue légèrement obscurcie (cachette, pas encore jouée)
+const EAU := &"eau"               ## eau peu profonde : difficile
+const EAU_PROFONDE := &"eau_profonde" ## nage : difficile en attendant la nage (Provisoire)
 
 ## Demi-angle d'un cône D&D : largeur au bout = longueur, soit atan(1/2).
 const DEMI_ANGLE_CONE := 26.57
@@ -52,11 +56,11 @@ func est_franchissable(case: Vector2i) -> bool:
 
 
 func est_difficile(case: Vector2i) -> bool:
-	return decor.get(case, &"") in [MURET, BROUSSAILLES, DIFFICILE]
+	return decor.get(case, &"") in [MURET, BROUSSAILLES, DIFFICILE, EAU, EAU_PROFONDE]
 
 
 func _bloque_la_vue(case: Vector2i) -> bool:
-	return decor.get(case, &"") in [MUR, ROCHER]
+	return decor.get(case, &"") in [MUR, ROCHER, ARBRE]
 
 
 func distance(a: Vector2i, b: Vector2i) -> int:

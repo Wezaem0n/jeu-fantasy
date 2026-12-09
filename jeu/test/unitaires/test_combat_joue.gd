@@ -168,3 +168,27 @@ func test_l_ecran_de_combat_joue_et_rend_l_ordre() -> void:
 	assert_eq(rendus.size(), 1)
 	assert_eq(partie.executer(rendus[0]), "")
 	assert_eq(rendus[0].bilan, ecran.joue.combat.bilan())
+
+
+func test_capacites_jouables_au_clic() -> void:
+	var partie := _partie()
+	var joue := CombatJoue.ouvrir(partie, OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 2}]))
+	var c := joue.heros_actif()
+	if c == null:
+		pending("le combat a fini avant le premier tour du héros")
+		return
+	var ids := joue.capacites_jouables().map(func(cap: Dictionary) -> String: return cap["id"])
+	assert_true(ids.has("capacites-esquiver"), "Esquiver est proposé")
+	assert_true(ids.has("capacites-second-souffle"), "Second souffle du Guerrier")
+	assert_eq(joue.utiliser("capacites-esquiver"), "")
+	assert_eq(c.actions, 0, "Esquiver coûte l'action")
+	assert_false(joue.capacites_jouables().any(func(cap: Dictionary) -> bool: return cap["id"] == "capacites-esquiver"))
+	assert_eq(joue.utiliser("capacites-second-souffle"), "")
+	assert_false(joue.capacites_jouables().any(func(cap: Dictionary) -> bool: return cap["id"] == "capacites-second-souffle"),
+		"Second souffle utilisé : plus proposé")
+	joue.finir_tour()
+	joue.finir_avec_l_ia()
+	var apercu := joue.combat.bilan()
+	var final := joue.ordre_final()
+	assert_eq(partie.executer(final), "")
+	assert_eq(final.bilan, apercu, "rejoué à l'identique, capacités comprises")

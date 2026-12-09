@@ -19,6 +19,7 @@ var plan: PlanDeCombat
 var _titre: Label
 var _etat: Label
 var _attaques: VBoxContainer
+var _capacites: HFlowContainer
 var _survol: Label
 var _journal: RichTextLabel
 var _message: Label
@@ -83,6 +84,8 @@ func _construire() -> void:
 	_etat = _label(colonne, 14)
 	_attaques = VBoxContainer.new()
 	colonne.add_child(_attaques)
+	_capacites = HFlowContainer.new()
+	colonne.add_child(_capacites)
 	_bouton_finir = _bouton(colonne, "Finir le tour", func() -> void: _jouer(joue.finir_tour()))
 	_bouton_ia_tour = _bouton(colonne, "L'IA joue ce tour", func() -> void: _jouer(joue.laisser_l_ia()))
 	_bouton_ia_tout = _bouton(colonne, "L'IA finit le combat", func() -> void:
@@ -178,6 +181,15 @@ func _rafraichir() -> void:
 				attaque_choisie = index if attaque_choisie != index else -1
 				_rafraichir())
 			_attaques.add_child(b)
+	for enfant in _capacites.get_children():
+		enfant.queue_free()
+	for cap in joue.capacites_jouables():
+		var b := Button.new()
+		var cout := {"action": "action", "action_bonus": "action bonus", "gratuit": "gratuit"}
+		b.text = "%s (%s)" % [cap["nom"], cout.get(cap["cout"], cap["cout"])]
+		var id_cap: String = cap["id"]
+		b.pressed.connect(func() -> void: _jouer(joue.utiliser(id_cap)))
+		_capacites.add_child(b)
 	for b in [_bouton_finir, _bouton_ia_tour, _bouton_ia_tout]:
 		b.disabled = c == null
 	_journal.text = "\n".join(combat.journal.slice(maxi(0, combat.journal.size() - 40)))

@@ -59,7 +59,8 @@ func test_mains_brulantes_dans_le_cone_et_le_mana_reste_depense() -> void:
 		return
 	assert_eq(c.mana, 4)
 	var ids := joue.sorts_jouables().map(func(s: Dictionary) -> String: return s["id"])
-	assert_eq(ids, ["sorts-projectile-magique", "sorts-mains-brulantes", "sorts-vague-tonnante"])
+	assert_eq(ids, ["sorts-projectile-magique", "sorts-mains-brulantes", "sorts-vague-tonnante", "sorts-sommeil"],
+		"Bouclier se lance en réaction, pas au clic")
 	# Les gobelins viennent au contact ; on rapproche la cible pour l'essai.
 	var gobelin: Combattant = joue.combat.ennemis_de(c)[0]
 	gobelin.case = c.case + Vector2i(0, 2)
@@ -118,7 +119,7 @@ func test_refus_sans_mana_ou_hors_de_portee() -> void:
 
 
 ## Un Magicien en (5, 5) contre des gobelins posés à la main, au tour du Magicien.
-func _magicien_contre(cases: Array) -> Combat:
+func _magicien_contre(cases: Array, numero: int = 5) -> Combat:
 	var partie := _partie()
 	var mage := Combattant.depuis_personnage(partie.heros_principal(), catalogue, reglages)
 	mage.case = Vector2i(5, 5)
@@ -127,7 +128,7 @@ func _magicien_contre(cases: Array) -> Combat:
 		var g := Combattant.depuis_monstre(catalogue.fiche(&"monstres-gobelin"), i + 1, catalogue)
 		g.case = cases[i]
 		liste.append(g)
-	var combat := Combat.new(GrilleCarree.new(30, 30), liste, Hasard.flux(31, "combat", [5]), catalogue, reglages)
+	var combat := Combat.new(GrilleCarree.new(30, 30), liste, Hasard.flux(31, "combat", [numero]), catalogue, reglages)
 	combat.commencer()
 	var garde := 0
 	while combat.acteur() != mage and garde < 20:
@@ -178,3 +179,53 @@ func test_les_dards_en_trop_passent_a_l_ennemi_suivant() -> void:
 	assert_true(premier.mort, "le premier dard l'achève")
 	assert_lt(second.pv, second.pv_max, "les deux autres dards vont au gobelin suivant")
 	assert_gte(second.pv_max - second.pv, 4, "2 dards de 1d4+1")
+
+
+func test_bouclier_en_reaction() -> void:
+	var combat := _magicien_contre([Vector2i(5, 6)])
+	var mage := combat.combattants[0]
+	var gobelin := combat.combattants[1]
+	assert_true(combat.peut_lancer_bouclier(mage))
+	assert_string_contains(combat.raison_sort(mage, &"sorts-bouclier", mage.case), "réaction")
+	# Le gobelin frappe jusqu'à ce qu'un coup ne rate que grâce au Bouclier.
+	var attaque := gobelin.attaques_au_contact()[0]
+	mage.pv_max = 999
+	mage.pv = 999
+	for i in 60:
+		if not combat.peut_lancer_bouclier(mage):
+			break
+		combat._resoudre_attaque(gobelin, mage, attaque)
+	assert_false(mage.reaction, "Bouclier lancé")
+	assert_eq(mage.mana, 2)
+	assert_eq(mage.ca(), mage.ca_base + 5)
+	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("lance Bouclier")))
+	# Jusqu'au début de son tour, Projectile magique ne le touche pas.
+	assert_true(mage.a_modificateur("immunite", "projectile_magique"))
+	combat._expirer(mage, "debut_tour")
+	assert_eq(mage.ca(), mage.ca_base)
+
+
+func test_sommeil_en_deux_temps() -> void:
+	var combat: Combat
+	var gobelin: Combattant
+	for numero in range(1, 30):
+		combat = _magicien_contre([Vector2i(5, 9), Vector2i(6, 9)], numero)
+		if combat.acteur() != combat.combattants[0]:
+			continue
+		assert_eq(combat.lancer_sort(combat.combattants[0], &"sorts-sommeil", Vector2i(5, 9)), "")
+		gobelin = combat.combattants[1]
+		if gobelin.a_etat(&"etats-neutralise"):
+			break
+	assert_true(gobelin.a_etat(&"etats-neutralise"), "une sauvegarde ratée neutralise")
+	var mage := combat.combattants[0]
+	assert_false(gobelin.est_debout(), "neutralisé : il ne joue pas")
+	combat._expirer(gobelin, "fin_tour")
+	assert_false(gobelin.a_etat(&"etats-neutralise"))
+	if gobelin.a_etat(&"etats-inconscient"):
+		assert_false(gobelin.est_debout())
+		combat.infliger_degats(gobelin, 1, "tranchant", false, mage)
+		assert_false(gobelin.a_etat(&"etats-inconscient"), "les dégâts le réveillent")
+	# Un mort-vivant ne dort pas.
+	var squelette := Combattant.depuis_monstre(catalogue.fiche(&"monstres-gobelin"), 9, catalogue)
+	squelette.type_creature = "mort_vivant"
+	assert_true(combat._ne_dort_pas(squelette))

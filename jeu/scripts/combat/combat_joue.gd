@@ -125,6 +125,8 @@ func sorts_jouables() -> Array[Dictionary]:
 	if c == null:
 		return liste
 	for fiche in c.sorts:
+		if str(fiche.valeur("type_action", "")) == "reaction":
+			continue
 		var niveau := int(fiche.valeur("niveau", 1))
 		var cout := Mana.cout(niveau, combat.reglages)
 		liste.append({"id": String(fiche.identifiant), "nom": fiche.nom, "cout": cout,

@@ -22,6 +22,7 @@ const ARBRE := &"arbre"           ## tronc : comme un rocher haut (infranchissab
 const HAUTES_HERBES := &"hautes_herbes" ## normal, vue légèrement obscurcie (cachette, pas encore jouée)
 const EAU := &"eau"               ## eau peu profonde : difficile
 const EAU_PROFONDE := &"eau_profonde" ## nage : difficile en attendant la nage (Provisoire)
+const FOSSE := &"fosse"           ## fosse : difficile ; y entrer fait tomber (1d6, à terre, fin du déplacement)
 
 ## Demi-angle d'un cône D&D : largeur au bout = longueur, soit atan(1/2).
 const DEMI_ANGLE_CONE := 26.57
@@ -63,7 +64,7 @@ func est_franchissable(case: Vector2i) -> bool:
 
 
 func est_difficile(case: Vector2i) -> bool:
-	return decor.get(case, &"") in [MURET, BROUSSAILLES, DIFFICILE, EAU, EAU_PROFONDE]
+	return decor.get(case, &"") in [MURET, BROUSSAILLES, DIFFICILE, EAU, EAU_PROFONDE, FOSSE]
 
 
 func _bloque_la_vue(case: Vector2i) -> bool:

@@ -88,3 +88,39 @@ func test_le_donjon_de_la_quete_se_joue_dans_une_salle() -> void:
 	assert_true((combat.grille as GrilleCarree).ecart_de_depart >= 0, "plan de salle")
 	assert_eq(combat.moment, "donjon")
 	assert_eq(partie.groupe_en_combat, -1)
+
+
+func test_portes_couloirs_et_fosses_de_la_salle() -> void:
+	var portes := 0
+	for salle in range(1, 13):
+		var g := GenerateurPlan.salle_de_donjon(7, Vector2i(5, 2), salle, reglages)
+		# Le couloir d'entrée mène au bord du plan : on peut fuir.
+		assert_true(GenerateurPlan.chemin_libre(g, Vector2i(15, 3), Vector2i(15, 0)), "salle %d : couloir d'entrée" % salle)
+		for bord in [Vector2i(0, -1), Vector2i(29, -1), Vector2i(-1, 29)]:
+			for i in 30:
+				var c := Vector2i(bord.x if bord.x >= 0 else i, bord.y if bord.y >= 0 else i)
+				if g.est_franchissable(c) and GenerateurPlan.chemin_libre(g, Vector2i(15, 3), c):
+					portes += 1
+					break
+	assert_gt(portes, 0, "des salles ont d'autres portes")
+	# Une fosse : on y tombe.
+	var partie := Partie.lancer(Lancement.new(7, {"nom": "Ilse", "espece": "especes-humain",
+		"classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), catalogue)
+	var grille := GrilleCarree.new(30, 30)
+	grille.poser(Vector2i(15, 5), GrilleCarree.FOSSE)
+	var combat := Combat.preparer(grille, partie.groupe, [{"fiche": "monstres-gobelin", "nombre": 1}],
+		Hasard.flux(7, "combat", [1]), catalogue, reglages, 12)
+	combat.commencer()
+	var heros := combat.heros()[0]
+	while combat.acteur() != heros and not combat.est_fini():
+		combat.jouer_ia(combat.acteur())
+	if combat.acteur() != heros:
+		pending("combat fini avant le tour du héros")
+		return
+	heros.case = Vector2i(15, 3)
+	var pv := heros.pv
+	assert_eq(combat.deplacer(heros, Vector2i(15, 5)), "")
+	assert_eq(heros.case, Vector2i(15, 5))
+	assert_lt(heros.pv, pv, "1d6 en tombant")
+	assert_true(heros.a_etat(&"etats-a-terre"))
+	assert_eq(heros.deplacement, 0)

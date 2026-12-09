@@ -31,8 +31,15 @@
       "sorts": [
         "sorts-projectile-magique",
         "sorts-mains-brulantes",
-        "sorts-vague-tonnante"
-      ]
+        "sorts-vague-tonnante",
+        "sorts-bouclier",
+        "sorts-sommeil"
+      ],
+      "preparation": {
+        "_regle": "Grimoire et sorts préparés ([03], D&D 2024 ; Provisoire) : le grimoire de départ contient les sorts ci-dessus (plus Armure du mage quand elle sera codée) ; le Magicien en prépare une partie à chaque repos long ; seuls les sorts préparés se lancent ; les tours de magie restent toujours disponibles. Sorts préparés par rang (niveau D&D) : 4, 5, 6… (table D&D 2024 du Magicien).",
+        "par_defaut": ["sorts-projectile-magique", "sorts-sommeil", "sorts-bouclier", "sorts-mains-brulantes"],
+        "par_rang": [4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 18, 19, 21, 22, 23, 24, 25]
+      }
     }
   },
   "combat": {
@@ -199,7 +206,7 @@
     "taille": 30,
     "amas_min": 2,
     "amas_max": 9,
-    "elements": {"arbre": "arbre", "rocher_haut": "rocher", "colonne": "rocher", "rocher_bas": "muret", "caisse_meuble": "muret", "broussailles": "broussailles", "hautes_herbes": "hautes_herbes", "eboulis": "difficile", "gravats": "difficile", "eau_peu_profonde": "eau", "eau_profonde": "eau_profonde"},
+    "elements": {"arbre": "arbre", "rocher_haut": "rocher", "colonne": "rocher", "rocher_bas": "muret", "caisse_meuble": "muret", "broussailles": "broussailles", "hautes_herbes": "hautes_herbes", "eboulis": "difficile", "gravats": "difficile", "eau_peu_profonde": "eau", "eau_profonde": "eau_profonde", "fosse": "fosse"},
     "types_de_case": {
       "Prairie": {"hautes_herbes": 20, "broussailles": 3, "rocher_bas": 2, "arbre": 1},
       "Bosquet": {"arbre": 12, "broussailles": 15, "hautes_herbes": 10},
@@ -213,7 +220,7 @@
       "Ruines": {"rocher_haut": 6, "gravats": 10, "rocher_bas": 5, "hautes_herbes": 10},
       "Cimetière": {"rocher_bas": 8, "hautes_herbes": 12, "arbre": 2, "broussailles": 4}
     },
-    "salle_de_donjon": {"_regle": "Salle de donjon ([02] decor_j1.json ; Provisoire, fil [06]) : pièce de 8 à 14 cases de côté murée au milieu du plan, héros entrant par le haut, monstres au fond ; colonnes 3 %, caisses 5 %, gravats 5 % ; ténèbres, 1 salle habitée sur 2 éclairée par deux torches murales (vive 4, faible 4). Pas encore : estrade, fosses, portes et couloirs.", "cote_min": 8, "cote_max": 14, "elements": {"colonne": 3, "caisse_meuble": 5, "gravats": 5}, "salles_eclairees_pct": 50},
+    "salle_de_donjon": {"_regle": "Salle de donjon ([02] decor_j1.json ; Provisoire, fil [06]) : pièce de 8 à 14 cases de côté murée au milieu du plan, héros entrant par le haut, monstres au fond ; colonnes 3 %, caisses 5 %, gravats 5 % ; ténèbres, 1 salle habitée sur 2 éclairée par deux torches murales (vive 4, faible 4). Porte d'entrée en haut et 0 à 2 autres portes, chacune avec un couloir de 2 cases de large jusqu'au bord du plan (on peut fuir par là). Fosse (1 %) : terrain difficile ; y entrer fait tomber : 1d6 contondants, à terre, fin du déplacement. Pas encore : l'estrade (attend le relief, V1).", "cote_min": 8, "cote_max": 14, "elements": {"colonne": 3, "caisse_meuble": 5, "gravats": 5, "fosse": 1}, "salles_eclairees_pct": 50, "portes_en_plus_max": 2},
     "repli": {"Forêt tempérée": "Forêt dense", "Forêt ancienne": "Forêt dense", "Forêt ancienne et féerique": "Forêt dense", "Clairière féerique": "Clairière", "Cercle de champignons": "Clairière", "Plaines et prairies": "Prairie", "Collines": "Colline", "Montagnes": "Affleurement rocheux", "Pente rocheuse": "Affleurement rocheux", "Col": "Affleurement rocheux", "Pic infranchissable": "Affleurement rocheux", "Tertre funéraire": "Colline basse", "Ruines, cimetières, tertres": "Ruines"},
     "par_defaut": "Prairie"
   },

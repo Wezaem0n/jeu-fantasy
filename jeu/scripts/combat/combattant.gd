@@ -247,8 +247,8 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 	c.mana = Mana.disponible(p, catalogue, reglages)
 	c.mana_depart = c.mana
 	c.sort_max = Mana.sort_max(p, catalogue, reglages)
-	for id_sort: Variant in paquetage.get("sorts", []):
-		var fiche_sort := catalogue.fiche(StringName(str(id_sort)))
+	for id_sort in Grimoire.lancables(p, reglages):
+		var fiche_sort := catalogue.fiche(StringName(id_sort))
 		if fiche_sort:
 			c.sorts.append(fiche_sort)
 	# Capacités de classe du paquetage, gardées si le niveau D&D les donne déjà ;

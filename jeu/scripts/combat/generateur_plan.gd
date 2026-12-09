@@ -96,9 +96,11 @@ static func pour_case(seed_partie: int, case_carte: Vector2i, type_case: String,
 
 
 ## Une salle de donjon ([02], decor_j1.json, « Salle de donjon » ; Provisoire, fil [06]) :
-## une pièce de 8 × 8 à 14 × 14 cases murée au milieu du plan, les héros entrent par le
-## haut ; colonnes, caisses et gravats ; ténèbres, sauf 1 salle habitée sur 2 éclairée par
-## deux torches murales. Même site, même salle, même plan (flux « plan »).
+## une pièce de 8 × 8 à 14 × 14 cases murée au milieu du plan, les héros entrent par une
+## porte en haut ; 0 à 2 autres portes ; chaque porte ouvre sur un couloir de 2 cases de
+## large qui mène au bord du plan (on peut fuir par là) ; colonnes, caisses, gravats et
+## fosses ; ténèbres, sauf 1 salle habitée sur 2 éclairée par deux torches murales.
+## Même site, même salle, même plan (flux « plan »).
 static func salle_de_donjon(seed_partie: int, case_site: Vector2i, salle: int, reglages: Reglages) -> GrilleCarree:
 	var regle: Dictionary = reglages.valeur("plan.salle_de_donjon", {})
 	var cote := int(reglages.valeur("plan.taille", 30))
@@ -114,6 +116,22 @@ static func salle_de_donjon(seed_partie: int, case_site: Vector2i, salle: int, r
 			if not dedans.has_point(Vector2i(x, y)):
 				grille.poser(Vector2i(x, y), GrilleCarree.MUR)
 	grille.ecart_de_depart = maxi(2, hauteur - 4)
+	# Porte d'entrée en haut et son couloir, puis les autres portes (gauche, droite, bas).
+	_couloir(grille, Vector2i(cote / 2 - 1, 0), Vector2i(cote / 2, y0 - 1))
+	var portes_max := int(regle.get("portes_en_plus_max", 2))
+	var cotes := ["gauche", "droite", "bas"]
+	for i in flux.entier(0, portes_max):
+		var cote_porte: String = cotes.pop_at(flux.entier(0, cotes.size() - 1))
+		match cote_porte:
+			"gauche", "droite":
+				var y := flux.entier(y0 + 2, y0 + hauteur - 3)
+				if cote_porte == "gauche":
+					_couloir(grille, Vector2i(0, y), Vector2i(x0 - 1, y + 1))
+				else:
+					_couloir(grille, Vector2i(x0 + largeur, y), Vector2i(cote - 1, y + 1))
+			"bas":
+				var x := flux.entier(x0 + 1, x0 + largeur - 3)
+				_couloir(grille, Vector2i(x, y0 + hauteur), Vector2i(x + 1, cote - 1))
 	var elements: Dictionary = reglages.valeur("plan.elements", {})
 	var parts: Dictionary = regle.get("elements", {})
 	var noms: Array = parts.keys()
@@ -137,6 +155,14 @@ static func salle_de_donjon(seed_partie: int, case_site: Vector2i, salle: int, r
 				"faible": int(reglages.valeur("lumiere.torche_faible", 4))})
 	_garder_un_chemin(grille, Vector2i(cote / 2, 3), Vector2i(cote / 2, 3 + grille.ecart_de_depart))
 	return grille
+
+
+## Ouvre un couloir (rectangle de coin a à coin b, bornes comprises) dans les murs.
+static func _couloir(grille: GrilleCarree, a: Vector2i, b: Vector2i) -> void:
+	for x in range(mini(a.x, b.x), maxi(a.x, b.x) + 1):
+		for y in range(mini(a.y, b.y), maxi(a.y, b.y) + 1):
+			grille.decor.erase(Vector2i(x, y))
+	grille._cache_abri.clear()
 
 
 ## Un chemin libre relie les deux camps ; sinon on ouvre une colonne au milieu du plan.

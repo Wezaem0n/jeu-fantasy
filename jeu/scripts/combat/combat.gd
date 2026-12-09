@@ -440,6 +440,8 @@ func raison_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 	var fiche := sort_de(c, id_sort)
 	if fiche == null:
 		return "Sort inconnu."
+	if str(fiche.valeur("type_action", "")) == "reaction":
+		return "%s se lance en réaction, quand on est touché." % fiche.nom
 	if c.actions <= 0:
 		return "Plus d'action ce tour."
 	var niveau := int(fiche.valeur("niveau", 1))
@@ -507,13 +509,26 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 			var stat := str(fiche.valeur("sauvegarde_stat", "dexterite"))
 			for cible in touches:
 				var chance := RegleReussite.chance(cible.bonus_sauvegarde(stat), dd)
+				if not _etat_en_deux_temps(fiche).is_empty() and _ne_dort_pas(cible):
+					_noter("%s ne dort pas : Sommeil n'a pas d'effet." % cible.nom)
+					continue
 				var reussie := flux.reussite(chance)
 				_noter("%s : sauvegarde de %s DD %d (%d %%) %s." % [cible.nom, stat, dd, chance, "réussie" if reussie else "ratée"])
 				var montant := degats / 2 if reussie and bool(fiche.valeur("moitie_si_reussite", false)) else (0 if reussie else degats)
 				if montant > 0:
 					infliger_degats(cible, montant, type_degats, false, c)
 				var etat := str(fiche.valeur("etat_inflige", ""))
-				if not reussie and not etat.is_empty() and cible.est_present():
+				var en_deux_temps := _etat_en_deux_temps(fiche)
+				if not reussie and not en_deux_temps.is_empty() and cible.est_present():
+					# Sommeil (D&D 2024) : neutralisé jusqu'à la fin de son prochain tour, puis
+					# nouvelle sauvegarde ; ratée, il s'endort.
+					var puis: Dictionary = en_deux_temps.get("puis", {})
+					cible.etats[StringName(str(en_deux_temps.get("etat", "etats-neutralise")))] = {"source": c.id, "round": round,
+						"origine": String(id_sort), "puis": {"stat": str((puis.get("sauvegarde", {}) as Dictionary).get("stat", stat)),
+						"dd": dd, "etat": str((puis.get("si_echec", {}) as Dictionary).get("etat", "etats-inconscient")),
+						"jusqu_au_round": round + int(fiche.valeur("duree", 10))}}
+					_noter("%s : neutralisé." % cible.nom)
+				elif not reussie and not etat.is_empty() and cible.est_present():
 					cible.etats[StringName(etat)] = {"source": c.id, "round": round, "origine": String(id_sort)}
 				# Briques « deplacement » du sort sur une sauvegarde ratée (Vague tonnante : repousse).
 				for brique: Dictionary in fiche.valeur("effets", []):
@@ -525,6 +540,73 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 	evenement.emit(&"sort", {"id": c.id, "sort": String(id_sort), "cases": cases.size(), "touches": touches.size()})
 	_verifier_fin()
 	return ""
+
+
+## La brique d'état d'un sort qui agit en deux temps (Sommeil), ou {}.
+static func _etat_en_deux_temps(fiche: FicheData) -> Dictionary:
+	for brique: Dictionary in fiche.valeur("effets", []):
+		if brique.get("brique") == "etat" and brique.has("puis"):
+			return brique
+	return {}
+
+
+## Les créatures qui ne dorment pas réussissent d'office (D&D 2024 : elfes, morts-vivants,
+## créatures artificielles ; Provisoire : lu sur le type et l'espèce).
+func _ne_dort_pas(c: Combattant) -> bool:
+	if c.type_creature in ["mort_vivant", "artificiel"]:
+		return true
+	return c.est_personnage and c.personnage and String(c.personnage.espece).contains("elfe")
+
+
+## Fin du tour d'une créature : le Sommeil passe au second temps, ou cesse (durée, lanceur
+## tombé). Un dormeur se réveille aussi quand il subit des dégâts (infliger_degats).
+func _sommeil_fin_de_tour(c: Combattant) -> void:
+	for id_etat: StringName in c.etats.keys():
+		var info: Dictionary = c.etats[id_etat]
+		if info.has("puis"):
+			c.etats.erase(id_etat)
+			var puis: Dictionary = info["puis"]
+			var reussie := flux.reussite(RegleReussite.chance(c.bonus_sauvegarde(str(puis["stat"])), int(puis["dd"])))
+			_noter("%s : sauvegarde de %s DD %d %s." % [c.nom, puis["stat"], int(puis["dd"]), "réussie" if reussie else "ratée"])
+			if not reussie and c.est_present() and c.pv > 0:
+				c.etats[StringName(str(puis["etat"]))] = {"source": info["source"], "round": round, "origine": info["origine"],
+					"endormi": true, "jusqu_au_round": int(puis["jusqu_au_round"])}
+				_noter("%s s'endort." % c.nom)
+		elif info.get("endormi", false):
+			var lanceur := _par_id(str(info.get("source", "")))
+			if round > int(info.get("jusqu_au_round", 0)) or lanceur == null or not lanceur.est_debout():
+				c.etats.erase(id_etat)
+				_noter("%s se réveille." % c.nom)
+
+
+func _par_id(id_combattant: String) -> Combattant:
+	for x in combattants:
+		if x.id == id_combattant:
+			return x
+	return null
+
+
+## Bouclier ([02] fiche Sort ; D&D) : réaction, +5 CA et immunité à Projectile magique
+## jusqu'au début de son prochain tour.
+func peut_lancer_bouclier(c: Combattant) -> bool:
+	if not c.est_debout() or not c.reaction:
+		return false
+	for fiche in c.sorts:
+		if fiche.identifiant == &"sorts-bouclier":
+			var niveau := int(fiche.valeur("niveau", 1))
+			return niveau <= c.sort_max and c.mana >= Mana.cout(niveau, reglages)
+	return false
+
+
+func _lancer_bouclier(c: Combattant) -> void:
+	var cout := Mana.cout(1, reglages)
+	c.reaction = false
+	c.mana -= cout
+	c.cache = 0
+	for chiffre_valeur in [["ca", 5], ["immunite", "projectile_magique"]]:
+		c.modificateurs.append({"nom": "Bouclier", "chiffre": chiffre_valeur[0], "valeur": chiffre_valeur[1],
+			"fin": "debut_tour", "proprietaire": c.id, "origine": "sorts-bouclier"})
+	_noter("%s lance Bouclier en réaction (%d mana, reste %d)." % [c.nom, cout, c.mana])
 
 
 ## La brique de dégâts répétée et répartie librement d'un sort (Projectile magique), ou {}.
@@ -549,6 +631,11 @@ func _lancer_les_dards(c: Combattant, fiche: FicheData, cible: Combattant, briqu
 			if autres.is_empty():
 				break
 			visee = _plus_proche(c, autres)
+		if not visee.a_modificateur("immunite", "projectile_magique") and peut_lancer_bouclier(visee):
+			_lancer_bouclier(visee)
+		if visee.a_modificateur("immunite", "projectile_magique"):
+			_noter("Le Bouclier de %s arrête le dard." % visee.nom)
+			continue
 		var montant := flux.des(int(des.get("nombre", 1)), int(des.get("faces", 4)), int(des.get("bonus", 0)))
 		infliger_degats(visee, montant, str(brique.get("type", fiche.valeur("degats_type", "force"))), false, c)
 
@@ -611,6 +698,22 @@ func manoeuvre(c: Combattant, id_capacite: StringName, cible: Combattant, option
 	return ""
 
 
+## Une case de la créature est une fosse.
+func _dans_une_fosse(coin: Vector2i, taille: int) -> bool:
+	var g := grille as GrilleCarree
+	return g != null and Combat.empreinte(coin, taille).any(func(x: Vector2i) -> bool: return g.decor.get(x, &"") == GrilleCarree.FOSSE)
+
+
+## Tomber dans une fosse (Provisoire, fil [06] ; D&D : 1d6 par 3 m de chute) : 1d6
+## contondants, à terre, fin du déplacement.
+func _tomber(c: Combattant) -> void:
+	_noter("%s tombe dans une fosse." % c.nom)
+	c.deplacement = 0
+	infliger_degats(c, flux.des(1, 6), "contondant", false, null)
+	if c.est_present() and not c.immunites_etats.has("etats-a-terre"):
+		c.etats[&"etats-a-terre"] = {"source": "", "round": round, "origine": "fosse"}
+
+
 ## Repousse la cible d'au plus « cases » cases, en s'éloignant de la source ; elle s'arrête
 ## devant un obstacle, une autre créature ou le bord. Renvoie les cases parcourues.
 func pousser(source: Combattant, cible: Combattant, cases: int) -> int:
@@ -626,8 +729,12 @@ func pousser(source: Combattant, cible: Combattant, cases: int) -> int:
 				libre = false
 		if not libre:
 			break
+		var dans_une_fosse := _dans_une_fosse(cible.case, cible.taille)
 		cible.case = arrivee
 		faites += 1
+		if not dans_une_fosse and _dans_une_fosse(cible.case, cible.taille):
+			_tomber(cible)
+			break
 	if faites > 0:
 		_noter("%s est repoussé de %d case(s)." % [cible.nom, faites])
 		evenement.emit(&"deplacement", {"id": cible.id, "case": cible.case})
@@ -915,8 +1022,12 @@ func deplacer(c: Combattant, destination: Vector2i) -> String:
 		if not c.est_debout():
 			return ""
 		diagonales += int(grille.est_diagonale(c.case, pas))
+		var dans_une_fosse := _dans_une_fosse(c.case, c.taille)
 		c.case = pas
 		c.deplacement -= cout_pas
+		if not dans_une_fosse and _dans_une_fosse(c.case, c.taille):
+			_tomber(c)
+			break
 	evenement.emit(&"deplacement", {"id": c.id, "case": c.case})
 	_verifier_les_prises()
 	_verifier_les_cachettes()
@@ -1009,7 +1120,16 @@ func attaquer(c: Combattant, cible: Combattant, index_attaque: int = 0) -> Strin
 
 func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) -> Dictionary:
 	var chance := chance_de_toucher(a, cible, attaque)
-	var touche := flux.reussite(chance)
+	var jet := flux.de(100)
+	var touche := jet <= chance
+	# Bouclier (réaction) : lancé si +5 à la CA fait rater ce coup (fiche : « le jeu propose
+	# Bouclier quand +5 le ferait rater » ; Provisoire, fil [06] : lancé d'office).
+	if touche and peut_lancer_bouclier(cible):
+		var chance_bouclier := RegleReussite.chance(int(attaque["bonus"]) + a.total_modificateurs("attaque"),
+			cible.ca() + 5 + abri_depuis(a.case, a.taille, a, cible), _avantage(a, cible, attaque))
+		if jet > chance_bouclier:
+			_lancer_bouclier(cible)
+			touche = false
 	# Attaquer révèle l'attaquant caché (après l'avantage de ce coup).
 	a.cache = 0
 	var resultat := {"touche": touche, "critique": false, "degats": 0, "chance": chance}
@@ -1034,6 +1154,10 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 	var subis := cible.degats_apres_resistance(montant, type_degats)
 	if subis <= 0 or not cible.est_present():
 		return 0
+	for id_etat: StringName in cible.etats.keys():
+		if (cible.etats[id_etat] as Dictionary).get("endormi", false):
+			cible.etats.erase(id_etat)
+			_noter("%s se réveille." % cible.nom)
 	if cible.est_personnage and cible.pv <= 0:
 		# Déjà à terre : chaque coup est un échec contre la mort, deux pour un critique (D&D).
 		cible.jets_rates += 2 if critique else 1
@@ -1298,6 +1422,8 @@ func _conditions_vraies(conditions: Variant, a: Combattant, cible: Combattant, a
 
 
 func _expirer(c: Combattant, moment: String) -> void:
+	if moment == "fin_tour":
+		_sommeil_fin_de_tour(c)
 	for autre in combattants:
 		autre.modificateurs = autre.modificateurs.filter(func(m: Dictionary) -> bool:
 			return not (m.get("fin") == moment and m.get("proprietaire") == c.id))

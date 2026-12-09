@@ -74,6 +74,10 @@ var mana_depart: int = 0
 var mana: int = 0
 var sort_max: int = 0
 var carac_incantation: String = "intelligence"
+## Vision dans le noir, en cases (0 = aucune), et torche allumée (lumière vive sur 4 cases,
+## faible sur 4 de plus ; [02] 2.3 et D&D).
+var vision_nuit: int = 0
+var torche: bool = false
 
 
 ## Encore dans le combat : ni mort, ni sorti, ni rendu (peut être à terre à 0 PV).
@@ -186,6 +190,7 @@ static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) 
 	c.profil = str(fiche.valeur("comportement", "agressif"))
 	c.intelligence = int(c.caracteristiques.get("intelligence", 10))
 	c.type_creature = str(fiche.valeur("type_creature", ""))
+	c.vision_nuit = int((fiche.valeur("sens", {}) as Dictionary).get("vision_nuit", 0))
 	c.est_chef = RANGS_DE_CHEF.has(str(fiche.valeur("rang", "")))
 	c.taille = int(fiche.valeur("taille", 1))
 	c.resistances = (fiche.valeur("resistances", {}) as Dictionary).duplicate()
@@ -213,6 +218,7 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 	c.intelligence = int(c.caracteristiques.get("intelligence", 10))
 	var espece := catalogue.fiche(p.espece)
 	c.vitesse_base = int(espece.valeur("deplacement", 6)) if espece else 6
+	c.vision_nuit = int(espece.valeur("vision_nuit", 0)) if espece else 0
 	var classe := catalogue.fiche(p.classe)
 	if classe:
 		for carac in str(classe.valeur("sauvegardes", "")).split(","):

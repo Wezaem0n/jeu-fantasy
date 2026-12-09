@@ -73,6 +73,8 @@ var renommee: Dictionary = {}
 ## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
 ## du biome et les salles de donjon ([02] 2.9) prendront la place.
 var fabrique_de_plan: Callable = Partie.plan_par_defaut
+## Vrai pendant le combat du test de rencontre de nuit (lumière faible), pas sauvegardé.
+var combat_de_nuit: bool = false
 
 const MAX_COMPAGNONS: int = 3
 const VILLE_DE_DEPART: StringName = &"ville-depart"
@@ -129,6 +131,18 @@ func peut_gouverner() -> String:
 ## D2 (Validé) : dès qu'un héros est présent, le combat se joue sur le plan (écran de
 ## combat, CombatJoue) ; sinon il est calculé. L'écran rend un OrdreCombattre « joué ».
 ## Provisoire : le combat de nuit reste calculé tant que la carte ne s'arrête pas la nuit.
+## Lumière d'un combat ([02] 2.3 ; Provisoire, fil [06]) : obscurité dans un site (donjon),
+## lumière faible la nuit dehors (clair de lune), vive le jour. Réglages, section « lumiere ».
+func lumiere_du_combat(id_groupe: int) -> int:
+	var niveaux := {"obscurite": Combat.OBSCURITE, "faible": Combat.FAIBLE, "vive": Combat.VIVE}
+	var moment := "jour"
+	if id_groupe >= 0 and id_groupe < population().groupes.size() and population().groupes[id_groupe].has("site"):
+		moment = "donjon"
+	elif combat_de_nuit:
+		moment = "nuit"
+	return int(niveaux.get(str(reglages.valeur("lumiere.%s" % moment, "vive")), Combat.VIVE))
+
+
 func combat_sur_le_plan(ordre: OrdreCombattre) -> bool:
 	return not ordre.joue and ordre.verifier(self).is_empty() \
 		and groupe.any(func(p: Personnage) -> bool: return p.pv > 0)
@@ -676,8 +690,10 @@ func _test_de_rencontre_de_nuit(jour: int) -> void:
 		g["case"] = position
 		rencontre_en_attente = int(g["id"])
 		var combat := OrdreCombattre.contre_groupe(int(g["id"]))
+		combat_de_nuit = true
 		if combat.verifier(self).is_empty():
 			combat.appliquer(self)
+		combat_de_nuit = false
 		rencontre_en_attente = -1
 		return
 

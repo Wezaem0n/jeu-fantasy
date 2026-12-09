@@ -166,6 +166,14 @@
       {"id": "pnj-pretre", "role": "gardien du sanctuaire", "faction": "eglise_de_la_lumiere", "attitude": "amical", "motif": "Ils ont profané la tombe d'un pèlerin."}
     ]
   },
+  "lumiere": {
+    "_regle": "Lumière en combat ([02] 2.3, D&D ; Provisoire, fil [06]) : vive le jour, faible la nuit dehors (clair de lune), obscurité dans un site (donjon). Torche : lumière vive sur 4 cases, faible sur 4 de plus. Hors de la lumière vive, chaque héros ou humanoïde sans vision dans le noir allume une torche (la main prise n'est pas encore comptée ; pas de torche pour les bêtes et les autres créatures). Vision dans le noir, à sa portée : obscurité vue comme lumière faible, faible comme vive. On ne voit pas une créature dans l'obscurité : désavantage pour l'attaquer, avantage pour elle. Chaque camp vise d'abord ce que ses unités voient, sinon il va au bruit. Pas encore : se cacher, la Perception en lumière faible, les sorts de lumière et de ténèbres.",
+    "jour": "vive",
+    "nuit": "faible",
+    "donjon": "obscurite",
+    "torche_vive": 4,
+    "torche_faible": 4
+  },
   "nuit": {
     "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Provisoire (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité lue dans le champ « Agressivité (%) » des fiches ([01], Proposé), la valeur par type ne sert que de repli ; le camp est toujours caché ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
     "distance_max": 2,

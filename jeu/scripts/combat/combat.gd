@@ -21,6 +21,10 @@ extends RefCounted
 signal evenement(nom: StringName, donnees: Dictionary)
 
 const ISSUES_VICTOIRE: Array[String] = ["victoire", "monstres_fuient"]
+## Niveaux de lumière ([02] 2.3, D&D) : obscurité, lumière faible, lumière vive.
+const OBSCURITE: int = 0
+const FAIBLE: int = 1
+const VIVE: int = 2
 
 var grille: GrillePlan
 var catalogue: Catalogue
@@ -34,6 +38,8 @@ var index_tour: int = -1
 var issue: String = ""
 var journal: Array[String] = []
 var _moral_teste: Dictionary = {}
+## Lumière ambiante du plan : vive le jour, faible la nuit dehors, obscurité au donjon.
+var lumiere: int = VIVE
 
 
 func _init(grille_du_plan: GrillePlan, liste: Array[Combattant], flux_combat: FluxHasard,
@@ -49,7 +55,8 @@ func _init(grille_du_plan: GrillePlan, liste: Array[Combattant], flux_combat: Fl
 ## composition ([{"fiche": id, "nombre": n}]), placés par la grille à « ecart » cases.
 ## Les effets permanents des capacités sont posés ; il reste à commencer().
 static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage], composition: Array,
-		flux_combat: FluxHasard, catalogue_du_jeu: Catalogue, reglages_du_jeu: Reglages, ecart: int = 12) -> Combat:
+		flux_combat: FluxHasard, catalogue_du_jeu: Catalogue, reglages_du_jeu: Reglages, ecart: int = 12,
+		lumiere_ambiante: int = VIVE) -> Combat:
 	var heros: Array[Combattant] = []
 	for p in personnages:
 		if p.pv > 0 and not p.mort:
@@ -69,8 +76,63 @@ static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage],
 	liste.append_array(heros)
 	liste.append_array(adversaires)
 	var combat := Combat.new(grille_du_plan, liste, flux_combat, catalogue_du_jeu, reglages_du_jeu)
+	combat.eclairer(lumiere_ambiante)
 	combat.poser_effets_permanents()
 	return combat
+
+
+## Pose la lumière ambiante. Hors de la lumière vive, chaque héros ou humanoïde sans vision
+## dans le noir allume une torche (Provisoire, fil [06] : la main qu'elle prend n'est pas
+## encore comptée ; les bêtes et les autres créatures n'en portent pas).
+func eclairer(lumiere_ambiante: int) -> void:
+	lumiere = clampi(lumiere_ambiante, OBSCURITE, VIVE)
+	for c in combattants:
+		c.torche = lumiere < VIVE and c.vision_nuit <= 0 and (c.est_personnage or c.type_creature == "humanoide")
+
+
+## La lumière qui tombe sur une case : l'ambiante, ou celle des torches portées.
+func lumiere_de_la_case(case: Vector2i) -> int:
+	if lumiere >= VIVE:
+		return VIVE
+	var niveau := lumiere
+	var vive := int(reglages.valeur("lumiere.torche_vive", 4))
+	var faible := int(reglages.valeur("lumiere.torche_faible", 4))
+	for c in combattants:
+		if c.torche and c.est_present():
+			var d := _distance_empreintes(c.case, c.taille, case, 1)
+			if d <= vive:
+				return VIVE
+			if d <= vive + faible:
+				niveau = FAIBLE
+	return niveau
+
+
+## La lumière d'une case telle que l'observateur la voit : la vision dans le noir, à sa
+## portée, voit l'obscurité comme une lumière faible et la lumière faible comme vive (D&D).
+func lumiere_vue(observateur: Combattant, case: Vector2i) -> int:
+	var niveau := lumiere_de_la_case(case)
+	if niveau < VIVE and observateur.vision_nuit > 0 \
+			and _distance_empreintes(observateur.case, observateur.taille, case, 1) <= observateur.vision_nuit:
+		niveau += 1
+	return niveau
+
+
+## L'observateur voit-il la créature ? Il faut qu'au moins une case qu'elle occupe ne soit
+## pas dans l'obscurité pour lui. Pas encore : se cacher (fil [06], étape suivante).
+func voit(observateur: Combattant, cible: Combattant) -> bool:
+	if observateur.a_etat(&"etats-aveugle"):
+		return false
+	if lumiere >= VIVE:
+		return true
+	for case in Combat.empreinte(cible.case, cible.taille):
+		if lumiere_vue(observateur, case) >= FAIBLE:
+			return true
+	return false
+
+
+## Un camp voit-il la créature (l'un de ses membres debout la voit) ?
+func camp_voit(camp: StringName, cible: Combattant) -> bool:
+	return combattants.any(func(x: Combattant) -> bool: return x.camp == camp and x.est_debout() and voit(x, cible))
 
 
 ## Les combattants du joueur.
@@ -740,6 +802,11 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 	if cible.modificateurs.any(func(m: Dictionary) -> bool: return m.get("chiffre") == "aide_contre" and m.get("camp") == a.camp \
 			and m.get("proprietaire") != a.id):
 		avantages += 1
+	# Lumière (D&D 2024) : cible qu'on ne voit pas, désavantage ; attaquant qu'elle ne voit pas, avantage.
+	if not voit(a, cible):
+		desavantages += 1
+	if not voit(cible, a):
+		avantages += 1
 	# Agrippé : désavantage contre toute autre cible que celui qui l'agrippe (D&D 2024).
 	if a.a_etat(&"etats-agrippe") and str(a.etats[&"etats-agrippe"].get("source", "")) != cible.id:
 		desavantages += 1
@@ -1184,6 +1251,7 @@ func _ia_monstre(c: Combattant) -> void:
 		cibles = ennemis_de(c)
 	if cibles.is_empty():
 		return
+	cibles = _cibles_vues(c, cibles)
 	var tirs := c.attaques_a_distance()
 	if not tirs.is_empty() and ennemis_debout_au_contact(c).is_empty():
 		var tir := _meilleure_attaque(c, tirs)
@@ -1214,6 +1282,7 @@ func _ia_personnage(c: Combattant) -> void:
 	var cibles := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout())
 	if cibles.is_empty():
 		return
+	cibles = _cibles_vues(c, cibles)
 	if c.pv * 2 <= c.pv_max and c.capacite(&"capacites-second-souffle") and int(c.ressources.get("capacites-second-souffle", 0)) > 0:
 		utiliser_capacite(c, &"capacites-second-souffle")
 	var distances := c.attaques_a_distance()
@@ -1241,6 +1310,15 @@ func _ia_personnage(c: Combattant) -> void:
 			and int(c.ressources.get("capacites-fougue-action-supplementaire", 0)) > 0:
 		utiliser_capacite(c, &"capacites-fougue-action-supplementaire")
 		attaquer(c, _plus_faible(c, encore), c.attaques.find(coup))
+
+
+## Le camp ne vise que ce que ses unités voient ([02] 2.3) ; s'il ne voit personne, il va
+## vers les bruits (toutes les cibles restent connues : se cacher viendra ensuite).
+func _cibles_vues(c: Combattant, cibles: Array) -> Array:
+	if lumiere >= VIVE:
+		return cibles
+	var vues := cibles.filter(func(e: Combattant) -> bool: return camp_voit(c.camp, e))
+	return vues if not vues.is_empty() else cibles
 
 
 ## Moral brisé : se désengager si possible (action bonus avec Fuite agile, sinon

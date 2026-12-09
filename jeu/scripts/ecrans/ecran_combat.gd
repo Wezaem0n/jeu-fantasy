@@ -183,7 +183,7 @@ func _rafraichir() -> void:
 	var c := joue.heros_actif()
 	plan.accessibles = combat.cases_accessibles(c) if c else {}
 	plan.queue_redraw()
-	_titre.text = "Round %d" % combat.round
+	_titre.text = "Round %d" % combat.round + ["  ·  Obscurité", "  ·  Lumière faible", ""][combat.lumiere]
 	if c:
 		var mana_texte := ", %d mana" % c.mana if not c.sorts.is_empty() else ""
 		_etat.text = "%s : %d/%d PV%s\nDéplacement : %d case(s)  ·  Action : %s  ·  Action bonus : %s" % [c.nom,

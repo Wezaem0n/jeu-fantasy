@@ -468,7 +468,7 @@ func raison_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 
 
 ## Lance un sort ([02], recette par défaut) : « automatique » touche sans jet (Projectile
-## magique : toutes les fléchettes sur la cible, Provisoire) ; « sauvegarde » : chaque créature
+## magique : dard par dard, le surplus passe à l'ennemi le plus proche, Provisoire) ; « sauvegarde » : chaque créature
 ## de la zone sauvegarde contre DD 8 + maîtrise + caractéristique d'incantation, moitié des
 ## dégâts si réussi quand la fiche le dit, état infligé si raté. Les dégâts sont tirés une
 ## fois pour toute la zone (D&D). Coûte l'action et le mana du niveau du sort.
@@ -495,7 +495,10 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 			if cases.has(case_prise):
 				touches.append(autre)
 				break
+	var dards := _dards(fiche)
 	match str(fiche.valeur("resolution", "")):
+		"automatique" when not dards.is_empty() and touches.size() == 1:
+			_lancer_les_dards(c, fiche, touches[0], dards)
 		"automatique":
 			for cible in touches:
 				infliger_degats(cible, degats, type_degats, false, c)
@@ -522,6 +525,32 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 	evenement.emit(&"sort", {"id": c.id, "sort": String(id_sort), "cases": cases.size(), "touches": touches.size()})
 	_verifier_fin()
 	return ""
+
+
+## La brique de dégâts répétée et répartie librement d'un sort (Projectile magique), ou {}.
+static func _dards(fiche: FicheData) -> Dictionary:
+	for brique: Dictionary in fiche.valeur("effets", []):
+		if brique.get("brique") == "degats" and int(brique.get("repetitions", 1)) > 1 and bool(brique.get("repartition_libre", false)):
+			return brique
+	return {}
+
+
+## Les dards touchent la cible un par un ; ceux qui restent quand elle tombe vont à l'ennemi
+## debout le plus proche du lanceur, à portée et en vue (Provisoire, fil [06] : le joueur ne
+## répartit pas encore lui-même).
+func _lancer_les_dards(c: Combattant, fiche: FicheData, cible: Combattant, brique: Dictionary) -> void:
+	var des: Dictionary = brique.get("des", {})
+	var portee := int(fiche.valeur("portee", 24))
+	var visee := cible
+	for i in int(brique.get("repetitions", 1)):
+		if not visee.est_present() or visee.pv <= 0:
+			var autres := ennemis_de(c).filter(func(e: Combattant) -> bool:
+				return e.est_debout() and grille.distance(c.case, e.case) <= portee and grille.ligne_de_vue(c.case, e.case))
+			if autres.is_empty():
+				break
+			visee = _plus_proche(c, autres)
+		var montant := flux.des(int(des.get("nombre", 1)), int(des.get("faces", 4)), int(des.get("bonus", 0)))
+		infliger_degats(visee, montant, str(brique.get("type", fiche.valeur("degats_type", "force"))), false, c)
 
 
 # --- Actions communes visées : Aider, Agripper, Bousculer (D&D 2024) ------------------

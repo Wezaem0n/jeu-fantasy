@@ -13,14 +13,21 @@ const ESSAIS: int = 20
 const ECART_DE_DEPART: int = 12
 
 
-## composition : [{"fiche": id, "nombre": n}] ; numero : la rencontre estimée.
-static func estimer(partie: Partie, composition: Array, numero: int) -> Dictionary:
+## composition : [{"fiche": id, "nombre": n}] ; numero : la rencontre estimée ; id_groupe :
+## le groupe visé, s'il y en a un (même plan et même lumière que le vrai combat : salle de
+## donjon, nuit).
+static func estimer(partie: Partie, composition: Array, numero: int, id_groupe: int = -1) -> Dictionary:
 	var victoires := 0
 	var essais_mortels := 0
 	var essais_avec_un_tombe := 0
+	partie.groupe_en_combat = id_groupe
+	var plan: GrillePlan = partie.fabrique_de_plan.call(partie, numero)
+	partie.groupe_en_combat = -1
+	var eclairage := partie.eclairage_du_combat(id_groupe)
 	for essai in ESSAIS:
-		var combat := Combat.preparer(partie.fabrique_de_plan.call(partie, numero), partie.groupe, composition,
-			Hasard.flux(partie.hasard.seed_partie, "estimation", [numero, essai]), partie.catalogue, partie.reglages, ECART_DE_DEPART)
+		var combat := Combat.preparer(plan, partie.groupe, composition,
+			Hasard.flux(partie.hasard.seed_partie, "estimation", [numero, essai]), partie.catalogue, partie.reglages, ECART_DE_DEPART,
+			eclairage)
 		var heros := combat.heros()
 		if combat.jouer_jusqu_a_la_fin() in Combat.ISSUES_VICTOIRE:
 			victoires += 1

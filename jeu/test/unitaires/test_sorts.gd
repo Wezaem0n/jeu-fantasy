@@ -163,3 +163,18 @@ func test_l_ia_lance_une_zone_sur_un_groupe() -> void:
 	combat.jouer_ia(mage)
 	assert_eq(mage.mana, 2, "un sort de 1er niveau lancé")
 	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("lance Mains brûlantes") or l.contains("lance Vague tonnante")))
+
+
+func test_les_dards_en_trop_passent_a_l_ennemi_suivant() -> void:
+	var combat := _magicien_contre([Vector2i(5, 9), Vector2i(8, 9)])
+	var mage := combat.combattants[0]
+	var premier := combat.combattants[1]
+	var second := combat.combattants[2]
+	if combat.acteur() != mage:
+		pending("ordre d'initiative inattendu")
+		return
+	premier.pv = 1
+	assert_eq(combat.lancer_sort(mage, &"sorts-projectile-magique", premier.case), "")
+	assert_true(premier.mort, "le premier dard l'achève")
+	assert_lt(second.pv, second.pv_max, "les deux autres dards vont au gobelin suivant")
+	assert_gte(second.pv_max - second.pv, 4, "2 dards de 1d4+1")

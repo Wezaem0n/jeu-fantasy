@@ -131,16 +131,25 @@ func peut_gouverner() -> String:
 ## D2 (Validé) : dès qu'un héros est présent, le combat se joue sur le plan (écran de
 ## combat, CombatJoue) ; sinon il est calculé. L'écran rend un OrdreCombattre « joué ».
 ## Provisoire : le combat de nuit reste calculé tant que la carte ne s'arrête pas la nuit.
-## Lumière d'un combat ([02] 2.3 ; Provisoire, fil [06]) : obscurité dans un site (donjon),
-## lumière faible la nuit dehors (clair de lune), vive le jour. Réglages, section « lumiere ».
-func lumiere_du_combat(id_groupe: int) -> int:
+## Lumière d'un combat ([02] 2.3 et decor_j1.json ; Provisoire, fil [06]), section
+## « lumiere » des réglages : obscurité dans un site (donjon) ; la nuit, lumière faible à
+## découvert (ténèbres si nuit sans lune) et ténèbres sous le couvert, avec le feu du camp ;
+## le jour, vive, sauf sous le couvert dense (faible).
+## {moment, ouvert, leger, dense, feu}.
+func eclairage_du_combat(id_groupe: int) -> Dictionary:
 	var niveaux := {"obscurite": Combat.OBSCURITE, "faible": Combat.FAIBLE, "vive": Combat.VIVE}
 	var moment := "jour"
 	if id_groupe >= 0 and id_groupe < population().groupes.size() and population().groupes[id_groupe].has("site"):
 		moment = "donjon"
 	elif combat_de_nuit:
 		moment = "nuit"
-	return int(niveaux.get(str(reglages.valeur("lumiere.%s" % moment, "vive")), Combat.VIVE))
+	var regle: Dictionary = reglages.valeur("lumiere.%s" % moment, {})
+	var eclairage := {"moment": moment, "feu": moment == "nuit" and bool(reglages.valeur("lumiere.feu_de_camp", true))}
+	for zone in ["ouvert", "leger", "dense"]:
+		eclairage[zone] = int(niveaux.get(str(regle.get(zone, "vive")), Combat.VIVE))
+	if moment == "nuit" and bool(reglages.valeur("lumiere.nuit_sans_lune", false)):
+		eclairage["ouvert"] = Combat.OBSCURITE
+	return eclairage
 
 
 func combat_sur_le_plan(ordre: OrdreCombattre) -> bool:

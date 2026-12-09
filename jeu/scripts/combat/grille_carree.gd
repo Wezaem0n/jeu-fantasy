@@ -30,6 +30,9 @@ var largeur: int = 30
 var hauteur: int = 30
 ## Case -> type de décor (constantes ci-dessus). Les cases absentes sont libres.
 var decor: Dictionary = {}
+## Case -> &"dense" ou &"leger" : sous le couvert des arbres ([02], champ « nuit » de
+## decor_j1.json). Dense : faible le jour, ténèbres la nuit ; léger : ténèbres la nuit.
+var couvert: Dictionary = {}
 var _cache_abri: Dictionary = {}
 
 

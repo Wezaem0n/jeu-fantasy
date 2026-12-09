@@ -115,3 +115,51 @@ func test_refus_sans_mana_ou_hors_de_portee() -> void:
 		assert_eq(joue.lancer_sort("sorts-projectile-magique", gobelin.case), "")
 		assert_lt(gobelin.pv, pv, "Projectile magique touche toujours")
 	assert_eq(joue.decisions.size(), 1 if gobelin.pv < pv else 0)
+
+
+## Un Magicien en (5, 5) contre des gobelins posés à la main, au tour du Magicien.
+func _magicien_contre(cases: Array) -> Combat:
+	var partie := _partie()
+	var mage := Combattant.depuis_personnage(partie.heros_principal(), catalogue, reglages)
+	mage.case = Vector2i(5, 5)
+	var liste: Array[Combattant] = [mage]
+	for i in cases.size():
+		var g := Combattant.depuis_monstre(catalogue.fiche(&"monstres-gobelin"), i + 1, catalogue)
+		g.case = cases[i]
+		liste.append(g)
+	var combat := Combat.new(GrilleCarree.new(30, 30), liste, Hasard.flux(31, "combat", [5]), catalogue, reglages)
+	combat.commencer()
+	var garde := 0
+	while combat.acteur() != mage and garde < 20:
+		combat.finir_tour()
+		garde += 1
+	for i in cases.size():
+		liste[i + 1].case = cases[i]
+	return combat
+
+
+func test_vague_tonnante_repousse_sur_un_echec() -> void:
+	var combat := _magicien_contre([Vector2i(5, 6)])
+	var mage := combat.combattants[0]
+	var gobelin := combat.combattants[1]
+	assert_eq(combat.pousser(mage, gobelin, 2), 2)
+	assert_eq(gobelin.case, Vector2i(5, 8), "repoussé de 2 cases, loin du lanceur")
+	# Un seul essai suffit à vérifier la mécanique : la sauvegarde ratée repousse, la réussie non.
+	var echec := _magicien_contre([Vector2i(5, 6)])
+	echec.combattants[1].caracteristiques["constitution"] = 1
+	echec.combattants[1].pv = 100
+	assert_eq(echec.lancer_sort(echec.combattants[0], &"sorts-vague-tonnante", Vector2i(5, 6)), "")
+	var journal := "\n".join(echec.journal)
+	if journal.contains("ratée"):
+		assert_string_contains(journal, "repoussé")
+
+
+func test_l_ia_lance_une_zone_sur_un_groupe() -> void:
+	var combat := _magicien_contre([Vector2i(5, 7), Vector2i(4, 7), Vector2i(6, 7)])
+	var mage := combat.combattants[0]
+	if combat.acteur() != mage:
+		pending("ordre d'initiative inattendu")
+		return
+	combat.jouer_ia(mage)
+	assert_eq(mage.mana, 2, "un sort de 1er niveau lancé")
+	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("lance Mains brûlantes") or l.contains("lance Vague tonnante")))

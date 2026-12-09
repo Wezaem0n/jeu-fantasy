@@ -15,11 +15,42 @@ const LIGNES_HEROS := [2, 3, 4]
 ## Le type de décrit par [02] pour ce type de case (ou son repli).
 static func recette(type_case: String, reglages: Reglages) -> Dictionary:
 	var types: Dictionary = reglages.valeur("plan.types_de_case", {})
+	return types.get(type_decrit(type_case, reglages), {})
+
+
+## Le nom du type de case décrit par [02] : lui-même, ou son repli.
+static func type_decrit(type_case: String, reglages: Reglages) -> String:
+	var types: Dictionary = reglages.valeur("plan.types_de_case", {})
 	if types.has(type_case):
-		return types[type_case]
+		return type_case
 	var repli: Dictionary = reglages.valeur("plan.repli", {})
-	var nom := str(repli.get(type_case, reglages.valeur("plan.par_defaut", "Prairie")))
-	return types.get(nom, {})
+	return str(repli.get(type_case, reglages.valeur("plan.par_defaut", "Prairie")))
+
+
+## Le couvert des arbres (section « lumiere.couvert ») : toute la Forêt dense, la lisière
+## de la Clairière, les abords des arbres du Bosquet et du Ruisseau, le fond du Vallon.
+static func poser_le_couvert(grille: GrilleCarree, type_case: String, reglages: Reglages) -> void:
+	grille.couvert.clear()
+	var regle := str((reglages.valeur("lumiere.couvert", {}) as Dictionary).get(type_decrit(type_case, reglages), ""))
+	var lisiere := int(reglages.valeur("lumiere.lisiere", 3))
+	var fond: Array = reglages.valeur("lumiere.fond_du_vallon", [11, 18])
+	for x in grille.largeur:
+		for y in grille.hauteur:
+			var c := Vector2i(x, y)
+			match regle:
+				"dense_partout":
+					grille.couvert[c] = &"dense"
+				"dense_lisiere":
+					if mini(mini(x, y), mini(grille.largeur - 1 - x, grille.hauteur - 1 - y)) < lisiere:
+						grille.couvert[c] = &"dense"
+				"leger_fond":
+					if x >= int(fond[0]) and x <= int(fond[1]):
+						grille.couvert[c] = &"leger"
+				"leger_arbres":
+					for dx in range(-1, 2):
+						for dy in range(-1, 2):
+							if grille.decor.get(c + Vector2i(dx, dy), &"") == GrilleCarree.ARBRE:
+								grille.couvert[c] = &"leger"
 
 
 static func pour_case(seed_partie: int, case_carte: Vector2i, type_case: String, reglages: Reglages,
@@ -60,6 +91,7 @@ static func pour_case(seed_partie: int, case_carte: Vector2i, type_case: String,
 					taille -= 1
 				case_plan += Vector2i(flux.entier(-1, 1), flux.entier(-1, 1))
 	_garder_un_chemin(grille, Vector2i(cote / 2, 3), Vector2i(cote / 2, 3 + ecart))
+	poser_le_couvert(grille, type_case, reglages)
 	return grille
 
 

@@ -70,7 +70,7 @@ func _draw() -> void:
 		for case_decor: Vector2i in g.decor:
 			draw_rect(Rect2(Vector2(case_decor) * t, Vector2(t, t)), COULEURS_DECOR.get(g.decor[case_decor], Color.GRAY))
 	# Ce que voit le camp du joueur ([02] 2.3) : l'obscurité en noir, la lumière faible en ombre.
-	if combat.lumiere < Combat.VIVE:
+	if not combat.tout_en_vive():
 		var yeux := combat.combattants.filter(func(x: Combattant) -> bool: return x.camp == Combattant.JOUEUR and x.est_debout())
 		for x in largeur:
 			for y in hauteur:

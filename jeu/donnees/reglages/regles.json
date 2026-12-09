@@ -167,10 +167,17 @@
     ]
   },
   "lumiere": {
-    "_regle": "Lumière en combat ([02] 2.3, D&D ; Provisoire, fil [06]) : vive le jour, faible la nuit dehors (clair de lune), obscurité dans un site (donjon). Torche : lumière vive sur 4 cases, faible sur 4 de plus. Hors de la lumière vive, chaque héros ou humanoïde sans vision dans le noir allume une torche (la main prise n'est pas encore comptée ; pas de torche pour les bêtes et les autres créatures). Vision dans le noir, à sa portée : obscurité vue comme lumière faible, faible comme vive. On ne voit pas une créature dans l'obscurité : désavantage pour l'attaquer, avantage pour elle. Chaque camp vise d'abord ce que ses unités voient, sinon il va au bruit. Pas encore : se cacher, la Perception en lumière faible, les sorts de lumière et de ténèbres.",
-    "jour": "vive",
-    "nuit": "faible",
-    "donjon": "obscurite",
+    "_regle": "Lumière en combat ([02] 2.3 et decor_j1.json, D&D ; Provisoire, fil [06]) : le jour, vive, mais faible sous le couvert dense (toute la Forêt dense, lisière de la Clairière) ; la nuit, faible à découvert (lune ; ténèbres si nuit sans lune) et ténèbres sous le couvert (Forêt dense, lisière de la Clairière, abords des arbres du Bosquet et du Ruisseau, fond du Vallon), avec le feu du camp (vive 4 cases, faible 4 de plus) au milieu des héros ; obscurité dans un site (donjon). Torche : vive sur 4 cases, faible sur 4 de plus ; quand le plan a des ténèbres, chaque héros ou humanoïde sans vision dans le noir en porte une (la main prise n'est pas encore comptée ; pas de torche pour les bêtes et les autres créatures). Vision dans le noir, à sa portée : obscurité vue comme lumière faible, faible comme vive. On ne voit pas une créature dans l'obscurité : désavantage pour l'attaquer, avantage pour elle. Chaque camp vise d'abord ce que ses unités voient, sinon il va au bruit. Pas encore : torches murales du donjon, sorts de lumière et de ténèbres.",
+    "jour": {"ouvert": "vive", "leger": "vive", "dense": "faible"},
+    "nuit": {"ouvert": "faible", "leger": "obscurite", "dense": "obscurite"},
+    "donjon": {"ouvert": "obscurite", "leger": "obscurite", "dense": "obscurite"},
+    "nuit_sans_lune": false,
+    "feu_de_camp": true,
+    "feu_vive": 4,
+    "feu_faible": 4,
+    "couvert": {"Forêt dense": "dense_partout", "Clairière": "dense_lisiere", "Bosquet": "leger_arbres", "Ruisseau": "leger_arbres", "Vallon": "leger_fond"},
+    "lisiere": 3,
+    "fond_du_vallon": [11, 18],
     "torche_vive": 4,
     "torche_faible": 4
   },

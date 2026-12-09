@@ -1,0 +1,54 @@
+class_name OrdreRessusciter
+extends Ordre
+## Faire ressusciter le héros principal mort au temple de la capitale ([03], Proposé),
+## tant que le nouveau héros n'est pas arrivé (10 jours au plus, Rappel à la vie) :
+## prix 500 + 5 × N² po sur le trésor, perte de 5 % du temps investi (niveau × 0,975
+## en gardant la fraction). Il revient à 1 PV (D&D). 1 action d'un compagnon présent,
+## aucune s'il ne reste personne. Provisoire : le temple de la ville de départ est
+## supposé ouvert (la ville minimale de J1 en a un).
+
+
+func type() -> StringName:
+	return &"ressusciter"
+
+
+func possible_sans_heros() -> bool:
+	return true
+
+
+static func prix_po(niveau: int, reglages: Reglages) -> int:
+	return int(reglages.valeur("succession.resurrection_base_po", 500)) \
+		+ int(reglages.valeur("succession.resurrection_par_niveau_carre_po", 5)) * niveau * niveau
+
+
+func _mort(partie: Partie) -> Personnage:
+	for p in partie.morts:
+		if p.identifiant == str(partie.heritier_attendu.get("mort", "")):
+			return p
+	return null
+
+
+func verifier(partie: Partie) -> String:
+	if partie.heritier_attendu.is_empty() or partie.heritier_a_creer():
+		return "Il n'est plus temps de ressusciter le héros."
+	var mort := _mort(partie)
+	if mort == null:
+		return "Aucun héros mort à ressusciter."
+	var prix := prix_po(mort.niveau, partie.reglages)
+	if partie.tresor_pc < prix * 100:
+		return "Il faut %d po au temple (trésor : %d po)." % [prix, partie.tresor_pc / 100]
+	if not partie.groupe.is_empty() and partie.horloge.actions_restantes() < 1:
+		return "Plus d'action aujourd'hui."
+	return ""
+
+
+func appliquer(partie: Partie) -> void:
+	var mort := _mort(partie)
+	partie.tresor_pc -= prix_po(mort.niveau, partie.reglages) * 100
+	var facteur := float(partie.reglages.valeur("succession.resurrection_facteur_niveau", 0.975))
+	mort.xp = Progression.xp_pour_niveau_fractionnaire(Progression.niveau_fractionnaire(mort.xp) * facteur)
+	Progression.recalculer(mort, partie.hasard.seed_partie, partie.catalogue)
+	var avec_compagnon := not partie.groupe.is_empty()
+	partie.ressusciter(mort)
+	if avec_compagnon:
+		partie.horloge.terminer_actions(1)

@@ -1,0 +1,99 @@
+class_name CombatJoue
+extends RefCounted
+## Le combat joué au clic (D2 : dès qu'un héros est là, le combat se joue sur le plan).
+##
+## L'écran de combat ne change jamais la partie lui-même : il joue un aperçu du combat
+## (même plan, mêmes dés que l'ordre), note chaque décision du joueur, puis rend un
+## OrdreCombattre « joué » qui porte ces décisions. Partie.executer() rejoue alors le
+## combat à l'identique et l'applique : le journal garde les décisions, le rejeu redonne
+## le même combat.
+
+var partie: Partie
+var ordre_de_base: OrdreCombattre
+var combat: Combat
+## Les décisions jouées, dans l'ordre (Combat.appliquer_decision).
+var decisions: Array = []
+
+
+## Ouvre le combat de cet ordre, sans rien changer à la partie. null si l'ordre est refusé.
+static func ouvrir(partie_en_cours: Partie, ordre: OrdreCombattre) -> CombatJoue:
+	if not ordre.verifier(partie_en_cours).is_empty():
+		return null
+	var joue := CombatJoue.new()
+	joue.partie = partie_en_cours
+	joue.ordre_de_base = ordre
+	joue.combat = ordre.preparer_combat(partie_en_cours)
+	joue.combat.avancer_jusqu_au_joueur()
+	return joue
+
+
+## Le héros dont c'est le tour, ou null (combat fini).
+func heros_actif() -> Combattant:
+	var c := combat.acteur()
+	return c if combat.controle_par_joueur(c) else null
+
+
+## Joue une décision pour le héros actif, puis laisse l'IA jouer les monstres jusqu'au
+## prochain tour d'un héros. "" si elle est jouée, sinon la raison.
+func decider(decision: Dictionary) -> String:
+	if combat.est_fini():
+		return "Le combat est fini."
+	var propre := OrdreCombattre.decision_normalisee(decision)
+	var raison := combat.appliquer_decision(propre)
+	if not raison.is_empty():
+		return raison
+	decisions.append(propre)
+	combat.avancer_jusqu_au_joueur()
+	return ""
+
+
+func deplacer(case_visee: Vector2i) -> String:
+	return decider({"type": "deplacer", "case": [case_visee.x, case_visee.y]})
+
+
+func attaquer(cible: Combattant, index_attaque: int = -1) -> String:
+	var c := heros_actif()
+	if c == null:
+		return "Ce n'est pas le tour d'un héros."
+	if index_attaque < 0:
+		index_attaque = meilleure_attaque_contre(c, cible)
+		if index_attaque < 0:
+			return "Cible hors de portée ou hors de vue."
+	return decider({"type": "attaquer", "cible": cible.id, "attaque": index_attaque})
+
+
+func finir_tour() -> String:
+	return decider({"type": "finir"})
+
+
+## L'IA joue le tour du héros actif.
+func laisser_l_ia() -> String:
+	return decider({"type": "ia"})
+
+
+## L'IA joue tous les tours restants (le joueur abandonne la main).
+func finir_avec_l_ia() -> void:
+	while not combat.est_fini():
+		if laisser_l_ia() != "":
+			combat.jouer_jusqu_a_la_fin()
+
+
+## La première attaque de c qui peut viser cette cible maintenant, ou -1.
+func meilleure_attaque_contre(c: Combattant, cible: Combattant) -> int:
+	var meilleure := -1
+	var chance_max := -1
+	for i in c.attaques.size():
+		if combat._peut_viser(c, cible, c.attaques[i]):
+			var chance := combat.chance_de_toucher(c, cible, c.attaques[i])
+			if chance > chance_max:
+				chance_max = chance
+				meilleure = i
+	return meilleure
+
+
+## L'ordre à donner à la partie : le même combat, avec les décisions du joueur.
+func ordre_final() -> OrdreCombattre:
+	var ordre := OrdreCombattre.new(ordre_de_base.monstres, ordre_de_base.groupe)
+	ordre.joue = true
+	ordre.decisions = decisions.duplicate(true)
+	return ordre

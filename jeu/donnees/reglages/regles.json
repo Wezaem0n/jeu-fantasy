@@ -1,9 +1,13 @@
 {
   "_note": "Chiffres des règles encore Proposées ou Provisoires, gardés hors du code pour pouvoir les changer sans toucher aux scripts. Chaque valeur cite sa règle.",
   "succession": {
-    "_regle": "Règles du jeu, Personnages : R13 (héritier), Proposé",
-    "delai_heritier_jours": 1,
-    "part_xp_heritage": 0.2
+    "_regle": "Règles du jeu, Personnages : R12 (Validé, une seule vie) et R13 (Proposé) : le nouveau héros arrive quand le joueur renonce ou au plus tard après les 10 jours de Rappel à la vie ; niveau = max(règle d'arrivée avec le niveau moyen des seuls compagnons vivants, 20 % de l'XP du mort) ; sans compagnon vivant, max(20 % de l'XP du mort, 0,5 × joueur normal du jour), sans rattrapage. Résurrection : 500 + 5 × N² po, niveau × 0,975 (Proposé).",
+    "delai_rappel_a_la_vie_jours": 10,
+    "resurrection_base_po": 500,
+    "resurrection_par_niveau_carre_po": 5,
+    "resurrection_facteur_niveau": 0.975,
+    "part_xp_heritage": 0.2,
+    "part_joueur_normal_sans_compagnon": 0.5
   },
   "paquetage_j1": {
     "_regle": "Provisoire : équipement de départ de J1 en attendant l'inventaire de [03] (R11) et les armures de l'app. Chiffres de D&D : cotte de mailles 16 + bouclier 2 ; sans armure 10 + Dex.",
@@ -27,9 +31,141 @@
     }
   },
   "combat": {
-    "_regle": "[02] 2.8 et 2.7, Proposé",
+    "_regle": "[02] 2.8 et 2.7, Proposé. Létalité en réglage tant que la carte attend Alexandre : « jets_contre_la_mort » (D&D, par défaut) ou « mort_rare » (variante R5 de [02] : pas de jet pendant le combat, laissé pour mort après une défaite, coup massif à 2 × PV max).",
+    "letalite": "jets_contre_la_mort",
     "rounds_max": 100,
     "chance_jet_contre_la_mort": 55,
     "dd_moral": 10
+  },
+  "carte": {
+    "_regle": "Règles du jeu, Le temps et la carte : hexagone de rayon 60 autour de la ville, 10 anneaux de 6 cases (Proposé) ; zones de 15 à 40 cases de même biome et de même anneau (Validé : zone = biome ou morceau de biome ; Proposé : découpage). Fréquence du bruit : Provisoire (fil [06]), réglée pour que moins de 3 % des cases tombent dans des zones de moins de 15 cases.",
+    "rayon": 60,
+    "largeur_anneau": 6,
+    "zone_min_cases": 15,
+    "zone_max_cases": 40,
+    "frequence_bruit": 0.012
+  },
+  "population": {
+    "_regle": "Règles du jeu, Le monde et les populations de monstres (modèle de [05], Proposé) : stock de groupes par anneau réparti au prorata des cases des zones ; 3 à 8 espèces par zone ; rencontres moyennes ou difficiles pour 4 héros au niveau 10p − 5 ; 8 créatures au plus ; communs et élites jusqu'à 2 fois la taille dès l'anneau 4 ; 2 groupes sur 3 en repaire ; effectifs de départ à 80 % du plafond (Provisoire). Un site de repaire pour 3 groupes : Provisoire (fil [06]). Fin de mois : naissances = taux × N × (1 − N ÷ plafond) si N ≥ 2, taux 30/15/8/4/1 % selon le FP (Provisoire) ; sources : fournée de 25 % du lot de départ (Proposé).",
+    "stock_par_anneau": [22, 60, 100, 150, 195, 240, 280, 325, 365, 410],
+    "especes_min": 3,
+    "especes_max": 8,
+    "heros_de_reference": 4,
+    "taille_max_groupe": 8,
+    "bande_des_l_anneau": 4,
+    "bande_facteur": 2,
+    "part_repaires": 0.6667,
+    "groupes_par_site": 3,
+    "part_du_plafond_au_depart": 0.8,
+    "taux_par_mois": [0.30, 0.15, 0.08, 0.04, 0.01],
+    "part_fournee_source": 0.25
+  },
+  "sauvegarde": {
+    "_regle": "D1 (Alexandre, 1er décembre) : sauvegarde continue (Héroïque) par défaut ; mode Récit en option, choisi au lancement, qui permet de revenir à l'aube d'un des 3 derniers jours. « continue » coupe seulement l'écriture automatique (réglage technique).",
+    "continue": true,
+    "recit_aubes_gardees": 3
+  },
+  "ville": {
+    "_regle": "Ville de départ de J1 (fil [05], « La ville de départ de J1 » et 5.4 ; Provisoire sauf mention) : campement de rayon 1, feu de camp, 2 maisons, ferme sur une case de prairie voisine, sanctuaire offert ; 10 habitants, 500 po, 100 nourriture, 20 bois, 10 pierre ; plafond 100 par ressource, 1 000 pour la nourriture. Arrivées = attraction × prospérité (campement 2 par jour) avec surplus de nourriture et logements libres (Validé) ; 1 nourriture par habitant (Validé) ; impôts bas 5 pc, moyen 1 pa (Validé), haut 2 pa ; famine 1 sur 10 par jour. Chiffres des bâtiments repris du catalogue (Économie du jeu). Provisoire (fil [06]) : en J1 tout se paie en or, les matériaux ne sont pas encore chiffrés.",
+    "tresor_depart_po": 500,
+    "habitants_depart": 10,
+    "stocks_depart": {"nourriture": 100, "bois": 20, "pierre": 10, "fer": 0, "cuir": 0},
+    "batiments_depart": ["batiments-feu-de-camp", "batiments-maison", "batiments-maison", "batiments-ferme", "batiments-sanctuaire"],
+    "attraction_par_jour": {"campement": 2, "hameau": 5, "village": 15, "bourg": 20, "ville": 25, "cite": 30},
+    "rayon_du_territoire": {"campement": 1, "hameau": 1, "village": 2, "bourg": 3, "ville": 4, "cite": 5},
+    "places_de_chantier": {"campement": 1},
+    "types_de_case_exclus_du_repli": ["Ruisseau", "Pic infranchissable"],
+    "impots_pc": {"bas": 5, "moyen": 10, "haut": 20},
+    "prosperite_impots": {"bas": 1.25, "moyen": 1.0, "haut": 0.5},
+    "surplus_de_nourriture_vise": 0.1,
+    "part_famine": 0.1,
+    "batiments": {
+      "batiments-feu-de-camp": {"prix_po": 0, "jours": 0, "entretien_pc": 0, "stock": 100, "stock_nourriture": 1000},
+      "batiments-maison": {"prix_po": 50, "jours": 5, "entretien_pc": 0, "loge": 5, "hors_chantier": true},
+      "batiments-ferme": {"prix_po": 100, "jours": 10, "entretien_pc": 50, "travailleurs": 20, "produit": {"nourriture": 10}, "valeur": "nourriture", "biomes": ["biomes-plaines-et-prairies"]},
+      "batiments-cabane-de-chasseur": {"prix_po": 50, "jours": 5, "entretien_pc": 10, "travailleurs": 5, "produit": {"nourriture": 4, "cuir": 1}, "valeur": "nourriture", "biomes": ["biomes-foret-temperee", "biomes-foret-ancienne-et-feerique", "biomes-plaines-et-prairies"]},
+      "batiments-camp-de-bucherons": {"prix_po": 50, "jours": 5, "entretien_pc": 10, "travailleurs": 10, "produit": {"bois": 1}, "valeur": "production", "biomes": ["biomes-foret-temperee", "biomes-foret-ancienne-et-feerique"]},
+      "batiments-palissade": {"prix_po_par_case": 100, "jours": 10, "entretien_pc": 0},
+      "batiments-sanctuaire": {"prix_po": 100, "jours": 10, "entretien_pc": 0, "_note": "offert au départ en J1, sans entretien (bilan de [05] : +3 pa par jour) ; 1 pa au catalogue"}
+    }
+  },
+
+  "auberge": {
+    "_regle": "Provisoire (doc [06] tranche J1 ; [03] R2, Proposé ; détail à venir de [03]) : 1 à 2 candidats dès le jour 1, niveau du marché 0,5 à 1,0 × le niveau du joueur normal du jour (niveau L au jour 0,18 × (L² − 1)). Prime = le plus grand de 50 × N et 5 × N² po (Proposé). Salaire 3 × 1,06^N po par jour (Validé), payé à l'aube ; impayé, le compagnon s'en va (Provisoire).",
+    "candidats_min": 1,
+    "candidats_max": 2,
+    "niveaux_jour_1": [[1, 17], [2, 78], [3, 5]],
+    "marche_min": 0.5,
+    "marche_max": 1.0,
+    "noms": ["Bran", "Edda", "Garreth", "Ilse", "Joran", "Kaela", "Merrik", "Nessa", "Orrin", "Talia", "Wendel", "Ysolde"]
+  },
+  "marchand": {
+    "_regle": "Marchand de J1 (fil [05], 5.8) : prix D&D × variation de −10 à +10 % retirée à chaque aube de semaine (jours 1, 8, 15…) × type de lieu (Validé) ; la ville de départ compte comme un hameau : matières premières −10 %, objets fabriqués +20 % (Proposé). Bourse remise à 500 po chaque semaine, rachat dans cette limite (Provisoire). Rachat selon l'état : neuf 75 %, bon 50 %, usé 30 %, abîmé 10 %, cassé 5 % (Validé). Stock tiré chaque semaine (Provisoire). Commercer ne coûte aucune action (Proposé). Un objet racheté se revend au prix du neuf × état ÷ 75 %, au plus le prix du neuf (fil [05], Proposé). Provisoire (fil [06]) : les armures sans fiche propre prennent le prix D&D de la description de leur famille. Matériaux (fil [05], Proposé) : bois 1 po, pierre 1 po, fer 2 po l'unité, revendus à 50 % ; ils entrent dans les réserves de la ville et en sortent Stock de 1d10 × max(10, habitants ÷ 2) unités de chacun par semaine ; leurs prix suivent la variation et le type de lieu comme le reste (fil [05], Proposé).",
+    "bourse_po": 500,
+    "variation_max": 0.1,
+    "jours_par_semaine": 7,
+    "lieu": {"fabrique": 1.2, "matiere": 0.9},
+    "rachat_selon_l_etat": {"neuf": 0.75, "bon": 0.5, "use": 0.3, "abime": 0.1, "casse": 0.05},
+    "stock": [
+      {"objet": "armes-dague", "prix_po": 2, "quantite": "1d4"},
+      {"objet": "armes-gourdin", "prix_po": 0.1, "quantite": "1d4"},
+      {"objet": "armes-lance", "prix_po": 1, "quantite": "1d4"},
+      {"objet": "armes-hachette", "prix_po": 5, "quantite": "1d4"},
+      {"objet": "armes-epee-courte", "prix_po": 10, "quantite": "1d4"},
+      {"objet": "armes-epee-longue", "prix_po": 15, "quantite": "1d4"},
+      {"objet": "armes-arc-court", "prix_po": 25, "quantite": "1d4"},
+      {"objet": "armes-arbalete-legere", "prix_po": 25, "quantite": "1d4"},
+      {"objet": "armure-matelassee", "nom": "Armure matelassée", "prix_po": 5, "quantite": "1d4"},
+      {"objet": "armure-cuir", "nom": "Armure de cuir", "prix_po": 10, "quantite": "1d4"},
+      {"objet": "armure-cuir-cloute", "nom": "Armure de cuir clouté", "prix_po": 45, "quantite": "1d4"},
+      {"objet": "chemise-de-mailles", "nom": "Chemise de mailles", "prix_po": 50, "quantite": "1d4"},
+      {"objet": "bouclier", "nom": "Bouclier", "prix_po": 10, "quantite": "1d4"},
+      {"objet": "fleches-20", "nom": "Flèches (20)", "prix_po": 1, "quantite": "1d10x10"},
+      {"objet": "carreaux-20", "nom": "Carreaux (20)", "prix_po": 1, "quantite": "1d10x10"},
+      {"objet": "ration", "nom": "Ration (1 jour)", "prix_po": 0.5, "quantite": "1d10x10"},
+      {"objet": "torche", "nom": "Torche", "prix_po": 0.01, "quantite": "1d10x10"},
+      {"objet": "corde-15m", "nom": "Corde de chanvre (15 m)", "prix_po": 1, "quantite": "1d4"},
+      {"objet": "outils-de-voleur", "nom": "Outils de voleur", "prix_po": 25, "quantite": "1d4"},
+      {"objet": "potion-de-soins", "nom": "Potion de soins", "prix_po": 50, "quantite": "1d4"},
+      {"objet": "bois", "nom": "Bois", "prix_po": 1, "quantite": "1d10xville", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true},
+      {"objet": "pierre", "nom": "Pierre", "prix_po": 1, "quantite": "1d10xville", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true},
+      {"objet": "fer", "nom": "Fer", "prix_po": 2, "quantite": "1d10xville", "type": "matiere", "rachat": 0.5, "ressource_de_ville": true}
+    ]
+  },
+  "quetes": {
+    "_regle": "Quête de J1 de [04] (4.1, 4.2 ; Proposé ou Provisoire) : un donjon de 3 à 6 salles à 4 à 6 cases de la ville, un gobelin en salle 1, le chef de bande gobelin léger au fond, un captif 1 fois sur 2. Délai = 2 × (aller-retour + 1 jour par 4 salles), entre 7 et 60 jours, compté à l'acceptation ; accepter avant 7 jours. Or = points de menace × 0,5 po ± 10 % (Validé : ± 10 %). XP au retour = 0,25 × l'XP du niveau du héros principal, pour chaque héros. Parler ne coûte aucune action ; Perspicacité DD 10 révèle les salles et le chef, Persuasion DD 12 (avantage si le donneur est amical) porte la prime à × 1,25 ; un test ne se retente pas. Échec (échéance passée, fuite du site, abandon) : renommée −1 et la bande pille la ferme (7 jours d'arrêt). Chef enfui : moitié de l'or, quête réussie. Captif libéré : candidat compagnon sans prime. Provisoire (fil [06]) : bonus d'un test = modificateur de la caractéristique, sans maîtrise de compétence ; terrain = coût de la case du site ; les salles se font dans l'ordre, 1 action chacune ; le pillage arrête la ferme sans vider les réserves ; captif de niveau 1.",
+    "taille_j1": "moyenne",
+    "tailles": {"petite": {"xp": 0.10, "or_par_point": 0.25, "renommee": 1}, "moyenne": {"xp": 0.25, "or_par_point": 0.5, "renommee": 2}, "majeure": {"xp": 0.50, "or_par_point": 1.0, "renommee": 3}},
+    "variation_or": 0.1,
+    "delai_min_jours": 7,
+    "delai_max_jours": 60,
+    "salles_par_jour": 4,
+    "accepter_sous_jours": 7,
+    "renommee_echec": -1,
+    "arret_ferme_pillee_jours": 7,
+    "part_or_chef_enfui": 0.5,
+    "test_details": {"caracteristique": "sagesse", "dd": 10},
+    "test_negocier": {"caracteristique": "charisme", "dd": 12, "facteur_prime": 1.25},
+    "donjon_j1": {
+      "salles_min": 3, "salles_max": 6, "distance_min": 4, "distance_max": 6, "chance_captif": 0.5,
+      "premiere_salle": ["monstres-gobelin", 1],
+      "chef": "monstres-chef-de-bande-gobelin-leger",
+      "contenus": ["vide", "piege", "coffre", "gobelins", "gobelins", "loups"],
+      "groupes": {"gobelins": ["monstres-gobelin", 1, 2], "loups": ["monstres-loup", 1, 2]},
+      "noms": ["la grotte du Vallon", "la vieille mine", "le tertre aux ronces"],
+      "biome_prefere": "biomes-ruines-cimetieres-tertres",
+      "cases_exclues": ["Ruisseau", "Pic infranchissable"]
+    },
+    "donneurs_j1": [
+      {"id": "pnj-marchand", "role": "marchand de passage", "faction": "guilde_des_marchands", "attitude": "amical", "motif": "Ces gobelins ont pillé ma dernière caravane."},
+      {"id": "pnj-pretre", "role": "gardien du sanctuaire", "faction": "eglise_de_la_lumiere", "attitude": "amical", "motif": "Ils ont profané la tombe d'un pèlerin."}
+    ]
+  },
+  "nuit": {
+    "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Provisoire (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité lue dans le champ « Agressivité (%) » des fiches ([01], Proposé), la valeur par type ne sert que de repli ; le camp est toujours caché ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
+    "distance_max": 2,
+    "part_de_la_chance": 0.5,
+    "discretion_du_camp_base": 10,
+    "agressivite_par_type": {"Bêtes": 50, "Humanoïdes": 25, "Monstruosités": 50, "Morts-vivants": 50, "Géants": 25, "Dragons": 25, "Fées": 0, "Plantes": 0, "Créatures artificielles": 0, "Célestes": 0, "Fiélons": 50, "Élémentaires": 25}
   }
 }

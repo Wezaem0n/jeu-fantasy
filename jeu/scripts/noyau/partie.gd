@@ -20,17 +20,17 @@ var catalogue: Catalogue
 ## Ce que le joueur a fixé à l'écran Nouvelle partie (null pour une partie d'essai
 ## créée par Partie.new() dans les tests).
 var lancement: Lancement
-## Les personnages à niveau du joueur ; le premier est le héros principal.
+## Les personnages à niveau du joueur ; le héros principal en tête quand il vit.
 var groupe: Array[Personnage] = []
 ## Les morts du groupe, gardés pour le bilan de fin et la résurrection.
 var morts: Array[Personnage] = []
 ## Les villes du joueur (ids), la capitale en premier. En J1 : la ville de départ.
 ## (Un simple id en attendant l'état complet de la ville, fil [05].)
 var villes: Array[StringName] = []
-## Vrai quand le héros principal est mort et que le joueur doit choisir son successeur.
-var succession_en_attente: bool = false
-## L'héritier attendu à la capitale, ou {} : numéro, jour d'arrivée, ce qu'il hérite,
-## et « arrive » = vrai quand il est là et que le joueur doit le créer.
+## Le nouveau héros attendu après la mort du héros principal ([03] R12 et R13), ou {} :
+## numéro, mort (identifiant), jour d'arrivée (au plus tard 10 jours après la mort,
+## tant que Rappel à la vie reste possible), XP du mort, et « arrive » = vrai quand
+## il est là et que le joueur doit le créer.
 var heritier_attendu: Dictionary = {}
 ## {} tant que la partie continue ; sinon {type, jour, cause} (6.4).
 var fin: Dictionary = {}
@@ -38,9 +38,37 @@ var fin: Dictionary = {}
 var journal_ordres: Array[Dictionary] = []
 ## Les chiffres des règles pas encore Validées. Pas sauvegardés : ils viennent du jeu.
 var reglages: Reglages
+## La ville de départ (Ville), ou null pour une partie d'essai.
+var ville: Ville
+## Où se trouve le groupe du joueur sur la carte (coordonnées axiales) ; (0, 0) = la ville de départ.
+var position: Vector2i = Vector2i.ZERO
+## Le groupe de monstres rencontré pendant la dernière marche (id), ou -1.
+var rencontre_en_attente: int = -1
+## La carte du monde (CarteMonde), calculée à la première demande depuis la seed :
+## pas sauvegardée, elle se refait toujours pareil.
+var _monde: CarteMonde
+## Les monstres du monde (Population), posés à la première demande depuis la seed,
+## puis sauvegardés : ils changent (monstres tués, naissances).
+var _population: Population
+## La sauvegarde continue branchée sur cette partie (SauvegardeContinue), ou null.
+## La partie la garde en vie ; elle-même ne tient la partie que par une référence faible.
+var sauvegarde_continue: RefCounted
 var _numero_suivant: int = 1
 ## Nombre de rencontres jouées : le numéro de la suivante choisit son flux de combat.
 var rencontres_jouees: int = 0
+## Trésor de la capitale, en pièces de cuivre (1 po = 100 pc) pour compter juste.
+## (Provisoire : en attendant l'économie de la ville, fil [05].)
+var tresor_pc: int = 0
+## Les candidats de l'auberge de la capitale : [{personnage (dict), prime_po}].
+var candidats_auberge: Array[Dictionary] = []
+## Le marchand de la ville de départ (Marchand), ou null pour une partie d'essai.
+var marchand: Marchand
+## Le sac du groupe : [{objet, etat, nombre}] (Provisoire, en attendant l'inventaire de [03], R11).
+var sac: Array[Dictionary] = []
+## Les quêtes offertes au joueur (QueteJ1 : dictionnaires sauvegardés tels quels).
+var quetes: Array[Dictionary] = []
+## La renommée auprès de chaque faction (fil [04]).
+var renommee: Dictionary = {}
 ## Crée le plan d'une rencontre : (partie, numéro) -> GrillePlan. Pas sauvegardé :
 ## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
 ## du biome et les salles de donjon ([02] 2.9) prendront la place.
@@ -62,6 +90,152 @@ static func plan_par_defaut(_partie: Partie, _numero: int) -> GrillePlan:
 	return GrilleCarree.new(30, 30)
 
 
+## La carte du monde de la partie (6.8) : biomes, anneaux et zones de population.
+func monde() -> CarteMonde:
+	if _monde == null:
+		_monde = CarteMonde.generer(hasard.seed_partie, catalogue, reglages)
+	return _monde
+
+
+## Les groupes de monstres et les compteurs par espèce et par zone.
+func population() -> Population:
+	if _population == null:
+		_population = Population.creer(monde(), catalogue, reglages)
+		# Les salles des sites de quête rejoignent la population dès qu'elle est posée.
+		for q in quetes:
+			QueteJ1.placer_le_site(q, _population, monde())
+	return _population
+
+
+## Gouverner (Validé) : 1 action = 1 ordre, seulement quand le héros principal est dans sa ville.
+## "" si c'est possible, sinon la raison.
+func peut_gouverner() -> String:
+	if ville == null or not villes.has(VILLE_DE_DEPART):
+		return "Vous n'avez pas de ville."
+	if heros_principal() == null:
+		return "Seul le héros principal gouverne."
+	if position != ville.case_ville:
+		return "Le héros principal doit être dans sa ville pour gouverner."
+	if horloge.actions_restantes() < 1:
+		return "Plus d'action aujourd'hui."
+	return ""
+
+
+## Le mode de sauvegarde (D1) : « heroique » par défaut, « recit » en option.
+## D2 (Validé) : dès qu'un héros est présent, le combat se joue sur le plan (écran de
+## combat, CombatJoue) ; sinon il est calculé. L'écran rend un OrdreCombattre « joué ».
+## Provisoire : le combat de nuit reste calculé tant que la carte ne s'arrête pas la nuit.
+func combat_sur_le_plan(ordre: OrdreCombattre) -> bool:
+	return not ordre.joue and ordre.verifier(self).is_empty() \
+		and groupe.any(func(p: Personnage) -> bool: return p.pv > 0)
+
+
+func quete(id: String) -> Dictionary:
+	for q in quetes:
+		if q["id"] == id:
+			return q
+	return {}
+
+
+## La quête dont ce groupe de monstres garde le site, ou {}.
+func quete_du_groupe(groupe_monstres: Dictionary) -> Dictionary:
+	for q in quetes:
+		if str(groupe_monstres.get("site", "")) == str(q["site"]["id"]):
+			return q
+	return {}
+
+
+## Après un combat contre un groupe : une salle de site est faite quand plus aucun monstre
+## n'y combat (tués, rendus ou enfuis) ; fuir le site fait échouer la quête (R17).
+func noter_combat(id_groupe: int, issue: String) -> void:
+	if id_groupe < 0 or id_groupe >= population().groupes.size():
+		return
+	var cible: Dictionary = population().groupes[id_groupe]
+	var q := quete_du_groupe(cible)
+	if q.is_empty() or q["statut"] not in ["offerte", "acceptee"]:
+		return
+	var salle := int(cible["salle"])
+	if issue == "victoire" or issue == "monstres_fuient":
+		if not (q["salles_faites"] as Array).has(salle):
+			(q["salles_faites"] as Array).append(salle)
+		bus.annoncer(&"groupe_detruit", {"quete": q["id"], "salle": salle})
+		if salle == QueteJ1.derniere_salle(q):
+			q["chef_enfui"] = Population.effectif(cible) > 0
+			_liberer_le_captif(q)
+		if QueteJ1.salles_habitees(q).all(func(s: int) -> bool: return (q["salles_faites"] as Array).has(s)):
+			bus.annoncer(&"site_nettoye", {"quete": q["id"], "site": q["site"]["id"]})
+			if q["statut"] == "acceptee":
+				q["statut"] = "objectif_rempli"
+	elif issue == "heros_fuient" and q["statut"] == "acceptee":
+		echouer_quete(q, "fuite du site")
+
+
+func _liberer_le_captif(q: Dictionary) -> void:
+	var fond: Dictionary = (q["site"]["salles"] as Array).back()
+	if not bool(fond.get("captif", false)) or bool(fond.get("libere", false)):
+		return
+	fond["libere"] = true
+	var flux := Hasard.flux(hasard.seed_partie, QueteJ1.DOMAINE, [str(q["id"]), "captif"])
+	var captif := Auberge.creer_compagnon(flux, "captif-%s" % q["id"], 1, hasard.seed_partie, catalogue, reglages)
+	candidats_auberge.append({"personnage": captif.vers_dict(), "prime_po": 0})
+	bus.annoncer(&"captif_libere", {"quete": q["id"], "nom": captif.nom})
+
+
+func echouer_quete(q: Dictionary, cause: String) -> void:
+	q["statut"] = "echouee"
+	q["cause_echec"] = cause
+	q["pillage_a_venir"] = true
+	var faction := str(q["donneur"].get("faction", ""))
+	renommee[faction] = int(renommee.get(faction, 0)) + int(reglages.valeur("quetes.renommee_echec", -1))
+	bus.annoncer(&"quete_echouee", {"quete": q["id"], "cause": cause})
+
+
+## L'échéance se vérifie à l'aube ; la bande d'une quête échouée pille la ferme (fil [04]).
+func _quetes_a_l_aube(jour: int) -> void:
+	for q in quetes:
+		if q["statut"] == "acceptee" and jour > int(q["echeance"]):
+			echouer_quete(q, "echeance depassee")
+		if bool(q["pillage_a_venir"]):
+			q["pillage_a_venir"] = false
+			if ville and villes.has(VILLE_DE_DEPART):
+				ville.arreter(&"batiments-ferme", int(reglages.valeur("quetes.arret_ferme_pillee_jours", 7)))
+				bus.annoncer(&"ferme_pillee", {"quete": q["id"], "jour": jour})
+
+
+## Commercer (fil [05], Proposé : aucune action) : le héros principal doit être dans sa ville.
+func peut_commercer() -> String:
+	if marchand == null or ville == null or not villes.has(VILLE_DE_DEPART):
+		return "Pas de marchand ici."
+	if heros_principal() == null:
+		return "Il faut un héros principal pour commercer."
+	if position != ville.case_ville:
+		return "Le marchand est en ville."
+	return ""
+
+
+## Combien le sac contient de cet objet dans cet état.
+func dans_le_sac(objet: String, etat: String) -> int:
+	for ligne in sac:
+		if ligne["objet"] == objet and ligne["etat"] == etat:
+			return int(ligne["nombre"])
+	return 0
+
+
+func changer_le_sac(objet: String, etat: String, nombre: int) -> void:
+	for ligne in sac:
+		if ligne["objet"] == objet and ligne["etat"] == etat:
+			ligne["nombre"] = int(ligne["nombre"]) + nombre
+			if ligne["nombre"] <= 0:
+				sac.erase(ligne)
+			return
+	if nombre > 0:
+		sac.append({"objet": objet, "etat": etat, "nombre": nombre})
+
+
+func mode_sauvegarde() -> StringName:
+	return lancement.mode_sauvegarde if lancement else &"heroique"
+
+
 ## Lance une nouvelle partie depuis l'écran Nouvelle partie, ou null si le lancement
 ## est refusé (la raison vient de Lancement.verifier(), que l'écran appelle avant).
 ## Le lancement ne tire aucun dé de la partie : seule la création du héros tire,
@@ -77,6 +251,13 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 	var heros := CreationHeros.creer(depart.heros, depart.seed_partie, catalogue_du_jeu)
 	heros.identifiant = partie._nouvel_identifiant()
 	partie.groupe.append(heros)
+	partie.tresor_pc = int(partie.reglages.valeur("ville.tresor_depart_po", 0)) * 100
+	partie.ville = Ville.de_depart(partie.reglages, partie.monde())
+	partie.marchand = Marchand.new()
+	partie.marchand.nouvelle_semaine(depart.seed_partie, VILLE_DE_DEPART, 1, partie.reglages, partie.ville.habitants)
+	partie.quetes.append(QueteJ1.generer(depart.seed_partie, partie.monde(), partie.ville.case_ville, partie.reglages))
+	partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
+		catalogue_du_jeu, partie.reglages)
 	return partie
 
 
@@ -131,29 +312,25 @@ func faire_mourir(personnage: Personnage, cause: String) -> void:
 	groupe.erase(personnage)
 	morts.append(personnage)
 	bus.annoncer(&"mort", {"identifiant": personnage.identifiant, "role": String(personnage.role), "cause": cause})
+	# R12 (Validé) : une seule vie. Les compagnons restent ; aucun ne devient héros
+	# principal. Un nouveau héros viendra (R13), sauf résurrection payée d'ici là.
 	if personnage.role == &"heros_principal":
-		if not _compagnons_vivants().is_empty():
-			succession_en_attente = true
-			bus.annoncer(&"succession_demandee", {"candidats": _compagnons_vivants().map(
-				func(c: Personnage) -> String: return c.identifiant)})
-		else:
-			_prevoir_heritier()
-	elif succession_en_attente and _compagnons_vivants().is_empty():
-		# Le dernier candidat à la succession est mort avant d'être choisi.
-		succession_en_attente = false
-		_prevoir_heritier()
+		_prevoir_heritier(personnage)
 	_evaluer_fin()
 
 
-## Le compagnon choisi devient héros principal ([03] R12). Il garde ses paires de
-## cohésion ; celles avec le mort seront retirées quand la cohésion sera codée.
-func nommer_heros_principal(compagnon: Personnage) -> void:
-	compagnon.role = &"heros_principal"
-	succession_en_attente = false
-	bus.annoncer(&"successeur_choisi", {"identifiant": compagnon.identifiant})
+## Donne de l'XP à un personnage du groupe et le fait monter de niveau si la table
+## le permet (Progression). Annonce chaque niveau gagné sur le bus.
+func donner_xp(personnage: Personnage, montant: int) -> void:
+	if montant <= 0 or personnage.mort:
+		return
+	personnage.xp += montant
+	for niveau in Progression.appliquer(personnage, hasard.seed_partie, catalogue):
+		bus.annoncer(&"niveau_gagne", {"identifiant": personnage.identifiant, "niveau": niveau,
+			"rang": Progression.rang(niveau), "pv_max": personnage.pv_max})
 
 
-## Le joueur perd une ville (raid, siège). Sans ville, plus d'héritier possible.
+## Le joueur perd une ville (raid, siège). Sans ville, plus de nouveau héros possible.
 func perdre_ville(ville: StringName) -> void:
 	if not villes.has(ville):
 		return
@@ -190,35 +367,72 @@ func _evaluer_fin() -> void:
 		terminer(&"defaite", "Plus aucun héros ni ville.")
 
 
-## Un héritier par mort, s'il reste une ville ([03] R13). Délai et part d'XP en réglages.
-func _prevoir_heritier() -> void:
+## Après la mort du héros principal, s'il reste une ville ([03] R13, Proposé) : le
+## nouveau héros arrive à la capitale quand le joueur renonce à ressusciter le mort,
+## ou au plus tard à l'aube du 10e jour (Rappel à la vie, D&D). Délai en réglages.
+func _prevoir_heritier(mort: Personnage) -> void:
 	if villes.is_empty() or not heritier_attendu.is_empty():
 		return
-	var dernier: Personnage = null
-	for personnage in morts:
-		if personnage.role == &"heros_principal":
-			dernier = personnage
-	if dernier == null:
-		return
-	var delai := int(reglages.valeur("succession.delai_heritier_jours", 1))
+	var delai := int(reglages.valeur("succession.delai_rappel_a_la_vie_jours", 10))
+	# Niveau ([03] R13, Proposé) = le plus grand de la règle d'arrivée et de 20 % de l'XP
+	# du mort. Le mort ne compte jamais dans le niveau moyen : seuls les compagnons vivants.
+	# Sans compagnon vivant, pas de rattrapage : 0,5 × le niveau du joueur normal du jour.
+	var vivants := _compagnons_vivants()
+	var niveau_arrivee := 1
+	if vivants.is_empty():
+		var part_normal := float(reglages.valeur("succession.part_joueur_normal_sans_compagnon", 0.5))
+		niveau_arrivee = clampi(floori(part_normal * Auberge.niveau_du_joueur_normal(horloge.jour + delai)), 1, Progression.NIVEAU_MAX)
+	else:
+		var niveau_moyen := 0.0
+		for compagnon in vivants:
+			niveau_moyen += compagnon.niveau
+		niveau_moyen /= vivants.size()
+		var flux := Hasard.flux(hasard.seed_partie, CreationHeros.DOMAINE, ["heritier", _numero_suivant, "niveau"])
+		niveau_arrivee = Auberge.niveau_d_arrivee(flux, horloge.jour + delai, niveau_moyen, reglages)
 	var part := float(reglages.valeur("succession.part_xp_heritage", 0.2))
 	heritier_attendu = {
 		"numero": _numero_suivant,
 		"arrive": false,
+		"mort": mort.identifiant,
 		"jour_arrivee": horloge.jour + delai,
-		"xp": floori(part * dernier.xp),
-		"espece": String(dernier.espece),
-		"classe": String(dernier.classe),
-		"nom_du_mort": dernier.nom,
+		"xp_du_mort": mort.xp,
+		"xp": maxi(Progression.xp_pour_niveau(niveau_arrivee), floori(part * mort.xp)),
+		"niveau_du_mort": mort.niveau,
+		"espece": String(mort.espece),
+		"classe": String(mort.classe),
+		"nom_du_mort": mort.nom,
 	}
 	bus.annoncer(&"heritier_attendu", heritier_attendu.duplicate())
 
 
-## L'héritier créé par le joueur (OrdreCreerHeritier) rejoint le groupe.
+## Le joueur renonce à ressusciter le mort : le nouveau héros arrive tout de suite.
+func faire_arriver_heritier() -> void:
+	if heritier_attendu.is_empty() or heritier_a_creer() or villes.is_empty():
+		return
+	heritier_attendu["arrive"] = true
+	bus.annoncer(&"heritier_arrive", {"ville": String(villes[0]),
+		"choix_par_defaut": CreationHeros.choix_heritier_par_defaut(heritier_attendu, hasard.seed_partie, catalogue)})
+
+
+## Le héros principal mort revient (résurrection payée, OrdreRessusciter).
+func ressusciter(mort: Personnage) -> void:
+	morts.erase(mort)
+	mort.mort = false
+	mort.cause_de_mort = ""
+	mort.jour_de_mort = 0
+	mort.pv = 1
+	mort.reprise_dans = 0
+	groupe.push_front(mort)
+	heritier_attendu = {}
+	bus.annoncer(&"resurrection", {"identifiant": mort.identifiant})
+
+
+## Le nouveau héros créé par le joueur (OrdreCreerHeritier) rejoint le groupe en tête.
 func accueillir_heritier(heritier: Personnage) -> void:
 	heritier.role = &"heros_principal"
 	heritier.identifiant = _nouvel_identifiant()
-	groupe.append(heritier)
+	Progression.appliquer(heritier, hasard.seed_partie, catalogue)
+	groupe.push_front(heritier)
 	heritier_attendu = {}
 	bus.annoncer(&"heritier_cree", {"identifiant": heritier.identifiant})
 
@@ -234,10 +448,8 @@ func executer(ordre: Ordre) -> String:
 		return "Ordre inconnu."
 	if est_terminee():
 		return "La partie est terminée."
-	if succession_en_attente and not ordre.possible_pendant_la_succession():
-		return "Choisis d'abord le compagnon qui succède au héros principal."
 	if heritier_a_creer() and not ordre.possible_pendant_la_succession():
-		return "Crée d'abord l'héritier arrivé à la capitale."
+		return "Crée d'abord le nouveau héros arrivé à la capitale."
 	if lancement and groupe.is_empty() and not ordre.possible_sans_heros():
 		return "Aucun héros : l'héritier arrive à la capitale."
 	var raison := ordre.verifier(self)
@@ -246,6 +458,7 @@ func executer(ordre: Ordre) -> String:
 	journal_ordres.append(ordre.vers_dict())
 	ordre.appliquer(self)
 	_evaluer_fin()
+	bus.annoncer(&"ordre_joue", {"type": String(ordre.type()), "jour": horloge.jour})
 	return ""
 
 
@@ -255,7 +468,7 @@ func empreinte() -> String:
 
 
 func vers_dict() -> Dictionary:
-	return {
+	var donnees := {
 		"format": VERSION_FORMAT,
 		"hasard": hasard.vers_dict(),
 		"lancement": lancement.vers_dict() if lancement else {},
@@ -263,13 +476,25 @@ func vers_dict() -> Dictionary:
 		"groupe": groupe.map(func(p: Personnage) -> Dictionary: return p.vers_dict()),
 		"morts": morts.map(func(p: Personnage) -> Dictionary: return p.vers_dict()),
 		"villes": villes.map(func(v: StringName) -> String: return String(v)),
-		"succession_en_attente": succession_en_attente,
 		"heritier_attendu": heritier_attendu.duplicate(),
 		"fin": fin.duplicate(),
 		"numero_suivant": _numero_suivant,
 		"rencontres_jouees": rencontres_jouees,
+		"tresor_pc": tresor_pc,
+		"candidats_auberge": candidats_auberge.duplicate(true),
 		"journal_ordres": journal_ordres.duplicate(true),
+		"ville": ville.vers_dict() if ville else {},
+		"position": [position.x, position.y],
+		"rencontre_en_attente": rencontre_en_attente,
+		"marchand": marchand.vers_dict() if marchand else {},
+		"sac": sac.duplicate(true),
+		"quetes": quetes.duplicate(true),
+		"renommee": renommee.duplicate(),
 	}
+	# La population n'est écrite qu'une fois posée : avant, la seed suffit à la refaire.
+	if _population:
+		donnees["population"] = _population.vers_dict()
+	return donnees
 
 
 ## Recrée une partie sauvegardée, ou null si la sauvegarde est incompatible.
@@ -292,19 +517,43 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 		partie.morts.append(Personnage.depuis_dict(personnage))
 	for ville: Variant in donnees.get("villes", []):
 		partie.villes.append(StringName(str(ville)))
-	partie.succession_en_attente = bool(donnees.get("succession_en_attente", false))
 	var heritier: Dictionary = donnees.get("heritier_attendu", {})
 	if not heritier.is_empty():
 		partie.heritier_attendu = heritier.duplicate()
-		for cle in ["numero", "jour_arrivee", "xp"]:
+		for cle in ["numero", "jour_arrivee", "xp", "xp_du_mort", "niveau_du_mort"]:
 			partie.heritier_attendu[cle] = int(heritier.get(cle, 0))
 	var fin_lue: Dictionary = donnees.get("fin", {})
 	if not fin_lue.is_empty():
 		partie.fin = {"type": str(fin_lue.get("type", "")), "jour": int(fin_lue.get("jour", 0)), "cause": str(fin_lue.get("cause", ""))}
 	partie._numero_suivant = int(donnees.get("numero_suivant", 1))
 	partie.rencontres_jouees = int(donnees.get("rencontres_jouees", 0))
+	partie.tresor_pc = int(donnees.get("tresor_pc", 0))
+	for candidat: Dictionary in donnees.get("candidats_auberge", []):
+		# Repasser par Personnage remet les nombres du JSON en entiers.
+		partie.candidats_auberge.append({"personnage": Personnage.depuis_dict(candidat.get("personnage", {})).vers_dict(),
+			"prime_po": int(candidat.get("prime_po", 0))})
 	for ordre: Dictionary in donnees.get("journal_ordres", []):
-		partie.journal_ordres.append(ordre)
+		# Repasser par l'ordre remet les nombres du JSON dans leur type (entiers, cases).
+		var relu := Ordres.depuis_dict(ordre)
+		partie.journal_ordres.append(relu.vers_dict() if relu else ordre)
+	var ville_lue: Dictionary = donnees.get("ville", {})
+	if not ville_lue.is_empty():
+		partie.ville = Ville.depuis_dict(ville_lue)
+	var position_lue: Array = donnees.get("position", [0, 0])
+	partie.position = Vector2i(int(position_lue[0]), int(position_lue[1]))
+	partie.rencontre_en_attente = int(donnees.get("rencontre_en_attente", -1))
+	var marchand_lu: Dictionary = donnees.get("marchand", {})
+	if not marchand_lu.is_empty():
+		partie.marchand = Marchand.depuis_dict(marchand_lu)
+	for ligne: Dictionary in donnees.get("sac", []):
+		partie.sac.append({"objet": str(ligne["objet"]), "etat": str(ligne["etat"]), "nombre": int(ligne["nombre"])})
+	for q: Dictionary in donnees.get("quetes", []):
+		partie.quetes.append(QueteJ1.depuis_dict(q))
+	var renommee_lue: Dictionary = donnees.get("renommee", {})
+	for faction: String in renommee_lue:
+		partie.renommee[faction] = int(renommee_lue[faction])
+	if donnees.get("population") is Dictionary:
+		partie._population = Population.depuis_dict(donnees["population"])
 	return partie
 
 
@@ -365,16 +614,104 @@ func _sur_crepuscule(jour: int, non_jouees: int) -> void:
 
 func _sur_nuit(jour: int) -> void:
 	bus.annoncer(&"nuit", {"jour": jour})
+	_test_de_rencontre_de_nuit(jour)
+
+
+## L'agressivité d'un monstre (%) : le champ « Agressivité (%) » de sa fiche ([01],
+## Proposé), sinon la valeur de son type en repli.
+func agressivite(fiche_monstre: StringName) -> int:
+	if not catalogue.a(fiche_monstre):
+		return 0
+	var fiche := catalogue.fiche(fiche_monstre)
+	if fiche.catalogue.has("Agressivité (%)"):
+		return int(fiche.catalogue["Agressivité (%)"])
+	var par_type: Dictionary = reglages.valeur("nuit.agressivite_par_type", {})
+	return int(fiche.valeur("agressivite", par_type.get(fiche.sous_categorie, 0)))
+
+
+## Le test de rencontre de nuit ([01] 1.4, cas 4) : un groupe errant agressif proche peut
+## venir ; s'il repère le camp caché, le combat se joue sans coûter d'action.
+func _test_de_rencontre_de_nuit(jour: int) -> void:
+	if lancement == null or ville == null or position == ville.case_ville or est_terminee() or heritier_a_creer():
+		return
+	if not groupe.any(func(p: Personnage) -> bool: return p.pv > 0):
+		return
+	var portee := int(reglages.valeur("nuit.distance_max", 2))
+	var proches: Array[Dictionary] = []
+	for g in population().groupes:
+		if g.has("site") or bool(g["repaire"]) or Population.effectif(g) == 0:
+			continue
+		if CarteMonde.distance(g["case"], position) <= portee:
+			proches.append(g)
+	proches.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var da := CarteMonde.distance(a["case"], position)
+		var db := CarteMonde.distance(b["case"], position)
+		return da < db or (da == db and int(a["id"]) < int(b["id"])))
+	var flux := Hasard.flux(hasard.seed_partie, "nuit", [jour])
+	var discretion := int(reglages.valeur("nuit.discretion_du_camp_base", 10))
+	var meilleur := -99
+	for p in groupe:
+		if p.pv > 0:
+			meilleur = maxi(meilleur, p.modificateur("dexterite"))
+	discretion += meilleur
+	for g in proches:
+		var ids: Array = g["membres"].keys()
+		ids.sort()
+		var fiche_id := Population.fiche_de(ids[0])
+		var chance := roundi(agressivite(fiche_id) * float(reglages.valeur("nuit.part_de_la_chance", 0.5)))
+		if chance <= 0 or not flux.reussite(chance):
+			continue
+		# Camp caché : la Perception du monstre contre la Discrétion du camp, avantage au camp.
+		var sagesse := 10
+		if catalogue.a(fiche_id):
+			sagesse = int((catalogue.fiche(fiche_id).valeur("caracteristiques", {}) as Dictionary).get("sagesse", 10))
+		var repere := flux.reussite(RegleReussite.chance(Personnage.modificateur_de(sagesse), discretion, -1))
+		bus.annoncer(&"rencontre_de_nuit", {"jour": jour, "groupe": g["id"], "repere": repere})
+		if not repere:
+			return
+		g["case"] = position
+		rencontre_en_attente = int(g["id"])
+		var combat := OrdreCombattre.contre_groupe(int(g["id"]))
+		if combat.verifier(self).is_empty():
+			combat.appliquer(self)
+		rencontre_en_attente = -1
+		return
 
 
 func _sur_aube(jour: int) -> void:
-	if not heritier_attendu.is_empty() and not heritier_a_creer() \
-			and jour >= int(heritier_attendu["jour_arrivee"]) and not villes.is_empty():
-		heritier_attendu["arrive"] = true
-		bus.annoncer(&"heritier_arrive", {"ville": String(villes[0]),
-			"choix_par_defaut": CreationHeros.choix_heritier_par_defaut(heritier_attendu, hasard.seed_partie, catalogue)})
+	_quetes_a_l_aube(jour)
+	# La ville n'avance qu'à l'aube ([01]) ; elle a disparu si elle est perdue.
+	if ville and villes.has(VILLE_DE_DEPART):
+		tresor_pc = ville.aube(tresor_pc, reglages, monde(), catalogue)
+		bus.annoncer(&"aube_ville", ville.dernier_bilan.duplicate(true).merged({"jour": jour}))
+		# Le marchand change de semaine aux jours 1, 8, 15… (fil [05], 5.8).
+		var semaine := Marchand.semaine_du_jour(jour, reglages)
+		if marchand and semaine != marchand.semaine:
+			marchand.nouvelle_semaine(hasard.seed_partie, VILLE_DE_DEPART, semaine, reglages, ville.habitants)
+			bus.annoncer(&"marchand_nouvelle_semaine", {"semaine": semaine, "jour": jour})
+	_payer_les_salaires()
+	if not heritier_attendu.is_empty() and not heritier_a_creer() and jour >= int(heritier_attendu["jour_arrivee"]):
+		faire_arriver_heritier()
 	bus.annoncer(&"aube", {"jour": jour})
 
 
+## Les salaires des compagnons, à l'aube (3 × 1,06^N po par jour, Validé). Impayé,
+## le compagnon s'en va (Provisoire, en attendant [03] et [05]).
+func _payer_les_salaires() -> void:
+	for p in groupe.duplicate():
+		if p.role != &"compagnon" or p.mort:
+			continue
+		var salaire := Auberge.salaire_pc(p.niveau)
+		if tresor_pc >= salaire:
+			tresor_pc -= salaire
+		else:
+			groupe.erase(p)
+			bus.annoncer(&"compagnon_parti", {"identifiant": p.identifiant, "raison": "salaire impayé"})
+
+
 func _sur_fin_de_mois(mois: int) -> void:
+	# La population est posée au plus tard à la première fin de mois, pour que ses
+	# mises à jour soient toujours les mêmes, quel que soit le moment où on la regarde.
+	var bilan := population().mise_a_jour_du_mois(monde(), catalogue, reglages, mois)
+	bus.annoncer(&"population_mise_a_jour", bilan.merged({"mois": mois}))
 	bus.annoncer(&"fin_de_mois", {"mois": mois})

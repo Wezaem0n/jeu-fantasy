@@ -136,6 +136,60 @@ func jouer_jusqu_a_la_fin() -> String:
 	return issue
 
 
+## Vrai si c'est au joueur de décider pour cette créature (combat joué, D2) : ses héros,
+## sauf s'ils fuient.
+func controle_par_joueur(c: Combattant) -> bool:
+	return c != null and c.camp == Combattant.JOUEUR and not c.en_fuite
+
+
+## Fait jouer l'IA jusqu'au prochain tour d'un héros du joueur (ou la fin du combat).
+func avancer_jusqu_au_joueur() -> void:
+	if round == 0:
+		commencer()
+	var limite := int(reglages.valeur("combat.rounds_max", 100))
+	while issue.is_empty() and not controle_par_joueur(acteur()):
+		if round > limite:
+			issue = "interrompu"
+			break
+		jouer_ia(acteur())
+
+
+## Applique une décision du joueur pour l'acteur : {"type": "deplacer", "case": [x, y]},
+## {"type": "attaquer", "cible": id, "attaque": i}, {"type": "capacite", "id": …, "bonus": bool},
+## {"type": "finir"} ou {"type": "ia"} (l'IA joue ce tour). "" si elle est jouée, sinon la raison.
+## Le combat joué au clic et son rejeu passent tous deux par ici : même seed, mêmes décisions,
+## même combat.
+func appliquer_decision(decision: Dictionary) -> String:
+	var c := acteur()
+	if not controle_par_joueur(c):
+		return "Ce n'est pas le tour d'un héros."
+	var raison := ""
+	match str(decision.get("type", "")):
+		"deplacer":
+			var case_visee: Array = decision.get("case", [])
+			if case_visee.size() != 2:
+				return "Case invalide."
+			raison = deplacer(c, Vector2i(int(case_visee[0]), int(case_visee[1])))
+		"attaquer":
+			var cible: Combattant = null
+			for autre in combattants:
+				if autre.id == str(decision.get("cible", "")):
+					cible = autre
+			raison = attaquer(c, cible, int(decision.get("attaque", 0)))
+		"capacite":
+			raison = utiliser_capacite(c, StringName(str(decision.get("id", ""))), bool(decision.get("bonus", false)))
+		"finir":
+			finir_tour()
+		"ia":
+			jouer_ia(c)
+		_:
+			return "Décision inconnue."
+	if raison.is_empty() and issue.is_empty() and acteur() == c and not c.est_debout():
+		# Tombé pendant son propre tour (attaque d'opportunité) : le tour s'arrête.
+		finir_tour()
+	return raison
+
+
 func est_fini() -> bool:
 	return not issue.is_empty()
 
@@ -173,7 +227,10 @@ func _commencer_tour(c: Combattant) -> bool:
 		_noter("%s est surpris et ne joue pas." % c.nom)
 		return false
 	if c.est_personnage and c.pv <= 0:
-		_jet_contre_la_mort(c)
+		# Mort rare ([02], variante R5) : pas de jet pendant le combat, le héros à terre
+		# reste inconscient et stable ; seuls les coups reçus à terre comptent.
+		if not mort_rare():
+			_jet_contre_la_mort(c)
 		return false
 	if not c.est_debout():
 		return false
@@ -190,6 +247,13 @@ func _a_recharge_5_6(c: Combattant, cle: String) -> bool:
 		return false
 	var fiche := catalogue.fiche(c.fiche_id)
 	return fiche != null and str((fiche.valeur("recharges", {}) as Dictionary).get(cle, "")) == "recharge_5_6"
+
+
+## La règle de mort ([02], réglage « combat.letalite ») : « jets_contre_la_mort » (D&D,
+## par défaut) ou « mort_rare » (variante R5 : pas de jet en combat, laissé pour mort après
+## une défaite, coup massif seulement à 2 × PV max). La carte létalité attend Alexandre.
+func mort_rare() -> bool:
+	return str(reglages.valeur("combat.letalite", "jets_contre_la_mort")) == "mort_rare"
 
 
 func _jet_contre_la_mort(c: Combattant) -> void:
@@ -529,7 +593,7 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 			cible.jets_reussis = 0
 			cible.jets_rates = 0
 			cible.stable = false
-			if en_trop >= cible.pv_max:
+			if en_trop >= cible.pv_max * (2 if mort_rare() else 1):
 				_mourir(cible, "Tué sur le coup par %s" % (source.nom if source else "un coup"))
 			else:
 				_noter("%s tombe à 0 PV." % cible.nom)
@@ -831,6 +895,11 @@ func _relever_les_tombes() -> void:
 		if conscient:
 			c.stable = true
 			_noter("%s est stabilisé par ses compagnons." % c.nom)
+			continue
+		if mort_rare():
+			# Laissé pour mort : les vainqueurs partent, le héros à terre est stable.
+			c.stable = true
+			_noter("%s est laissé pour mort, mais respire encore." % c.nom)
 			continue
 		while not c.stable and not c.mort:
 			_jet_contre_la_mort(c)

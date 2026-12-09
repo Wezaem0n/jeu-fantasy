@@ -1,0 +1,117 @@
+extends GutTest
+## Marcher sur la carte et rencontrer un groupe de monstres posé (étape 4 de [05]).
+
+const SEED := 20261207
+
+var catalogue: Catalogue
+
+
+func before_all() -> void:
+	catalogue = Catalogue.depuis_dossier()
+
+
+func _partie() -> Partie:
+	return Partie.lancer(Lancement.new(SEED, {"nom": "Aldric", "espece": "especes-nain",
+		"classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), catalogue)
+
+
+## Un chemin de case voisine en case voisine, en ligne droite.
+static func _ligne(depart: Vector2i, arrivee: Vector2i) -> Array[Vector2i]:
+	var chemin: Array[Vector2i] = []
+	var n := CarteMonde.distance(depart, arrivee)
+	var a := Vector3(depart.x, depart.y, -depart.x - depart.y)
+	var b := Vector3(arrivee.x, arrivee.y, -arrivee.x - arrivee.y)
+	for i in range(1, n + 1):
+		var p := a.lerp(b, float(i) / n) + Vector3(1e-6, 2e-6, -3e-6)
+		var r := Vector3(roundf(p.x), roundf(p.y), roundf(p.z))
+		var d := (r - p).abs()
+		if d.x > d.y and d.x > d.z:
+			r.x = -r.y - r.z
+		elif d.y > d.z:
+			r.y = -r.x - r.z
+		chemin.append(Vector2i(int(r.x), int(r.y)))
+	return chemin
+
+
+## Marche vers une case jusqu'à y arriver ou rencontrer un groupe.
+func _marcher_vers(partie: Partie, cible: Vector2i) -> void:
+	for essai in 12:
+		if partie.position == cible or partie.rencontre_en_attente >= 0:
+			return
+		if partie.horloge.actions_restantes() == 0:
+			assert_eq(partie.executer(OrdreFinirJournee.new()), "")
+		assert_eq(partie.executer(OrdreMarcher.new(_ligne(partie.position, cible))), "")
+
+
+func test_2_points_de_marche_par_action() -> void:
+	var partie := _partie()
+	var chemin := _ligne(Vector2i.ZERO, Vector2i(6, 0))
+	var faits := OrdreMarcher.new(chemin).pas_faits(partie)
+	var depense := 0
+	for c in faits:
+		depense += partie.monde().cout(c)
+	assert_gt(faits.size(), 0)
+	assert_true(depense <= 2 or faits.size() == 1, "2 points par action, ou un seul pas sur une case chère")
+	var avant := partie.horloge.actions_jouees
+	assert_eq(partie.executer(OrdreMarcher.new(chemin)), "")
+	assert_eq(partie.horloge.actions_jouees, avant + 1)
+	assert_eq(partie.position, faits.back())
+
+
+func test_un_chemin_qui_saute_une_case_est_refuse() -> void:
+	var partie := _partie()
+	assert_string_contains(partie.executer(OrdreMarcher.new([Vector2i(2, 0)])), "voisine")
+	assert_string_contains(partie.executer(OrdreMarcher.new([Vector2i(1, 0), Vector2i(3, 0)])), "voisine")
+	assert_eq(partie.position, Vector2i.ZERO)
+
+
+func test_rencontrer_un_groupe_et_le_combattre() -> void:
+	var partie := _partie()
+	var proche: Dictionary = partie.population().groupes[0]
+	for g in partie.population().groupes:
+		if CarteMonde.distance(g["case"], Vector2i.ZERO) < CarteMonde.distance(proche["case"], Vector2i.ZERO):
+			proche = g
+	assert_lte(CarteMonde.distance(proche["case"], Vector2i.ZERO), 6, "un groupe près de la ville")
+	_marcher_vers(partie, proche["case"])
+	assert_gte(partie.rencontre_en_attente, 0, "la marche s'arrête sur un groupe")
+	var id := partie.rencontre_en_attente
+	var cible: Dictionary = partie.population().groupes[id]
+	assert_eq(cible["case"], partie.position)
+	var zone: int = cible["zone"]
+	var compteurs_avant := partie.population().compteurs(zone)
+	var effectif_avant := Population.effectif(cible)
+	var actions_avant := partie.horloge.actions_jouees
+	var xp_avant := partie.heros_principal().xp
+	var ordre := OrdreCombattre.contre_groupe(id)
+	assert_eq(partie.executer(ordre), "")
+	assert_eq(partie.horloge.actions_jouees, actions_avant, "le combat se joue dans l'action de la marche")
+	assert_eq(partie.rencontre_en_attente, -1)
+	var tues := effectif_avant - Population.effectif(cible)
+	if ordre.bilan["issue"] == &"victoire":
+		assert_eq(Population.effectif(cible), 0, "victoire : le groupe est vaincu")
+		assert_gt(partie.heros_principal().xp, xp_avant)
+	var total_avant := 0
+	for e: StringName in compteurs_avant:
+		total_avant += int(compteurs_avant[e])
+	var total_apres := 0
+	var apres := partie.population().compteurs(zone)
+	for e: StringName in apres:
+		total_apres += int(apres[e])
+	assert_eq(total_avant - total_apres, tues, "le compteur de la zone baisse d'autant")
+	# Rejouer le journal redonne la même partie, monstres tués compris.
+	var rejouee := Partie.rejouer(partie.lancement, partie.journal_ordres, catalogue)
+	assert_eq(rejouee.empreinte(), partie.empreinte())
+
+
+func test_on_ne_combat_que_le_groupe_de_sa_case() -> void:
+	var partie := _partie()
+	var loin: Dictionary = partie.population().groupes[100]
+	assert_string_contains(partie.executer(OrdreCombattre.contre_groupe(loin["id"])), "pas sur votre case")
+
+
+func test_la_position_suit_la_sauvegarde() -> void:
+	var partie := _partie()
+	partie.executer(OrdreMarcher.new(_ligne(Vector2i.ZERO, Vector2i(0, 5))))
+	var relue := Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue)
+	assert_eq(relue.position, partie.position)
+	assert_eq(relue.rencontre_en_attente, partie.rencontre_en_attente)

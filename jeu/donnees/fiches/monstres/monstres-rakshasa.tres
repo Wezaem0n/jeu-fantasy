@@ -11,6 +11,7 @@ sous_categorie = "Fiélons"
 licence = "srd"
 tri = "v1"
 catalogue = {
+"Agressivité (%)": 25,
 "Famille": "Autre",
 "Statut": "[SRD]"
 }

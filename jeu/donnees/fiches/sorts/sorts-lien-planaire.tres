@@ -11,6 +11,8 @@ sous_categorie = "Niveau 5"
 licence = "srd"
 tri = "v1"
 catalogue = {
+"Durée en jeu": "jusqu'à la même action le lendemain (Proposé, fil [01])",
+"Incantation en jeu": "1 action(s)",
 "Niveau": "5",
 "École": "Abjuration"
 }

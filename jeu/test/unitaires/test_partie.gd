@@ -45,7 +45,7 @@ func test_l_horloge_passe_sur_le_bus() -> void:
 	var entendus: Array[StringName] = []
 	partie.bus.evenement.connect(func(nom: StringName, _d: Dictionary) -> void: entendus.append(nom))
 	partie.executer(OrdreSeReposer.new(&"long"))
-	assert_eq(entendus, [&"repos", &"crepuscule", &"nuit", &"aube"])
+	assert_eq(entendus, [&"repos", &"crepuscule", &"nuit", &"aube", &"ordre_joue"], "puis « ordre joué », qui déclenche la sauvegarde continue")
 
 
 func test_meme_seed_et_memes_ordres_donnent_la_meme_partie() -> void:

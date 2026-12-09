@@ -11,6 +11,7 @@ sous_categorie = "Plantes"
 licence = "generique"
 tri = "v1"
 catalogue = {
+"Agressivité (%)": 0,
 "Statut": "[Générique]"
 }
 fiche = {

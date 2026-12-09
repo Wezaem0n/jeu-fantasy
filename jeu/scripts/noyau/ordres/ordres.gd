@@ -8,9 +8,17 @@ static func types() -> Dictionary:
 		&"se_reposer": OrdreSeReposer,
 		&"finir_journee": OrdreFinirJournee,
 		&"abandonner": OrdreAbandonner,
-		&"choisir_successeur": OrdreChoisirSuccesseur,
+		&"renoncer_resurrection": OrdreRenoncerResurrection,
+		&"ressusciter": OrdreRessusciter,
 		&"creer_heritier": OrdreCreerHeritier,
 		&"combattre": OrdreCombattre,
+		&"recruter_compagnon": OrdreRecruterCompagnon,
+		&"marcher": OrdreMarcher,
+		&"construire": OrdreConstruire,
+		&"changer_impots": OrdreChangerImpots,
+		&"acheter": OrdreAcheter,
+		&"vendre": OrdreVendre,
+		&"parler_quete": OrdreParlerQuete,
 	}
 
 

@@ -8,8 +8,9 @@ extends RefCounted
 ##   toujours une partie entière.
 ## - La copie précédente est gardée en « .bak » : elle ne sert que si le fichier
 ##   principal est abîmé, jamais à revenir en arrière.
-## Quand sauvegarder et ce que le joueur peut recharger dépendent de la décision D1 :
-## ce n'est pas codé ici.
+## Quand sauvegarder : SauvegardeContinue. Ce que le joueur peut recharger (D1) :
+## en Héroïque, seulement la dernière écriture ; en Récit, aussi l'aube d'un des
+## 3 derniers jours (copies « aube-N.sav » rangées à côté de la partie).
 
 const DOSSIER: String = "user://parties/"
 const NOM_FICHIER: String = "partie.sav"
@@ -57,6 +58,64 @@ static func lire(chemin: String, catalogue_du_jeu: Catalogue = null) -> Partie:
 				return partie
 		push_warning("Sauvegarde illisible : %s" % candidat)
 	return null
+
+
+## Mode Récit : le chemin de la copie gardée à l'aube du jour donné.
+static func chemin_aube(chemin: String, jour: int) -> String:
+	return chemin.get_base_dir().path_join("aube-%d.sav" % jour)
+
+
+## Mode Récit : les jours dont l'aube est gardée, du plus ancien au plus récent.
+static func aubes_disponibles(chemin: String) -> Array[int]:
+	var jours: Array[int] = []
+	var dossier := DirAccess.open(chemin.get_base_dir())
+	if dossier == null:
+		return jours
+	for nom in dossier.get_files():
+		if nom.begins_with("aube-") and nom.ends_with(".sav") and nom.trim_prefix("aube-").trim_suffix(".sav").is_valid_int():
+			jours.append(int(nom.trim_prefix("aube-").trim_suffix(".sav")))
+	jours.sort()
+	return jours
+
+
+## Mode Récit : garde la partie telle qu'elle est à l'aube de son jour, et oublie
+## les aubes plus anciennes que les « gardees » derniers jours.
+static func garder_aube(partie: Partie, chemin: String, gardees: int) -> Error:
+	var jour := partie.horloge.jour
+	var erreur := ecrire(partie, chemin_aube(chemin, jour))
+	if erreur != OK:
+		return erreur
+	for ancien in aubes_disponibles(chemin):
+		if ancien <= jour - gardees or ancien > jour:
+			_effacer(chemin_aube(chemin, ancien))
+	return OK
+
+
+## Mode Récit : revient à l'aube d'un jour gardé. La copie devient la partie en
+## cours (fichier principal) et les aubes d'après sont oubliées : ce futur n'a
+## pas eu lieu. Renvoie null si la partie n'est pas en Récit ou si l'aube n'est pas gardée.
+static func revenir_a_l_aube(chemin: String, jour: int, catalogue_du_jeu: Catalogue = null) -> Partie:
+	if not aubes_disponibles(chemin).has(jour):
+		push_warning("Aucune aube gardée pour le jour %d." % jour)
+		return null
+	var partie := lire(chemin_aube(chemin, jour), catalogue_du_jeu)
+	if partie == null:
+		return null
+	if partie.mode_sauvegarde() != &"recit":
+		push_warning("Retour à l'aube refusé : la partie n'est pas en mode Récit.")
+		return null
+	if ecrire(partie, chemin) != OK:
+		return null
+	for apres in aubes_disponibles(chemin):
+		if apres > jour:
+			_effacer(chemin_aube(chemin, apres))
+	return partie
+
+
+static func _effacer(chemin: String) -> void:
+	for suffixe in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(chemin + suffixe):
+			DirAccess.remove_absolute(chemin + suffixe)
 
 
 static func existe(chemin: String) -> bool:

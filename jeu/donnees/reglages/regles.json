@@ -213,6 +213,7 @@
       "Ruines": {"rocher_haut": 6, "gravats": 10, "rocher_bas": 5, "hautes_herbes": 10},
       "Cimetière": {"rocher_bas": 8, "hautes_herbes": 12, "arbre": 2, "broussailles": 4}
     },
+    "salle_de_donjon": {"_regle": "Salle de donjon ([02] decor_j1.json ; Provisoire, fil [06]) : pièce de 8 à 14 cases de côté murée au milieu du plan, héros entrant par le haut, monstres au fond ; colonnes 3 %, caisses 5 %, gravats 5 % ; ténèbres, 1 salle habitée sur 2 éclairée par deux torches murales (vive 4, faible 4). Pas encore : estrade, fosses, portes et couloirs.", "cote_min": 8, "cote_max": 14, "elements": {"colonne": 3, "caisse_meuble": 5, "gravats": 5}, "salles_eclairees_pct": 50},
     "repli": {"Forêt tempérée": "Forêt dense", "Forêt ancienne": "Forêt dense", "Forêt ancienne et féerique": "Forêt dense", "Clairière féerique": "Clairière", "Cercle de champignons": "Clairière", "Plaines et prairies": "Prairie", "Collines": "Colline", "Montagnes": "Affleurement rocheux", "Pente rocheuse": "Affleurement rocheux", "Col": "Affleurement rocheux", "Pic infranchissable": "Affleurement rocheux", "Tertre funéraire": "Colline basse", "Ruines, cimetières, tertres": "Ruines"},
     "par_defaut": "Prairie"
   },

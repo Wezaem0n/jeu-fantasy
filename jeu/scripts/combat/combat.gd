@@ -72,6 +72,8 @@ static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage],
 		var fiche := catalogue_du_jeu.fiche(StringName(str(groupe.get("fiche", ""))))
 		for n in int(groupe.get("nombre", 0)):
 			adversaires.append(Combattant.depuis_monstre(fiche, n + 1, catalogue_du_jeu))
+	if grille_du_plan is GrilleCarree and (grille_du_plan as GrilleCarree).ecart_de_depart >= 0:
+		ecart = (grille_du_plan as GrilleCarree).ecart_de_depart
 	var cases := grille_du_plan.cases_de_depart(0, heros.map(func(c: Combattant) -> int: return c.taille), ecart)
 	for i in heros.size():
 		heros[i].case = cases[i]
@@ -83,6 +85,8 @@ static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage],
 	liste.append_array(adversaires)
 	var combat := Combat.new(grille_du_plan, liste, flux_combat, catalogue_du_jeu, reglages_du_jeu)
 	combat.moment = str(eclairage.get("moment", "jour"))
+	if grille_du_plan is GrilleCarree:
+		combat.sources.append_array((grille_du_plan as GrilleCarree).lumieres)
 	combat.eclairer(int(eclairage.get("ouvert", VIVE)), int(eclairage.get("leger", -1)), int(eclairage.get("dense", -1)))
 	if bool(eclairage.get("feu", false)) and not heros.is_empty():
 		# Le feu du camp, au milieu des héros (decor_j1.json, Camp de nuit ; Provisoire : pas un obstacle).

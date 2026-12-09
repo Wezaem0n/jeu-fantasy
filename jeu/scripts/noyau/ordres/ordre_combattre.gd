@@ -147,7 +147,10 @@ static func decision_normalisee(d: Dictionary) -> Dictionary:
 ## rencontre). L'écran de combat le prépare pour le jouer au clic ; l'ordre, pour le rejouer.
 func preparer_combat(partie: Partie) -> Combat:
 	var numero := partie.rencontres_jouees + 1
-	return Combat.preparer(partie.fabrique_de_plan.call(partie, numero), partie.groupe, composition(partie),
+	partie.groupe_en_combat = groupe
+	var plan: GrillePlan = partie.fabrique_de_plan.call(partie, numero)
+	partie.groupe_en_combat = -1
+	return Combat.preparer(plan, partie.groupe, composition(partie),
 		Hasard.flux(partie.hasard.seed_partie, "combat", [numero]), partie.catalogue, partie.reglages, ECART_DE_DEPART,
 		partie.eclairage_du_combat(groupe))
 

@@ -75,6 +75,8 @@ var renommee: Dictionary = {}
 var fabrique_de_plan: Callable = Partie.plan_par_defaut
 ## Vrai pendant le combat du test de rencontre de nuit (lumière faible), pas sauvegardé.
 var combat_de_nuit: bool = false
+## Le groupe de monstres du combat qu'on prépare (salle de donjon), pas sauvegardé.
+var groupe_en_combat: int = -1
 
 const MAX_COMPAGNONS: int = 3
 const VILLE_DE_DEPART: StringName = &"ville-depart"
@@ -92,6 +94,10 @@ func _init(seed_partie: int = 0, catalogue_du_jeu: Catalogue = null) -> void:
 static func plan_par_defaut(partie: Partie, _numero: int) -> GrillePlan:
 	if partie.lancement == null or not partie.monde().contient(partie.position):
 		return GrilleCarree.new(30, 30)
+	var id := partie.groupe_en_combat
+	if id >= 0 and id < partie.population().groupes.size() and partie.population().groupes[id].has("site"):
+		var site: Dictionary = partie.population().groupes[id]
+		return GenerateurPlan.salle_de_donjon(partie.hasard.seed_partie, site["case"], int(site.get("salle", 0)), partie.reglages)
 	return GenerateurPlan.pour_case(partie.hasard.seed_partie, partie.position,
 		str(partie.monde().cases[partie.position]["type"]), partie.reglages, OrdreCombattre.ECART_DE_DEPART)
 

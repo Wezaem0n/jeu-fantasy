@@ -95,6 +95,50 @@ static func pour_case(seed_partie: int, case_carte: Vector2i, type_case: String,
 	return grille
 
 
+## Une salle de donjon ([02], decor_j1.json, « Salle de donjon » ; Provisoire, fil [06]) :
+## une pièce de 8 × 8 à 14 × 14 cases murée au milieu du plan, les héros entrent par le
+## haut ; colonnes, caisses et gravats ; ténèbres, sauf 1 salle habitée sur 2 éclairée par
+## deux torches murales. Même site, même salle, même plan (flux « plan »).
+static func salle_de_donjon(seed_partie: int, case_site: Vector2i, salle: int, reglages: Reglages) -> GrilleCarree:
+	var regle: Dictionary = reglages.valeur("plan.salle_de_donjon", {})
+	var cote := int(reglages.valeur("plan.taille", 30))
+	var grille := GrilleCarree.new(cote, cote)
+	var flux := Hasard.flux(seed_partie, DOMAINE, ["salle", case_site.x, case_site.y, salle])
+	var largeur := flux.entier(int(regle.get("cote_min", 8)), int(regle.get("cote_max", 14)))
+	var hauteur := flux.entier(int(regle.get("cote_min", 8)), int(regle.get("cote_max", 14)))
+	var x0 := cote / 2 - largeur / 2
+	var y0 := 2
+	var dedans := Rect2i(x0, y0, largeur, hauteur)
+	for x in cote:
+		for y in cote:
+			if not dedans.has_point(Vector2i(x, y)):
+				grille.poser(Vector2i(x, y), GrilleCarree.MUR)
+	grille.ecart_de_depart = maxi(2, hauteur - 4)
+	var elements: Dictionary = reglages.valeur("plan.elements", {})
+	var parts: Dictionary = regle.get("elements", {})
+	var noms: Array = parts.keys()
+	noms.sort()
+	for nom: String in noms:
+		var type_decor := StringName(str(elements.get(nom, "")))
+		var voulu := roundi(float(parts[nom]) / 100.0 * largeur * hauteur)
+		var essais := 0
+		while voulu > 0 and essais < 200:
+			essais += 1
+			var c := Vector2i(flux.entier(x0, x0 + largeur - 1), flux.entier(y0 + 3, y0 + hauteur - 1))
+			# Rien sur les rangs de départ des deux camps.
+			if grille.decor.has(c) or c.y == 3 or abs(c.y - 3 - grille.ecart_de_depart) <= 1:
+				continue
+			grille.poser(c, type_decor)
+			voulu -= 1
+	if flux.reussite(int(regle.get("salles_eclairees_pct", 50))):
+		var milieu := y0 + hauteur / 2
+		for x in [x0, x0 + largeur - 1]:
+			grille.lumieres.append({"case": Vector2i(x, milieu), "vive": int(reglages.valeur("lumiere.torche_vive", 4)),
+				"faible": int(reglages.valeur("lumiere.torche_faible", 4))})
+	_garder_un_chemin(grille, Vector2i(cote / 2, 3), Vector2i(cote / 2, 3 + grille.ecart_de_depart))
+	return grille
+
+
 ## Un chemin libre relie les deux camps ; sinon on ouvre une colonne au milieu du plan.
 static func _garder_un_chemin(grille: GrilleCarree, a: Vector2i, b: Vector2i) -> void:
 	if chemin_libre(grille, a, b):

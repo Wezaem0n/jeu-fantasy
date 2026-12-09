@@ -33,6 +33,10 @@ var decor: Dictionary = {}
 ## Case -> &"dense" ou &"leger" : sous le couvert des arbres ([02], champ « nuit » de
 ## decor_j1.json). Dense : faible le jour, ténèbres la nuit ; léger : ténèbres la nuit.
 var couvert: Dictionary = {}
+## Sources de lumière fixes du plan (torches murales) : [{case, vive, faible}].
+var lumieres: Array[Dictionary] = []
+## Écart de départ entre les camps imposé par le plan (salle de donjon), ou -1.
+var ecart_de_depart: int = -1
 var _cache_abri: Dictionary = {}
 
 
@@ -305,12 +309,28 @@ func cases_de_depart(camp: int, tailles: Array, ecart: int) -> Array[Vector2i]:
 		var case := Vector2i(x, y)
 		while not _place_libre(case, t, prises) and case.x < largeur - t:
 			case.x += 1
+		if not _place_libre(case, t, prises):
+			case = _place_proche(Vector2i(1, y), t, prises)
 		for dy in t:
 			for dx in t:
 				prises[case + Vector2i(dx, dy)] = true
 		liste.append(case)
 		x = case.x + t
 	return liste
+
+
+## Plus de place sur le rang (salle étroite) : la première place libre sur les rangs les
+## plus proches, de gauche à droite.
+func _place_proche(depart: Vector2i, t: int, prises: Dictionary) -> Vector2i:
+	for ecart_rang in hauteur:
+		for sens in [1, -1]:
+			var y: int = depart.y + ecart_rang * sens
+			if y < 0 or y > hauteur - t:
+				continue
+			for x in range(0, largeur - t + 1):
+				if _place_libre(Vector2i(x, y), t, prises):
+					return Vector2i(x, y)
+	return depart
 
 
 func _place_libre(coin: Vector2i, t: int, prises: Dictionary) -> bool:

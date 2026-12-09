@@ -59,8 +59,8 @@ func test_mains_brulantes_dans_le_cone_et_le_mana_reste_depense() -> void:
 		return
 	assert_eq(c.mana, 4)
 	var ids := joue.sorts_jouables().map(func(s: Dictionary) -> String: return s["id"])
-	assert_eq(ids, ["sorts-projectile-magique", "sorts-mains-brulantes", "sorts-vague-tonnante", "sorts-sommeil"],
-		"Bouclier se lance en réaction, pas au clic")
+	assert_eq(ids, ["sorts-projectile-magique", "sorts-sommeil", "sorts-mains-brulantes"],
+		"préparation par défaut ; Bouclier se lance en réaction, pas au clic")
 	# Les gobelins viennent au contact ; on rapproche la cible pour l'essai.
 	var gobelin: Combattant = joue.combat.ennemis_de(c)[0]
 	gobelin.case = c.case + Vector2i(0, 2)
@@ -119,8 +119,9 @@ func test_refus_sans_mana_ou_hors_de_portee() -> void:
 
 
 ## Un Magicien en (5, 5) contre des gobelins posés à la main, au tour du Magicien.
-func _magicien_contre(cases: Array, numero: int = 5) -> Combat:
+func _magicien_contre(cases: Array, numero: int = 5, prepares: Array[String] = []) -> Combat:
 	var partie := _partie()
+	partie.heros_principal().sorts_prepares = prepares
 	var mage := Combattant.depuis_personnage(partie.heros_principal(), catalogue, reglages)
 	mage.case = Vector2i(5, 5)
 	var liste: Array[Combattant] = [mage]
@@ -140,13 +141,14 @@ func _magicien_contre(cases: Array, numero: int = 5) -> Combat:
 
 
 func test_vague_tonnante_repousse_sur_un_echec() -> void:
-	var combat := _magicien_contre([Vector2i(5, 6)])
+	var vague: Array[String] = ["sorts-vague-tonnante", "sorts-projectile-magique"]
+	var combat := _magicien_contre([Vector2i(5, 6)], 5, vague)
 	var mage := combat.combattants[0]
 	var gobelin := combat.combattants[1]
 	assert_eq(combat.pousser(mage, gobelin, 2), 2)
 	assert_eq(gobelin.case, Vector2i(5, 8), "repoussé de 2 cases, loin du lanceur")
 	# Un seul essai suffit à vérifier la mécanique : la sauvegarde ratée repousse, la réussie non.
-	var echec := _magicien_contre([Vector2i(5, 6)])
+	var echec := _magicien_contre([Vector2i(5, 6)], 5, vague)
 	echec.combattants[1].caracteristiques["constitution"] = 1
 	echec.combattants[1].pv = 100
 	assert_eq(echec.lancer_sort(echec.combattants[0], &"sorts-vague-tonnante", Vector2i(5, 6)), "")
@@ -163,7 +165,7 @@ func test_l_ia_lance_une_zone_sur_un_groupe() -> void:
 		return
 	combat.jouer_ia(mage)
 	assert_eq(mage.mana, 2, "un sort de 1er niveau lancé")
-	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("lance Mains brûlantes") or l.contains("lance Vague tonnante")))
+	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("lance Mains brûlantes") or l.contains("lance Sommeil")))
 
 
 func test_les_dards_en_trop_passent_a_l_ennemi_suivant() -> void:
@@ -229,3 +231,31 @@ func test_sommeil_en_deux_temps() -> void:
 	var squelette := Combattant.depuis_monstre(catalogue.fiche(&"monstres-gobelin"), 9, catalogue)
 	squelette.type_creature = "mort_vivant"
 	assert_true(combat._ne_dort_pas(squelette))
+
+
+func test_grimoire_et_sorts_prepares() -> void:
+	var partie := _partie()
+	var p := partie.heros_principal()
+	assert_eq(Grimoire.grimoire(p, reglages).size(), 5)
+	assert_eq(Grimoire.nombre_prepares(p, reglages), 4, "rang 1 : 4 sorts")
+	assert_eq(Grimoire.lancables(p, reglages),
+		["sorts-projectile-magique", "sorts-sommeil", "sorts-bouclier", "sorts-mains-brulantes"] as Array[String])
+	p.niveau = 6
+	assert_eq(Grimoire.nombre_prepares(p, reglages), 5, "rang 2 : 5 sorts")
+	p.niveau = 11
+	assert_eq(Grimoire.nombre_prepares(p, reglages), 6, "rang 3 : 6 sorts")
+	p.niveau = 1
+	# Préparer au repos long seulement, dans le grimoire, sans dépasser le nombre.
+	var choix := ["sorts-projectile-magique", "sorts-vague-tonnante", "sorts-bouclier", "sorts-sommeil"]
+	assert_string_contains(partie.executer(OrdreSeReposer.new(&"court", {p.identifiant: choix})), "repos long")
+	assert_string_contains(partie.executer(OrdreSeReposer.new(&"long", {p.identifiant: choix + ["sorts-mains-brulantes"]})), "Au plus 4")
+	assert_string_contains(partie.executer(OrdreSeReposer.new(&"long", {p.identifiant: ["sorts-boule-de-feu"]})), "grimoire")
+	assert_eq(partie.executer(OrdreSeReposer.new(&"long", {p.identifiant: choix})), "")
+	assert_eq(Grimoire.lancables(p, reglages), choix as Array[String])
+	var c := Combattant.depuis_personnage(p, catalogue, reglages)
+	assert_true(c.sorts.any(func(f: FicheData) -> bool: return f.identifiant == &"sorts-vague-tonnante"))
+	assert_false(c.sorts.any(func(f: FicheData) -> bool: return f.identifiant == &"sorts-mains-brulantes"), "non préparé")
+	assert_eq(c.attaques.filter(func(a: Dictionary) -> bool: return a["nom"] == "Trait de feu").size(), 1, "tour de magie toujours là")
+	var relue := Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue)
+	assert_eq(relue.heros_principal().sorts_prepares, p.sorts_prepares)
+	assert_eq(relue.empreinte(), partie.empreinte())

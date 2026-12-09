@@ -34,7 +34,12 @@
         "sorts-vague-tonnante",
         "sorts-bouclier",
         "sorts-sommeil"
-      ]
+      ],
+      "preparation": {
+        "_regle": "Grimoire et sorts préparés ([03], D&D 2024 ; Provisoire) : le grimoire de départ contient les sorts ci-dessus (plus Armure du mage quand elle sera codée) ; le Magicien en prépare une partie à chaque repos long ; seuls les sorts préparés se lancent ; les tours de magie restent toujours disponibles. Sorts préparés par rang (niveau D&D) : 4, 5, 6… (table D&D 2024 du Magicien).",
+        "par_defaut": ["sorts-projectile-magique", "sorts-sommeil", "sorts-bouclier", "sorts-mains-brulantes"],
+        "par_rang": [4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 18, 19, 21, 22, 23, 24, 25]
+      }
     }
   },
   "combat": {

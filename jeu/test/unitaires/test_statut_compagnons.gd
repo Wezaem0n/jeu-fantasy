@@ -59,6 +59,11 @@ func test_le_salaire_seulement_a_la_solde() -> void:
 	assert_eq(partie.tresor_pc, tresor - salaire, "le salaire à la solde")
 	# Passer à la part : refusé (préférence solde, affinité 0), puis accepté à +5.
 	assert_string_contains(partie.executer(OrdreChangerStatut.new(compagnon.identifiant, &"part")), "affinité")
+	compagnon.jour_arrivee = partie.horloge.jour - 89
+	assert_false(OrdreChangerStatut.accepte_la_part(partie, compagnon))
+	compagnon.jour_arrivee = partie.horloge.jour - 90
+	assert_true(OrdreChangerStatut.accepte_la_part(partie, compagnon), "90 jours de service")
+	compagnon.jour_arrivee = partie.horloge.jour
 	compagnon.affinite = 5
 	var actions := partie.horloge.actions_restantes()
 	assert_eq(partie.executer(OrdreChangerStatut.new(compagnon.identifiant, &"part")), "")

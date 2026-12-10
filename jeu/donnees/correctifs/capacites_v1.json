@@ -1,0 +1,757 @@
+{
+ "fil": "[02] Combat",
+ "statut": "Provisoire (D&D 2024 sauf mention)",
+ "regle_ids": "id de brique = <from>#<rang> ; jamais renumerote.",
+ "hors_combat": [
+  "expertise",
+  "grimoire",
+  "argot-des-voleurs",
+  "talent-fiable",
+  "explorateur-ne",
+  "camouflage-naturel",
+  "pas-dans-la-nature",
+  "amelioration-de-caracteristique"
+ ],
+ "reporte": [
+  "intervention-divine"
+ ],
+ "fiches": [
+  {
+   "type": "capacite",
+   "from": "capacites-incantation-emplacements-de-sorts",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "mana",
+      "quantite": "table mana_par_niveau de [03]",
+      "recharge": "repos_long",
+      "id": "capacites-incantation-emplacements-de-sorts#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-attaque-supplementaire",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "attaque",
+      "quantite": 1,
+      "condition": [
+       "action_attaquer"
+      ],
+      "par_niveau": {
+       "guerrier": {
+        "11": 2,
+        "20": 3
+       }
+      },
+      "id": "capacites-attaque-supplementaire#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-renvoi-des-morts-vivants",
+   "t": 1796900000000,
+   "data": {
+    "cout": "1 conduit divin",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 6,
+      "duree": {
+       "type": "instantane"
+      },
+      "filtre": "morts-vivants",
+      "a_l_apparition": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-effraye",
+        "duree": {
+         "type": "rounds",
+         "valeur": 10
+        },
+        "sauvegarde": {
+         "stat": "sagesse"
+        },
+        "effets_etat": [
+         {
+          "brique": "etat",
+          "quand": "toujours",
+          "etat": "etats-neutralise",
+          "duree": {
+           "type": "rounds",
+           "valeur": 10
+          },
+          "id": "capacites-renvoi-des-morts-vivants#1.1.1"
+         },
+         "doit_s_eloigner"
+        ],
+        "fin_si": [
+         "degats_subis"
+        ],
+        "id": "capacites-renvoi-des-morts-vivants#1.1"
+       }
+      ],
+      "id": "capacites-renvoi-des-morts-vivants#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-destruction-des-morts-vivants",
+   "t": 1796900000000,
+   "data": {
+    "note": "Renvoi brulant (D&D 2024).",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "renvoi_rate",
+      "condition": [
+       "cible_mort_vivant"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": "mod_sagesse x d8",
+        "type": "radiant",
+        "id": "capacites-destruction-des-morts-vivants#1.1"
+       }
+      ],
+      "id": "capacites-destruction-des-morts-vivants#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-conduit-divin",
+   "t": 1796900000000,
+   "data": {
+    "note": "D&D 2024 : Etincelle divine ajoutee aux options.",
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "charge",
+      "quantite": 2,
+      "par_niveau": {
+       "6": 3,
+       "18": 4
+      },
+      "recharge": {
+       "repos_court": 1,
+       "repos_long": "toutes"
+      },
+      "id": "capacites-conduit-divin#1"
+     },
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "options": {
+       "renvoi": [
+        "capacites-renvoi-des-morts-vivants"
+       ],
+       "etincelle_divine": [
+        {
+         "brique": "choix_cible",
+         "portee": 6,
+         "effets": [
+          {
+           "brique": "soin",
+           "des": {
+            "nombre": 1,
+            "faces": 8,
+            "bonus": 0
+           },
+           "plus": "mod_sagesse",
+           "cible": "allie",
+           "id": "capacites-conduit-divin#2.1.1"
+          },
+          {
+           "brique": "degats",
+           "quand": "toujours",
+           "des": {
+            "nombre": 1,
+            "faces": 8,
+            "bonus": 0
+           },
+           "type": "radiant_ou_necrotique",
+           "sauvegarde": {
+            "stat": "constitution"
+           },
+           "moitie_si_reussite": true,
+           "bonus": "mod_sagesse",
+           "cible": "ennemi",
+           "id": "capacites-conduit-divin#2.1.2"
+          }
+         ],
+         "montee": {
+          "7": {
+           "nombre": 2,
+           "faces": 8,
+           "bonus": 0
+          },
+          "13": {
+           "nombre": 3,
+           "faces": 8,
+           "bonus": 0
+          },
+          "18": {
+           "nombre": 4,
+           "faces": 8,
+           "bonus": 0
+          }
+         },
+         "id": "capacites-conduit-divin#2.1"
+        }
+       ]
+      },
+      "id": "capacites-conduit-divin#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-indomptable",
+   "t": 1796900000000,
+   "data": {
+    "utilisations": {
+     "9": 1,
+     "13": 2,
+     "17": 3
+    },
+    "recharge": "repos_long",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "sauvegarde_ratee",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "relance",
+        "bonus": "niveau_dnd_guerrier",
+        "id": "capacites-indomptable#1.1"
+       }
+      ],
+      "id": "capacites-indomptable#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-restauration-arcanique",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "repos_court",
+      "ressource": "mana",
+      "quantite": "emplacements dont le total vaut la moitie du niveau D&D (arrondi au-dessus), aucun de niveau 6+",
+      "recharge": "repos_long",
+      "utilisations": 1,
+      "id": "capacites-restauration-arcanique#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-maitrise-des-sorts",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Maitrise des sorts",
+      "chiffre": "sorts_sans_mana",
+      "valeur": [
+       "un sort de niveau 1",
+       "un sort de niveau 2"
+      ],
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-maitrise-des-sorts#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-sorts-de-predilection",
+   "t": 1796900000000,
+   "data": {
+    "recharge": "repos_court",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Sorts de predilection",
+      "chiffre": "sorts_sans_mana_1_fois",
+      "valeur": [
+       "deux sorts de niveau 3"
+      ],
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-sorts-de-predilection#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-evasion",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Evasion",
+      "chiffre": "sauvegarde_dexterite_moitie",
+      "valeur": {
+       "reussite": 0,
+       "echec": 0.5
+      },
+      "duree": {
+       "type": "permanent"
+      },
+      "condition": [
+       "pas_neutralise"
+      ],
+      "id": "capacites-evasion#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-faveur-de-pacte-lame-chaine-grimoire",
+   "t": 1796900000000,
+   "data": {
+    "note": "D&D 2014 ; en 2024 ce sont des manifestations occultes.",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "options": {
+       "lame": [
+        {
+         "brique": "action_accordee",
+         "action": "invoquer_arme_de_pacte",
+         "type_action": "action_bonus",
+         "effets": [
+          {
+           "brique": "modificateur",
+           "quand": "toujours",
+           "nom": "Arme de pacte",
+           "chiffre": "carac_attaque",
+           "valeur": "charisme",
+           "duree": {
+            "type": "repos_court"
+           },
+           "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1.1.1"
+          }
+         ],
+         "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1.1"
+        }
+       ],
+       "chaine": [
+        {
+         "brique": "invocation",
+         "fiche": "familier special (diablotin, quasit, sprite, pseudodragon)",
+         "duree": {
+          "type": "dissipation"
+         },
+         "peut_attaquer": "reaction_de_l_occultiste",
+         "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1.1"
+        }
+       ],
+       "grimoire": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Grimoire",
+         "chiffre": "tours_de_magie_supplementaires",
+         "valeur": 3,
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1.1"
+        }
+       ]
+      },
+      "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-manifestations-occultes-invocations",
+   "t": 1796900000000,
+   "data": {
+    "note": "Liste reduite aux manifestations utiles au combat de la V1.",
+    "effets": [
+     {
+      "brique": "choix_multiple",
+      "quand": "toujours",
+      "options": {
+       "decharge_amelioree": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Decharge amelioree",
+         "chiffre": "degats_sort",
+         "valeur": "+mod_charisme",
+         "duree": {
+          "type": "permanent"
+         },
+         "filtre": [
+          "decharge_occulte"
+         ],
+         "id": "capacites-manifestations-occultes-invocations#1.1"
+        }
+       ],
+       "decharge_repoussante": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_touchee",
+         "condition": [
+          "sort:decharge_occulte"
+         ],
+         "limite": "aucune",
+         "effets": [
+          {
+           "brique": "deplacement",
+           "mode": "pousser",
+           "cases": 2,
+           "id": "capacites-manifestations-occultes-invocations#1.1.1"
+          }
+         ],
+         "id": "capacites-manifestations-occultes-invocations#1.1"
+        }
+       ],
+       "armure_d_ombres": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Armure d'ombres",
+         "chiffre": "sort_a_volonte",
+         "valeur": "sorts-armure-de-mage",
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-manifestations-occultes-invocations#1.1"
+        }
+       ],
+       "regard_du_diable": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Regard du diable",
+         "chiffre": "vision_dans_le_noir_magique",
+         "valeur": 24,
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-manifestations-occultes-invocations#1.1"
+        }
+       ]
+      },
+      "id": "capacites-manifestations-occultes-invocations#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-magie-de-pacte",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "mana",
+      "quantite": "emplacements de pacte, tous au plus haut niveau",
+      "recharge": "repos_court",
+      "id": "capacites-magie-de-pacte#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-arcanum-mystique",
+   "t": 1796900000000,
+   "data": {
+    "recharge": "repos_long",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Arcanum",
+      "chiffre": "sort_sans_mana_1_fois",
+      "valeur": "un sort de niveau 6 (7 au 13, 8 au 15, 9 au 17)",
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-arcanum-mystique#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-maitre-de-l-occulte",
+   "t": 1796900000000,
+   "data": {
+    "recharge": "repos_long",
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "mana",
+      "quantite": "tous les emplacements de pacte",
+      "id": "capacites-maitre-de-l-occulte#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-attaque-sournoise",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "arme_finesse_ou_distance",
+       "avantage_ou_allie_au_contact_cible",
+       "pas_de_desavantage"
+      ],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": "ceil(niveau_dnd/2) d6",
+        "type": "comme_arme",
+        "id": "capacites-attaque-sournoise#1.1"
+       }
+      ],
+      "id": "capacites-attaque-sournoise#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-insaisissable",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Insaisissable",
+      "chiffre": "pas_d_avantage_contre",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "condition": [
+       "pas_neutralise"
+      ],
+      "id": "capacites-insaisissable#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-ruse",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "foncer",
+       "se_desengager",
+       "se_cacher"
+      ],
+      "id": "capacites-ruse#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-coup-de-chance",
+   "t": 1796900000000,
+   "data": {
+    "recharge": "repos_court",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "jet_d20_rate",
+      "condition": [
+       "attaque_ou_test"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "resultat_force",
+        "valeur": 20,
+        "id": "capacites-coup-de-chance#1.1"
+       }
+      ],
+      "id": "capacites-coup-de-chance#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-esquive-instinctive",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "reaction",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "je_suis_touche",
+      "condition": [
+       "attaquant_vu"
+      ],
+      "limite": "1_par_round",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Esquive instinctive",
+        "chiffre": "degats_recus_mult",
+        "valeur": 0.5,
+        "duree": {
+         "type": "instantane"
+        },
+        "id": "capacites-esquive-instinctive#1.1"
+       }
+      ],
+      "id": "capacites-esquive-instinctive#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-ennemi-jure",
+   "t": 1796900000000,
+   "data": {
+    "utilisations": {
+     "1": 2,
+     "5": 3,
+     "9": 4,
+     "13": 5,
+     "17": 6
+    },
+    "recharge": "repos_long",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Ennemi jure",
+      "chiffre": "sort_sans_mana",
+      "valeur": "sorts-marque-du-chasseur",
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-ennemi-jure#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-disparition",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "se_cacher"
+      ],
+      "id": "capacites-disparition#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Disparition",
+      "chiffre": "impossible_a_pister",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-disparition#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-tueur-d-ennemis",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Tueur d'ennemis",
+      "chiffre": "de_marque_du_chasseur",
+      "valeur": 10,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-tueur-d-ennemis#1"
+     }
+    ]
+   }
+  }
+ ]
+}

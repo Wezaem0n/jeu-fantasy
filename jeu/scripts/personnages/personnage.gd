@@ -44,6 +44,8 @@ var preference: StringName = &""
 var mois_changement_statut: int = 0
 ## Affinité avec le héros principal (le système viendra avec [03]) : 0 en attendant.
 var affinite: int = 0
+## Jour où le compagnon a rejoint le groupe (service continu, [03]).
+var jour_arrivee: int = 0
 ## Ce que le compagnon à la part a touché, en pc (pour l'affichage).
 var part_touchee_pc: int = 0
 ## Dons de palier pris : [{id, palier, caracteristique, option?}] (DonsPalier).
@@ -109,6 +111,7 @@ func vers_dict() -> Dictionary:
 		.merged({"statut": String(statut), "preference": String(preference)} if statut != &"" else {}) \
 		.merged({"mois_changement_statut": mois_changement_statut} if mois_changement_statut > 0 else {}) \
 		.merged({"affinite": affinite} if affinite != 0 else {}) \
+		.merged({"jour_arrivee": jour_arrivee} if jour_arrivee > 0 else {}) \
 		.merged({"part_touchee_pc": part_touchee_pc} if part_touchee_pc > 0 else {})
 
 
@@ -151,5 +154,6 @@ static func depuis_dict(donnees: Dictionary) -> Personnage:
 	personnage.preference = StringName(str(donnees.get("preference", "")))
 	personnage.mois_changement_statut = int(donnees.get("mois_changement_statut", 0))
 	personnage.affinite = int(donnees.get("affinite", 0))
+	personnage.jour_arrivee = int(donnees.get("jour_arrivee", 0))
 	personnage.part_touchee_pc = int(donnees.get("part_touchee_pc", 0))
 	return personnage

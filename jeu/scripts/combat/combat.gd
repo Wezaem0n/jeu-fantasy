@@ -208,7 +208,7 @@ func discretion(c: Combattant) -> int:
 		maitrise_ = (reglages.valeur("cachette.classes_discretes", []) as Array).has(String(c.personnage.classe))
 	else:
 		maitrise_ = c.profil == "embuscade" or c.capacite(&"capacites-fuite-agile") != null
-	return c.modificateur_de("dexterite") + (c.maitrise if maitrise_ else 0)
+	return c.modificateur_de("dexterite") + (c.maitrise if maitrise_ else 0) + c.malus_discretion
 
 
 ## Perception passive de l'observateur envers la cible : 10 + Sagesse, −5 si la cible est

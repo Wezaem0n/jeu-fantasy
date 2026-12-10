@@ -29,11 +29,40 @@ static func objet_relu(d: Dictionary) -> Dictionary:
 	for cle in ["uid", "objet", "etat", "note"]:
 		if o.has(cle):
 			o[cle] = str(o[cle])
-	if o.has("nombre"):
-		o["nombre"] = int(o["nombre"])
+	for cle in ["nombre", "valeur_pc"]:
+		if o.has(cle):
+			o[cle] = int(o[cle])
+	for cle in ["nom", "rarete"]:
+		if o.has(cle):
+			o[cle] = str(o[cle])
 	if o.get("charges") != null and o.has("charges"):
 		o["charges"] = int(o["charges"])
 	return o
+
+
+## Le nom montré d'un objet : pour une fiche de famille (« Armures légères »), celui de
+## l'exemple qu'elle décrit (« Armure de cuir »).
+static func nom_objet(objet: String, catalogue: Catalogue) -> String:
+	var fiche := catalogue.fiche(StringName(objet)) if catalogue and catalogue.a(StringName(objet)) else null
+	if fiche == null:
+		return objet
+	return str(fiche.valeur("nom", fiche.nom)) if fiche.categorie == &"equipement" else fiche.nom
+
+
+## Les cases de déplacement perdues sous une armure trop lourde pour sa Force (D&D : −3 m).
+static func malus_de_vitesse(p: Personnage, catalogue: Catalogue) -> int:
+	var armure := fiche_portee(p, "armure", catalogue)
+	if armure and int(p.caracteristiques.get("force", 10)) < int(armure.valeur("force_requise", 0)):
+		return 2
+	return 0
+
+
+## Le malus de Discrétion de l'armure portée (« penalites.discretion » de la fiche, ≤ 0).
+static func malus_de_discretion(p: Personnage, catalogue: Catalogue) -> int:
+	var armure := fiche_portee(p, "armure", catalogue)
+	if armure == null:
+		return 0
+	return -absi(int((armure.valeur("penalites", {}) as Dictionary).get("discretion", 0)))
 
 
 static func est_unique(o: Dictionary) -> bool:
@@ -122,7 +151,7 @@ static func emplacements_pour(fiche: FicheData) -> Array[String]:
 	var categorie := str(fiche.valeur("categorie", ""))
 	if categorie == "bouclier":
 		liste.append("bouclier")
-	elif categorie == "munitions":
+	elif categorie in ["munitions", "munition"]:
 		liste.append("munitions")
 	elif str(fiche.valeur("emplacement", "")) == "main_secondaire":
 		liste.append("seconde_main")
@@ -156,14 +185,14 @@ static func raison_equiper(p: Personnage, objet: Dictionary, emplacement: String
 	if fiche == null:
 		return "Objet inconnu : %s." % objet.get("objet", "")
 	if not emplacements_pour(fiche).has(emplacement):
-		return "%s ne se porte pas là." % fiche.nom
+		return "%s ne se porte pas là." % nom_objet(String(fiche.identifiant), catalogue)
 	var arme := fiche_portee(p, "main_principale", catalogue)
 	if emplacement in ["seconde_main", "bouclier"] and a_deux_mains(arme):
-		return "%s occupe les deux mains." % arme.nom
+		return "%s occupe les deux mains." % nom_objet(String(arme.identifiant), catalogue)
 	# Bouclier et seconde main se partagent la même main (D&D).
 	var autre := "bouclier" if emplacement == "seconde_main" else "seconde_main" if emplacement == "bouclier" else ""
 	if not autre.is_empty() and not porte(p, autre).is_empty():
-		return "La seconde main tient déjà %s." % fiche_portee(p, autre, catalogue).nom.to_lower()
+		return "La seconde main tient déjà : %s." % nom_objet(str(porte(p, autre)["objet"]), catalogue).to_lower()
 	return ""
 
 
@@ -192,19 +221,16 @@ static func possede_unique(p: Personnage, uid: String) -> bool:
 
 
 ## La CA que donne l'équipement porté (D&D) : armure légère + Dex, intermédiaire + Dex
-## (2 au plus), lourde sans Dex, sans armure 10 + Dex ; un bouclier ajoute sa CA.
+## (2 au plus), lourde sans Dex (« dex_max » de la fiche quand elle le donne), sans armure
+## 10 + Dex ; un bouclier ajoute sa CA.
 static func ca(p: Personnage, catalogue: Catalogue) -> int:
 	var dex := Personnage.modificateur_de(int(p.caracteristiques.get("dexterite", 10)))
 	var armure := fiche_portee(p, "armure", catalogue)
 	var total := 10 + dex
 	if armure:
-		match str(armure.valeur("type_armure", "legere")):
-			"lourde":
-				total = int(armure.valeur("ca", 10))
-			"intermediaire":
-				total = int(armure.valeur("ca", 10)) + mini(dex, 2)
-			_:
-				total = int(armure.valeur("ca", 10)) + dex
+		# « dex_max » des fiches de [05] (null : Dex complète) ; sinon selon le type.
+		var dex_max: Variant = armure.valeur("dex_max", {"lourde": 0, "intermediaire": 2}.get(str(armure.valeur("type_armure", "legere"))))
+		total = int(armure.valeur("ca", 10)) + (dex if dex_max == null else mini(dex, int(dex_max)))
 	var bouclier := fiche_portee(p, "bouclier", catalogue)
 	if bouclier:
 		total += int(bouclier.valeur("ca", 2))

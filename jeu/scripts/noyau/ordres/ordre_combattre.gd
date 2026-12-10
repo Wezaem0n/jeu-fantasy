@@ -176,6 +176,7 @@ func appliquer(partie: Partie) -> void:
 	bilan = combat.bilan()
 	journal_du_combat = combat.journal
 	_rendre_a_la_partie(partie, heros)
+	var amas := false
 	if groupe >= 0:
 		for c in combat.combattants:
 			if c.camp == Combattant.MONSTRES and (c.mort or c.rendu):
@@ -186,15 +187,44 @@ func appliquer(partie: Partie) -> void:
 						break
 		partie.rencontre_en_attente = -1
 		partie.noter_combat(groupe, str(bilan["issue"]))
+		var g: Dictionary = partie.population().groupes[groupe]
+		amas = bool(g.get("repaire", false)) and Population.effectif(g) == 0
 	partie.bus.annoncer(&"combat_fini", {"rencontre": numero, "issue": bilan["issue"], "xp": bilan["xp"],
 		"morts": bilan["morts"], "jour": partie.horloge.jour, "groupe": groupe})
 	if cout > 0:
 		partie.horloge.terminer_actions(cout)
-	# Après l'action : le butin reste « frais » (partage sans action) jusqu'à la suivante.
-	var butin := OrdreCombattre.butin(combat, partie.catalogue)
-	if not butin.is_empty() and str(bilan["issue"]) in ["victoire", "monstres_fuient"]:
-		partie.deposer_butin(partie.position, butin, 0, true)
-		partie.bus.annoncer(&"butin", {"case": [partie.position.x, partie.position.y], "objets": butin.duplicate(true)})
+	if str(bilan["issue"]) in ["victoire", "monstres_fuient"]:
+		_ramasser_le_butin(partie, combat, numero, amas)
+
+
+## Le butin du terrain gagné : l'or va à la bourse, les objets restent au sol, « frais »
+## (partage sans action) jusqu'à la fin de l'action suivante (R11 de [03]).
+func _ramasser_le_butin(partie: Partie, combat: Combat, numero: int, amas: bool) -> void:
+	var objets := OrdreCombattre.butin(combat, partie.catalogue)
+	var or_pc := 0
+	if Tresor.actif():
+		var anneau := partie.monde().anneau(partie.position) if partie.lancement else 1
+		var monstres: Array = []
+		var xp_groupe := 0
+		for c in combat.combattants:
+			if c.camp != Combattant.MONSTRES:
+				continue
+			var fiche := partie.catalogue.fiche(c.fiche_id)
+			var xp := int(fiche.valeur("xp_donnee", 0)) if fiche else 0
+			xp_groupe += xp
+			monstres.append({"xp": xp, "type": c.type_creature, "rang": str(fiche.valeur("rang", "")) if fiche else "",
+				"tombe": c.mort or c.rendu})
+		var tresor := Tresor.tirer(Hasard.flux(partie.hasard.seed_partie, "butin", [numero]), monstres, anneau, amas, xp_groupe)
+		or_pc = int(tresor["or_pc"])
+		for o: Dictionary in tresor["objets"]:
+			o["uid"] = partie.nouvel_uid()
+			objets.append(o)
+	if or_pc > 0:
+		partie.tresor_pc += or_pc
+	if not objets.is_empty():
+		partie.deposer_butin(partie.position, objets, 0, true)
+	if or_pc > 0 or not objets.is_empty():
+		partie.bus.annoncer(&"butin", {"case": [partie.position.x, partie.position.y], "or_pc": or_pc, "objets": objets.duplicate(true)})
 
 
 ## Le butin des monstres tués ou rendus (R11 de [03], Provisoire) : chaque attaque qui

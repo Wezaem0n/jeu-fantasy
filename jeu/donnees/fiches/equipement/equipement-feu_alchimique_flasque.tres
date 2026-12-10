@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_pilwj"]
+
+[resource]
+script = ExtResource("1_pilwj")
+identifiant = &"equipement-feu_alchimique_flasque"
+categorie = &"equipement"
+nom = "Feu alchimique (flasque)"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "consommable",
+"charges": 1,
+"competence": "",
+"description": "1d4 dégâts de feu par tour jusqu'à extinction (DD 10)",
+"duree": 0,
+"effet": "1d4 dégâts de feu par tour jusqu'à extinction (DD 10)",
+"empilable": 5,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "feu_alchimique_flasque",
+"licence": "srd",
+"materiau": "",
+"nom": "Feu alchimique (flasque)",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 0.5,
+"prerequis": "",
+"prix": 50,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

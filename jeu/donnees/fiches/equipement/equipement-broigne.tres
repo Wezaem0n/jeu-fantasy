@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_wlpqp"]
+
+[resource]
+script = ExtResource("1_wlpqp")
+identifiant = &"equipement-broigne"
+categorie = &"equipement"
+nom = "Broigne"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 14,
+"categorie": "armure",
+"charges": 0,
+"competence": "",
+"description": "Broigne D&D : CA 14 sans Dex, désavantage en Discrétion.",
+"dex_max": 0,
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "torse",
+"enchantement": 0,
+"force_requise": 0,
+"id": "broigne",
+"licence": "srd",
+"materiau": "acier",
+"nom": "Broigne",
+"penalites": {
+"deplacement": 0,
+"discretion": -5
+},
+"poids": 20,
+"prerequis": "maîtrise des armures lourdes",
+"prix": 30,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "lourde",
+"version": "v1"
+}

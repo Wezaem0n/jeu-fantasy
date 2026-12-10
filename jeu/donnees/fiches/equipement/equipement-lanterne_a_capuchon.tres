@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_mn00l"]
+
+[resource]
+script = ExtResource("1_mn00l")
+identifiant = &"equipement-lanterne_a_capuchon"
+categorie = &"equipement"
+nom = "Lanterne à capuchon"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "outil",
+"charges": 0,
+"competence": "",
+"description": "Lumière vive 9 m, 6 heures par flasque d'huile",
+"duree": 0,
+"effet": "Lumière vive 9 m, 6 heures par flasque d'huile",
+"empilable": 1,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "lanterne_a_capuchon",
+"licence": "srd",
+"materiau": "",
+"nom": "Lanterne à capuchon",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 1,
+"prerequis": "",
+"prix": 5,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

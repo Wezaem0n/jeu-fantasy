@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_phnj0"]
+
+[resource]
+script = ExtResource("1_phnj0")
+identifiant = &"equipement-outre"
+categorie = &"equipement"
+nom = "Outre"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "outil",
+"charges": 0,
+"competence": "",
+"description": "Eau d'une journée",
+"duree": 0,
+"effet": "Eau d'une journée",
+"empilable": 1,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "outre",
+"licence": "srd",
+"materiau": "",
+"nom": "Outre",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 2.5,
+"prerequis": "",
+"prix": 0.2,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

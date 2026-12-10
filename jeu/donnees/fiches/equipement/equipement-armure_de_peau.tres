@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kl3k1"]
+
+[resource]
+script = ExtResource("1_kl3k1")
+identifiant = &"equipement-armure_de_peau"
+categorie = &"equipement"
+nom = "Armure de peau"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 12,
+"categorie": "armure",
+"charges": 0,
+"competence": "",
+"description": "Armure de peau D&D : CA 12 + Dex (max 2).",
+"dex_max": 2,
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "torse",
+"enchantement": 0,
+"force_requise": 0,
+"id": "armure_de_peau",
+"licence": "srd",
+"materiau": "cuir_fourrure_peau",
+"nom": "Armure de peau",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 6,
+"prerequis": "maîtrise des armures intermédiaires",
+"prix": 10,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "intermediaire",
+"version": "v1"
+}

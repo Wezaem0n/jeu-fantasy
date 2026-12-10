@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_syn8l"]
+
+[resource]
+script = ExtResource("1_syn8l")
+identifiant = &"equipement-ration_1_jour"
+categorie = &"equipement"
+nom = "Ration (1 jour)"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "consommable",
+"charges": 0,
+"competence": "",
+"description": "Nourriture d'une journée ; 1 nourriture du stock = 1 ration",
+"duree": 0,
+"effet": "Nourriture d'une journée ; 1 nourriture du stock = 1 ration",
+"empilable": 10,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "ration_1_jour",
+"licence": "srd",
+"materiau": "",
+"nom": "Ration (1 jour)",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 1,
+"prerequis": "",
+"prix": 0.5,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

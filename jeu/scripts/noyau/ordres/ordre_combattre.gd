@@ -219,12 +219,38 @@ func _ramasser_le_butin(partie: Partie, combat: Combat, numero: int, amas: bool)
 		for o: Dictionary in tresor["objets"]:
 			o["uid"] = partie.nouvel_uid()
 			objets.append(o)
+	# Les compagnons à la part présents prennent 10 % de l'or avant la bourse ([03]) ; les
+	# objets uniques gardent leurs noms pour la part de leur vente.
+	var presents: Array[Personnage] = []
+	for c in combat.heros():
+		if c.personnage and not c.mort:
+			presents.append(c.personnage)
+	var a_la_part: Array[String] = []
+	for p in presents:
+		if p.statut == &"part":
+			a_la_part.append(p.identifiant)
+	or_pc = OrdreCombattre.partager_l_or(or_pc, presents, partie.reglages)
+	for o: Dictionary in objets:
+		if Inventaire.est_unique(o) and not a_la_part.is_empty():
+			o["parts"] = a_la_part.duplicate()
 	if or_pc > 0:
 		partie.tresor_pc += or_pc
 	if not objets.is_empty():
 		partie.deposer_butin(partie.position, objets, 0, true)
 	if or_pc > 0 or not objets.is_empty():
 		partie.bus.annoncer(&"butin", {"case": [partie.position.x, partie.position.y], "or_pc": or_pc, "objets": objets.duplicate(true)})
+
+
+## Ce qui reste pour la bourse après la part (10 % chacun, arrondi en dessous au pc) des
+## compagnons à la part présents ([03], Provisoire).
+static func partager_l_or(or_pc: int, presents: Array[Personnage], reglages: Reglages) -> int:
+	var reste := or_pc
+	for p in presents:
+		if p.statut == &"part":
+			var part := or_pc * int(reglages.valeur("auberge.part_pourcent", 10)) / 100
+			p.part_touchee_pc += part
+			reste -= part
+	return reste
 
 
 ## Le butin des monstres tués ou rendus (R11 de [03], Provisoire) : chaque attaque qui

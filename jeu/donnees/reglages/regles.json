@@ -115,7 +115,11 @@
 
   "auberge": {
     "_regle": "Provisoire (doc [06] tranche J1 ; [03] R2, Proposé ; détail à venir de [03]) : 1 à 2 candidats dès le jour 1, niveau du marché 0,5 à 1,0 × le niveau du joueur normal du jour (niveau L au jour 0,18 × (L² − 1)). Prime = le plus grand de 50 × N et 5 × N² po (Proposé). Salaire 3 × 1,06^N po par jour (Validé), payé à l'aube ; impayé, le compagnon s'en va (Provisoire).",
-    "candidats_min": 1,
+    "_part": "Compagnons à la solde ou à la part ([03], 10 décembre, Provisoire) : préférence tirée à l'auberge (chance_preference_part %), statut = préférence au recrutement (Validé). À la part : prime max(25 × N, 2,5 × N²), pas de salaire, 10 % de l'or de chaque butin où il était (avant la bourse) et 10 % du prix de vente des objets uniques de ces butins. Changer de statut : 1 action en ville, 1 fois par mois ; part → solde en payant la différence de prime ; solde → part sans frais si la préférence est la part, sinon à une affinité de +5 (prime non rendue).",
+  "chance_preference_part": 50,
+  "part_pourcent": 10,
+  "affinite_pour_la_part": 5,
+  "candidats_min": 1,
     "candidats_max": 2,
     "niveaux_jour_1": [[1, 17], [2, 78], [3, 5]],
     "marche_min": 0.5,

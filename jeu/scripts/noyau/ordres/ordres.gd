@@ -24,6 +24,7 @@ static func types() -> Dictionary:
 		&"deplacer_objet": OrdreDeplacerObjet,
 		&"ramasser": OrdreRamasser,
 		&"choisir_don": OrdreChoisirDon,
+		&"changer_statut": OrdreChangerStatut,
 	}
 
 

@@ -5,7 +5,8 @@ extends RefCounted
 ##
 ## - Valeur d'un groupe V = po_par_xp(anneau) × XP bruts (XP D&D sans multiplicateur).
 ## - Trésor individuel : 25 % de V en pièces, porté par les créatures tuées ou rendues ;
-##   rien pour les bêtes ni les sources (morts-vivants, élémentaires, artificiels).
+##   rien pour les bêtes ni les sources (morts-vivants, élémentaires, artificiels, fiélons,
+##   célestes : les types qui ne se reproduisent pas, modèle 5.6 de [05]).
 ## - Amas, quand le dernier membre d'un groupe en repaire tombe : 112,5 % de V (150 % pour
 ##   des bêtes) ; 70 % en pièces et 30 % en gemmes et objets d'art aux paliers 1-2, 50/50
 ##   ensuite ; un objet magique en plus selon le palier (25/40/50/60 %).

@@ -5,7 +5,9 @@
  "types_sources": [
   "mort_vivant",
   "elementaire",
-  "artificiel"
+  "artificiel",
+  "fielon",
+  "celeste"
  ],
  "types_betes": [
   "bete"

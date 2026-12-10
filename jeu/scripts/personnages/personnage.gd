@@ -35,6 +35,17 @@ var mana_depense: int = 0
 var sorts_prepares: Array[String] = []
 ## Armure de mage active jusqu'au crépuscule (fiche : durée « crépuscule », fil [01]).
 var armure_de_mage: bool = false
+## Compagnon à la solde (salaire chaque jour) ou à la part (10 % de l'or des butins où il
+## était, fil [03], Provisoire) ; vide pour le héros principal. La préférence est tirée à
+## l'auberge (Validé) et décide du passage à la part sans conditions.
+var statut: StringName = &""
+var preference: StringName = &""
+## Mois du dernier changement de statut (1 au plus par mois), 0 = jamais.
+var mois_changement_statut: int = 0
+## Affinité avec le héros principal (le système viendra avec [03]) : 0 en attendant.
+var affinite: int = 0
+## Ce que le compagnon à la part a touché, en pc (pour l'affichage).
+var part_touchee_pc: int = 0
 ## Dons de palier pris : [{id, palier, caracteristique, option?}] (DonsPalier).
 var dons: Array[Dictionary] = []
 ## Équipement porté (R11 de [03]) : emplacement -> objet unique {uid, objet, etat, ...}
@@ -94,7 +105,11 @@ func vers_dict() -> Dictionary:
 		.merged({"dons": dons.duplicate(true)} if not dons.is_empty() else {}) \
 		.merged({"equipe": equipe.duplicate(true)} if not equipe.is_empty() else {}) \
 		.merged({"harmonises": harmonises.duplicate()} if not harmonises.is_empty() else {}) \
-		.merged({"sac": sac.duplicate(true)} if not sac.is_empty() else {})
+		.merged({"sac": sac.duplicate(true)} if not sac.is_empty() else {}) \
+		.merged({"statut": String(statut), "preference": String(preference)} if statut != &"" else {}) \
+		.merged({"mois_changement_statut": mois_changement_statut} if mois_changement_statut > 0 else {}) \
+		.merged({"affinite": affinite} if affinite != 0 else {}) \
+		.merged({"part_touchee_pc": part_touchee_pc} if part_touchee_pc > 0 else {})
 
 
 static func depuis_dict(donnees: Dictionary) -> Personnage:
@@ -132,4 +147,9 @@ static func depuis_dict(donnees: Dictionary) -> Personnage:
 		personnage.harmonises.append(str(uid))
 	for ligne: Dictionary in donnees.get("sac", []):
 		personnage.sac.append(Inventaire.objet_relu(ligne))
+	personnage.statut = StringName(str(donnees.get("statut", "")))
+	personnage.preference = StringName(str(donnees.get("preference", "")))
+	personnage.mois_changement_statut = int(donnees.get("mois_changement_statut", 0))
+	personnage.affinite = int(donnees.get("affinite", 0))
+	personnage.part_touchee_pc = int(donnees.get("part_touchee_pc", 0))
 	return personnage

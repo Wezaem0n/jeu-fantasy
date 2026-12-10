@@ -394,6 +394,7 @@ func ajouter_compagnon(compagnon: Personnage) -> String:
 		compagnon.statut = &"solde"
 		compagnon.preference = &"solde"
 	compagnon.identifiant = _nouvel_identifiant()
+	compagnon.jour_arrivee = horloge.jour
 	equiper_au_depart(compagnon)
 	groupe.append(compagnon)
 	bus.annoncer(&"compagnon_arrive", {"identifiant": compagnon.identifiant})

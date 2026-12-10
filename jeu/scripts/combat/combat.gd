@@ -1182,6 +1182,9 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 		desavantages += 1
 	if attaque.get("opportunite", false) and cible.insaisissable:
 		desavantages += 1
+	# Insaisissable (Roublard) : aucune attaque n'a l'avantage contre lui s'il n'est pas neutralisé.
+	if cible.a_modificateur("pas_d_avantage_contre") and not cible.a_etat_neutralisant():
+		avantages = 0
 	for modif in a.modificateurs:
 		if modif.get("chiffre") == "avantage_attaque" and _conditions_vraies(modif.get("condition", []), a, cible, attaque, {}):
 			avantages += 1
@@ -1228,6 +1231,7 @@ func attaquer(c: Combattant, cible: Combattant, index_attaque: int = 0) -> Strin
 
 
 func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) -> Dictionary:
+	var avantage := _avantage(a, cible, attaque)
 	var chance := chance_de_toucher(a, cible, attaque)
 	var jet := flux.de(100)
 	var touche := jet <= chance
@@ -1241,7 +1245,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 			touche = false
 	# Attaquer révèle l'attaquant caché (après l'avantage de ce coup).
 	a.cache = 0
-	var resultat := {"touche": touche, "critique": false, "degats": 0, "chance": chance}
+	var resultat := {"touche": touche, "critique": false, "degats": 0, "chance": chance, "avantage": avantage}
 	if not touche:
 		_noter("%s attaque %s (%s, %d %%) : raté." % [a.nom, cible.nom, attaque["nom"], chance])
 		return resultat
@@ -1252,10 +1256,46 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 		+ a.total_modificateurs("degats")
 	resultat["critique"] = critique
 	_noter("%s touche %s (%s, %d %%)%s : %d dégâts." % [a.nom, cible.nom, attaque["nom"], chance, " — critique" if critique else "", degats])
+	var reduction := _esquive_instinctive(cible, a)
+	if reduction < 1.0:
+		degats = floori(degats * reduction)
 	resultat["degats"] = infliger_degats(cible, degats, str(attaque["type"]), critique, a)
 	if cible.est_present() and cible.pv > 0:
 		_declencher(a, "attaque_touchee", cible, attaque, resultat)
 	return resultat
+
+
+## Esquive instinctive (recette de [02]) : réaction, 1 fois par round, quand un attaquant
+## qu'il voit le touche ; les dégâts sont multipliés par la valeur (0,5). Lancée d'office
+## (Provisoire, comme Bouclier). Renvoie le multiplicateur, 1 si rien ne joue.
+func _esquive_instinctive(cible: Combattant, attaquant: Combattant) -> float:
+	if not (cible.reaction and cible.est_debout()):
+		return 1.0
+	for fiche in cible.capacites:
+		for brique: Dictionary in fiche.valeur("effets", []):
+			if brique.get("brique") != "declencheur" or brique.get("evenement") != "je_suis_touche":
+				continue
+			for effet: Dictionary in brique.get("effets", []):
+				if effet.get("chiffre") == "degats_recus_mult":
+					cible.reaction = false
+					_noter("%s esquive d'instinct le coup de %s : dégâts réduits." % [cible.nom, attaquant.nom])
+					return float(effet.get("valeur", 0.5))
+	return 1.0
+
+
+## Les dés d'une brique : un dictionnaire {nombre, faces, bonus}, ou un texte des recettes
+## de [02] : « ceil(niveau_dnd/2) d6 » (Attaque sournoise), « mod_sagesse x d8 ».
+func _des_de_brique(des: Variant, source: Combattant) -> Dictionary:
+	if des is Dictionary:
+		return des
+	var texte := str(des).replace(" ", "")
+	var faces := texte.get_slice("d", texte.count("d")).to_int() if texte.contains("d") else 1
+	if texte.begins_with("ceil(niveau_dnd/2)"):
+		return {"nombre": ceili(RegleReussite.niveau_dnd(source.niveau) / 2.0), "faces": faces, "bonus": 0}
+	if texte.begins_with("mod_"):
+		var carac := texte.trim_prefix("mod_").get_slice("x", 0)
+		return {"nombre": maxi(1, source.modificateur_de(carac)), "faces": faces, "bonus": 0}
+	return {"nombre": texte.get_slice("d", 0).to_int(), "faces": faces, "bonus": 0}
 
 
 ## Retire des PV (après résistances). Renvoie les dégâts vraiment subis.
@@ -1401,6 +1441,9 @@ func _appliquer_brique(brique: Dictionary, source: Combattant, cible: Combattant
 		return false
 	var sauvegarde: Dictionary = brique.get("sauvegarde", {})
 	var reussie := false
+	# Évasion (Roublard) : sauvegarde de Dex réussie, aucun dégât ; ratée, la moitié.
+	var evasion := str(sauvegarde.get("stat", "")) == "dexterite" and cible.a_modificateur("sauvegarde_dexterite_moitie") \
+		and not cible.a_etat_neutralisant()
 	if not sauvegarde.is_empty():
 		var dd := _dd(sauvegarde.get("dd", 10), source, contexte)
 		var stat := str(sauvegarde.get("stat", "constitution"))
@@ -1425,12 +1468,14 @@ func _appliquer_brique(brique: Dictionary, source: Combattant, cible: Combattant
 				return true
 			soigner(cible, montant)
 		"degats":
-			var des_degats: Dictionary = brique.get("des", {})
+			var des_degats := _des_de_brique(brique.get("des", {}), source)
 			var montant := flux.des(int(des_degats.get("nombre", 0)), int(des_degats.get("faces", 1)), int(des_degats.get("bonus", 0)))
 			if contexte.get("critique", false):
 				montant += flux.des(int(des_degats.get("nombre", 0)), int(des_degats.get("faces", 1)))
 			if reussie:
 				montant /= 2
+			if evasion:
+				montant = 0 if reussie else montant / 2
 			var type_degats := str(brique.get("type", "force"))
 			if type_degats == "comme_arme":
 				type_degats = str(contexte.get("type_arme", "contondant"))
@@ -1531,6 +1576,16 @@ func _conditions_vraies(conditions: Variant, a: Combattant, cible: Combattant, a
 					return false
 			"coup_non_critique":
 				if contexte.get("critique", false):
+					return false
+			"arme_finesse_ou_distance":
+				if not (attaque.get("finesse", false) or int(attaque.get("portee", 1)) > 1):
+					return false
+			"avantage_ou_allie_au_contact_cible":
+				var allie_au_contact := cible != null and allies_de(a).any(func(x: Combattant) -> bool: return x.est_debout() and au_contact(x, cible))
+				if int(contexte.get("avantage", 0)) <= 0 and not allie_au_contact:
+					return false
+			"pas_de_desavantage":
+				if int(contexte.get("avantage", 0)) < 0:
 					return false
 			"ennemi_vu", "cible_vue", "attaquant_vu":
 				pass # pas encore d'invisibilité ni de créature cachée

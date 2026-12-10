@@ -4,7 +4,8 @@ extends Ordre
 ## en ville, au plus une fois par mois et par compagnon.
 ## - Part → solde : toujours accepté, en payant la différence de prime au niveau actuel.
 ## - Solde → part : sans frais si sa préférence est la part ; sinon seulement à une affinité
-##   d'au moins +5 avec le héros principal. La prime déjà payée n'est pas rendue.
+##   d'au moins +5 avec le héros principal, ou, tant que l'affinité n'existe pas, après 90
+##   jours de service continu ([03]). La prime déjà payée n'est pas rendue.
 
 var personnage: String = ""
 var statut: StringName = &"solde"
@@ -33,6 +34,13 @@ static func difference_de_prime_pc(p: Personnage) -> int:
 	return (Auberge.prime_po(p.niveau) - Auberge.prime_part_po(p.niveau)) * 100
 
 
+## Vrai si p accepte de passer à la part : c'est sa préférence, ou affinité +5, ou 90 jours
+## de service continu (règle d'attente de l'affinité).
+static func accepte_la_part(partie: Partie, p: Personnage) -> bool:
+	return p.preference == &"part" or p.affinite >= int(partie.reglages.valeur("auberge.affinite_pour_la_part", 5)) \
+		or partie.horloge.jour - p.jour_arrivee >= int(partie.reglages.valeur("auberge.jours_de_service_pour_la_part", 90))
+
+
 func verifier(partie: Partie) -> String:
 	var p := partie.membre(personnage)
 	if p == null or p.role != &"compagnon":
@@ -49,8 +57,9 @@ func verifier(partie: Partie) -> String:
 		return "%s a déjà changé de statut ce mois-ci." % p.nom
 	if statut == &"solde" and partie.tresor_pc < difference_de_prime_pc(p):
 		return "Il faut %s pour la différence de prime." % Marchand.en_pieces(difference_de_prime_pc(p))
-	if statut == &"part" and p.preference != &"part" and p.affinite < int(partie.reglages.valeur("auberge.affinite_pour_la_part", 5)):
-		return "%s préfère la solde : il faudrait une affinité de +%d." % [p.nom, int(partie.reglages.valeur("auberge.affinite_pour_la_part", 5))]
+	if statut == &"part" and not accepte_la_part(partie, p):
+		return "%s préfère la solde : il faudrait une affinité de +%d ou %d jours de service." % [p.nom,
+			int(partie.reglages.valeur("auberge.affinite_pour_la_part", 5)), int(partie.reglages.valeur("auberge.jours_de_service_pour_la_part", 90))]
 	return ""
 
 

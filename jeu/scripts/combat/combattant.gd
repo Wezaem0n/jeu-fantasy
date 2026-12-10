@@ -109,6 +109,13 @@ func est_debout() -> bool:
 	return est_present() and pv > 0 and not a_etat(&"etats-inconscient") and not a_etat(&"etats-neutralise")
 
 
+## Neutralisé au sens de D&D (neutralisé, inconscient, paralysé, pétrifié, étourdi) : les
+## capacités « si pas neutralisé » (Évasion, Insaisissable) ne jouent pas.
+func a_etat_neutralisant() -> bool:
+	return pv <= 0 or [&"etats-neutralise", &"etats-inconscient", &"etats-paralyse", &"etats-petrifie", &"etats-etourdi"].any(
+		func(e: StringName) -> bool: return a_etat(e))
+
+
 func a_etat(etat: StringName) -> bool:
 	return etats.has(etat)
 
@@ -280,10 +287,15 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 		armes.append(catalogue.fiche(StringName(str(paquetage.get("arme", "")))))
 	for arme in armes:
 		var carac_arme := str(arme.valeur("stat_attaque", "force"))
+		# Finesse (« au_choix ») : la meilleure de Force et Dextérité (D&D).
+		var finesse := carac_arme == "au_choix"
+		if finesse:
+			carac_arme = "dexterite" if c.modificateur_de("dexterite") >= c.modificateur_de("force") else "force"
 		c.attaques.append({"nom": arme.nom, "bonus": c.modificateur_de(carac_arme) + c.maitrise,
 			"des": Vector3i(1, int(arme.valeur("degats_max", 4)), c.modificateur_de(carac_arme) + int(paquetage.get("bonus_degats", 0))),
 			"portee": int((arme.valeur("portee", {}) as Dictionary).get("max", 1)),
-			"type": str(arme.valeur("degats_type", "contondant")), "qualite": str(arme.valeur("qualite", "ordinaire"))})
+			"type": str(arme.valeur("degats_type", "contondant")), "qualite": str(arme.valeur("qualite", "ordinaire")),
+			"finesse": finesse, "arme": true})
 	if equipe and armes.is_empty():
 		# Mains nues (D&D) : 1 + Force, contondant.
 		c.attaques.append({"nom": "Mains nues", "bonus": c.modificateur_de("force") + c.maitrise,
@@ -310,10 +322,24 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 		var capacite_fiche := catalogue.fiche(StringName(str(id_capacite)))
 		if capacite_fiche and int(capacite_fiche.valeur("niveau_obtention", 1)) <= RegleReussite.niveau_dnd(p.niveau):
 			c.capacites.append(capacite_fiche)
-			if int(capacite_fiche.valeur("utilisations", 0)) > 0:
-				c.ressources[String(capacite_fiche.identifiant)] = int(capacite_fiche.valeur("utilisations", 0))
+			var utilisations := Combattant.utilisations_de(capacite_fiche, RegleReussite.niveau_dnd(p.niveau))
+			if utilisations > 0:
+				c.ressources[String(capacite_fiche.identifiant)] = utilisations
 	_appliquer_les_dons(c, p)
 	return c
+
+
+## Les utilisations d'une capacité : un nombre, ou une table par niveau D&D (recettes de
+## [02] : {"9": 1, "13": 2}) dont on prend la dernière ligne atteinte.
+static func utilisations_de(fiche: FicheData, niveau_dnd: int) -> int:
+	var valeur: Variant = fiche.valeur("utilisations", 0)
+	if valeur is Dictionary:
+		var meilleur := 0
+		for cle: String in valeur:
+			if cle.is_valid_int() and int(cle) <= niveau_dnd:
+				meilleur = maxi(meilleur, int(valeur[cle]))
+		return meilleur
+	return int(valeur) if (valeur is int or valeur is float) else 0
 
 
 ## Les effets de combat des dons de palier (DonsPalier, « effet_code »).

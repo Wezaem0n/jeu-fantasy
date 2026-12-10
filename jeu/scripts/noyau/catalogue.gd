@@ -37,7 +37,8 @@ func appliquer_correctifs(dossier: String) -> void:
 			continue
 		for variante: Dictionary in (contenu as Dictionary).get("variantes", []):
 			_ajouter_variante(variante)
-		for correctif: Dictionary in (contenu as Dictionary).get("correctifs", []):
+		# « correctifs » (sorts de [02]) ou « fiches » (recettes des capacités de [02]).
+		for correctif: Dictionary in (contenu as Dictionary).get("correctifs", []) + (contenu as Dictionary).get("fiches", []):
 			var id := StringName(str(correctif.get("from", "")))
 			if not _fiches.has(id):
 				continue

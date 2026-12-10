@@ -390,6 +390,9 @@ func ajouter_compagnon(compagnon: Personnage) -> String:
 	if _compagnons_vivants().size() >= MAX_COMPAGNONS:
 		return "Le groupe a déjà %d compagnons." % MAX_COMPAGNONS
 	compagnon.role = &"compagnon"
+	if compagnon.statut == &"":
+		compagnon.statut = &"solde"
+		compagnon.preference = &"solde"
 	compagnon.identifiant = _nouvel_identifiant()
 	equiper_au_depart(compagnon)
 	groupe.append(compagnon)
@@ -824,7 +827,7 @@ func _sur_aube(jour: int) -> void:
 ## le compagnon s'en va (Provisoire, en attendant [03] et [05]).
 func _payer_les_salaires() -> void:
 	for p in groupe.duplicate():
-		if p.role != &"compagnon" or p.mort:
+		if p.role != &"compagnon" or p.mort or p.statut == &"part":
 			continue
 		var salaire := Auberge.salaire_pc(p.niveau)
 		if tresor_pc >= salaire:

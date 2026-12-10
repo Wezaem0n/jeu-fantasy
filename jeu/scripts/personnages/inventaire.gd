@@ -35,6 +35,8 @@ static func objet_relu(d: Dictionary) -> Dictionary:
 	for cle in ["nom", "rarete"]:
 		if o.has(cle):
 			o[cle] = str(o[cle])
+	if o.has("parts"):
+		o["parts"] = (o["parts"] as Array).map(func(x: Variant) -> String: return str(x))
 	if o.get("charges") != null and o.has("charges"):
 		o["charges"] = int(o["charges"])
 	return o

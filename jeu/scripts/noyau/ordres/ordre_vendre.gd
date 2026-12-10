@@ -88,9 +88,18 @@ func appliquer(partie: Partie) -> void:
 		var o: Dictionary = partie.coffre[Inventaire.indice_unique(partie.coffre, uid)]
 		var prix := prix_unique(partie, o)
 		partie.coffre.erase(o)
-		partie.tresor_pc += prix
 		if str(o["objet"]) != Tresor.GEMMES:
 			partie.marchand.bourse_pc -= prix
+		# 10 % du prix à chaque compagnon à la part qui était là quand l'objet fut trouvé.
+		var gain := prix
+		for id: Variant in o.get("parts", []):
+			var p := partie.membre(str(id))
+			if p and p.statut == &"part":
+				var part := prix * int(partie.reglages.valeur("auberge.part_pourcent", 10)) / 100
+				p.part_touchee_pc += part
+				gain -= part
+		prix = gain
+		partie.tresor_pc += prix
 		partie.bus.annoncer(&"vente", {"uid": uid, "objet": o["objet"], "gain_pc": prix})
 		return
 	var gain := partie.marchand.acheter_au_joueur(objet, etat, nombre, partie.reglages)

@@ -11,6 +11,8 @@ extends RefCounted
 ## - Espèce et classe parmi celles de J1 ; une série de 4d6 placée comme pour l'héritier.
 ## - Prime = le plus grand de 50 × N et 5 × N² po (Proposé) ; salaire 3 × 1,06^N po par
 ##   jour (Validé), payé à l'aube sur le trésor.
+## - Chacun préfère la solde ou la part (tirage à part, 50 %, Provisoire) et arrive avec
+##   ce statut (Validé) ; à la part : demi-prime, pas de salaire, 10 % de l'or des butins.
 ## Tous les chiffres Provisoires sont dans regles.json (« auberge »).
 
 const DOMAINE := "auberge"
@@ -24,6 +26,15 @@ static func niveau_du_joueur_normal(jour: int) -> float:
 
 static func prime_po(niveau: int) -> int:
 	return maxi(50 * niveau, 5 * niveau * niveau)
+
+
+## Prime d'un compagnon à la part : la moitié, max(25 × N, 2,5 × N²) ([03] 9b, Proposé).
+static func prime_part_po(niveau: int) -> int:
+	return maxi(25 * niveau, floori(2.5 * niveau * niveau))
+
+
+static func prime_selon_statut(niveau: int, statut: StringName) -> int:
+	return prime_part_po(niveau) if statut == &"part" else prime_po(niveau)
 
 
 ## Salaire journalier en pièces de cuivre (1 po = 100 pc), pour compter juste.
@@ -58,7 +69,11 @@ static func tirer_candidats(seed_partie: int, ville: StringName, jour: int, nive
 		# Clé propre au candidat : ses tirages de PV par rang ne changent pas quand il
 		# reçoit son identifiant dans le groupe.
 		var p := creer_compagnon(flux, "candidat-%s-%d-%d" % [ville, jour, i + 1], niveau, seed_partie, catalogue, reglages)
-		candidats.append({"personnage": p.vers_dict(), "prime_po": prime_po(niveau)})
+		# La préférence (solde ou part) a son propre tirage : elle ne décale pas les autres.
+		var chance := int(reglages.valeur("auberge.chance_preference_part", 50))
+		p.preference = &"part" if Hasard.flux(seed_partie, DOMAINE, [String(ville), jour, i + 1, "preference"]).reussite(chance) else &"solde"
+		p.statut = p.preference
+		candidats.append({"personnage": p.vers_dict(), "prime_po": prime_selon_statut(niveau, p.statut)})
 	return candidats
 
 

@@ -28,7 +28,8 @@ func test_candidats_du_jour_1() -> void:
 		for candidat in partie.candidats_auberge:
 			var p := Personnage.depuis_dict(candidat["personnage"])
 			assert_between(p.niveau, 1, 3, "niveau 1 à 3 au jour 1")
-			assert_eq(candidat["prime_po"], Auberge.prime_po(p.niveau))
+			assert_eq(candidat["prime_po"], Auberge.prime_selon_statut(p.niveau, p.statut))
+			assert_eq(p.statut, p.preference)
 			assert_true(p.espece in CreationHeros.ESPECES_J1 and p.classe in CreationHeros.CLASSES_J1)
 			assert_gt(p.pv_max, 0)
 			assert_eq(p.pv, p.pv_max)

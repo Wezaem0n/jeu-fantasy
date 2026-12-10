@@ -13,7 +13,42 @@ static func depuis_dossier(dossier: String = ImporteurFiches.DOSSIER_PAR_DEFAUT)
 		var fiche := load(chemin) as FicheData
 		if fiche:
 			catalogue.ajouter(fiche)
+	catalogue.appliquer_correctifs(DOSSIER_CORRECTIFS)
 	return catalogue
+
+
+## Correctifs de [02] en attente dans l'app (donnees/correctifs/*.json, Provisoire) : chaque
+## champ remplace celui de la fiche, sauf les effets encore « A_ECRIRE ». Quand l'app sera
+## réexportée avec ces corrections, ils ne changeront plus rien.
+const DOSSIER_CORRECTIFS: String = "res://donnees/correctifs"
+
+
+func appliquer_correctifs(dossier: String) -> void:
+	var acces := DirAccess.open(dossier)
+	if acces == null:
+		return
+	var noms := Array(acces.get_files())
+	noms.sort()
+	for nom: String in noms:
+		if not nom.ends_with(".json"):
+			continue
+		var contenu: Variant = JSON.parse_string(FileAccess.get_file_as_string(dossier.path_join(nom)))
+		if not contenu is Dictionary:
+			continue
+		for correctif: Dictionary in (contenu as Dictionary).get("correctifs", []):
+			var id := StringName(str(correctif.get("from", "")))
+			if not _fiches.has(id):
+				continue
+			var fiche: FicheData = _fiches[id]
+			var donnees: Dictionary = correctif.get("data", {})
+			for champ: String in donnees:
+				var valeur: Variant = donnees[champ]
+				if valeur is String and (valeur as String).begins_with("A_ECRIRE"):
+					continue
+				# Un état qui n'a pas encore de fiche dans l'app reste en attente.
+				if champ == "etat_inflige" and not str(valeur).is_empty() and not _fiches.has(StringName(str(valeur))):
+					continue
+				fiche.fiche[champ] = valeur
 
 
 func ajouter(fiche: FicheData) -> void:

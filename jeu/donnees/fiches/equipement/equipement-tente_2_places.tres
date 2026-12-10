@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_u4yrf"]
+
+[resource]
+script = ExtResource("1_u4yrf")
+identifiant = &"equipement-tente_2_places"
+categorie = &"equipement"
+nom = "Tente (2 places)"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "outil",
+"charges": 0,
+"competence": "",
+"description": "Repos en camp",
+"duree": 0,
+"effet": "Repos en camp",
+"empilable": 1,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "tente_2_places",
+"licence": "srd",
+"materiau": "",
+"nom": "Tente (2 places)",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 10,
+"prerequis": "",
+"prix": 2,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

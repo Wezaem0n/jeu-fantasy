@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_krrae"]
+
+[resource]
+script = ExtResource("1_krrae")
+identifiant = &"equipement-eau_benite_flasque"
+categorie = &"equipement"
+nom = "Eau bénite (flasque)"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "consommable",
+"charges": 1,
+"competence": "",
+"description": "2d6 dégâts radiants à un fiélon ou un mort-vivant",
+"duree": 0,
+"effet": "2d6 dégâts radiants à un fiélon ou un mort-vivant",
+"empilable": 5,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "eau_benite_flasque",
+"licence": "srd",
+"materiau": "",
+"nom": "Eau bénite (flasque)",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 0.5,
+"prerequis": "",
+"prix": 25,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

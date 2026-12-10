@@ -37,8 +37,9 @@ func donner(ordre: Ordre) -> String:
 
 
 func nom_objet(o: Dictionary) -> String:
-	var id := StringName(str(o.get("objet", "")))
-	var nom := partie.catalogue.fiche(id).nom if partie.catalogue.a(id) else str(id)
+	var nom := str(o["nom"]) if o.has("nom") else Inventaire.nom_objet(str(o.get("objet", "")), partie.catalogue)
+	if o.has("valeur_pc"):
+		nom += ", %s" % Marchand.en_pieces(int(o["valeur_pc"]))
 	var etat := str(o.get("etat", "neuf"))
 	var texte := nom if etat == "neuf" else "%s (%s)" % [nom, etat.replace("use", "usé").replace("abime", "abîmé").replace("casse", "cassé")]
 	if not Inventaire.est_unique(o) and int(o.get("nombre", 1)) > 1:
@@ -206,5 +207,7 @@ func _bloc_coffre() -> VBoxContainer:
 		var ligne := _ligne(nom_objet(o))
 		for p in partie.groupe:
 			_bouton(ligne, "À %s" % p.nom, _deplacer(o, OrdreDeplacerObjet.COFFRE, p.identifiant))
+		if Inventaire.est_unique(o) and o.has("valeur_pc"):
+			_bouton(ligne, "Vendre", OrdreVendre.unique(str(o["uid"])))
 		boite.add_child(ligne)
 	return boite

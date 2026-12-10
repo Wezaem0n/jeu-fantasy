@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ui4qc"]
+
+[resource]
+script = ExtResource("1_ui4qc")
+identifiant = &"equipement-outils_de_forgeron"
+categorie = &"equipement"
+nom = "Outils de forgeron"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "outil",
+"charges": 0,
+"competence": "",
+"description": "Fabriquer et réparer le métal (5.7)",
+"duree": 0,
+"effet": "Fabriquer et réparer le métal (5.7)",
+"empilable": 1,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "outils_de_forgeron",
+"licence": "srd",
+"materiau": "",
+"nom": "Outils de forgeron",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 4,
+"prerequis": "",
+"prix": 20,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

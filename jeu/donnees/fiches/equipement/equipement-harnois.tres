@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_d7xa7"]
+
+[resource]
+script = ExtResource("1_d7xa7")
+identifiant = &"equipement-harnois"
+categorie = &"equipement"
+nom = "Harnois"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 18,
+"categorie": "armure",
+"charges": 0,
+"competence": "",
+"description": "Harnois D&D : CA 18 sans Dex, désavantage en Discrétion, Force 15 requise (sinon −2 cases de déplacement).",
+"dex_max": 0,
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "torse",
+"enchantement": 0,
+"force_requise": 15,
+"id": "harnois",
+"licence": "srd",
+"materiau": "acier",
+"nom": "Harnois",
+"penalites": {
+"deplacement": 0,
+"discretion": -5
+},
+"poids": 32.5,
+"prerequis": "maîtrise des armures lourdes, Force 15",
+"prix": 1500,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "lourde",
+"version": "v1"
+}

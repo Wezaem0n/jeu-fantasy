@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_mbs6t"]
+
+[resource]
+script = ExtResource("1_mbs6t")
+identifiant = &"equipement-20_fleches"
+categorie = &"equipement"
+nom = "20 flèches"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "munition",
+"charges": 0,
+"competence": "",
+"description": "Munitions d'arc",
+"duree": 0,
+"effet": "Munitions d'arc",
+"empilable": 20,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "20_fleches",
+"licence": "srd",
+"materiau": "",
+"nom": "20 flèches",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 0.5,
+"prerequis": "",
+"prix": 1,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

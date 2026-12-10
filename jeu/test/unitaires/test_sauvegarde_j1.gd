@@ -61,7 +61,7 @@ func test_une_partie_de_j1_survit_a_la_sauvegarde() -> void:
 	var partie := _partie()
 	SauvegardeContinue.brancher(partie, CHEMIN)
 	# Au marché, puis gouverner.
-	assert_eq(partie.executer(OrdreAcheter.new("torche", "neuf", 2)), "")
+	assert_eq(partie.executer(OrdreAcheter.new("equipement-torche", "neuf", 2)), "")
 	assert_eq(partie.executer(OrdreAcheter.new("bois", "neuf", 3)), "")
 	assert_eq(partie.executer(OrdreChangerImpots.new(&"bas")), "")
 	assert_eq(partie.executer(OrdreConstruire.new(&"batiments-maison")), "")
@@ -82,7 +82,7 @@ func test_une_partie_de_j1_survit_a_la_sauvegarde() -> void:
 	_aller(partie, partie.ville.case_ville)
 	assert_eq(partie.position, partie.ville.case_ville)
 	if partie.heros_principal():
-		assert_eq(partie.executer(OrdreVendre.new("torche", "neuf", 1)), "")
+		assert_eq(partie.executer(OrdreVendre.new("equipement-torche", "neuf", 1)), "")
 	# Jusqu'au mois 2 : nouvelles semaines du marchand, mise à jour de la population.
 	var mois := []
 	partie.bus.ecouter(&"population_mise_a_jour", func(d: Dictionary) -> void: mois.append(d))

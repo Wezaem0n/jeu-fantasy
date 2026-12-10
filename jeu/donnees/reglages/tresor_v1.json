@@ -1,0 +1,165 @@
+{
+ "_source": "/mnt/project-files/ville-territoire/v1/tresor_v1.json ([05], 10 décembre, Proposé). « actif » : le drapeau de config ; « option_puits_or_active » reste false tant qu'Alexandre n'a pas tranché.",
+ "actif": true,
+ "option_puits_or_active": false,
+ "types_sources": [
+  "mort_vivant",
+  "elementaire",
+  "artificiel"
+ ],
+ "types_betes": [
+  "bete"
+ ],
+ "rangs_nommes": [
+  "rare",
+  "boss"
+ ],
+ "statut": "Propose ([05], 10 dec.). Tient avec l'or des 4 styles (5.10) : en moyenne, une rencontre rapporte T(palier), comme dans la simulation.",
+ "paliers": {
+  "1": {
+   "anneaux": [
+    1,
+    2
+   ],
+   "niveaux": "1-20",
+   "dd": "1-4",
+   "T": 24
+  },
+  "2": {
+   "anneaux": [
+    3,
+    4,
+    5
+   ],
+   "niveaux": "21-50",
+   "dd": "5-10",
+   "T": 238
+  },
+  "3": {
+   "anneaux": [
+    6,
+    7,
+    8
+   ],
+   "niveaux": "51-80",
+   "dd": "11-16",
+   "T": 641
+  },
+  "4": {
+   "anneaux": [
+    9,
+    10
+   ],
+   "niveaux": "81-100",
+   "dd": "17-20",
+   "T": 4625
+  }
+ },
+ "par_anneau": [
+  {
+   "anneau": 1,
+   "palier": 1,
+   "T_po": 24,
+   "xp_brut_ref": 226,
+   "po_par_xp": 0.1063
+  },
+  {
+   "anneau": 2,
+   "palier": 1,
+   "T_po": 24,
+   "xp_brut_ref": 728,
+   "po_par_xp": 0.033
+  },
+  {
+   "anneau": 3,
+   "palier": 2,
+   "T_po": 238,
+   "xp_brut_ref": 2027,
+   "po_par_xp": 0.1174
+  },
+  {
+   "anneau": 4,
+   "palier": 2,
+   "T_po": 238,
+   "xp_brut_ref": 3098,
+   "po_par_xp": 0.0768
+  },
+  {
+   "anneau": 5,
+   "palier": 2,
+   "T_po": 238,
+   "xp_brut_ref": 4824,
+   "po_par_xp": 0.0493
+  },
+  {
+   "anneau": 6,
+   "palier": 3,
+   "T_po": 641,
+   "xp_brut_ref": 7557,
+   "po_par_xp": 0.0848
+  },
+  {
+   "anneau": 7,
+   "palier": 3,
+   "T_po": 641,
+   "xp_brut_ref": 11557,
+   "po_par_xp": 0.0555
+  },
+  {
+   "anneau": 8,
+   "palier": 3,
+   "T_po": 641,
+   "xp_brut_ref": 14343,
+   "po_par_xp": 0.0447
+  },
+  {
+   "anneau": 9,
+   "palier": 4,
+   "T_po": 4625,
+   "xp_brut_ref": 20508,
+   "po_par_xp": 0.2255
+  },
+  {
+   "anneau": 10,
+   "palier": 4,
+   "T_po": 4625,
+   "xp_brut_ref": 24911,
+   "po_par_xp": 0.1857
+  }
+ ],
+ "regles": [
+  "Valeur d'un groupe vaincu V = po_par_xp(anneau ou il est pose) x XP bruts du groupe (somme des XP D&D, sans multiplicateur). Un groupe moyen de l'anneau vaut donc T(palier).",
+  "Tresor individuel (sur les creatures) : 25 % de V, en pieces. Les betes (type bete) n'en portent pas.",
+  "Amas (dans le repaire, si le groupe est dans un repaire) : 112,5 % de V, ou 150 % de V pour un groupe de betes. Avec 2/3 des groupes en repaire (regle de [01]), la moyenne vaut 100 % de V.",
+  "Tirage : chaque part vaut sa moyenne x (2d6 / 7).",
+  "Composition de l'amas, en valeur : palier 1 et 2 : 70 % pieces, 30 % gemmes et objets d'art ; palier 3 et 4 : 50 % pieces, 50 % gemmes et objets d'art. Gemmes et objets d'art se vendent a pleine valeur locale (Valide).",
+  "Objets magiques, en plus de V (regle D&D des amas) : chance par amas 25 % / 40 % / 50 % / 60 % selon le palier, rarete commun / commun ou peu commun / peu commun ou rare / rare ou tres rare. Vente : seulement la ou il y a une tour de mage ou une academie, a 50 % du prix D&D, dans la limite de la bourse.",
+  "Individus nommes (rares et boss) : V x 2, et un objet magique assure de la rarete du palier.",
+  "Sources (morts-vivants, elementaires, artificiels...) : tresor individuel nul ; amas dans le repaire de la source comme ci-dessus."
+ ],
+ "option_puits_or_en_attente": "Propose, pose a Alexandre : aux paliers 3 et 4, la moitie des pieces de l'amas est remplacee par un objet magique de meme valeur. Desactive par defaut tant qu'il n'a pas tranche.",
+ "valeur_rarete_po": {
+  "commun": 100,
+  "peu commun": 400,
+  "rare": 4000,
+  "tres rare": 40000
+ },
+ "objets_magiques": {
+  "1": {
+   "chance": 0.25,
+   "rarete": "commun"
+  },
+  "2": {
+   "chance": 0.4,
+   "rarete": "commun ou peu commun"
+  },
+  "3": {
+   "chance": 0.5,
+   "rarete": "peu commun ou rare"
+  },
+  "4": {
+   "chance": 0.6,
+   "rarete": "rare ou tres rare"
+  }
+ }
+}

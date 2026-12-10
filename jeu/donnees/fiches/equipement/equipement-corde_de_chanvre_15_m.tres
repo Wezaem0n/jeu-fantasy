@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_bvbny"]
+
+[resource]
+script = ExtResource("1_bvbny")
+identifiant = &"equipement-corde_de_chanvre_15_m"
+categorie = &"equipement"
+nom = "Corde de chanvre (15 m)"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "outil",
+"charges": 0,
+"competence": "",
+"description": "Escalade, liens",
+"duree": 0,
+"effet": "Escalade, liens",
+"empilable": 1,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "corde_de_chanvre_15_m",
+"licence": "srd",
+"materiau": "",
+"nom": "Corde de chanvre (15 m)",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 5,
+"prerequis": "",
+"prix": 1,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

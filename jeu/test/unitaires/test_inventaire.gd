@@ -21,8 +21,8 @@ func _heros(partie: Partie) -> Personnage:
 func test_equipement_de_depart_et_combat() -> void:
 	var partie := _partie()
 	var p := _heros(partie)
-	assert_eq(Inventaire.porte(p, "armure")["objet"], "cotte-de-mailles")
-	assert_eq(Inventaire.porte(p, "bouclier")["objet"], "bouclier")
+	assert_eq(Inventaire.porte(p, "armure")["objet"], "equipement-armures-lourdes")
+	assert_eq(Inventaire.porte(p, "bouclier")["objet"], "equipement-boucliers")
 	assert_eq(Inventaire.porte(p, "main_principale")["objet"], "armes-epee-longue")
 	var c := Combattant.depuis_personnage(p, catalogue, partie.reglages)
 	assert_eq(c.ca(), 18, "cotte de mailles 16 + bouclier 2, comme le paquetage")
@@ -37,18 +37,18 @@ func test_equipement_de_depart_et_combat() -> void:
 func test_le_coffre_le_sac_et_l_armure() -> void:
 	var partie := _partie()
 	var p := _heros(partie)
-	partie.changer_le_coffre("chemise-de-mailles", "bon", 1)
-	assert_eq(partie.executer(OrdreDeplacerObjet.new("coffre", p.identifiant, "", "chemise-de-mailles", "bon", 1)), "")
-	assert_eq(partie.dans_le_coffre("chemise-de-mailles", "bon"), 0)
-	assert_eq(Inventaire.combien(p.sac, "chemise-de-mailles", "bon"), 1)
-	assert_eq(partie.executer(OrdreEquiper.new(p.identifiant, "armure", "", "chemise-de-mailles", "bon")), "")
-	assert_eq(Inventaire.porte(p, "armure")["objet"], "chemise-de-mailles")
+	partie.changer_le_coffre("equipement-armures-intermediaires", "bon", 1)
+	assert_eq(partie.executer(OrdreDeplacerObjet.new("coffre", p.identifiant, "", "equipement-armures-intermediaires", "bon", 1)), "")
+	assert_eq(partie.dans_le_coffre("equipement-armures-intermediaires", "bon"), 0)
+	assert_eq(Inventaire.combien(p.sac, "equipement-armures-intermediaires", "bon"), 1)
+	assert_eq(partie.executer(OrdreEquiper.new(p.identifiant, "armure", "", "equipement-armures-intermediaires", "bon")), "")
+	assert_eq(Inventaire.porte(p, "armure")["objet"], "equipement-armures-intermediaires")
 	assert_eq(Inventaire.porte(p, "armure")["etat"], "bon")
 	assert_eq(p.sac.size(), 1, "la cotte de mailles est retournée au sac")
-	assert_eq(p.sac[0]["objet"], "cotte-de-mailles")
+	assert_eq(p.sac[0]["objet"], "equipement-armures-lourdes")
 	var dex := p.modificateur("dexterite")
 	assert_eq(Inventaire.ca(p, catalogue), 13 + mini(dex, 2) + 2, "intermédiaire : Dex 2 au plus, + bouclier")
-	assert_ne(partie.executer(OrdreEquiper.new(p.identifiant, "bouclier", "", "chemise-de-mailles", "bon")), "")
+	assert_ne(partie.executer(OrdreEquiper.new(p.identifiant, "bouclier", "", "equipement-armures-intermediaires", "bon")), "")
 	assert_ne(partie.executer(OrdreEquiper.new(p.identifiant, "amulette", p.sac[0]["uid"])), "", "pas un emplacement d'armure")
 	# Ranger, puis le coffre seulement en ville.
 	assert_eq(partie.executer(OrdreEquiper.new(p.identifiant, "bouclier")), "")
@@ -65,7 +65,7 @@ func test_arme_a_deux_mains() -> void:
 	assert_true(Inventaire.porte(p, "bouclier").is_empty(), "le bouclier part au sac")
 	var bouclier_uid := ""
 	for o in p.sac:
-		if o.get("objet") == "bouclier":
+		if o.get("objet") == "equipement-boucliers":
 			bouclier_uid = o["uid"]
 	assert_ne(bouclier_uid, "")
 	assert_ne(partie.executer(OrdreEquiper.new(p.identifiant, "bouclier", bouclier_uid)), "", "deux mains prises")
@@ -90,7 +90,7 @@ func test_charge_et_surcharge() -> void:
 	assert_eq(Inventaire.capacite_kg(p, partie.reglages), p.caracteristiques["force"] * 7.5)
 	assert_false(partie.groupe_surcharge())
 	assert_eq(OrdreMarcher.points_par_action(partie), 2)
-	Inventaire.changer(p.sac, "ration", "neuf", 200)
+	Inventaire.changer(p.sac, "equipement-ration_1_jour", "neuf", 200)
 	assert_true(Inventaire.surcharge(p, catalogue, partie.reglages))
 	assert_eq(OrdreMarcher.points_par_action(partie), 1, "surchargé : 1 case par action")
 
@@ -156,13 +156,13 @@ func test_harmonisation() -> void:
 func test_sauvegarde_et_rejeu() -> void:
 	var partie := _partie()
 	var p := _heros(partie)
-	partie.changer_le_coffre("armure-cuir", "neuf", 1)
-	assert_eq(partie.executer(OrdreDeplacerObjet.new("coffre", p.identifiant, "", "armure-cuir", "neuf", 1)), "")
-	assert_eq(partie.executer(OrdreEquiper.new(p.identifiant, "armure", "", "armure-cuir", "neuf")), "")
+	partie.changer_le_coffre("equipement-armures-legeres", "neuf", 1)
+	assert_eq(partie.executer(OrdreDeplacerObjet.new("coffre", p.identifiant, "", "equipement-armures-legeres", "neuf", 1)), "")
+	assert_eq(partie.executer(OrdreEquiper.new(p.identifiant, "armure", "", "equipement-armures-legeres", "neuf")), "")
 	partie.deposer_butin(partie.position, [{"objet": "armes-dague", "etat": "use", "nombre": 3}], 0)
 	var relue := Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue)
 	assert_eq(relue.empreinte(), partie.empreinte())
-	assert_eq(Inventaire.porte(relue.groupe[0], "armure")["objet"], "armure-cuir")
+	assert_eq(Inventaire.porte(relue.groupe[0], "armure")["objet"], "equipement-armures-legeres")
 	assert_eq(relue.butin_au_sol[0]["objets"], [{"objet": "armes-dague", "etat": "use", "nombre": 3}])
 	assert_eq(relue.nouvel_uid(), partie.nouvel_uid())
 	# Rejeu : les mêmes ordres redonnent la même partie (uids compris).
@@ -175,10 +175,31 @@ func test_sauvegarde_et_rejeu() -> void:
 	assert_eq(rejouee.empreinte(), jouee.empreinte())
 
 
-func test_variantes_du_marchand() -> void:
-	assert_eq(int(catalogue.fiche(&"chemise-de-mailles").valeur("ca")), 13)
-	assert_eq(catalogue.fiche(&"chemise-de-mailles").valeur("type_armure"), "intermediaire")
-	assert_eq(catalogue.fiche(&"armure-cuir").nom, "Armure de cuir")
-	assert_eq(Inventaire.emplacements_pour(catalogue.fiche(&"bouclier")), ["bouclier"] as Array[String])
-	assert_eq(Inventaire.emplacements_pour(catalogue.fiche(&"ration")), [] as Array[String])
-	assert_eq(Inventaire.emplacements_pour(catalogue.fiche(&"fleches-20")), ["munitions"] as Array[String])
+func test_objets_de_l_app() -> void:
+	assert_eq(int(catalogue.fiche(&"equipement-armures-intermediaires").valeur("ca")), 13)
+	assert_eq(catalogue.fiche(&"equipement-armures-intermediaires").valeur("type_armure"), "intermediaire")
+	assert_eq(Inventaire.nom_objet("equipement-armures-legeres", catalogue), "Armure de cuir")
+	assert_eq(Inventaire.emplacements_pour(catalogue.fiche(&"equipement-boucliers")), ["bouclier"] as Array[String])
+	assert_eq(Inventaire.emplacements_pour(catalogue.fiche(&"equipement-ration_1_jour")), [] as Array[String])
+	assert_eq(Inventaire.emplacements_pour(catalogue.fiche(&"equipement-20_fleches")), ["munitions"] as Array[String])
+
+
+func test_armures_de_05() -> void:
+	var partie := _partie("classes-magicien")
+	var p := _heros(partie)
+	p.caracteristiques["force"] = 10
+	p.caracteristiques["dexterite"] = 16
+	Inventaire.changer(p.sac, "equipement-harnois", "neuf", 1)
+	Inventaire.changer(p.sac, "equipement-armure_de_cuir_cloute", "neuf", 1)
+	var base := Combattant.depuis_personnage(p, catalogue, partie.reglages)
+	assert_eq(partie.executer(OrdreEquiper.new(p.identifiant, "armure", "", "equipement-harnois", "neuf")), "")
+	var c := Combattant.depuis_personnage(p, catalogue, partie.reglages)
+	assert_eq(c.ca(), 18, "harnois : CA 18, sans Dex")
+	assert_eq(c.vitesse_base, base.vitesse_base - 2, "Force 10 sous un harnois (Force 15) : −3 m")
+	assert_eq(c.malus_discretion, -5)
+	assert_eq(partie.executer(OrdreEquiper.new(p.identifiant, "armure", "", "equipement-armure_de_cuir_cloute", "neuf")), "")
+	c = Combattant.depuis_personnage(p, catalogue, partie.reglages)
+	assert_eq(c.ca(), 12 + 3, "cuir clouté : CA 12 + Dex complète")
+	assert_eq(c.vitesse_base, base.vitesse_base)
+	assert_eq(c.malus_discretion, 0)
+	assert_eq(Inventaire.nom_objet("equipement-harnois", catalogue), "Harnois")

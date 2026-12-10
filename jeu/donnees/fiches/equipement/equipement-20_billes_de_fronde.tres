@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_d4xv3"]
+
+[resource]
+script = ExtResource("1_d4xv3")
+identifiant = &"equipement-20_billes_de_fronde"
+categorie = &"equipement"
+nom = "20 billes de fronde"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "munition",
+"charges": 0,
+"competence": "",
+"description": "Munitions de fronde",
+"duree": 0,
+"effet": "Munitions de fronde",
+"empilable": 20,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "20_billes_de_fronde",
+"licence": "srd",
+"materiau": "",
+"nom": "20 billes de fronde",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 0.75,
+"prerequis": "",
+"prix": 0.04,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

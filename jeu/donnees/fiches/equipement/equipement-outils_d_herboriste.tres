@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_47ij7"]
+
+[resource]
+script = ExtResource("1_47ij7")
+identifiant = &"equipement-outils_d_herboriste"
+categorie = &"equipement"
+nom = "Outils d'herboriste"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "outil",
+"charges": 0,
+"competence": "",
+"description": "Récolte d'herbes, potion de soins au camp (5.7)",
+"duree": 0,
+"effet": "Récolte d'herbes, potion de soins au camp (5.7)",
+"empilable": 1,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "outils_d_herboriste",
+"licence": "srd",
+"materiau": "",
+"nom": "Outils d'herboriste",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 1.5,
+"prerequis": "",
+"prix": 5,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ka7nd"]
+
+[resource]
+script = ExtResource("1_ka7nd")
+identifiant = &"equipement-torche"
+categorie = &"equipement"
+nom = "Torche"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 0,
+"categorie": "outil",
+"charges": 0,
+"competence": "",
+"description": "Lumière vive 6 m pendant 1 heure",
+"duree": 0,
+"effet": "Lumière vive 6 m pendant 1 heure",
+"empilable": 10,
+"emplacement": "sac",
+"enchantement": 0,
+"id": "torche",
+"licence": "srd",
+"materiau": "",
+"nom": "Torche",
+"penalites": {
+"deplacement": 0,
+"discretion": 0
+},
+"poids": 0.5,
+"prerequis": "",
+"prix": 0.01,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "",
+"version": "v1"
+}

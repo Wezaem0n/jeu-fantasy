@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_g6p33"]
+
+[resource]
+script = ExtResource("1_g6p33")
+identifiant = &"equipement-demi_plate"
+categorie = &"equipement"
+nom = "Demi-plate"
+sous_categorie = "Équipement"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Proposé par": "[05], 10 déc.",
+"Statut": "[SRD] · Proposé"
+}
+fiche = {
+"bonus": {
+"charisme": 0,
+"constitution": 0,
+"dexterite": 0,
+"force": 0,
+"intelligence": 0,
+"sagesse": 0
+},
+"ca": 15,
+"categorie": "armure",
+"charges": 0,
+"competence": "",
+"description": "Demi-plate D&D : CA 15 + Dex (max 2), désavantage en Discrétion.",
+"dex_max": 2,
+"duree": 0,
+"effet": "",
+"empilable": 1,
+"emplacement": "torse",
+"enchantement": 0,
+"force_requise": 0,
+"id": "demi_plate",
+"licence": "srd",
+"materiau": "acier",
+"nom": "Demi-plate",
+"penalites": {
+"deplacement": 0,
+"discretion": -5
+},
+"poids": 20,
+"prerequis": "maîtrise des armures intermédiaires",
+"prix": 750,
+"rarete": "commune",
+"rechargeable": false,
+"type_armure": "intermediaire",
+"version": "v1"
+}

@@ -90,6 +90,8 @@ var initiative_aux_allies: int = 0
 var bonus_perception_passive: int = 0
 var avantage_concentration: bool = false
 var insaisissable: bool = false
+## Malus de Discrétion de l'armure portée (≤ 0, fiches de [05]).
+var malus_discretion: int = 0
 ## Sans armure (CA 10 + Dex) : Armure de mage s'applique. armure_de_mage : elle est active.
 var sans_armure: bool = false
 var armure_de_mage: bool = false
@@ -257,6 +259,8 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 	if equipe:
 		c.ca_base = Inventaire.ca(p, catalogue)
 		c.sans_armure = Inventaire.porte(p, "armure").is_empty() and Inventaire.porte(p, "bouclier").is_empty()
+		c.vitesse_base -= Inventaire.malus_de_vitesse(p, catalogue)
+		c.malus_discretion = Inventaire.malus_de_discretion(p, catalogue)
 	else:
 		c.ca_base = int(paquetage.get("ca_fixe", 10)) + (c.modificateur_de("dexterite") if bool(paquetage.get("ca_plus_dex", true)) else 0)
 		c.sans_armure = int(paquetage.get("ca_fixe", 10)) == 10 and bool(paquetage.get("ca_plus_dex", true))

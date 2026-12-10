@@ -27,7 +27,7 @@ func _textes(noeud: Node) -> Array[String]:
 
 func test_inventaire() -> void:
 	var partie := _partie()
-	partie.changer_le_coffre("chemise-de-mailles", "bon", 1)
+	partie.changer_le_coffre("equipement-armures-intermediaires", "bon", 1)
 	partie.deposer_butin(partie.position, [{"objet": "armes-cimeterre", "etat": "use", "nombre": 2}], 0, true)
 	var ecran := EcranInventaire.new()
 	add_child_autofree(ecran)
@@ -43,13 +43,13 @@ func test_inventaire() -> void:
 	var p := partie.groupe[0]
 	assert_eq(ecran.donner(OrdreDeplacerObjet.new("sol", p.identifiant, "", "armes-cimeterre", "use", 2)), "")
 	assert_eq(ecran.donner(OrdreEquiper.new(p.identifiant, "seconde_main", "", "armes-cimeterre", "use")),
-		"La seconde main tient déjà bouclier.", "le bouclier tient la seconde main")
-	assert_eq(ecran.message, "La seconde main tient déjà bouclier.")
+		"La seconde main tient déjà : bouclier.", "le bouclier tient la seconde main")
+	assert_eq(ecran.message, "La seconde main tient déjà : bouclier.")
 	assert_eq(ecran.donner(OrdreEquiper.new(p.identifiant, "bouclier")), "")
 	assert_eq(ecran.donner(OrdreEquiper.new(p.identifiant, "seconde_main", "", "armes-cimeterre", "use")), "")
 	var c := Combattant.depuis_personnage(p, catalogue, partie.reglages)
 	assert_eq(c.attaques.size(), 2, "épée longue et cimeterre")
-	assert_eq(ecran.nom_objet({"objet": "ration", "etat": "neuf", "nombre": 3}), "3 × Ration (1 jour)")
+	assert_eq(ecran.nom_objet({"objet": "equipement-ration_1_jour", "etat": "neuf", "nombre": 3}), "3 × Ration (1 jour)")
 
 
 func test_dons() -> void:

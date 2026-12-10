@@ -287,6 +287,11 @@
     "repli": {"Forêt tempérée": "Forêt dense", "Forêt ancienne": "Forêt dense", "Forêt ancienne et féerique": "Forêt dense", "Clairière féerique": "Clairière", "Cercle de champignons": "Clairière", "Plaines et prairies": "Prairie", "Collines": "Colline", "Montagnes": "Affleurement rocheux", "Pente rocheuse": "Affleurement rocheux", "Col": "Affleurement rocheux", "Pic infranchissable": "Affleurement rocheux", "Tertre funéraire": "Colline basse", "Ruines, cimetières, tertres": "Ruines"},
     "par_defaut": "Prairie"
   },
+  "repos": {
+    "_regle": "Effets du repos (Règles du jeu, Validé ; écarts E1 à E3 de [01]) : court = dés de vie (un par rang, dé de la classe + Constitution), dépensés automatiquement jusqu'à 75 % des PV max ou au choix, et charges « repos court » ; moyen = en plus la moitié du mana et la moitié des charges « repos long » ; long = tous les PV, tout le mana, toutes les charges, la moitié des dés de vie. Actions non jouées au crépuscule : 1 = court, 2 ou 3 = moyen (Validé), 4 = long (Proposé). Provisoire (fil [06]) : moitié arrondie au-dessus pour les charges, au-dessous (1 au moins) pour les dés de vie ; seuil de 75 %.",
+    "seuil_des_de_vie_auto": 0.75,
+    "actions_libres_reposent": true
+  },
   "mana": {
     "_regle": "Mana (Règles du jeu, Validé) : coût d'un sort selon son niveau, 0 = gratuit, 1 = 2, 2 = 3, 3 = 5 … 9 = 13 ; repos long = toute la réserve, moyen = la moitié, court = Occultiste seulement. Réserve par niveau ([03], Provisoire : mana_par_niveau.json) : points de sort D&D du niveau D&D égal au rang, 1/5 par niveau du rang arrondi en dessous ; sort maximum au niveau de rang. Lanceurs complets et demi-lanceurs selon le champ incantation.type de la classe. Provisoire (fil [06]) : la magie de pacte de l'Occultiste suit la table des lanceurs complets en attendant la sienne ; sorts du Magicien de J1 dans paquetage_j1.",
     "cout_par_niveau": [0, 2, 3, 5, 6, 7, 9, 10, 11, 13],

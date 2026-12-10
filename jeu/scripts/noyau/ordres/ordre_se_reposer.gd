@@ -1,8 +1,7 @@
 class_name OrdreSeReposer
 extends Ordre
 ## Se reposer sur place : repos court = 1 action, moyen = 2, long = 4 (règle Validée).
-## Mana (Validé) : repos long = tout, moyen = la moitié, court = magie de pacte seulement.
-## Les autres effets du repos (PV, charges) viendront avec les fiches de personnage ([03]).
+## Effets (Règles du jeu, Validé) : voir Repos (PV, dés de vie, mana, charges).
 
 const DUREES: Dictionary = {&"court": 1, &"moyen": 2, &"long": 4}
 
@@ -13,6 +12,9 @@ var preparations: Dictionary = {}
 ## S'harmoniser avec un objet pendant le repos ({id du personnage: uid}) : un par repos,
 ## 3 au plus (D&D ; R11 de [03]).
 var harmonisations: Dictionary = {}
+## Repos court ou moyen : dés de vie à dépenser ({id du personnage: nombre}) ; les
+## personnages absents dépensent automatiquement jusqu'à 75 % de leurs PV max.
+var des_de_vie: Dictionary = {}
 
 
 func _init(duree_repos: StringName = &"court", sorts_a_preparer: Dictionary = {}) -> void:
@@ -26,10 +28,20 @@ func avec_harmonisation(id_personnage: String, uid: String) -> OrdreSeReposer:
 	return self
 
 
+## Choisit le nombre de dés de vie qu'un personnage dépense (0 = aucun).
+func avec_des_de_vie(id_personnage: String, nombre: int) -> OrdreSeReposer:
+	des_de_vie[id_personnage] = nombre
+	return self
+
+
 func charger_parametres(donnees: Dictionary) -> void:
 	duree = StringName(str(donnees.get("duree", "court")))
 	preparations = {}
 	harmonisations = {}
+	des_de_vie = {}
+	var choisis: Dictionary = donnees.get("des_de_vie", {})
+	for id: Variant in choisis:
+		des_de_vie[str(id)] = int(choisis[id])
 	var harmonies: Dictionary = donnees.get("harmonisations", {})
 	for id: Variant in harmonies:
 		harmonisations[str(id)] = str(harmonies[id])
@@ -44,7 +56,8 @@ func type() -> StringName:
 
 func parametres() -> Dictionary:
 	return {"duree": String(duree)}.merged({"preparations": preparations.duplicate(true)} if not preparations.is_empty() else {}) \
-		.merged({"harmonisations": harmonisations.duplicate()} if not harmonisations.is_empty() else {})
+		.merged({"harmonisations": harmonisations.duplicate()} if not harmonisations.is_empty() else {}) \
+		.merged({"des_de_vie": des_de_vie.duplicate()} if not des_de_vie.is_empty() else {})
 
 
 func actions() -> int:
@@ -65,6 +78,14 @@ func verifier(partie: Partie) -> String:
 		var raison := Grimoire.raison_preparation(p, preparations[id], partie.reglages)
 		if not raison.is_empty():
 			return raison
+	if not des_de_vie.is_empty() and duree == &"long":
+		return "Le repos long rend tous les PV : pas de dés de vie à dépenser."
+	for id: Variant in des_de_vie:
+		var p := partie.membre(str(id))
+		if p == null:
+			return "Personnage inconnu : %s." % id
+		if int(des_de_vie[id]) < 0 or int(des_de_vie[id]) > Repos.des_de_vie_restants(p):
+			return "%s n'a que %d dé(s) de vie." % [p.nom, Repos.des_de_vie_restants(p)]
 	for id: Variant in harmonisations:
 		var p := partie.membre(str(id))
 		if p == null:
@@ -92,11 +113,13 @@ static func raison_harmoniser(p: Personnage, uid: String) -> String:
 
 
 func appliquer(partie: Partie) -> void:
+	var effets := {}
 	for p in partie.groupe:
-		Mana.recuperer(p, duree, partie.catalogue, partie.reglages)
+		var flux := Hasard.flux(partie.hasard.seed_partie, Repos.DOMAINE, [partie.horloge.jour, partie.horloge.action_en_cours(), p.identifiant])
+		effets[p.identifiant] = Repos.appliquer(p, duree, flux, partie.catalogue, partie.reglages, int(des_de_vie.get(p.identifiant, -1)))
 		if preparations.has(p.identifiant):
 			p.sorts_prepares.assign((preparations[p.identifiant] as Array).map(func(x: Variant) -> String: return str(x)))
 		if harmonisations.has(p.identifiant):
 			p.harmonises.append(str(harmonisations[p.identifiant]))
-	partie.bus.annoncer(&"repos", {"duree": String(duree), "jour": partie.horloge.jour})
+	partie.bus.annoncer(&"repos", {"duree": String(duree), "jour": partie.horloge.jour, "effets": effets})
 	partie.horloge.terminer_actions(actions())

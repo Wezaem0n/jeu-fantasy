@@ -19,7 +19,8 @@
       "capacites": [
         "capacites-second-souffle",
         "capacites-fougue-action-supplementaire"
-      ]
+      ],
+      "attaques_par_action": {"_regle": "Attaque supplémentaire (D&D 2024, classes_v1_par_niveau de [03]) : nombre d'attaques de l'action Attaquer selon le niveau D&D.", "1": 1, "5": 2, "11": 3, "20": 4}
     },
     "classes-magicien": {
       "arme": "armes-baton",
@@ -36,6 +37,13 @@
         "sorts-sommeil",
         "sorts-armure-de-mage"
       ],
+      "grimoire_par_niveau_de_sort": {
+        "_regle": "Provisoire (fil [06]) : sorts ajoutés au grimoire quand le Magicien atteint ce niveau de sort (D&D 2024 : 2 sorts par niveau D&D ; choix par défaut parmi les sorts que le moteur joue déjà).",
+        "2": ["sorts-rayon-ardent", "sorts-fracassement"],
+        "3": ["sorts-boule-de-feu", "sorts-eclair"],
+        "4": ["sorts-fletrissement", "sorts-tempete-de-grele"],
+        "5": ["sorts-cone-de-froid"]
+      },
       "preparation": {
         "_regle": "Grimoire et sorts préparés ([03], D&D 2024 ; Provisoire) : le grimoire de départ contient les sorts ci-dessus (plus Armure du mage quand elle sera codée) ; le Magicien en prépare une partie à chaque repos long ; seuls les sorts préparés se lancent ; les tours de magie restent toujours disponibles. Sorts préparés par rang (niveau D&D) : 4, 5, 6… (table D&D 2024 du Magicien).",
         "par_defaut": ["sorts-projectile-magique", "sorts-sommeil", "sorts-bouclier", "sorts-mains-brulantes"],
@@ -173,6 +181,10 @@
       {"id": "pnj-marchand", "role": "marchand de passage", "faction": "guilde_des_marchands", "attitude": "amical", "motif": "Ces gobelins ont pillé ma dernière caravane."},
       {"id": "pnj-pretre", "role": "gardien du sanctuaire", "faction": "eglise_de_la_lumiere", "attitude": "amical", "motif": "Ils ont profané la tombe d'un pèlerin."}
     ]
+  },
+  "sorts": {
+    "_regle": "Sorts à mana (Provisoire, fil [06]) : nombre de rayons des sorts à jet d'attaque qui en tirent plusieurs (D&D) ; chaque rayon est une attaque de sort.",
+    "rayons": {"sorts-rayon-ardent": 3}
   },
   "marche": {
     "_regle": "Marche sur la carte (Validé : 2 points par action, 8 cases par jour). Les points non dépensés restent jusqu'au crépuscule ([01]). Types de case infranchissables à pied ([01]).",

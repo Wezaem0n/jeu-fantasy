@@ -519,6 +519,8 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 		"automatique":
 			for cible in touches:
 				infliger_degats(cible, degats, type_degats, false, c)
+		"attaque" when touches.size() == 1:
+			_attaques_de_sort(c, fiche, touches[0], degats)
 		"sauvegarde":
 			var dd := 8 + c.maitrise + c.modificateur_de(c.carac_incantation)
 			var stat := str(fiche.valeur("sauvegarde_stat", "dexterite"))
@@ -671,6 +673,34 @@ func _lancer_bouclier(c: Combattant) -> void:
 static func _sort_de_protection(fiche: FicheData) -> bool:
 	return int((fiche.valeur("des", {}) as Dictionary).get("nombre", 0)) <= 0 and str(fiche.valeur("resolution", "")) == "automatique" \
 		and str(fiche.valeur("cible", "")) == "une_creature"
+
+
+## Sort à jet d'attaque (Rayon ardent, Flèche acide) : maîtrise + caractéristique
+## d'incantation contre la CA ; plusieurs rayons pour certains sorts (réglage
+## « sorts.rayons »), le surplus passe à l'ennemi debout le plus proche quand la cible tombe.
+func _attaques_de_sort(c: Combattant, fiche: FicheData, cible: Combattant, degats_tires: int) -> void:
+	var rayons := int((reglages.valeur("sorts.rayons", {}) as Dictionary).get(String(fiche.identifiant), 1))
+	var des: Dictionary = fiche.valeur("des", {})
+	var attaque := {"nom": fiche.nom, "bonus": c.maitrise + c.modificateur_de(c.carac_incantation),
+		"des": Vector3i(int(des.get("nombre", 1)), int(des.get("faces", 6)), int(des.get("bonus", 0))),
+		"portee": int(fiche.valeur("portee", 24)), "type": str(fiche.valeur("degats_type", "force")), "qualite": ""}
+	var visee := cible
+	for i in rayons:
+		if not visee.est_present() or visee.pv <= 0:
+			var autres := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout() and _peut_viser(c, e, attaque))
+			if autres.is_empty():
+				break
+			visee = _plus_proche(c, autres)
+		if rayons == 1:
+			# Les dés déjà tirés pour le sort servent au seul rayon.
+			var chance := chance_de_toucher(c, visee, attaque)
+			if flux.reussite(chance):
+				_noter("%s touche %s (%s, %d %%) : %d dégâts." % [c.nom, visee.nom, fiche.nom, chance, degats_tires])
+				infliger_degats(visee, degats_tires, attaque["type"], false, c)
+			else:
+				_noter("%s rate %s (%s, %d %%)." % [c.nom, visee.nom, fiche.nom, chance])
+		else:
+			_resoudre_attaque(c, visee, attaque)
 
 
 ## La brique de dégâts répétée et répartie librement d'un sort (Projectile magique), ou {}.
@@ -826,6 +856,7 @@ func _verifier_les_prises() -> void:
 
 
 func _commencer_tour(c: Combattant) -> bool:
+	c.attaques_restantes = 0
 	c.actions = 1
 	c.actions_bonus = 1
 	c.reaction = true
@@ -1164,7 +1195,7 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 func attaquer(c: Combattant, cible: Combattant, index_attaque: int = 0) -> String:
 	if c != acteur():
 		return "Ce n'est pas son tour."
-	if c.actions <= 0:
+	if c.actions <= 0 and c.attaques_restantes <= 0:
 		return "Plus d'action ce tour."
 	if index_attaque < 0 or index_attaque >= c.attaques.size():
 		return "Attaque inconnue."
@@ -1173,7 +1204,12 @@ func attaquer(c: Combattant, cible: Combattant, index_attaque: int = 0) -> Strin
 		return "Il faut viser un ennemi."
 	if not _peut_viser(c, cible, attaque):
 		return "Cible hors de portée ou hors de vue."
-	c.actions -= 1
+	# Attaque supplémentaire : l'action Attaquer donne attaques_par_action attaques.
+	if c.attaques_restantes > 0:
+		c.attaques_restantes -= 1
+	else:
+		c.actions -= 1
+		c.attaques_restantes = c.attaques_par_action - 1
 	_resoudre_attaque(c, cible, attaque)
 	# L'aide ne sert qu'une fois.
 	cible.modificateurs = cible.modificateurs.filter(func(m: Dictionary) -> bool:
@@ -1679,6 +1715,7 @@ func _ia_personnage(c: Combattant) -> void:
 			_s_approcher(c, cible, int(tir["portee"]))
 		if _peut_viser(c, cible, tir):
 			attaquer(c, cible, c.attaques.find(tir))
+			_finir_les_attaques(c, tir)
 		return
 	var cible := _plus_proche(c, cibles)
 	if not au_contact(c, cible):
@@ -1690,11 +1727,22 @@ func _ia_personnage(c: Combattant) -> void:
 	if a_portee.is_empty():
 		return
 	attaquer(c, _plus_faible(c, a_portee), c.attaques.find(coup))
+	_finir_les_attaques(c, coup)
 	var encore := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout() and au_contact(c, e))
 	if issue.is_empty() and not encore.is_empty() and c.capacite(&"capacites-fougue-action-supplementaire") \
 			and int(c.ressources.get("capacites-fougue-action-supplementaire", 0)) > 0:
 		utiliser_capacite(c, &"capacites-fougue-action-supplementaire")
 		attaquer(c, _plus_faible(c, encore), c.attaques.find(coup))
+		_finir_les_attaques(c, coup)
+
+
+## Les attaques qui restent de l'action Attaquer, sur l'ennemi debout le plus faible à portée.
+func _finir_les_attaques(c: Combattant, attaque: Dictionary) -> void:
+	while issue.is_empty() and c.est_debout() and c.attaques_restantes > 0:
+		var a_portee := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout() and _peut_viser(c, e, attaque))
+		if a_portee.is_empty():
+			return
+		attaquer(c, _plus_faible(c, a_portee), c.attaques.find(attaque))
 
 
 ## Sans ennemi au contact, secouer un allié endormi au contact.

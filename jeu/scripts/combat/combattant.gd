@@ -80,6 +80,9 @@ var vision_nuit: int = 0
 var torche: bool = false
 ## Caché (action Se cacher) : le total de son jet de Discrétion, 0 s'il ne l'est pas.
 var cache: int = 0
+## Attaque supplémentaire : attaques de l'action Attaquer, et celles qui restent ce tour.
+var attaques_par_action: int = 1
+var attaques_restantes: int = 0
 ## Sans armure (CA 10 + Dex) : Armure de mage s'applique. armure_de_mage : elle est active.
 var sans_armure: bool = false
 var armure_de_mage: bool = false
@@ -244,6 +247,10 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 	var paquetage: Dictionary = reglages.valeur("paquetage_j1.%s" % p.classe, {})
 	c.ca_base = int(paquetage.get("ca_fixe", 10)) + (c.modificateur_de("dexterite") if bool(paquetage.get("ca_plus_dex", true)) else 0)
 	c.sans_armure = int(paquetage.get("ca_fixe", 10)) == 10 and bool(paquetage.get("ca_plus_dex", true))
+	var par_niveau: Dictionary = paquetage.get("attaques_par_action", {})
+	for cle: String in par_niveau:
+		if cle.is_valid_int() and int(cle) <= RegleReussite.niveau_dnd(p.niveau):
+			c.attaques_par_action = maxi(c.attaques_par_action, int(par_niveau[cle]))
 	if p.armure_de_mage:
 		c.revetir_armure_de_mage()
 	var arme := catalogue.fiche(StringName(str(paquetage.get("arme", ""))))

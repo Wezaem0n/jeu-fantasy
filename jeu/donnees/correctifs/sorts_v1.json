@@ -1,0 +1,2535 @@
+{
+ "fil": "[02] Combat",
+ "statut": "Provisoire",
+ "note": "Correctifs a fusionner champ par champ ; effets 'A_ECRIRE' = recette a rediger (fichiers recettes_v1_*.json).",
+ "compte": {
+  "fiche": 43,
+  "carte": 95,
+  "recette": 79,
+  "reporte": 19
+ },
+ "sorts_v1_absents_du_classement": [],
+ "correctifs": [
+  {
+   "type": "sort",
+   "from": "sorts-aspersion-acide",
+   "nom": "Aspersion acide",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "fiche",
+    "forme_zone": "sphere",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-contact-glacial",
+   "nom": "Contact glacial",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lumieres-dansantes",
+   "nom": "Lumières dansantes",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-druidisme",
+   "nom": "Druidisme",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-decharge-occulte",
+   "nom": "Décharge occulte",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-trait-de-feu",
+   "nom": "Trait de feu",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "fiche"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-assistance",
+   "nom": "Assistance",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lumiere",
+   "nom": "Lumière",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-main-de-mage",
+   "nom": "Main de mage",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-reparation",
+   "nom": "Réparation",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-message",
+   "nom": "Message",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-illusion-mineure",
+   "nom": "Illusion mineure",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-bouffee-de-poison",
+   "nom": "Bouffée de poison",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-prestidigitation",
+   "nom": "Prestidigitation",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-production-de-flamme",
+   "nom": "Production de flamme",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques degats + modificateur",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-rayon-de-givre",
+   "nom": "Rayon de givre",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "fiche"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-resistance",
+   "nom": "Résistance",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-flamme-sacree",
+   "nom": "Flamme sacrée",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-gourdin-magique",
+   "nom": "Gourdin magique",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-poigne-electrique",
+   "nom": "Poigne électrique",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "fiche"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-stabilisation",
+   "nom": "Stabilisation",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-thaumaturgie",
+   "nom": "Thaumaturgie",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-coup-au-but",
+   "nom": "Coup au but",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "instantane",
+    "effets": "A_ECRIRE : briques degats + modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-moquerie-cruelle",
+   "nom": "Moquerie cruelle",
+   "niveau": 0,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "instantane",
+    "effets": "A_ECRIRE : briques degats + modificateur",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-alarme",
+   "nom": "Alarme",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-amitie-avec-les-animaux",
+   "nom": "Amitié avec les animaux",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "lendemain",
+    "etat_inflige": "etats-charme"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fleau",
+   "nom": "Fléau",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-benediction",
+   "nom": "Bénédiction",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mains-brulantes",
+   "nom": "Mains brûlantes",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-charme-personne",
+   "nom": "Charme-personne",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "crepuscule",
+    "etat_inflige": "etats-charme"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-couleurs-dansantes",
+   "nom": "Couleurs dansantes",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-injonction",
+   "nom": "Injonction",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-comprehension-des-langues",
+   "nom": "Compréhension des langues",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-creation-ou-destruction-d-eau",
+   "nom": "Création ou destruction d'eau",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-soins",
+   "nom": "Soins",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-detection-du-mal-et-du-bien",
+   "nom": "Détection du mal et du bien",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-detection-de-la-magie",
+   "nom": "Détection de la magie",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "aura",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-detection-du-poison-et-des-maladies",
+   "nom": "Détection du poison et des maladies",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-deguisement",
+   "nom": "Déguisement",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-faveur-divine",
+   "nom": "Faveur divine",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques declencheur + degats",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-enchevetrement",
+   "nom": "Enchevêtrement",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "cube",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-entrave",
+    "effets": "A_ECRIRE : briques zone + etat",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-repli-expeditif",
+   "nom": "Repli expéditif",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lueurs-feeriques",
+   "nom": "Lueurs féeriques",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "cube",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques zone + modificateur",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-simulacre-de-vie",
+   "nom": "Simulacre de vie",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-feuille-morte",
+   "nom": "Feuille morte",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-appel-de-familier",
+   "nom": "Appel de familier",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "dissipation",
+    "effets": "A_ECRIRE : briques invocation + dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-nappe-de-brouillard",
+   "nom": "Nappe de brouillard",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-baies-nourricieres",
+   "nom": "Baies nourricières",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "lendemain"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-graisse",
+   "nom": "Graisse",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-eclair-tracant",
+   "nom": "Éclair traçant",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques degats + modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mot-de-guerison",
+   "nom": "Mot de guérison",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-represailles-infernales",
+   "nom": "Représailles infernales",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "instantane",
+    "effets": "A_ECRIRE : briques degats + declencheur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-heroisme",
+   "nom": "Héroïsme",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur + soin",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fou-rire",
+   "nom": "Fou rire",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-neutralise"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-marque-du-chasseur",
+   "nom": "Marque du chasseur",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques degats + modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-identification",
+   "nom": "Identification",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-ecriture-illusoire",
+   "nom": "Écriture illusoire",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-blessure",
+   "nom": "Blessure",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-saut",
+   "nom": "Saut",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-grande-foulee",
+   "nom": "Grande foulée",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-armure-de-mage",
+   "nom": "Armure de mage",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-projectile-magique",
+   "nom": "Projectile magique",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-protection-contre-le-mal-et-le-bien",
+   "nom": "Protection contre le mal et le bien",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-purification-de-nourriture-et-d-eau",
+   "nom": "Purification de nourriture et d'eau",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-sanctuaire",
+   "nom": "Sanctuaire",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-bouclier",
+   "nom": "Bouclier",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "effets": "A_ECRIRE : briques modificateur + declencheur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-bouclier-de-la-foi",
+   "nom": "Bouclier de la foi",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-image-silencieuse",
+   "nom": "Image silencieuse",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-sommeil",
+   "nom": "Sommeil",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "fiche"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-communication-avec-les-animaux",
+   "nom": "Communication avec les animaux",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-vague-tonnante",
+   "nom": "Vague tonnante",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "recette",
+    "effets": "A_ECRIRE : briques degats + modificateur + deplacement"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-serviteur-invisible",
+   "nom": "Serviteur invisible",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-disque-flottant",
+   "nom": "Disque flottant",
+   "niveau": 1,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fleche-acide",
+   "nom": "Flèche acide",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-aide",
+   "nom": "Aide",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques soin"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-modification-d-apparence",
+   "nom": "Modification d'apparence",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-messager-animal",
+   "nom": "Messager animal",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "lendemain"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-verrou-magique",
+   "nom": "Verrou magique",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-aura-magique",
+   "nom": "Aura magique",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "lendemain"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-augure",
+   "nom": "Augure",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-peau-d-ecorce",
+   "nom": "Peau d'écorce",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-cecite-surdite",
+   "nom": "Cécité / Surdité",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-aveugle"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-flou",
+   "nom": "Flou",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-apaisement-des-emotions",
+   "nom": "Apaisement des émotions",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-flamme-eternelle",
+   "nom": "Flamme éternelle",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-tenebres",
+   "nom": "Ténèbres",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-vision-dans-le-noir",
+   "nom": "Vision dans le noir",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-detection-des-pensees",
+   "nom": "Détection des pensées",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-amelioration-de-caracteristique",
+   "nom": "Amélioration de caractéristique",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-agrandissement-retrecissement",
+   "nom": "Agrandissement / Rétrécissement",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-envoutement",
+   "nom": "Envoûtement",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-appel-de-destrier",
+   "nom": "Appel de destrier",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "dissipation",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-localisation-des-pieges",
+   "nom": "Localisation des pièges",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lame-de-feu",
+   "nom": "Lame de feu",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques degats",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-sphere-de-feu",
+   "nom": "Sphère de feu",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques degats + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-preservation-des-morts",
+   "nom": "Préservation des morts",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-bourrasque",
+   "nom": "Bourrasque",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "ligne",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur + deplacement + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-chauffer-le-metal",
+   "nom": "Chauffer le métal",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques degats + modificateur",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-immobilisation-de-personne",
+   "nom": "Immobilisation de personne",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-paralyse"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-invisibilite",
+   "nom": "Invisibilité",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "crepuscule",
+    "etat_inflige": "etats-invisible"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-deblocage",
+   "nom": "Déblocage",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-restauration-partielle",
+   "nom": "Restauration partielle",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-levitation",
+   "nom": "Lévitation",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-localisation-d-animaux-ou-de-plantes",
+   "nom": "Localisation d'animaux ou de plantes",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-localisation-d-objet",
+   "nom": "Localisation d'objet",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-bouche-magique",
+   "nom": "Bouche magique",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-arme-magique",
+   "nom": "Arme magique",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-image-miroir",
+   "nom": "Image miroir",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-pas-brumeux",
+   "nom": "Pas brumeux",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "instantane",
+    "effets": "A_ECRIRE : briques modificateur + deplacement"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-rayon-de-lune",
+   "nom": "Rayon de lune",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "cylindre",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques zone + degats",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-passage-sans-trace",
+   "nom": "Passage sans trace",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-priere-de-guerison",
+   "nom": "Prière de guérison",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-protection-contre-le-poison",
+   "nom": "Protection contre le poison",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-rayon-affaiblissant",
+   "nom": "Rayon affaiblissant",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-corde-enchantee",
+   "nom": "Corde enchantée",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-rayon-ardent",
+   "nom": "Rayon ardent",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-voir-l-invisible",
+   "nom": "Voir l'invisible",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fracassement",
+   "nom": "Fracassement",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "fiche",
+    "forme_zone": "sphere",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-silence",
+   "nom": "Silence",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-pattes-d-araignee",
+   "nom": "Pattes d'araignée",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-croissance-d-epines",
+   "nom": "Croissance d'épines",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques degats + modificateur + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-arme-spirituelle",
+   "nom": "Arme spirituelle",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-suggestion",
+   "nom": "Suggestion",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "crepuscule",
+    "etat_inflige": "etats-charme"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lien-de-protection",
+   "nom": "Lien de protection",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-toile-d-araignee",
+   "nom": "Toile d'araignée",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "etat_inflige": "etats-entrave",
+    "effets": "A_ECRIRE : briques etat + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-zone-de-verite",
+   "nom": "Zone de vérité",
+   "niveau": 2,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-animation-des-morts",
+   "nom": "Animation des morts",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "lendemain"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lueur-d-espoir",
+   "nom": "Lueur d'espoir",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-malediction",
+   "nom": "Malédiction",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-malediction-sort",
+    "effets": "A_ECRIRE : briques degats + etat + modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-clignotement",
+   "nom": "Clignotement",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-appel-de-la-foudre",
+   "nom": "Appel de la foudre",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "cylindre",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques zone + degats",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-clairvoyance",
+   "nom": "Clairvoyance",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-invocation-d-animaux",
+   "nom": "Invocation d'animaux",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "aura",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques degats + invocation + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-contresort",
+   "nom": "Contresort",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "instantane",
+    "effets": "A_ECRIRE : briques declencheur + dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-creation-de-nourriture-et-d-eau",
+   "nom": "Création de nourriture et d'eau",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lumiere-du-jour",
+   "nom": "Lumière du jour",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques zone + dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-dissipation-de-la-magie",
+   "nom": "Dissipation de la magie",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "instantane",
+    "effets": "A_ECRIRE : briques dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-terreur",
+   "nom": "Terreur",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "cone",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-effraye",
+    "effets": "A_ECRIRE : briques etat + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-boule-de-feu",
+   "nom": "Boule de feu",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "fiche",
+    "forme_zone": "sphere",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-vol",
+   "nom": "Vol",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-forme-gazeuse",
+   "nom": "Forme gazeuse",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-glyphe-de-garde",
+   "nom": "Glyphe de garde",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-hate",
+   "nom": "Hâte",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-motif-hypnotique",
+   "nom": "Motif hypnotique",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-charme",
+    "effets": "A_ECRIRE : briques etat + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-eclair",
+   "nom": "Éclair",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "fiche",
+    "forme_zone": "ligne",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-cercle-magique",
+   "nom": "Cercle magique",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "aura",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-image-majeure",
+   "nom": "Image majeure",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mot-de-guerison-de-groupe",
+   "nom": "Mot de guérison de groupe",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fusion-dans-la-pierre",
+   "nom": "Fusion dans la pierre",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-antidetection",
+   "nom": "Antidétection",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-monture-fantome",
+   "nom": "Monture fantôme",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-croissance-vegetale",
+   "nom": "Croissance végétale",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-protection-contre-les-energies",
+   "nom": "Protection contre les énergies",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-levee-de-malediction",
+   "nom": "Levée de malédiction",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-retour-a-la-vie",
+   "nom": "Retour à la vie",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-communication-a-distance",
+   "nom": "Communication à distance",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-tempete-de-neige",
+   "nom": "Tempête de neige",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "cylindre",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-a-terre",
+    "effets": "A_ECRIRE : briques etat + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lenteur",
+   "nom": "Lenteur",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-ralenti",
+    "effets": "A_ECRIRE : briques etat + modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-communication-avec-les-morts",
+   "nom": "Communication avec les morts",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-communication-avec-les-plantes",
+   "nom": "Communication avec les plantes",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-esprits-gardiens",
+   "nom": "Esprits gardiens",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "aura",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques degats + modificateur + invocation + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-nuage-puant",
+   "nom": "Nuage puant",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-empoisonne",
+    "effets": "A_ECRIRE : briques etat + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-petite-hutte",
+   "nom": "Petite hutte",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "aura",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-don-des-langues",
+   "nom": "Don des langues",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-caresse-du-vampire",
+   "nom": "Caresse du vampire",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-respiration-aquatique",
+   "nom": "Respiration aquatique",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "lendemain"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-marche-sur-l-onde",
+   "nom": "Marche sur l'onde",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mur-de-vent",
+   "nom": "Mur de vent",
+   "niveau": 3,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "mur",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques degats + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-il-magique",
+   "nom": "Œil magique",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-bannissement",
+   "nom": "Bannissement",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-tentacules-noirs",
+   "nom": "Tentacules noirs",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-entrave",
+    "effets": "A_ECRIRE : briques degats + etat + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fletrissement",
+   "nom": "Flétrissement",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-coercition",
+   "nom": "Coercition",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques etat + deplacement",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-confusion",
+   "nom": "Confusion",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "reporte",
+    "forme_zone": "sphere",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-invocation-d-elementaires-mineurs",
+   "nom": "Invocation d'élémentaires mineurs",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "aura",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques degats + invocation + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-invocation-d-etres-sylvestres",
+   "nom": "Invocation d'êtres sylvestres",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "aura",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques degats + invocation + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-controle-de-l-eau",
+   "nom": "Contrôle de l'eau",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-protection-contre-la-mort",
+   "nom": "Protection contre la mort",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-porte-dimensionnelle",
+   "nom": "Porte dimensionnelle",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "instantane",
+    "effets": "A_ECRIRE : briques modificateur + deplacement"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-divination",
+   "nom": "Divination",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-domination-de-bete",
+   "nom": "Domination de bête",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-charme"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fabrication",
+   "nom": "Fabrication",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-chien-de-garde-fidele",
+   "nom": "Chien de garde fidèle",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-bouclier-de-feu",
+   "nom": "Bouclier de feu",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-liberte-de-mouvement",
+   "nom": "Liberté de mouvement",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-insecte-geant",
+   "nom": "Insecte géant",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques invocation",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-invisibilite-superieure",
+   "nom": "Invisibilité supérieure",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-invisible"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-gardien-de-la-foi",
+   "nom": "Gardien de la foi",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques degats + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-terrain-hallucinatoire",
+   "nom": "Terrain hallucinatoire",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "lendemain"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-tempete-de-grele",
+   "nom": "Tempête de grêle",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "cylindre",
+    "duree_type": "instantane",
+    "effets": "A_ECRIRE : briques degats + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-localisation-de-creature",
+   "nom": "Localisation de créature",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-assassin-imaginaire",
+   "nom": "Assassin imaginaire",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-effraye"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-metamorphose",
+   "nom": "Métamorphose",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-sanctuaire-prive",
+   "nom": "Sanctuaire privé",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "lendemain"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-sphere-resiliente",
+   "nom": "Sphère résiliente",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-coffre-secret",
+   "nom": "Coffre secret",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-faconnage-de-la-pierre",
+   "nom": "Façonnage de la pierre",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-peau-de-pierre",
+   "nom": "Peau de pierre",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "crepuscule",
+    "effets": "A_ECRIRE : briques modificateur"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mur-de-feu",
+   "nom": "Mur de feu",
+   "niveau": 4,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "mur",
+    "duree_type": "rounds",
+    "effets": "A_ECRIRE : briques degats + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-animation-d-objets",
+   "nom": "Animation d'objets",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-aura-anti-vie",
+   "nom": "Aura anti-vie",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "aura",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques zone",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-main-arcanique",
+   "nom": "Main arcanique",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-eveil",
+   "nom": "Éveil",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-brume-mortelle",
+   "nom": "Brume mortelle",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques degats + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-communion",
+   "nom": "Communion",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-communion-avec-la-nature",
+   "nom": "Communion avec la nature",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-cone-de-froid",
+   "nom": "Cône de froid",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "fiche",
+    "forme_zone": "cone",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-invocation-d-elementaire",
+   "nom": "Invocation d'élémentaire",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "sphere",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques degats + invocation + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-contact-avec-les-plans",
+   "nom": "Contact avec les plans",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-contagion",
+   "nom": "Contagion",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "lendemain",
+    "etat_inflige": "etats-empoisonne"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-creation",
+   "nom": "Création",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-dissipation-du-mal-et-du-bien",
+   "nom": "Dissipation du mal et du bien",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-domination-de-personne",
+   "nom": "Domination de personne",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-charme"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-songe",
+   "nom": "Songe",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-colonne-de-flamme",
+   "nom": "Colonne de flamme",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "fiche",
+    "forme_zone": "cylindre",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-quete",
+   "nom": "Quête",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "lendemain",
+    "etat_inflige": "etats-quete-magique-geas"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-restauration-superieure",
+   "nom": "Restauration supérieure",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-sanctification",
+   "nom": "Sanctification",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "forme_zone": "sphere",
+    "duree_type": "dissipation"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-immobilisation-de-monstre",
+   "nom": "Immobilisation de monstre",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-paralyse"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fleau-d-insectes",
+   "nom": "Fléau d'insectes",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "cylindre",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques degats + zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mythes-et-legendes",
+   "nom": "Mythes et légendes",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-soins-de-groupe",
+   "nom": "Soins de groupe",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "fiche",
+    "forme_zone": "sphere",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-double-illusoire",
+   "nom": "Double illusoire",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "crepuscule",
+    "etat_inflige": "etats-invisible"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-modification-de-memoire",
+   "nom": "Modification de mémoire",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "rounds",
+    "etat_inflige": "etats-charme"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-passe-muraille",
+   "nom": "Passe-muraille",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lien-planaire",
+   "nom": "Lien planaire",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "lendemain"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-rappel-a-la-vie",
+   "nom": "Rappel à la vie",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "instantane"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-reincarnation",
+   "nom": "Réincarnation",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "note_combat": "Sort trie V1 mais d'une classe hors V1 (druide, barde ou paladin) : utile aux PNJ et monstres, classe a la main."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-scrutation",
+   "nom": "Scrutation",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "reporte",
+    "duree_type": "fin_action"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-apparence-trompeuse",
+   "nom": "Apparence trompeuse",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-telekinesie",
+   "nom": "Télékinésie",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "fiche",
+    "duree_type": "fin_action",
+    "etat_inflige": "etats-entrave"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lien-telepathique",
+   "nom": "Lien télépathique",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "crepuscule"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-cercle-de-teleportation",
+   "nom": "Cercle de téléportation",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "reporte",
+    "forme_zone": "sphere",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-voyage-par-les-arbres",
+   "nom": "Voyage par les arbres",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "carte",
+    "duree_type": "rounds"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mur-de-force",
+   "nom": "Mur de force",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "mur",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques zone"
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mur-de-pierre",
+   "nom": "Mur de pierre",
+   "niveau": 5,
+   "data": {
+    "categorie_combat": "recette",
+    "forme_zone": "mur",
+    "duree_type": "fin_action",
+    "effets": "A_ECRIRE : briques zone"
+   }
+  }
+ ]
+}

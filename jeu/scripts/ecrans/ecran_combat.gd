@@ -226,6 +226,12 @@ func _rafraichir() -> void:
 			manoeuvre_choisie = {}
 			_rafraichir())
 		_capacites.add_child(b)
+	for allie in joue.allies_a_reveiller():
+		var b := Button.new()
+		b.text = "Réveiller %s (action)" % allie.nom
+		var qui: Combattant = allie
+		b.pressed.connect(func() -> void: _jouer(joue.reveiller(qui)))
+		_capacites.add_child(b)
 	for m in joue.manoeuvres_jouables():
 		var b := Button.new()
 		b.toggle_mode = true

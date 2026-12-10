@@ -236,7 +236,7 @@ func test_sommeil_en_deux_temps() -> void:
 func test_grimoire_et_sorts_prepares() -> void:
 	var partie := _partie()
 	var p := partie.heros_principal()
-	assert_eq(Grimoire.grimoire(p, reglages).size(), 5)
+	assert_eq(Grimoire.grimoire(p, reglages).size(), 6, "grimoire de départ : 6 sorts")
 	assert_eq(Grimoire.nombre_prepares(p, reglages), 4, "rang 1 : 4 sorts")
 	assert_eq(Grimoire.lancables(p, reglages),
 		["sorts-projectile-magique", "sorts-sommeil", "sorts-bouclier", "sorts-mains-brulantes"] as Array[String])
@@ -259,3 +259,77 @@ func test_grimoire_et_sorts_prepares() -> void:
 	var relue := Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue)
 	assert_eq(relue.heros_principal().sorts_prepares, p.sorts_prepares)
 	assert_eq(relue.empreinte(), partie.empreinte())
+
+
+func test_armure_de_mage_jusqu_au_crepuscule() -> void:
+	var armure: Array[String] = ["sorts-armure-de-mage", "sorts-projectile-magique"]
+	var combat := _magicien_contre([Vector2i(5, 20)], 5, armure)
+	var mage := combat.combattants[0]
+	if combat.acteur() != mage:
+		pending("ordre d'initiative inattendu")
+		return
+	var ca := mage.ca()
+	combat.combattants[1].case = Vector2i(5, 6)
+	assert_string_contains(combat.raison_sort(mage, &"sorts-armure-de-mage", Vector2i(5, 6)), "allié")
+	combat.combattants[1].case = Vector2i(5, 20)
+	assert_eq(combat.lancer_sort(mage, &"sorts-armure-de-mage", mage.case), "")
+	assert_eq(mage.ca(), ca + 3, "CA 13 + Dex au lieu de 10 + Dex")
+	assert_eq(mage.mana, 2)
+	assert_true(mage.armure_de_mage)
+	# Dans la partie : elle reste jusqu'au crépuscule, et l'IA la lance loin des ennemis.
+	var partie := _partie()
+	var p := partie.heros_principal()
+	p.sorts_prepares = armure
+	var joue := CombatJoue.ouvrir(partie, OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 1}]))
+	var c := joue.heros_actif()
+	if c == null:
+		pending("le combat a fini avant le tour du Magicien")
+		return
+	assert_eq(joue.lancer_sort("sorts-armure-de-mage", c.case), "")
+	joue.finir_avec_l_ia()
+	assert_eq(partie.executer(joue.ordre_final()), "")
+	if not p.mort:
+		assert_true(p.armure_de_mage, "active après le combat")
+		assert_eq(Combattant.depuis_personnage(p, catalogue, reglages).ca(), c.ca_base + 3)
+		partie.executer(OrdreFinirJournee.new())
+		assert_false(p.armure_de_mage, "cesse au crépuscule")
+
+
+func test_concentration_et_reveil() -> void:
+	var combat: Combat
+	var gobelin: Combattant
+	for numero in range(1, 40):
+		combat = _magicien_contre([Vector2i(5, 9), Vector2i(6, 9)], numero)
+		if combat.acteur() != combat.combattants[0]:
+			continue
+		combat.lancer_sort(combat.combattants[0], &"sorts-sommeil", Vector2i(5, 9))
+		gobelin = combat.combattants[1]
+		combat._expirer(gobelin, "fin_tour")
+		if gobelin.a_etat(&"etats-inconscient"):
+			break
+	assert_true(gobelin.a_etat(&"etats-inconscient"), "un gobelin endormi")
+	var mage := combat.combattants[0]
+	var autre := combat.combattants[2]
+	assert_eq(mage.concentration, &"sorts-sommeil")
+	# Un allié au contact le secoue, au prix de son action.
+	autre.case = Vector2i(6, 9)
+	gobelin.case = Vector2i(5, 9)
+	combat.ordre = [autre] as Array[Combattant]
+	combat.index_tour = 0
+	autre.actions = 1
+	if autre.a_etat(&"etats-inconscient") or autre.a_etat(&"etats-neutralise"):
+		autre.etats.clear()
+	assert_eq(combat.raison_reveiller(autre, gobelin), "")
+	assert_eq(combat.reveiller(autre, gobelin), "")
+	assert_false(gobelin.a_etat(&"etats-inconscient"))
+	assert_eq(autre.actions, 0)
+	# Rompre la concentration réveille les dormeurs.
+	gobelin.etats[&"etats-inconscient"] = {"source": mage.id, "origine": "sorts-sommeil", "endormi": true, "jusqu_au_round": 99}
+	combat.finir_concentration(mage)
+	assert_false(gobelin.a_etat(&"etats-inconscient"))
+	assert_eq(mage.concentration, &"")
+	# Blessé, le lanceur sauvegarde ; à 0 PV, il perd sa concentration.
+	mage.concentration = &"sorts-sommeil"
+	combat.infliger_degats(mage, mage.pv + 2, "tranchant", false, gobelin)
+	assert_eq(mage.concentration, &"")
+	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("perd sa concentration")))

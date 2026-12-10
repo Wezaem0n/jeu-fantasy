@@ -373,6 +373,8 @@ func appliquer_decision(decision: Dictionary) -> String:
 			if case_sort.size() != 2:
 				return "Case invalide."
 			raison = lancer_sort(c, StringName(str(decision.get("id", ""))), Vector2i(int(case_sort[0]), int(case_sort[1])))
+		"reveiller":
+			raison = reveiller(c, _par_id(str(decision.get("cible", ""))))
 		"finir":
 			finir_tour()
 		"ia":
@@ -458,14 +460,19 @@ func raison_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 		if case_visee == c.case:
 			return "Choisis une direction."
 		return ""
-	if grille.distance(c.case, case_visee) > portee:
+	if grille.distance(c.case, case_visee) > maxi(portee, 1 if _sort_de_protection(fiche) else 0):
 		return "Hors de portée (%d cases)." % portee
 	if not grille.ligne_de_vue(c.case, case_visee):
 		return "Hors de vue."
 	if forme.is_empty() or int(fiche.valeur("zone", 0)) <= 0:
 		var cible := occupant(case_visee)
-		if cible == null or cible == c:
+		var sur_soi_permis := _sort_de_protection(fiche)
+		if cible == null or (cible == c and not sur_soi_permis):
 			return "Il faut viser une créature."
+		if sur_soi_permis and cible.camp != c.camp:
+			return "%s se lance sur soi ou un allié." % fiche.nom
+		if fiche.identifiant == &"sorts-armure-de-mage" and (not cible.sans_armure or cible.armure_de_mage):
+			return "%s porte déjà une armure." % cible.nom
 	return ""
 
 
@@ -484,6 +491,10 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 	c.mana -= cout
 	_noter("%s lance %s (%d mana, reste %d)." % [c.nom, fiche.nom, cout, c.mana])
 	c.cache = 0
+	if bool(fiche.valeur("concentration", false)):
+		# Un seul sort de concentration à la fois (D&D).
+		finir_concentration(c)
+		c.concentration = id_sort
 	var des: Dictionary = fiche.valeur("des", {})
 	var degats := flux.des(int(des.get("nombre", 0)), int(des.get("faces", 1)), int(des.get("bonus", 0))) \
 		if int(des.get("nombre", 0)) > 0 else 0
@@ -499,6 +510,10 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 				break
 	var dards := _dards(fiche)
 	match str(fiche.valeur("resolution", "")):
+		"automatique" when _sort_de_protection(fiche):
+			var protege := occupant(case_visee)
+			if protege and fiche.identifiant == &"sorts-armure-de-mage" and protege.revetir_armure_de_mage():
+				_noter("%s : CA %d jusqu'au crépuscule." % [protege.nom, protege.ca()])
 		"automatique" when not dards.is_empty() and touches.size() == 1:
 			_lancer_les_dards(c, fiche, touches[0], dards)
 		"automatique":
@@ -574,9 +589,52 @@ func _sommeil_fin_de_tour(c: Combattant) -> void:
 				_noter("%s s'endort." % c.nom)
 		elif info.get("endormi", false):
 			var lanceur := _par_id(str(info.get("source", "")))
-			if round > int(info.get("jusqu_au_round", 0)) or lanceur == null or not lanceur.est_debout():
+			if round > int(info.get("jusqu_au_round", 0)) or lanceur == null or lanceur.concentration != StringName(str(info.get("origine", ""))):
 				c.etats.erase(id_etat)
 				_noter("%s se réveille." % c.nom)
+
+
+## Le lanceur cesse de se concentrer : les effets de son sort de concentration tombent
+## (dormeurs réveillés, neutralisés libérés).
+func finir_concentration(c: Combattant) -> void:
+	if c.concentration == &"":
+		return
+	var origine := String(c.concentration)
+	c.concentration = &""
+	for autre in combattants:
+		for id_etat: StringName in autre.etats.keys():
+			var info: Dictionary = autre.etats[id_etat]
+			if str(info.get("source", "")) == c.id and str(info.get("origine", "")) == origine \
+					and (info.get("endormi", false) or info.has("puis")):
+				autre.etats.erase(id_etat)
+				_noter("%s se réveille." % autre.nom)
+
+
+## Réveiller un dormeur (Sommeil) : un allié au contact, au prix de son action (D&D 2024).
+func raison_reveiller(c: Combattant, cible: Combattant) -> String:
+	if c != acteur():
+		return "Ce n'est pas son tour."
+	if c.actions <= 0:
+		return "Plus d'action ce tour."
+	if cible == null or cible.camp != c.camp or cible == c:
+		return "Il faut un allié."
+	if not cible.etats.values().any(func(info: Dictionary) -> bool: return info.get("endormi", false)):
+		return "%s ne dort pas." % cible.nom
+	if not au_contact(c, cible):
+		return "Il faut être au contact."
+	return ""
+
+
+func reveiller(c: Combattant, cible: Combattant) -> String:
+	var raison := raison_reveiller(c, cible)
+	if not raison.is_empty():
+		return raison
+	c.actions -= 1
+	for id_etat: StringName in cible.etats.keys():
+		if (cible.etats[id_etat] as Dictionary).get("endormi", false):
+			cible.etats.erase(id_etat)
+	_noter("%s secoue %s, qui se réveille." % [c.nom, cible.nom])
+	return ""
 
 
 func _par_id(id_combattant: String) -> Combattant:
@@ -607,6 +665,12 @@ func _lancer_bouclier(c: Combattant) -> void:
 		c.modificateurs.append({"nom": "Bouclier", "chiffre": chiffre_valeur[0], "valeur": chiffre_valeur[1],
 			"fin": "debut_tour", "proprietaire": c.id, "origine": "sorts-bouclier"})
 	_noter("%s lance Bouclier en réaction (%d mana, reste %d)." % [c.nom, cout, c.mana])
+
+
+## Un sort sans dégâts qui protège (Armure de mage) : se lance sur soi ou un allié.
+static func _sort_de_protection(fiche: FicheData) -> bool:
+	return int((fiche.valeur("des", {}) as Dictionary).get("nombre", 0)) <= 0 and str(fiche.valeur("resolution", "")) == "automatique" \
+		and str(fiche.valeur("cible", "")) == "une_creature"
 
 
 ## La brique de dégâts répétée et répartie librement d'un sort (Projectile magique), ou {}.
@@ -1158,6 +1222,14 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 		if (cible.etats[id_etat] as Dictionary).get("endormi", false):
 			cible.etats.erase(id_etat)
 			_noter("%s se réveille." % cible.nom)
+	if cible.concentration != &"":
+		# Concentration (D&D) : sauvegarde de Constitution DD max(10, moitié des dégâts) ;
+		# tomber à 0 PV la rompt d'office.
+		var dd_concentration := maxi(10, subis / 2)
+		var tient := cible.pv - subis > 0 and flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde("constitution"), dd_concentration))
+		if not tient:
+			_noter("%s perd sa concentration." % cible.nom)
+			finir_concentration(cible)
 	if cible.est_personnage and cible.pv <= 0:
 		# Déjà à terre : chaque coup est un échec contre la mort, deux pour un critique (D&D).
 		cible.jets_rates += 2 if critique else 1
@@ -1558,6 +1630,8 @@ func _ia_monstre(c: Combattant) -> void:
 	if cibles.is_empty():
 		return
 	cibles = _cibles_vues(c, cibles)
+	if _ia_reveiller(c):
+		return
 	var tirs := c.attaques_a_distance()
 	if not tirs.is_empty() and ennemis_debout_au_contact(c).is_empty():
 		var tir := _meilleure_attaque(c, tirs)
@@ -1590,6 +1664,8 @@ func _ia_personnage(c: Combattant) -> void:
 	if cibles.is_empty():
 		return
 	cibles = _cibles_vues(c, cibles)
+	if _ia_reveiller(c):
+		return
 	if c.pv * 2 <= c.pv_max and c.capacite(&"capacites-second-souffle") and int(c.ressources.get("capacites-second-souffle", 0)) > 0:
 		utiliser_capacite(c, &"capacites-second-souffle")
 	if _ia_sort(c, cibles):
@@ -1621,12 +1697,26 @@ func _ia_personnage(c: Combattant) -> void:
 		attaquer(c, _plus_faible(c, encore), c.attaques.find(coup))
 
 
+## Sans ennemi au contact, secouer un allié endormi au contact.
+func _ia_reveiller(c: Combattant) -> bool:
+	if not ennemis_debout_au_contact(c).is_empty():
+		return false
+	for allie in allies_de(c):
+		if raison_reveiller(c, allie).is_empty():
+			return reveiller(c, allie).is_empty()
+	return false
+
+
 ## Sorts à mana d'un héros joué par l'IA (Provisoire, fil [06]) : une zone qui prend au
 ## moins 2 ennemis et aucun allié, sinon Projectile magique pour achever un ennemi debout
 ## que les dégâts moyens suffisent à tuer. Sans déplacement préalable.
 func _ia_sort(c: Combattant, cibles: Array) -> bool:
 	if c.sorts.is_empty() or c.actions <= 0:
 		return false
+	# Armure de mage d'abord, tant qu'aucun ennemi n'est à 6 cases.
+	if not c.armure_de_mage and c.sans_armure and raison_sort(c, &"sorts-armure-de-mage", c.case).is_empty() \
+			and not ennemis_de(c).any(func(e: Combattant) -> bool: return e.est_debout() and distance_entre(c, e) <= 6):
+		return lancer_sort(c, &"sorts-armure-de-mage", c.case).is_empty()
 	var meilleur := {}
 	var meilleur_score := 0
 	for fiche in c.sorts:

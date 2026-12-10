@@ -34,6 +34,8 @@ var reprise_dans: int = 0
 var mana_depense: int = 0
 ## Sorts préparés au dernier repos long (ids ; vide = préparation par défaut), Grimoire.
 var sorts_prepares: Array[String] = []
+## Armure de mage active jusqu'au crépuscule (fiche : durée « crépuscule », fil [01]).
+var armure_de_mage: bool = false
 ## Clé fixe de ses tirages personnels (PV par rang), donnée à sa création : elle ne
 ## change pas quand il rejoint le groupe et reçoit un identifiant. Vide = l'identifiant.
 var cle_hasard: String = ""
@@ -75,7 +77,8 @@ func vers_dict() -> Dictionary:
 		"reprise_dans": reprise_dans,
 		"mana_depense": mana_depense,
 		"cle_hasard": cle_hasard,
-	}.merged({"sorts_prepares": sorts_prepares.duplicate()} if not sorts_prepares.is_empty() else {})
+	}.merged({"sorts_prepares": sorts_prepares.duplicate()} if not sorts_prepares.is_empty() else {}) \
+		.merged({"armure_de_mage": true} if armure_de_mage else {})
 
 
 static func depuis_dict(donnees: Dictionary) -> Personnage:
@@ -97,6 +100,7 @@ static func depuis_dict(donnees: Dictionary) -> Personnage:
 	personnage.jour_de_mort = int(donnees.get("jour_de_mort", 0))
 	personnage.reprise_dans = int(donnees.get("reprise_dans", 0))
 	personnage.mana_depense = int(donnees.get("mana_depense", 0))
+	personnage.armure_de_mage = bool(donnees.get("armure_de_mage", false))
 	for id: Variant in donnees.get("sorts_prepares", []):
 		personnage.sorts_prepares.append(str(id))
 	personnage.cle_hasard = str(donnees.get("cle_hasard", ""))

@@ -642,6 +642,9 @@ func _sur_crepuscule(jour: int, non_jouees: int) -> void:
 	# Les actions non jouées passent aussi le temps (repos de [01]).
 	if non_jouees > 0:
 		_faire_avancer_les_reprises(non_jouees)
+	# Les sorts « jusqu'au crépuscule » (Armure de mage) cessent.
+	for p in groupe:
+		p.armure_de_mage = false
 	bus.annoncer(&"crepuscule", {"jour": jour, "actions_non_jouees": non_jouees})
 
 

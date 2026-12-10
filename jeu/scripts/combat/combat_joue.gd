@@ -156,6 +156,22 @@ func manoeuvres_jouables() -> Array[Dictionary]:
 	return liste
 
 
+## Les alliés endormis que le héros actif peut réveiller (au contact, avec son action).
+func allies_a_reveiller() -> Array[Combattant]:
+	var c := heros_actif()
+	var liste: Array[Combattant] = []
+	if c == null:
+		return liste
+	for allie in combat.allies_de(c):
+		if combat.raison_reveiller(c, allie).is_empty():
+			liste.append(allie)
+	return liste
+
+
+func reveiller(cible: Combattant) -> String:
+	return decider({"type": "reveiller", "cible": cible.id if cible else ""})
+
+
 func utiliser_contre(id_capacite: String, cible: Combattant, option: String = "") -> String:
 	var decision := {"type": "capacite", "id": id_capacite, "cible": cible.id if cible else ""}
 	if not option.is_empty():

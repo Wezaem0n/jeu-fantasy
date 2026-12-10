@@ -83,6 +83,13 @@ var cache: int = 0
 ## Attaque supplémentaire : attaques de l'action Attaquer, et celles qui restent ce tour.
 var attaques_par_action: int = 1
 var attaques_restantes: int = 0
+## Dons de palier joués en combat (DonsPalier) : Vif, Tacticien (alliés à 9 m), Œil exercé,
+## Concentration de maître, Insaisissable.
+var bonus_initiative: int = 0
+var initiative_aux_allies: int = 0
+var bonus_perception_passive: int = 0
+var avantage_concentration: bool = false
+var insaisissable: bool = false
 ## Sans armure (CA 10 + Dex) : Armure de mage s'applique. armure_de_mage : elle est active.
 var sans_armure: bool = false
 var armure_de_mage: bool = false
@@ -221,8 +228,9 @@ static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) 
 	return c
 
 
-## Un personnage du joueur. Son équipement de J1 vient des réglages (paquetage de
-## classe, Provisoire) en attendant l'inventaire de [03].
+## Un personnage du joueur. Son armure, son bouclier et ses armes viennent de son
+## équipement porté (Inventaire, R11) ; sans rien de porté, du paquetage de classe des
+## réglages (anciennes parties et essais). Sorts et capacités : paquetage et grimoire.
 static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reglages) -> Combattant:
 	var c := Combattant.new()
 	c.id = p.identifiant
@@ -245,21 +253,37 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 			if not carac.strip_edges().is_empty():
 				c.sauvegardes_maitrisees.append(carac.strip_edges())
 	var paquetage: Dictionary = reglages.valeur("paquetage_j1.%s" % p.classe, {})
-	c.ca_base = int(paquetage.get("ca_fixe", 10)) + (c.modificateur_de("dexterite") if bool(paquetage.get("ca_plus_dex", true)) else 0)
-	c.sans_armure = int(paquetage.get("ca_fixe", 10)) == 10 and bool(paquetage.get("ca_plus_dex", true))
+	var equipe := Inventaire.est_equipe(p)
+	if equipe:
+		c.ca_base = Inventaire.ca(p, catalogue)
+		c.sans_armure = Inventaire.porte(p, "armure").is_empty() and Inventaire.porte(p, "bouclier").is_empty()
+	else:
+		c.ca_base = int(paquetage.get("ca_fixe", 10)) + (c.modificateur_de("dexterite") if bool(paquetage.get("ca_plus_dex", true)) else 0)
+		c.sans_armure = int(paquetage.get("ca_fixe", 10)) == 10 and bool(paquetage.get("ca_plus_dex", true))
 	var par_niveau: Dictionary = paquetage.get("attaques_par_action", {})
 	for cle: String in par_niveau:
 		if cle.is_valid_int() and int(cle) <= RegleReussite.niveau_dnd(p.niveau):
 			c.attaques_par_action = maxi(c.attaques_par_action, int(par_niveau[cle]))
 	if p.armure_de_mage:
 		c.revetir_armure_de_mage()
-	var arme := catalogue.fiche(StringName(str(paquetage.get("arme", ""))))
-	if arme:
+	var armes: Array[FicheData] = []
+	if equipe:
+		for emplacement in ["main_principale", "seconde_main"]:
+			var portee := Inventaire.fiche_portee(p, emplacement, catalogue)
+			if portee and portee.categorie == &"armes":
+				armes.append(portee)
+	elif catalogue.a(StringName(str(paquetage.get("arme", "")))):
+		armes.append(catalogue.fiche(StringName(str(paquetage.get("arme", "")))))
+	for arme in armes:
 		var carac_arme := str(arme.valeur("stat_attaque", "force"))
 		c.attaques.append({"nom": arme.nom, "bonus": c.modificateur_de(carac_arme) + c.maitrise,
 			"des": Vector3i(1, int(arme.valeur("degats_max", 4)), c.modificateur_de(carac_arme) + int(paquetage.get("bonus_degats", 0))),
 			"portee": int((arme.valeur("portee", {}) as Dictionary).get("max", 1)),
 			"type": str(arme.valeur("degats_type", "contondant")), "qualite": str(arme.valeur("qualite", "ordinaire"))})
+	if equipe and armes.is_empty():
+		# Mains nues (D&D) : 1 + Force, contondant.
+		c.attaques.append({"nom": "Mains nues", "bonus": c.modificateur_de("force") + c.maitrise,
+			"des": Vector3i(0, 1, 1 + c.modificateur_de("force")), "portee": 1, "type": "contondant", "qualite": ""})
 	for id_sort: Variant in paquetage.get("sorts_d_attaque", []):
 		var sort := catalogue.fiche(StringName(str(id_sort)))
 		if sort and str(sort.valeur("resolution", "")) == "attaque":
@@ -284,4 +308,30 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 			c.capacites.append(capacite_fiche)
 			if int(capacite_fiche.valeur("utilisations", 0)) > 0:
 				c.ressources[String(capacite_fiche.identifiant)] = int(capacite_fiche.valeur("utilisations", 0))
+	_appliquer_les_dons(c, p)
 	return c
+
+
+## Les effets de combat des dons de palier (DonsPalier, « effet_code »).
+static func _appliquer_les_dons(c: Combattant, p: Personnage) -> void:
+	for pris: Dictionary in p.dons:
+		var trouve := DonsPalier.don(str(pris.get("id", "")))
+		if trouve.is_empty():
+			continue
+		match str((trouve["don"] as Dictionary).get("effet_code", "")):
+			"initiative":
+				c.bonus_initiative += 1
+			"initiative_allies":
+				c.initiative_aux_allies += 1
+			"perception_passive":
+				c.bonus_perception_passive += 2
+			"vitesse":
+				c.vitesse_base += 1
+			"avantage_concentration":
+				c.avantage_concentration = true
+			"desavantage_opportunite":
+				c.insaisissable = true
+			"sauvegarde_maitrisee":
+				var option := str(pris.get("option", ""))
+				if not option.is_empty() and not c.sauvegardes_maitrisees.has(option):
+					c.sauvegardes_maitrisees.append(option)

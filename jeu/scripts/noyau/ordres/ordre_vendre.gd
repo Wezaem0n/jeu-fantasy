@@ -3,7 +3,7 @@ extends Ordre
 ## Vendre au marchand de la ville (fil [05], 5.8) : il rachète selon l'état de l'objet
 ## (5 à 75 %, Validé ; matériaux 50 %, Proposé), dans la limite de sa bourse, et l'objet
 ## entre dans son stock. Aucune action (Proposé) ; le héros principal doit être en ville.
-## Un matériau sort des réserves de la ville, le reste du sac.
+## Un matériau sort des réserves de la ville, le reste du coffre de la ville (R11).
 
 var objet: String = ""
 var etat: String = "neuf"
@@ -41,7 +41,7 @@ func verifier(partie: Partie) -> String:
 	if Marchand.ligne_du_catalogue(objet, partie.reglages).is_empty():
 		return "Le marchand n'achète pas cet objet."
 	var possede := int(partie.ville.stocks.get(objet, 0)) if Marchand.est_ressource_de_ville(objet, partie.reglages) \
-		else partie.dans_le_sac(objet, etat)
+		else partie.dans_le_coffre(objet, etat)
 	if possede < nombre:
 		return "Vous n'en avez pas assez."
 	var gain := partie.marchand.prix_de_rachat_pc(objet, etat, partie.reglages) * nombre
@@ -56,5 +56,5 @@ func appliquer(partie: Partie) -> void:
 	if Marchand.est_ressource_de_ville(objet, partie.reglages):
 		partie.ville.stocks[objet] = int(partie.ville.stocks.get(objet, 0)) - nombre
 	else:
-		partie.changer_le_sac(objet, etat, -nombre)
+		partie.changer_le_coffre(objet, etat, -nombre)
 	partie.bus.annoncer(&"vente", {"objet": objet, "etat": etat, "nombre": nombre, "gain_pc": gain})

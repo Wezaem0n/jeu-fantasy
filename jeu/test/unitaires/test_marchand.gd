@@ -30,15 +30,15 @@ func test_exemple_de_05() -> void:
 	var partie := _partie()
 	partie.marchand.variation = 0.0
 	partie.tresor_pc = 20000
-	partie.changer_le_sac("chemise-de-mailles", "bon", 1)
+	partie.changer_le_coffre("chemise-de-mailles", "bon", 1)
 	assert_eq(partie.marchand.prix_local_pc("chemise-de-mailles", partie.reglages), 6000)
 	assert_eq(partie.executer(OrdreVendre.new("chemise-de-mailles", "bon", 1)), "")
 	assert_eq(partie.tresor_pc, 20000 + 3000)
 	partie.marchand._ajouter_au_stock("potion-de-soins", "neuf", 2)
 	assert_eq(partie.executer(OrdreAcheter.new("potion-de-soins", "neuf", 2)), "")
 	assert_eq(partie.marchand.bourse_pc, 59000)
-	assert_eq(partie.dans_le_sac("potion-de-soins", "neuf"), 2)
-	assert_eq(partie.dans_le_sac("chemise-de-mailles", "bon"), 0)
+	assert_eq(partie.dans_le_coffre("potion-de-soins", "neuf"), 2)
+	assert_eq(partie.dans_le_coffre("chemise-de-mailles", "bon"), 0)
 	assert_eq(partie.marchand.en_stock("chemise-de-mailles", "bon"), 1, "ce qu'on lui vend entre dans son stock")
 	assert_eq(partie.horloge.actions_jouees, 0, "commercer ne coûte aucune action")
 
@@ -81,9 +81,9 @@ func test_refus() -> void:
 	assert_string_contains(partie.executer(OrdreAcheter.new(objet, "neuf", 1)), "Il faut")
 	assert_ne(partie.executer(OrdreAcheter.new(objet, "neuf", 99)), "", "pas assez en stock")
 	assert_ne(partie.executer(OrdreAcheter.new("objet-inconnu", "neuf", 1)), "")
-	assert_ne(partie.executer(OrdreVendre.new("armes-dague", "bon", 1)), "", "rien dans le sac")
+	assert_ne(partie.executer(OrdreVendre.new("armes-dague", "bon", 1)), "", "rien dans le coffre")
 	# Au-delà de sa bourse, il refuse.
-	partie.changer_le_sac("chemise-de-mailles", "neuf", 20)
+	partie.changer_le_coffre("chemise-de-mailles", "neuf", 20)
 	partie.marchand.variation = 0.0
 	assert_string_contains(partie.executer(OrdreVendre.new("chemise-de-mailles", "neuf", 12)), "plus que")
 	assert_eq(partie.executer(OrdreVendre.new("chemise-de-mailles", "neuf", 11)), "", "11 × 45 po = 495 po")
@@ -103,7 +103,7 @@ func test_materiaux_dans_les_reserves_de_la_ville() -> void:
 	var bois := int(partie.ville.stocks["bois"])
 	assert_eq(partie.executer(OrdreAcheter.new("bois", "neuf", 5)), "")
 	assert_eq(int(partie.ville.stocks["bois"]), bois + 5)
-	assert_eq(partie.dans_le_sac("bois", "neuf"), 0)
+	assert_eq(partie.dans_le_coffre("bois", "neuf"), 0)
 	assert_eq(partie.executer(OrdreVendre.new("bois", "neuf", bois + 5)), "")
 	assert_eq(int(partie.ville.stocks["bois"]), 0)
 	partie.marchand._ajouter_au_stock("pierre", "neuf", 100000)
@@ -114,12 +114,12 @@ func test_materiaux_dans_les_reserves_de_la_ville() -> void:
 func test_sauvegarde_et_rejeu() -> void:
 	# Le trésor de départ suffit : torches et bois.
 	var partie := _partie()
-	partie.changer_le_sac("armes-dague", "use", 2)
+	partie.changer_le_coffre("armes-dague", "use", 2)
 	assert_eq(partie.executer(OrdreAcheter.new("torche", "neuf", 3)), "")
 	_finir_journees(partie, 8)
 	assert_eq(partie.executer(OrdreAcheter.new("bois", "neuf", 2)), "")
 	assert_eq(partie.executer(OrdreVendre.new("armes-dague", "use", 1)), "")
-	assert_eq(partie.dans_le_sac("torche", "neuf"), 3)
+	assert_eq(partie.dans_le_coffre("torche", "neuf"), 3)
 	assert_eq(Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue).empreinte(),
 		partie.empreinte())
 

@@ -214,7 +214,7 @@ func discretion(c: Combattant) -> int:
 ## Perception passive de l'observateur envers la cible : 10 + Sagesse, −5 si la cible est
 ## en vue légèrement obscurcie pour lui (lumière faible, hautes herbes, broussailles).
 func perception_passive(observateur: Combattant, cible: Combattant) -> int:
-	var valeur := 10 + observateur.modificateur_de("sagesse")
+	var valeur := 10 + observateur.modificateur_de("sagesse") + observateur.bonus_perception_passive
 	var faible := Combat.empreinte(cible.case, cible.taille).all(func(case: Vector2i) -> bool: return lumiere_vue(observateur, case) <= FAIBLE)
 	if faible or en_cachette(cible):
 		valeur -= int(reglages.valeur("cachette.malus_vue_obscurcie", 5))
@@ -271,7 +271,14 @@ func commencer() -> void:
 		var cle := String(c.fiche_id) if c.camp == Combattant.MONSTRES and c.fiche_id != &"" else c.id
 		if not jets.has(cle):
 			jets[cle] = flux.de(20) + c.modificateur_de("dexterite")
-		c.initiative = jets[cle]
+		c.initiative = jets[cle] + c.bonus_initiative
+	# Don Tacticien : les alliés à 9 m (6 cases) ou moins gagnent +1 (fil [03], Provisoire).
+	for t in combattants:
+		if t.initiative_aux_allies <= 0:
+			continue
+		for allie in combattants:
+			if allie != t and allie.camp == t.camp and distance_entre(t, allie) <= 6:
+				allie.initiative += t.initiative_aux_allies
 	ordre = combattants.duplicate()
 	var rang := {}
 	for i in combattants.size():
@@ -1138,7 +1145,7 @@ func _attaques_d_opportunite(c: Combattant, vers: Vector2i) -> void:
 		if distance_entre(e, c) <= 1 and _distance_empreintes(e.case, e.taille, vers, c.taille) > 1:
 			e.reaction = false
 			_noter("%s quitte l'allonge de %s : attaque d'opportunité." % [c.nom, e.nom])
-			_resoudre_attaque(e, c, _meilleure_attaque(e, e.attaques_au_contact()))
+			_resoudre_attaque(e, c, _meilleure_attaque(e, e.attaques_au_contact()).merged({"opportunite": true}))
 			if not c.est_debout():
 				return
 
@@ -1172,6 +1179,8 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 	if int(attaque["portee"]) > 1 and not ennemis_debout_au_contact(a).is_empty():
 		desavantages += 1
 	if cible.a_modificateur("desavantage_contre"):
+		desavantages += 1
+	if attaque.get("opportunite", false) and cible.insaisissable:
 		desavantages += 1
 	for modif in a.modificateurs:
 		if modif.get("chiffre") == "avantage_attaque" and _conditions_vraies(modif.get("condition", []), a, cible, attaque, {}):
@@ -1262,7 +1271,8 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 		# Concentration (D&D) : sauvegarde de Constitution DD max(10, moitié des dégâts) ;
 		# tomber à 0 PV la rompt d'office.
 		var dd_concentration := maxi(10, subis / 2)
-		var tient := cible.pv - subis > 0 and flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde("constitution"), dd_concentration))
+		var tient := cible.pv - subis > 0 and flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde("constitution"), dd_concentration,
+			1 if cible.avantage_concentration else 0))
 		if not tient:
 			_noter("%s perd sa concentration." % cible.nom)
 			finir_concentration(cible)

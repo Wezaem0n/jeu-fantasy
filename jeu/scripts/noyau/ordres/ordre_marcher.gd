@@ -9,7 +9,8 @@ extends Ordre
 ## permettent (les 2 de l'action, plus ceux qui restent d'une action précédente du jour :
 ## ils restent jusqu'au crépuscule, [01]). Une case plus chère que le budget prend une
 ## action entière si c'est le premier pas (Provisoire, fil [06]). Les types de case
-## infranchissables à pied (Pic infranchissable) sont refusés. Allures : plus tard.
+## infranchissables à pied (Pic infranchissable) sont refusés. Un groupe surchargé
+## (Inventaire, R11) n'a que 1 point par action. Allures : plus tard.
 ##
 ## Entrer sur une case où vit un groupe de monstres arrête la marche : c'est la
 ## rencontre, qui se joue dans la même action (OrdreCombattre sur ce groupe ne coûte
@@ -60,6 +61,13 @@ func verifier(partie: Partie) -> String:
 	return ""
 
 
+## 2 points par action ; 1 si un membre du groupe est surchargé (R11 de [03], proposition à [01]).
+static func points_par_action(partie: Partie) -> int:
+	if partie.groupe_surcharge():
+		return int(partie.reglages.valeur("inventaire.cases_par_action_surcharge", 1))
+	return POINTS_PAR_ACTION
+
+
 ## Les cases réellement parcourues pendant l'action.
 func pas_faits(partie: Partie) -> Array[Vector2i]:
 	return _marche(partie)["faits"]
@@ -68,7 +76,7 @@ func pas_faits(partie: Partie) -> Array[Vector2i]:
 ## {faits, reste} : les cases parcourues et les points qui restent après la marche.
 func _marche(partie: Partie) -> Dictionary:
 	var faits: Array[Vector2i] = []
-	var budget := partie.points_de_marche + POINTS_PAR_ACTION
+	var budget := partie.points_de_marche + points_par_action(partie)
 	var depense := 0
 	for c in chemin:
 		var cout := partie.monde().cout(c)

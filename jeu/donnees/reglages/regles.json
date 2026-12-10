@@ -12,7 +12,7 @@
   "paquetage_j1": {
     "_regle": "Provisoire : équipement de départ de J1 en attendant l'inventaire de [03] (R11) et les armures de l'app. Chiffres de D&D : cotte de mailles 16 + bouclier 2 ; sans armure 10 + Dex.",
     "classes-guerrier": {
-   "equipement_de_depart": {"armure": "equipement-armures-lourdes", "bouclier": "equipement-boucliers", "main_principale": "armes-epee-longue"},
+   "equipement_de_depart": {"armure": "cotte-de-mailles", "bouclier": "bouclier", "main_principale": "armes-epee-longue"},
       "arme": "armes-epee-longue",
       "ca_fixe": 18,
       "ca_plus_dex": false,

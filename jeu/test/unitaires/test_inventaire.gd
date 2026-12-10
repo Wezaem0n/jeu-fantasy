@@ -21,8 +21,8 @@ func _heros(partie: Partie) -> Personnage:
 func test_equipement_de_depart_et_combat() -> void:
 	var partie := _partie()
 	var p := _heros(partie)
-	assert_eq(Inventaire.porte(p, "armure")["objet"], "equipement-armures-lourdes")
-	assert_eq(Inventaire.porte(p, "bouclier")["objet"], "equipement-boucliers")
+	assert_eq(Inventaire.porte(p, "armure")["objet"], "cotte-de-mailles")
+	assert_eq(Inventaire.porte(p, "bouclier")["objet"], "bouclier")
 	assert_eq(Inventaire.porte(p, "main_principale")["objet"], "armes-epee-longue")
 	var c := Combattant.depuis_personnage(p, catalogue, partie.reglages)
 	assert_eq(c.ca(), 18, "cotte de mailles 16 + bouclier 2, comme le paquetage")
@@ -45,7 +45,7 @@ func test_le_coffre_le_sac_et_l_armure() -> void:
 	assert_eq(Inventaire.porte(p, "armure")["objet"], "chemise-de-mailles")
 	assert_eq(Inventaire.porte(p, "armure")["etat"], "bon")
 	assert_eq(p.sac.size(), 1, "la cotte de mailles est retournée au sac")
-	assert_eq(p.sac[0]["objet"], "equipement-armures-lourdes")
+	assert_eq(p.sac[0]["objet"], "cotte-de-mailles")
 	var dex := p.modificateur("dexterite")
 	assert_eq(Inventaire.ca(p, catalogue), 13 + mini(dex, 2) + 2, "intermédiaire : Dex 2 au plus, + bouclier")
 	assert_ne(partie.executer(OrdreEquiper.new(p.identifiant, "bouclier", "", "chemise-de-mailles", "bon")), "")
@@ -65,7 +65,7 @@ func test_arme_a_deux_mains() -> void:
 	assert_true(Inventaire.porte(p, "bouclier").is_empty(), "le bouclier part au sac")
 	var bouclier_uid := ""
 	for o in p.sac:
-		if o.get("objet") == "equipement-boucliers":
+		if o.get("objet") == "bouclier":
 			bouclier_uid = o["uid"]
 	assert_ne(bouclier_uid, "")
 	assert_ne(partie.executer(OrdreEquiper.new(p.identifiant, "bouclier", bouclier_uid)), "", "deux mains prises")

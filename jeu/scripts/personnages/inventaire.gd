@@ -160,6 +160,10 @@ static func raison_equiper(p: Personnage, objet: Dictionary, emplacement: String
 	var arme := fiche_portee(p, "main_principale", catalogue)
 	if emplacement in ["seconde_main", "bouclier"] and a_deux_mains(arme):
 		return "%s occupe les deux mains." % arme.nom
+	# Bouclier et seconde main se partagent la même main (D&D).
+	var autre := "bouclier" if emplacement == "seconde_main" else "seconde_main" if emplacement == "bouclier" else ""
+	if not autre.is_empty() and not porte(p, autre).is_empty():
+		return "La seconde main tient déjà %s." % fiche_portee(p, autre, catalogue).nom.to_lower()
 	return ""
 
 

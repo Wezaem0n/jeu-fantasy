@@ -190,6 +190,31 @@ func appliquer(partie: Partie) -> void:
 		"morts": bilan["morts"], "jour": partie.horloge.jour, "groupe": groupe})
 	if cout > 0:
 		partie.horloge.terminer_actions(cout)
+	# Après l'action : le butin reste « frais » (partage sans action) jusqu'à la suivante.
+	var butin := OrdreCombattre.butin(combat, partie.catalogue)
+	if not butin.is_empty() and str(bilan["issue"]) in ["victoire", "monstres_fuient"]:
+		partie.deposer_butin(partie.position, butin, 0, true)
+		partie.bus.annoncer(&"butin", {"case": [partie.position.x, partie.position.y], "objets": butin.duplicate(true)})
+
+
+## Le butin des monstres tués ou rendus (R11 de [03], Provisoire) : chaque attaque qui
+## porte le nom d'une arme de l'app laisse cette arme, usée. Pas d'or en J1 : les
+## monstres n'ont pas de trésor dans leurs fiches (point ouvert à [03]).
+static func butin(combat: Combat, catalogue: Catalogue) -> Array:
+	var par_nom := {}
+	for arme in catalogue.categorie(&"armes"):
+		par_nom[arme.nom.to_lower()] = String(arme.identifiant)
+	var objets: Array = []
+	for c in combat.combattants:
+		if c.camp != Combattant.MONSTRES or not (c.mort or c.rendu):
+			continue
+		var vues := {}
+		for attaque: Dictionary in c.attaques:
+			var id: String = par_nom.get(str(attaque.get("nom", "")).to_lower(), "")
+			if not id.is_empty() and not vues.has(id):
+				vues[id] = true
+				Inventaire.changer(objets, id, "use", 1)
+	return objets
 
 
 func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:

@@ -11,8 +11,7 @@ extends RefCounted
 ##   au bout du rang, les PV valent exactement ceux du niveau D&D (Proposé).
 ##   Le tirage vient de la seed (domaine « progression », personnage, rang) : il ne
 ##   dépend ni du moment ni de l'ordre des montées.
-## Pas encore : capacités et mana du rang (au prochain repos long), points d'étape,
-## dons de palier, rattrapage ×3, XP dégressive.
+## Dons de palier : DonsPalier. Pas encore : points d'étape, rattrapage ×3, XP dégressive.
 
 const CHEMIN_TABLE := "res://donnees/reglages/table_xp.json"
 const NIVEAU_MAX := 100
@@ -72,6 +71,9 @@ static func pv_max_au_niveau(p: Personnage, pv_niveau_1: int, niveau: int, seed_
 		var gain := pv_du_rang(p, r, seed_partie, catalogue)
 		var niveaux_faits := 5 if r < dernier_rang else niveau - 5 * (r - 1)
 		total += gain * niveaux_faits / 5
+	# Don de palier Endurci : +1 PV max par rang atteint (fil [03], Provisoire).
+	if p.a_le_don("endurci"):
+		total += dernier_rang
 	return total
 
 

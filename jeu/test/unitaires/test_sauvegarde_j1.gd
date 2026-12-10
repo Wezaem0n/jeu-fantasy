@@ -98,7 +98,7 @@ func test_une_partie_de_j1_survit_a_la_sauvegarde() -> void:
 	assert_eq(lue.ville.vers_dict(), partie.ville.vers_dict())
 	assert_eq(lue.marchand.vers_dict(), partie.marchand.vers_dict())
 	assert_eq(lue.population().vers_dict(), partie.population().vers_dict())
-	assert_eq(lue.sac, partie.sac)
+	assert_eq(lue.coffre, partie.coffre)
 	var rejouee := Partie.rejouer(partie.lancement, partie.journal_ordres, catalogue)
 	assert_eq(rejouee.empreinte(), partie.empreinte(), "même seed, mêmes ordres, même partie")
 	var aubes := Sauvegarde.aubes_disponibles(CHEMIN)

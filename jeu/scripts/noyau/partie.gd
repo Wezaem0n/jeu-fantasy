@@ -63,8 +63,16 @@ var tresor_pc: int = 0
 var candidats_auberge: Array[Dictionary] = []
 ## Le marchand de la ville de départ (Marchand), ou null pour une partie d'essai.
 var marchand: Marchand
-## Le sac du groupe : [{objet, etat, nombre}] (Provisoire, en attendant l'inventaire de [03], R11).
-var sac: Array[Dictionary] = []
+## Le coffre de la ville (R11 de [03]) : piles {objet, etat, nombre} et objets uniques,
+## sans limite en J1 (l'entrepôt de [05] la fixera). Les achats y arrivent, les ventes en partent.
+var coffre: Array[Dictionary] = []
+## Le butin laissé au sol : [{case [q, r], jour_depose, objets, or_pc, frais}]. Repris en
+## entier par une action sur la case (OrdreRamasser) ; effacé à l'aube du jour_depose + 30.
+## « frais » : celui du combat qui vient de finir, qu'on partage sans action jusqu'à la
+## fin de la prochaine action (OrdreDeplacerObjet).
+var butin_au_sol: Array[Dictionary] = []
+## Numéro du prochain objet unique (uid « o1 », « o2 »…).
+var _objet_suivant: int = 1
 ## Les quêtes offertes au joueur (QueteJ1 : dictionnaires sauvegardés tels quels).
 var quetes: Array[Dictionary] = []
 ## La renommée auprès de chaque faction (fil [04]).
@@ -250,23 +258,75 @@ func peut_commercer() -> String:
 	return ""
 
 
-## Combien le sac contient de cet objet dans cet état.
-func dans_le_sac(objet: String, etat: String) -> int:
-	for ligne in sac:
-		if ligne["objet"] == objet and ligne["etat"] == etat:
-			return int(ligne["nombre"])
-	return 0
+## Combien le coffre de la ville contient de cet objet dans cet état.
+func dans_le_coffre(objet: String, etat: String) -> int:
+	return Inventaire.combien(coffre, objet, etat)
 
 
-func changer_le_sac(objet: String, etat: String, nombre: int) -> void:
-	for ligne in sac:
-		if ligne["objet"] == objet and ligne["etat"] == etat:
-			ligne["nombre"] = int(ligne["nombre"]) + nombre
-			if ligne["nombre"] <= 0:
-				sac.erase(ligne)
-			return
-	if nombre > 0:
-		sac.append({"objet": objet, "etat": etat, "nombre": nombre})
+func changer_le_coffre(objet: String, etat: String, nombre: int) -> void:
+	Inventaire.changer(coffre, objet, etat, nombre)
+
+
+# --- Inventaire (R11 de [03]) ----------------------------------------------------
+
+func nouvel_uid() -> String:
+	_objet_suivant += 1
+	return "o%d" % (_objet_suivant - 1)
+
+
+## Vrai si le groupe est dans la ville de départ (coffre, marchand).
+func en_ville() -> bool:
+	return ville != null and villes.has(VILLE_DE_DEPART) and position == ville.case_ville
+
+
+## L'équipement de départ du paquetage de classe (« equipement_de_depart », Provisoire),
+## porté par un nouveau venu qui n'a encore rien.
+func equiper_au_depart(p: Personnage) -> void:
+	if not p.equipe.is_empty() or not p.sac.is_empty():
+		return
+	var depart: Dictionary = reglages.valeur("paquetage_j1.%s.equipement_de_depart" % p.classe, {})
+	for emplacement in Inventaire.EMPLACEMENTS:
+		var id := str(depart.get(emplacement, ""))
+		if not id.is_empty() and catalogue.a(StringName(id)):
+			p.equipe[emplacement] = Inventaire.nouvel_unique(nouvel_uid(), id)
+	for pile: Dictionary in depart.get("sac", []):
+		Inventaire.changer(p.sac, str(pile["objet"]), "neuf", int(pile.get("nombre", 1)))
+
+
+## Vrai si un membre vivant du groupe porte plus que sa capacité : le groupe marche moins vite.
+func groupe_surcharge() -> bool:
+	return groupe.any(func(p: Personnage) -> bool: return p.pv > 0 and Inventaire.surcharge(p, catalogue, reglages))
+
+
+## Le butin au sol de cette case, ou {}.
+func butin_sur(case: Vector2i) -> Dictionary:
+	for b in butin_au_sol:
+		if Vector2i(int(b["case"][0]), int(b["case"][1])) == case:
+			return b
+	return {}
+
+
+## Laisse des objets et de l'or sur une case ; ils rejoignent le butin déjà là (le délai
+## de 30 jours repart du jour présent).
+func deposer_butin(case: Vector2i, objets: Array, or_pc: int, frais: bool = false) -> void:
+	var b := butin_sur(case)
+	if b.is_empty():
+		b = {"case": [case.x, case.y], "jour_depose": horloge.jour, "objets": [], "or_pc": 0, "frais": frais}
+		butin_au_sol.append(b)
+	b["jour_depose"] = horloge.jour
+	b["or_pc"] = int(b["or_pc"]) + or_pc
+	b["frais"] = bool(b["frais"]) or frais
+	Inventaire.verser(objets, b["objets"])
+	if (b["objets"] as Array).is_empty() and int(b["or_pc"]) == 0:
+		butin_au_sol.erase(b)
+
+
+func _effacer_le_vieux_butin(jour: int) -> void:
+	var duree := int(reglages.valeur("inventaire.butin_au_sol_jours", 30))
+	for b in butin_au_sol.duplicate():
+		if jour >= int(b["jour_depose"]) + duree:
+			butin_au_sol.erase(b)
+			bus.annoncer(&"butin_perdu", {"case": b["case"], "jour": jour})
 
 
 func mode_sauvegarde() -> StringName:
@@ -287,6 +347,7 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 	partie.villes.append(VILLE_DE_DEPART)
 	var heros := CreationHeros.creer(depart.heros, depart.seed_partie, catalogue_du_jeu)
 	heros.identifiant = partie._nouvel_identifiant()
+	partie.equiper_au_depart(heros)
 	partie.groupe.append(heros)
 	partie.tresor_pc = int(partie.reglages.valeur("ville.tresor_depart_po", 0)) * 100
 	partie.ville = Ville.de_depart(partie.reglages, partie.monde())
@@ -330,6 +391,7 @@ func ajouter_compagnon(compagnon: Personnage) -> String:
 		return "Le groupe a déjà %d compagnons." % MAX_COMPAGNONS
 	compagnon.role = &"compagnon"
 	compagnon.identifiant = _nouvel_identifiant()
+	equiper_au_depart(compagnon)
 	groupe.append(compagnon)
 	bus.annoncer(&"compagnon_arrive", {"identifiant": compagnon.identifiant})
 	return ""
@@ -469,6 +531,7 @@ func accueillir_heritier(heritier: Personnage) -> void:
 	heritier.role = &"heros_principal"
 	heritier.identifiant = _nouvel_identifiant()
 	Progression.appliquer(heritier, hasard.seed_partie, catalogue)
+	equiper_au_depart(heritier)
 	groupe.push_front(heritier)
 	heritier_attendu = {}
 	bus.annoncer(&"heritier_cree", {"identifiant": heritier.identifiant})
@@ -526,7 +589,9 @@ func vers_dict() -> Dictionary:
 		"position": [position.x, position.y],
 		"rencontre_en_attente": rencontre_en_attente,
 		"marchand": marchand.vers_dict() if marchand else {},
-		"sac": sac.duplicate(true),
+		"coffre": coffre.duplicate(true),
+		"butin_au_sol": butin_au_sol.duplicate(true),
+		"objet_suivant": _objet_suivant,
 		"quetes": quetes.duplicate(true),
 		"renommee": renommee.duplicate(),
 	}
@@ -586,8 +651,14 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	var marchand_lu: Dictionary = donnees.get("marchand", {})
 	if not marchand_lu.is_empty():
 		partie.marchand = Marchand.depuis_dict(marchand_lu)
-	for ligne: Dictionary in donnees.get("sac", []):
-		partie.sac.append({"objet": str(ligne["objet"]), "etat": str(ligne["etat"]), "nombre": int(ligne["nombre"])})
+	# « sac » : le nom du coffre avant l'inventaire R11.
+	for ligne: Dictionary in donnees.get("coffre", donnees.get("sac", [])):
+		partie.coffre.append(Inventaire.objet_relu(ligne))
+	for b: Dictionary in donnees.get("butin_au_sol", []):
+		partie.butin_au_sol.append({"case": [int(b["case"][0]), int(b["case"][1])], "jour_depose": int(b["jour_depose"]),
+			"objets": (b.get("objets", []) as Array).map(func(o: Dictionary) -> Dictionary: return Inventaire.objet_relu(o)),
+			"or_pc": int(b.get("or_pc", 0)), "frais": bool(b.get("frais", false))})
+	partie._objet_suivant = int(donnees.get("objet_suivant", 1))
 	for q: Dictionary in donnees.get("quetes", []):
 		partie.quetes.append(QueteJ1.depuis_dict(q))
 	var renommee_lue: Dictionary = donnees.get("renommee", {})
@@ -634,6 +705,8 @@ func _relier_horloge() -> void:
 ## Un héros stabilisé reprend 1 PV à la fin de l'action qui suit son combat.
 func _sur_action_terminee(_jour: int, _action: int) -> void:
 	_faire_avancer_les_reprises(1)
+	for b in butin_au_sol:
+		b["frais"] = false
 
 
 func _faire_avancer_les_reprises(actions: int) -> void:
@@ -731,6 +804,7 @@ func _test_de_rencontre_de_nuit(jour: int) -> void:
 
 func _sur_aube(jour: int) -> void:
 	_quetes_a_l_aube(jour)
+	_effacer_le_vieux_butin(jour)
 	# La ville n'avance qu'à l'aube ([01]) ; elle a disparu si elle est perdue.
 	if ville and villes.has(VILLE_DE_DEPART):
 		tresor_pc = ville.aube(tresor_pc, reglages, monde(), catalogue)

@@ -12,6 +12,7 @@
   "paquetage_j1": {
     "_regle": "Provisoire : équipement de départ de J1 en attendant l'inventaire de [03] (R11) et les armures de l'app. Chiffres de D&D : cotte de mailles 16 + bouclier 2 ; sans armure 10 + Dex.",
     "classes-guerrier": {
+   "equipement_de_depart": {"armure": "equipement-armures-lourdes", "bouclier": "equipement-boucliers", "main_principale": "armes-epee-longue"},
       "arme": "armes-epee-longue",
       "ca_fixe": 18,
       "ca_plus_dex": false,
@@ -23,6 +24,7 @@
       "attaques_par_action": {"_regle": "Attaque supplémentaire (D&D 2024, classes_v1_par_niveau de [03]) : nombre d'attaques de l'action Attaquer selon le niveau D&D.", "1": 1, "5": 2, "11": 3, "20": 4}
     },
     "classes-magicien": {
+   "equipement_de_depart": {"main_principale": "armes-baton"},
       "arme": "armes-baton",
       "ca_fixe": 10,
       "ca_plus_dex": true,
@@ -186,7 +188,13 @@
     "_regle": "Sorts à mana (Provisoire, fil [06]) : nombre de rayons des sorts à jet d'attaque qui en tirent plusieurs (D&D) ; chaque rayon est une attaque de sort.",
     "rayons": {"sorts-rayon-ardent": 3}
   },
-  "marche": {
+  "inventaire": {
+  "_regle": "R11 (Provisoire, fil [03]) : capacité de port = Force × 7,5 kg ; au-delà, surchargé : le groupe marche 1 case par action au lieu de 2 (proposition à [01]). Butin laissé au sol effacé à l'aube du 30e jour. Équipement de départ : paquetage_j1.<classe>.equipement_de_depart (cotte de mailles + bouclier + épée longue, CA 18 ; bâton).",
+  "kg_par_force": 7.5,
+  "butin_au_sol_jours": 30,
+  "cases_par_action_surcharge": 1
+ },
+ "marche": {
     "_regle": "Marche sur la carte (Validé : 2 points par action, 8 cases par jour). Les points non dépensés restent jusqu'au crépuscule ([01]). Types de case infranchissables à pied ([01]).",
     "types_infranchissables": ["Pic infranchissable"]
   },

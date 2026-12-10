@@ -35,6 +35,8 @@ func appliquer_correctifs(dossier: String) -> void:
 		var contenu: Variant = JSON.parse_string(FileAccess.get_file_as_string(dossier.path_join(nom)))
 		if not contenu is Dictionary:
 			continue
+		for variante: Dictionary in (contenu as Dictionary).get("variantes", []):
+			_ajouter_variante(variante)
 		for correctif: Dictionary in (contenu as Dictionary).get("correctifs", []):
 			var id := StringName(str(correctif.get("from", "")))
 			if not _fiches.has(id):
@@ -49,6 +51,28 @@ func appliquer_correctifs(dossier: String) -> void:
 				if champ == "etat_inflige" and not str(valeur).is_empty() and not _fiches.has(StringName(str(valeur))):
 					continue
 				fiche.fiche[champ] = valeur
+
+
+## Une variante d'une fiche de l'app (Provisoire, fil [06]) : les objets du marchand qui
+## n'ont pas de fiche propre (chemise de mailles, armure de cuir…) copient la fiche de leur
+## famille et en changent quelques champs (CA, poids, prix).
+func _ajouter_variante(variante: Dictionary) -> void:
+	var base := fiche(StringName(str(variante.get("from", ""))))
+	var id := StringName(str(variante.get("id", "")))
+	if base == null or id == &"" or _fiches.has(id):
+		return
+	var copie := FicheData.new()
+	copie.identifiant = id
+	copie.categorie = base.categorie
+	copie.nom = str(variante.get("nom", base.nom))
+	copie.sous_categorie = base.sous_categorie
+	copie.licence = base.licence
+	copie.tri = base.tri
+	copie.catalogue = base.catalogue.duplicate(true)
+	copie.fiche = base.fiche.duplicate(true)
+	copie.fiche.merge(variante.get("data", {}), true)
+	copie.fiche["nom"] = copie.nom
+	ajouter(copie)
 
 
 func ajouter(fiche: FicheData) -> void:

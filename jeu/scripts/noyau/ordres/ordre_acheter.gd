@@ -4,7 +4,7 @@ extends Ordre
 ## (Proposé) ; le héros principal doit être en ville. Payé sur le trésor (Provisoire :
 ## en J1 la bourse du groupe et le trésor de la ville ne font qu'un). Un matériau (bois,
 ## pierre, fer) entre dans les réserves de la ville, dans la limite de leur place ;
-## le reste va dans le sac.
+## le reste va dans le coffre de la ville (R11).
 
 var objet: String = ""
 var etat: String = "neuf"
@@ -59,5 +59,5 @@ func appliquer(partie: Partie) -> void:
 	if Marchand.est_ressource_de_ville(objet, partie.reglages):
 		partie.ville.stocks[objet] = int(partie.ville.stocks.get(objet, 0)) + nombre
 	else:
-		partie.changer_le_sac(objet, etat, nombre)
+		partie.changer_le_coffre(objet, etat, nombre)
 	partie.bus.annoncer(&"achat", {"objet": objet, "etat": etat, "nombre": nombre, "prix_pc": prix})

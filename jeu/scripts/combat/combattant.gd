@@ -80,6 +80,11 @@ var vision_nuit: int = 0
 var torche: bool = false
 ## Caché (action Se cacher) : le total de son jet de Discrétion, 0 s'il ne l'est pas.
 var cache: int = 0
+## Sans armure (CA 10 + Dex) : Armure de mage s'applique. armure_de_mage : elle est active.
+var sans_armure: bool = false
+var armure_de_mage: bool = false
+## Le sort dont le lanceur garde la concentration (Sommeil…), ou &"".
+var concentration: StringName = &""
 
 
 ## Encore dans le combat : ni mort, ni sorti, ni rendu (peut être à terre à 0 PV).
@@ -124,6 +129,16 @@ func a_modificateur(chiffre: String, valeur: Variant = null) -> bool:
 		if modif.get("chiffre") == chiffre and (valeur == null or modif.get("valeur") == valeur):
 			return true
 	return false
+
+
+## Armure de mage (D&D) : CA de base 13 + Dex, sans armure. Renvoie vrai si elle change la CA.
+func revetir_armure_de_mage() -> bool:
+	if not sans_armure or armure_de_mage:
+		return false
+	armure_de_mage = true
+	modificateurs.append({"nom": "Armure de mage", "chiffre": "ca", "valeur": 3, "fin": "", "proprietaire": id,
+		"origine": "sorts-armure-de-mage"})
+	return true
 
 
 func ca() -> int:
@@ -228,6 +243,9 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 				c.sauvegardes_maitrisees.append(carac.strip_edges())
 	var paquetage: Dictionary = reglages.valeur("paquetage_j1.%s" % p.classe, {})
 	c.ca_base = int(paquetage.get("ca_fixe", 10)) + (c.modificateur_de("dexterite") if bool(paquetage.get("ca_plus_dex", true)) else 0)
+	c.sans_armure = int(paquetage.get("ca_fixe", 10)) == 10 and bool(paquetage.get("ca_plus_dex", true))
+	if p.armure_de_mage:
+		c.revetir_armure_de_mage()
 	var arme := catalogue.fiche(StringName(str(paquetage.get("arme", ""))))
 	if arme:
 		var carac_arme := str(arme.valeur("stat_attaque", "force"))

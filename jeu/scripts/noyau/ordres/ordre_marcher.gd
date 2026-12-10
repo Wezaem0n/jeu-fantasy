@@ -5,9 +5,11 @@ extends Ordre
 ## chaque case coûte le « cout_deplacement » de son type dans la fiche Biome
 ## (terrain difficile = 2, D&D).
 ##
-## Le chemin donné peut être plus long : le groupe avance tant que ses 2 points le
-## permettent. Une case plus chère que 2 (Pic : 5) prend une action entière si c'est le
-## premier pas (Provisoire, fil [06]). Allures prudente et rapide : plus tard.
+## Le chemin donné peut être plus long : le groupe avance tant que ses points le
+## permettent (les 2 de l'action, plus ceux qui restent d'une action précédente du jour :
+## ils restent jusqu'au crépuscule, [01]). Une case plus chère que le budget prend une
+## action entière si c'est le premier pas (Provisoire, fil [06]). Les types de case
+## infranchissables à pied (Pic infranchissable) sont refusés. Allures : plus tard.
 ##
 ## Entrer sur une case où vit un groupe de monstres arrête la marche : c'est la
 ## rencontre, qui se joue dans la même action (OrdreCombattre sur ce groupe ne coûte
@@ -49,6 +51,9 @@ func verifier(partie: Partie) -> String:
 			return "Le chemin doit aller de case voisine en case voisine."
 		if not partie.monde().contient(c):
 			return "Cette case est hors de la carte."
+		var type_case := str(partie.monde().cases[c].get("type", ""))
+		if (partie.reglages.valeur("marche.types_infranchissables", []) as Array).has(type_case):
+			return "%s ne se traverse pas à pied." % type_case
 		precedente = c
 	if partie.groupe.all(func(p: Personnage) -> bool: return p.pv <= 0):
 		return "Aucun héros en état de marcher."
@@ -57,23 +62,35 @@ func verifier(partie: Partie) -> String:
 
 ## Les cases réellement parcourues pendant l'action.
 func pas_faits(partie: Partie) -> Array[Vector2i]:
+	return _marche(partie)["faits"]
+
+
+## {faits, reste} : les cases parcourues et les points qui restent après la marche.
+func _marche(partie: Partie) -> Dictionary:
 	var faits: Array[Vector2i] = []
+	var budget := partie.points_de_marche + POINTS_PAR_ACTION
 	var depense := 0
 	for c in chemin:
 		var cout := partie.monde().cout(c)
-		if not faits.is_empty() and depense + cout > POINTS_PAR_ACTION:
+		if depense + cout > budget:
+			if faits.is_empty():
+				# Case trop chère : elle prend l'action entière, sans reste.
+				faits.append(c)
+				depense = budget
 			break
 		faits.append(c)
 		depense += cout
-		if depense >= POINTS_PAR_ACTION or not partie.population().groupes_sur(c).is_empty():
+		if depense >= budget or not partie.population().groupes_sur(c).is_empty():
 			break
-	return faits
+	return {"faits": faits, "reste": maxi(0, budget - depense)}
 
 
 func appliquer(partie: Partie) -> void:
 	var depart := partie.position
 	partie.rencontre_en_attente = -1
-	for c in pas_faits(partie):
+	var marche := _marche(partie)
+	partie.points_de_marche = int(marche["reste"])
+	for c: Vector2i in marche["faits"]:
 		partie.position = c
 		var groupes := partie.population().groupes_sur(c)
 		if not groupes.is_empty():

@@ -73,6 +73,10 @@ var renommee: Dictionary = {}
 ## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
 ## du biome et les salles de donjon ([02] 2.9) prendront la place.
 var fabrique_de_plan: Callable = Partie.plan_par_defaut
+## Points de marche non dépensés aujourd'hui : ils restent jusqu'au crépuscule ([01]).
+var points_de_marche: int = 0
+## Le camp de la nuit : &"cache" ou &"feu" (OrdreChoisirCamp).
+var camp: StringName = &"cache"
 ## Vrai pendant le combat du test de rencontre de nuit (lumière faible), pas sauvegardé.
 var combat_de_nuit: bool = false
 ## Le groupe de monstres du combat qu'on prépare (salle de donjon), pas sauvegardé.
@@ -150,7 +154,7 @@ func eclairage_du_combat(id_groupe: int) -> Dictionary:
 	elif combat_de_nuit:
 		moment = "nuit"
 	var regle: Dictionary = reglages.valeur("lumiere.%s" % moment, {})
-	var eclairage := {"moment": moment, "feu": moment == "nuit" and bool(reglages.valeur("lumiere.feu_de_camp", true))}
+	var eclairage := {"moment": moment, "feu": moment == "nuit" and camp == &"feu"}
 	for zone in ["ouvert", "leger", "dense"]:
 		eclairage[zone] = int(niveaux.get(str(regle.get(zone, "vive")), Combat.VIVE))
 	if moment == "nuit" and bool(reglages.valeur("lumiere.nuit_sans_lune", false)):
@@ -513,6 +517,8 @@ func vers_dict() -> Dictionary:
 		"fin": fin.duplicate(),
 		"numero_suivant": _numero_suivant,
 		"rencontres_jouees": rencontres_jouees,
+		"points_de_marche": points_de_marche,
+		"camp": String(camp),
 		"tresor_pc": tresor_pc,
 		"candidats_auberge": candidats_auberge.duplicate(true),
 		"journal_ordres": journal_ordres.duplicate(true),
@@ -560,6 +566,8 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 		partie.fin = {"type": str(fin_lue.get("type", "")), "jour": int(fin_lue.get("jour", 0)), "cause": str(fin_lue.get("cause", ""))}
 	partie._numero_suivant = int(donnees.get("numero_suivant", 1))
 	partie.rencontres_jouees = int(donnees.get("rencontres_jouees", 0))
+	partie.points_de_marche = int(donnees.get("points_de_marche", 0))
+	partie.camp = StringName(str(donnees.get("camp", "cache")))
 	partie.tresor_pc = int(donnees.get("tresor_pc", 0))
 	for candidat: Dictionary in donnees.get("candidats_auberge", []):
 		# Repasser par Personnage remet les nombres du JSON en entiers.
@@ -642,6 +650,7 @@ func _sur_crepuscule(jour: int, non_jouees: int) -> void:
 	# Les actions non jouées passent aussi le temps (repos de [01]).
 	if non_jouees > 0:
 		_faire_avancer_les_reprises(non_jouees)
+	points_de_marche = 0
 	# Les sorts « jusqu'au crépuscule » (Armure de mage) cessent.
 	for p in groupe:
 		p.armure_de_mage = false
@@ -697,14 +706,18 @@ func _test_de_rencontre_de_nuit(jour: int) -> void:
 		var chance := roundi(agressivite(fiche_id) * float(reglages.valeur("nuit.part_de_la_chance", 0.5)))
 		if chance <= 0 or not flux.reussite(chance):
 			continue
-		# Camp caché : la Perception du monstre contre la Discrétion du camp, avantage au camp.
-		var sagesse := 10
-		if catalogue.a(fiche_id):
-			sagesse = int((catalogue.fiche(fiche_id).valeur("caracteristiques", {}) as Dictionary).get("sagesse", 10))
-		var repere := flux.reussite(RegleReussite.chance(Personnage.modificateur_de(sagesse), discretion, -1))
+		# Camp avec feu : repéré sans test à 2 cases ([01]). Camp caché : la Perception du
+		# monstre contre la Discrétion du camp, avantage au camp.
+		var repere := true
+		if camp != &"feu" or CarteMonde.distance(g["case"], position) > int(reglages.valeur("nuit.feu_vu_a", 2)):
+			var sagesse := 10
+			if catalogue.a(fiche_id):
+				sagesse = int((catalogue.fiche(fiche_id).valeur("caracteristiques", {}) as Dictionary).get("sagesse", 10))
+			repere = flux.reussite(RegleReussite.chance(Personnage.modificateur_de(sagesse), discretion, -1))
 		bus.annoncer(&"rencontre_de_nuit", {"jour": jour, "groupe": g["id"], "repere": repere})
 		if not repere:
-			return
+			# Ce groupe n'a pas trouvé le camp : les suivants tentent leur chance ([01]).
+			continue
 		g["case"] = position
 		rencontre_en_attente = int(g["id"])
 		var combat := OrdreCombattre.contre_groupe(int(g["id"]))

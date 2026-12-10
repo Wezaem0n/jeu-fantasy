@@ -65,7 +65,7 @@ func test_un_groupe_errant_proche_peut_venir_la_nuit() -> void:
 		assert_eq(partie.executer(OrdreFinirJournee.new()), "")
 		assert_eq(partie.horloge.jour, 2, "un combat de nuit ne coûte aucune action")
 		venus += nuits.size()
-		if not nuits.is_empty() and nuits[0]["repere"]:
+		if nuits.any(func(d: Dictionary) -> bool: return d["repere"]):
 			reperes += 1
 			combats += fins.size()
 			assert_eq(fins.size(), 1)
@@ -77,3 +77,29 @@ func test_un_groupe_errant_proche_peut_venir_la_nuit() -> void:
 	assert_lt(venus, 40, "pas toutes les nuits")
 	assert_eq(combats, reperes)
 	gut.p("Nuits avec un groupe qui vient : %d, camp repéré : %d" % [venus, reperes])
+
+
+func test_camp_avec_feu_repere_sans_test() -> void:
+	var venus := 0
+	var reperes := 0
+	for s in range(1, 41):
+		var partie := _partie(s)
+		var g := _errant_agressif(partie)
+		if g.is_empty():
+			continue
+		for v in CarteMonde.voisines(g["case"]):
+			if v != partie.ville.case_ville and partie.monde().contient(v):
+				partie.position = v
+				break
+		assert_eq(partie.executer(OrdreChoisirCamp.new(&"feu")), "")
+		var nuits: Array = []
+		partie.bus.ecouter(&"rencontre_de_nuit", func(d: Dictionary) -> void: nuits.append(d))
+		assert_eq(partie.executer(OrdreFinirJournee.new()), "")
+		venus += mini(1, nuits.size())
+		reperes += int(nuits.any(func(d: Dictionary) -> bool: return d["repere"]))
+	assert_gt(venus, 0)
+	assert_eq(reperes, venus, "avec un feu, le premier groupe qui sort trouve le camp")
+	var partie := _partie(3)
+	partie.executer(OrdreChoisirCamp.new(&"feu"))
+	assert_eq(Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue).camp, &"feu")
+	assert_string_contains(partie.executer(OrdreChoisirCamp.new(&"tente")), "inconnu")

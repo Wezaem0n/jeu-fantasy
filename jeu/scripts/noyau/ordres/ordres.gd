@@ -19,6 +19,7 @@ static func types() -> Dictionary:
 		&"acheter": OrdreAcheter,
 		&"vendre": OrdreVendre,
 		&"parler_quete": OrdreParlerQuete,
+		&"choisir_camp": OrdreChoisirCamp,
 	}
 
 

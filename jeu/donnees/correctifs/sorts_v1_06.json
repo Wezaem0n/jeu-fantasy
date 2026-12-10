@@ -1,0 +1,6 @@
+{
+ "_regle": "Provisoire (fil [06]) : ce que les recettes de [02] ne disent pas encore. Mot de guérison se lance en action bonus (D&D 2024).",
+ "correctifs": [
+  {"from": "sorts-mot-de-guerison", "data": {"type_action": "action_bonus"}}
+ ]
+}

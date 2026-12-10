@@ -126,7 +126,7 @@ func modificateur_de(carac: String) -> int:
 
 ## Bonus à une sauvegarde : modificateur, plus la maîtrise si la classe la maîtrise.
 func bonus_sauvegarde(carac: String) -> int:
-	return modificateur_de(carac) + (maitrise if sauvegardes_maitrisees.has(carac) else 0)
+	return modificateur_de(carac) + (maitrise if sauvegardes_maitrisees.has(carac) else 0) + total_modificateurs("sauvegarde")
 
 
 ## Somme des modificateurs actifs d'un chiffre (ca, attaque, degats, vitesse…).

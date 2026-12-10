@@ -451,7 +451,10 @@ func raison_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 		return "Sort inconnu."
 	if str(fiche.valeur("type_action", "")) == "reaction":
 		return "%s se lance en réaction, quand on est touché." % fiche.nom
-	if c.actions <= 0:
+	if _action_du_sort(fiche) == "action_bonus":
+		if c.actions_bonus <= 0:
+			return "Plus d'action bonus ce tour."
+	elif c.actions <= 0:
 		return "Plus d'action ce tour."
 	var niveau := int(fiche.valeur("niveau", 1))
 	if niveau > c.sort_max:
@@ -494,7 +497,10 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 		return raison
 	var fiche := sort_de(c, id_sort)
 	var cout := Mana.cout(int(fiche.valeur("niveau", 1)), reglages)
-	c.actions -= 1
+	if _action_du_sort(fiche) == "action_bonus":
+		c.actions_bonus -= 1
+	else:
+		c.actions -= 1
 	c.mana -= cout
 	_noter("%s lance %s (%d mana, reste %d)." % [c.nom, fiche.nom, cout, c.mana])
 	c.cache = 0
@@ -519,8 +525,11 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 	match str(fiche.valeur("resolution", "")):
 		"automatique" when _sort_de_protection(fiche):
 			var protege := occupant(case_visee)
-			if protege and fiche.identifiant == &"sorts-armure-de-mage" and protege.revetir_armure_de_mage():
-				_noter("%s : CA %d jusqu'au crépuscule." % [protege.nom, protege.ca()])
+			if protege and fiche.identifiant == &"sorts-armure-de-mage":
+				if protege.revetir_armure_de_mage():
+					_noter("%s : CA %d jusqu'au crépuscule." % [protege.nom, protege.ca()])
+			elif not _lancer_soin_ou_renfort(c, fiche, case_visee):
+				_noter("%s : effet pas encore joué (Provisoire)." % fiche.nom)
 		"automatique" when not dards.is_empty() and touches.size() == 1:
 			_lancer_les_dards(c, fiche, touches[0], dards)
 		"automatique":
@@ -611,6 +620,9 @@ func finir_concentration(c: Combattant) -> void:
 	var origine := String(c.concentration)
 	c.concentration = &""
 	for autre in combattants:
+		autre.modificateurs = autre.modificateurs.filter(func(m: Dictionary) -> bool:
+			return not (m.get("fin") == "concentration" and m.get("proprietaire") == c.id and m.get("origine") == origine))
+	for autre in combattants:
 		for id_etat: StringName in autre.etats.keys():
 			var info: Dictionary = autre.etats[id_etat]
 			if str(info.get("source", "")) == c.id and str(info.get("origine", "")) == origine \
@@ -676,10 +688,66 @@ func _lancer_bouclier(c: Combattant) -> void:
 	_noter("%s lance Bouclier en réaction (%d mana, reste %d)." % [c.nom, cout, c.mana])
 
 
-## Un sort sans dégâts qui protège (Armure de mage) : se lance sur soi ou un allié.
+## Un sort qui se lance sur soi ou un allié : protection sans dégâts (Armure de mage,
+## Bouclier de la foi), soin (Soins, Mot de guérison), renfort de groupe (Bénédiction).
 static func _sort_de_protection(fiche: FicheData) -> bool:
+	if _sort_de_soin(fiche):
+		return true
 	return int((fiche.valeur("des", {}) as Dictionary).get("nombre", 0)) <= 0 and str(fiche.valeur("resolution", "")) == "automatique" \
-		and str(fiche.valeur("cible", "")) == "une_creature"
+		and str(fiche.valeur("cible", "")) in ["une_creature", "plusieurs"]
+
+
+static func _sort_de_soin(fiche: FicheData) -> bool:
+	return str(fiche.valeur("degats_type", "")) == "soin"
+
+
+## Le type d'action d'un sort (recettes de [02] : « action_bonus » pour Mot de guérison,
+## Bouclier de la foi, Marque du chasseur).
+static func _action_du_sort(fiche: FicheData) -> String:
+	return str(fiche.valeur("type_action", "action"))
+
+
+## Un modificateur de sort à dés (« +1d4 » de Bénédiction) compte pour sa moyenne arrondie
+## (Provisoire, fil [06] : le moteur additionne des nombres).
+static func _valeur_de_modificateur(valeur: Variant) -> Variant:
+	if valeur is String and (valeur as String).contains("d"):
+		var texte := (valeur as String).trim_prefix("+")
+		var nombre := maxi(1, texte.get_slice("d", 0).to_int())
+		return roundi(nombre * (texte.get_slice("d", 1).to_int() + 1) / 2.0)
+	return valeur
+
+
+## Soins et renforts : soin = dés + caractéristique d'incantation (D&D) ; renfort = les
+## briques « modificateur » du sort sur la cible (et jusqu'à « cibles_max » alliés à portée
+## de la case visée, le lanceur compris), retirées quand la concentration cesse.
+func _lancer_soin_ou_renfort(c: Combattant, fiche: FicheData, case_visee: Vector2i) -> bool:
+	var cible := occupant(case_visee)
+	if cible == null:
+		return false
+	if _sort_de_soin(fiche):
+		var des: Dictionary = fiche.valeur("des", {})
+		soigner(cible, flux.des(int(des.get("nombre", 0)), int(des.get("faces", 1)), int(des.get("bonus", 0))) + c.modificateur_de(c.carac_incantation))
+		return true
+	var briques := (fiche.valeur("effets", []) as Array).filter(func(b: Dictionary) -> bool: return b.get("brique") == "modificateur")
+	if briques.is_empty():
+		return false
+	var cibles: Array[Combattant] = [cible]
+	var maximum := int(fiche.valeur("cibles_max", 1))
+	if maximum > 1:
+		var autres := allies_de(c).filter(func(x: Combattant) -> bool: return x != cible and x.est_present() \
+			and grille.distance(c.case, x.case) <= int(fiche.valeur("portee", 6)))
+		autres.sort_custom(func(a: Combattant, b: Combattant) -> bool: return grille.distance(a.case, case_visee) < grille.distance(b.case, case_visee))
+		for x in autres:
+			if cibles.size() < maximum:
+				cibles.append(x)
+	for x in cibles:
+		for b: Dictionary in briques:
+			x.modificateurs.append({"nom": b.get("nom", fiche.nom), "chiffre": b.get("chiffre", ""),
+				"valeur": _valeur_de_modificateur(b.get("valeur")), "condition": b.get("condition", []),
+				"fin": "concentration" if bool(fiche.valeur("concentration", false)) else "permanent",
+				"proprietaire": c.id, "origine": String(fiche.identifiant)})
+		_noter("%s : %s." % [x.nom, fiche.nom])
+	return true
 
 
 ## Sort à jet d'attaque (Rayon ardent, Flèche acide) : maîtrise + caractéristique
@@ -1824,7 +1892,31 @@ func _ia_reveiller(c: Combattant) -> bool:
 ## moins 2 ennemis et aucun allié, sinon Projectile magique pour achever un ennemi debout
 ## que les dégâts moyens suffisent à tuer. Sans déplacement préalable.
 func _ia_sort(c: Combattant, cibles: Array) -> bool:
-	if c.sorts.is_empty() or c.actions <= 0:
+	if c.sorts.is_empty():
+		return false
+	# Soins d'abord (Provisoire, fil [06]) : l'allié à terre ou sous la moitié de ses PV le
+	# plus bas, avec le sort qu'on peut lancer (l'action bonus d'abord, Mot de guérison).
+	var blesses := ([c] + allies_de(c)).filter(func(x: Combattant) -> bool: return x.est_present() and x.pv * 2 <= x.pv_max)
+	blesses.sort_custom(func(a: Combattant, b: Combattant) -> bool: return float(a.pv) / a.pv_max < float(b.pv) / b.pv_max)
+	var soins := c.sorts.filter(func(f: FicheData) -> bool: return _sort_de_soin(f))
+	soins.sort_custom(func(a: FicheData, b: FicheData) -> bool: return _action_du_sort(a) == "action_bonus" and _action_du_sort(b) != "action_bonus")
+	for blesse in blesses:
+		for fiche: FicheData in soins:
+			if raison_sort(c, fiche.identifiant, blesse.case).is_empty():
+				var bonus := _action_du_sort(fiche) == "action_bonus"
+				lancer_sort(c, fiche.identifiant, blesse.case)
+				return not bonus and c.actions <= 0
+	# Renfort de concentration (Bénédiction, Bouclier de la foi) sur soi, une fois.
+	if c.concentration == &"":
+		for fiche in c.sorts:
+			if _sort_de_protection(fiche) and not _sort_de_soin(fiche) and fiche.identifiant != &"sorts-armure-de-mage" \
+					and bool(fiche.valeur("concentration", false)) and raison_sort(c, fiche.identifiant, c.case).is_empty():
+				var bonus := _action_du_sort(fiche) == "action_bonus"
+				lancer_sort(c, fiche.identifiant, c.case)
+				if not bonus:
+					return true
+				break
+	if c.actions <= 0:
 		return false
 	# Armure de mage d'abord, tant qu'aucun ennemi n'est à 6 cases.
 	if not c.armure_de_mage and c.sans_armure and raison_sort(c, &"sorts-armure-de-mage", c.case).is_empty() \

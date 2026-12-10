@@ -1,0 +1,3392 @@
+{
+ "fil": "[02] Combat",
+ "statut": "Provisoire (D&D 2024 sauf mention)",
+ "schema": "voir recettes_j1.json (schema_effets) ; briques ajoutees : choix, action_accordee, attaque_arme, degats_copie, lacher_objet, chute_si_en_l_air",
+ "regle_ids": "id de brique = <from>#<rang> ; jamais renumerote : ajout en fin de liste, brique retiree marquee retiree=true.",
+ "fiches": [
+  {
+   "type": "sort",
+   "from": "sorts-assistance",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "note": "Surtout hors combat.",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Assistance",
+      "chiffre": "test_caracteristique",
+      "valeur": "+1d4",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "filtre": [
+       "une_competence_choisie"
+      ],
+      "id": "sorts-assistance#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-coup-au-but",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "attaque_arme",
+      "quand": "toujours",
+      "carac": "magie",
+      "type_option": "radiant",
+      "id": "sorts-coup-au-but#1"
+     },
+     {
+      "brique": "degats",
+      "quand": "si_touche",
+      "des": {
+       "nombre": 0,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "radiant",
+      "montee_tour_de_magie": {
+       "5": {
+        "nombre": 1,
+        "faces": 6,
+        "bonus": 0
+       },
+       "11": {
+        "nombre": 2,
+        "faces": 6,
+        "bonus": 0
+       },
+       "17": {
+        "nombre": 3,
+        "faces": 6,
+        "bonus": 0
+       }
+      },
+      "id": "sorts-coup-au-but#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-gourdin-magique",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Gourdin magique",
+      "chiffre": "arme_baton_gourdin",
+      "valeur": {
+       "des": {
+        "nombre": 1,
+        "faces": 8,
+        "bonus": 0
+       },
+       "carac": "magie",
+       "type_option": "force"
+      },
+      "duree": {
+       "type": "rounds",
+       "valeur": 10
+      },
+      "montee_tour_de_magie": {
+       "5": {
+        "nombre": 1,
+        "faces": 10,
+        "bonus": 0
+       },
+       "11": {
+        "nombre": 1,
+        "faces": 12,
+        "bonus": 0
+       },
+       "17": {
+        "nombre": 2,
+        "faces": 6,
+        "bonus": 0
+       }
+      },
+      "id": "sorts-gourdin-magique#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-moquerie-cruelle",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "degats",
+      "quand": "si_echec",
+      "des": {
+       "nombre": 1,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "psychique",
+      "montee_tour_de_magie": true,
+      "id": "sorts-moquerie-cruelle#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Moquerie cruelle",
+      "chiffre": "desavantage_prochaine_attaque",
+      "valeur": true,
+      "duree": {
+       "type": "fin_du_prochain_tour_cible"
+      },
+      "id": "sorts-moquerie-cruelle#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-production-de-flamme",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "lumiere_portee",
+      "taille": 4,
+      "duree": {
+       "type": "fin_action"
+      },
+      "lumiere": {
+       "vive": 4,
+       "faible": 4
+      },
+      "id": "sorts-production-de-flamme#1"
+     },
+     {
+      "brique": "action_accordee",
+      "quand": "toujours",
+      "action": "lancer_flamme",
+      "resolution": "attaque_sort",
+      "portee": 12,
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "si_touche",
+        "des": {
+         "nombre": 1,
+         "faces": 8,
+         "bonus": 0
+        },
+        "type": "feu",
+        "montee_tour_de_magie": true,
+        "id": "sorts-production-de-flamme#2.1"
+       }
+      ],
+      "id": "sorts-production-de-flamme#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-appel-de-familier",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "dissipation",
+    "note": "Hors combat : eclaireur, partage des sens. Le familier ne fait pas d'attaque (D&D).",
+    "effets": [
+     {
+      "brique": "invocation",
+      "quand": "toujours",
+      "fiche": "monstres-familier (forme au choix : chat, chouette, corbeau, rat, serpent...)",
+      "nombre": 1,
+      "duree": {
+       "type": "dissipation"
+      },
+      "joue": "apres_invocateur",
+      "actions_permises": [
+       "aider",
+       "se_deplacer",
+       "se_cacher"
+      ],
+      "id": "sorts-appel-de-familier#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-bouclier-de-la-foi",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Bouclier de la foi",
+      "chiffre": "ca",
+      "valeur": 2,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "id": "sorts-bouclier-de-la-foi#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-benediction",
+   "t": 1796900000000,
+   "data": {
+    "cibles_max": 3,
+    "par_niveau_sup_cibles": 1,
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Benediction",
+      "chiffre": "attaque",
+      "valeur": "+1d4",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-benediction#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Benediction",
+      "chiffre": "sauvegarde",
+      "valeur": "+1d4",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-benediction#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-enchevetrement",
+   "t": 1796900000000,
+   "data": {
+    "zone": 4,
+    "duree_type": "rounds",
+    "note": "zone 2 corrigee en 4 (carre de 6 m, convention cube = cote).",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cube",
+      "taille": 4,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "terrain": "difficile",
+      "a_l_apparition": [
+       {
+        "brique": "etat",
+        "quand": "toujours",
+        "etat": "etats-entrave",
+        "duree": {
+         "type": "concentration",
+         "valeur": "rounds:10"
+        },
+        "sauvegarde": {
+         "stat": "force"
+        },
+        "id": "sorts-enchevetrement#1.1"
+       }
+      ],
+      "se_liberer": {
+       "action": true,
+       "test": "force_athletisme",
+       "contre": "dd_sorts"
+      },
+      "id": "sorts-enchevetrement#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-faveur-divine",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "concentration": false,
+    "duree_type": "rounds",
+    "note": "D&D 2024 : plus de concentration, 1 minute.",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "attaque_arme"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 1,
+         "faces": 4,
+         "bonus": 0
+        },
+        "type": "radiant",
+        "id": "sorts-faveur-divine#1.1"
+       }
+      ],
+      "id": "sorts-faveur-divine#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fleau",
+   "t": 1796900000000,
+   "data": {
+    "cibles_max": 3,
+    "par_niveau_sup_cibles": 1,
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Fleau",
+      "chiffre": "attaque",
+      "valeur": "-1d4",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-fleau#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Fleau",
+      "chiffre": "sauvegarde",
+      "valeur": "-1d4",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-fleau#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-grande-foulee",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup_cibles": 1,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Grande foulee",
+      "chiffre": "vitesse",
+      "valeur": 2,
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-grande-foulee#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-heroisme",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Heroisme",
+      "chiffre": "immunite_etat",
+      "valeur": "etats-effraye",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-heroisme#1"
+     },
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "debut_tour",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "soin",
+        "temporaire": true,
+        "fixe": "mod_magie",
+        "id": "sorts-heroisme#2.1"
+       }
+      ],
+      "id": "sorts-heroisme#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lueurs-feeriques",
+   "t": 1796900000000,
+   "data": {
+    "zone": 4,
+    "duree_type": "rounds",
+    "note": "zone 2 corrigee en 4.",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cube",
+      "taille": 4,
+      "duree": {
+       "type": "instantane"
+      },
+      "a_l_apparition": [
+       {
+        "brique": "etat",
+        "quand": "toujours",
+        "etat": "lueurs",
+        "duree": {
+         "type": "concentration",
+         "valeur": "rounds:10"
+        },
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "effets_etat": [
+         {
+          "brique": "modificateur",
+          "quand": "toujours",
+          "nom": "Lueurs",
+          "chiffre": "avantage_contre",
+          "valeur": true,
+          "duree": {
+           "type": "concentration",
+           "valeur": "rounds:10"
+          },
+          "id": "sorts-lueurs-feeriques#1.1.1"
+         },
+         {
+          "brique": "modificateur",
+          "quand": "toujours",
+          "nom": "Lueurs",
+          "chiffre": "invisible_annule",
+          "valeur": true,
+          "duree": {
+           "type": "concentration",
+           "valeur": "rounds:10"
+          },
+          "id": "sorts-lueurs-feeriques#1.1.2"
+         },
+         {
+          "brique": "zone",
+          "forme": "lumiere_portee",
+          "taille": 2,
+          "lumiere": {
+           "faible": 2
+          },
+          "id": "sorts-lueurs-feeriques#1.1.3"
+         }
+        ],
+        "id": "sorts-lueurs-feeriques#1.1"
+       }
+      ],
+      "id": "sorts-lueurs-feeriques#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-marque-du-chasseur",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "cible_marquee"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 1,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "force",
+        "id": "sorts-marque-du-chasseur#1.1"
+       }
+      ],
+      "id": "sorts-marque-du-chasseur#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Marque",
+      "chiffre": "avantage_perception_survie_contre",
+      "valeur": true,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "id": "sorts-marque-du-chasseur#2"
+     },
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "deplacer_la_marque"
+      ],
+      "condition": [
+       "cible_marquee_a_0_pv"
+      ],
+      "id": "sorts-marque-du-chasseur#3"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-nappe-de-brouillard",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "par_niveau_sup_taille": 4,
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "sphere",
+      "taille": 4,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "vue": "bloquee",
+      "dissipe_par": [
+       "vent_fort",
+       "bourrasque"
+      ],
+      "id": "sorts-nappe-de-brouillard#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-repli-expeditif",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "foncer"
+      ],
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "immediat": true,
+      "id": "sorts-repli-expeditif#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-represailles-infernales",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "reaction",
+    "par_niveau_sup": 1,
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "degats_subis",
+      "condition": [
+       "auteur_vu_a_12_cases"
+      ],
+      "limite": "1_par_round",
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 2,
+         "faces": 10,
+         "bonus": 0
+        },
+        "type": "feu",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "moitie_si_reussite": true,
+        "cible": "auteur_des_degats",
+        "id": "sorts-represailles-infernales#1.1"
+       }
+      ],
+      "id": "sorts-represailles-infernales#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-eclair-tracant",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "degats",
+      "quand": "si_touche",
+      "des": {
+       "nombre": 4,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "radiant",
+      "par_niveau_sup": 1,
+      "id": "sorts-eclair-tracant#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_touche",
+      "nom": "Eclair tracant",
+      "chiffre": "avantage_prochaine_attaque_contre",
+      "valeur": true,
+      "duree": {
+       "type": "fin_de_mon_prochain_tour"
+      },
+      "id": "sorts-eclair-tracant#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-agrandissement-retrecissement",
+   "t": 1796900000000,
+   "data": {
+    "sauvegarde_si": "non_consentant",
+    "duree_type": "rounds",
+    "note": "Agrandi : occupe une case de plus de cote si la place le permet.",
+    "effets": [
+     {
+      "brique": "choix",
+      "options": {
+       "agrandir": [
+        {
+         "brique": "modificateur",
+         "quand": "si_echec",
+         "nom": "Agrandi",
+         "chiffre": "taille",
+         "valeur": 1,
+         "duree": {
+          "type": "concentration",
+          "valeur": "rounds:10"
+         },
+         "id": "sorts-agrandissement-retrecissement#1.1"
+        },
+        {
+         "brique": "modificateur",
+         "quand": "si_echec",
+         "nom": "Agrandi",
+         "chiffre": "degats_arme",
+         "valeur": "+1d4",
+         "duree": {
+          "type": "concentration",
+          "valeur": "rounds:10"
+         },
+         "id": "sorts-agrandissement-retrecissement#1.2"
+        },
+        {
+         "brique": "modificateur",
+         "quand": "si_echec",
+         "nom": "Agrandi",
+         "chiffre": "avantage_force",
+         "valeur": true,
+         "duree": {
+          "type": "concentration",
+          "valeur": "rounds:10"
+         },
+         "id": "sorts-agrandissement-retrecissement#1.3"
+        }
+       ],
+       "retrecir": [
+        {
+         "brique": "modificateur",
+         "quand": "si_echec",
+         "nom": "Retreci",
+         "chiffre": "taille",
+         "valeur": -1,
+         "duree": {
+          "type": "concentration",
+          "valeur": "rounds:10"
+         },
+         "id": "sorts-agrandissement-retrecissement#1.1"
+        },
+        {
+         "brique": "modificateur",
+         "quand": "si_echec",
+         "nom": "Retreci",
+         "chiffre": "degats_arme",
+         "valeur": "-1d4",
+         "duree": {
+          "type": "concentration",
+          "valeur": "rounds:10"
+         },
+         "id": "sorts-agrandissement-retrecissement#1.2"
+        },
+        {
+         "brique": "modificateur",
+         "quand": "si_echec",
+         "nom": "Retreci",
+         "chiffre": "desavantage_force",
+         "valeur": true,
+         "duree": {
+          "type": "concentration",
+          "valeur": "rounds:10"
+         },
+         "id": "sorts-agrandissement-retrecissement#1.3"
+        }
+       ]
+      },
+      "id": "sorts-agrandissement-retrecissement#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-aide",
+   "t": 1796900000000,
+   "data": {
+    "cibles_max": 3,
+    "par_niveau_sup_valeur": 5,
+    "duree_type": "crepuscule",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Aide",
+      "chiffre": "pv_max",
+      "valeur": 5,
+      "duree": {
+       "type": "crepuscule"
+      },
+      "id": "sorts-aide#1"
+     },
+     {
+      "brique": "soin",
+      "quand": "toujours",
+      "fixe": 5,
+      "id": "sorts-aide#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-amelioration-de-caracteristique",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "note": "Surtout hors combat.",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Amelioration",
+      "chiffre": "avantage_tests_caracteristique",
+      "valeur": "au_choix",
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "id": "sorts-amelioration-de-caracteristique#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-apaisement-des-emotions",
+   "t": 1796900000000,
+   "data": {
+    "sauvegarde_stat": "charisme",
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "sphere",
+      "taille": 4,
+      "duree": {
+       "type": "instantane"
+      },
+      "a_l_apparition": [
+       {
+        "brique": "choix",
+        "quand": "si_echec",
+        "options": {
+         "suspendre": [
+          {
+           "brique": "modificateur",
+           "quand": "toujours",
+           "nom": "Apaise",
+           "chiffre": "suspend_etats",
+           "valeur": [
+            "etats-charme",
+            "etats-effraye"
+           ],
+           "duree": {
+            "type": "concentration",
+            "valeur": "rounds:10"
+           },
+           "id": "sorts-apaisement-des-emotions#1.1.1"
+          }
+         ],
+         "indifference": [
+          {
+           "brique": "modificateur",
+           "quand": "toujours",
+           "nom": "Apaise",
+           "chiffre": "hostilite_suspendue",
+           "valeur": true,
+           "duree": {
+            "type": "concentration",
+            "valeur": "rounds:10"
+           },
+           "fin_si": [
+            "attaque_ou_degats"
+           ],
+           "id": "sorts-apaisement-des-emotions#1.1.1"
+          }
+         ]
+        },
+        "id": "sorts-apaisement-des-emotions#1.1"
+       }
+      ],
+      "id": "sorts-apaisement-des-emotions#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-arme-magique",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "concentration": false,
+    "par_niveau_sup_note": "+2 au niveau 4, +3 au niveau 6",
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Arme magique",
+      "chiffre": "arme_bonus",
+      "valeur": 1,
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-arme-magique#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-bourrasque",
+   "t": 1796900000000,
+   "data": {
+    "action_bonus_par_tour": "changer_direction",
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "ligne",
+      "taille": 12,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "largeur": 2,
+      "a_l_apparition": [
+       {
+        "brique": "deplacement",
+        "quand": "si_echec",
+        "mode": "pousser",
+        "cases": 3,
+        "depuis": "lanceur",
+        "sauvegarde": {
+         "stat": "force"
+        },
+        "id": "sorts-bourrasque#1.1"
+       }
+      ],
+      "debut_tour_dedans": [
+       {
+        "brique": "deplacement",
+        "quand": "si_echec",
+        "mode": "pousser",
+        "cases": 3,
+        "depuis": "lanceur",
+        "sauvegarde": {
+         "stat": "force"
+        },
+        "id": "sorts-bourrasque#1.1"
+       }
+      ],
+      "terrain": "double_vers_le_lanceur",
+      "dissipe": [
+       "gaz",
+       "brouillard"
+      ],
+      "eteint": [
+       "flammes_non_protegees"
+      ],
+      "id": "sorts-bourrasque#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-chauffer-le-metal",
+   "t": 1796900000000,
+   "data": {
+    "filtre": "objet de metal porte (arme ou armure de metal)",
+    "par_niveau_sup": 1,
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "degats",
+      "quand": "toujours",
+      "des": {
+       "nombre": 2,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "feu",
+      "id": "sorts-chauffer-le-metal#1"
+     },
+     {
+      "brique": "choix_cible",
+      "quand": "toujours",
+      "condition": [
+       "tient_objet_metal"
+      ],
+      "effets": [
+       {
+        "brique": "lacher_objet",
+        "sauvegarde": {
+         "stat": "constitution"
+        },
+        "quand": "si_echec",
+        "id": "sorts-chauffer-le-metal#2.1"
+       },
+       {
+        "brique": "modificateur",
+        "quand": "si_reussite_et_garde",
+        "nom": "Metal brulant",
+        "chiffre": "desavantage_attaques_tests",
+        "valeur": true,
+        "duree": {
+         "type": "debut_de_mon_prochain_tour"
+        },
+        "id": "sorts-chauffer-le-metal#2.2"
+       }
+      ],
+      "id": "sorts-chauffer-le-metal#2"
+     },
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "redegats_2d8"
+      ],
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-chauffer-le-metal#3"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-croissance-d-epines",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "sphere",
+      "taille": 4,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "terrain": "difficile",
+      "par_case_parcourue": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 2,
+         "faces": 4,
+         "bonus": 0
+        },
+        "type": "perforant",
+        "id": "sorts-croissance-d-epines#1.1"
+       }
+      ],
+      "camoufle": {
+       "test": "sagesse_perception",
+       "contre": "dd_sorts"
+      },
+      "id": "sorts-croissance-d-epines#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-flou",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Flou",
+      "chiffre": "desavantage_contre",
+      "valeur": true,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "sauf": [
+       "vision_aveugle",
+       "vision_veritable"
+      ],
+      "id": "sorts-flou#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lame-de-feu",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "par_niveau_sup": 1,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "action_accordee",
+      "quand": "toujours",
+      "action": "frappe_lame",
+      "resolution": "attaque_sort_contact",
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "si_touche",
+        "des": {
+         "nombre": 3,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "feu",
+        "bonus": "mod_magie",
+        "id": "sorts-lame-de-feu#1.1"
+       }
+      ],
+      "id": "sorts-lame-de-feu#1"
+     },
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "lumiere_portee",
+      "taille": 2,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "lumiere": {
+       "vive": 2,
+       "faible": 2
+      },
+      "id": "sorts-lame-de-feu#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lien-de-protection",
+   "t": 1796900000000,
+   "data": {
+    "fin_si": [
+     "lanceur_a_0_pv",
+     "distance_plus_de_12_cases"
+    ],
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Lien de protection",
+      "chiffre": "ca",
+      "valeur": 1,
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-lien-de-protection#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Lien de protection",
+      "chiffre": "sauvegarde",
+      "valeur": 1,
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-lien-de-protection#2"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Lien de protection",
+      "chiffre": "resistance",
+      "valeur": "tous",
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-lien-de-protection#3"
+     },
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "degats_subis",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "degats_copie",
+        "cible": "lanceur",
+        "id": "sorts-lien-de-protection#4.1"
+       }
+      ],
+      "id": "sorts-lien-de-protection#4"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-pas-brumeux",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "deplacement",
+      "quand": "toujours",
+      "mode": "teleporter",
+      "cases": 6,
+      "vers": "case_vue_libre",
+      "id": "sorts-pas-brumeux#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-pattes-d-araignee",
+   "t": 1796900000000,
+   "data": {
+    "categorie_combat": "recette",
+    "duree_type": "fin_action",
+    "note": "Brique modificateur et non zone (correction du classement).",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Pattes d'araignee",
+      "chiffre": "deplacement",
+      "valeur": "escalade_murs_plafonds_mains_libres",
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "id": "sorts-pattes-d-araignee#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-peau-d-ecorce",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "concentration": false,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Peau d'ecorce",
+      "chiffre": "ca_min",
+      "valeur": 17,
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-peau-d-ecorce#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-protection-contre-le-poison",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "dissipation",
+      "quand": "toujours",
+      "famille": "etats-empoisonne",
+      "niveau_max": "tous",
+      "id": "sorts-protection-contre-le-poison#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Protection",
+      "chiffre": "resistance",
+      "valeur": "poison",
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-protection-contre-le-poison#2"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Protection",
+      "chiffre": "avantage_sauvegarde_contre",
+      "valeur": "etats-empoisonne",
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-protection-contre-le-poison#3"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-rayon-affaiblissant",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Affaibli",
+      "chiffre": "desavantage_force_d20",
+      "valeur": true,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "sauvegarde_fin_tour": {
+       "stat": "constitution"
+      },
+      "id": "sorts-rayon-affaiblissant#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Affaibli",
+      "chiffre": "degats_infliges",
+      "valeur": "-1d8",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-rayon-affaiblissant#2"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_reussite",
+      "nom": "Affaibli",
+      "chiffre": "desavantage_prochaine_attaque",
+      "valeur": true,
+      "duree": {
+       "type": "debut_de_mon_prochain_tour"
+      },
+      "id": "sorts-rayon-affaiblissant#3"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-rayon-de-lune",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup": 1,
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cylindre",
+      "taille": 1,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "declenche": [
+       "entree_zone_1re_fois_du_tour",
+       "fin_tour_dans_zone"
+      ],
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 2,
+         "faces": 10,
+         "bonus": 0
+        },
+        "type": "radiant",
+        "sauvegarde": {
+         "stat": "constitution"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-rayon-de-lune#1.1"
+       },
+       {
+        "brique": "modificateur",
+        "quand": "si_echec",
+        "nom": "Lumiere lunaire",
+        "chiffre": "metamorphe_reprend_forme",
+        "valeur": true,
+        "duree": {
+         "type": "instantane"
+        },
+        "id": "sorts-rayon-de-lune#1.2"
+       }
+      ],
+      "lumiere": {
+       "faible": 1
+      },
+      "deplacable": {
+       "action": "action_bonus",
+       "cases": 12
+      },
+      "id": "sorts-rayon-de-lune#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-silence",
+   "t": 1796900000000,
+   "data": {
+    "rituel": true,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "sphere",
+      "taille": 4,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "effets_dedans": [
+       {
+        "brique": "etat",
+        "quand": "toujours",
+        "etat": "etats-assourdi",
+        "duree": {
+         "type": "tant_que_dedans"
+        },
+        "id": "sorts-silence#1.1"
+       },
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Silence",
+        "chiffre": "immunite",
+        "valeur": "tonnerre",
+        "duree": {
+         "type": "tant_que_dedans"
+        },
+        "id": "sorts-silence#1.2"
+       },
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Silence",
+        "chiffre": "interdit_sorts_verbaux",
+        "valeur": true,
+        "duree": {
+         "type": "tant_que_dedans"
+        },
+        "id": "sorts-silence#1.3"
+       }
+      ],
+      "id": "sorts-silence#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-sphere-de-feu",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup": 1,
+    "duree_type": "rounds",
+    "note": "La sphere occupe 1 case ; ses degats touchent qui finit son tour a 1 case.",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "objet_mobile",
+      "taille": 1,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "occupe_case": true,
+      "lumiere": {
+       "vive": 4,
+       "faible": 4
+      },
+      "declenche": [
+       "fin_tour_a_1_case"
+      ],
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 2,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "feu",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-sphere-de-feu#1.1"
+       }
+      ],
+      "deplacable": {
+       "action": "action_bonus",
+       "cases": 6,
+       "percuter": [
+        {
+         "brique": "degats",
+         "quand": "toujours",
+         "des": {
+          "nombre": 2,
+          "faces": 6,
+          "bonus": 0
+         },
+         "type": "feu",
+         "sauvegarde": {
+          "stat": "dexterite"
+         },
+         "moitie_si_reussite": true,
+         "id": "sorts-sphere-de-feu#1.1"
+        }
+       ]
+      },
+      "id": "sorts-sphere-de-feu#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-toile-d-araignee",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cube",
+      "taille": 4,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "terrain": "difficile",
+      "vue": "legere",
+      "declenche": [
+       "apparition",
+       "entree_zone",
+       "debut_tour_dans_zone"
+      ],
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "toujours",
+        "etat": "etats-entrave",
+        "duree": {
+         "type": "concentration",
+         "valeur": "fin_action"
+        },
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "id": "sorts-toile-d-araignee#1.1"
+       }
+      ],
+      "se_liberer": {
+       "action": true,
+       "test": "force_athletisme",
+       "contre": "dd_sorts"
+      },
+      "inflammable": {
+       "par_cube_de_1_case": {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 2,
+         "faces": 4,
+         "bonus": 0
+        },
+        "type": "feu"
+       }
+      },
+      "id": "sorts-toile-d-araignee#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-tenebres",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "sphere",
+      "taille": 3,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "vue": "tenebres_magiques",
+      "vision_dans_le_noir_inutile": true,
+      "attachable_objet": true,
+      "id": "sorts-tenebres#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-appel-de-la-foudre",
+   "t": 1796900000000,
+   "data": {
+    "bonus_si": "orage dehors : +1d10",
+    "par_niveau_sup": 1,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cylindre",
+      "taille": 1,
+      "duree": {
+       "type": "instantane"
+      },
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 3,
+         "faces": 10,
+         "bonus": 0
+        },
+        "type": "foudre",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-appel-de-la-foudre#1.1"
+       }
+      ],
+      "id": "sorts-appel-de-la-foudre#1"
+     },
+     {
+      "brique": "action_accordee",
+      "quand": "toujours",
+      "action": "nouvel_eclair",
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 3,
+         "faces": 10,
+         "bonus": 0
+        },
+        "type": "foudre",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-appel-de-la-foudre#2.1"
+       }
+      ],
+      "id": "sorts-appel-de-la-foudre#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-cercle-magique",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cylindre",
+      "taille": 2,
+      "duree": {
+       "type": "fin_action"
+      },
+      "type_vise": "au choix (celeste, elementaire, fee, fielon, mort-vivant)",
+      "effets_type": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Cercle",
+        "chiffre": "entree_interdite",
+        "valeur": true,
+        "duree": {
+         "type": "fin_action"
+        },
+        "sauvegarde": {
+         "stat": "charisme"
+        },
+        "id": "sorts-cercle-magique#1.1"
+       },
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Cercle",
+        "chiffre": "desavantage_attaques_vers_dedans",
+        "valeur": true,
+        "duree": {
+         "type": "fin_action"
+        },
+        "id": "sorts-cercle-magique#1.2"
+       },
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Cercle",
+        "chiffre": "immunite_dedans",
+        "valeur": [
+         "etats-charme",
+         "etats-effraye",
+         "etats-possession"
+        ],
+        "duree": {
+         "type": "fin_action"
+        },
+        "id": "sorts-cercle-magique#1.3"
+       }
+      ],
+      "inversable": "prison",
+      "id": "sorts-cercle-magique#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-contresort",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "reaction",
+    "duree_type": "instantane",
+    "note": "D&D 2024 : la cible sauvegarde (Con) ; ratee, son sort echoue et son mana est garde.",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "sort_en_cours",
+      "condition": [
+       "lanceur_vu_a_12_cases"
+      ],
+      "limite": "1_par_round",
+      "effets": [
+       {
+        "brique": "dissipation",
+        "famille": "sort_en_cours",
+        "sauvegarde": {
+         "stat": "constitution"
+        },
+        "quand": "si_echec",
+        "mana_garde": true,
+        "id": "sorts-contresort#1.1"
+       }
+      ],
+      "id": "sorts-contresort#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-dissipation-de-la-magie",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup_niveau_max": 1,
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "dissipation",
+      "quand": "toujours",
+      "famille": "sorts",
+      "niveau_max": 3,
+      "au_dela": {
+       "test": "carac_magie",
+       "dd": "10+niveau_du_sort"
+      },
+      "id": "sorts-dissipation-de-la-magie#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-esprits-gardiens",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup": 1,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 3,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "filtre": "creatures choisies",
+      "vitesse_mult": 0.5,
+      "declenche": [
+       "entree_zone_1re_fois_du_tour",
+       "fin_tour_dans_zone"
+      ],
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 3,
+         "faces": 8,
+         "bonus": 0
+        },
+        "type": "radiant_ou_necrotique",
+        "sauvegarde": {
+         "stat": "sagesse"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-esprits-gardiens#1.1"
+       }
+      ],
+      "id": "sorts-esprits-gardiens#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fusion-dans-la-pierre",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "crepuscule",
+    "note": "Hors combat surtout : cachette sure.",
+    "effets": [
+     {
+      "brique": "etat",
+      "quand": "toujours",
+      "etat": "dans_la_pierre",
+      "duree": {
+       "type": "crepuscule"
+      },
+      "effets_etat": [
+       "hors_du_plan",
+       "sortir_case_voisine"
+      ],
+      "id": "sorts-fusion-dans-la-pierre#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-hate",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Hate",
+      "chiffre": "vitesse_mult",
+      "valeur": 2,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-hate#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Hate",
+      "chiffre": "ca",
+      "valeur": 2,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-hate#2"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Hate",
+      "chiffre": "avantage_sauvegarde",
+      "valeur": "dexterite",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-hate#3"
+     },
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_limitee",
+      "usage": [
+       "une_attaque",
+       "foncer",
+       "se_desengager",
+       "se_cacher",
+       "utiliser_objet"
+      ],
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-hate#4"
+     },
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "fin_de_l_effet",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "toujours",
+        "etat": "etats-neutralise",
+        "duree": {
+         "type": "fin_du_prochain_tour_cible"
+        },
+        "id": "sorts-hate#5.1"
+       }
+      ],
+      "id": "sorts-hate#5"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-invocation-d-animaux",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup": 1,
+    "duree_type": "fin_action",
+    "note": "D&D 2024 : une meute spectrale (Grande, 2 x 2 cases) et non des betes invoquees.",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "objet_mobile",
+      "taille": 2,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "intangible": true,
+      "declenche": [
+       "entree_a_2_cases",
+       "fin_tour_a_2_cases",
+       "meute_passe_a_2_cases"
+      ],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 3,
+         "faces": 10,
+         "bonus": 0
+        },
+        "type": "tranchant",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "id": "sorts-invocation-d-animaux#1.1"
+       }
+      ],
+      "deplacable": {
+       "action": "action_bonus",
+       "cases": 6
+      },
+      "allies_proches": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Meute",
+        "chiffre": "avantage_sauvegarde",
+        "valeur": "force",
+        "duree": {
+         "type": "tant_que_proche"
+        },
+        "id": "sorts-invocation-d-animaux#1.1"
+       }
+      ],
+      "id": "sorts-invocation-d-animaux#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lenteur",
+   "t": 1796900000000,
+   "data": {
+    "forme_zone": "cube",
+    "zone": 8,
+    "cibles_max": 6,
+    "etat_inflige": "",
+    "duree_type": "rounds",
+    "note": "Sans etat maison (Ralenti trie Patch) : effets D&D directs. Tous les modificateurs portent le nom Lenteur et tombent ensemble (sauvegarde de Sagesse a la fin de chaque tour de la cible). zone corrigee : cube de 12 m.",
+    "effets": [
+     {
+      "brique": "retiree",
+      "quand": "toujours",
+      "retiree": true,
+      "note": "ancienne brique etat etats-ralenti (etat trie Patch) : remplacee par #2 a #8",
+      "id": "sorts-lenteur#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Lenteur",
+      "chiffre": "vitesse_mult",
+      "valeur": 0.5,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "sauvegarde_fin_tour": {
+       "stat": "sagesse"
+      },
+      "id": "sorts-lenteur#2"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Lenteur",
+      "chiffre": "ca",
+      "valeur": -2,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-lenteur#3"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Lenteur",
+      "chiffre": "sauvegarde_dexterite",
+      "valeur": -2,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-lenteur#4"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Lenteur",
+      "chiffre": "reaction",
+      "valeur": "aucune",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-lenteur#5"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Lenteur",
+      "chiffre": "action_ou_action_bonus",
+      "valeur": "une_seule",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-lenteur#6"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Lenteur",
+      "chiffre": "attaques_max",
+      "valeur": 1,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-lenteur#7"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_echec",
+      "nom": "Lenteur",
+      "chiffre": "sort_differe",
+      "valeur": "sort d une action : sur 11 ou plus au d20, il ne prend effet qu au tour suivant (D&D 2014, a verifier en 2024)",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-lenteur#8"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lueur-d-espoir",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "note": "L'avantage aux jets contre la mort de D&D est sans objet avec la regle Mort rare.",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Espoir",
+      "chiffre": "avantage_sauvegarde",
+      "valeur": "sagesse",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-lueur-d-espoir#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Espoir",
+      "chiffre": "soins_recus_maximum",
+      "valeur": true,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "id": "sorts-lueur-d-espoir#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-lumiere-du-jour",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "sphere",
+      "taille": 12,
+      "duree": {
+       "type": "fin_action"
+      },
+      "lumiere": {
+       "vive": 12,
+       "faible": 12
+      },
+      "attachable_objet": true,
+      "a_l_apparition": [
+       {
+        "brique": "dissipation",
+        "famille": "tenebres_magiques",
+        "niveau_max": 3,
+        "id": "sorts-lumiere-du-jour#1.1"
+       }
+      ],
+      "id": "sorts-lumiere-du-jour#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-malediction",
+   "t": 1796900000000,
+   "data": {
+    "etat_inflige": "etats-malediction-sort",
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "si_echec",
+      "options": {
+       "faiblesse": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Malediction",
+         "chiffre": "desavantage_tests_sauvegardes",
+         "valeur": "une_carac",
+         "duree": {
+          "type": "concentration",
+          "valeur": "rounds:10"
+         },
+         "id": "sorts-malediction#1.1"
+        }
+       ],
+       "contre_moi": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Malediction",
+         "chiffre": "desavantage_attaques_contre_lanceur",
+         "valeur": true,
+         "duree": {
+          "type": "concentration",
+          "valeur": "rounds:10"
+         },
+         "id": "sorts-malediction#1.1"
+        }
+       ],
+       "torpeur": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "debut_tour",
+         "condition": [],
+         "limite": "aucune",
+         "effets": [
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "perd_son_action",
+           "duree": {
+            "type": "fin_de_son_tour"
+           },
+           "sauvegarde": {
+            "stat": "sagesse"
+           },
+           "id": "sorts-malediction#1.1.1"
+          }
+         ],
+         "id": "sorts-malediction#1.1"
+        }
+       ],
+       "fleau": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_touchee",
+         "condition": [
+          "attaquant_lanceur"
+         ],
+         "limite": "aucune",
+         "effets": [
+          {
+           "brique": "degats",
+           "quand": "toujours",
+           "des": {
+            "nombre": 1,
+            "faces": 8,
+            "bonus": 0
+           },
+           "type": "necrotique",
+           "id": "sorts-malediction#1.1.1"
+          }
+         ],
+         "id": "sorts-malediction#1.1"
+        }
+       ]
+      },
+      "id": "sorts-malediction#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-motif-hypnotique",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cube",
+      "taille": 6,
+      "duree": {
+       "type": "instantane"
+      },
+      "a_l_apparition": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-charme",
+        "duree": {
+         "type": "concentration",
+         "valeur": "rounds:10"
+        },
+        "sauvegarde": {
+         "stat": "sagesse"
+        },
+        "effets_etat": [
+         {
+          "brique": "etat",
+          "quand": "toujours",
+          "etat": "etats-neutralise",
+          "duree": {
+           "type": "concentration",
+           "valeur": "rounds:10"
+          },
+          "id": "sorts-motif-hypnotique#1.1.1"
+         },
+         {
+          "brique": "modificateur",
+          "quand": "toujours",
+          "nom": "Fascine",
+          "chiffre": "vitesse",
+          "valeur": 0,
+          "duree": {
+           "type": "concentration",
+           "valeur": "rounds:10"
+          },
+          "id": "sorts-motif-hypnotique#1.1.2"
+         }
+        ],
+        "fin_si": [
+         "degats_subis",
+         "secoue_par_allie"
+        ],
+        "id": "sorts-motif-hypnotique#1.1"
+       }
+      ],
+      "id": "sorts-motif-hypnotique#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mur-de-vent",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "mur",
+      "taille": 10,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "hauteur": 3,
+      "a_l_apparition": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 4,
+         "faces": 8,
+         "bonus": 0
+        },
+        "type": "contondant",
+        "sauvegarde": {
+         "stat": "force"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-mur-de-vent#1.1"
+       }
+      ],
+      "bloque": [
+       "projectiles_ordinaires",
+       "gaz",
+       "creatures_volantes_petites"
+      ],
+      "id": "sorts-mur-de-vent#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-nuage-puant",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "sphere",
+      "taille": 4,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "vue": "bloquee",
+      "declenche": [
+       "debut_tour_dans_zone"
+      ],
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-empoisonne",
+        "duree": {
+         "type": "fin_de_son_tour"
+        },
+        "sauvegarde": {
+         "stat": "constitution"
+        },
+        "effets_etat": [
+         "pas_d_action_ni_action_bonus"
+        ],
+        "id": "sorts-nuage-puant#1.1"
+       }
+      ],
+      "id": "sorts-nuage-puant#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-protection-contre-les-energies",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Protection",
+      "chiffre": "resistance",
+      "valeur": "au_choix (acide, froid, feu, foudre, tonnerre)",
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "id": "sorts-protection-contre-les-energies#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-tempete-de-neige",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cylindre",
+      "taille": 8,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "hauteur": 4,
+      "terrain": "difficile",
+      "vue": "bloquee",
+      "eteint": [
+       "flammes"
+      ],
+      "declenche": [
+       "entree_zone",
+       "debut_tour_dans_zone"
+      ],
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-a-terre",
+        "duree": {
+         "type": "instantane"
+        },
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "id": "sorts-tempete-de-neige#1.1"
+       }
+      ],
+      "concentration_dedans": {
+       "sauvegarde": {
+        "stat": "constitution"
+       },
+       "dd": "dd_sorts"
+      },
+      "id": "sorts-tempete-de-neige#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-terreur",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "etat",
+      "quand": "si_echec",
+      "etat": "etats-effraye",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "effets_etat": [
+       "lache_ce_qu_il_tient",
+       "doit_foncer_pour_s_eloigner"
+      ],
+      "sauvegarde_fin_tour": {
+       "stat": "sagesse",
+       "si": "hors_de_vue_du_lanceur"
+      },
+      "id": "sorts-terreur#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-vol",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup_cibles": 1,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Vol",
+      "chiffre": "vitesse_vol",
+      "valeur": 12,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "id": "sorts-vol#1"
+     },
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "fin_de_l_effet",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "chute_si_en_l_air",
+        "id": "sorts-vol#2.1"
+       }
+      ],
+      "id": "sorts-vol#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-coercition",
+   "t": 1796900000000,
+   "data": {
+    "portee": 6,
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "etat",
+      "quand": "si_echec",
+      "etat": "etats-charme",
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "sauvegarde_fin_tour": {
+       "stat": "sagesse"
+      },
+      "id": "sorts-coercition#1"
+     },
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "imposer_direction"
+      ],
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "effets": [
+       {
+        "brique": "deplacement",
+        "mode": "force_volontaire",
+        "cases": "vitesse",
+        "vers": "direction_choisie",
+        "cible": "charmes",
+        "id": "sorts-coercition#2.1"
+       }
+      ],
+      "id": "sorts-coercition#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-gardien-de-la-foi",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "crepuscule",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "objet_fixe",
+      "taille": 1,
+      "duree": {
+       "type": "crepuscule"
+      },
+      "occupe_case": true,
+      "filtre": "ennemis",
+      "declenche": [
+       "entree_a_2_cases_1re_fois_du_tour",
+       "debut_tour_a_2_cases"
+      ],
+      "effets": [
+       {
+        "brique": "degats",
+        "des": {
+         "nombre": 0,
+         "faces": 0,
+         "bonus": 20
+        },
+        "type": "radiant",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-gardien-de-la-foi#1.1"
+       }
+      ],
+      "fin_si": "60_degats_infliges",
+      "id": "sorts-gardien-de-la-foi#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-insecte-geant",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "note": "Demande une fiche Monstre d'esprit qui monte avec le niveau du sort (D&D 2024).",
+    "effets": [
+     {
+      "brique": "invocation",
+      "quand": "toujours",
+      "fiche": "monstres-insecte-geant-esprit",
+      "forme_au_choix": [
+       "mille-pattes",
+       "araignee",
+       "guepe"
+      ],
+      "niveau_du_sort": "niveau_lance",
+      "nombre": 1,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "joue": "apres_invocateur",
+      "id": "sorts-insecte-geant#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-invocation-d-elementaires-mineurs",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup_des": 1,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 3,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "terrain_ennemis": "difficile",
+      "effets_dedans": [
+       {
+        "brique": "declencheur",
+        "quand": "toujours",
+        "evenement": "attaque_touchee",
+        "condition": [
+         "attaquant_lanceur_ou_allie",
+         "cible_dans_l_aura"
+        ],
+        "limite": "1_par_tour",
+        "effets": [
+         {
+          "brique": "degats",
+          "quand": "toujours",
+          "des": {
+           "nombre": 2,
+           "faces": 8,
+           "bonus": 0
+          },
+          "type": "au_choix (acide, froid, feu, foudre)",
+          "id": "sorts-invocation-d-elementaires-mineurs#1.1.1"
+         }
+        ],
+        "id": "sorts-invocation-d-elementaires-mineurs#1.1"
+       }
+      ],
+      "id": "sorts-invocation-d-elementaires-mineurs#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-invocation-d-etres-sylvestres",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup": 1,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 2,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "filtre": "creatures choisies",
+      "declenche": [
+       "aura_passe_sur",
+       "entree_zone",
+       "fin_tour_dans_zone"
+      ],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 5,
+         "faces": 8,
+         "bonus": 0
+        },
+        "type": "force",
+        "sauvegarde": {
+         "stat": "sagesse"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-invocation-d-etres-sylvestres#1.1"
+       }
+      ],
+      "id": "sorts-invocation-d-etres-sylvestres#1"
+     },
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "se_desengager"
+      ],
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "id": "sorts-invocation-d-etres-sylvestres#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-liberte-de-mouvement",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Liberte",
+      "chiffre": "ignore_terrain_difficile",
+      "valeur": true,
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-liberte-de-mouvement#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Liberte",
+      "chiffre": "immunite_etat",
+      "valeur": [
+       "etats-paralyse",
+       "etats-entrave"
+      ],
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-liberte-de-mouvement#2"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Liberte",
+      "chiffre": "vitesse_non_reductible_magie",
+      "valeur": true,
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-liberte-de-mouvement#3"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Liberte",
+      "chiffre": "echapper_agrippe",
+      "valeur": "1_case",
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-liberte-de-mouvement#4"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Liberte",
+      "chiffre": "pas_de_malus_sous_l_eau",
+      "valeur": true,
+      "duree": {
+       "type": "fin_action"
+      },
+      "id": "sorts-liberte-de-mouvement#5"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mur-de-feu",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup": 1,
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "mur",
+      "taille": 12,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "variante": "anneau rayon 4",
+      "hauteur": 4,
+      "vue": "bloquee",
+      "cote_brulant": "au_choix",
+      "a_l_apparition": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 5,
+         "faces": 8,
+         "bonus": 0
+        },
+        "type": "feu",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-mur-de-feu#1.1"
+       }
+      ],
+      "declenche": [
+       "fin_tour_dedans_ou_a_2_cases_cote_brulant",
+       "entree_zone"
+      ],
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 5,
+         "faces": 8,
+         "bonus": 0
+        },
+        "type": "feu",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-mur-de-feu#1.1"
+       }
+      ],
+      "id": "sorts-mur-de-feu#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-peau-de-pierre",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Peau de pierre",
+      "chiffre": "resistance",
+      "valeur": [
+       "contondant",
+       "perforant",
+       "tranchant"
+      ],
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "id": "sorts-peau-de-pierre#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-porte-dimensionnelle",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "deplacement",
+      "quand": "toujours",
+      "mode": "teleporter",
+      "cases": 100,
+      "vers": "lieu_vu_ou_decrit",
+      "passager": "1 creature consentante au contact",
+      "id": "sorts-porte-dimensionnelle#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-tempete-de-grele",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup": 1,
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "degats",
+      "quand": "toujours",
+      "des": {
+       "nombre": 2,
+       "faces": 10,
+       "bonus": 0
+      },
+      "type": "contondant",
+      "sauvegarde": {
+       "stat": "dexterite"
+      },
+      "moitie_si_reussite": true,
+      "id": "sorts-tempete-de-grele#1"
+     },
+     {
+      "brique": "degats",
+      "quand": "toujours",
+      "des": {
+       "nombre": 4,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "froid",
+      "sauvegarde": {
+       "stat": "dexterite"
+      },
+      "moitie_si_reussite": true,
+      "id": "sorts-tempete-de-grele#2"
+     },
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cylindre",
+      "taille": 4,
+      "duree": {
+       "type": "fin_de_mon_prochain_tour"
+      },
+      "terrain": "difficile",
+      "id": "sorts-tempete-de-grele#3"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-tentacules-noirs",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cube",
+      "taille": 4,
+      "duree": {
+       "type": "concentration",
+       "valeur": "rounds:10"
+      },
+      "terrain": "difficile",
+      "declenche": [
+       "apparition",
+       "entree_zone",
+       "fin_tour_dans_zone"
+      ],
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 3,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "contondant",
+        "sauvegarde": {
+         "stat": "force"
+        },
+        "id": "sorts-tentacules-noirs#1.1"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-entrave",
+        "duree": {
+         "type": "concentration",
+         "valeur": "rounds:10"
+        },
+        "id": "sorts-tentacules-noirs#1.2"
+       }
+      ],
+      "se_liberer": {
+       "action": true,
+       "test": "force_ou_dexterite",
+       "contre": "dd_sorts"
+      },
+      "id": "sorts-tentacules-noirs#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-aura-anti-vie",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 2,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "bloque_entree": "creatures sauf morts-vivants et artificiels",
+      "fin_si": "le_lanceur_pousse_l_aura_sur_une_creature",
+      "id": "sorts-aura-anti-vie#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-brume-mortelle",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup": 1,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "sphere",
+      "taille": 4,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "vue": "bloquee",
+      "declenche": [
+       "entree_zone_1re_fois_du_tour",
+       "fin_tour_dans_zone"
+      ],
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 5,
+         "faces": 8,
+         "bonus": 0
+        },
+        "type": "poison",
+        "sauvegarde": {
+         "stat": "constitution"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-brume-mortelle#1.1"
+       }
+      ],
+      "derive": {
+       "debut_tour_lanceur": 2,
+       "sens": "loin_du_lanceur"
+      },
+      "id": "sorts-brume-mortelle#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-fleau-d-insectes",
+   "t": 1796900000000,
+   "data": {
+    "forme_zone": "sphere",
+    "par_niveau_sup": 1,
+    "duree_type": "fin_action",
+    "note": "forme corrigee : sphere de 6 m de rayon (fiche : cylindre).",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "sphere",
+      "taille": 4,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "vue": "legere",
+      "terrain": "difficile",
+      "declenche": [
+       "apparition",
+       "entree_zone_1re_fois_du_tour",
+       "fin_tour_dans_zone"
+      ],
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 4,
+         "faces": 10,
+         "bonus": 0
+        },
+        "type": "perforant",
+        "sauvegarde": {
+         "stat": "constitution"
+        },
+        "moitie_si_reussite": true,
+        "id": "sorts-fleau-d-insectes#1.1"
+       }
+      ],
+      "id": "sorts-fleau-d-insectes#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-invocation-d-elementaire",
+   "t": 1796900000000,
+   "data": {
+    "par_niveau_sup": 1,
+    "duree_type": "fin_action",
+    "note": "D&D 2024 : esprit elementaire intangible (Grand), pas un elementaire invoque.",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "objet_mobile",
+      "taille": 2,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "intangible": true,
+      "declenche": [
+       "entree_dans_sa_case",
+       "debut_tour_a_1_case"
+      ],
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 8,
+         "faces": 8,
+         "bonus": 0
+        },
+        "type": "selon_element",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "id": "sorts-invocation-d-elementaire#1.1"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-entrave",
+        "duree": {
+         "type": "concentration",
+         "valeur": "fin_action"
+        },
+        "id": "sorts-invocation-d-elementaire#1.2"
+       }
+      ],
+      "se_liberer": {
+       "action": true,
+       "test": "dexterite_ou_force",
+       "contre": "dd_sorts"
+      },
+      "id": "sorts-invocation-d-elementaire#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mur-de-force",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "mur",
+      "taille": 10,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "panneaux": "10 de 2 x 2 cases, ou sphere/dome de rayon 2",
+      "invisible": true,
+      "infranchissable": true,
+      "immunise_degats": true,
+      "detruit_par": [
+       "desintegration"
+      ],
+      "id": "sorts-mur-de-force#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mur-de-pierre",
+   "t": 1796900000000,
+   "data": {
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "mur",
+      "taille": 20,
+      "duree": {
+       "type": "concentration",
+       "valeur": "fin_action"
+      },
+      "panneaux": "10 de 2 x 2 cases",
+      "ca": 15,
+      "pv_par_panneau": 180,
+      "permanent_si_concentration_tenue": true,
+      "a_l_apparition": [
+       {
+        "brique": "deplacement",
+        "mode": "pousser_cote_au_choix",
+        "cases": 1,
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "id": "sorts-mur-de-pierre#1.1"
+       }
+      ],
+      "id": "sorts-mur-de-pierre#1"
+     }
+    ]
+   }
+  }
+ ]
+}

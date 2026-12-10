@@ -174,13 +174,16 @@
       {"id": "pnj-pretre", "role": "gardien du sanctuaire", "faction": "eglise_de_la_lumiere", "attitude": "amical", "motif": "Ils ont profané la tombe d'un pèlerin."}
     ]
   },
+  "marche": {
+    "_regle": "Marche sur la carte (Validé : 2 points par action, 8 cases par jour). Les points non dépensés restent jusqu'au crépuscule ([01]). Types de case infranchissables à pied ([01]).",
+    "types_infranchissables": ["Pic infranchissable"]
+  },
   "lumiere": {
-    "_regle": "Lumière en combat ([02] 2.3 et decor_j1.json, D&D ; Provisoire, fil [06]) : le jour, vive, mais faible sous le couvert dense (toute la Forêt dense, lisière de la Clairière) ; la nuit, faible à découvert (lune ; ténèbres si nuit sans lune) et ténèbres sous le couvert (Forêt dense, lisière de la Clairière, abords des arbres du Bosquet et du Ruisseau, fond du Vallon), avec le feu du camp (vive 4 cases, faible 4 de plus) au milieu des héros ; obscurité dans un site (donjon). Torche : vive sur 4 cases, faible sur 4 de plus ; quand le plan a des ténèbres, chaque héros ou humanoïde sans vision dans le noir en porte une (la main prise n'est pas encore comptée ; pas de torche pour les bêtes et les autres créatures). Vision dans le noir, à sa portée : obscurité vue comme lumière faible, faible comme vive. On ne voit pas une créature dans l'obscurité : désavantage pour l'attaquer, avantage pour elle. Chaque camp vise d'abord ce que ses unités voient, sinon il va au bruit. Pas encore : torches murales du donjon, sorts de lumière et de ténèbres.",
+    "_regle": "Lumière en combat ([02] 2.3 et decor_j1.json, D&D ; Provisoire, fil [06]) : le jour, vive, mais faible sous le couvert dense (toute la Forêt dense, lisière de la Clairière) ; la nuit, faible à découvert (lune ; ténèbres si nuit sans lune) et ténèbres sous le couvert (Forêt dense, lisière de la Clairière, abords des arbres du Bosquet et du Ruisseau, fond du Vallon), avec le feu du camp, si le camp a un feu (vive 4 cases, faible 4 de plus), au milieu des héros ; obscurité dans un site (donjon). Torche : vive sur 4 cases, faible sur 4 de plus ; quand le plan a des ténèbres, chaque héros ou humanoïde sans vision dans le noir en porte une (la main prise n'est pas encore comptée ; pas de torche pour les bêtes et les autres créatures). Vision dans le noir, à sa portée : obscurité vue comme lumière faible, faible comme vive. On ne voit pas une créature dans l'obscurité : désavantage pour l'attaquer, avantage pour elle. Chaque camp vise d'abord ce que ses unités voient, sinon il va au bruit. Pas encore : torches murales du donjon, sorts de lumière et de ténèbres.",
     "jour": {"ouvert": "vive", "leger": "vive", "dense": "faible"},
     "nuit": {"ouvert": "faible", "leger": "obscurite", "dense": "obscurite"},
     "donjon": {"ouvert": "obscurite", "leger": "obscurite", "dense": "obscurite"},
     "nuit_sans_lune": false,
-    "feu_de_camp": true,
     "feu_vive": 4,
     "feu_faible": 4,
     "couvert": {"Forêt dense": "dense_partout", "Clairière": "dense_lisiere", "Bosquet": "leger_arbres", "Ruisseau": "leger_arbres", "Vallon": "leger_fond"},
@@ -196,8 +199,9 @@
     "classes_discretes": ["classes-roublard", "classes-rodeur"]
   },
   "nuit": {
-    "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Provisoire (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité lue dans le champ « Agressivité (%) » des fiches ([01], Proposé), la valeur par type ne sert que de repli ; le camp est toujours caché ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
+    "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Provisoire (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité lue dans le champ « Agressivité (%) » des fiches ([01], Proposé), la valeur par type ne sert que de repli ; le camp est caché ou avec feu au choix (ordre « choisir le camp », gratuit) : avec feu, il est repéré sans test à 2 cases et le feu éclaire le combat ; caché, pas de feu ; une garde veille toujours (pas de surprise) ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
     "distance_max": 2,
+    "feu_vu_a": 2,
     "part_de_la_chance": 0.5,
     "discretion_du_camp_base": 10,
     "agressivite_par_type": {"Bêtes": 50, "Humanoïdes": 25, "Monstruosités": 50, "Morts-vivants": 50, "Géants": 25, "Dragons": 25, "Fées": 0, "Plantes": 0, "Créatures artificielles": 0, "Célestes": 0, "Fiélons": 50, "Élémentaires": 25}

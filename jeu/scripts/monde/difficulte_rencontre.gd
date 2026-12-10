@@ -66,3 +66,33 @@ static func difficulte(xp_ajustes: float, seuils: Array[float]) -> int:
 		if xp_ajustes < seuils[i]:
 			return i
 	return MORTELLE
+
+
+## La jauge à bandes fixes (R15 de [03], Provisoire) : pour les menaces, les expéditions et
+## l'aperçu sur la carte ; avant un combat joué, c'est l'estimation en 20 essais.
+## Favorable = triviale ou facile ; incertaine = moyenne ou difficile, plus « mortelle »
+## jusqu'à 1,5 fois le seuil difficile pour un groupe de 3 ou plus aux rangs 1 à 4, et
+## jusqu'à 2 fois pour tout groupe de 2 ou plus dès le rang 5 ; défavorable = le reste.
+## Un lanceur seul face à une seule créature au contact passe d'un cran vers le défavorable.
+const BANDES: Array[String] = ["favorable", "incertaine", "defavorable"]
+
+
+static func bande(xp_ajustes: float, seuils: Array[float], groupe: int, rang: int,
+		lanceur_seul_au_contact: bool = false) -> String:
+	var cran := 0
+	match difficulte(xp_ajustes, seuils):
+		TRIVIALE, FACILE:
+			cran = 0
+		MOYENNE, DIFFICILE:
+			cran = 1
+		_:
+			var rapport := xp_ajustes / maxf(1.0, seuils[2])
+			var tolere := 0.0
+			if rang <= 4 and groupe >= 3:
+				tolere = 1.5
+			elif rang >= 5 and groupe >= 2:
+				tolere = 2.0
+			cran = 1 if rapport <= tolere else 2
+	if lanceur_seul_au_contact:
+		cran += 1
+	return BANDES[mini(cran, 2)]

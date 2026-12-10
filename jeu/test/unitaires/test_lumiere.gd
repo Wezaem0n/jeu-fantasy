@@ -75,7 +75,9 @@ func test_eclairage_selon_le_moment() -> void:
 	assert_eq([jour["ouvert"], jour["leger"], jour["dense"], jour["feu"]], [Combat.VIVE, Combat.VIVE, Combat.FAIBLE, false], "le jour")
 	partie.combat_de_nuit = true
 	var nuit := partie.eclairage_du_combat(-1)
-	assert_eq([nuit["ouvert"], nuit["leger"], nuit["dense"], nuit["feu"]], [Combat.FAIBLE, Combat.OBSCURITE, Combat.OBSCURITE, true], "la nuit")
+	assert_eq([nuit["ouvert"], nuit["leger"], nuit["dense"], nuit["feu"]], [Combat.FAIBLE, Combat.OBSCURITE, Combat.OBSCURITE, false], "la nuit, camp caché : pas de feu")
+	assert_eq(partie.executer(OrdreChoisirCamp.new(&"feu")), "")
+	assert_true(partie.eclairage_du_combat(-1)["feu"], "camp avec feu")
 	partie.combat_de_nuit = false
 	var id := partie.population().ajouter_groupe(-1, partie.position, {&"monstres-gobelin": 2}, &"", "site-essai", 1)
 	assert_eq(partie.eclairage_du_combat(id)["ouvert"], Combat.OBSCURITE, "dans un site")
@@ -100,6 +102,7 @@ func test_couvert_des_arbres() -> void:
 	# La nuit dans la clairière : centre en lumière faible, lisière en ténèbres, feu du camp.
 	var partie := _partie()
 	partie.combat_de_nuit = true
+	partie.camp = &"feu"
 	var combat := Combat.preparer(clairiere, partie.groupe, [{"fiche": "monstres-gobelin", "nombre": 2}],
 		Hasard.flux(31, "combat", [3]), catalogue, reglages, 12, partie.eclairage_du_combat(-1))
 	assert_eq(combat.moment, "nuit")

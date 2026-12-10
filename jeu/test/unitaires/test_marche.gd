@@ -115,3 +115,32 @@ func test_la_position_suit_la_sauvegarde() -> void:
 	var relue := Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue)
 	assert_eq(relue.position, partie.position)
 	assert_eq(relue.rencontre_en_attente, partie.rencontre_en_attente)
+
+
+func test_les_points_restent_jusqu_au_crepuscule() -> void:
+	var partie := _partie()
+	partie.points_de_marche = 1
+	var chemin := _ligne(Vector2i.ZERO, Vector2i(6, 0))
+	var faits := OrdreMarcher.new(chemin).pas_faits(partie)
+	var depense := 0
+	for c in faits:
+		depense += partie.monde().cout(c)
+	assert_true(depense <= 3, "2 points de l'action + 1 qui restait")
+	assert_eq(partie.executer(OrdreMarcher.new(chemin)), "")
+	assert_eq(partie.points_de_marche, maxi(0, 3 - depense) if depense <= 3 else 0)
+	partie.points_de_marche = 1
+	assert_eq(partie.executer(OrdreFinirJournee.new()), "")
+	assert_eq(partie.points_de_marche, 0, "perdus au crépuscule")
+
+
+func test_le_pic_infranchissable_ne_se_traverse_pas_a_pied() -> void:
+	var partie := _partie()
+	for c: Vector2i in partie.monde().cases:
+		if str(partie.monde().cases[c].get("type", "")) != "Pic infranchissable":
+			continue
+		for v in CarteMonde.voisines(c):
+			if partie.monde().contient(v):
+				partie.position = v
+				assert_string_contains(partie.executer(OrdreMarcher.new([c])), "ne se traverse pas")
+				return
+	pending("pas de Pic sur cette carte")

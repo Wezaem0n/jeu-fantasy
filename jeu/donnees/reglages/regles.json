@@ -31,6 +31,31 @@
    "ca_plus_dex": true,
    "capacites": ["capacites-attaque-sournoise", "capacites-ruse", "capacites-esquive-instinctive", "capacites-evasion", "capacites-insaisissable"]
   },
+  "classes-clerc": {
+   "_regle": "V1 (Provisoire, fil [06]) : Clerc D&D 2024. Départ : chemise de mailles, bouclier, masse d'armes. Sorts : Flamme sacrée, Soins, Mot de guérison (action bonus), Bénédiction, Bouclier de la foi (action bonus). Pas encore : Conduit divin, préparation des sorts.",
+   "equipement_de_depart": {"armure": "equipement-armures-intermediaires", "bouclier": "equipement-boucliers", "main_principale": "armes-masse-d-armes"},
+   "arme": "armes-masse-d-armes",
+   "ca_fixe": 18,
+   "ca_plus_dex": false,
+   "sorts": ["sorts-flamme-sacree", "sorts-soins", "sorts-mot-de-guerison", "sorts-benediction", "sorts-bouclier-de-la-foi"]
+  },
+  "classes-rodeur": {
+   "_regle": "V1 (Provisoire, fil [06]) : Rôdeur D&D 2024. Départ : cuir clouté, cimeterre et épée courte ; arc long et 20 flèches au sac. Attaque supplémentaire au niveau D&D 5. Sort : Soins. Pas encore : Marque du chasseur, Ennemi juré.",
+   "equipement_de_depart": {"armure": "equipement-armure_de_cuir_cloute", "main_principale": "armes-cimeterre", "seconde_main": "armes-epee-courte", "sac": [{"objet": "armes-arc-long", "nombre": 1}, {"objet": "equipement-20_fleches", "nombre": 1}]},
+   "arme": "armes-cimeterre",
+   "ca_fixe": 12,
+   "ca_plus_dex": true,
+   "attaques_par_action": {"1": 1, "5": 2},
+   "sorts": ["sorts-soins"]
+  },
+  "classes-occultiste-warlock": {
+   "_regle": "V1 (Provisoire, fil [06]) : Occultiste D&D 2024. Départ : armure de cuir, dague. Décharge occulte (attaque de sort, Charisme). Magie de pacte : mana rendu au repos court. Pas encore : manifestations occultes.",
+   "equipement_de_depart": {"armure": "equipement-armures-legeres", "main_principale": "armes-dague"},
+   "arme": "armes-dague",
+   "ca_fixe": 11,
+   "ca_plus_dex": true,
+   "sorts_d_attaque": ["sorts-decharge-occulte"]
+  },
   "classes-magicien": {
    "equipement_de_depart": {"main_principale": "armes-baton"},
       "arme": "armes-baton",

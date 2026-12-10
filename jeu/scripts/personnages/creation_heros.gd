@@ -27,7 +27,8 @@ const DOMAINE: String = "creation"
 ## Espèces et classes proposées par l'écran en J1 (proposition de [03], Provisoire).
 ## La vérification accepte toute espèce jouable et toute classe du catalogue.
 const ESPECES_J1: Array[StringName] = [&"especes-humain", &"especes-nain"]
-const CLASSES_J1: Array[StringName] = [&"classes-guerrier", &"classes-magicien", &"classes-roublard"]
+const CLASSES_J1: Array[StringName] = [&"classes-guerrier", &"classes-magicien", &"classes-roublard",
+	&"classes-clerc", &"classes-rodeur", &"classes-occultiste-warlock"]
 
 
 ## Les 3 séries de la seed, chacune de 6 valeurs entre 3 et 18, dans l'ordre du tirage.

@@ -104,7 +104,8 @@ func test_un_heros_stabilise_reprend_1_pv_a_la_fin_de_l_action_suivante() -> voi
 		var rechargee := Partie.depuis_dict(partie.vers_dict(), catalogue)
 		assert_eq(rechargee.heros_principal().reprise_dans, 1, "l'attente se sauvegarde")
 		assert_eq(partie.executer(OrdreCombattre.new([{"fiche": "monstres-kobold", "nombre": 1}])), "Aucun héros en état de combattre.")
-		assert_eq(partie.executer(OrdreSeReposer.new(&"court")), "")
+		# Sans dé de vie dépensé, seule la reprise joue (les dés de vie : test_repos).
+		assert_eq(partie.executer(OrdreSeReposer.new(&"court").avec_des_de_vie(heros.identifiant, 0)), "")
 		assert_eq(heros.pv, 1)
 		assert_eq(heros.reprise_dans, 0)
 		break
@@ -117,7 +118,9 @@ func test_finir_la_journee_fait_aussi_reprendre_1_pv() -> void:
 	heros.pv = 0
 	heros.reprise_dans = 1
 	partie.executer(OrdreFinirJournee.new())
-	assert_eq(heros.pv, 1)
+	# 4 actions libres = repos long (écart E3 de [01]) : il se remet entièrement.
+	assert_eq(heros.pv, heros.pv_max)
+	assert_eq(heros.reprise_dans, 0)
 
 
 func test_estimation_dans_la_salle_du_donjon() -> void:

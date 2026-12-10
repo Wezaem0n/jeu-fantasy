@@ -273,6 +273,21 @@ static func butin(combat: Combat, catalogue: Catalogue) -> Array:
 	return objets
 
 
+## Les charges dépensées pendant le combat restent dépensées jusqu'au repos (écart E2).
+static func _garder_les_charges(c: Combattant, p: Personnage) -> void:
+	var niveau_dnd := RegleReussite.niveau_dnd(p.niveau)
+	for fiche in c.capacites:
+		var id := String(fiche.identifiant)
+		var maximum := Combattant.utilisations_de(fiche, niveau_dnd)
+		if maximum <= 0 or not c.ressources.has(id) or not Repos.charges_gardees(fiche):
+			continue
+		var utilisees := maximum - int(c.ressources[id])
+		if utilisees > 0:
+			p.charges_utilisees[id] = utilisees
+		else:
+			p.charges_utilisees.erase(id)
+
+
 func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 	var survivants: Array[Personnage] = []
 	for c in heros:
@@ -280,6 +295,7 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 		p.pv = maxi(0, c.pv)
 		p.mana_depense += maxi(0, c.mana_depart - c.mana)
 		p.armure_de_mage = c.armure_de_mage
+		_garder_les_charges(c, p)
 		if not c.mort:
 			survivants.append(p)
 			# 2 fins d'action : celle du combat, puis la suivante.

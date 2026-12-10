@@ -31,6 +31,11 @@ var jour_de_mort: int = 0
 var reprise_dans: int = 0
 ## Mana dépensé depuis le dernier repos long (la réserve vient du niveau et de la classe).
 var mana_depense: int = 0
+## Dés de vie dépensés (Repos : un dé par rang, rendus à moitié par le repos long).
+var des_de_vie_depenses: int = 0
+## Charges de capacités utilisées depuis leur dernière recharge (id de capacité -> nombre),
+## gardées d'un combat à l'autre (écart E2 de [01]).
+var charges_utilisees: Dictionary = {}
 ## Sorts préparés au dernier repos long (ids ; vide = préparation par défaut), Grimoire.
 var sorts_prepares: Array[String] = []
 ## Armure de mage active jusqu'au crépuscule (fiche : durée « crépuscule », fil [01]).
@@ -104,6 +109,8 @@ func vers_dict() -> Dictionary:
 		"cle_hasard": cle_hasard,
 	}.merged({"sorts_prepares": sorts_prepares.duplicate()} if not sorts_prepares.is_empty() else {}) \
 		.merged({"armure_de_mage": true} if armure_de_mage else {}) \
+		.merged({"des_de_vie_depenses": des_de_vie_depenses} if des_de_vie_depenses > 0 else {}) \
+		.merged({"charges_utilisees": charges_utilisees.duplicate()} if not charges_utilisees.is_empty() else {}) \
 		.merged({"dons": dons.duplicate(true)} if not dons.is_empty() else {}) \
 		.merged({"equipe": equipe.duplicate(true)} if not equipe.is_empty() else {}) \
 		.merged({"harmonises": harmonises.duplicate()} if not harmonises.is_empty() else {}) \
@@ -135,6 +142,10 @@ static func depuis_dict(donnees: Dictionary) -> Personnage:
 	personnage.reprise_dans = int(donnees.get("reprise_dans", 0))
 	personnage.mana_depense = int(donnees.get("mana_depense", 0))
 	personnage.armure_de_mage = bool(donnees.get("armure_de_mage", false))
+	personnage.des_de_vie_depenses = int(donnees.get("des_de_vie_depenses", 0))
+	var charges: Dictionary = donnees.get("charges_utilisees", {})
+	for id: Variant in charges:
+		personnage.charges_utilisees[str(id)] = int(charges[id])
 	for id: Variant in donnees.get("sorts_prepares", []):
 		personnage.sorts_prepares.append(str(id))
 	personnage.cle_hasard = str(donnees.get("cle_hasard", ""))

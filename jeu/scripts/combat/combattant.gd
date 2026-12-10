@@ -317,14 +317,16 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 		if fiche_sort:
 			c.sorts.append(fiche_sort)
 	# Capacités de classe du paquetage, gardées si le niveau D&D les donne déjà ;
-	# leurs utilisations viennent de la fiche (rendues par les repos, fil [01]).
+	# leurs utilisations viennent de la fiche, moins celles déjà dépensées depuis la
+	# dernière recharge (Repos, écart E2 de [01]).
 	for id_capacite: Variant in paquetage.get("capacites", []):
 		var capacite_fiche := catalogue.fiche(StringName(str(id_capacite)))
 		if capacite_fiche and int(capacite_fiche.valeur("niveau_obtention", 1)) <= RegleReussite.niveau_dnd(p.niveau):
 			c.capacites.append(capacite_fiche)
 			var utilisations := Combattant.utilisations_de(capacite_fiche, RegleReussite.niveau_dnd(p.niveau))
 			if utilisations > 0:
-				c.ressources[String(capacite_fiche.identifiant)] = utilisations
+				var deja := int(p.charges_utilisees.get(String(capacite_fiche.identifiant), 0)) if Repos.charges_gardees(capacite_fiche) else 0
+				c.ressources[String(capacite_fiche.identifiant)] = maxi(0, utilisations - deja)
 	_appliquer_les_dons(c, p)
 	return c
 

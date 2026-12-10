@@ -724,14 +724,27 @@ func _faire_avancer_les_reprises(actions: int) -> void:
 
 
 func _sur_crepuscule(jour: int, non_jouees: int) -> void:
-	# Les actions non jouées passent aussi le temps (repos de [01]).
+	# Les actions non jouées passent aussi le temps, et reposent le groupe (écart E3 de
+	# [01] : 1 = repos court, 2 ou 3 = moyen, 4 = long).
 	if non_jouees > 0:
 		_faire_avancer_les_reprises(non_jouees)
+		_reposer_au_crepuscule(jour, non_jouees)
 	points_de_marche = 0
 	# Les sorts « jusqu'au crépuscule » (Armure de mage) cessent.
 	for p in groupe:
 		p.armure_de_mage = false
 	bus.annoncer(&"crepuscule", {"jour": jour, "actions_non_jouees": non_jouees})
+
+
+func _reposer_au_crepuscule(jour: int, non_jouees: int) -> void:
+	var duree := Repos.duree_des_actions_libres(non_jouees)
+	if duree == &"" or not bool(reglages.valeur("repos.actions_libres_reposent", true)):
+		return
+	var effets := {}
+	for p in groupe:
+		var flux := Hasard.flux(hasard.seed_partie, Repos.DOMAINE, [jour, "crepuscule", p.identifiant])
+		effets[p.identifiant] = Repos.appliquer(p, duree, flux, catalogue, reglages)
+	bus.annoncer(&"repos", {"duree": String(duree), "jour": jour, "effets": effets, "actions_libres": non_jouees})
 
 
 func _sur_nuit(jour: int) -> void:

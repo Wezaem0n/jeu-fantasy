@@ -143,3 +143,6 @@ func _reposer(partie: Partie, duree_faite: StringName, complet: bool) -> void:
 		if complet and harmonisations.has(p.identifiant):
 			p.harmonises.append(str(harmonisations[p.identifiant]))
 	partie.bus.annoncer(&"repos", {"duree": String(duree_faite), "jour": partie.horloge.jour, "effets": effets})
+	# Veillée : un repos long complet rapproche le groupe (+1, 1 fois par jour, [03]).
+	if complet and duree_faite == &"long":
+		partie.evenement_affinite("veillee", partie.groupe)

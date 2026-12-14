@@ -355,11 +355,24 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 			niveau_moyen += p.niveau
 		niveau_moyen /= maxi(1, vivants.size())
 		var xp_moyenne := Progression.xp_pour_niveau_fractionnaire(niveau_moyen)
+		# Affinité ([03]) : la cohésion des présents règle l'XP de −10 % à +10 %, et un
+		# élève (Mentor et élève) gagne 10 % de plus.
+		var presents: Array[Personnage] = []
+		for c in heros:
+			if c.personnage:
+				presents.append(c.personnage)
+		var ids: Array[String] = []
+		for p in presents:
+			ids.append(p.identifiant)
+		var mult_cohesion := Affinites.mult_xp(partie.affinites.cohesion(ids))
 		for p in survivants:
-			var gain := part
+			var gain := roundi(part * mult_cohesion * (1.1 if partie.affinites.est_eleve(p, presents) else 1.0))
 			if bool(partie.reglages.valeur("progression.rattrapage_x3", true)):
 				gain = Progression.xp_creditee(p.xp, part, xp_moyenne)
 			partie.donner_xp(p, gain)
+	# Combat gagné : +2 d'affinité entre les présents restés debout (3 fois par jour, [03]).
+	if str(bilan["issue"]) in ["victoire", "monstres_fuient"]:
+		partie.evenement_affinite("combat_gagne", survivants)
 	# Les morts en dernier : la succession lit le groupe tel qu'il est après le combat.
 	for c in heros:
 		if c.mort:

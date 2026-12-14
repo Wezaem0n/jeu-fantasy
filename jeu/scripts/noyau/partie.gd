@@ -77,6 +77,8 @@ var _objet_suivant: int = 1
 var quetes: Array[Dictionary] = []
 ## La renommée auprès de chaque faction (fil [04]).
 var renommee: Dictionary = {}
+## Les affinités entre membres du groupe ([03], Proposé).
+var affinites := Affinites.new()
 ## Crée le plan d'une rencontre : (partie, numéro) -> GrillePlan. Pas sauvegardé :
 ## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
 ## du biome et les salles de donjon ([02] 2.9) prendront la place.
@@ -422,6 +424,8 @@ func ajouter_compagnon(compagnon: Personnage) -> String:
 	compagnon.jour_arrivee = horloge.jour
 	equiper_au_depart(compagnon)
 	groupe.append(compagnon)
+	affinites.accueillir(compagnon, groupe, hasard.seed_partie)
+	synchroniser_loyaute()
 	bus.annoncer(&"compagnon_arrive", {"identifiant": compagnon.identifiant})
 	return ""
 
@@ -552,6 +556,13 @@ func ressusciter(mort: Personnage) -> void:
 	mort.reprise_dans = 0
 	groupe.push_front(mort)
 	heritier_attendu = {}
+	# Affinité ([03]) : +15 entre le ressuscité et le héros principal, +5 avec les autres.
+	var principal := heros_principal()
+	for autre in groupe:
+		if autre != mort:
+			var pts := Affinites.points("resurrection_payee") if autre == principal else 5
+			_noter_affinite(mort, autre, affinites.ajuster(mort.identifiant, autre.identifiant, pts))
+	synchroniser_loyaute()
 	bus.annoncer(&"resurrection", {"identifiant": mort.identifiant})
 
 
@@ -562,6 +573,13 @@ func accueillir_heritier(heritier: Personnage) -> void:
 	Progression.appliquer(heritier, hasard.seed_partie, catalogue)
 	equiper_au_depart(heritier)
 	groupe.push_front(heritier)
+	# Affinité de départ ([03]) : le nouveau héros est de la famille du mort (R13).
+	var du_mort: Personnage = null
+	for m in morts:
+		if m.identifiant == str(heritier_attendu.get("mort", "")):
+			du_mort = m
+	affinites.accueillir(heritier, groupe, hasard.seed_partie, du_mort)
+	synchroniser_loyaute()
 	heritier_attendu = {}
 	bus.annoncer(&"heritier_cree", {"identifiant": heritier.identifiant})
 
@@ -624,6 +642,7 @@ func vers_dict() -> Dictionary:
 		"objet_suivant": _objet_suivant,
 		"quetes": quetes.duplicate(true),
 		"renommee": renommee.duplicate(),
+		"affinites": affinites.vers_dict(),
 		"cases_connues": cases_connues.keys().map(func(c: Vector2i) -> Array: return [c.x, c.y]),
 		"groupes_vus": groupes_vus.duplicate(true),
 		"lieux_trouves": lieux_trouves.duplicate(),
@@ -699,6 +718,7 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	partie._objet_suivant = int(donnees.get("objet_suivant", 1))
 	for q: Dictionary in donnees.get("quetes", []):
 		partie.quetes.append(QueteJ1.depuis_dict(q))
+	partie.affinites = Affinites.depuis_dict(donnees.get("affinites", {}))
 	var renommee_lue: Dictionary = donnees.get("renommee", {})
 	for faction: String in renommee_lue:
 		partie.renommee[faction] = int(renommee_lue[faction])
@@ -1097,18 +1117,78 @@ func _sur_aube(jour: int) -> void:
 	bus.annoncer(&"aube", {"jour": jour})
 
 
-## Les salaires des compagnons, à l'aube (3 × 1,06^N po par jour, Validé). Impayé,
-## le compagnon s'en va (Provisoire, en attendant [03] et [05]).
+## Les salaires des compagnons, à l'aube (3 × 1,06^N po par jour, Validé). Impayé
+## ([03] affinité, Proposé) : −3 d'affinité avec le héros principal par jour, et le
+## compagnon part au 7e jour d'affilée.
 func _payer_les_salaires() -> void:
+	var principal := heros_principal()
+	var jours_max := int(reglages.valeur("auberge.jours_impayes_depart", 7))
 	for p in groupe.duplicate():
 		if p.role != &"compagnon" or p.mort or p.statut == &"part":
 			continue
 		var salaire := Auberge.salaire_pc(p.niveau)
 		if tresor_pc >= salaire:
 			tresor_pc -= salaire
-		else:
-			groupe.erase(p)
-			bus.annoncer(&"compagnon_parti", {"identifiant": p.identifiant, "raison": "salaire impayé"})
+			p.jours_impayes = 0
+			continue
+		p.jours_impayes += 1
+		if principal:
+			_noter_affinite(p, principal, affinites.ajuster(p.identifiant, principal.identifiant, Affinites.points("salaire_impaye_jour")))
+		bus.annoncer(&"salaire_impaye", {"identifiant": p.identifiant, "jours": p.jours_impayes})
+		if p.jours_impayes >= jours_max:
+			partir(p, "salaire impayé")
+	synchroniser_loyaute()
+	# Loyauté à −100 : il part aussitôt ([03]).
+	for p in groupe.duplicate():
+		if p.role == &"compagnon" and principal and affinites.valeur(p.identifiant, principal.identifiant) <= Affinites.MIN:
+			partir(p, "loyauté perdue")
+
+
+## Un compagnon quitte le groupe ([03]) : ses paires sont effacées, ses objets du sac
+## restent au groupe (au coffre), son équipement porté part avec lui.
+func partir(p: Personnage, raison: String) -> void:
+	if not groupe.has(p):
+		return
+	groupe.erase(p)
+	affinites.oublier(p.identifiant)
+	for o: Dictionary in p.sac:
+		coffre.append(o)
+	p.sac.clear()
+	bus.annoncer(&"compagnon_parti", {"identifiant": p.identifiant, "raison": raison})
+
+
+## La loyauté d'un compagnon est son affinité avec le héros principal (copie dans
+## Personnage.affinite, lue par le changement de statut).
+func synchroniser_loyaute() -> void:
+	var principal := heros_principal()
+	if principal == null:
+		return
+	for p in groupe:
+		if p != principal:
+			p.affinite = affinites.valeur(p.identifiant, principal.identifiant)
+
+
+## Un événement d'affinité sur les membres présents (vivants) ; annonce les paires qui
+## changent d'au moins 5 points en tout.
+func evenement_affinite(evenement: String, presents: Array[Personnage]) -> void:
+	var ids: Array[String] = []
+	for p in presents:
+		if not p.mort and groupe.has(p):
+			ids.append(p.identifiant)
+	var changes := affinites.evenement_groupe(evenement, ids, horloge.jour)
+	for k: String in changes:
+		var duo := k.split("|")
+		_noter_affinite(membre(duo[0]), membre(duo[1]), int(changes[k]))
+	synchroniser_loyaute()
+
+
+func _noter_affinite(a: Personnage, b: Personnage, delta: int) -> void:
+	if a == null or b == null or delta == 0:
+		return
+	var v := affinites.valeur(a.identifiant, b.identifiant)
+	# Un message à chaque changement d'au moins 5 points ([03] affichage).
+	if absi(delta) >= 5:
+		bus.annoncer(&"affinite_changee", {"paire": [a.identifiant, b.identifiant], "changement": delta, "valeur": v})
 
 
 func _sur_fin_de_mois(mois: int) -> void:

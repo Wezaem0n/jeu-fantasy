@@ -88,7 +88,7 @@ func appliquer(partie: Partie) -> void:
 			if bool(q["chef_enfui"]):
 				or_po = roundi(or_po * float(partie.reglages.valeur("quetes.part_or_chef_enfui", 0.5)))
 			partie.tresor_pc += or_po * 100
-			var xp := QueteJ1.xp_de_recompense(q, partie.heros_principal().niveau)
+			var xp := QueteJ1.xp_de_recompense(q, partie.heros_principal().niveau, partie.reglages)
 			for p in partie.groupe.duplicate():
 				partie.donner_xp(p, xp)
 			var faction := str(q["donneur"].get("faction", ""))

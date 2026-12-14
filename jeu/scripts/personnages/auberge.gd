@@ -20,8 +20,10 @@ const DOMAINE := "auberge"
 
 ## Le niveau du joueur normal au jour donné : il atteint le niveau L au jour
 ## 0,18 × (L² − 1), 1,5 fois moins vite que l'aventurier actif (Proposé).
-static func niveau_du_joueur_normal(jour: int) -> float:
-	return sqrt(jour / 0.18 + 1.0)
+## La courbe suit le drapeau options.prog.courbe ([03] point 2) : 0,18 × coef / 0,12.
+static func niveau_du_joueur_normal(jour: int, reglages: Reglages = null) -> float:
+	var coef := 0.18 * OptionsV1.coef_courbe(reglages) / OptionsV1.COEF_COURBE_A
+	return sqrt(jour / coef + 1.0)
 
 
 ## Le niveau normal du jour, fixe pour un jour donné (courbe_longue.md de [01], [02] et
@@ -32,20 +34,21 @@ static func niveau_normal(jour: int, reglages: Reglages = null) -> float:
 	var fin := float(reglages.valeur("progression.niveau_normal.jour_fin", 90)) if reglages else 90.0
 	var r_fin := float(reglages.valeur("progression.niveau_normal.r_fin", 0.83)) if reglages else 0.83
 	var r := 1.0 if jour <= debut else (r_fin if jour >= fin else lerpf(1.0, r_fin, (jour - debut) / (fin - debut)))
-	return niveau_du_joueur_normal(jour) * r
+	return niveau_du_joueur_normal(jour, reglages) * r
 
 
-static func prime_po(niveau: int) -> int:
-	return maxi(50 * niveau, 5 * niveau * niveau)
+## Prime d'un compagnon ([03] 9b, drapeau options.groupe.prime ; A = le plus grand de
+## 50 × N et 5 × N² po, à la part max(25 × N, 2,5 × N²)).
+static func prime_po(niveau: int, reglages: Reglages = null) -> int:
+	return OptionsV1.prime_po(reglages, niveau, false)
 
 
-## Prime d'un compagnon à la part : la moitié, max(25 × N, 2,5 × N²) ([03] 9b, Proposé).
-static func prime_part_po(niveau: int) -> int:
-	return maxi(25 * niveau, floori(2.5 * niveau * niveau))
+static func prime_part_po(niveau: int, reglages: Reglages = null) -> int:
+	return OptionsV1.prime_po(reglages, niveau, true)
 
 
-static func prime_selon_statut(niveau: int, statut: StringName) -> int:
-	return prime_part_po(niveau) if statut == &"part" else prime_po(niveau)
+static func prime_selon_statut(niveau: int, statut: StringName, reglages: Reglages = null, jour_1: bool = false) -> int:
+	return OptionsV1.prime_po(reglages, niveau, statut == &"part", jour_1)
 
 
 ## Salaire journalier en pièces de cuivre (1 po = 100 pc), pour compter juste.
@@ -62,8 +65,9 @@ static func niveau_d_arrivee(flux: FluxHasard, jour: int, niveau_moyen: float, r
 ## La même règle, pure : tirage du marché donné (0 à 1) et niveau normal du jour donné.
 static func niveau_d_arrivee_pour(niveau_moyen: float, normal: float, tirage: float, reglages: Reglages) -> int:
 	var marche := lerpf(float(reglages.valeur("auberge.marche_min", 0.5)), float(reglages.valeur("auberge.marche_max", 1.0)), tirage) * normal
-	var rattrapage := sqrt(maxf(0.0, niveau_moyen * niveau_moyen - 670.0))
-	return clampi(roundi(maxf(rattrapage, marche)), 1, Progression.NIVEAU_MAX)
+	# Drapeau options.groupe.arrivee ([03] point 7) : A le plus grand des deux, B le
+	# rattrapage seul, C le marché seul.
+	return clampi(roundi(OptionsV1.niveau_d_arrivee(reglages, niveau_moyen, marche)), 1, Progression.NIVEAU_MAX)
 
 
 ## Les candidats d'une ville au jour donné, chacun {personnage (dict), prime_po}.
@@ -88,7 +92,7 @@ static func tirer_candidats(seed_partie: int, ville: StringName, jour: int, nive
 		var chance := int(reglages.valeur("auberge.chance_preference_part", 50))
 		p.preference = &"part" if Hasard.flux(seed_partie, DOMAINE, [String(ville), jour, i + 1, "preference"]).reussite(chance) else &"solde"
 		p.statut = p.preference
-		candidats.append({"personnage": p.vers_dict(), "prime_po": prime_selon_statut(niveau, p.statut)})
+		candidats.append({"personnage": p.vers_dict(), "prime_po": prime_selon_statut(niveau, p.statut, reglages, jour <= 1)})
 	return candidats
 
 

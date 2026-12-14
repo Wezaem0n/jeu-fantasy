@@ -16,9 +16,9 @@ func possible_sans_heros() -> bool:
 	return true
 
 
+## Drapeau options.groupe.resurrection ([03] 8b) : A et C 500 + 5 × N², B 500 po.
 static func prix_po(niveau: int, reglages: Reglages) -> int:
-	return int(reglages.valeur("succession.resurrection_base_po", 500)) \
-		+ int(reglages.valeur("succession.resurrection_par_niveau_carre_po", 5)) * niveau * niveau
+	return OptionsV1.prix_resurrection_po(reglages, niveau)
 
 
 func _mort(partie: Partie) -> Personnage:
@@ -34,6 +34,9 @@ func verifier(partie: Partie) -> String:
 	var mort := _mort(partie)
 	if mort == null:
 		return "Aucun héros mort à ressusciter."
+	if OptionsV1.quete_de_resurrection(partie.reglages, mort.niveau):
+		# Option C : la quête du temple n'existe pas encore (à venir avec les quêtes de [04]).
+		return "Le temple demande d'abord une quête pour un héros de ce niveau."
 	var prix := prix_po(mort.niveau, partie.reglages)
 	if partie.tresor_pc < prix * 100:
 		return "Il faut %d po au temple (trésor : %d po)." % [prix, partie.tresor_pc / 100]

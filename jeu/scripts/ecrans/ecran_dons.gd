@@ -38,7 +38,7 @@ func ouvrir(partie_en_cours: Partie) -> void:
 func a_choisir() -> Array[Dictionary]:
 	var liste: Array[Dictionary] = []
 	for p in partie.groupe:
-		var paliers := DonsPalier.paliers_a_choisir(p)
+		var paliers := DonsPalier.paliers_a_choisir(p, partie.reglages)
 		if not paliers.is_empty():
 			liste.append({"personnage": p, "palier": paliers[0]})
 	return liste

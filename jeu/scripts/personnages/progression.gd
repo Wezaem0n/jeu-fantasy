@@ -11,7 +11,8 @@ extends RefCounted
 ##   au bout du rang, les PV valent exactement ceux du niveau D&D (Proposé).
 ##   Le tirage vient de la seed (domaine « progression », personnage, rang) : il ne
 ##   dépend ni du moment ni de l'ordre des montées.
-## Dons de palier : DonsPalier. Pas encore : points d'étape, rattrapage ×3, XP dégressive.
+## Dons de palier : DonsPalier. Rattrapage ×3 : xp_creditee (drapeau). Pas encore : points
+## d'étape, XP dégressive.
 
 const CHEMIN_TABLE := "res://donnees/reglages/table_xp.json"
 const NIVEAU_MAX := 100
@@ -65,16 +66,37 @@ static func pv_du_rang(p: Personnage, numero_rang: int, seed_partie: int, catalo
 
 ## PV max au niveau donné, à partir des PV du niveau 1.
 static func pv_max_au_niveau(p: Personnage, pv_niveau_1: int, niveau: int, seed_partie: int, catalogue: Catalogue) -> int:
+	var gains := {}
+	for r in range(2, rang(niveau) + 1):
+		gains[r] = pv_du_rang(p, r, seed_partie, catalogue)
+	var total := pv_max_avec_gains(pv_niveau_1, gains, niveau)
+	# Don de palier Endurci : +1 PV max par rang atteint (fil [03], Provisoire).
+	if p.a_le_don("endurci"):
+		total += rang(niveau)
+	return total
+
+
+## Les PV max au niveau donné, avec les gains de rang déjà tirés ({rang: dé + Con}) :
+## chaque gain est versé en 5 parts, une par niveau du rang (arrondi vers le bas).
+static func pv_max_avec_gains(pv_niveau_1: int, gains: Dictionary, niveau: int) -> int:
 	var total := pv_niveau_1
 	var dernier_rang := rang(niveau)
 	for r in range(2, dernier_rang + 1):
-		var gain := pv_du_rang(p, r, seed_partie, catalogue)
 		var niveaux_faits := 5 if r < dernier_rang else niveau - 5 * (r - 1)
-		total += gain * niveaux_faits / 5
-	# Don de palier Endurci : +1 PV max par rang atteint (fil [03], Provisoire).
-	if p.a_le_don("endurci"):
-		total += dernier_rang
+		total += int(gains.get(r, 0)) * niveaux_faits / 5
 	return total
+
+
+## Rattrapage ×3 ([03] R2, cas T05) : un héros sous le niveau moyen du groupe reçoit
+## ×3 jusqu'à l'XP de ce niveau, puis ×1 : écart = XP(niveau moyen) − XP ; 3 × gain si
+## 3 × gain ≤ écart, sinon écart + ⌊gain − écart / 3⌋.
+static func xp_creditee(xp_actuelle: int, gain: int, xp_du_niveau_moyen: int) -> int:
+	var ecart := xp_du_niveau_moyen - xp_actuelle
+	if ecart <= 0 or gain <= 0:
+		return gain
+	if 3 * gain <= ecart:
+		return 3 * gain
+	return ecart + floori(gain - ecart / 3.0)
 
 
 ## Fait monter p d'autant de niveaux que son XP le permet. Renvoie les niveaux gagnés.

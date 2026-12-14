@@ -56,8 +56,12 @@ static func salaire_pc(niveau: int) -> int:
 ## Règle d'arrivée des compagnons ([03] R2, Proposé) : le plus grand de
 ## √(niveau moyen² − 670) et du marché (0,5 à 1,0 × le niveau du joueur normal du jour).
 static func niveau_d_arrivee(flux: FluxHasard, jour: int, niveau_moyen: float, reglages: Reglages) -> int:
-	var marche := lerpf(float(reglages.valeur("auberge.marche_min", 0.5)), float(reglages.valeur("auberge.marche_max", 1.0)), flux.reel()) \
-		* niveau_normal(jour, reglages)
+	return niveau_d_arrivee_pour(niveau_moyen, niveau_normal(jour, reglages), flux.reel(), reglages)
+
+
+## La même règle, pure : tirage du marché donné (0 à 1) et niveau normal du jour donné.
+static func niveau_d_arrivee_pour(niveau_moyen: float, normal: float, tirage: float, reglages: Reglages) -> int:
+	var marche := lerpf(float(reglages.valeur("auberge.marche_min", 0.5)), float(reglages.valeur("auberge.marche_max", 1.0)), tirage) * normal
 	var rattrapage := sqrt(maxf(0.0, niveau_moyen * niveau_moyen - 670.0))
 	return clampi(roundi(maxf(rattrapage, marche)), 1, Progression.NIVEAU_MAX)
 

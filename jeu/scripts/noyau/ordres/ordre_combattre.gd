@@ -314,8 +314,18 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 		# fois trop faible face à la table Validée ; question posée à Alexandre).
 		var xp_total := roundi(int(bilan["xp"]) * float(partie.reglages.valeur("progression.xp_combat_mult", 1.0)))
 		var part := xp_total / survivants.size()
+		# Rattrapage ×3 sous le niveau moyen du groupe ([03] R2 ; drapeau).
+		var niveau_moyen := 0.0
+		var vivants := partie.groupe.filter(func(p: Personnage) -> bool: return not p.mort)
+		for p: Personnage in vivants:
+			niveau_moyen += p.niveau
+		niveau_moyen /= maxi(1, vivants.size())
+		var xp_moyenne := Progression.xp_pour_niveau_fractionnaire(niveau_moyen)
 		for p in survivants:
-			partie.donner_xp(p, part)
+			var gain := part
+			if bool(partie.reglages.valeur("progression.rattrapage_x3", true)):
+				gain = Progression.xp_creditee(p.xp, part, xp_moyenne)
+			partie.donner_xp(p, gain)
 	# Les morts en dernier : la succession lit le groupe tel qu'il est après le combat.
 	for c in heros:
 		if c.mort:

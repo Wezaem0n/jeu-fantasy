@@ -37,8 +37,12 @@ func appliquer_correctifs(dossier: String) -> void:
 			continue
 		for variante: Dictionary in (contenu as Dictionary).get("variantes", []):
 			_ajouter_variante(variante)
-		# « correctifs » (sorts de [02]) ou « fiches » (recettes des capacités de [02]).
-		for correctif: Dictionary in (contenu as Dictionary).get("correctifs", []) + (contenu as Dictionary).get("fiches", []):
+		# « correctifs » (sorts de [02]), « fiches » (recettes des capacités de [02]),
+		# « pouvoirs_generiques » et « correctifs_monstres » (recettes des monstres de [02]).
+		var liste: Array = []
+		for cle in ["correctifs", "fiches", "pouvoirs_generiques", "correctifs_monstres"]:
+			liste.append_array((contenu as Dictionary).get(cle, []))
+		for correctif: Dictionary in liste:
 			var id := StringName(str(correctif.get("from", "")))
 			var donnees: Dictionary = correctif.get("data", {})
 			# Capacité 2024 sans fiche dans l'app (« fiche_a_creer » des recettes de [02]) :

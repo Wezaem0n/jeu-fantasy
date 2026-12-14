@@ -32,7 +32,7 @@ static func objet_relu(d: Dictionary) -> Dictionary:
 	for cle in ["nombre", "valeur_pc"]:
 		if o.has(cle):
 			o[cle] = int(o[cle])
-	for cle in ["nom", "rarete"]:
+	for cle in ["nom", "rarete", "nom_identifie"]:
 		if o.has(cle):
 			o[cle] = str(o[cle])
 	if o.has("parts"):

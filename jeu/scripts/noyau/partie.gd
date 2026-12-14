@@ -99,6 +99,10 @@ var lieux_trouves: Dictionary = {}
 ## Vrai quand la rencontre en attente vient d'un groupe qui s'est approché (E7) : le
 ## combat prend alors l'action suivante.
 var rencontre_par_approche: bool = false
+## Conseil d'anneau (ConseilAnneau) : anneaux déjà annoncés « prêt » à l'aube, et
+## anneaux pour lesquels le joueur a coché « Ne plus me prévenir » (anneau -> true).
+var anneaux_prets: Dictionary = {}
+var anneaux_sans_avertir: Dictionary = {}
 var cases_fouillees: Dictionary = {}
 var cases_explorees: Dictionary = {}
 
@@ -505,7 +509,7 @@ func _prevoir_heritier(mort: Personnage) -> void:
 	var niveau_arrivee := 1
 	if vivants.is_empty():
 		var part_normal := float(reglages.valeur("succession.part_joueur_normal_sans_compagnon", 0.5))
-		niveau_arrivee = clampi(floori(part_normal * Auberge.niveau_du_joueur_normal(horloge.jour + delai)), 1, Progression.NIVEAU_MAX)
+		niveau_arrivee = clampi(floori(part_normal * Auberge.niveau_normal(horloge.jour + delai, reglages)), 1, Progression.NIVEAU_MAX)
 	else:
 		var niveau_moyen := 0.0
 		for compagnon in vivants:
@@ -625,6 +629,8 @@ func vers_dict() -> Dictionary:
 		"lieux_trouves": lieux_trouves.duplicate(),
 		"cases_fouillees": cases_fouillees.duplicate(),
 		"cases_explorees": cases_explorees.duplicate(),
+		"anneaux_prets": anneaux_prets.keys(),
+		"anneaux_sans_avertir": anneaux_sans_avertir.keys(),
 	}
 	# La population n'est écrite qu'une fois posée : avant, la seed suffit à la refaire.
 	if _population:
@@ -706,6 +712,10 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	var trouves: Dictionary = donnees.get("lieux_trouves", {})
 	for id: Variant in trouves:
 		partie.lieux_trouves[str(id)] = int(trouves[id])
+	for a: Variant in donnees.get("anneaux_prets", []):
+		partie.anneaux_prets[int(a)] = true
+	for a: Variant in donnees.get("anneaux_sans_avertir", []):
+		partie.anneaux_sans_avertir[int(a)] = true
 	for cle in ["cases_fouillees", "cases_explorees"]:
 		var lues: Dictionary = donnees.get(cle, {})
 		for c: Variant in lues:
@@ -789,6 +799,49 @@ func _test_d_approche(jour: int, action: int) -> void:
 		groupes_vus[int(g["id"])] = {"case": [position.x, position.y], "jour": jour}
 		bus.annoncer(&"approche", {"groupe": int(g["id"]), "case": [position.x, position.y], "jour": jour, "action": action})
 		return
+
+
+## Les héros qui marchent ensemble (vivants), et le niveau le plus bas parmi eux
+## (le premier qui tombe ; conseil d'anneau).
+func taille_du_groupe() -> int:
+	return groupe.filter(func(p: Personnage) -> bool: return not p.mort).size()
+
+
+func niveau_du_groupe() -> int:
+	var bas := 0
+	for p in groupe:
+		if not p.mort and (bas == 0 or p.niveau < bas):
+			bas = p.niveau
+	return bas
+
+
+## L'anneau pour lequel ce chemin doit afficher le panneau de conseil : le premier anneau
+## de niveau 2 ou plus où il entre et dont le conseil n'est pas atteint (sauf « Ne plus me
+## prévenir »), ou 0.
+func anneau_a_signaler(chemin: Array[Vector2i]) -> int:
+	var anneau_actuel := monde().anneau(position)
+	for c in chemin:
+		var a := monde().anneau(c)
+		if a > anneau_actuel and a >= 2 and not anneaux_sans_avertir.has(a) \
+				and niveau_du_groupe() < ConseilAnneau.niveau_conseille(a, taille_du_groupe(), reglages):
+			return a
+		anneau_actuel = maxi(anneau_actuel, a)
+	return 0
+
+
+## À l'aube : « Votre groupe est prêt pour l'anneau p » quand le niveau du groupe atteint
+## le conseil d'un anneau, une fois par anneau.
+func _annoncer_les_anneaux_prets(jour: int) -> void:
+	var taille := taille_du_groupe()
+	if taille == 0:
+		return
+	var niveau := niveau_du_groupe()
+	var anneaux := ceili(float(reglages.valeur("carte.rayon", 60)) / float(reglages.valeur("carte.largeur_anneau", 6)))
+	for a in range(2, anneaux + 1):
+		if anneaux_prets.has(a) or niveau < ConseilAnneau.niveau_conseille(a, taille, reglages):
+			continue
+		anneaux_prets[a] = true
+		bus.annoncer(&"anneau_pret", {"anneau": a, "conseil": ConseilAnneau.niveau_conseille(a, taille, reglages), "jour": jour})
 
 
 ## Les errants à l'aube (écart E7 de [01], Proposé) : chaque groupe errant avance d'une
@@ -1036,6 +1089,7 @@ func _sur_aube(jour: int) -> void:
 			marchand.nouvelle_semaine(hasard.seed_partie, VILLE_DE_DEPART, semaine, reglages, ville.habitants)
 			bus.annoncer(&"marchand_nouvelle_semaine", {"semaine": semaine, "jour": jour})
 	_payer_les_salaires()
+	_annoncer_les_anneaux_prets(jour)
 	if not heritier_attendu.is_empty() and not heritier_a_creer() and jour >= int(heritier_attendu["jour_arrivee"]):
 		faire_arriver_heritier()
 	if _population:

@@ -24,6 +24,17 @@ static func niveau_du_joueur_normal(jour: int) -> float:
 	return sqrt(jour / 0.18 + 1.0)
 
 
+## Le niveau normal du jour, fixe pour un jour donné (courbe_longue.md de [01], [02] et
+## [03], Proposé) : L_norm × r, r = 1 jusqu'au jour 15, puis une baisse en ligne droite
+## jusqu'à 0,83 au jour 90, puis 0,83. Sert au marché de l'auberge (R2) et à l'héritier (R13).
+static func niveau_normal(jour: int, reglages: Reglages = null) -> float:
+	var debut := float(reglages.valeur("progression.niveau_normal.jour_debut", 15)) if reglages else 15.0
+	var fin := float(reglages.valeur("progression.niveau_normal.jour_fin", 90)) if reglages else 90.0
+	var r_fin := float(reglages.valeur("progression.niveau_normal.r_fin", 0.83)) if reglages else 0.83
+	var r := 1.0 if jour <= debut else (r_fin if jour >= fin else lerpf(1.0, r_fin, (jour - debut) / (fin - debut)))
+	return niveau_du_joueur_normal(jour) * r
+
+
 static func prime_po(niveau: int) -> int:
 	return maxi(50 * niveau, 5 * niveau * niveau)
 
@@ -46,7 +57,7 @@ static func salaire_pc(niveau: int) -> int:
 ## √(niveau moyen² − 670) et du marché (0,5 à 1,0 × le niveau du joueur normal du jour).
 static func niveau_d_arrivee(flux: FluxHasard, jour: int, niveau_moyen: float, reglages: Reglages) -> int:
 	var marche := lerpf(float(reglages.valeur("auberge.marche_min", 0.5)), float(reglages.valeur("auberge.marche_max", 1.0)), flux.reel()) \
-		* niveau_du_joueur_normal(jour)
+		* niveau_normal(jour, reglages)
 	var rattrapage := sqrt(maxf(0.0, niveau_moyen * niveau_moyen - 670.0))
 	return clampi(roundi(maxf(rattrapage, marche)), 1, Progression.NIVEAU_MAX)
 

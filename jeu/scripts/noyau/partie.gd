@@ -96,6 +96,9 @@ var groupes_vus: Dictionary = {}
 var lieux_trouves: Dictionary = {}
 ## Fourrage (une fois par case et par jour) et exploration (une fois par case et par mois),
 ## écart E9 : « x,y » -> jour ou mois.
+## Vrai quand la rencontre en attente vient d'un groupe qui s'est approché (E7) : le
+## combat prend alors l'action suivante.
+var rencontre_par_approche: bool = false
 var cases_fouillees: Dictionary = {}
 var cases_explorees: Dictionary = {}
 
@@ -610,6 +613,7 @@ func vers_dict() -> Dictionary:
 		"ville": ville.vers_dict() if ville else {},
 		"position": [position.x, position.y],
 		"rencontre_en_attente": rencontre_en_attente,
+		"rencontre_par_approche": rencontre_par_approche,
 		"marchand": marchand.vers_dict() if marchand else {},
 		"coffre": coffre.duplicate(true),
 		"butin_au_sol": butin_au_sol.duplicate(true),
@@ -675,6 +679,7 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	var position_lue: Array = donnees.get("position", [0, 0])
 	partie.position = Vector2i(int(position_lue[0]), int(position_lue[1]))
 	partie.rencontre_en_attente = int(donnees.get("rencontre_en_attente", -1))
+	partie.rencontre_par_approche = bool(donnees.get("rencontre_par_approche", false))
 	var marchand_lu: Dictionary = donnees.get("marchand", {})
 	if not marchand_lu.is_empty():
 		partie.marchand = Marchand.depuis_dict(marchand_lu)
@@ -742,10 +747,97 @@ func _relier_horloge() -> void:
 
 
 ## Un héros stabilisé reprend 1 PV à la fin de l'action qui suit son combat.
-func _sur_action_terminee(_jour: int, _action: int) -> void:
+func _sur_action_terminee(jour: int, action: int) -> void:
 	_faire_avancer_les_reprises(1)
 	for b in butin_au_sol:
 		b["frais"] = false
+	_test_d_approche(jour, action)
+
+
+## Agressifs de jour (écart E7 de [01], Proposé) : à la fin d'une action hors de la ville,
+## un groupe errant et agressif à 1 case ou moins vient avec toute sa chance
+## d'agressivité ; un seul par action. La rencontre prend l'action suivante. Après la 4e
+## action, c'est le test de nuit qui joue.
+func _test_d_approche(jour: int, action: int) -> void:
+	if not bool(reglages.valeur("approche_de_jour.actif", true)) or action >= Horloge.ACTIONS_PAR_JOUR:
+		return
+	if lancement == null or ville == null or _population == null or en_ville() or est_terminee() or heritier_a_creer():
+		return
+	if rencontre_en_attente >= 0 or not groupe.any(func(p: Personnage) -> bool: return p.pv > 0):
+		return
+	var portee := int(reglages.valeur("approche_de_jour.distance_max", 1))
+	var proches: Array[Dictionary] = []
+	for g in _population.groupes:
+		if g.has("site") or bool(g["repaire"]) or Population.effectif(g) == 0:
+			continue
+		if CarteMonde.distance(g["case"], position) <= portee:
+			proches.append(g)
+	proches.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var da := CarteMonde.distance(a["case"], position)
+		var db := CarteMonde.distance(b["case"], position)
+		return da < db or (da == db and int(a["id"]) < int(b["id"])))
+	var flux := Hasard.flux(hasard.seed_partie, "approche", [jour, action])
+	for g in proches:
+		var ids: Array = g["membres"].keys()
+		ids.sort()
+		var chance := roundi(agressivite(Population.fiche_de(ids[0])) * float(reglages.valeur("approche_de_jour.part_de_la_chance", 1.0)))
+		if chance <= 0 or not flux.reussite(chance):
+			continue
+		g["case"] = position
+		rencontre_en_attente = int(g["id"])
+		rencontre_par_approche = true
+		groupes_vus[int(g["id"])] = {"case": [position.x, position.y], "jour": jour}
+		bus.annoncer(&"approche", {"groupe": int(g["id"]), "case": [position.x, position.y], "jour": jour, "action": action})
+		return
+
+
+## Les errants à l'aube (écart E7 de [01], Proposé) : chaque groupe errant avance d'une
+## case dans sa zone, sur une case franchissable, libre, à 2 cases au moins de la ville et
+## hors de la case des héros. Agressif et à 2 cases des héros ou moins : il va vers eux
+## avec sa chance d'agressivité ; sinon une case au hasard. Sans case possible, il reste.
+func deplacer_errants(jour: int) -> void:
+	if not bool(reglages.valeur("errants.actif", true)) or ville == null:
+		return
+	var infranchissables: Array = reglages.valeur("marche.types_infranchissables", [])
+	var distance_ville := int(reglages.valeur("errants.distance_ville_min", 2))
+	var voit_a := int(reglages.valeur("errants.voit_les_heros_a", 2))
+	var occupees := {}
+	for g in population().groupes:
+		if Population.effectif(g) > 0:
+			occupees[g["case"]] = true
+	for g in population().groupes:
+		if g.has("site") or bool(g["repaire"]) or Population.effectif(g) == 0:
+			continue
+		var ici: Vector2i = g["case"]
+		# Un groupe au contact des héros (rencontre en attente) ne s'en va pas.
+		if ici == position or int(g["id"]) == rencontre_en_attente:
+			continue
+		var zone := monde().zone_de(ici)
+		var possibles: Array[Vector2i] = []
+		for v in CarteMonde.voisines(ici):
+			if not monde().contient(v) or monde().zone_de(v) != zone or occupees.has(v) or v == position:
+				continue
+			if infranchissables.has(str(monde().cases[v].get("type", ""))):
+				continue
+			if CarteMonde.distance(v, ville.case_ville) < distance_ville:
+				continue
+			possibles.append(v)
+		if possibles.is_empty():
+			continue
+		var flux := Hasard.flux(hasard.seed_partie, "errants", [jour, int(g["id"])])
+		var ids: Array = g["membres"].keys()
+		ids.sort()
+		var choix := possibles[0]
+		var chance := agressivite(Population.fiche_de(ids[0]))
+		if chance > 0 and CarteMonde.distance(ici, position) <= voit_a and flux.reussite(chance):
+			for v in possibles:
+				if CarteMonde.distance(v, position) < CarteMonde.distance(choix, position):
+					choix = v
+		else:
+			choix = possibles[flux.entier(0, possibles.size() - 1)]
+		occupees.erase(ici)
+		occupees[choix] = true
+		g["case"] = choix
 
 
 func _faire_avancer_les_reprises(actions: int) -> void:
@@ -929,6 +1021,9 @@ func trouver_lieu(id: String, case_lieu: Vector2i) -> void:
 
 
 func _sur_aube(jour: int) -> void:
+	# Pas de population posée : rien ne bouge encore (elle se pose au premier besoin).
+	if _population:
+		deplacer_errants(jour)
 	_quetes_a_l_aube(jour)
 	_effacer_le_vieux_butin(jour)
 	# La ville n'avance qu'à l'aube ([01]) ; elle a disparu si elle est perdue.

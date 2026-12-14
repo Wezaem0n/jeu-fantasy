@@ -121,7 +121,7 @@ func test_le_niveau_vient_de_l_xp_du_mort_ou_de_la_regle_d_arrivee() -> void:
 	assert_lt(Progression.niveau_pour_xp(partie.heritier_attendu["xp"]), 30, "pas de rattrapage √(40² − 670) sans compagnon")
 	var debut := _partie()
 	debut.faire_mourir(debut.heros_principal(), "Loup")
-	var normal := Auberge.niveau_du_joueur_normal(debut.horloge.jour + 10)
+	var normal := Auberge.niveau_normal(debut.horloge.jour + 10, debut.reglages)
 	assert_eq(debut.heritier_attendu["xp"], Progression.xp_pour_niveau(maxi(1, floori(0.5 * normal))),
 		"un mort sans XP et sans compagnon : 0,5 × joueur normal, au début du niveau")
 

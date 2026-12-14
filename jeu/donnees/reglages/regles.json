@@ -10,6 +10,7 @@
     "part_joueur_normal_sans_compagnon": 0.5
   },
   "paquetage_j1": {
+    "_regle_2024": "Capacités de classe en D&D 2024 (choix d'Alexandre du 10 décembre, Validé ; recettes 2024 de [02] et classes_v1_par_niveau de [03], Provisoire), jusqu'au niveau D&D 10 seulement (rang 10, en attendant la portée de la V1). Sous-classes au niveau D&D 3 : Champion, Voleur, Domaine de la Vie, Chasseur, Fiélon, Évocation. Chaque capacité garde son niveau d'obtention ; le moteur n'en joue encore qu'une partie (voir le fil [06]).",
     "_regle": "Provisoire : équipement de départ de J1 en attendant l'inventaire de [03] (R11) et les armures de l'app. Chiffres de D&D : cotte de mailles 16 + bouclier 2 ; sans armure 10 + Dex.",
     "classes-guerrier": {
    "equipement_de_depart": {"armure": "equipement-armures-lourdes", "bouclier": "equipement-boucliers", "main_principale": "armes-epee-longue"},
@@ -19,8 +20,17 @@
       "bonus_degats": 0,
       "capacites": [
         "capacites-second-souffle",
-        "capacites-fougue-action-supplementaire"
+        "capacites-fougue-action-supplementaire",
+        "capacites-maitrise-des-armes",
+        "capacites-esprit-tactique",
+        "capacites-changement-tactique",
+        "capacites-indomptable",
+        "capacites-champion-critique-ameliore",
+        "capacites-champion-athlete-remarquable",
+        "capacites-champion-style-supplementaire",
+        "capacites-champion-guerrier-heroique"
       ],
+      "sous_classe": "Champion",
       "attaques_par_action": {"_regle": "Attaque supplémentaire (D&D 2024, classes_v1_par_niveau de [03]) : nombre d'attaques de l'action Attaquer selon le niveau D&D.", "1": 1, "5": 2, "11": 3, "20": 4}
     },
     "classes-roublard": {
@@ -29,7 +39,8 @@
    "arme": "armes-epee-courte",
    "ca_fixe": 11,
    "ca_plus_dex": true,
-   "capacites": ["capacites-attaque-sournoise", "capacites-ruse", "capacites-esquive-instinctive", "capacites-evasion", "capacites-insaisissable"]
+   "capacites": ["capacites-attaque-sournoise", "capacites-ruse", "capacites-esquive-instinctive", "capacites-evasion", "capacites-insaisissable", "capacites-maitrise-des-armes", "capacites-visee-assuree", "capacites-frappe-astucieuse", "capacites-voleur-mains-lestes", "capacites-voleur-monte-en-l-air", "capacites-voleur-discretion-supreme"],
+   "sous_classe": "Voleur"
   },
   "classes-clerc": {
    "_regle": "V1 (Provisoire, fil [06]) : Clerc D&D 2024. Départ : chemise de mailles, bouclier, masse d'armes. Sorts : Flamme sacrée, Soins, Mot de guérison (action bonus), Bénédiction, Bouclier de la foi (action bonus). Pas encore : Conduit divin, préparation des sorts.",
@@ -37,7 +48,9 @@
    "arme": "armes-masse-d-armes",
    "ca_fixe": 18,
    "ca_plus_dex": false,
-   "sorts": ["sorts-flamme-sacree", "sorts-soins", "sorts-mot-de-guerison", "sorts-benediction", "sorts-bouclier-de-la-foi"]
+   "sorts": ["sorts-flamme-sacree", "sorts-soins", "sorts-mot-de-guerison", "sorts-benediction", "sorts-bouclier-de-la-foi"],
+   "capacites": ["capacites-ordre-divin", "capacites-conduit-divin", "capacites-renvoi-des-morts-vivants", "capacites-destruction-des-morts-vivants", "capacites-vie-disciple-de-la-vie", "capacites-vie-preservation-de-la-vie", "capacites-vie-guerisseur-beni", "capacites-frappes-benies", "capacites-intervention-divine"],
+   "sous_classe": "Domaine de la Vie"
   },
   "classes-rodeur": {
    "_regle": "V1 (Provisoire, fil [06]) : Rôdeur D&D 2024. Départ : cuir clouté, cimeterre et épée courte ; arc long et 20 flèches au sac. Attaque supplémentaire au niveau D&D 5. Sort : Soins. Pas encore : Marque du chasseur, Ennemi juré.",
@@ -46,7 +59,9 @@
    "ca_fixe": 12,
    "ca_plus_dex": true,
    "attaques_par_action": {"1": 1, "5": 2},
-   "sorts": ["sorts-soins"]
+   "sorts": ["sorts-soins"],
+   "capacites": ["capacites-maitrise-des-armes", "capacites-ennemi-jure", "capacites-chasseur-savoir-du-chasseur", "capacites-chasseur-proie-du-chasseur", "capacites-chasseur-tactiques-defensives", "capacites-infatigable"],
+   "sous_classe": "Chasseur"
   },
   "classes-occultiste-warlock": {
    "_regle": "V1 (Provisoire, fil [06]) : Occultiste D&D 2024. Départ : armure de cuir, dague. Décharge occulte (attaque de sort, Charisme). Magie de pacte : mana rendu au repos court. Pas encore : manifestations occultes.",
@@ -54,10 +69,14 @@
    "arme": "armes-dague",
    "ca_fixe": 11,
    "ca_plus_dex": true,
-   "sorts_d_attaque": ["sorts-decharge-occulte"]
+   "sorts_d_attaque": ["sorts-decharge-occulte"],
+   "capacites": ["capacites-magie-de-pacte", "capacites-astuce-magique", "capacites-fielon-benediction-du-tenebreux", "capacites-fielon-chance-du-tenebreux", "capacites-fielon-resistance-fielonne"],
+   "sous_classe": "Fiélon"
   },
   "classes-magicien": {
    "equipement_de_depart": {"main_principale": "armes-baton"},
+      "capacites": ["capacites-restauration-arcanique", "capacites-evocation-tour-de-magie-puissant", "capacites-evocation-sculpter-les-sorts", "capacites-evocation-evocation-renforcee"],
+      "sous_classe": "Évocation",
       "arme": "armes-baton",
       "ca_fixe": 10,
       "ca_plus_dex": true,

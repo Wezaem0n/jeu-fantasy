@@ -102,7 +102,7 @@ static func appliquer(p: Personnage, duree: StringName, flux: FluxHasard, catalo
 	for id: String in p.charges_utilisees.keys():
 		var fiche := catalogue.fiche(StringName(id)) if catalogue.a(StringName(id)) else null
 		var utilisees := int(p.charges_utilisees[id])
-		var maximum := Combattant.utilisations_de(fiche, niveau_dnd) if fiche else utilisees
+		var maximum := Combattant.utilisations_de(fiche, niveau_dnd, p) if fiche else utilisees
 		var rendues := charges_rendues(fiche, duree, utilisees, maximum) if fiche else utilisees
 		if rendues > 0:
 			(effets["charges"] as Array).append(id)

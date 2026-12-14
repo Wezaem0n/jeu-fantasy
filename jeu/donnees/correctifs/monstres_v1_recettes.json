@@ -1,0 +1,4508 @@
+{
+ "fil": "[02] Combat",
+ "statut": "Provisoire (D&D 2014 SRD de mémoire ; FP 5 et moins relus le 14 déc., champ verification_14_dec)",
+ "mode_emploi": "Chaque pouvoir générique est une capacité ; « param:x » se lit dans correctifs[monstre].parametres[capacité].x. Un même générique lié deux fois prend le suffixe ~2. effets_propres = briques propres au monstre (id <monstre>@propres#n).",
+ "pouvoirs_generiques": [
+  {
+   "type": "capacite",
+   "from": "capacites-multiattaque",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "attaque",
+      "quantite": "param:nombre",
+      "detail": "param:attaques",
+      "id": "capacites-multiattaque#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-faux-semblant",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Faux-semblant",
+      "chiffre": "indiscernable_immobile",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "condition": [
+       "immobile"
+      ],
+      "id": "capacites-faux-semblant#1"
+     },
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "debut_combat",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "resultat_force",
+        "valeur": "surprise_si_non_detecte",
+        "id": "capacites-faux-semblant#2.1"
+       }
+      ],
+      "id": "capacites-faux-semblant#2"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-resistance-a-la-magie",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Résistance à la magie",
+      "chiffre": "avantage_sauvegarde_contre",
+      "valeur": "sorts_et_effets_magiques",
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-resistance-a-la-magie#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-resistance-legendaire",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "sauvegarde_ratee",
+      "condition": [],
+      "limite": "param:par_jour par jour",
+      "effets": [
+       {
+        "brique": "resultat_force",
+        "valeur": "reussite",
+        "id": "capacites-resistance-legendaire#1.1"
+       }
+      ],
+      "id": "capacites-resistance-legendaire#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-actions-legendaires",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_legendaire",
+      "quantite": "param:nombre",
+      "recharge": "debut_de_son_tour",
+      "usage": "param:options",
+      "quand_utiliser": "fin_du_tour_d_un_autre",
+      "id": "capacites-actions-legendaires#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-presence-terrifiante",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "dans_multiattaque",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 24,
+      "duree": {
+       "type": "instantane"
+      },
+      "a_l_apparition": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-effraye",
+        "duree": {
+         "type": "rounds",
+         "valeur": 10
+        },
+        "sauvegarde": {
+         "stat": "sagesse",
+         "dd": "param:dd"
+        },
+        "sauvegarde_chaque_tour": true,
+        "immunite_24h_si_reussite": true,
+        "id": "capacites-presence-terrifiante#1.1"
+       }
+      ],
+      "id": "capacites-presence-terrifiante#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-souffle",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "5-6",
+    "type_action": "action",
+    "option_effet": "param:variante",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "param:forme",
+      "taille": "param:taille",
+      "duree": {
+       "type": "instantane"
+      },
+      "a_l_apparition": [
+       {
+        "brique": "degats",
+        "des": "param:des",
+        "type": "param:type",
+        "sauvegarde": {
+         "stat": "param:stat",
+         "dd": "param:dd"
+        },
+        "moitie_si_reussite": true,
+        "id": "capacites-souffle#1.1"
+       }
+      ],
+      "id": "capacites-souffle#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-charge",
+   "t": 1796990000000,
+   "data": {
+    "suite": "param:suite",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "deplacement_en_ligne_droite_au_moins_4_cases_ce_tour"
+      ],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": "param:bonus",
+        "type": "comme_arme",
+        "id": "capacites-charge#1.1"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-a-terre",
+        "duree": {
+         "type": "instantane"
+        },
+        "sauvegarde": {
+         "stat": "force",
+         "dd": "param:dd"
+        },
+        "id": "capacites-charge#1.2"
+       }
+      ],
+      "id": "capacites-charge#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-bond",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "deplacement_en_ligne_droite_au_moins_4_cases_ce_tour"
+      ],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-a-terre",
+        "duree": {
+         "type": "instantane"
+        },
+        "sauvegarde": {
+         "stat": "force",
+         "dd": "param:dd"
+        },
+        "id": "capacites-bond#1.1"
+       },
+       {
+        "brique": "action_accordee",
+        "action": "param:attaque_bonus",
+        "type_action": "action_bonus",
+        "condition": [
+         "cible_a_terre"
+        ],
+        "id": "capacites-bond#1.2"
+       }
+      ],
+      "id": "capacites-bond#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-dechainement",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "je_fais_tomber_une_creature",
+      "condition": [],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "deplacement",
+        "mode": "libre",
+        "cases": "moitie_vitesse",
+        "type_action": "action_bonus",
+        "id": "capacites-dechainement#1.1"
+       },
+       {
+        "brique": "action_accordee",
+        "action": "morsure",
+        "type_action": "action_bonus",
+        "id": "capacites-dechainement#1.2"
+       }
+      ],
+      "id": "capacites-dechainement#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-implacable",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "repos_court",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "je_tomberais_a_0",
+      "condition": [
+       "degats_au_plus_param:seuil"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "resultat_force",
+        "valeur": "1_pv",
+        "id": "capacites-implacable#1.1"
+       }
+      ],
+      "id": "capacites-implacable#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-sensibilite-au-soleil",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Sensibilité au soleil",
+      "chiffre": "desavantage_attaques_et_perception_vue",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "condition": [
+       "en_plein_soleil"
+      ],
+      "id": "capacites-sensibilite-au-soleil#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-intangible",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Intangible",
+      "chiffre": "traverse_creatures_et_objets",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "degats_si_finit_dedans": {
+       "nombre": 1,
+       "faces": 10,
+       "bonus": 0
+      },
+      "id": "capacites-intangible#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Intangible",
+      "chiffre": "resistances",
+      "valeur": [
+       "acide",
+       "feu",
+       "foudre",
+       "tonnerre",
+       "contondant_perforant_tranchant_non_magiques"
+      ],
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-intangible#2"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-regeneration",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "debut_de_mon_tour",
+      "condition": [
+       "pv_au_moins_1",
+       "pas_subi_param:sauf_depuis_mon_tour"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "soin",
+        "des": "param:pv",
+        "cible": "soi",
+        "id": "capacites-regeneration#1.1"
+       }
+      ],
+      "id": "capacites-regeneration#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-lancer-de-rocher",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "dans_multiattaque",
+    "effets": [
+     {
+      "brique": "attaque_arme",
+      "distance": true,
+      "portee": "param:portee",
+      "des": "param:des",
+      "type": "contondant",
+      "effets_si_touche": "param:effet",
+      "id": "capacites-lancer-de-rocher#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-paralysie-au-contact",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "param:attaque",
+       "cible_pas_mort_vivant",
+       "param:exclus"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-paralyse",
+        "duree": {
+         "type": "rounds",
+         "valeur": 10
+        },
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": "param:dd"
+        },
+        "sauvegarde_chaque_tour": true,
+        "id": "capacites-paralysie-au-contact#1.1"
+       }
+      ],
+      "id": "capacites-paralysie-au-contact#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-absorption-de-vie",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "param:attaque"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "quand": "si_echec",
+        "nom": "Absorption de vie",
+        "chiffre": "pv_max",
+        "valeur": "-degats_necrotiques",
+        "duree": {
+         "type": "repos_long"
+        },
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": "param:dd"
+        },
+        "mort_si_pv_max_0": true,
+        "id": "capacites-absorption-de-vie#1.1"
+       }
+      ],
+      "id": "capacites-absorption-de-vie#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-visage-horrifiant",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "choix_cible",
+      "portee": 12,
+      "cible": "creature_qui_voit",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-effraye",
+        "duree": {
+         "type": "rounds",
+         "valeur": 10
+        },
+        "sauvegarde": {
+         "stat": "sagesse",
+         "dd": "param:dd"
+        },
+        "sauvegarde_chaque_tour": true,
+        "immunite_24h_si_reussite": true,
+        "id": "capacites-visage-horrifiant#1.1"
+       }
+      ],
+      "id": "capacites-visage-horrifiant#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-sorts-innes",
+   "t": 1796990000000,
+   "data": {
+    "note": "Chaque sort suit sa recette de recettes_v1_sorts.json ; un sort tri patch reste dans la liste mais l'IA ne l'utilise pas en V1.",
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "sorts",
+      "liste": "param:sorts",
+      "carac": "param:carac",
+      "dd": "param:dd",
+      "id": "capacites-sorts-innes#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-brute",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Brute",
+      "chiffre": "des_d_arme_supplementaires",
+      "valeur": 1,
+      "duree": {
+       "type": "permanent"
+      },
+      "filtre": [
+       "attaque_contact"
+      ],
+      "id": "capacites-brute#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-attaque-surprise",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "cible_surprise",
+       "premier_round"
+      ],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": {
+         "nombre": 2,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "comme_arme",
+        "id": "capacites-attaque-surprise#1.1"
+       }
+      ],
+      "id": "capacites-attaque-surprise#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-agrippe-a-la-touche",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "param:attaque"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "toujours",
+        "etat": "etats-agrippe",
+        "duree": {
+         "type": "dissipation"
+        },
+        "dd_evasion": "param:dd",
+        "id": "capacites-agrippe-a-la-touche#1.1"
+       },
+       {
+        "brique": "etat",
+        "quand": "toujours",
+        "etat": "etats-entrave",
+        "duree": {
+         "type": "dissipation"
+        },
+        "condition": [
+         "param:entrave"
+        ],
+        "id": "capacites-agrippe-a-la-touche#1.2"
+       }
+      ],
+      "id": "capacites-agrippe-a-la-touche#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-avaler",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "morsure",
+       "cible_taille_au_plus_moyenne"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "toujours",
+        "etat": "avale",
+        "duree": {
+         "type": "dissipation"
+        },
+        "etat_sans_fiche": true,
+        "effets_etat": [
+         "etats-aveugle",
+         "etats-entrave",
+         "abri_total",
+         "degats_debut_tour:param:degats"
+        ],
+        "sortie": "param:sortie",
+        "id": "capacites-avaler#1.1"
+       }
+      ],
+      "id": "capacites-avaler#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-parade",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "reaction",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_contact_contre_moi",
+      "condition": [
+       "arme_en_main",
+       "attaquant_vu"
+      ],
+      "limite": "1_par_round",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Parade",
+        "chiffre": "ca",
+        "valeur": "param:bonus",
+        "duree": {
+         "type": "instantane"
+        },
+        "id": "capacites-parade#1.1"
+       }
+      ],
+      "id": "capacites-parade#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-commandement",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "repos_court",
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 6,
+      "duree": {
+       "type": "rounds",
+       "valeur": 10
+      },
+      "a_l_apparition": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Commandement",
+        "chiffre": "bonus_attaque_et_sauvegardes",
+        "valeur": {
+         "nombre": 1,
+         "faces": 4,
+         "bonus": 0
+        },
+        "duree": {
+         "type": "rounds",
+         "valeur": 10
+        },
+        "id": "capacites-commandement#1.1"
+       }
+      ],
+      "filtre": "allies_non_hostiles",
+      "concentration": true,
+      "id": "capacites-commandement#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-assassinat",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Assassinat",
+      "chiffre": "avantage_attaque",
+      "valeur": true,
+      "duree": {
+       "type": "round_1"
+      },
+      "condition": [
+       "cible_n_a_pas_encore_agi"
+      ],
+      "id": "capacites-assassinat#1"
+     },
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "cible_surprise"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "resultat_force",
+        "valeur": "critique",
+        "id": "capacites-assassinat#2.1"
+       }
+      ],
+      "id": "capacites-assassinat#2"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-teleportation-courte",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "param:recharge",
+    "type_action": "action_bonus",
+    "effets": [
+     {
+      "brique": "deplacement",
+      "quand": "toujours",
+      "mode": "teleportation",
+      "cases": "param:cases",
+      "id": "capacites-teleportation-courte#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-chant-envoutant",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 60,
+      "duree": {
+       "type": "rounds",
+       "valeur": 10
+      },
+      "a_l_apparition": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-charme",
+        "duree": {
+         "type": "rounds",
+         "valeur": 10
+        },
+        "sauvegarde": {
+         "stat": "sagesse",
+         "dd": "param:dd"
+        },
+        "effets_etat": [
+         "neutralise",
+         "se_deplace_vers_la_source"
+        ],
+        "fin_si": [
+         "degats_subis"
+        ],
+        "id": "capacites-chant-envoutant#1.1"
+       }
+      ],
+      "concentration": true,
+      "id": "capacites-chant-envoutant#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-gemissement",
+   "t": 1796990000000,
+   "data": {
+    "utilisations": 1,
+    "recharge": "aube",
+    "note": "Sous Mort rare, le héros à 0 PV tombe stable (pas de mort directe).",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 6,
+      "duree": {
+       "type": "instantane"
+      },
+      "a_l_apparition": [
+       {
+        "brique": "resultat_force",
+        "valeur": "pv_0",
+        "quand": "si_echec",
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": "param:dd"
+        },
+        "id": "capacites-gemissement#1.1"
+       },
+       {
+        "brique": "degats",
+        "quand": "si_reussite",
+        "des": {
+         "nombre": 3,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "psychique",
+        "id": "capacites-gemissement#1.2"
+       }
+      ],
+      "filtre": "vivants_qui_entendent",
+      "id": "capacites-gemissement#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-possession",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "6",
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "choix_cible",
+      "portee": 1,
+      "cible": "humanoide",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-possession",
+        "duree": {
+         "type": "dissipation"
+        },
+        "sauvegarde": {
+         "stat": "charisme",
+         "dd": "param:dd"
+        },
+        "id": "capacites-possession#1.1"
+       }
+      ],
+      "id": "capacites-possession#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-puanteur",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 1,
+      "duree": {
+       "type": "permanent"
+      },
+      "au_debut_tour_cible": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-empoisonne",
+        "duree": {
+         "type": "rounds",
+         "valeur": 1
+        },
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": "param:dd"
+        },
+        "immunite_24h_si_reussite": true,
+        "id": "capacites-puanteur#1.1"
+       }
+      ],
+      "id": "capacites-puanteur#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-drain-de-force",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "toucher"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Drain de Force",
+        "chiffre": "force",
+        "valeur": "-1d4",
+        "duree": {
+         "type": "repos_court"
+        },
+        "mort_si_0": true,
+        "id": "capacites-drain-de-force#1.1"
+       }
+      ],
+      "id": "capacites-drain-de-force#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-lycanthropie",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "morsure",
+       "cible_humanoide"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-lycanthropie",
+        "duree": {
+         "type": "permanent"
+        },
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": "param:dd"
+        },
+        "id": "capacites-lycanthropie#1.1"
+       }
+      ],
+      "id": "capacites-lycanthropie#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-morsure-petrifiante",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "morsure"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-petrification-lente",
+        "duree": {
+         "type": "rounds",
+         "valeur": 1
+        },
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": "param:dd"
+        },
+        "suite": "pétrifié 24 h si nouvel échec à la fin du tour suivant",
+        "id": "capacites-morsure-petrifiante#1.1"
+       }
+      ],
+      "id": "capacites-morsure-petrifiante#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-jet-d-acide",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "6",
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "ligne",
+      "taille": "param:taille",
+      "duree": {
+       "type": "instantane"
+      },
+      "a_l_apparition": [
+       {
+        "brique": "degats",
+        "des": "param:des",
+        "type": "acide",
+        "sauvegarde": {
+         "stat": "dexterite",
+         "dd": "param:dd"
+        },
+        "moitie_si_reussite": true,
+        "id": "capacites-jet-d-acide#1.1"
+       }
+      ],
+      "id": "capacites-jet-d-acide#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-orbe-de-feu-infernal",
+   "t": 1796990000000,
+   "data": {
+    "utilisations": 1,
+    "recharge": "aube",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "sphere",
+      "taille": 4,
+      "duree": {
+       "type": "instantane"
+      },
+      "portee": 24,
+      "a_l_apparition": [
+       {
+        "brique": "degats",
+        "des": {
+         "nombre": 10,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "feu",
+        "sauvegarde": {
+         "stat": "dexterite",
+         "dd": 18
+        },
+        "moitie_si_reussite": true,
+        "id": "capacites-orbe-de-feu-infernal#1.1"
+       },
+       {
+        "brique": "degats",
+        "des": {
+         "nombre": 10,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "necrotique",
+        "sauvegarde": {
+         "stat": "dexterite",
+         "dd": 18
+        },
+        "moitie_si_reussite": true,
+        "id": "capacites-orbe-de-feu-infernal#1.2"
+       }
+      ],
+      "id": "capacites-orbe-de-feu-infernal#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-hurlement",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "5-6",
+    "type_action": "action",
+    "note": "Sous Mort rare, le héros à 0 PV tombe stable.",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 6,
+      "duree": {
+       "type": "instantane"
+      },
+      "a_l_apparition": [
+       {
+        "brique": "resultat_force",
+        "valeur": "pv_0",
+        "quand": "si_echec",
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": 15
+        },
+        "id": "capacites-hurlement#1.1"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_reussite",
+        "etat": "etats-effraye",
+        "duree": {
+         "type": "rounds",
+         "valeur": 1
+        },
+        "id": "capacites-hurlement#1.2"
+       }
+      ],
+      "id": "capacites-hurlement#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-siphon-de-vie",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "action_legendaire_3",
+    "effets": [
+     {
+      "brique": "choix_cible",
+      "portee": 6,
+      "nombre": "jusqu_a_3",
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 10,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "necrotique",
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": 19
+        },
+        "moitie_si_reussite": true,
+        "id": "capacites-siphon-de-vie#1.1"
+       },
+       {
+        "brique": "soin",
+        "des": "total_des_degats",
+        "cible": "soi",
+        "id": "capacites-siphon-de-vie#1.2"
+       }
+      ],
+      "id": "capacites-siphon-de-vie#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-consommer-la-vie",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "action_bonus",
+    "note": "Option A de la question « qui achève » : ne vise jamais un héros. Contre PNJ et bêtes seulement.",
+    "effets": [
+     {
+      "brique": "choix_cible",
+      "portee": 1,
+      "cible": "creature_a_0_pv_non_heros",
+      "effets": [
+       {
+        "brique": "resultat_force",
+        "valeur": "mort",
+        "quand": "si_echec",
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": 10
+        },
+        "id": "capacites-consommer-la-vie#1.1"
+       },
+       {
+        "brique": "soin",
+        "des": {
+         "nombre": 3,
+         "faces": 6,
+         "bonus": 0
+        },
+        "cible": "soi",
+        "id": "capacites-consommer-la-vie#1.2"
+       }
+      ],
+      "id": "capacites-consommer-la-vie#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-animer-les-arbres",
+   "t": 1796990000000,
+   "data": {
+    "utilisations": 1,
+    "recharge": "aube",
+    "effets": [
+     {
+      "brique": "invocation",
+      "quand": "toujours",
+      "fiche": "monstres-arbre-eveille",
+      "nombre": 2,
+      "duree": {
+       "type": "aube"
+      },
+      "portee": 12,
+      "id": "capacites-animer-les-arbres#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-deux-tetes",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Deux têtes",
+      "chiffre": "avantage_sauvegarde_contre",
+      "valeur": [
+       "etats-aveugle",
+       "etats-charme",
+       "etats-assourdi",
+       "etats-effraye",
+       "etats-etourdi",
+       "etats-inconscient"
+      ],
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-deux-tetes#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Vigilant",
+      "chiffre": "jamais_surpris_endormi",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-deux-tetes#2"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-immunite-armes-ordinaires",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Immunité",
+      "chiffre": "immunite",
+      "valeur": "contondant_perforant_tranchant_non_magiques_non_argentes",
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-immunite-armes-ordinaires#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-toile-ettercap",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "5-6",
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "choix_cible",
+      "portee": 6,
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-entrave",
+        "duree": {
+         "type": "dissipation"
+        },
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "dd": 11,
+        "evasion_dd": 11,
+        "ca_toile": 10,
+        "id": "capacites-toile-ettercap#1.1"
+       }
+      ],
+      "id": "capacites-toile-ettercap#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-poison-a-la-touche",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "param:attaque"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": "param:des",
+        "type": "poison",
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": "param:dd"
+        },
+        "moitie_si_reussite": true,
+        "instant_separe": true,
+        "note": "second instant de dégâts (Mort rare, T09)",
+        "id": "capacites-poison-a-la-touche#1.1"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-empoisonne",
+        "duree": "param:duree",
+        "condition": [
+         "param:etat"
+        ],
+        "id": "capacites-poison-a-la-touche#1.2"
+       }
+      ],
+      "id": "capacites-poison-a-la-touche#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-fleche-du-sommeil",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "arc_court"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-empoisonne",
+        "duree": {
+         "type": "rounds",
+         "valeur": 10
+        },
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": 10
+        },
+        "id": "capacites-fleche-du-sommeil#1.1"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec_de_5_ou_plus",
+        "etat": "etats-inconscient",
+        "duree": {
+         "type": "rounds",
+         "valeur": 10
+        },
+        "fin_si": [
+         "degats_subis",
+         "reveille_par_allie"
+        ],
+        "id": "capacites-fleche-du-sommeil#1.2"
+       }
+      ],
+      "id": "capacites-fleche-du-sommeil#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-flute-du-satyre",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "action",
+    "concentration": true,
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "options": {
+       "charme": [
+        {
+         "brique": "zone",
+         "quand": "toujours",
+         "forme": "aura",
+         "taille": 12,
+         "duree": {
+          "type": "rounds",
+          "valeur": 10
+         },
+         "a_l_apparition": [
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "etats-charme",
+           "duree": {
+            "type": "rounds",
+            "valeur": 10
+           },
+           "sauvegarde": {
+            "stat": "sagesse",
+            "dd": 13
+           },
+           "id": "capacites-flute-du-satyre#1.1.1"
+          }
+         ],
+         "id": "capacites-flute-du-satyre#1.1"
+        }
+       ],
+       "effroi": [
+        {
+         "brique": "zone",
+         "quand": "toujours",
+         "forme": "aura",
+         "taille": 12,
+         "duree": {
+          "type": "rounds",
+          "valeur": 10
+         },
+         "a_l_apparition": [
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "etats-effraye",
+           "duree": {
+            "type": "rounds",
+            "valeur": 10
+           },
+           "sauvegarde": {
+            "stat": "sagesse",
+            "dd": 13
+           },
+           "id": "capacites-flute-du-satyre#1.1.1"
+          }
+         ],
+         "id": "capacites-flute-du-satyre#1.1"
+        }
+       ],
+       "sommeil": [
+        {
+         "brique": "zone",
+         "quand": "toujours",
+         "forme": "aura",
+         "taille": 12,
+         "duree": {
+          "type": "rounds",
+          "valeur": 10
+         },
+         "a_l_apparition": [
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "etats-inconscient",
+           "duree": {
+            "type": "rounds",
+            "valeur": 10
+           },
+           "sauvegarde": {
+            "stat": "sagesse",
+            "dd": 13
+           },
+           "fin_si": [
+            "degats_subis"
+           ],
+           "id": "capacites-flute-du-satyre#1.1.1"
+          }
+         ],
+         "id": "capacites-flute-du-satyre#1.1"
+        }
+       ]
+      },
+      "id": "capacites-flute-du-satyre#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-souffle-euphorisant",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "5-6",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cone",
+      "taille": 1,
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "a_l_apparition": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "euphorie",
+        "duree": {
+         "type": "rounds",
+         "valeur": 1
+        },
+        "sauvegarde": {
+         "stat": "sagesse",
+         "dd": 11
+        },
+        "etat_sans_fiche": true,
+        "effets_etat": [
+         "action_aleatoire_d6"
+        ],
+        "id": "capacites-souffle-euphorisant#1.1"
+       }
+      ],
+      "id": "capacites-souffle-euphorisant#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-bond-prodigieux",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "carre",
+      "taille": 3,
+      "duree": {
+       "type": "instantane"
+      },
+      "saut_cases": 6,
+      "a_l_apparition": [
+       {
+        "brique": "degats",
+        "des": {
+         "nombre": 3,
+         "faces": 6,
+         "bonus": 4
+        },
+        "type": "contondant",
+        "sauvegarde": {
+         "stat": "force_ou_dexterite",
+         "dd": 16
+        },
+        "moitie_si_reussite": true,
+        "id": "capacites-bond-prodigieux#1.1"
+       },
+       {
+        "brique": "degats",
+        "des": {
+         "nombre": 3,
+         "faces": 6,
+         "bonus": 4
+        },
+        "type": "tranchant",
+        "sauvegarde": {
+         "stat": "force_ou_dexterite",
+         "dd": 16
+        },
+        "moitie_si_reussite": true,
+        "id": "capacites-bond-prodigieux#1.2"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-a-terre",
+        "duree": {
+         "type": "instantane"
+        },
+        "id": "capacites-bond-prodigieux#1.3"
+       },
+       {
+        "brique": "deplacement",
+        "mode": "pousser_hors_zone",
+        "quand": "si_reussite",
+        "id": "capacites-bond-prodigieux#1.4"
+       }
+      ],
+      "id": "capacites-bond-prodigieux#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-rugissement",
+   "t": 1796990000000,
+   "data": {
+    "utilisations": 3,
+    "recharge": "aube",
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "ordre": "1er, 2e, 3e usage",
+      "options": {
+       "1": [
+        {
+         "brique": "zone",
+         "quand": "toujours",
+         "forme": "aura",
+         "taille": 100,
+         "duree": {
+          "type": "rounds",
+          "valeur": 10
+         },
+         "a_l_apparition": [
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "etats-effraye",
+           "duree": {
+            "type": "rounds",
+            "valeur": 10
+           },
+           "sauvegarde": {
+            "stat": "sagesse",
+            "dd": 18
+           },
+           "id": "capacites-rugissement#1.1.1"
+          }
+         ],
+         "id": "capacites-rugissement#1.1"
+        }
+       ],
+       "2": [
+        {
+         "brique": "zone",
+         "quand": "toujours",
+         "forme": "aura",
+         "taille": 100,
+         "duree": {
+          "type": "rounds",
+          "valeur": 10
+         },
+         "a_l_apparition": [
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "etats-assourdi",
+           "duree": {
+            "type": "rounds",
+            "valeur": 10
+           },
+           "sauvegarde": {
+            "stat": "sagesse",
+            "dd": 18
+           },
+           "id": "capacites-rugissement#1.1.1"
+          },
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "etats-effraye",
+           "duree": {
+            "type": "rounds",
+            "valeur": 10
+           },
+           "id": "capacites-rugissement#1.1.2"
+          }
+         ],
+         "id": "capacites-rugissement#1.1"
+        }
+       ],
+       "3": [
+        {
+         "brique": "zone",
+         "quand": "toujours",
+         "forme": "aura",
+         "taille": 100,
+         "duree": {
+          "type": "instantane"
+         },
+         "a_l_apparition": [
+          {
+           "brique": "degats",
+           "quand": "toujours",
+           "des": {
+            "nombre": 10,
+            "faces": 10,
+            "bonus": 0
+           },
+           "type": "tonnerre",
+           "sauvegarde": {
+            "stat": "constitution",
+            "dd": 18
+           },
+           "moitie_si_reussite": true,
+           "id": "capacites-rugissement#1.1.1"
+          },
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "etats-a-terre",
+           "duree": {
+            "type": "instantane"
+           },
+           "id": "capacites-rugissement#1.1.2"
+          }
+         ],
+         "id": "capacites-rugissement#1.1"
+        }
+       ]
+      },
+      "id": "capacites-rugissement#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-charme-du-vampire",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "choix_cible",
+      "portee": 6,
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-charme",
+        "duree": {
+         "type": "jours",
+         "valeur": 1
+        },
+        "sauvegarde": {
+         "stat": "sagesse",
+         "dd": "param:dd"
+        },
+        "fin_si": [
+         "degats_subis_du_lanceur"
+        ],
+        "id": "capacites-charme-du-vampire#1.1"
+       }
+      ],
+      "id": "capacites-charme-du-vampire#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-morsure-du-vampire",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "morsure",
+       "cible_agrippee_ou_neutralisee_ou_consentante"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 3,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "necrotique",
+        "id": "capacites-morsure-du-vampire#1.1"
+       },
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Morsure",
+        "chiffre": "pv_max",
+        "valeur": "-degats_necrotiques",
+        "duree": {
+         "type": "repos_long"
+        },
+        "id": "capacites-morsure-du-vampire#1.2"
+       },
+       {
+        "brique": "soin",
+        "des": "degats_necrotiques",
+        "cible": "soi",
+        "id": "capacites-morsure-du-vampire#1.3"
+       }
+      ],
+      "id": "capacites-morsure-du-vampire#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-pourriture-de-momie",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "poing"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-pourriture-de-momie",
+        "duree": {
+         "type": "permanent"
+        },
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": "param:dd"
+        },
+        "id": "capacites-pourriture-de-momie#1.1"
+       }
+      ],
+      "id": "capacites-pourriture-de-momie#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-regard-terrifiant",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "dans_multiattaque",
+    "effets": [
+     {
+      "brique": "choix_cible",
+      "portee": 12,
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-effraye",
+        "duree": {
+         "type": "rounds",
+         "valeur": 1
+        },
+        "sauvegarde": {
+         "stat": "sagesse",
+         "dd": "param:dd"
+        },
+        "suite": "paralysé si échec de 5 ou plus",
+        "immunite_24h_si_reussite": true,
+        "id": "capacites-regard-terrifiant#1.1"
+       }
+      ],
+      "id": "capacites-regard-terrifiant#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-toucher-guerisseur",
+   "t": 1796990000000,
+   "data": {
+    "utilisations": 3,
+    "recharge": "aube",
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "choix_cible",
+      "portee": 1,
+      "effets": [
+       {
+        "brique": "soin",
+        "des": {
+         "nombre": 2,
+         "faces": 8,
+         "bonus": 2
+        },
+        "id": "capacites-toucher-guerisseur#1.1"
+       },
+       {
+        "brique": "dissipation",
+        "cible": "maladie_et_poison",
+        "id": "capacites-toucher-guerisseur#1.2"
+       }
+      ],
+      "id": "capacites-toucher-guerisseur#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  }
+ ],
+ "correctifs_monstres": [
+  {
+   "type": "monstre",
+   "from": "monstres-ours-brun-noir-polaire",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "morsure + griffes"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-sanglier",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-charge",
+     "capacites-implacable"
+    ],
+    "parametres": {
+     "capacites-charge": {
+      "bonus": {
+       "nombre": 1,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": 11,
+      "suite": null
+     },
+     "capacites-implacable": {
+      "seuil": 7
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-lion",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-tactique-de-meute",
+     "capacites-bond"
+    ],
+    "parametres": {
+     "capacites-bond": {
+      "dd": 13,
+      "attaque_bonus": "morsure"
+     }
+    },
+    "verification_14_dec": "corrigé : pas de multiattaque en 2014 (morsure OU griffe)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-hyene",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-dechainement"
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-cheval-de-selle-de-trait-de-guerre",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-charge"
+    ],
+    "parametres": {
+     "capacites-charge": {
+      "bonus": {
+       "nombre": 0,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": 14,
+      "suite": "sabots en action bonus si à terre"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-aigle-geant",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "bec + serres"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-licorne",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-charge",
+     "capacites-multiattaque",
+     "capacites-toucher-guerisseur",
+     "capacites-resistance-a-la-magie",
+     "capacites-teleportation-courte",
+     "capacites-actions-legendaires",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-charge": {
+      "bonus": {
+       "nombre": 2,
+       "faces": 8,
+       "bonus": 0
+      },
+      "dd": 15,
+      "suite": null
+     },
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "sabots + corne"
+     },
+     "capacites-teleportation-courte": {
+      "cases": 200,
+      "recharge": "aube"
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "sabots",
+       "bouclier scintillant (2)",
+       "se soigner (3)"
+      ]
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-detection-du-mal-et-du-bien",
+       "sorts-lumieres-dansantes",
+       "sorts-apaisement-des-emotions",
+       "sorts-dissipation-du-mal-et-du-bien",
+       "sorts-intermede"
+      ],
+      "carac": "sagesse",
+      "dd": 14
+     }
+    },
+    "verification_14_dec": "corrigé : Charge +2d8 (et non 2d6)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-qilin-ki-rin",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-resistance-a-la-magie",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "2 sabots + corne"
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-lumieres-dansantes",
+       "sorts-soins",
+       "sorts-vol",
+       "sorts-invisibilite-superieure",
+       "sorts-bouclier",
+       "sorts-eclair"
+      ],
+      "carac": "sagesse",
+      "dd": 20
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-armure-animee",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-faux-semblant"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 coups"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-dragon-rouge",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-presence-terrifiante",
+     "capacites-souffle",
+     "capacites-resistance-legendaire",
+     "capacites-actions-legendaires"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "effroi + morsure + 2 griffes"
+     },
+     "capacites-presence-terrifiante": {
+      "dd": 19
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 12,
+      "des": {
+       "nombre": 18,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "stat": "dexterite",
+      "dd": 21,
+      "variante": null
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "détection",
+       "queue",
+       "battement d'ailes (2)"
+      ]
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-dragon-vert",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-presence-terrifiante",
+     "capacites-souffle",
+     "capacites-resistance-legendaire",
+     "capacites-actions-legendaires"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "effroi + morsure + 2 griffes"
+     },
+     "capacites-presence-terrifiante": {
+      "dd": 16
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 12,
+      "des": {
+       "nombre": 16,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "poison",
+      "stat": "constitution",
+      "dd": 18,
+      "variante": null
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "détection",
+       "queue",
+       "battement d'ailes (2)"
+      ]
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-dragon-d-or",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-presence-terrifiante",
+     "capacites-souffle",
+     "capacites-resistance-legendaire",
+     "capacites-actions-legendaires"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "effroi + morsure + 2 griffes"
+     },
+     "capacites-presence-terrifiante": {
+      "dd": 21
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 12,
+      "des": {
+       "nombre": 12,
+       "faces": 10,
+       "bonus": 0
+      },
+      "type": "feu",
+      "stat": "dexterite",
+      "dd": 21,
+      "variante": "affaiblissement : désavantage en Force 1 min (For DD 21)"
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "détection",
+       "queue",
+       "battement d'ailes (2)"
+      ]
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-dragon-d-argent",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-presence-terrifiante",
+     "capacites-souffle",
+     "capacites-resistance-legendaire",
+     "capacites-actions-legendaires"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "effroi + morsure + 2 griffes"
+     },
+     "capacites-presence-terrifiante": {
+      "dd": 18
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 12,
+      "des": {
+       "nombre": 13,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "froid",
+      "stat": "constitution",
+      "dd": 20,
+      "variante": "paralysant : paralysé 1 min (Con DD 20)"
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "détection",
+       "queue",
+       "battement d'ailes (2)"
+      ]
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-dragon-de-cuivre",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-presence-terrifiante",
+     "capacites-souffle",
+     "capacites-resistance-legendaire",
+     "capacites-actions-legendaires"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "effroi + morsure + 2 griffes"
+     },
+     "capacites-presence-terrifiante": {
+      "dd": 17
+     },
+     "capacites-souffle": {
+      "forme": "ligne",
+      "taille": 12,
+      "des": {
+       "nombre": 12,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "acide",
+      "stat": "dexterite",
+      "dd": 18,
+      "variante": "ralentissant : vitesse /2, pas de réaction (Con DD 18)"
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "détection",
+       "queue",
+       "battement d'ailes (2)"
+      ]
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-dragon-d-airain",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-presence-terrifiante",
+     "capacites-souffle",
+     "capacites-resistance-legendaire",
+     "capacites-actions-legendaires"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "effroi + morsure + 2 griffes"
+     },
+     "capacites-presence-terrifiante": {
+      "dd": 17
+     },
+     "capacites-souffle": {
+      "forme": "ligne",
+      "taille": 18,
+      "des": {
+       "nombre": 13,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "stat": "dexterite",
+      "dd": 18,
+      "variante": "soporifique : inconscient 10 min (Con DD 18)"
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "détection",
+       "queue",
+       "battement d'ailes (2)"
+      ]
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-dragon-feerique",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-souffle-euphorisant",
+     "capacites-resistance-a-la-magie",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-lumieres-dansantes",
+       "sorts-illusion-mineure",
+       "sorts-image-silencieuse"
+      ],
+      "carac": "charisme",
+      "dd": 13
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Invisibilité supérieure",
+      "chiffre": "invisible_a_volonte",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-dragon-feerique@propres#1"
+     }
+    ],
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-dracoliche",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-presence-terrifiante",
+     "capacites-souffle",
+     "capacites-resistance-legendaire",
+     "capacites-actions-legendaires",
+     "capacites-resistance-a-la-magie"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "effroi + morsure + 2 griffes"
+     },
+     "capacites-presence-terrifiante": {
+      "dd": 19
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 18,
+      "des": {
+       "nombre": 16,
+       "faces": 10,
+       "bonus": 0
+      },
+      "type": "foudre",
+      "stat": "dexterite",
+      "dd": 20,
+      "variante": null
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "détection",
+       "queue",
+       "battement d'ailes (2)"
+      ]
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-vouivre",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-poison-a-la-touche"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "morsure + dard"
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 7,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": 15,
+      "attaque": "dard",
+      "duree": {
+       "type": "instantane"
+      },
+      "etat": "aucun"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-gargouille",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-faux-semblant"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "morsure + griffes"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-dryade",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-resistance-a-la-magie",
+     "capacites-sorts-innes",
+     "capacites-charme-du-vampire"
+    ],
+    "parametres": {
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-gourdin-magique",
+       "sorts-enchevetrement",
+       "sorts-baies-nourricieres",
+       "sorts-passage-sans-trace",
+       "sorts-peau-d-ecorce"
+      ],
+      "carac": "charisme",
+      "dd": 14
+     },
+     "capacites-charme-du-vampire": {
+      "dd": 14
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Pas d'arbre",
+      "chiffre": "teleportation_d_arbre_en_arbre",
+      "valeur": 12,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-dryade@propres#1"
+     }
+    ],
+    "verification_14_dec": "corrigé : charme DD 14"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-esprit-follet-sprite",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-fleche-du-sommeil"
+    ],
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Invisibilité",
+      "chiffre": "invisible_a_volonte",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "fin_si": [
+       "attaque_ou_sort"
+      ],
+      "id": "monstres-esprit-follet-sprite@propres#1"
+     }
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-lutin-pixie",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-resistance-a-la-magie",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-confusion",
+       "sorts-sommeil",
+       "sorts-levitation",
+       "sorts-lumieres-dansantes",
+       "sorts-enchevetrement",
+       "sorts-metamorphose",
+       "sorts-image-silencieuse"
+      ],
+      "carac": "charisme",
+      "dd": 12
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Invisibilité superficielle",
+      "chiffre": "invisible_a_volonte",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-lutin-pixie@propres#1"
+     }
+    ],
+    "verification_14_dec": "doute : pas dans le SRD, liste de sorts de mémoire"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-satyre",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-resistance-a-la-magie",
+     "capacites-flute-du-satyre"
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-chien-esquiveur",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-teleportation-courte"
+    ],
+    "parametres": {
+     "capacites-teleportation-courte": {
+      "cases": 8,
+      "recharge": "4-6"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-guenaude-verte",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-lumieres-dansantes",
+       "sorts-illusion-mineure",
+       "sorts-moquerie-cruelle"
+      ],
+      "carac": "charisme",
+      "dd": 12
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Passage invisible",
+      "chiffre": "invisible_a_volonte",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "fin_si": [
+       "attaque_ou_sort"
+      ],
+      "id": "monstres-guenaude-verte@propres#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Amphibie",
+      "chiffre": "respire_sous_l_eau",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-guenaude-verte@propres#2"
+     }
+    ],
+    "verification_14_dec": "doute : liste de sorts innés"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-rakshasa",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 griffes (malédiction)"
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-detection-des-pensees",
+       "sorts-deguisement",
+       "sorts-image-majeure",
+       "sorts-charme-personne",
+       "sorts-suggestion",
+       "sorts-domination-de-personne",
+       "sorts-vol",
+       "sorts-terreur"
+      ],
+      "carac": "charisme",
+      "dd": 18
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Immunité aux sorts",
+      "chiffre": "immunite_sorts_niveau_max",
+      "valeur": 6,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-rakshasa@propres#1"
+     }
+    ],
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-geant-des-collines",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-lancer-de-rocher"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 massues"
+     },
+     "capacites-lancer-de-rocher": {
+      "portee": 12,
+      "des": {
+       "nombre": 3,
+       "faces": 10,
+       "bonus": 5
+      },
+      "effet": null
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-geant-de-pierre",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-lancer-de-rocher",
+     "capacites-faux-semblant"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 massues"
+     },
+     "capacites-lancer-de-rocher": {
+      "portee": 12,
+      "des": {
+       "nombre": 4,
+       "faces": 10,
+       "bonus": 6
+      },
+      "effet": "à terre (For DD 17)"
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "rocher_lance_sur_moi",
+      "condition": [],
+      "limite": "1_par_round",
+      "effets": [
+       {
+        "brique": "resultat_force",
+        "valeur": "rattrape_si_dex_dd_10",
+        "id": "monstres-geant-de-pierre@propres#1.1"
+       }
+      ],
+      "id": "monstres-geant-de-pierre@propres#1"
+     }
+    ],
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-geant-des-nuages",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-lancer-de-rocher",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 morgensterns"
+     },
+     "capacites-lancer-de-rocher": {
+      "portee": 12,
+      "des": {
+       "nombre": 4,
+       "faces": 10,
+       "bonus": 8
+      },
+      "effet": null
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-detection-de-la-magie",
+       "sorts-lumiere",
+       "sorts-nappe-de-brouillard",
+       "sorts-vol",
+       "sorts-forme-gazeuse",
+       "sorts-levitation"
+      ],
+      "carac": "charisme",
+      "dd": 15
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-geant-des-tempetes",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-lancer-de-rocher",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 épées à deux mains"
+     },
+     "capacites-lancer-de-rocher": {
+      "portee": 20,
+      "des": {
+       "nombre": 4,
+       "faces": 12,
+       "bonus": 9
+      },
+      "effet": null
+     },
+     "capacites-souffle": {
+      "forme": "ligne",
+      "taille": 20,
+      "des": {
+       "nombre": 12,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "foudre",
+      "stat": "dexterite",
+      "dd": 17,
+      "variante": "éclair à 100 m, une cible ou ligne"
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Amphibie",
+      "chiffre": "respire_sous_l_eau",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-geant-des-tempetes@propres#1"
+     }
+    ],
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-ettin",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-deux-tetes"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "hache + morgenstern"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-troll",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-regeneration"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "morsure + 2 griffes"
+     },
+     "capacites-regeneration": {
+      "pv": 10,
+      "sauf": "acide_ou_feu"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-titan",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-lancer-de-rocher",
+     "capacites-resistance-legendaire"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 poings"
+     },
+     "capacites-lancer-de-rocher": {
+      "portee": 20,
+      "des": {
+       "nombre": 6,
+       "faces": 10,
+       "bonus": 10
+      },
+      "effet": null
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 1
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-jotun",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-lancer-de-rocher"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 haches"
+     },
+     "capacites-lancer-de-rocher": {
+      "portee": 12,
+      "des": {
+       "nombre": 4,
+       "faces": 10,
+       "bonus": 7
+      },
+      "effet": null
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-parade",
+     "capacites-commandement"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 épées (chevalier, chef bandit : 3)"
+     },
+     "capacites-parade": {
+      "bonus": 2
+     }
+    },
+    "notes": [
+     "Garde et bandit : une attaque, aucun pouvoir."
+    ],
+    "verification_14_dec": "doute : regroupe 4 fiches D&D"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-pnj-discrets-eclaireur-espion-assassin",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-assassinat",
+     "capacites-attaque-sournoise",
+     "capacites-evasion",
+     "capacites-ruse",
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 épées courtes"
+     }
+    },
+    "notes": [
+     "Attaque sournoise : 1d6 éclaireur, 2d6 espion, 4d6 assassin. Assassinat et Évasion : assassin seulement."
+    ],
+    "verification_14_dec": "doute : regroupe 3 fiches"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-pnj-civils-noble-roturier",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-parade"
+    ],
+    "parametres": {
+     "capacites-parade": {
+      "bonus": 2
+     }
+    },
+    "notes": [
+     "Parade : noble seulement."
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-flamme-sacree",
+       "sorts-mot-de-guerison",
+       "sorts-soins",
+       "sorts-benediction",
+       "sorts-fleau",
+       "sorts-arme-spirituelle",
+       "sorts-esprits-gardiens",
+       "sorts-immobilisation-de-personne",
+       "sorts-enchevetrement",
+       "sorts-gourdin-magique"
+      ],
+      "carac": "sagesse",
+      "dd": 13
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Dévotion obscure",
+      "chiffre": "avantage_sauvegarde_contre",
+      "valeur": [
+       "etats-charme",
+       "etats-effraye"
+      ],
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru@propres#1"
+     }
+    ],
+    "notes": [
+     "Cultiste et fanatique : Dévotion obscure ; acolyte, prêtre, druide : sorts selon le rang."
+    ],
+    "verification_14_dec": "doute : regroupe 5 fiches"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-pnj-mages-mage-archimage",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-sorts-innes",
+     "capacites-resistance-a-la-magie"
+    ],
+    "parametres": {
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-projectile-magique",
+       "sorts-bouclier",
+       "sorts-boule-de-feu",
+       "sorts-contresort",
+       "sorts-cone-de-froid",
+       "sorts-invisibilite-superieure",
+       "sorts-lenteur",
+       "sorts-vol",
+       "sorts-mur-de-force"
+      ],
+      "carac": "intelligence",
+      "dd": 14
+     }
+    },
+    "notes": [
+     "Résistance à la magie et mur de force : archimage seulement (DD 17)."
+    ],
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-gobelours",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-brute",
+     "capacites-attaque-surprise"
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-kobold",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-tactique-de-meute",
+     "capacites-sensibilite-au-soleil"
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-gnoll",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-dechainement"
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-loup-garou",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-immunite-armes-ordinaires",
+     "capacites-lycanthropie"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "morsure + griffes"
+     },
+     "capacites-lycanthropie": {
+      "dd": 12
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-ankheg",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-agrippe-a-la-touche",
+     "capacites-jet-d-acide"
+    ],
+    "parametres": {
+     "capacites-agrippe-a-la-touche": {
+      "dd": 13,
+      "attaque": "morsure",
+      "entrave": false
+     },
+     "capacites-jet-d-acide": {
+      "taille": 6,
+      "des": {
+       "nombre": 3,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": 13
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-bulette",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-bond-prodigieux"
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-centaure",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-charge",
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-charge": {
+      "bonus": {
+       "nombre": 3,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": null,
+      "suite": "pique seulement, pas de à terre"
+     },
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "pique + sabots ou 2 flèches"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-chimere",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "morsure + cornes + griffes"
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 3,
+      "des": {
+       "nombre": 7,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "feu",
+      "stat": "dexterite",
+      "dd": 15,
+      "variante": null
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-cocatrix",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-morsure-petrifiante"
+    ],
+    "parametres": {
+     "capacites-morsure-petrifiante": {
+      "dd": 11
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-ettercap",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-toile-ettercap",
+     "capacites-poison-a-la-touche",
+     "capacites-pattes-d-araignee"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "morsure + griffes"
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 1,
+       "faces": 8,
+       "bonus": 0
+      },
+      "dd": 11,
+      "attaque": "morsure",
+      "duree": {
+       "type": "rounds",
+       "valeur": 10
+      },
+      "etat": "si_echec"
+     }
+    },
+    "verification_14_dec": "doute : poison 1d8 sans maintien de DD fixe"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-griffon",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "bec + griffes"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-harpie",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-chant-envoutant"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "griffes + gourdin"
+     },
+     "capacites-chant-envoutant": {
+      "dd": 11
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-hippogriffe",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "bec + griffes"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-hibours-owlbear",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "bec + griffes"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-manticore",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "morsure + 2 griffes ou 3 pointes"
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Pointes de queue",
+      "chiffre": "munitions",
+      "valeur": 24,
+      "duree": {
+       "type": "repos_long"
+      },
+      "id": "monstres-manticore@propres#1"
+     }
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-mimique",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-faux-semblant",
+     "capacites-agrippe-a-la-touche"
+    ],
+    "parametres": {
+     "capacites-agrippe-a-la-touche": {
+      "dd": 13,
+      "attaque": "pseudopode",
+      "entrave": false
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Adhésif",
+      "chiffre": "colle_aux_objets",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-mimique@propres#1"
+     }
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-roc",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-agrippe-a-la-touche"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "bec + serres"
+     },
+     "capacites-agrippe-a-la-touche": {
+      "dd": 19,
+      "attaque": "serres",
+      "entrave": true
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-androsphinx",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-rugissement",
+     "capacites-resistance-a-la-magie",
+     "capacites-actions-legendaires",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 griffes"
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "griffe",
+       "téléportation (2)",
+       "sort (3)"
+      ]
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-flamme-sacree",
+       "sorts-detection-du-mal-et-du-bien",
+       "sorts-dissipation-de-la-magie",
+       "sorts-bannissement",
+       "sorts-fleau",
+       "sorts-soins"
+      ],
+      "carac": "sagesse",
+      "dd": 18
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-ver-pourpre",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-avaler",
+     "capacites-poison-a-la-touche"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "morsure + dard"
+     },
+     "capacites-avaler": {
+      "degats": {
+       "nombre": 6,
+       "faces": 6,
+       "bonus": 0
+      },
+      "sortie": "30 dégâts en un tour depuis l'intérieur, Con DD 21"
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 12,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": 19,
+      "attaque": "dard",
+      "duree": {
+       "type": "instantane"
+      },
+      "etat": "aucun"
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-worg",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-morsure-qui-renverse"
+    ],
+    "notes": [
+     "DD 13 pour le worg (la recette J1 dit 11, celle du loup) : paramètre à ajouter."
+    ],
+    "verification_14_dec": "corrigé : renversement DD 13"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-sylvanien-treant",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-lancer-de-rocher",
+     "capacites-faux-semblant",
+     "capacites-animer-les-arbres"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 coups"
+     },
+     "capacites-lancer-de-rocher": {
+      "portee": 12,
+      "des": {
+       "nombre": 4,
+       "faces": 10,
+       "bonus": 5
+      },
+      "effet": null
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Monstre de siège",
+      "chiffre": "degats_aux_structures",
+      "valeur": 2,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-sylvanien-treant@propres#1"
+     }
+    ],
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-arbre-eveille",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-faux-semblant"
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-brindilles-malfaisantes-blights",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-faux-semblant"
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-goule",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-paralysie-au-contact"
+    ],
+    "parametres": {
+     "capacites-paralysie-au-contact": {
+      "dd": 10,
+      "attaque": "griffes",
+      "exclus": "cible_pas_elfe"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-bleme-ghast",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-paralysie-au-contact",
+     "capacites-puanteur"
+    ],
+    "parametres": {
+     "capacites-paralysie-au-contact": {
+      "dd": 10,
+      "attaque": "griffes",
+      "exclus": "aucun"
+     },
+     "capacites-puanteur": {
+      "dd": 10
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Défi au renvoi",
+      "chiffre": "avantage_contre_renvoi",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "aura": 6,
+      "id": "monstres-bleme-ghast@propres#1"
+     }
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-ombre",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-drain-de-force",
+     "capacites-intangible",
+     "capacites-sensibilite-au-soleil"
+    ],
+    "effets_propres": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "se_cacher"
+      ],
+      "condition": [
+       "lumiere_faible_ou_tenebres"
+      ],
+      "id": "monstres-ombre@propres#1"
+     }
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-spectre",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-absorption-de-vie",
+     "capacites-intangible",
+     "capacites-sensibilite-au-soleil"
+    ],
+    "parametres": {
+     "capacites-absorption-de-vie": {
+      "dd": 10,
+      "attaque": "absorption_de_vie"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-necrophage-wight",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-absorption-de-vie",
+     "capacites-sensibilite-au-soleil"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 épées ou 2 arcs (une peut être Absorption de vie)"
+     },
+     "capacites-absorption-de-vie": {
+      "dd": 13,
+      "attaque": "absorption_de_vie"
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-fantome",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-visage-horrifiant",
+     "capacites-possession",
+     "capacites-intangible"
+    ],
+    "parametres": {
+     "capacites-visage-horrifiant": {
+      "dd": 13
+     },
+     "capacites-possession": {
+      "dd": 13
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-banshee",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-gemissement",
+     "capacites-visage-horrifiant",
+     "capacites-intangible"
+    ],
+    "parametres": {
+     "capacites-gemissement": {
+      "dd": 13
+     },
+     "capacites-visage-horrifiant": {
+      "dd": 13
+     }
+    },
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-seigneur-momie",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-regard-terrifiant",
+     "capacites-pourriture-de-momie",
+     "capacites-resistance-a-la-magie",
+     "capacites-actions-legendaires",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "regard + poing"
+     },
+     "capacites-regard-terrifiant": {
+      "dd": 16
+     },
+     "capacites-pourriture-de-momie": {
+      "dd": 16
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "attaque",
+       "aveuglement de poussière",
+       "mot blasphématoire (2)",
+       "tourbillon de sable (2)"
+      ]
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-flamme-sacree",
+       "sorts-immobilisation-de-personne",
+       "sorts-dissipation-de-la-magie",
+       "sorts-fleau"
+      ],
+      "carac": "sagesse",
+      "dd": 17
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-liche",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-resistance-legendaire",
+     "capacites-paralysie-au-contact",
+     "capacites-actions-legendaires",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
+     },
+     "capacites-paralysie-au-contact": {
+      "dd": 18,
+      "attaque": "toucher_paralysant",
+      "exclus": "aucun"
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "tour de magie",
+       "toucher paralysant (2)",
+       "regard effrayant (2)",
+       "perturber la vie 6d6 (3)"
+      ]
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-projectile-magique",
+       "sorts-bouclier",
+       "sorts-boule-de-feu",
+       "sorts-contresort",
+       "sorts-cone-de-froid",
+       "sorts-invisibilite-superieure",
+       "sorts-dissipation-de-la-magie",
+       "sorts-mur-de-force",
+       "sorts-doigt-de-mort"
+      ],
+      "carac": "intelligence",
+      "dd": 20
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-demi-liche",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-hurlement",
+     "capacites-siphon-de-vie",
+     "capacites-resistance-legendaire",
+     "capacites-immunite-armes-ordinaires",
+     "capacites-actions-legendaires"
+    ],
+    "parametres": {
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "vol",
+       "nuage de poussière",
+       "siphon d'énergie (2)",
+       "malédiction viciée (3)"
+      ]
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-vampire",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-regeneration",
+     "capacites-charme-du-vampire",
+     "capacites-morsure-du-vampire",
+     "capacites-multiattaque",
+     "capacites-pattes-d-araignee",
+     "capacites-resistance-legendaire",
+     "capacites-actions-legendaires"
+    ],
+    "parametres": {
+     "capacites-regeneration": {
+      "pv": 20,
+      "sauf": "radiant_ou_eau_courante"
+     },
+     "capacites-charme-du-vampire": {
+      "dd": 17
+     },
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "coup + morsure"
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
+     },
+     "capacites-actions-legendaires": {
+      "nombre": 3,
+      "options": [
+       "déplacement",
+       "coup",
+       "morsure (2)"
+      ]
+     }
+    },
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-feu-follet",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-consommer-la-vie",
+     "capacites-intangible"
+    ],
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Invisibilité",
+      "chiffre": "invisible_a_volonte",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-feu-follet@propres#1"
+     }
+    ],
+    "verification_14_dec": "ok"
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-chevalier-de-la-mort",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-parade",
+     "capacites-orbe-de-feu-infernal",
+     "capacites-resistance-a-la-magie",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "3 épées longues"
+     },
+     "capacites-parade": {
+      "bonus": 6
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-commandement",
+       "sorts-immobilisation-de-personne",
+       "sorts-fleau",
+       "sorts-dissipation-de-la-magie",
+       "sorts-bannissement"
+      ],
+      "carac": "charisme",
+      "dd": 18
+     }
+    },
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Commandant mort-vivant",
+      "chiffre": "avantage_contre_renvoi_allies",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "aura": 12,
+      "id": "monstres-chevalier-de-la-mort@propres#1"
+     }
+    ],
+    "verification_14_dec": "non relu (FP > 5)"
+   }
+  }
+ ],
+ "controle": {
+  "monstres_v1": 84,
+  "couverts_ici": 75,
+  "couverts_j1": [
+   "araignee-geante",
+   "chef-de-bande-gobelin-leger",
+   "gobelin",
+   "hobgobelin",
+   "loup",
+   "ogre",
+   "orc",
+   "squelette",
+   "zombie"
+  ],
+  "sans_recette": [],
+  "capacites_citees_absentes": [],
+  "sorts_cites_hors_v1": [
+   "sorts-commandement",
+   "sorts-doigt-de-mort",
+   "sorts-intermede"
+  ],
+  "ids_inconnus": []
+ }
+}

@@ -24,6 +24,15 @@ var maitrise: int = 2
 
 var pv: int = 1
 var pv_max: int = 1
+## PV max de la fiche (ou du personnage) au début du combat : seuil des dégâts massifs, même
+## si une Absorption de vie baisse pv_max ([02], Mort rare, 14 déc.).
+var pv_max_fiche: int = 1
+## Points de Force perdus (Drain de Force de l'ombre) pendant ce combat.
+var force_perdue: int = 0
+## Case au début du tour et types de dégâts subis depuis le début du tour (Charge, Bond,
+## Régénération).
+var case_debut_tour: Vector2i = Vector2i.ZERO
+var types_subis: Dictionary = {}
 var ca_base: int = 10
 var vitesse_base: int = 6 ## en cases de 1,5 m
 var caracteristiques: Dictionary = {}
@@ -108,7 +117,8 @@ func est_present() -> bool:
 
 ## Conscient et capable d'agir.
 func est_debout() -> bool:
-	return est_present() and pv > 0 and not a_etat(&"etats-inconscient") and not a_etat(&"etats-neutralise")
+	return est_present() and pv > 0 and not a_etat(&"etats-inconscient") and not a_etat(&"etats-neutralise") \
+		and not a_etat(&"etats-petrifie")
 
 
 ## Neutralisé au sens de D&D (neutralisé, inconscient, paralysé, pétrifié, étourdi) : les
@@ -123,7 +133,12 @@ func a_etat(etat: StringName) -> bool:
 
 
 func modificateur_de(carac: String) -> int:
-	return Personnage.modificateur_de(int(caracteristiques.get(carac, 10)))
+	return Personnage.modificateur_de(valeur_de(carac))
+
+
+## La valeur d'une caractéristique, Force drainée comprise.
+func valeur_de(carac: String) -> int:
+	return int(caracteristiques.get(carac, 10)) - (force_perdue if carac == "force" else 0)
 
 
 ## Bonus à une sauvegarde : modificateur, plus la maîtrise si la classe la maîtrise.
@@ -173,9 +188,21 @@ func vitesse() -> int:
 	return v
 
 
-## Les dégâts après résistance, vulnérabilité ou immunité.
-func degats_apres_resistance(degats: int, type_degats: String) -> int:
+## Les dégâts après résistance, vulnérabilité ou immunité. non_magique : coup d'arme
+## ordinaire (Immunité aux armes ordinaires du loup-garou, Intangible de l'ombre).
+func degats_apres_resistance(degats: int, type_degats: String, non_magique: bool = false) -> int:
 	var retire := int(resistances.get(type_degats, 0))
+	var physique := type_degats in ["contondant", "perforant", "tranchant"]
+	for modif in modificateurs:
+		var valeur: Variant = modif.get("valeur")
+		match str(modif.get("chiffre", "")):
+			"immunite":
+				if str(valeur) == type_degats or (physique and non_magique and str(valeur).begins_with("contondant_perforant_tranchant_non_magiques")):
+					retire = maxi(retire, 100)
+			"resistances":
+				for entree: Variant in (valeur if valeur is Array else [valeur]):
+					if str(entree) == type_degats or (physique and non_magique and str(entree).begins_with("contondant_perforant_tranchant_non_magiques")):
+						retire = maxi(retire, 50)
 	if retire >= 100:
 		return 0
 	if retire <= -100:
@@ -209,6 +236,7 @@ static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) 
 	c.fiche_id = fiche.identifiant
 	var stats: Dictionary = fiche.valeur("stats_combat", {})
 	c.pv_max = maxi(1, int(stats.get("pv_max", 1)))
+	c.pv_max_fiche = c.pv_max
 	c.pv = c.pv_max
 	c.ca_base = int(stats.get("ca", 10))
 	c.vitesse_base = int((fiche.valeur("mouvement", {}) as Dictionary).get("marche", 6))
@@ -221,10 +249,16 @@ static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) 
 			des_attaque = RegleReussite.des_depuis_bornes(int(attaque.get("min", 1)), int(attaque.get("max", 1)))
 		c.attaques.append({"nom": nom_attaque.get_slice(" (", 0), "bonus": bonus_attaque, "des": des_attaque,
 			"portee": int(attaque.get("portee", 1)), "type": str(attaque.get("type_degats", "contondant")), "qualite": ""})
-	for id_capacite: Variant in fiche.valeur("capacites", []):
-		var capacite_fiche := catalogue.fiche(StringName(str(id_capacite)))
-		if capacite_fiche:
-			c.capacites.append(capacite_fiche)
+	# Capacités réglées par les paramètres du monstre (recettes de [02], RecettesMonstres).
+	c.capacites = RecettesMonstres.capacites_du_monstre(fiche, catalogue)
+	for capacite_fiche in c.capacites:
+		_preparer_pouvoir(c, capacite_fiche, bonus_attaque)
+	# Un pouvoir de zone (Souffle, Jet d'acide) n'est plus une attaque de la liste.
+	for capacite_fiche in c.capacites:
+		if (capacite_fiche.valeur("effets", []) as Array).any(func(b: Dictionary) -> bool: return b.get("brique") == "zone"):
+			var nom_pouvoir := RecettesMonstres.nom_normalise(capacite_fiche.nom)
+			c.attaques = c.attaques.filter(func(a: Dictionary) -> bool:
+				return not RecettesMonstres.nom_normalise(str(a["nom"])).begins_with(nom_pouvoir))
 	c.profil = str(fiche.valeur("comportement", "agressif"))
 	c.intelligence = int(c.caracteristiques.get("intelligence", 10))
 	c.type_creature = str(fiche.valeur("type_creature", ""))
@@ -237,6 +271,39 @@ static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) 
 	for id_capacite: String in recharges:
 		c.ressources[id_capacite] = 1
 	return c
+
+
+## Ce qu'un pouvoir générique change à la créature dès sa création : nombre d'attaques
+## (Multiattaque), attaque en plus (Lancer de rocher), utilisation à recharge (Souffle 5-6,
+## Jet d'acide 6, Implacable : une fois par combat).
+static func _preparer_pouvoir(c: Combattant, capacite_fiche: FicheData, bonus_attaque: int) -> void:
+	var cle := String(capacite_fiche.identifiant)
+	var recharge := str(capacite_fiche.valeur("recharge", ""))
+	if recharge in ["5-6", "6", "repos_court", "repos_long"]:
+		c.ressources[cle] = 1
+	for brique: Dictionary in capacite_fiche.valeur("effets", []):
+		match str(brique.get("brique", "")):
+			"ressource":
+				if str(brique.get("ressource", "")) == "attaque" and (brique.get("quantite") is int or brique.get("quantite") is float):
+					c.attaques_par_action = maxi(c.attaques_par_action, int(brique["quantite"]))
+			"attaque_arme":
+				var des: Variant = brique.get("des", {})
+				# Déjà dans les attaques de la fiche (Rocher du géant) : on la règle au lieu d'en ajouter une.
+				var deja := c.attaques.filter(func(a: Dictionary) -> bool:
+					return RecettesMonstres.nom_normalise(capacite_fiche.nom).contains(RecettesMonstres.nom_normalise(str(a["nom"]))))
+				for a: Dictionary in deja:
+					c.attaques.erase(a)
+				if des is Dictionary:
+					var attaque := {"nom": capacite_fiche.nom, "bonus": bonus_attaque,
+						"des": Vector3i(int(des.get("nombre", 1)), int(des.get("faces", 6)), int(des.get("bonus", 0))),
+						"portee": int(brique.get("portee", 1)), "type": str(brique.get("type", "contondant")), "qualite": "",
+						"pouvoir": cle}
+					# « à terre (For DD 17) » : l'effet du coup, lu dans le texte de la recette.
+					var effet := str(brique.get("effets_si_touche", ""))
+					var dd := RegEx.create_from_string("DD\\s*(\\d+)").search(effet)
+					if effet.contains("à terre") and dd:
+						attaque["renverse_dd"] = dd.get_string(1).to_int()
+					c.attaques.append(attaque)
 
 
 ## Un personnage du joueur. Son armure, son bouclier et ses armes viennent de son
@@ -252,6 +319,7 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 	c.niveau = p.niveau
 	c.maitrise = RegleReussite.maitrise(p.niveau)
 	c.pv_max = p.pv_max
+	c.pv_max_fiche = p.pv_max
 	c.pv = p.pv
 	c.caracteristiques = p.caracteristiques.duplicate()
 	c.intelligence = int(c.caracteristiques.get("intelligence", 10))

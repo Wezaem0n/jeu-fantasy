@@ -944,6 +944,12 @@ func _commencer_tour(c: Combattant) -> bool:
 	for cle: String in c.ressources.keys():
 		if c.ressources[cle] == 0 and _a_recharge_5_6(c, cle) and flux.de(6) >= 5:
 			c.ressources[cle] = 1
+	_recharger_les_pouvoirs(c)
+	c.case_debut_tour = c.case
+	# Début de mon tour (Régénération du troll : pas si acide ou feu depuis son dernier tour).
+	if c.est_present() and c.pv > 0:
+		_declencher(c, "debut_de_mon_tour", c, {}, {})
+	c.types_subis = {}
 	if c.surpris:
 		c.surpris = false
 		_noter("%s est surpris et ne joue pas." % c.nom)
@@ -956,12 +962,47 @@ func _commencer_tour(c: Combattant) -> bool:
 		return false
 	if not c.est_debout():
 		return false
+	if c.a_etat(&"etats-paralyse"):
+		_noter("%s est paralysé." % c.nom)
+		return false
+	if _suivre_le_charme(c):
+		return false
 	if c.a_etat(&"etats-a-terre"):
 		# Se relever coûte la moitié du déplacement (D&D).
 		c.etats.erase(&"etats-a-terre")
 		c.deplacement = c.vitesse() / 2
 	evenement.emit(&"debut_tour", {"id": c.id, "round": round})
 	return true
+
+
+## Recharge des pouvoirs des recettes de [02] : « 5-6 » (Souffle) ou « 6 » (Jet d'acide).
+func _recharger_les_pouvoirs(c: Combattant) -> void:
+	for fiche in c.capacites:
+		var cle := String(fiche.identifiant)
+		var recharge := str(fiche.valeur("recharge", ""))
+		if not c.ressources.has(cle) or int(c.ressources[cle]) > 0 or not recharge in ["5-6", "6"]:
+			continue
+		if flux.de(6) >= (5 if recharge == "5-6" else 6):
+			c.ressources[cle] = 1
+			_noter("%s peut de nouveau utiliser %s." % [c.nom, fiche.nom])
+
+
+## Charmé par un chant (harpie) : il marche vers la chanteuse et ne fait rien d'autre. Vrai
+## si le charme a pris son tour. Le charme tombe si la chanteuse n'est plus là.
+func _suivre_le_charme(c: Combattant) -> bool:
+	for id_etat: StringName in c.etats.keys():
+		var etat: Dictionary = c.etats[id_etat]
+		if not etat.has("attire_vers"):
+			continue
+		var source := _par_id(str(etat["attire_vers"]))
+		if source == null or not source.est_debout():
+			c.etats.erase(id_etat)
+			continue
+		_noter("%s, charmé, marche vers %s." % [c.nom, source.nom])
+		if not au_contact(c, source):
+			_s_approcher(c, source, 1)
+		return true
+	return false
 
 
 func _a_recharge_5_6(c: Combattant, cle: String) -> bool:
@@ -1240,7 +1281,8 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 			avantages += 1
 		else:
 			desavantages += 1
-	if not cible.est_debout() or cible.a_etat(&"etats-entrave") or cible.a_etat(&"etats-aveugle"):
+	if not cible.est_debout() or cible.a_etat(&"etats-entrave") or cible.a_etat(&"etats-aveugle") \
+			or cible.a_etat(&"etats-paralyse") or cible.a_etat(&"etats-petrification-lente"):
 		avantages += 1
 	if a.a_etat(&"etats-a-terre") or a.a_etat(&"etats-empoisonne") or a.a_etat(&"etats-aveugle"):
 		desavantages += 1
@@ -1328,18 +1370,33 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 		_noter("%s attaque %s (%s, %d %%) : raté." % [a.nom, cible.nom, attaque["nom"], chance])
 		return resultat
 	# Un coup au contact sur une créature à terre et inconsciente est critique (D&D).
-	var critique := (not cible.est_debout() and distance_entre(a, cible) <= 1) \
+	var critique := ((not cible.est_debout() or cible.a_etat(&"etats-paralyse")) and distance_entre(a, cible) <= 1) \
 		or flux.reussite(chance_critique(a))
 	var degats := RegleReussite.degats(flux, attaque["des"], critique, str(attaque.get("qualite", ""))) \
 		+ a.total_modificateurs("degats")
+	# Brute (gobelours) : un dé d'arme de plus au contact. Provisoire, fil [06] : pas si
+	# l'attaque de la fiche a déjà plusieurs dés (Morgenstern 2d8 + 2 : Brute déjà comptée).
+	var des_en_plus := a.total_modificateurs("des_d_arme_supplementaires")
+	if des_en_plus > 0 and int(attaque["portee"]) <= 1 and (attaque["des"] as Vector3i).x <= 1:
+		degats += flux.des(des_en_plus * (2 if critique else 1), (attaque["des"] as Vector3i).y)
 	resultat["critique"] = critique
 	_noter("%s touche %s (%s, %d %%)%s : %d dégâts." % [a.nom, cible.nom, attaque["nom"], chance, " — critique" if critique else "", degats])
 	var reduction := _esquive_instinctive(cible, a)
 	if reduction < 1.0:
 		degats = floori(degats * reduction)
-	resultat["degats"] = infliger_degats(cible, degats, str(attaque["type"]), critique, a)
+	var debout_avant := cible.est_debout()
+	var non_magique := bool(attaque.get("arme", false)) and not str(attaque.get("qualite", "")).contains("magi") \
+		and int(attaque.get("enchantement", 0)) == 0
+	resultat["degats"] = infliger_degats(cible, degats, str(attaque["type"]), critique, a, non_magique)
 	if cible.est_present() and cible.pv > 0:
+		# Rocher du géant de pierre : à terre sur une sauvegarde de Force ratée.
+		if attaque.has("renverse_dd") and not cible.a_etat(&"etats-a-terre") \
+				and not flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde("force"), int(attaque["renverse_dd"]))):
+			cible.etats[&"etats-a-terre"] = {"source": a.id, "round": round}
+			_noter("%s est renversé." % cible.nom)
 		_declencher(a, "attaque_touchee", cible, attaque, resultat)
+	elif debout_avant and (cible.mort or cible.pv <= 0):
+		_declencher(a, "je_fais_tomber_une_creature", cible, attaque, resultat)
 	return resultat
 
 
@@ -1377,10 +1434,16 @@ func _des_de_brique(des: Variant, source: Combattant) -> Dictionary:
 
 
 ## Retire des PV (après résistances). Renvoie les dégâts vraiment subis.
-func infliger_degats(cible: Combattant, montant: int, type_degats: String, critique: bool, source: Combattant) -> int:
-	var subis := cible.degats_apres_resistance(montant, type_degats)
+func infliger_degats(cible: Combattant, montant: int, type_degats: String, critique: bool, source: Combattant,
+		non_magique: bool = false) -> int:
+	var subis := cible.degats_apres_resistance(montant, type_degats, non_magique)
 	if subis <= 0 or not cible.est_present():
 		return 0
+	cible.types_subis[type_degats] = true
+	for id_etat: StringName in cible.etats.keys():
+		if (cible.etats[id_etat] as Dictionary).get("fin_si_degats", false):
+			cible.etats.erase(id_etat)
+			_noter("%s reprend ses esprits." % cible.nom)
 	for id_etat: StringName in cible.etats.keys():
 		if (cible.etats[id_etat] as Dictionary).get("endormi", false):
 			cible.etats.erase(id_etat)
@@ -1403,7 +1466,10 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 		return subis
 	if cible.pv - subis <= 0 and not cible.est_personnage:
 		var contexte := {"degats": subis, "type": type_degats, "critique": critique}
-		if _declencher(cible, "pv_a_0", source, {}, contexte) and contexte.get("sauve", false):
+		var tient: bool = _declencher(cible, "pv_a_0", source, {}, contexte) and contexte.get("sauve", false)
+		if not tient:
+			tient = _declencher(cible, "je_tomberais_a_0", source, {}, contexte) and contexte.get("sauve", false)
+		if tient:
 			cible.pv = 1
 			_noter("%s tient bon et reste à 1 PV." % cible.nom)
 			evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
@@ -1417,7 +1483,8 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 			cible.jets_reussis = 0
 			cible.jets_rates = 0
 			cible.stable = false
-			if en_trop >= cible.pv_max * (2 if mort_rare() else 1):
+			# Seuil des dégâts massifs : PV max de la fiche, même après une Absorption de vie.
+			if en_trop >= cible.pv_max_fiche * (2 if mort_rare() else 1):
 				_mourir(cible, "Tué sur le coup par %s" % (source.nom if source else "un coup"))
 			else:
 				_noter("%s tombe à 0 PV." % cible.nom)
@@ -1535,7 +1602,10 @@ func _appliquer_brique(brique: Dictionary, source: Combattant, cible: Combattant
 	match str(brique.get("brique", "")):
 		"soin":
 			var montant := int(brique.get("fixe", 0))
-			var des_soin: Dictionary = brique.get("des", {})
+			var des_brut: Variant = brique.get("des", {})
+			if des_brut is int or des_brut is float:
+				montant += int(des_brut) # Régénération : un nombre fixe de PV
+			var des_soin: Dictionary = des_brut if des_brut is Dictionary else {}
 			if not des_soin.is_empty():
 				montant += flux.des(int(des_soin.get("nombre", 0)), int(des_soin.get("faces", 1)), int(des_soin.get("bonus", 0)))
 			if bool(brique.get("plus_niveau", false)):
@@ -1562,10 +1632,34 @@ func _appliquer_brique(brique: Dictionary, source: Combattant, cible: Combattant
 			var etat := StringName(str(brique.get("etat", "")))
 			if cible.immunites_etats.has(String(etat)) or not cible.est_present():
 				return false
-			cible.etats[etat] = {"source": source.id, "round": round, "origine": origine}
+			if not _conditions_vraies(brique.get("condition", []), source, cible, contexte.get("attaque", {}), contexte):
+				return false
+			var donnees_etat := {"source": source.id, "round": round, "origine": origine}
+			var duree_etat: Dictionary = brique.get("duree", {})
+			if str(duree_etat.get("type", "")) == "rounds":
+				donnees_etat["fin_round"] = round + int(duree_etat.get("valeur", 1))
+			# Nouvelle sauvegarde à la fin de chacun de ses tours (paralysie, charme : D&D).
+			if not sauvegarde.is_empty() and (bool(brique.get("sauvegarde_chaque_tour", false)) or etat == &"etats-charme"):
+				donnees_etat["sauvegarde_fin_de_tour"] = {"stat": str(sauvegarde.get("stat", "constitution")), "dd": _dd(sauvegarde.get("dd", 10), source, contexte)}
+			# Pétrification lente (cocatrix) : nouvel échec à la fin de son prochain tour = pétrifié.
+			if brique.has("suite") and etat == &"etats-petrification-lente":
+				donnees_etat["suite_petrifie"] = {"stat": str(sauvegarde.get("stat", "constitution")), "dd": _dd(sauvegarde.get("dd", 10), source, contexte)}
+			if (brique.get("fin_si", []) as Array).has("degats_subis"):
+				donnees_etat["fin_si_degats"] = true
+			if (brique.get("effets_etat", []) as Array).has("se_deplace_vers_la_source"):
+				donnees_etat["attire_vers"] = source.id
+			if brique.has("dd_evasion"):
+				donnees_etat["dd_evasion"] = _dd(brique["dd_evasion"], source, contexte)
+			cible.etats[etat] = donnees_etat
 			var fiche_etat := catalogue.fiche(etat) if catalogue.a(etat) else null
 			_noter("%s : %s." % [cible.nom, fiche_etat.nom if fiche_etat else String(etat).trim_prefix("etats-")])
 		"modificateur":
+			if str(brique.get("chiffre", "")) == "force" and str(brique.get("valeur", "")).begins_with("-"):
+				_drainer_la_force(cible, str(brique["valeur"]).trim_prefix("-"), source)
+				return true
+			if str(brique.get("chiffre", "")) == "pv_max" and str(brique.get("valeur", "")) == "-degats_necrotiques":
+				_absorber_la_vie(cible, int(contexte.get("degats", 0)), source)
+				return true
 			var duree := str((brique.get("duree", {}) as Dictionary).get("type", "permanent"))
 			cible.modificateurs.append({"nom": brique.get("nom", origine), "chiffre": brique.get("chiffre", ""),
 				"valeur": brique.get("valeur"), "condition": brique.get("condition", []),
@@ -1579,9 +1673,86 @@ func _appliquer_brique(brique: Dictionary, source: Combattant, cible: Combattant
 					cible.deplacement += cible.vitesse() if str(quantite) == "vitesse" else int(quantite)
 				"action_bonus":
 					pass # permission d'usage, lue par _action_bonus_permise()
+		"resultat_force":
+			match str(brique.get("valeur", "")):
+				"1_pv":
+					contexte["sauve"] = true # Implacable : reste à 1 PV
+				_:
+					return false
+		"deplacement":
+			# Déchaînement (gnoll) : en action bonus, la moitié de sa vitesse vers un autre ennemi.
+			if str(brique.get("type_action", "")) == "action_bonus":
+				if source.actions_bonus <= 0 or source != acteur():
+					return false
+				source.actions_bonus -= 1
+				contexte["action_bonus_payee"] = true
+			var autres := ennemis_de(source).filter(func(e: Combattant) -> bool: return e.est_debout() and e != cible)
+			if autres.is_empty():
+				return false
+			var vers := _plus_proche(source, autres)
+			source.deplacement += source.vitesse() / 2 if str(brique.get("cases", "")) == "moitie_vitesse" else int(brique.get("cases", 0))
+			if not au_contact(source, vers):
+				_s_approcher(source, vers, 1)
+			contexte["nouvelle_cible"] = vers
+		"action_accordee":
+			var visee: Combattant = contexte.get("nouvelle_cible", cible)
+			if visee == null or not visee.est_present():
+				return false
+			if not _conditions_vraies(brique.get("condition", []), source, visee, {}, contexte):
+				return false
+			if str(brique.get("type_action", "")) == "action_bonus" and not contexte.get("action_bonus_payee", false):
+				if source.actions_bonus <= 0 or source != acteur():
+					return false
+				source.actions_bonus -= 1
+			var nom_action := RecettesMonstres.nom_normalise(str(brique.get("action", "")))
+			for attaque: Dictionary in source.attaques:
+				if RecettesMonstres.nom_normalise(str(attaque["nom"])).begins_with(nom_action) and _peut_viser(source, visee, attaque):
+					_noter("%s enchaîne : %s." % [source.nom, attaque["nom"]])
+					_resoudre_attaque(source, visee, attaque)
+					return true
+			return false
 		_:
 			return false
 	return true
+
+
+## Drain de Force (ombre) : la Force baisse jusqu'au repos court ; à 0, mort, ou à terre et
+## stable avec la Mort rare ([02], 14 déc.).
+func _drainer_la_force(cible: Combattant, des_texte: String, source: Combattant) -> void:
+	if not cible.est_present():
+		return
+	var des := RegleReussite.des_depuis_texte(des_texte)
+	var perte := flux.des(des.x, des.y, des.z) if des != Vector3i.ZERO else 1
+	cible.force_perdue += perte
+	_noter("%s perd %d de Force (%d)." % [cible.nom, perte, cible.valeur_de("force")])
+	if cible.valeur_de("force") > 0:
+		return
+	if cible.est_personnage and mort_rare():
+		cible.pv = 0
+		cible.stable = true
+		_noter("%s s'effondre, sans force, mais vit." % cible.nom)
+		evenement.emit(&"a_terre", {"id": cible.id})
+	else:
+		_mourir(cible, "Vidé de sa force par %s" % source.nom)
+
+
+## Absorption de vie (nécrophage) : les PV max baissent des dégâts nécrotiques jusqu'au repos
+## long ; à 0, mort, ou à terre et stable avec la Mort rare ([02], 14 déc.).
+func _absorber_la_vie(cible: Combattant, degats: int, source: Combattant) -> void:
+	if not cible.est_present() or degats <= 0:
+		return
+	cible.pv_max = maxi(0, cible.pv_max - degats)
+	cible.pv = mini(cible.pv, cible.pv_max)
+	_noter("%s perd %d PV max (%d)." % [cible.nom, degats, cible.pv_max])
+	if cible.pv_max > 0:
+		return
+	if cible.est_personnage and mort_rare():
+		cible.pv_max = 1
+		cible.pv = 0
+		cible.stable = true
+		evenement.emit(&"a_terre", {"id": cible.id})
+	else:
+		_mourir(cible, "Vidé de sa vie par %s" % source.nom)
 
 
 static func _fin_de_duree(duree: String) -> String:
@@ -1619,12 +1790,19 @@ func _declencher(c: Combattant, evenement_nom: String, autre: Combattant, attaqu
 			var cle := "%s#%d" % [fiche.identifiant, i]
 			if str(brique.get("limite", "")) == "1_par_tour" and c.deja_ce_tour.has(cle):
 				continue
-			var cible := c if evenement_nom == "pv_a_0" else autre
+			# Pouvoir à utilisations comptées (Implacable : une fois par repos court).
+			var cle_fiche := String(fiche.identifiant)
+			if c.ressources.has(cle_fiche) and int(c.ressources[cle_fiche]) <= 0:
+				continue
+			var cible := c if evenement_nom in ["pv_a_0", "je_tomberais_a_0", "debut_de_mon_tour"] else autre
 			if not _conditions_vraies(brique.get("condition", []), c, cible, attaque, contexte):
 				continue
 			c.deja_ce_tour[cle] = true
+			if c.ressources.has(cle_fiche) and str(fiche.valeur("recharge", "")) in ["repos_court", "repos_long"]:
+				c.ressources[cle_fiche] = int(c.ressources[cle_fiche]) - 1
 			var contexte_effet := contexte.duplicate()
 			contexte_effet["type_arme"] = attaque.get("type", "")
+			contexte_effet["attaque"] = attaque
 			for effet: Dictionary in brique.get("effets", []):
 				if effet.get("brique") == "declencheur":
 					continue # déclencheur imbriqué (poison qui met à 0) : pas encore en J1
@@ -1636,7 +1814,13 @@ func _declencher(c: Combattant, evenement_nom: String, autre: Combattant, attaqu
 
 
 func _conditions_vraies(conditions: Variant, a: Combattant, cible: Combattant, attaque: Dictionary, contexte: Dictionary) -> bool:
-	for condition: String in (conditions if conditions is Array else []):
+	for brute: Variant in (conditions if conditions is Array else []):
+		# Paramètre de recette : null (absent) ou vrai ne gênent pas, faux empêche l'effet.
+		if brute == null or brute is bool:
+			if brute == false:
+				return false
+			continue
+		var condition := str(brute)
 		var nom_condition := condition.get_slice(":", 0)
 		var parametre := condition.get_slice(":", 1) if condition.contains(":") else ""
 		match nom_condition:
@@ -1667,17 +1851,88 @@ func _conditions_vraies(conditions: Variant, a: Combattant, cible: Combattant, a
 					return false
 			"ennemi_vu", "cible_vue", "attaquant_vu":
 				pass # pas encore d'invisibilité ni de créature cachée
+			"toucher":
+				pass
+			"pv_au_moins_1":
+				if a.pv < 1:
+					return false
+			"deplacement_en_ligne_droite_au_moins_4_cases_ce_tour":
+				# Provisoire, fil [06] : 4 cases ou plus entre la case du début du tour et celle-ci.
+				if grille.distance(a.case_debut_tour, a.case) < 4:
+					return false
+			"cible_pas_mort_vivant":
+				if cible == null or cible.type_creature.begins_with("mort"):
+					return false
+			"cible_pas_elfe":
+				if cible == null or (cible.personnage != null and String(cible.personnage.espece).contains("elfe")):
+					return false
+			"cible_a_terre":
+				if cible == null or not cible.a_etat(&"etats-a-terre"):
+					return false
+			"cible_surprise":
+				if cible == null or not cible.surpris:
+					return false
+			"premier_round":
+				if round != 1:
+					return false
 			_:
-				return false # condition inconnue : prudence, l'effet ne joue pas
+				if condition.begins_with("degats_au_plus_"):
+					if int(contexte.get("degats", 0)) > condition.trim_prefix("degats_au_plus_").to_int():
+						return false
+				elif condition.begins_with("pas_subi_") and condition.ends_with("_depuis_mon_tour"):
+					for type_degats in condition.trim_prefix("pas_subi_").trim_suffix("_depuis_mon_tour").split("_ou_"):
+						if a.types_subis.has(type_degats):
+							return false
+				elif not _attaque_nommee(a, attaque, condition):
+					return false # condition inconnue : prudence, l'effet ne joue pas
 	return true
+
+
+## Condition « morsure », « griffes », « absorption_de_vie » des recettes de [02] : vraie si
+## l'attaque porte ce nom. Une créature qui n'a aucune attaque de ce nom (la cocatrix
+## mord avec son « Bec ») l'applique à ses attaques au contact (Provisoire, fil [06]).
+func _attaque_nommee(a: Combattant, attaque: Dictionary, condition: String) -> bool:
+	if attaque.is_empty() or a == null:
+		return false
+	var nom_condition := RecettesMonstres.nom_normalise(condition)
+	if RecettesMonstres.nom_normalise(str(attaque.get("nom", ""))).begins_with(nom_condition.trim_suffix("s")):
+		return true
+	var une_attaque_porte_ce_nom := a.attaques.any(func(x: Dictionary) -> bool:
+		return RecettesMonstres.nom_normalise(str(x["nom"])).begins_with(nom_condition.trim_suffix("s")))
+	return not une_attaque_porte_ce_nom and int(attaque.get("portee", 1)) <= 1 and nom_condition in ["morsure", "griffes", "griffe", "bec"]
 
 
 func _expirer(c: Combattant, moment: String) -> void:
 	if moment == "fin_tour":
 		_sommeil_fin_de_tour(c)
+		_etats_fin_de_tour(c)
 	for autre in combattants:
 		autre.modificateurs = autre.modificateurs.filter(func(m: Dictionary) -> bool:
 			return not (m.get("fin") == moment and m.get("proprietaire") == c.id))
+
+
+## Fin du tour de c : nouvelle sauvegarde contre la paralysie ou le charme, pétrification
+## lente qui se résout, états à durée en rounds qui tombent.
+func _etats_fin_de_tour(c: Combattant) -> void:
+	for id_etat: StringName in c.etats.keys():
+		var etat: Dictionary = c.etats[id_etat]
+		if etat.has("suite_petrifie") and int(etat.get("round", 0)) < round:
+			var jet: Dictionary = etat["suite_petrifie"]
+			c.etats.erase(id_etat)
+			if c.est_present() and not flux.reussite(RegleReussite.chance(c.bonus_sauvegarde(str(jet["stat"])), int(jet["dd"]))):
+				c.etats[&"etats-petrifie"] = {"source": etat.get("source", ""), "round": round}
+				_noter("%s est changé en pierre." % c.nom)
+			else:
+				_noter("%s se libère de la pétrification." % c.nom)
+			continue
+		if etat.has("fin_round") and round >= int(etat["fin_round"]):
+			c.etats.erase(id_etat)
+			continue
+		if etat.has("sauvegarde_fin_de_tour") and c.est_present() and c.pv > 0:
+			var sauvegarde: Dictionary = etat["sauvegarde_fin_de_tour"]
+			if flux.reussite(RegleReussite.chance(c.bonus_sauvegarde(str(sauvegarde["stat"])), int(sauvegarde["dd"]))):
+				c.etats.erase(id_etat)
+				_noter("%s se libère (%s)." % [c.nom, String(id_etat).trim_prefix("etats-")])
 
 
 # --- Moral, fuite et fin -------------------------------------------------------
@@ -1811,6 +2066,8 @@ func _ia_monstre(c: Combattant) -> void:
 	cibles = _cibles_vues(c, cibles)
 	if _ia_reveiller(c):
 		return
+	if _ia_pouvoir_de_zone(c, cibles):
+		return
 	var tirs := c.attaques_a_distance()
 	if not tirs.is_empty() and ennemis_debout_au_contact(c).is_empty():
 		var tir := _meilleure_attaque(c, tirs)
@@ -1821,6 +2078,7 @@ func _ia_monstre(c: Combattant) -> void:
 			_degager_la_ligne(c, cible, int(tir["portee"]))
 		if c.est_debout() and _peut_viser(c, cible, tir) and ennemis_debout_au_contact(c).is_empty():
 			attaquer(c, cible, c.attaques.find(tir))
+			_finir_les_attaques(c, tir)
 			_tenter_de_se_cacher(c)
 			return
 	var cible := _plus_proche(c, cibles)
@@ -1835,6 +2093,65 @@ func _ia_monstre(c: Combattant) -> void:
 		_s_approcher(c, cible, 1)
 	if c.est_debout() and au_contact(c, cible) and c.actions > 0:
 		attaquer(c, cible, c.attaques.find(coup))
+		# Multiattaque (recettes de [02]) : les autres attaques de l'action, chacune à son
+		# tour (morsure puis griffes, épée puis Absorption de vie).
+		var serie := c.attaques_au_contact()
+		var rang_dans_la_serie := serie.find(coup)
+		while issue.is_empty() and c.est_debout() and c.attaques_restantes > 0:
+			rang_dans_la_serie = (rang_dans_la_serie + 1) % serie.size()
+			var suivante: Dictionary = serie[rang_dans_la_serie]
+			var a_portee := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout() and _peut_viser(c, e, suivante))
+			if a_portee.is_empty():
+				break
+			var visee: Combattant = cible if a_portee.has(cible) else _plus_faible(c, a_portee)
+			attaquer(c, visee, c.attaques.find(suivante))
+
+
+## Pouvoir de zone d'un monstre (Souffle, Jet d'acide, Chant envoûtant), s'il est prêt et
+## touche au moins un ennemi : il prend l'action. Vrai s'il a été utilisé.
+func _ia_pouvoir_de_zone(c: Combattant, cibles: Array) -> bool:
+	if c.actions <= 0 or cibles.is_empty():
+		return false
+	for fiche in c.capacites:
+		if str(fiche.valeur("type_action", "")) != "action":
+			continue
+		var cle := String(fiche.identifiant)
+		if c.ressources.has(cle) and int(c.ressources[cle]) <= 0:
+			continue
+		for brique: Dictionary in fiche.valeur("effets", []):
+			if brique.get("brique") != "zone":
+				continue
+			var forme := str(brique.get("forme", ""))
+			var taille := int(brique.get("taille", 0))
+			var touches: Array[Combattant] = []
+			if forme == "aura":
+				# Un seul chant à la fois : pas si un ennemi est déjà sous un charme.
+				if ennemis_de(c).any(func(e: Combattant) -> bool:
+						return e.etats.values().any(func(et: Dictionary) -> bool: return et.has("attire_vers"))):
+					continue
+				for e in ennemis_de(c):
+					if e.est_debout() and distance_entre(c, e) <= taille:
+						touches.append(e)
+			else:
+				var visee: Combattant = _plus_proche(c, cibles)
+				if visee == null or distance_entre(c, visee) > taille:
+					continue
+				var cases := grille.cases_de_zone(forme, c.case, taille, visee.case - c.case)
+				for e in ennemis_de(c):
+					if e.est_present() and empreinte(e.case, e.taille).any(func(x: Vector2i) -> bool: return cases.has(x)):
+						touches.append(e)
+			if touches.is_empty():
+				continue
+			c.actions -= 1
+			if c.ressources.has(cle):
+				c.ressources[cle] = int(c.ressources[cle]) - 1
+			_noter("%s utilise %s." % [c.nom, fiche.nom])
+			for e in touches:
+				for effet: Dictionary in brique.get("a_l_apparition", []):
+					_appliquer_brique(effet, c, e, {}, cle)
+			_verifier_fin()
+			return true
+	return false
 
 
 ## IA d'un personnage du joueur (combat calculé, ou si le joueur la demande).

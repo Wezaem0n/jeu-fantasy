@@ -1,6 +1,6 @@
 {
   "fil": "[06] Technique, pour les combats de test de [02] (T15, T23)",
-  "statut": "Provisoire : jeune dragon vert du SRD 5.1 (D&D 2014), en attendant la variante dans l'app",
+  "statut": "Provisoire : jeune dragon vert du SRD 5.1 (D&D 2014), en attendant la variante dans l'app ; ses pouvoirs suivent les recettes de [02] (monstres_v1_recettes.json)",
   "variantes": [
     {
       "from": "monstres-dragon-vert",
@@ -13,13 +13,74 @@
         "rang": "elite",
         "taille": 2,
         "description": "Jeune dragon vert (SRD 5.1) : FP 8, 136 PV, CA 18. Morsure +7 (2d10 + 4 perforant, + 2d6 poison), Griffe +7 (2d6 + 4 tranchant), Souffle empoisonné (recharge 5-6) : cône de 9 m, 12d6 poison, Con DD 14 pour moitié. Provisoire, fil [06].",
-        "caracteristiques": {"force": 19, "dexterite": 12, "constitution": 17, "intelligence": 16, "sagesse": 13, "charisme": 15},
-        "stats_combat": {"bonus_attaque": 7, "ca": 18, "des_de_vie": "16d10+48", "energie_max": 0, "initiative": 1, "pv_max": 136},
-        "mouvement": {"fouissement": 0, "marche": 8, "nage": 8, "vol": 16},
+        "caracteristiques": {
+          "force": 19,
+          "dexterite": 12,
+          "constitution": 17,
+          "intelligence": 16,
+          "sagesse": 13,
+          "charisme": 15
+        },
+        "stats_combat": {
+          "bonus_attaque": 7,
+          "ca": 18,
+          "des_de_vie": "16d10+48",
+          "energie_max": 0,
+          "initiative": 1,
+          "pv_max": 136
+        },
+        "mouvement": {
+          "fouissement": 0,
+          "marche": 8,
+          "nage": 8,
+          "vol": 16
+        },
         "attaques": [
-          {"nom": "Morsure", "min": 6, "max": 24, "portee": 2, "type_degats": "perforant"},
-          {"nom": "Griffe", "min": 6, "max": 16, "portee": 1, "type_degats": "tranchant"}
+          {
+            "nom": "Morsure",
+            "min": 6,
+            "max": 24,
+            "portee": 2,
+            "type_degats": "perforant"
+          },
+          {
+            "nom": "Griffe",
+            "min": 6,
+            "max": 16,
+            "portee": 1,
+            "type_degats": "tranchant"
+          }
         ]
+      }
+    }
+  ],
+  "correctifs_monstres": [
+    {
+      "from": "monstres-dragon-vert-jeune",
+      "data": {
+        "capacites": [
+          "capacites-multiattaque",
+          "capacites-souffle"
+        ],
+        "parametres": {
+          "capacites-multiattaque": {
+            "nombre": 3,
+            "attaques": "morsure + 2 griffes"
+          },
+          "capacites-souffle": {
+            "forme": "cone",
+            "taille": 6,
+            "des": {
+              "nombre": 12,
+              "faces": 6,
+              "bonus": 0
+            },
+            "type": "poison",
+            "stat": "constitution",
+            "dd": 14,
+            "variante": null
+          }
+        }
       }
     }
   ]

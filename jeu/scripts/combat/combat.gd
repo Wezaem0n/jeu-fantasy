@@ -1298,6 +1298,16 @@ func attaquer(c: Combattant, cible: Combattant, index_attaque: int = 0) -> Strin
 	return ""
 
 
+## La chance de critique : 5 % par face (20 seul = 5 %) ; Critique amélioré du Champion
+## (seuil 19) = 10 % (recette 2024 de [02], modificateur « seuil_critique »).
+func chance_critique(a: Combattant) -> int:
+	var seuil := 20
+	for m: Dictionary in a.modificateurs:
+		if m.get("chiffre") == "seuil_critique" and (m.get("valeur") is int or m.get("valeur") is float):
+			seuil = mini(seuil, int(m["valeur"]))
+	return RegleReussite.CHANCE_CRITIQUE * (21 - seuil)
+
+
 func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) -> Dictionary:
 	var avantage := _avantage(a, cible, attaque)
 	var chance := chance_de_toucher(a, cible, attaque)
@@ -1319,7 +1329,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 		return resultat
 	# Un coup au contact sur une créature à terre et inconsciente est critique (D&D).
 	var critique := (not cible.est_debout() and distance_entre(a, cible) <= 1) \
-		or flux.reussite(RegleReussite.CHANCE_CRITIQUE)
+		or flux.reussite(chance_critique(a))
 	var degats := RegleReussite.degats(flux, attaque["des"], critique, str(attaque.get("qualite", ""))) \
 		+ a.total_modificateurs("degats")
 	resultat["critique"] = critique

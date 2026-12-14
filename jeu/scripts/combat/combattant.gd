@@ -325,7 +325,7 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 		var capacite_fiche := catalogue.fiche(StringName(str(id_capacite)))
 		if capacite_fiche and int(capacite_fiche.valeur("niveau_obtention", 1)) <= RegleReussite.niveau_dnd(p.niveau):
 			c.capacites.append(capacite_fiche)
-			var utilisations := Combattant.utilisations_de(capacite_fiche, RegleReussite.niveau_dnd(p.niveau))
+			var utilisations := Combattant.utilisations_de(capacite_fiche, RegleReussite.niveau_dnd(p.niveau), p)
 			if utilisations > 0:
 				var deja := int(p.charges_utilisees.get(String(capacite_fiche.identifiant), 0)) if Repos.charges_gardees(capacite_fiche) else 0
 				c.ressources[String(capacite_fiche.identifiant)] = maxi(0, utilisations - deja)
@@ -349,8 +349,12 @@ static func _appliquer_l_epuisement(c: Combattant, p: Personnage, reglages: Regl
 
 ## Les utilisations d'une capacité : un nombre, ou une table par niveau D&D (recettes de
 ## [02] : {"9": 1, "13": 2}) dont on prend la dernière ligne atteinte.
-static func utilisations_de(fiche: FicheData, niveau_dnd: int) -> int:
+static func utilisations_de(fiche: FicheData, niveau_dnd: int, p: Personnage = null) -> int:
 	var valeur: Variant = fiche.valeur("utilisations", 0)
+	# « mod_sagesse (min 1) » (recettes 2024 de [02]) : le modificateur, 1 au moins.
+	if valeur is String and (valeur as String).begins_with("mod_"):
+		var carac := (valeur as String).trim_prefix("mod_").get_slice(" ", 0)
+		return maxi(1, p.modificateur(carac)) if p else 1
 	if valeur is Dictionary:
 		var meilleur := 0
 		for cle: String in valeur:

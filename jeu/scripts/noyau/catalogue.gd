@@ -40,10 +40,17 @@ func appliquer_correctifs(dossier: String) -> void:
 		# « correctifs » (sorts de [02]) ou « fiches » (recettes des capacités de [02]).
 		for correctif: Dictionary in (contenu as Dictionary).get("correctifs", []) + (contenu as Dictionary).get("fiches", []):
 			var id := StringName(str(correctif.get("from", "")))
+			var donnees: Dictionary = correctif.get("data", {})
+			# Capacité 2024 sans fiche dans l'app (« fiche_a_creer » des recettes de [02]) :
+			# on la crée, en attendant l'app (Provisoire, fil [06]).
+			# (Seulement dans un catalogue qui a déjà des capacités : pas dans un export d'essai.)
+			if not _fiches.has(id) and bool(donnees.get("fiche_a_creer", false)) and _par_categorie.has(&"capacites"):
+				_creer_fiche_de_capacite(id, donnees)
 			if not _fiches.has(id):
 				continue
 			var fiche: FicheData = _fiches[id]
-			var donnees: Dictionary = correctif.get("data", {})
+			if donnees.has("nom"):
+				fiche.nom = str(donnees["nom"])
 			for champ: String in donnees:
 				var valeur: Variant = donnees[champ]
 				if valeur is String and (valeur as String).begins_with("A_ECRIRE"):
@@ -52,6 +59,18 @@ func appliquer_correctifs(dossier: String) -> void:
 				if champ == "etat_inflige" and not str(valeur).is_empty() and not _fiches.has(StringName(str(valeur))):
 					continue
 				fiche.fiche[champ] = valeur
+
+
+func _creer_fiche_de_capacite(id: StringName, donnees: Dictionary) -> void:
+	var cree := FicheData.new()
+	cree.identifiant = id
+	cree.categorie = &"capacites"
+	cree.nom = str(donnees.get("nom", String(id).trim_prefix("capacites-").replace("-", " ").capitalize()))
+	cree.sous_categorie = str(donnees.get("sous_classe", ""))
+	cree.licence = "srd"
+	cree.tri = "v1"
+	cree.fiche = {"nom": cree.nom, "niveau_obtention": int(donnees.get("niveau_dnd", 1)), "version": "2024"}
+	ajouter(cree)
 
 
 ## Une variante d'une fiche de l'app (Provisoire, fil [06]) : les objets du marchand qui

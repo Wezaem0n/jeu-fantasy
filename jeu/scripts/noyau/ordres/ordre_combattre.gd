@@ -282,7 +282,7 @@ static func _garder_les_charges(c: Combattant, p: Personnage) -> void:
 	var niveau_dnd := RegleReussite.niveau_dnd(p.niveau)
 	for fiche in c.capacites:
 		var id := String(fiche.identifiant)
-		var maximum := Combattant.utilisations_de(fiche, niveau_dnd)
+		var maximum := Combattant.utilisations_de(fiche, niveau_dnd, p)
 		if maximum <= 0 or not c.ressources.has(id) or not Repos.charges_gardees(fiche):
 			continue
 		var utilisees := maximum - int(c.ressources[id])

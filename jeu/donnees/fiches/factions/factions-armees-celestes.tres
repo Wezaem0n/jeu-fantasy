@@ -15,3 +15,183 @@ catalogue = {
 "Inspiré de (D&D)": "Célestes du SRD",
 "Membres": "Devas, planétars, solars, pégases"
 }
+fiche = {
+"agressivite": 3,
+"alignement": "loyal_bon",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "plans, lieux sacrés",
+"chef": "Un solar, au service des dieux du bien",
+"classes": "Paladin, clerc",
+"diplomatie": 4,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 10000,
+"services": "Aucun (ils viennent quand ils le decident)",
+"taille": 100,
+"tribut": {
+"accepte": false,
+"mult": 0
+},
+"villes_depart": 0
+},
+"especes": "Devas, planétars, solars, pégases",
+"expansion": 1,
+"gain_mission": 1,
+"id": "armees_celestes",
+"ideaux": "Justice, lumière, sacrifice.",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Pégases, licornes",
+"nom": "Armées célestes",
+"objectifs": "Combattre le mal des plans, protéger les âmes.",
+"perte_trahison": 10,
+"presence_v1": "lointaine",
+"puissance": 10,
+"rangs": [{
+"avantage": "Une prière exaucée par mois",
+"nom": "Juste",
+"seuil": 1
+}, {
+"avantage": "Bénédiction avant un temps fort",
+"nom": "Champion",
+"seuil": 3
+}, {
+"avantage": "Un pégase",
+"nom": "Élu",
+"seuil": 10
+}, {
+"avantage": "Résurrection gratuite une fois",
+"nom": "Saint",
+"seuil": 25
+}, {
+"avantage": "Un deva vous accompagne",
+"nom": "Ange mortel",
+"seuil": 50
+}],
+"recrutables": "Aucun (ils viennent quand ils le décident)",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "neutralite"
+}, {
+"faction": "clans_nains",
+"relation": "neutralite"
+}, {
+"faction": "royaume_elfique",
+"relation": "neutralite"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "neutralite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "alliance"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "alliance"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "neutralite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "guerre"
+}, {
+"faction": "cites_drows",
+"relation": "neutralite"
+}, {
+"faction": "duergars",
+"relation": "neutralite"
+}, {
+"faction": "clans_de_geants",
+"relation": "neutralite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "neutralite"
+}, {
+"faction": "hommes_lezards",
+"relation": "neutralite"
+}, {
+"faction": "cites_gnomes",
+"relation": "neutralite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "neutralite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "neutralite"
+}, {
+"faction": "les_veilleurs",
+"relation": "neutralite"
+}, {
+"faction": "culte_demoniaque",
+"relation": "neutralite"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "neutralite"
+}, {
+"faction": "colonie_des_flagelleurs",
+"relation": "neutralite"
+}, {
+"faction": "ruche_des_tyrans_oeils",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_ete",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_hiver",
+"relation": "neutralite"
+}, {
+"faction": "les_enfers",
+"relation": "guerre"
+}, {
+"faction": "les_abysses",
+"relation": "guerre"
+}, {
+"faction": "vol_chromatique",
+"relation": "neutralite"
+}, {
+"faction": "vol_metallique",
+"relation": "neutralite"
+}, {
+"faction": "cour_des_elements",
+"relation": "neutralite"
+}],
+"reputation_depart": 0,
+"type": "puissance",
+"version": "v1"
+}

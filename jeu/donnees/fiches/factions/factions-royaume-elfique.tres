@@ -27,6 +27,19 @@ fiche = {
 "classes": "Rôdeur, magicien, druide, barde",
 "description": "Elfes des forêts anciennes, gardiens de la magie et de la mémoire du monde.",
 "diplomatie": 7,
+"economie": {
+"commerce": true,
+"marchandises": ["arcs", "herbes"],
+"remise_max_pct": 10,
+"richesse": 45000,
+"services": "Arcs et armures elfiques, apprentissage de la magie, guérison",
+"taille": 15000,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 2
+},
 "especes": "Hauts-elfes, elfes des bois",
 "expansion": 2,
 "gain_mission": 1,
@@ -108,6 +121,12 @@ fiche = {
 }, {
 "faction": "legion_des_morts",
 "relation": "guerre"
+}, {
+"faction": "cites_drows",
+"relation": "guerre"
+}, {
+"faction": "cour_d_ete",
+"relation": "alliance"
 }],
 "remise_max_pct": 10,
 "reputation_depart": 0,

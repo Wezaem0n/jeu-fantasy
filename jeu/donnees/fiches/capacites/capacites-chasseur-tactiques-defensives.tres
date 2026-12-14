@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_iqptk"]
+
+[resource]
+script = ExtResource("1_iqptk")
+identifiant = &"capacites-chasseur-tactiques-defensives"
+categorie = &"capacites"
+nom = "Tactiques défensives"
+sous_categorie = "Rôdeur"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Rôdeur",
+"Sous-classe": "Chasseur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "rodeur",
+"cout_energie": 0,
+"description": "Choix modifiable au repos : Échapper à la horde (désavantage aux attaques d'opportunité contre lui) ou Défense multiattaque.",
+"duree": 0,
+"effet": "Choix modifiable au repos : Échapper à la horde (désavantage aux attaques d'opportunité contre lui) ou Défense multiattaque.",
+"id": "chasseur_tactiques_defensives",
+"licence": "srd",
+"niveau_obtention": 7,
+"nom": "Tactiques défensives",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

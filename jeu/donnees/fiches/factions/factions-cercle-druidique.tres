@@ -27,6 +27,19 @@ fiche = {
 "classes": "Druide, rôdeur",
 "description": "Druides et rôdeurs qui protègent l'équilibre de la nature.",
 "diplomatie": 5,
+"economie": {
+"commerce": true,
+"marchandises": ["herbes", "potions"],
+"remise_max_pct": 10,
+"richesse": 2000,
+"services": "Herbes, potions, apprentissage du dressage, guérison",
+"taille": 1000,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 1
+},
 "especes": "Elfes des bois, humains, firbolgs",
 "expansion": 1,
 "gain_mission": 1,
@@ -108,6 +121,21 @@ fiche = {
 }, {
 "faction": "legion_des_morts",
 "relation": "guerre"
+}, {
+"faction": "hommes_lezards",
+"relation": "paix"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "guerre"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "guerre"
+}, {
+"faction": "cour_d_ete",
+"relation": "alliance"
+}, {
+"faction": "cour_d_hiver",
+"relation": "hostilite"
 }],
 "remise_max_pct": 10,
 "reputation_depart": 0,

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_4t1tk"]
+
+[resource]
+script = ExtResource("1_4t1tk")
+identifiant = &"capacites-evocation-surcharge"
+categorie = &"capacites"
+nom = "Surcharge"
+sous_categorie = "Magicien"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Magicien",
+"Sous-classe": "Évocation"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "magicien",
+"cout_energie": 0,
+"description": "Dégâts maximum pour un sort de niveau 1 à 5 ; le refaire avant un repos long blesse le magicien (2d12 nécrotiques par niveau, plus à chaque fois).",
+"duree": 0,
+"effet": "Dégâts maximum pour un sort de niveau 1 à 5 ; le refaire avant un repos long blesse le magicien (2d12 nécrotiques par niveau, plus à chaque fois).",
+"id": "evocation_surcharge",
+"licence": "srd",
+"niveau_obtention": 14,
+"nom": "Surcharge",
+"pv_soignes": 0,
+"recharge": "repos_long",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 1,
+"version": "v1"
+}

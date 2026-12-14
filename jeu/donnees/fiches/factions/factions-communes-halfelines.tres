@@ -27,6 +27,19 @@ fiche = {
 "classes": "Roublard, barde, rôdeur",
 "description": "Villages tranquilles de halfelins, amis de tous tant qu'on les laisse en paix.",
 "diplomatie": 8,
+"economie": {
+"commerce": true,
+"marchandises": ["nourriture"],
+"remise_max_pct": 20,
+"richesse": 16000,
+"services": "Nourriture abondante, auberges, éclaireurs discrets",
+"taille": 8000,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 3
+},
 "especes": "Halfelins",
 "expansion": 4,
 "gain_mission": 1,
@@ -108,6 +121,12 @@ fiche = {
 }, {
 "faction": "legion_des_morts",
 "relation": "hostilite"
+}, {
+"faction": "clans_de_geants",
+"relation": "hostilite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "guerre"
 }],
 "remise_max_pct": 20,
 "reputation_depart": 0,

@@ -15,3 +15,183 @@ catalogue = {
 "Inspiré de (D&D)": "Guilde des assassins du Guide du maître",
 "Membres": "Toutes espèces, roublards"
 }
+fiche = {
+"agressivite": 5,
+"alignement": "loyal_mauvais",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "villes",
+"chef": "Le maître de la nuit, dont personne ne connaît le visage",
+"classes": "Roublard (assassin), moine",
+"diplomatie": 4,
+"economie": {
+"commerce": true,
+"marchandises": ["poisons"],
+"remise_max_pct": 5,
+"richesse": 15000,
+"services": "Contrats, poisons, gardes du corps",
+"taille": 300,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 0
+},
+"especes": "Toutes espèces",
+"expansion": 3,
+"gain_mission": 1,
+"id": "guilde_des_assassins",
+"ideaux": "Un contrat est sacré.",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Corbeaux messagers",
+"nom": "Guilde des assassins",
+"objectifs": "Honorer chaque contrat payé, éliminer les concurrents, rester invisible.",
+"perte_trahison": 10,
+"presence_v1": "active",
+"puissance": 4,
+"rangs": [{
+"avantage": "Peut commander un contrat",
+"nom": "Client",
+"seuil": 1
+}, {
+"avantage": "Poisons à la vente",
+"nom": "Apprenti",
+"seuil": 3
+}, {
+"avantage": "Contrats rémunérés",
+"nom": "Lame",
+"seuil": 10
+}, {
+"avantage": "Un assassin à votre service",
+"nom": "Maître lame",
+"seuil": 25
+}, {
+"avantage": "Un contrat offert par an",
+"nom": "Main de la nuit",
+"seuil": 50
+}],
+"recrutables": "Assassins, espions",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "hostilite"
+}, {
+"faction": "clans_nains",
+"relation": "neutralite"
+}, {
+"faction": "royaume_elfique",
+"relation": "neutralite"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "paix"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "neutralite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "hostilite"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "neutralite"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "neutralite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "neutralite"
+}, {
+"faction": "cites_drows",
+"relation": "neutralite"
+}, {
+"faction": "duergars",
+"relation": "neutralite"
+}, {
+"faction": "clans_de_geants",
+"relation": "neutralite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "neutralite"
+}, {
+"faction": "hommes_lezards",
+"relation": "neutralite"
+}, {
+"faction": "cites_gnomes",
+"relation": "neutralite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "neutralite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "neutralite"
+}, {
+"faction": "les_veilleurs",
+"relation": "guerre"
+}, {
+"faction": "culte_demoniaque",
+"relation": "neutralite"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "neutralite"
+}, {
+"faction": "colonie_des_flagelleurs",
+"relation": "neutralite"
+}, {
+"faction": "ruche_des_tyrans_oeils",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_ete",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_hiver",
+"relation": "neutralite"
+}, {
+"faction": "les_enfers",
+"relation": "neutralite"
+}, {
+"faction": "les_abysses",
+"relation": "neutralite"
+}, {
+"faction": "armees_celestes",
+"relation": "neutralite"
+}, {
+"faction": "vol_chromatique",
+"relation": "neutralite"
+}, {
+"faction": "vol_metallique",
+"relation": "neutralite"
+}, {
+"faction": "cour_des_elements",
+"relation": "neutralite"
+}],
+"reputation_depart": 0,
+"type": "guilde",
+"version": "v1"
+}

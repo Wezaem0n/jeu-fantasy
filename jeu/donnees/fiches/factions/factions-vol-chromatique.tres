@@ -15,3 +15,183 @@ catalogue = {
 "Inspiré de (D&D)": "Dragons chromatiques de D&D, enfants de Tiamat",
 "Membres": "Dragons chromatiques, kobolds"
 }
+fiche = {
+"agressivite": 8,
+"alignement": "chaotique_mauvais",
+"attitude_depart": "hostile",
+"base": "",
+"biomes": "montagnes, forêts, marais, déserts, toundra",
+"chef": "Le plus vieux dragon chromatique de la région",
+"classes": "Aucune",
+"diplomatie": 2,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 300000,
+"services": "Aucun",
+"taille": 30,
+"tribut": {
+"accepte": true,
+"mult": 2
+},
+"villes_depart": 0
+},
+"especes": "Dragons chromatiques, kobolds",
+"expansion": 3,
+"gain_mission": 1,
+"id": "vol_chromatique",
+"ideaux": "Tout ce qui brille m'appartient.",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Kobolds, vouivres",
+"nom": "Vol chromatique",
+"objectifs": "Amasser des trésors, dominer, recevoir des tributs.",
+"perte_trahison": 10,
+"presence_v1": "active",
+"puissance": 10,
+"rangs": [{
+"avantage": "Le dragon vous écoute",
+"nom": "Pas encore mangé",
+"seuil": 1
+}, {
+"avantage": "Votre ville n'est pas brûlée",
+"nom": "Tributaire",
+"seuil": 3
+}, {
+"avantage": "Le dragon vous confie une tâche",
+"nom": "Serviteur",
+"seuil": 10
+}, {
+"avantage": "Un objet du trésor",
+"nom": "Favori",
+"seuil": 25
+}, {
+"avantage": "Le dragon vole pour vous une fois",
+"nom": "Bras du dragon",
+"seuil": 50
+}],
+"recrutables": "Kobolds",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "hostilite"
+}, {
+"faction": "clans_nains",
+"relation": "hostilite"
+}, {
+"faction": "royaume_elfique",
+"relation": "neutralite"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "neutralite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "neutralite"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "neutralite"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "neutralite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "neutralite"
+}, {
+"faction": "cites_drows",
+"relation": "neutralite"
+}, {
+"faction": "duergars",
+"relation": "neutralite"
+}, {
+"faction": "clans_de_geants",
+"relation": "neutralite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "alliance"
+}, {
+"faction": "hommes_lezards",
+"relation": "neutralite"
+}, {
+"faction": "cites_gnomes",
+"relation": "neutralite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "neutralite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "neutralite"
+}, {
+"faction": "les_veilleurs",
+"relation": "neutralite"
+}, {
+"faction": "culte_demoniaque",
+"relation": "neutralite"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "neutralite"
+}, {
+"faction": "colonie_des_flagelleurs",
+"relation": "neutralite"
+}, {
+"faction": "ruche_des_tyrans_oeils",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_ete",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_hiver",
+"relation": "neutralite"
+}, {
+"faction": "les_enfers",
+"relation": "neutralite"
+}, {
+"faction": "les_abysses",
+"relation": "neutralite"
+}, {
+"faction": "armees_celestes",
+"relation": "neutralite"
+}, {
+"faction": "vol_metallique",
+"relation": "guerre"
+}, {
+"faction": "cour_des_elements",
+"relation": "neutralite"
+}],
+"reputation_depart": 0,
+"type": "puissance",
+"version": "v1"
+}

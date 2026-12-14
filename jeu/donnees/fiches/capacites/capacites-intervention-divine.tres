@@ -8,7 +8,7 @@ identifiant = &"capacites-intervention-divine"
 categorie = &"capacites"
 nom = "Intervention divine"
 sous_categorie = "Clerc"
-licence = "srd"
+licence = "srd 5.2"
 tri = "v1"
 catalogue = {
 "Classe": "Clerc"
@@ -21,9 +21,9 @@ fiche = {
 "bonus_deplacement": 0,
 "classe": "clerc",
 "cout_energie": 0,
-"description": "Lance un sort de clerc de niveau 5 ou moins sans emplacement. Au niveau 20, effet de Souhait.",
+"description": "Lance un sort de clerc de niveau 5 au plus sans dépenser de mana. Une fois par repos long.",
 "duree": 0,
-"effet": "Lance un sort de clerc de niveau 5 ou moins sans emplacement. Au niveau 20, effet de Souhait.",
+"effet": "Lance un sort de clerc de niveau 5 au plus sans dépenser de mana. Une fois par repos long.",
 "id": "intervention_divine",
 "licence": "srd",
 "niveau_obtention": 10,

@@ -31,6 +31,16 @@ fiche = {
 "defense": 1,
 "description": "Des huttes branlantes et des pièges partout : peu de force, beaucoup de ruse.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "hostile",
+"commerce": false,
+"richesse": 50,
+"tribut": {
+"accepte": true,
+"mult": 1,
+"verse_pct_mois": 0
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Gobelin",

@@ -15,3 +15,183 @@ catalogue = {
 "Inspiré de (D&D)": "Ordre des géants de D&D (ordning, nom WotC)",
 "Membres": "Géants, ogres, ettins"
 }
+fiche = {
+"agressivite": 6,
+"alignement": "chaotique_neutre",
+"attitude_depart": "hostile",
+"base": "",
+"biomes": "collines, montagnes, toundra",
+"chef": "Le plus puissant géant du clan, par rang",
+"classes": "Guerrier, barbare",
+"diplomatie": 2,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 12000,
+"services": "Rancons, pillage, ogres de main",
+"taille": 600,
+"tribut": {
+"accepte": true,
+"mult": 1.5
+},
+"villes_depart": 1
+},
+"especes": "Géants des collines, de pierre, des nuages ; ogres, ettins",
+"expansion": 3,
+"gain_mission": 1,
+"id": "clans_de_geants",
+"ideaux": "Force et rang : chaque géant sait où est sa place.",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Ours, loups géants",
+"nom": "Clans de géants",
+"objectifs": "Garder leurs terres, prendre le bétail des plaines, monter dans l'ordre des géants.",
+"perte_trahison": 10,
+"presence_v1": "active",
+"puissance": 8,
+"rangs": [{
+"avantage": "Les géants ne vous écrasent pas",
+"nom": "Petit homme toléré",
+"seuil": 1
+}, {
+"avantage": "Droit de passage",
+"nom": "Porteur de présents",
+"seuil": 3
+}, {
+"avantage": "Un géant guide",
+"nom": "Ami du clan",
+"seuil": 10
+}, {
+"avantage": "Un géant combat à vos côtés",
+"nom": "Allié du jarl",
+"seuil": 25
+}, {
+"avantage": "Le clan répond à votre appel",
+"nom": "Petit frère des géants",
+"seuil": 50
+}],
+"recrutables": "Ogres, géants des collines",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "hostilite"
+}, {
+"faction": "clans_nains",
+"relation": "guerre"
+}, {
+"faction": "royaume_elfique",
+"relation": "neutralite"
+}, {
+"faction": "communes_halfelines",
+"relation": "hostilite"
+}, {
+"faction": "horde_orque",
+"relation": "mefiance"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "neutralite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "neutralite"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "neutralite"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "neutralite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "neutralite"
+}, {
+"faction": "cites_drows",
+"relation": "neutralite"
+}, {
+"faction": "duergars",
+"relation": "neutralite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "neutralite"
+}, {
+"faction": "hommes_lezards",
+"relation": "neutralite"
+}, {
+"faction": "cites_gnomes",
+"relation": "neutralite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "neutralite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "neutralite"
+}, {
+"faction": "les_veilleurs",
+"relation": "neutralite"
+}, {
+"faction": "culte_demoniaque",
+"relation": "neutralite"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "neutralite"
+}, {
+"faction": "colonie_des_flagelleurs",
+"relation": "neutralite"
+}, {
+"faction": "ruche_des_tyrans_oeils",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_ete",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_hiver",
+"relation": "neutralite"
+}, {
+"faction": "les_enfers",
+"relation": "neutralite"
+}, {
+"faction": "les_abysses",
+"relation": "neutralite"
+}, {
+"faction": "armees_celestes",
+"relation": "neutralite"
+}, {
+"faction": "vol_chromatique",
+"relation": "neutralite"
+}, {
+"faction": "vol_metallique",
+"relation": "neutralite"
+}, {
+"faction": "cour_des_elements",
+"relation": "neutralite"
+}],
+"reputation_depart": 0,
+"type": "tribu",
+"version": "v1"
+}

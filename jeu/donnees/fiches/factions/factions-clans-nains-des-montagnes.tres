@@ -27,6 +27,19 @@ fiche = {
 "classes": "Guerrier, clerc, paladin, barbare",
 "description": "Clans de mineurs et de forgerons sous les montagnes, fidèles et rancuniers.",
 "diplomatie": 4,
+"economie": {
+"commerce": true,
+"marchandises": ["fer", "armes de metal", "armures de metal"],
+"remise_max_pct": 15,
+"richesse": 60000,
+"services": "Forge d'armes et d'armures supérieures, mithral, ingénieurs de siège",
+"taille": 20000,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 3
+},
 "especes": "Nains, gnomes des roches",
 "expansion": 3,
 "gain_mission": 1,
@@ -108,6 +121,30 @@ fiche = {
 }, {
 "faction": "legion_des_morts",
 "relation": "guerre"
+}, {
+"faction": "cites_drows",
+"relation": "hostilite"
+}, {
+"faction": "duergars",
+"relation": "guerre"
+}, {
+"faction": "clans_de_geants",
+"relation": "guerre"
+}, {
+"faction": "tribus_kobolds",
+"relation": "hostilite"
+}, {
+"faction": "cites_gnomes",
+"relation": "alliance"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "alliance"
+}, {
+"faction": "vol_chromatique",
+"relation": "hostilite"
+}, {
+"faction": "vol_metallique",
+"relation": "paix"
 }],
 "remise_max_pct": 15,
 "reputation_depart": 0,

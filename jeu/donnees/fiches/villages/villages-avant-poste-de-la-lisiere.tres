@@ -31,6 +31,16 @@ fiche = {
 "defense": 3,
 "description": "Un village à la frontière de la forêt elfique, où vivent elfes, humains et demi-elfes.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "amical",
+"commerce": true,
+"richesse": 300,
+"tribut": {
+"accepte": true,
+"mult": 1,
+"verse_pct_mois": 10
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Humain",

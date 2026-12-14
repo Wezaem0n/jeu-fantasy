@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_jqil5"]
+
+[resource]
+script = ExtResource("1_jqil5")
+identifiant = &"capacites-evocation-evocation-renforcee"
+categorie = &"capacites"
+nom = "Évocation renforcée"
+sous_categorie = "Magicien"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Magicien",
+"Sous-classe": "Évocation"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "magicien",
+"cout_energie": 0,
+"description": "Ajoute l'Intelligence à un jet de dégâts d'un sort d'évocation.",
+"duree": 0,
+"effet": "Ajoute l'Intelligence à un jet de dégâts d'un sort d'évocation.",
+"id": "evocation_evocation_renforcee",
+"licence": "srd",
+"niveau_obtention": 10,
+"nom": "Évocation renforcée",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

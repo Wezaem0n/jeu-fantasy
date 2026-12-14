@@ -27,6 +27,19 @@ fiche = {
 "classes": "Roublard, barde",
 "description": "Organisation secrète de voleurs, receleurs et espions des villes.",
 "diplomatie": 5,
+"economie": {
+"commerce": true,
+"marchandises": ["poisons", "outils de voleur"],
+"remise_max_pct": 15,
+"richesse": 16000,
+"services": "Recel, faux papiers, espionnage, poisons, contrebande",
+"taille": 800,
+"tribut": {
+"accepte": true,
+"mult": 0.75
+},
+"villes_depart": 0
+},
 "especes": "Toutes espèces",
 "expansion": 3,
 "gain_mission": 1,
@@ -107,6 +120,21 @@ fiche = {
 "relation": "neutralite"
 }, {
 "faction": "legion_des_morts",
+"relation": "mefiance"
+}, {
+"faction": "cites_drows",
+"relation": "paix"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "paix"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "hostilite"
+}, {
+"faction": "les_veilleurs",
+"relation": "mefiance"
+}, {
+"faction": "ruche_des_tyrans_oeils",
 "relation": "mefiance"
 }],
 "remise_max_pct": 15,

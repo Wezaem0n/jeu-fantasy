@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_e8hqd"]
+
+[resource]
+script = ExtResource("1_e8hqd")
+identifiant = &"capacites-fielon-benediction-du-tenebreux"
+categorie = &"capacites"
+nom = "Bénédiction du Ténébreux"
+sous_categorie = "Occultiste"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Occultiste",
+"Sous-classe": "Fiélon"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "occultiste",
+"cout_energie": 0,
+"description": "Quand un ennemi tombe à 0 PV (par lui ou à 2 cases de lui), gagne Charisme + niveau d'occultiste en PV temporaires (au moins 1).",
+"duree": 0,
+"effet": "Quand un ennemi tombe à 0 PV (par lui ou à 2 cases de lui), gagne Charisme + niveau d'occultiste en PV temporaires (au moins 1).",
+"id": "fielon_benediction_du_tenebreux",
+"licence": "srd",
+"niveau_obtention": 3,
+"nom": "Bénédiction du Ténébreux",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

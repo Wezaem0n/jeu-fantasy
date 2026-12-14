@@ -31,6 +31,16 @@ fiche = {
 "defense": 4,
 "description": "Un clan fier, organisé comme une armée, qui garde le souvenir des dragons.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "indifferent",
+"commerce": true,
+"richesse": 200,
+"tribut": {
+"accepte": true,
+"mult": 1,
+"verse_pct_mois": 10
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Drakéide (Dragonborn)",
@@ -38,7 +48,7 @@ fiche = {
 }],
 "evenements": "Réveil d'un dragon, Croisade",
 "expansion": 2,
-"faction": "ordre_des_paladins",
+"faction": "vol_metallique",
 "id": "village_drakeide",
 "inspire_de": "Espèces du catalogue, règles de la ville",
 "licence": "generique",

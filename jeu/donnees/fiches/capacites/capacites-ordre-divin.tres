@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_0ctev"]
+
+[resource]
+script = ExtResource("1_0ctev")
+identifiant = &"capacites-ordre-divin"
+categorie = &"capacites"
+nom = "Ordre divin"
+sous_categorie = "Clerc"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Clerc"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "clerc",
+"cout_energie": 0,
+"description": "Au niveau 1, choix : Protecteur (armes de guerre et armures lourdes) ou Thaumaturge (un tour de magie de plus, bonus en Arcanes et Religion).",
+"duree": 0,
+"effet": "Au niveau 1, choix : Protecteur (armes de guerre et armures lourdes) ou Thaumaturge (un tour de magie de plus, bonus en Arcanes et Religion).",
+"id": "ordre_divin",
+"licence": "srd",
+"niveau_obtention": 1,
+"nom": "Ordre divin",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

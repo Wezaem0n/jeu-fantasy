@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_en7qy"]
+
+[resource]
+script = ExtResource("1_en7qy")
+identifiant = &"capacites-fielon-resistance-fielonne"
+categorie = &"capacites"
+nom = "Résistance fiélonne"
+sous_categorie = "Occultiste"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Occultiste",
+"Sous-classe": "Fiélon"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "occultiste",
+"cout_energie": 0,
+"description": "À chaque repos, choisit un type de dégâts (sauf force) auquel il résiste.",
+"duree": 0,
+"effet": "À chaque repos, choisit un type de dégâts (sauf force) auquel il résiste.",
+"id": "fielon_resistance_fielonne",
+"licence": "srd",
+"niveau_obtention": 10,
+"nom": "Résistance fiélonne",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

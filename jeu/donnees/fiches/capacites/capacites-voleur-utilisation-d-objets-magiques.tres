@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_usnrq"]
+
+[resource]
+script = ExtResource("1_usnrq")
+identifiant = &"capacites-voleur-utilisation-d-objets-magiques"
+categorie = &"capacites"
+nom = "Utilisation d'objets magiques"
+sous_categorie = "Roublard"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Roublard",
+"Sous-classe": "Voleur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "roublard",
+"cout_energie": 0,
+"description": "Jusqu'à 4 objets harmonisés ; peut utiliser tout parchemin de sort.",
+"duree": 0,
+"effet": "Jusqu'à 4 objets harmonisés ; peut utiliser tout parchemin de sort.",
+"id": "voleur_utilisation_d_objets_magiques",
+"licence": "srd",
+"niveau_obtention": 13,
+"nom": "Utilisation d'objets magiques",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

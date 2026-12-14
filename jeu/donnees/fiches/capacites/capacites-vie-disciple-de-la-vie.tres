@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_s0qw7"]
+
+[resource]
+script = ExtResource("1_s0qw7")
+identifiant = &"capacites-vie-disciple-de-la-vie"
+categorie = &"capacites"
+nom = "Disciple de la vie"
+sous_categorie = "Clerc"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Clerc",
+"Sous-classe": "Domaine de la Vie"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "clerc",
+"cout_energie": 0,
+"description": "Un sort de soin de niveau 1 ou plus rend en plus 2 + le niveau du sort à chaque cible.",
+"duree": 0,
+"effet": "Un sort de soin de niveau 1 ou plus rend en plus 2 + le niveau du sort à chaque cible.",
+"id": "vie_disciple_de_la_vie",
+"licence": "srd",
+"niveau_obtention": 3,
+"nom": "Disciple de la vie",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

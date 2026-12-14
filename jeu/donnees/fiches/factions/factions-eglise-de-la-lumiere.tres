@@ -27,6 +27,19 @@ fiche = {
 "classes": "Clerc, paladin",
 "description": "Clergé du soleil et de la vie, qui soigne et combat les morts-vivants.",
 "diplomatie": 7,
+"economie": {
+"commerce": true,
+"marchandises": ["potions de soins", "eau benite"],
+"remise_max_pct": 20,
+"richesse": 25000,
+"services": "Soins, résurrection, levée de malédiction, eau bénite",
+"taille": 5000,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 1
+},
 "especes": "Humains, nains, aâsimars",
 "expansion": 3,
 "gain_mission": 1,
@@ -108,6 +121,30 @@ fiche = {
 }, {
 "faction": "legion_des_morts",
 "relation": "guerre"
+}, {
+"faction": "cites_drows",
+"relation": "guerre"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "hostilite"
+}, {
+"faction": "culte_demoniaque",
+"relation": "guerre"
+}, {
+"faction": "cour_d_hiver",
+"relation": "hostilite"
+}, {
+"faction": "les_enfers",
+"relation": "guerre"
+}, {
+"faction": "les_abysses",
+"relation": "guerre"
+}, {
+"faction": "armees_celestes",
+"relation": "alliance"
+}, {
+"faction": "vol_metallique",
+"relation": "paix"
 }],
 "remise_max_pct": 20,
 "reputation_depart": 0,

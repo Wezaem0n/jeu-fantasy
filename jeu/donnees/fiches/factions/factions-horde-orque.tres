@@ -27,6 +27,19 @@ fiche = {
 "classes": "Barbare, guerrier, clerc (dieu borgne)",
 "description": "Tribus orques unies par la guerre et la conquête, menées par le plus fort.",
 "diplomatie": 1,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 15000,
+"services": "Raids, guerriers, pillage",
+"taille": 30000,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 3
+},
 "especes": "Orcs, demi-orcs, ogres",
 "expansion": 7,
 "gain_mission": 1,
@@ -108,6 +121,9 @@ fiche = {
 }, {
 "faction": "legion_des_morts",
 "relation": "hostilite"
+}, {
+"faction": "clans_de_geants",
+"relation": "mefiance"
 }],
 "remise_max_pct": 0,
 "reputation_depart": 0,

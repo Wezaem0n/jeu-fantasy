@@ -27,6 +27,19 @@ fiche = {
 "classes": "Guerrier, roublard, magicien (magie de guerre)",
 "description": "Armée disciplinée de hobgobelins qui commande gobelins et gobelours.",
 "diplomatie": 3,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 12500,
+"services": "Soldats disciplinés, espions gobelins, embuscades",
+"taille": 25000,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 3
+},
 "especes": "Hobgobelins, gobelins, gobelours",
 "expansion": 6,
 "gain_mission": 1,

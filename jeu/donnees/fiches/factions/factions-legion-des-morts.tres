@@ -27,6 +27,19 @@ fiche = {
 "classes": "Magicien (nécromancien), occultiste, clerc (Mort)",
 "description": "Liches et nécromanciens qui lèvent des armées de morts-vivants.",
 "diplomatie": 1,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 20000,
+"services": "Nécromancie, morts-vivants, malédictions",
+"taille": 10000,
+"tribut": {
+"accepte": false,
+"mult": 0
+},
+"villes_depart": 2
+},
 "especes": "Nécromanciens, morts-vivants",
 "expansion": 6,
 "gain_mission": 1,
@@ -108,6 +121,15 @@ fiche = {
 }, {
 "faction": "culte_du_ver",
 "relation": "alliance"
+}, {
+"faction": "les_veilleurs",
+"relation": "guerre"
+}, {
+"faction": "cour_d_ete",
+"relation": "guerre"
+}, {
+"faction": "armees_celestes",
+"relation": "guerre"
 }],
 "remise_max_pct": 0,
 "reputation_depart": 0,

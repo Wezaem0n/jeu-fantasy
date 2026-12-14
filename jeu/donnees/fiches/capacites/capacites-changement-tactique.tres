@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_7bwve"]
+
+[resource]
+script = ExtResource("1_7bwve")
+identifiant = &"capacites-changement-tactique"
+categorie = &"capacites"
+nom = "Changement tactique"
+sous_categorie = "Guerrier"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Guerrier"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "guerrier",
+"cout_energie": 0,
+"description": "Quand il utilise Second souffle, se déplace de la moitié de sa vitesse sans attaque d'opportunité.",
+"duree": 0,
+"effet": "Quand il utilise Second souffle, se déplace de la moitié de sa vitesse sans attaque d'opportunité.",
+"id": "changement_tactique",
+"licence": "srd",
+"niveau_obtention": 5,
+"nom": "Changement tactique",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

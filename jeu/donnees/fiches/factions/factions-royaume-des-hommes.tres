@@ -27,6 +27,19 @@ fiche = {
 "classes": "Guerrier, paladin, clerc, magicien",
 "description": "Royaumes et cités humaines liés par des traités, défenseurs des terres civilisées.",
 "diplomatie": 6,
+"economie": {
+"commerce": true,
+"marchandises": ["nourriture", "chevaux", "armes simples"],
+"remise_max_pct": 15,
+"richesse": 100000,
+"services": "Soldats, impôts, titres de noblesse, terres à bâtir",
+"taille": 50000,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 4
+},
 "especes": "Humains, demi-elfes, halfelins",
 "expansion": 6,
 "gain_mission": 1,
@@ -108,6 +121,42 @@ fiche = {
 }, {
 "faction": "legion_des_morts",
 "relation": "guerre"
+}, {
+"faction": "clans_de_geants",
+"relation": "hostilite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "hostilite"
+}, {
+"faction": "hommes_lezards",
+"relation": "mefiance"
+}, {
+"faction": "cites_gnomes",
+"relation": "paix"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "guerre"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "paix"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "hostilite"
+}, {
+"faction": "les_veilleurs",
+"relation": "paix"
+}, {
+"faction": "culte_demoniaque",
+"relation": "guerre"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "guerre"
+}, {
+"faction": "vol_chromatique",
+"relation": "hostilite"
+}, {
+"faction": "vol_metallique",
+"relation": "paix"
 }],
 "remise_max_pct": 15,
 "reputation_depart": 0,

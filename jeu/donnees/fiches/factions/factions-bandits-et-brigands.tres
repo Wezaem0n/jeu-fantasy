@@ -27,6 +27,19 @@ fiche = {
 "classes": "Roublard, guerrier",
 "description": "Hors-la-loi qui pillent les routes et rançonnent les villages.",
 "diplomatie": 2,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 3000,
+"services": "Pillage, embuscades, recel",
+"taille": 600,
+"tribut": {
+"accepte": true,
+"mult": 0.75
+},
+"villes_depart": 0
+},
 "especes": "Humains, demi-orcs, gobelins",
 "expansion": 3,
 "gain_mission": 1,
@@ -107,6 +120,18 @@ fiche = {
 "relation": "neutralite"
 }, {
 "faction": "legion_des_morts",
+"relation": "hostilite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "hostilite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "hostilite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "hostilite"
+}, {
+"faction": "guilde_des_aventuriers",
 "relation": "hostilite"
 }],
 "remise_max_pct": 0,

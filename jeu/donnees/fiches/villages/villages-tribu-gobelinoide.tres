@@ -31,6 +31,16 @@ fiche = {
 "defense": 4,
 "description": "Les hobgobelins commandent, les gobelins travaillent, les gobelours frappent.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "hostile",
+"commerce": false,
+"richesse": 200,
+"tribut": {
+"accepte": true,
+"mult": 1,
+"verse_pct_mois": 0
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Gobelin",

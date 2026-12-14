@@ -1491,6 +1491,8 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 			return subis
 	cible.pv -= subis
 	evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
+	if cible.camp == Combattant.MONSTRES:
+		_tester_le_repli(cible)
 	if cible.pv <= 0:
 		if cible.est_personnage:
 			var en_trop := -cible.pv
@@ -1977,7 +1979,9 @@ func _tester_moral(camp: StringName, raison: String) -> void:
 	for c: Combattant in vivants:
 		meilleur = maxi(meilleur, c.bonus_sauvegarde("sagesse"))
 	var dd := int(reglages.valeur("combat.dd_moral", 10))
-	var avantage := -1 if (vivants[0] as Combattant).profil in ["passif", "fuyard"] else 0
+	var premier := vivants[0] as Combattant
+	var avantage := premier.avantage_moral if not ProfilsIA.de(premier.fiche_id).is_empty() \
+		else (-1 if premier.profil in ["passif", "fuyard"] else 0)
 	if flux.reussite(RegleReussite.chance(meilleur, dd, avantage)):
 		_noter("Le moral des monstres tient (%s)." % cle)
 		return
@@ -1989,7 +1993,19 @@ func _tester_moral(camp: StringName, raison: String) -> void:
 
 ## Morts-vivants sans esprit et créatures artificielles ne connaissent pas la peur.
 func _sans_peur(c: Combattant) -> bool:
-	return c.type_creature in ["mort_vivant", "artificiel", "construct"] and c.intelligence <= 6
+	return c.moral_immunise or (c.type_creature in ["mort_vivant", "artificiel", "construct"] and c.intelligence <= 6)
+
+
+## Repli individuel (profils de [02]) : un monstre qui passe sous 25 % de ses PV teste son
+## moral seul (Sagesse DD 10) ; raté, il fuit.
+func _tester_le_repli(c: Combattant) -> void:
+	if not c.repli_sous_25 or c.moral_sous_25_teste or c.en_fuite or c.pv <= 0 or c.pv * 4 >= c.pv_max or _sans_peur(c):
+		return
+	c.moral_sous_25_teste = true
+	if flux.reussite(RegleReussite.chance(c.bonus_sauvegarde("sagesse"), int(reglages.valeur("combat.dd_moral", 10)), c.avantage_moral)):
+		return
+	c.en_fuite = true
+	_noter("%s, gravement blessé, prend la fuite." % c.nom)
 
 
 func _verifier_fin() -> void:
@@ -2082,6 +2098,9 @@ func jouer_ia(c: Combattant) -> void:
 func _ia_monstre(c: Combattant) -> void:
 	var cibles := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout())
 	if cibles.is_empty():
+		# Mort rare : un monstre « ignore » ne frappe jamais un héros à terre (profils de [02]).
+		if mort_rare() and c.a_terre != "achever":
+			return
 		cibles = ennemis_de(c)
 	if cibles.is_empty():
 		return
@@ -2090,10 +2109,15 @@ func _ia_monstre(c: Combattant) -> void:
 		return
 	if _ia_pouvoir_de_zone(c, cibles):
 		return
+	if _ia_achever(c):
+		return
 	var tirs := c.attaques_a_distance()
+	# Rôle « melee » : va au contact, ne tire que s'il n'a aucune attaque au contact.
+	if c.role == "melee" and not c.attaques_au_contact().is_empty():
+		tirs = []
 	if not tirs.is_empty() and ennemis_debout_au_contact(c).is_empty():
 		var tir := _meilleure_attaque(c, tirs)
-		var cible := _plus_faible(c, cibles)
+		var cible := _choisir_cible(c, cibles, tir) if not c.cibles_preferees.is_empty() else _plus_faible(c, cibles)
 		if not _peut_viser(c, cible, tir):
 			_s_approcher(c, cible, int(tir["portee"]))
 		else:
@@ -2111,6 +2135,8 @@ func _ia_monstre(c: Combattant) -> void:
 	var coup := _meilleure_attaque(c, c.attaques_au_contact())
 	if coup.is_empty():
 		return
+	if not c.cibles_preferees.is_empty():
+		cible = _choisir_cible(c, cibles, coup)
 	if not au_contact(c, cible):
 		_s_approcher(c, cible, 1)
 	if c.est_debout() and au_contact(c, cible) and c.actions > 0:
@@ -2127,6 +2153,67 @@ func _ia_monstre(c: Combattant) -> void:
 				break
 			var visee: Combattant = cible if a_portee.has(cible) else _plus_faible(c, a_portee)
 			attaquer(c, visee, c.attaques.find(suivante))
+
+
+## Mort rare, profil « achever » (liche, vampire…) : sans ennemi debout au contact, il frappe
+## un héros à terre à sa portée (coup sans risque). Vrai s'il l'a fait.
+func _ia_achever(c: Combattant) -> bool:
+	if not mort_rare() or c.a_terre != "achever" or not ennemis_debout_au_contact(c).is_empty():
+		return false
+	var coup := _meilleure_attaque(c, c.attaques_au_contact())
+	if coup.is_empty():
+		return false
+	for e in ennemis_de(c):
+		if e.est_present() and e.pv <= 0 and _peut_viser(c, e, coup) and c.actions > 0:
+			_noter("%s achève %s." % [c.nom, e.nom])
+			attaquer(c, e, c.attaques.find(coup))
+			return true
+	return false
+
+
+## La cible selon les préférences du profil de [02], dans l'ordre : chaque critère départage
+## les égalités du précédent, la distance en dernier. Au contact, seules les cibles qu'il peut
+## atteindre ce tour comptent (s'il y en a).
+func _choisir_cible(c: Combattant, cibles: Array, attaque: Dictionary) -> Combattant:
+	var candidates := cibles.duplicate()
+	if Combattant.est_au_contact(attaque):
+		var proches := candidates.filter(func(e: Combattant) -> bool: return distance_entre(c, e) <= c.vitesse() + int(attaque["portee"]))
+		if not proches.is_empty():
+			candidates = proches
+	else:
+		var visables := candidates.filter(func(e: Combattant) -> bool: return _peut_viser(c, e, attaque))
+		if not visables.is_empty():
+			candidates = visables
+	var moyenne := _degats_moyens(attaque) * c.attaques_par_action
+	var cles := {}
+	for e: Combattant in candidates:
+		var cle: Array = []
+		for critere: Variant in c.cibles_preferees:
+			match str(critere).get_slice(" ", 0):
+				"cible_de_la_meute":
+					cle.append(0 if allies_de(c).any(func(x: Combattant) -> bool: return x.est_debout() and au_contact(x, e)) else 1)
+				"isolee":
+					cle.append(0 if not allies_de(e).any(func(x: Combattant) -> bool: return x.est_debout() and distance_entre(x, e) <= 2) else 1)
+				"plus_fragile":
+					cle.append(e.pv)
+				"peut_faire_tomber":
+					cle.append(0 if e.pv <= moyenne else 1)
+				"lanceur_ou_soigneur":
+					cle.append(0 if e.mana_depart > 0 or not e.sorts.is_empty() else 1)
+				"mieux_touchee":
+					cle.append(-chance_de_toucher(c, e, attaque))
+				_:
+					cle.append(distance_entre(c, e)) # plus_proche, entre_dans_la_zone, bloque_la_fuite
+		cle.append(distance_entre(c, e))
+		cles[e] = cle
+	candidates.sort_custom(func(a: Combattant, b: Combattant) -> bool:
+		var ka: Array = cles[a]
+		var kb: Array = cles[b]
+		for i in ka.size():
+			if ka[i] != kb[i]:
+				return ka[i] < kb[i]
+		return false)
+	return candidates[0]
 
 
 ## Pouvoir de zone d'un monstre (Souffle, Jet d'acide, Chant envoûtant), s'il est prêt et

@@ -31,6 +31,16 @@ fiche = {
 "defense": 3,
 "description": "Orcs, demi-orcs, gobelins et un ogre ou deux : le camp d'une horde en formation.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "hostile",
+"commerce": false,
+"richesse": 250,
+"tribut": {
+"accepte": true,
+"mult": 1,
+"verse_pct_mois": 0
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Orc",

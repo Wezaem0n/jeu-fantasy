@@ -15,3 +15,183 @@ catalogue = {
 "Inspiré de (D&D)": "Culte de l'Œil élémentaire (Elemental Evil, nom WotC)",
 "Membres": "Cultistes, élémentaires"
 }
+fiche = {
+"agressivite": 8,
+"alignement": "neutre_mauvais",
+"attitude_depart": "hostile",
+"base": "",
+"biomes": "montagnes, volcans, marais, côtes",
+"chef": "Les quatre prophètes élémentaires",
+"classes": "Prêtre, moine, ensorceleur",
+"diplomatie": 0,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 8000,
+"services": "Aucun",
+"taille": 800,
+"tribut": {
+"accepte": false,
+"mult": 0
+},
+"villes_depart": 0
+},
+"especes": "Cultistes, élémentaires",
+"expansion": 4,
+"gain_mission": 1,
+"id": "culte_des_quatre_elements",
+"ideaux": "La fin purifiera tout.",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Élémentaires, méphites",
+"nom": "Culte des Quatre éléments",
+"objectifs": "Libérer les éléments et détruire le monde.",
+"perte_trahison": 10,
+"presence_v1": "lointaine",
+"puissance": 4,
+"rangs": [{
+"avantage": "Rien de bon",
+"nom": "Initié",
+"seuil": 1
+}, {
+"avantage": "Rien",
+"nom": "—",
+"seuil": 3
+}, {
+"avantage": "Rien",
+"nom": "—",
+"seuil": 10
+}, {
+"avantage": "Rien",
+"nom": "—",
+"seuil": 25
+}, {
+"avantage": "Rien",
+"nom": "—",
+"seuil": 50
+}],
+"recrutables": "Cultistes",
+"rejoignable": false,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "guerre"
+}, {
+"faction": "clans_nains",
+"relation": "neutralite"
+}, {
+"faction": "royaume_elfique",
+"relation": "neutralite"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "neutralite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "neutralite"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "neutralite"
+}, {
+"faction": "cercle_druidique",
+"relation": "guerre"
+}, {
+"faction": "academie_des_mages",
+"relation": "hostilite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "neutralite"
+}, {
+"faction": "cites_drows",
+"relation": "neutralite"
+}, {
+"faction": "duergars",
+"relation": "neutralite"
+}, {
+"faction": "clans_de_geants",
+"relation": "neutralite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "neutralite"
+}, {
+"faction": "hommes_lezards",
+"relation": "neutralite"
+}, {
+"faction": "cites_gnomes",
+"relation": "neutralite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "neutralite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "neutralite"
+}, {
+"faction": "les_veilleurs",
+"relation": "neutralite"
+}, {
+"faction": "culte_demoniaque",
+"relation": "neutralite"
+}, {
+"faction": "colonie_des_flagelleurs",
+"relation": "neutralite"
+}, {
+"faction": "ruche_des_tyrans_oeils",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_ete",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_hiver",
+"relation": "neutralite"
+}, {
+"faction": "les_enfers",
+"relation": "neutralite"
+}, {
+"faction": "les_abysses",
+"relation": "neutralite"
+}, {
+"faction": "armees_celestes",
+"relation": "neutralite"
+}, {
+"faction": "vol_chromatique",
+"relation": "neutralite"
+}, {
+"faction": "vol_metallique",
+"relation": "neutralite"
+}, {
+"faction": "cour_des_elements",
+"relation": "mefiance"
+}],
+"reputation_depart": 0,
+"type": "culte",
+"version": "v1"
+}

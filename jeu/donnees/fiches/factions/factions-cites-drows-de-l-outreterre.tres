@@ -15,3 +15,183 @@ catalogue = {
 "Inspiré de (D&D)": "Drows de D&D, culte de la Reine Araignée (Lolth, nom WotC)",
 "Membres": "Drows, araignées géantes, esclaves"
 }
+fiche = {
+"agressivite": 7,
+"alignement": "neutre_mauvais",
+"attitude_depart": "hostile",
+"base": "",
+"biomes": "souterrains, Outreterre",
+"chef": "La Mère matrone de la maison régnante",
+"classes": "Prêtresse, roublard, magicien, guerrier",
+"diplomatie": 3,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 60000,
+"services": "Esclaves, poisons, soie d'araignee (rumeurs seulement en V1)",
+"taille": 12000,
+"tribut": {
+"accepte": true,
+"mult": 1.5
+},
+"villes_depart": 0
+},
+"especes": "Drows, araignées géantes, esclaves",
+"expansion": 4,
+"gain_mission": 1,
+"id": "cites_drows",
+"ideaux": "Ruse, cruauté, pouvoir de la maison.",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Araignées géantes, lézards de selle",
+"nom": "Cités drows de l'Outreterre",
+"objectifs": "Étendre leurs cités sous la surface, capturer des esclaves, abattre les maisons rivales.",
+"perte_trahison": 10,
+"presence_v1": "lointaine",
+"puissance": 7,
+"rangs": [{
+"avantage": "On ne vous tue pas à vue",
+"nom": "Toléré",
+"seuil": 1
+}, {
+"avantage": "Accès aux marchés de l'ombre",
+"nom": "Serviteur d'une maison",
+"seuil": 3
+}, {
+"avantage": "Poisons et armes drows à la vente",
+"nom": "Allié de la maison",
+"seuil": 10
+}, {
+"avantage": "Une escorte drow",
+"nom": "Consort",
+"seuil": 25
+}, {
+"avantage": "Une maison vous doit une faveur",
+"nom": "Champion de la Mère matrone",
+"seuil": 50
+}],
+"recrutables": "Guerriers drows, éclaireurs, araignées géantes",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "neutralite"
+}, {
+"faction": "clans_nains",
+"relation": "hostilite"
+}, {
+"faction": "royaume_elfique",
+"relation": "guerre"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "paix"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "neutralite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "guerre"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "neutralite"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "neutralite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "neutralite"
+}, {
+"faction": "duergars",
+"relation": "mefiance"
+}, {
+"faction": "clans_de_geants",
+"relation": "neutralite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "neutralite"
+}, {
+"faction": "hommes_lezards",
+"relation": "neutralite"
+}, {
+"faction": "cites_gnomes",
+"relation": "neutralite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "neutralite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "neutralite"
+}, {
+"faction": "les_veilleurs",
+"relation": "neutralite"
+}, {
+"faction": "culte_demoniaque",
+"relation": "neutralite"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "neutralite"
+}, {
+"faction": "colonie_des_flagelleurs",
+"relation": "neutralite"
+}, {
+"faction": "ruche_des_tyrans_oeils",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_ete",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_hiver",
+"relation": "neutralite"
+}, {
+"faction": "les_enfers",
+"relation": "neutralite"
+}, {
+"faction": "les_abysses",
+"relation": "neutralite"
+}, {
+"faction": "armees_celestes",
+"relation": "neutralite"
+}, {
+"faction": "vol_chromatique",
+"relation": "neutralite"
+}, {
+"faction": "vol_metallique",
+"relation": "neutralite"
+}, {
+"faction": "cour_des_elements",
+"relation": "neutralite"
+}],
+"reputation_depart": 0,
+"type": "royaume",
+"version": "v1"
+}

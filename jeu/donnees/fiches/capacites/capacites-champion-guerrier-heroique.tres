@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_hrsiq"]
+
+[resource]
+script = ExtResource("1_hrsiq")
+identifiant = &"capacites-champion-guerrier-heroique"
+categorie = &"capacites"
+nom = "Guerrier héroïque"
+sous_categorie = "Guerrier"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Guerrier",
+"Sous-classe": "Champion"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "guerrier",
+"cout_energie": 0,
+"description": "Au début de chaque tour, gagne l'Inspiration héroïque s'il ne l'a pas.",
+"duree": 0,
+"effet": "Au début de chaque tour, gagne l'Inspiration héroïque s'il ne l'a pas.",
+"id": "champion_guerrier_heroique",
+"licence": "srd",
+"niveau_obtention": 10,
+"nom": "Guerrier héroïque",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

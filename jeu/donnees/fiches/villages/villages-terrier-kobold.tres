@@ -31,6 +31,17 @@ fiche = {
 "defense": 3,
 "description": "Des galeries pleines de pièges, au service d'un dragon qu'ils vénèrent.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "hostile",
+"commerce": false,
+"faction_proposee": "tribus_kobolds",
+"richesse": 120,
+"tribut": {
+"accepte": true,
+"mult": 0.75,
+"verse_pct_mois": 0
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Kobold",

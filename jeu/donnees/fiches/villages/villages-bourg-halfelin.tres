@@ -31,6 +31,16 @@ fiche = {
 "defense": 1,
 "description": "Des maisons creusées dans les collines, des vergers et la meilleure cuisine de la région.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "amical",
+"commerce": true,
+"richesse": 200,
+"tribut": {
+"accepte": true,
+"mult": 1,
+"verse_pct_mois": 10
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Halfelin",

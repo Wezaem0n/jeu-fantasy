@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ypdts"]
+
+[resource]
+script = ExtResource("1_ypdts")
+identifiant = &"capacites-astuce-magique"
+categorie = &"capacites"
+nom = "Astuce magique"
+sous_categorie = "Occultiste"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Occultiste"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "occultiste",
+"cout_energie": 0,
+"description": "Rite d'une minute : récupère la moitié des emplacements de pacte. Une fois par repos long ; tous au niveau 20.",
+"duree": 0,
+"effet": "Rite d'une minute : récupère la moitié des emplacements de pacte. Une fois par repos long ; tous au niveau 20.",
+"id": "astuce_magique",
+"licence": "srd",
+"niveau_obtention": 2,
+"nom": "Astuce magique",
+"pv_soignes": 0,
+"recharge": "repos_long",
+"resistance_pct": 0,
+"type": "action",
+"utilisations": 1,
+"version": "v1"
+}

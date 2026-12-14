@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_lvhfk"]
+
+[resource]
+script = ExtResource("1_lvhfk")
+identifiant = &"capacites-voleur-mains-lestes"
+categorie = &"capacites"
+nom = "Mains lestes"
+sous_categorie = "Roublard"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Roublard",
+"Sous-classe": "Voleur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "roublard",
+"cout_energie": 0,
+"description": "Action bonus : Escamotage, crocheter, désarmer un piège, utiliser un objet.",
+"duree": 0,
+"effet": "Action bonus : Escamotage, crocheter, désarmer un piège, utiliser un objet.",
+"id": "voleur_mains_lestes",
+"licence": "srd",
+"niveau_obtention": 3,
+"nom": "Mains lestes",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "action_bonus",
+"utilisations": 0,
+"version": "v1"
+}

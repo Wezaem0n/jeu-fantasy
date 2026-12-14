@@ -15,3 +15,183 @@ catalogue = {
 "Inspiré de (D&D)": "Dragons métalliques de D&D, enfants de Bahamut",
 "Membres": "Dragons métalliques"
 }
+fiche = {
+"agressivite": 2,
+"alignement": "loyal_bon",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "montagnes, côtes, déserts",
+"chef": "Le plus sage dragon métallique de la région",
+"classes": "Aucune",
+"diplomatie": 5,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 200000,
+"services": "Conseil, a un prix",
+"taille": 25,
+"tribut": {
+"accepte": false,
+"mult": 0
+},
+"villes_depart": 0
+},
+"especes": "Dragons métalliques",
+"expansion": 1,
+"gain_mission": 1,
+"id": "vol_metallique",
+"ideaux": "Sagesse, protection, mesure.",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Aucun",
+"nom": "Vol métallique",
+"objectifs": "Protéger discrètement les mortels, chasser les dragons chromatiques.",
+"perte_trahison": 10,
+"presence_v1": "active",
+"puissance": 10,
+"rangs": [{
+"avantage": "Un vieil homme vous donne un conseil",
+"nom": "Remarqué",
+"seuil": 1
+}, {
+"avantage": "Un indice sur les dragons",
+"nom": "Ami",
+"seuil": 3
+}, {
+"avantage": "Un dragon veille sur vous de loin",
+"nom": "Protégé",
+"seuil": 10
+}, {
+"avantage": "Un dragon vient au temps fort",
+"nom": "Allié",
+"seuil": 25
+}, {
+"avantage": "Un dragon d'airain vous porte",
+"nom": "Ami des dragons",
+"seuil": 50
+}],
+"recrutables": "Aucun",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "paix"
+}, {
+"faction": "clans_nains",
+"relation": "paix"
+}, {
+"faction": "royaume_elfique",
+"relation": "neutralite"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "neutralite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "paix"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "neutralite"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "neutralite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "neutralite"
+}, {
+"faction": "cites_drows",
+"relation": "neutralite"
+}, {
+"faction": "duergars",
+"relation": "neutralite"
+}, {
+"faction": "clans_de_geants",
+"relation": "neutralite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "neutralite"
+}, {
+"faction": "hommes_lezards",
+"relation": "neutralite"
+}, {
+"faction": "cites_gnomes",
+"relation": "neutralite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "neutralite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "neutralite"
+}, {
+"faction": "les_veilleurs",
+"relation": "neutralite"
+}, {
+"faction": "culte_demoniaque",
+"relation": "neutralite"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "neutralite"
+}, {
+"faction": "colonie_des_flagelleurs",
+"relation": "neutralite"
+}, {
+"faction": "ruche_des_tyrans_oeils",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_ete",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_hiver",
+"relation": "neutralite"
+}, {
+"faction": "les_enfers",
+"relation": "neutralite"
+}, {
+"faction": "les_abysses",
+"relation": "neutralite"
+}, {
+"faction": "armees_celestes",
+"relation": "neutralite"
+}, {
+"faction": "vol_chromatique",
+"relation": "guerre"
+}, {
+"faction": "cour_des_elements",
+"relation": "neutralite"
+}],
+"reputation_depart": 0,
+"type": "puissance",
+"version": "v1"
+}

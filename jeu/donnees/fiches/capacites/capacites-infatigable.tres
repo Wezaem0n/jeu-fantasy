@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_td6xi"]
+
+[resource]
+script = ExtResource("1_td6xi")
+identifiant = &"capacites-infatigable"
+categorie = &"capacites"
+nom = "Infatigable"
+sous_categorie = "Rôdeur"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Rôdeur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "rodeur",
+"cout_energie": 0,
+"description": "Gagne 1d8 + Sagesse PV temporaires (Sagesse fois par repos long). Un repos court retire 1 niveau d'épuisement.",
+"duree": 0,
+"effet": "Gagne 1d8 + Sagesse PV temporaires (Sagesse fois par repos long). Un repos court retire 1 niveau d'épuisement.",
+"id": "infatigable",
+"licence": "srd",
+"niveau_obtention": 10,
+"nom": "Infatigable",
+"pv_soignes": 0,
+"recharge": "repos_long",
+"resistance_pct": 0,
+"type": "action",
+"utilisations": 0,
+"utilisations_texte": "mod_sagesse (min 1)",
+"version": "v1"
+}

@@ -15,3 +15,183 @@ catalogue = {
 "Inspiré de (D&D)": "Neuf Enfers de D&D (Baator, nom WotC)",
 "Membres": "Diables, diablotins, tieffelins"
 }
+fiche = {
+"agressivite": 6,
+"alignement": "loyal_mauvais",
+"attitude_depart": "hostile",
+"base": "",
+"biomes": "plans, portails",
+"chef": "Un archidiable",
+"classes": "Occultiste",
+"diplomatie": 5,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 90000,
+"services": "Contrats (rumeurs seulement en V1)",
+"taille": 300,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 0
+},
+"especes": "Diables, diablotins, tieffelins",
+"expansion": 2,
+"gain_mission": 1,
+"id": "les_enfers",
+"ideaux": "Un contrat signé est une chaîne.",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Chiens infernaux",
+"nom": "Les Enfers",
+"objectifs": "Acheter des âmes par contrat, étendre leur ordre.",
+"perte_trahison": 10,
+"presence_v1": "lointaine",
+"puissance": 9,
+"rangs": [{
+"avantage": "Un marché proposé",
+"nom": "Signataire",
+"seuil": 1
+}, {
+"avantage": "Un pouvoir prêté",
+"nom": "Débiteur",
+"seuil": 3
+}, {
+"avantage": "Un diablotin familier",
+"nom": "Serviteur",
+"seuil": 10
+}, {
+"avantage": "Un diable à votre service",
+"nom": "Agent",
+"seuil": 25
+}, {
+"avantage": "Grande puissance, fin certaine",
+"nom": "Âme vendue",
+"seuil": 50
+}],
+"recrutables": "Diablotins",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "neutralite"
+}, {
+"faction": "clans_nains",
+"relation": "neutralite"
+}, {
+"faction": "royaume_elfique",
+"relation": "neutralite"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "neutralite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "guerre"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "neutralite"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "neutralite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "neutralite"
+}, {
+"faction": "cites_drows",
+"relation": "neutralite"
+}, {
+"faction": "duergars",
+"relation": "neutralite"
+}, {
+"faction": "clans_de_geants",
+"relation": "neutralite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "neutralite"
+}, {
+"faction": "hommes_lezards",
+"relation": "neutralite"
+}, {
+"faction": "cites_gnomes",
+"relation": "neutralite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "neutralite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "neutralite"
+}, {
+"faction": "les_veilleurs",
+"relation": "neutralite"
+}, {
+"faction": "culte_demoniaque",
+"relation": "guerre"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "neutralite"
+}, {
+"faction": "colonie_des_flagelleurs",
+"relation": "neutralite"
+}, {
+"faction": "ruche_des_tyrans_oeils",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_ete",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_hiver",
+"relation": "neutralite"
+}, {
+"faction": "les_abysses",
+"relation": "guerre"
+}, {
+"faction": "armees_celestes",
+"relation": "guerre"
+}, {
+"faction": "vol_chromatique",
+"relation": "neutralite"
+}, {
+"faction": "vol_metallique",
+"relation": "neutralite"
+}, {
+"faction": "cour_des_elements",
+"relation": "neutralite"
+}],
+"reputation_depart": 0,
+"type": "puissance",
+"version": "v1"
+}

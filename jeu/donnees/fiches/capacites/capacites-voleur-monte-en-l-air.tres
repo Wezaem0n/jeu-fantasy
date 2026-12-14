@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_apvvj"]
+
+[resource]
+script = ExtResource("1_apvvj")
+identifiant = &"capacites-voleur-monte-en-l-air"
+categorie = &"capacites"
+nom = "Monte-en-l'air"
+sous_categorie = "Roublard"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Roublard",
+"Sous-classe": "Voleur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "roublard",
+"cout_energie": 0,
+"description": "Vitesse d'escalade égale à sa vitesse ; saut calculé avec la Dextérité.",
+"duree": 0,
+"effet": "Vitesse d'escalade égale à sa vitesse ; saut calculé avec la Dextérité.",
+"id": "voleur_monte_en_l_air",
+"licence": "srd",
+"niveau_obtention": 3,
+"nom": "Monte-en-l'air",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

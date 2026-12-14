@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_0r4mc"]
+
+[resource]
+script = ExtResource("1_0r4mc")
+identifiant = &"capacites-voile-de-la-nature"
+categorie = &"capacites"
+nom = "Voile de la nature"
+sous_categorie = "Rôdeur"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Rôdeur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "rodeur",
+"cout_energie": 0,
+"description": "Devient invisible jusqu'à la fin de son prochain tour (Sagesse fois par repos long).",
+"duree": 0,
+"effet": "Devient invisible jusqu'à la fin de son prochain tour (Sagesse fois par repos long).",
+"id": "voile_de_la_nature",
+"licence": "srd",
+"niveau_obtention": 14,
+"nom": "Voile de la nature",
+"pv_soignes": 0,
+"recharge": "repos_long",
+"resistance_pct": 0,
+"type": "action_bonus",
+"utilisations": 0,
+"utilisations_texte": "mod_sagesse (min 1)",
+"version": "v1"
+}

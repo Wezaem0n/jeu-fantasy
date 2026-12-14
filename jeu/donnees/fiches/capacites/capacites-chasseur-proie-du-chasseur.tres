@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_bsgum"]
+
+[resource]
+script = ExtResource("1_bsgum")
+identifiant = &"capacites-chasseur-proie-du-chasseur"
+categorie = &"capacites"
+nom = "Proie du chasseur"
+sous_categorie = "Rôdeur"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Rôdeur",
+"Sous-classe": "Chasseur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "rodeur",
+"cout_energie": 0,
+"description": "Choix modifiable au repos : Tueur de colosses (+1d8 une fois par tour contre une cible blessée) ou Briseur de hordes (une attaque de plus contre un autre ennemi à 1 case de la cible).",
+"duree": 0,
+"effet": "Choix modifiable au repos : Tueur de colosses (+1d8 une fois par tour contre une cible blessée) ou Briseur de hordes (une attaque de plus contre un autre ennemi à 1 case de la cible).",
+"id": "chasseur_proie_du_chasseur",
+"licence": "srd",
+"niveau_obtention": 3,
+"nom": "Proie du chasseur",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_260tv"]
+
+[resource]
+script = ExtResource("1_260tv")
+identifiant = &"capacites-evocation-tour-de-magie-puissant"
+categorie = &"capacites"
+nom = "Tour de magie puissant"
+sous_categorie = "Magicien"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Magicien",
+"Sous-classe": "Évocation"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "magicien",
+"cout_energie": 0,
+"description": "Un tour de magie raté ou dont la sauvegarde est réussie inflige quand même la moitié des dégâts.",
+"duree": 0,
+"effet": "Un tour de magie raté ou dont la sauvegarde est réussie inflige quand même la moitié des dégâts.",
+"id": "evocation_tour_de_magie_puissant",
+"licence": "srd",
+"niveau_obtention": 3,
+"nom": "Tour de magie puissant",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

@@ -27,6 +27,19 @@ fiche = {
 "classes": "Guerrier, barbare, rôdeur",
 "description": "Soldats de métier qui se battent pour le plus offrant.",
 "diplomatie": 5,
+"economie": {
+"commerce": true,
+"marchandises": ["armes", "armures"],
+"remise_max_pct": 10,
+"richesse": 22500,
+"services": "Location de troupes, gardes du corps, escortes",
+"taille": 1500,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 0
+},
 "especes": "Toutes espèces",
 "expansion": 2,
 "gain_mission": 1,
@@ -108,6 +121,9 @@ fiche = {
 }, {
 "faction": "legion_des_morts",
 "relation": "hostilite"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "paix"
 }],
 "remise_max_pct": 10,
 "reputation_depart": 0,

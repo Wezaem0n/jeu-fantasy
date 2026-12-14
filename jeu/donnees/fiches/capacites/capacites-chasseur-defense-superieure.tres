@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_b6nbj"]
+
+[resource]
+script = ExtResource("1_b6nbj")
+identifiant = &"capacites-chasseur-defense-superieure"
+categorie = &"capacites"
+nom = "Défense supérieure"
+sous_categorie = "Rôdeur"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Rôdeur",
+"Sous-classe": "Chasseur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "rodeur",
+"cout_energie": 0,
+"description": "Réaction quand il subit des dégâts : résistance à ce type de dégâts jusqu'à la fin du tour.",
+"duree": 0,
+"effet": "Réaction quand il subit des dégâts : résistance à ce type de dégâts jusqu'à la fin du tour.",
+"id": "chasseur_defense_superieure",
+"licence": "srd",
+"niveau_obtention": 15,
+"nom": "Défense supérieure",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 50,
+"type": "reaction",
+"utilisations": 0,
+"version": "v1"
+}

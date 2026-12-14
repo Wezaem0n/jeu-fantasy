@@ -31,6 +31,17 @@ fiche = {
 "defense": 0,
 "description": "Un village de fortune bâti par les survivants d'une ville détruite, de toutes les espèces.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "amical",
+"commerce": false,
+"faction_proposee": null,
+"richesse": 20,
+"tribut": {
+"accepte": true,
+"mult": 1,
+"verse_pct_mois": 10
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Humain",

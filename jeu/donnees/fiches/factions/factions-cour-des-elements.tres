@@ -15,3 +15,183 @@ catalogue = {
 "Inspiré de (D&D)": "Plans élémentaires de D&D",
 "Membres": "Élémentaires, génies, méphites"
 }
+fiche = {
+"agressivite": 4,
+"alignement": "neutre",
+"attitude_depart": "indifferent",
+"base": "",
+"biomes": "plans élémentaires, volcans, côtes, montagnes",
+"chef": "Les princes élémentaires",
+"classes": "Ensorceleur, magicien",
+"diplomatie": 4,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 50000,
+"services": "Voeux de genies contre un service",
+"taille": 200,
+"tribut": {
+"accepte": true,
+"mult": 1.5
+},
+"villes_depart": 0
+},
+"especes": "Élémentaires, génies, méphites",
+"expansion": 1,
+"gain_mission": 1,
+"id": "cour_des_elements",
+"ideaux": "Chaque élément à sa place.",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Méphites, gargouilles",
+"nom": "Cour des Éléments",
+"objectifs": "Garder l'équilibre des plans, marchander avec les mortels.",
+"perte_trahison": 10,
+"presence_v1": "active",
+"puissance": 9,
+"rangs": [{
+"avantage": "Un génie vous écoute",
+"nom": "Connu",
+"seuil": 1
+}, {
+"avantage": "Un vœu mineur contre de l'or",
+"nom": "Client",
+"seuil": 3
+}, {
+"avantage": "Un élémentaire lié",
+"nom": "Ami des génies",
+"seuil": 10
+}, {
+"avantage": "Résistance à un élément",
+"nom": "Allié d'un prince",
+"seuil": 25
+}, {
+"avantage": "Un vœu",
+"nom": "Héraut des éléments",
+"seuil": 50
+}],
+"recrutables": "Élémentaires liés",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "neutralite"
+}, {
+"faction": "clans_nains",
+"relation": "neutralite"
+}, {
+"faction": "royaume_elfique",
+"relation": "neutralite"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "neutralite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "neutralite"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "neutralite"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "paix"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "neutralite"
+}, {
+"faction": "cites_drows",
+"relation": "neutralite"
+}, {
+"faction": "duergars",
+"relation": "neutralite"
+}, {
+"faction": "clans_de_geants",
+"relation": "neutralite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "neutralite"
+}, {
+"faction": "hommes_lezards",
+"relation": "neutralite"
+}, {
+"faction": "cites_gnomes",
+"relation": "neutralite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "neutralite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "neutralite"
+}, {
+"faction": "les_veilleurs",
+"relation": "neutralite"
+}, {
+"faction": "culte_demoniaque",
+"relation": "neutralite"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "hostilite"
+}, {
+"faction": "colonie_des_flagelleurs",
+"relation": "neutralite"
+}, {
+"faction": "ruche_des_tyrans_oeils",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_ete",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_hiver",
+"relation": "neutralite"
+}, {
+"faction": "les_enfers",
+"relation": "neutralite"
+}, {
+"faction": "les_abysses",
+"relation": "neutralite"
+}, {
+"faction": "armees_celestes",
+"relation": "neutralite"
+}, {
+"faction": "vol_chromatique",
+"relation": "neutralite"
+}, {
+"faction": "vol_metallique",
+"relation": "neutralite"
+}],
+"reputation_depart": 0,
+"type": "puissance",
+"version": "v1"
+}

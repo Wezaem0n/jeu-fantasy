@@ -15,3 +15,183 @@ catalogue = {
 "Inspiré de (D&D)": "Gnomes de D&D, ennemis des kobolds",
 "Membres": "Gnomes"
 }
+fiche = {
+"agressivite": 1,
+"alignement": "neutre_bon",
+"attitude_depart": "amical",
+"base": "",
+"biomes": "collines, forêts",
+"chef": "Le conseil des maîtres inventeurs",
+"classes": "Magicien (illusion), artificier, roublard",
+"diplomatie": 8,
+"economie": {
+"commerce": false,
+"marchandises": [],
+"remise_max_pct": 0,
+"richesse": 20000,
+"services": "Inventions, illusions, gemmes (patch : village gnome)",
+"taille": 4000,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 0
+},
+"especes": "Gnomes",
+"expansion": 2,
+"gain_mission": 1,
+"id": "cites_gnomes",
+"ideaux": "Curiosité, malice, amitié.",
+"jouable_1v1": false,
+"licence": "generique",
+"liens_monstres": "Blaireaux, taupes géantes",
+"nom": "Cités gnomes",
+"objectifs": "Inventer, protéger leurs terriers, commercer avec les nains.",
+"perte_trahison": 10,
+"presence_v1": "lointaine",
+"puissance": 3,
+"rangs": [{
+"avantage": "Accès aux ateliers",
+"nom": "Visiteur",
+"seuil": 1
+}, {
+"avantage": "−5 % sur les inventions",
+"nom": "Ami",
+"seuil": 3
+}, {
+"avantage": "Une invention prêtée",
+"nom": "Collaborateur",
+"seuil": 10
+}, {
+"avantage": "Un objet d'illusion",
+"nom": "Maître honoraire",
+"seuil": 25
+}, {
+"avantage": "Un automate compagnon",
+"nom": "Héros des terriers",
+"seuil": 50
+}],
+"recrutables": "Illusionnistes, artificiers",
+"rejoignable": true,
+"relations": [{
+"faction": "royaume_des_hommes",
+"relation": "paix"
+}, {
+"faction": "clans_nains",
+"relation": "alliance"
+}, {
+"faction": "royaume_elfique",
+"relation": "neutralite"
+}, {
+"faction": "communes_halfelines",
+"relation": "neutralite"
+}, {
+"faction": "horde_orque",
+"relation": "neutralite"
+}, {
+"faction": "legions_gobelinoides",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_marchands",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_voleurs",
+"relation": "neutralite"
+}, {
+"faction": "compagnie_de_mercenaires",
+"relation": "neutralite"
+}, {
+"faction": "bandits",
+"relation": "neutralite"
+}, {
+"faction": "eglise_de_la_lumiere",
+"relation": "neutralite"
+}, {
+"faction": "ordre_des_paladins",
+"relation": "neutralite"
+}, {
+"faction": "cercle_druidique",
+"relation": "neutralite"
+}, {
+"faction": "academie_des_mages",
+"relation": "neutralite"
+}, {
+"faction": "culte_du_ver",
+"relation": "neutralite"
+}, {
+"faction": "legion_des_morts",
+"relation": "neutralite"
+}, {
+"faction": "cites_drows",
+"relation": "neutralite"
+}, {
+"faction": "duergars",
+"relation": "neutralite"
+}, {
+"faction": "clans_de_geants",
+"relation": "neutralite"
+}, {
+"faction": "tribus_kobolds",
+"relation": "guerre"
+}, {
+"faction": "hommes_lezards",
+"relation": "neutralite"
+}, {
+"faction": "meutes_de_gnolls",
+"relation": "neutralite"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_assassins",
+"relation": "neutralite"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "alliance"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "neutralite"
+}, {
+"faction": "les_veilleurs",
+"relation": "neutralite"
+}, {
+"faction": "culte_demoniaque",
+"relation": "neutralite"
+}, {
+"faction": "culte_des_quatre_elements",
+"relation": "neutralite"
+}, {
+"faction": "colonie_des_flagelleurs",
+"relation": "neutralite"
+}, {
+"faction": "ruche_des_tyrans_oeils",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_ete",
+"relation": "neutralite"
+}, {
+"faction": "cour_d_hiver",
+"relation": "neutralite"
+}, {
+"faction": "les_enfers",
+"relation": "neutralite"
+}, {
+"faction": "les_abysses",
+"relation": "neutralite"
+}, {
+"faction": "armees_celestes",
+"relation": "neutralite"
+}, {
+"faction": "vol_chromatique",
+"relation": "neutralite"
+}, {
+"faction": "vol_metallique",
+"relation": "neutralite"
+}, {
+"faction": "cour_des_elements",
+"relation": "neutralite"
+}],
+"reputation_depart": 0,
+"type": "royaume",
+"version": "v1"
+}

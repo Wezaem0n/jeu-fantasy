@@ -31,6 +31,17 @@ fiche = {
 "defense": 1,
 "description": "Des hyènes humanoïdes qui dévorent tout sur leur passage.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "hostile",
+"commerce": false,
+"faction_proposee": "meutes_de_gnolls",
+"richesse": 40,
+"tribut": {
+"accepte": false,
+"mult": 0,
+"verse_pct_mois": 0
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Gnoll",

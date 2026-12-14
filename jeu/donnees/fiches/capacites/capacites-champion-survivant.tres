@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_iyclk"]
+
+[resource]
+script = ExtResource("1_iyclk")
+identifiant = &"capacites-champion-survivant"
+categorie = &"capacites"
+nom = "Survivant"
+sous_categorie = "Guerrier"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Guerrier",
+"Sous-classe": "Champion"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "guerrier",
+"cout_energie": 0,
+"description": "Au début de son tour, en sang et à 1 PV au moins : regagne 5 + Constitution PV.",
+"duree": 0,
+"effet": "Au début de son tour, en sang et à 1 PV au moins : regagne 5 + Constitution PV.",
+"id": "champion_survivant",
+"licence": "srd",
+"niveau_obtention": 18,
+"nom": "Survivant",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

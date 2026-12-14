@@ -27,6 +27,19 @@ fiche = {
 "classes": "Toutes, surtout barde et roublard",
 "description": "Réseau de commerçants qui tient les routes, les marchés et les prix.",
 "diplomatie": 9,
+"economie": {
+"commerce": true,
+"marchandises": ["luxe", "tout l'equipement de base"],
+"remise_max_pct": 25,
+"richesse": 150000,
+"services": "Achat et revente, prêts, caravanes, comptoirs, objets rares",
+"taille": 3000,
+"tribut": {
+"accepte": true,
+"mult": 1
+},
+"villes_depart": 0
+},
 "especes": "Humains, halfelins, nains, gnomes",
 "expansion": 5,
 "gain_mission": 1,
@@ -108,6 +121,18 @@ fiche = {
 }, {
 "faction": "legion_des_morts",
 "relation": "hostilite"
+}, {
+"faction": "duergars",
+"relation": "mefiance"
+}, {
+"faction": "peuple_de_la_mer",
+"relation": "paix"
+}, {
+"faction": "guilde_des_artisans",
+"relation": "alliance"
+}, {
+"faction": "guilde_des_aventuriers",
+"relation": "paix"
 }],
 "remise_max_pct": 25,
 "reputation_depart": 0,

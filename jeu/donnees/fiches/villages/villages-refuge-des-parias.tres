@@ -31,6 +31,16 @@ fiche = {
 "defense": 1,
 "description": "Ceux que les villes rejettent vivent ici ensemble : tieffelins, demi-orcs, changelins.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "indifferent",
+"commerce": true,
+"richesse": 150,
+"tribut": {
+"accepte": true,
+"mult": 1,
+"verse_pct_mois": 10
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Tieffelin",

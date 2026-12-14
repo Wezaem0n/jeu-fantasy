@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_ds3uc"]
+
+[resource]
+script = ExtResource("1_ds3uc")
+identifiant = &"capacites-chasseur-implacable"
+categorie = &"capacites"
+nom = "Chasseur implacable"
+sous_categorie = "Rôdeur"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Rôdeur",
+"Sous-classe": "Chasseur"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "rodeur",
+"cout_energie": 0,
+"description": "Les dégâts subis ne rompent pas la concentration sur Marque du chasseur.",
+"duree": 0,
+"effet": "Les dégâts subis ne rompent pas la concentration sur Marque du chasseur.",
+"id": "chasseur_implacable",
+"licence": "srd",
+"niveau_obtention": 13,
+"nom": "Chasseur implacable",
+"pv_soignes": 0,
+"recharge": "illimitee",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 0,
+"version": "v1"
+}

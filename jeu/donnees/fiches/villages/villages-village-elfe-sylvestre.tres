@@ -31,6 +31,16 @@ fiche = {
 "defense": 4,
 "description": "Des maisons dans les arbres, invisibles depuis le sol, gardées par des archers.",
 "distance_min": 6,
+"economie": {
+"attitude_depart": "indifferent",
+"commerce": false,
+"richesse": 300,
+"tribut": {
+"accepte": true,
+"mult": 1,
+"verse_pct_mois": 10
+}
+},
 "equite_1v1": "symetrique",
 "especes": [{
 "espece": "Elfe",

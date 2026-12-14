@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_kyxha"]
+
+[resource]
+script = ExtResource("1_kyxha")
+identifiant = &"capacites-fielon-traversee-de-l-enfer"
+categorie = &"capacites"
+nom = "Traversée de l'Enfer"
+sous_categorie = "Occultiste"
+licence = "srd 5.2"
+tri = "v1"
+catalogue = {
+"Classe": "Occultiste",
+"Sous-classe": "Fiélon"
+}
+fiche = {
+"avantage": "",
+"bonus_attaque": 0,
+"bonus_ca": 0,
+"bonus_degats": 0,
+"bonus_deplacement": 0,
+"classe": "occultiste",
+"cout_energie": 0,
+"description": "Une fois par tour quand il touche : sauvegarde de Charisme ou la cible disparaît jusqu'à la fin de son prochain tour, puis revient avec 8d10 psychiques et neutralisée. Une fois par repos long (ou 1 emplacement de pacte).",
+"duree": 0,
+"effet": "Une fois par tour quand il touche : sauvegarde de Charisme ou la cible disparaît jusqu'à la fin de son prochain tour, puis revient avec 8d10 psychiques et neutralisée. Une fois par repos long (ou 1 emplacement de pacte).",
+"id": "fielon_traversee_de_l_enfer",
+"licence": "srd",
+"niveau_obtention": 14,
+"nom": "Traversée de l'Enfer",
+"pv_soignes": 0,
+"recharge": "repos_long",
+"resistance_pct": 0,
+"type": "passive",
+"utilisations": 1,
+"version": "v1"
+}

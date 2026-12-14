@@ -67,6 +67,9 @@ func test_les_salles_sont_dans_la_population_et_dans_l_ordre() -> void:
 		assert_eq(g["case"], QueteJ1.case_du_site(q))
 	assert_eq(salles.back()["chef"], &"monstres-chef-de-bande-gobelin-leger")
 	partie.position = QueteJ1.case_du_site(q)
+	# Le site est caché (Vision, dd_cache 12) tant qu'on ne l'a pas trouvé.
+	assert_eq(partie.executer(OrdreCombattre.contre_groupe(salles.back()["id"])), "Vous n'avez pas encore trouvé ce lieu.")
+	partie.trouver_lieu(str(q["site"]["id"]), QueteJ1.case_du_site(q))
 	assert_string_contains(partie.executer(OrdreCombattre.contre_groupe(salles.back()["id"])), "salle 1")
 	var relue := Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue)
 	assert_eq(relue.empreinte(), partie.empreinte())
@@ -207,6 +210,7 @@ func test_un_vrai_combat_dans_la_salle_1() -> void:
 	var q := partie.quetes[0]
 	partie.executer(OrdreParlerQuete.new("accepter"))
 	partie.position = QueteJ1.case_du_site(q)
+	partie.trouver_lieu(str(q["site"]["id"]), partie.position)
 	var salle_1: Dictionary = _salles_du_site(partie)[0]
 	for g in partie.population().groupes_sur(partie.position):
 		if not g.has("site"):

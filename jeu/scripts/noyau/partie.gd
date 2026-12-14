@@ -89,6 +89,15 @@ var camp: StringName = &"cache"
 var combat_de_nuit: bool = false
 ## Le groupe de monstres du combat qu'on prépare (salle de donjon), pas sauvegardé.
 var groupe_en_combat: int = -1
+## Brouillard (Vision, écart E6 de [01]) : cases déjà vues (case -> true), groupes vus
+## ({id: {case, jour}}), lieux cachés trouvés ({id: jour}).
+var cases_connues: Dictionary = {}
+var groupes_vus: Dictionary = {}
+var lieux_trouves: Dictionary = {}
+## Fourrage (une fois par case et par jour) et exploration (une fois par case et par mois),
+## écart E9 : « x,y » -> jour ou mois.
+var cases_fouillees: Dictionary = {}
+var cases_explorees: Dictionary = {}
 
 const MAX_COMPAGNONS: int = 3
 const VILLE_DE_DEPART: StringName = &"ville-depart"
@@ -360,6 +369,11 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 	partie.quetes.append(QueteJ1.generer(depart.seed_partie, partie.monde(), partie.ville.case_ville, partie.reglages))
 	partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
 		catalogue_du_jeu, partie.reglages)
+	# La ville et ses environs sont connus au départ (Vision, [01]).
+	var autour := int(partie.reglages.valeur("vision.connu_autour_de_la_ville", 2))
+	for c in partie.monde().cases:
+		if CarteMonde.distance(c, partie.ville.case_ville) <= autour:
+			partie.cases_connues[c] = true
 	return partie
 
 
@@ -602,6 +616,11 @@ func vers_dict() -> Dictionary:
 		"objet_suivant": _objet_suivant,
 		"quetes": quetes.duplicate(true),
 		"renommee": renommee.duplicate(),
+		"cases_connues": cases_connues.keys().map(func(c: Vector2i) -> Array: return [c.x, c.y]),
+		"groupes_vus": groupes_vus.duplicate(true),
+		"lieux_trouves": lieux_trouves.duplicate(),
+		"cases_fouillees": cases_fouillees.duplicate(),
+		"cases_explorees": cases_explorees.duplicate(),
 	}
 	# La population n'est écrite qu'une fois posée : avant, la seed suffit à la refaire.
 	if _population:
@@ -674,6 +693,18 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 		partie.renommee[faction] = int(renommee_lue[faction])
 	if donnees.get("population") is Dictionary:
 		partie._population = Population.depuis_dict(donnees["population"])
+	for c: Array in donnees.get("cases_connues", []):
+		partie.cases_connues[Vector2i(int(c[0]), int(c[1]))] = true
+	var vus: Dictionary = donnees.get("groupes_vus", {})
+	for id: Variant in vus:
+		partie.groupes_vus[int(id)] = {"case": [int(vus[id]["case"][0]), int(vus[id]["case"][1])], "jour": int(vus[id]["jour"])}
+	var trouves: Dictionary = donnees.get("lieux_trouves", {})
+	for id: Variant in trouves:
+		partie.lieux_trouves[str(id)] = int(trouves[id])
+	for cle in ["cases_fouillees", "cases_explorees"]:
+		var lues: Dictionary = donnees.get(cle, {})
+		for c: Variant in lues:
+			(partie.get(cle) as Dictionary)[str(c)] = int(lues[c])
 	return partie
 
 
@@ -863,6 +894,40 @@ func _test_de_rencontre_de_nuit(jour: int) -> void:
 		return
 
 
+## Ce que le groupe voit d'où il est (Vision) : les cases deviennent connues, les groupes
+## visibles sont notés (annonce « groupe_vu » au premier regard), et un lieu caché à sa
+## case ou à côté est trouvé si la Perception passive atteint son DD.
+func voir() -> void:
+	if lancement == null:
+		return
+	for c in Vision.cases_visibles(self):
+		cases_connues[c] = true
+	for g in population().groupes:
+		if Population.effectif(g) == 0 or Vision.groupe_cache(self, g) or not Vision.est_visible(self, g["case"]):
+			continue
+		var id := int(g["id"])
+		var nouveau := not groupes_vus.has(id)
+		groupes_vus[id] = {"case": [g["case"].x, g["case"].y], "jour": horloge.jour}
+		if nouveau:
+			bus.annoncer(&"groupe_vu", {"groupe": id, "case": [g["case"].x, g["case"].y]})
+	var perception := Vision.meilleure_perception_passive(self)
+	for lieu in Vision.lieux_caches(self):
+		if not lieux_trouves.has(lieu["id"]) and CarteMonde.distance(lieu["case"], position) <= 1 and perception >= int(lieu["dd"]):
+			trouver_lieu(lieu["id"], lieu["case"])
+
+
+## Un lieu caché est trouvé : annonce « lieu_decouvert » et XP d'exploration à chaque héros.
+func trouver_lieu(id: String, case_lieu: Vector2i) -> void:
+	if lieux_trouves.has(id):
+		return
+	lieux_trouves[id] = horloge.jour
+	var xp := Vision.xp_d_un_lieu(self)
+	bus.annoncer(&"lieu_decouvert", {"id": id, "case": [case_lieu.x, case_lieu.y], "xp": xp})
+	for p in groupe.duplicate():
+		if p.pv > 0:
+			donner_xp(p, xp)
+
+
 func _sur_aube(jour: int) -> void:
 	_quetes_a_l_aube(jour)
 	_effacer_le_vieux_butin(jour)
@@ -878,6 +943,8 @@ func _sur_aube(jour: int) -> void:
 	_payer_les_salaires()
 	if not heritier_attendu.is_empty() and not heritier_a_creer() and jour >= int(heritier_attendu["jour_arrivee"]):
 		faire_arriver_heritier()
+	if _population:
+		voir()
 	bus.annoncer(&"aube", {"jour": jour})
 
 

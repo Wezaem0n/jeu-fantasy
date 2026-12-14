@@ -219,6 +219,25 @@ static func _cout_du_type(fiche: FicheData, nom_type: String) -> int:
 	return 1
 
 
+## Un champ du type de la case dans sa fiche Biome (« modif_vision », « nourriture »…).
+func valeur_de_case(case_axiale: Vector2i, champ: String, defaut: Variant = 0) -> Variant:
+	if not cases.has(case_axiale) or catalogue == null:
+		return defaut
+	var info: Dictionary = cases[case_axiale]
+	var id_biome := StringName(str(info.get("biome", "")))
+	if not catalogue.a(id_biome):
+		return defaut
+	for t: Dictionary in catalogue.fiche(id_biome).valeur("cases", []):
+		if str(t.get("nom", "")) == str(info.get("type", "")):
+			return t.get(champ, defaut)
+	return defaut
+
+
+## Le bonus de vision de la case (fiche Biome, « modif_vision »).
+func vision(case_axiale: Vector2i) -> int:
+	return int(valeur_de_case(case_axiale, "modif_vision", 0))
+
+
 ## Le coût pour entrer sur la case, en points de marche (fiche Biome).
 func cout(case_axiale: Vector2i) -> int:
 	return int(cases[case_axiale]["cout"]) if cases.has(case_axiale) else 999

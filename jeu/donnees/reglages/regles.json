@@ -359,6 +359,8 @@
   "progression": {
     "_regle": "Multiplicateur de l'XP de combat (Provisoire, [01] journee_solo_trio.md : l'XP de combat du code est environ deux fois trop faible face à la table Validée ; question posée à Alexandre, option recommandée = 2). L'XP reste partagée entre les héros survivants.",
     "xp_combat_mult": 2,
+    "rattrapage_x3": true,
+    "_rattrapage_x3": "[03] R2 et cas T05 (Proposé) : un héros sous le niveau moyen du groupe reçoit l'XP de combat ×3 jusqu'à l'XP de ce niveau, puis ×1.",
     "niveau_normal": {
       "_regle": "niveau_normal(jour) = L_norm × r ; r = 1 jusqu'au jour 15, puis baisse en ligne droite jusqu'à 0,83 au jour 90, puis 0,83 (courbe_longue.md, conclusion commune [01], [02], [03], Proposé). Remplace le niveau du joueur normal pour le marché de l'auberge (R2) et l'héritier (R13).",
       "jour_debut": 15,
@@ -375,8 +377,10 @@
   },
   "mana": {
     "_regle": "Mana (Règles du jeu, Validé) : coût d'un sort selon son niveau, 0 = gratuit, 1 = 2, 2 = 3, 3 = 5 … 9 = 13 ; repos long = toute la réserve, moyen = la moitié, court = Occultiste seulement. Réserve par niveau ([03], Provisoire : mana_par_niveau.json) : points de sort D&D du niveau D&D égal au rang, 1/5 par niveau du rang arrondi en dessous ; sort maximum au niveau de rang. Lanceurs complets et demi-lanceurs selon le champ incantation.type de la classe. Provisoire (fil [06]) : la magie de pacte de l'Occultiste suit la table des lanceurs complets en attendant la sienne ; sorts du Magicien de J1 dans paquetage_j1.",
+    "sort_max_v1": 5,
+    "_sort_max_v1": "Alexandre, 10 décembre (Validé) : pas d'emplacements 6 à 9 en V1 ; les sorts s'arrêtent au niveau 5 en attendant la portée exacte de la V1. Tables de mana : mana_par_niveau.json de [03] du 14 décembre (demi-lanceurs dès le rang 1, Provisoire).",
     "cout_par_niveau": [0, 2, 3, 5, 6, 7, 9, 10, 11, 13],
     "complete": {"mana": [4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 7, 9, 10, 12, 14, 14, 15, 15, 16, 17, 19, 21, 23, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 44, 46, 49, 51, 54, 57, 58, 59, 61, 62, 64, 65, 67, 69, 71, 73, 73, 73, 73, 73, 73, 75, 77, 79, 81, 83, 83, 83, 83, 83, 83, 85, 87, 89, 91, 94, 94, 94, 94, 94, 94, 96, 99, 101, 104, 107, 108, 109, 111, 112, 114, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133], "sort_max": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]},
-    "demi": {"mana": [0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 9, 10, 12, 14, 14, 14, 14, 14, 14, 14, 15, 15, 16, 17, 17, 17, 17, 17, 17, 19, 21, 23, 25, 27, 27, 27, 27, 27, 27, 28, 29, 30, 31, 32, 32, 32, 32, 32, 32, 33, 34, 35, 36, 38, 38, 38, 38, 38, 38, 39, 40, 41, 42, 44, 44, 44, 44, 44, 44, 46, 49, 51, 54, 57, 57, 57, 57, 57, 57, 58, 59, 61, 62, 64, 64, 64, 64, 64, 64], "sort_max": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]}
+    "demi": {"mana": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 9, 10, 12, 14, 14, 14, 14, 14, 14, 14, 15, 15, 16, 17, 17, 17, 17, 17, 17, 19, 21, 23, 25, 27, 27, 27, 27, 27, 27, 28, 29, 30, 31, 32, 32, 32, 32, 32, 32, 33, 34, 35, 36, 38, 38, 38, 38, 38, 38, 39, 40, 41, 42, 44, 44, 44, 44, 44, 44, 46, 49, 51, 54, 57, 57, 57, 57, 57, 57, 58, 59, 61, 62, 64, 64, 64, 64, 64, 64], "sort_max": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]}
   }
 }

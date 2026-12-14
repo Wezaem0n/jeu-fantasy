@@ -30,7 +30,9 @@ static func sort_max(p: Personnage, catalogue: Catalogue, reglages: Reglages) ->
 	if table.is_empty():
 		return 0
 	var valeurs: Array = reglages.valeur("mana.%s.sort_max" % table, [])
-	return int(valeurs[clampi(p.niveau, 1, valeurs.size()) - 1]) if not valeurs.is_empty() else 0
+	var maximum := int(valeurs[clampi(p.niveau, 1, valeurs.size()) - 1]) if not valeurs.is_empty() else 0
+	# Pas de sorts de niveau 6 à 9 en V1 (Alexandre, 10 décembre : « plafonner la V1 plus bas »).
+	return mini(maximum, int(reglages.valeur("mana.sort_max_v1", 5)))
 
 
 static func disponible(p: Personnage, catalogue: Catalogue, reglages: Reglages) -> int:

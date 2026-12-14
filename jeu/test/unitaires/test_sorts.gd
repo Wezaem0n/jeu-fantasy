@@ -27,7 +27,7 @@ func test_reserve_et_couts() -> void:
 	var g := _partie("classes-guerrier").heros_principal()
 	assert_eq(Mana.reserve(g, catalogue, reglages), 0)
 	var r := _partie("classes-rodeur").heros_principal()
-	assert_eq(Mana.reserve(r, catalogue, reglages), 0, "demi-lanceur : rien au rang 1")
+	assert_eq(Mana.reserve(r, catalogue, reglages), 4, "demi-lanceur : 4 mana dès le rang 1 (table de [03])")
 	r.niveau = 6
 	assert_eq(Mana.reserve(r, catalogue, reglages), 4)
 

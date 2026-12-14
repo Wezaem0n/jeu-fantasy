@@ -7,8 +7,9 @@ extends Ordre
 ##
 ## Le chemin donné peut être plus long : le groupe avance tant que ses points le
 ## permettent (les 2 de l'action, plus ceux qui restent d'une action précédente du jour :
-## ils restent jusqu'au crépuscule, [01]). Une case plus chère que le budget prend une
-## action entière si c'est le premier pas (Provisoire, fil [06]). Les types de case
+## ils restent jusqu'au crépuscule, [01]). Devant une case plus chère que le budget, le
+## groupe attend et garde ses points pour l'action suivante (Validé par Alexandre le
+## 10 décembre, option A de Q1 de [01]) ; ils se perdent au crépuscule. Les types de case
 ## infranchissables à pied (Pic infranchissable) sont refusés. Un groupe surchargé
 ## (Inventaire, R11) n'a que 1 point par action. Allures : plus tard.
 ##
@@ -81,10 +82,7 @@ func _marche(partie: Partie) -> Dictionary:
 	for c in chemin:
 		var cout := partie.monde().cout(c)
 		if depense + cout > budget:
-			if faits.is_empty():
-				# Case trop chère : elle prend l'action entière, sans reste.
-				faits.append(c)
-				depense = budget
+			# Case trop chère : on attend devant, les points restent (Validé).
 			break
 		faits.append(c)
 		depense += cout

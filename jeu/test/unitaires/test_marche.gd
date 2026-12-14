@@ -51,7 +51,7 @@ func test_2_points_de_marche_par_action() -> void:
 	for c in faits:
 		depense += partie.monde().cout(c)
 	assert_gt(faits.size(), 0)
-	assert_true(depense <= 2 or faits.size() == 1, "2 points par action, ou un seul pas sur une case chère")
+	assert_true(depense <= 2, "2 points par action")
 	var avant := partie.horloge.actions_jouees
 	assert_eq(partie.executer(OrdreMarcher.new(chemin)), "")
 	assert_eq(partie.horloge.actions_jouees, avant + 1)
@@ -144,3 +144,30 @@ func test_le_pic_infranchissable_ne_se_traverse_pas_a_pied() -> void:
 				assert_string_contains(partie.executer(OrdreMarcher.new([c])), "ne se traverse pas")
 				return
 	pending("pas de Pic sur cette carte")
+
+
+## Case plus chère que les points de l'action : le groupe attend et garde ses points
+## (Validé par Alexandre, option A de Q1 de [01]).
+func test_une_case_trop_chere_fait_attendre_en_gardant_les_points() -> void:
+	var partie := _partie()
+	Inventaire.changer(partie.heros_principal().sac, "equipement-armures-lourdes", "neuf", 10)
+	assert_true(partie.groupe_surcharge())
+	assert_eq(OrdreMarcher.points_par_action(partie), 1)
+	for c: Vector2i in partie.monde().cases:
+		if partie.monde().cout(c) != 2 or not partie.population().groupes_sur(c).is_empty():
+			continue
+		for v in CarteMonde.voisines(c):
+			if not partie.monde().contient(v) or partie.monde().cout(v) > 2:
+				continue
+			partie.position = v
+			if not OrdreMarcher.new([c]).verifier(partie).is_empty():
+				continue
+			assert_eq(partie.executer(OrdreMarcher.new([c])), "")
+			assert_eq(partie.position, v, "1 point < 2 : il attend")
+			assert_eq(partie.points_de_marche, 1, "et garde son point")
+			assert_eq(partie.horloge.actions_jouees, 1)
+			assert_eq(partie.executer(OrdreMarcher.new([c])), "")
+			assert_eq(partie.position, c, "1 + 1 = 2 : il entre")
+			assert_eq(partie.points_de_marche, 0)
+			return
+	pending("pas de case de coût 2 sur cette carte")

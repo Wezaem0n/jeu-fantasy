@@ -69,8 +69,9 @@ func charger_parametres(donnees: Dictionary) -> void:
 
 
 ## Les actions que coûte ce combat : 0 pour le groupe rencontré pendant la marche.
+## Un groupe venu à la fin d'une action (E7) prend l'action suivante.
 func actions(partie: Partie) -> int:
-	return 0 if groupe >= 0 and groupe == partie.rencontre_en_attente else 1
+	return 0 if groupe >= 0 and groupe == partie.rencontre_en_attente and not partie.rencontre_par_approche else 1
 
 
 ## La composition du combat : celle du groupe visé, ou celle de l'essai.
@@ -188,6 +189,7 @@ func appliquer(partie: Partie) -> void:
 						partie.population().retirer(groupe, id, 1)
 						break
 		partie.rencontre_en_attente = -1
+		partie.rencontre_par_approche = false
 		partie.noter_combat(groupe, str(bilan["issue"]))
 		var g: Dictionary = partie.population().groupes[groupe]
 		amas = bool(g.get("repaire", false)) and Population.effectif(g) == 0

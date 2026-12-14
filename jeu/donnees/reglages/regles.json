@@ -324,6 +324,19 @@
     "dd_par_nourriture": 5,
     "min_rations": 1
   },
+  "errants": {
+    "_regle": "Errants à l'aube (écart E7 de [01], Proposé) : chaque groupe errant avance d'une case dans sa zone (franchissable, libre, à 2 cases au moins de la ville, pas sur la case des héros) ; agressif et à 2 cases des héros ou moins, il va vers eux avec sa chance d'agressivité, sinon au hasard (flux « errants », [jour, id]).",
+    "actif": true,
+    "pas_a_l_aube": 1,
+    "voit_les_heros_a": 2,
+    "distance_ville_min": 2
+  },
+  "approche_de_jour": {
+    "_regle": "Agressifs de jour (écart E7 de [01], Proposé) : à la fin d'une action hors de la ville (actions 1 à 3), un groupe errant agressif à 1 case ou moins vient avec toute sa chance d'agressivité ; un seul par action ; le combat prend l'action suivante. Le repos se joue action par action : interrompu, il donne la durée déjà faite (Validé le 10 décembre). Pas encore : allure prudente (Perception du monstre contre 10 + Dextérité).",
+    "actif": true,
+    "distance_max": 1,
+    "part_de_la_chance": 1.0
+  },
   "progression": {
     "_regle": "Multiplicateur de l'XP de combat (Provisoire, [01] journee_solo_trio.md : l'XP de combat du code est environ deux fois trop faible face à la table Validée ; question posée à Alexandre, option recommandée = 2). L'XP reste partagée entre les héros survivants.",
     "xp_combat_mult": 2

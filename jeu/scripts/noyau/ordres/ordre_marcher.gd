@@ -104,6 +104,7 @@ static func groupes_visibles_sur(partie: Partie, c: Vector2i) -> Array[Dictionar
 func appliquer(partie: Partie) -> void:
 	var depart := partie.position
 	partie.rencontre_en_attente = -1
+	partie.rencontre_par_approche = false
 	var marche := _marche(partie)
 	partie.points_de_marche = int(marche["reste"])
 	for c: Vector2i in marche["faits"]:

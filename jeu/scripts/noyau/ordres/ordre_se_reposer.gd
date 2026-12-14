@@ -112,14 +112,34 @@ static func raison_harmoniser(p: Personnage, uid: String) -> String:
 	return ""
 
 
+## Le repos se joue action par action (E7 de [01]) : si un groupe s'approche après une
+## action, le repos s'arrête et donne la durée déjà faite (1 action = court, 2 ou 3 =
+## moyen ; Validé le 10 décembre). Les effets complets passent avant la dernière action,
+## pour précéder le crépuscule.
 func appliquer(partie: Partie) -> void:
+	var total := actions()
+	for faites in range(1, total + 1):
+		if faites == total:
+			_reposer(partie, duree, true)
+			partie.horloge.terminer_actions(1)
+			return
+		partie.horloge.terminer_actions(1)
+		if partie.rencontre_par_approche and partie.rencontre_en_attente >= 0:
+			var faite := Repos.duree_des_actions_libres(faites)
+			_reposer(partie, faite, false)
+			partie.bus.annoncer(&"repos_interrompu", {"duree_prevue": String(duree), "duree_faite": String(faite),
+				"actions": faites, "groupe": partie.rencontre_en_attente})
+			return
+
+
+func _reposer(partie: Partie, duree_faite: StringName, complet: bool) -> void:
 	var effets := {}
 	for p in partie.groupe:
 		var flux := Hasard.flux(partie.hasard.seed_partie, Repos.DOMAINE, [partie.horloge.jour, partie.horloge.action_en_cours(), p.identifiant])
-		effets[p.identifiant] = Repos.appliquer(p, duree, flux, partie.catalogue, partie.reglages, int(des_de_vie.get(p.identifiant, -1)))
-		if preparations.has(p.identifiant):
+		effets[p.identifiant] = Repos.appliquer(p, duree_faite, flux, partie.catalogue, partie.reglages,
+			int(des_de_vie.get(p.identifiant, -1)) if duree_faite != &"long" else -1)
+		if complet and preparations.has(p.identifiant):
 			p.sorts_prepares.assign((preparations[p.identifiant] as Array).map(func(x: Variant) -> String: return str(x)))
-		if harmonisations.has(p.identifiant):
+		if complet and harmonisations.has(p.identifiant):
 			p.harmonises.append(str(harmonisations[p.identifiant]))
-	partie.bus.annoncer(&"repos", {"duree": String(duree), "jour": partie.horloge.jour, "effets": effets})
-	partie.horloge.terminer_actions(actions())
+	partie.bus.annoncer(&"repos", {"duree": String(duree_faite), "jour": partie.horloge.jour, "effets": effets})

@@ -115,6 +115,11 @@ static func appliquer(p: Personnage, duree: StringName, flux: FluxHasard, catalo
 		p.pv = p.pv_max
 		p.reprise_dans = 0
 		effets["des_rendus"] = _rendre_des(p, maxi(1, des_de_vie_max(p) / 2))
+		# Épuisement (D&D 2024) : −1 niveau, seulement si le héros a mangé au dernier crépuscule.
+		if p.epuisement > 0 and p.jours_sans_manger == 0:
+			var retire := mini(p.epuisement, int(reglages.valeur("epuisement.repos_long_retire", 1)) if reglages else 1)
+			p.epuisement -= retire
+			effets["epuisement"] = -retire
 	else:
 		var depenses := depenser_des_de_vie(p, flux, catalogue, reglages, des_choisis)
 		effets["pv"] = depenses["pv"]

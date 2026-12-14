@@ -292,6 +292,24 @@
     "seuil_des_de_vie_auto": 0.75,
     "actions_libres_reposent": true
   },
+  "epuisement": {
+    "_regle": "Rations et épuisement (écarts E4 et E5 de [01], ecarts_moyens_spec.md ; D&D 2024 et Règles du jeu) : 1 ration par héros au crépuscule hors de la ville ; sans ration, Constitution DD 10 ou 1 niveau ; jeûne de plus de 3 + mod. Con jours = +1 sans jet. Épuisement 0 à 6 : −2 par niveau aux jets d20, −1 case de vitesse, mort au niveau 6 ; le repos long retire 1 niveau si le héros a mangé. Défaite : les survivants prennent 1 niveau. Provisoire (fil [06]) : l'auberge nourrit le groupe en ville ; 10 rations de départ par héros (sac d'explorateur D&D). Pas encore : marche forcée (DD 13), froid d'hiver en montagne (DD 10), nuit blanche.",
+    "rations_au_crepuscule": true,
+    "rations_de_depart": 10,
+    "malus_d20_par_niveau": 2,
+    "malus_vitesse_cases_par_niveau": 1,
+    "niveau_mortel": 6,
+    "dd_faim": 10,
+    "jours_de_jeune_base": 3,
+    "dd_nuit_blanche": 10,
+    "dd_marche_forcee": 13,
+    "dd_froid": 10,
+    "repos_long_retire": 1
+  },
+  "progression": {
+    "_regle": "Multiplicateur de l'XP de combat (Provisoire, [01] journee_solo_trio.md : l'XP de combat du code est environ deux fois trop faible face à la table Validée ; question posée à Alexandre, option recommandée = 2). L'XP reste partagée entre les héros survivants.",
+    "xp_combat_mult": 2
+  },
   "mana": {
     "_regle": "Mana (Règles du jeu, Validé) : coût d'un sort selon son niveau, 0 = gratuit, 1 = 2, 2 = 3, 3 = 5 … 9 = 13 ; repos long = toute la réserve, moyen = la moitié, court = Occultiste seulement. Réserve par niveau ([03], Provisoire : mana_par_niveau.json) : points de sort D&D du niveau D&D égal au rang, 1/5 par niveau du rang arrondi en dessous ; sort maximum au niveau de rang. Lanceurs complets et demi-lanceurs selon le champ incantation.type de la classe. Provisoire (fil [06]) : la magie de pacte de l'Occultiste suit la table des lanceurs complets en attendant la sienne ; sorts du Magicien de J1 dans paquetage_j1.",
     "cout_par_niveau": [0, 2, 3, 5, 6, 7, 9, 10, 11, 13],

@@ -291,6 +291,10 @@ func equiper_au_depart(p: Personnage) -> void:
 			p.equipe[emplacement] = Inventaire.nouvel_unique(nouvel_uid(), id)
 	for pile: Dictionary in depart.get("sac", []):
 		Inventaire.changer(p.sac, str(pile["objet"]), "neuf", int(pile.get("nombre", 1)))
+	# Rations de départ (Provisoire, fil [06] : le sac d'explorateur de D&D en a 10).
+	var rations := int(reglages.valeur("epuisement.rations_de_depart", 0))
+	if rations > 0 and catalogue.a(StringName(Vivres.RATION)):
+		Inventaire.changer(p.sac, Vivres.RATION, "neuf", rations)
 
 
 ## Vrai si un membre vivant du groupe porte plus que sa capacité : le groupe marche moins vite.
@@ -728,12 +732,52 @@ func _sur_crepuscule(jour: int, non_jouees: int) -> void:
 	# [01] : 1 = repos court, 2 ou 3 = moyen, 4 = long).
 	if non_jouees > 0:
 		_faire_avancer_les_reprises(non_jouees)
+	# Les rations d'abord : le repos long ne retire l'épuisement qu'à qui a mangé (E4, E5).
+	_manger_au_crepuscule(jour)
+	if non_jouees > 0:
 		_reposer_au_crepuscule(jour, non_jouees)
 	points_de_marche = 0
 	# Les sorts « jusqu'au crépuscule » (Armure de mage) cessent.
 	for p in groupe:
 		p.armure_de_mage = false
 	bus.annoncer(&"crepuscule", {"jour": jour, "actions_non_jouees": non_jouees})
+
+
+## Chaque héros vivant mange 1 ration au crépuscule ; en ville, l'auberge le nourrit
+## (Provisoire). Sans ration : Constitution DD 10 ou épuisement, et le jeûne long épuise
+## sans jet (Vivres).
+func _manger_au_crepuscule(jour: int) -> void:
+	if not bool(reglages.valeur("epuisement.rations_au_crepuscule", true)):
+		return
+	var nourris := en_ville()
+	var mangees := 0
+	for p in groupe.duplicate():
+		if p.mort:
+			continue
+		if nourris or Vivres.prendre_une_ration(p, groupe):
+			p.jours_sans_manger = 0
+			mangees += 0 if nourris else 1
+			continue
+		p.jours_sans_manger += 1
+		var flux := Hasard.flux(hasard.seed_partie, Vivres.DOMAINE, [jour, p.identifiant])
+		var dd := int(reglages.valeur("epuisement.dd_faim", 10))
+		bus.annoncer(&"faim", {"identifiant": p.identifiant, "jours": p.jours_sans_manger})
+		if not Vivres.sauvegarde_de_constitution(p, flux, dd, reglages):
+			ajouter_epuisement(p, 1, "faim")
+		if p.jours_sans_manger > Vivres.jours_de_jeune_toleres(p, reglages):
+			ajouter_epuisement(p, 1, "jeûne")
+	if not nourris and not groupe.is_empty():
+		bus.annoncer(&"rations", {"jour": jour, "mangees": mangees, "reste": Vivres.rations(groupe)})
+
+
+## Ajoute des niveaux d'épuisement à un héros ; au niveau 6, il meurt (D&D 2024).
+func ajouter_epuisement(p: Personnage, niveaux: int, cause: String) -> void:
+	if p.mort or niveaux <= 0:
+		return
+	p.epuisement = mini(Vivres.niveau_mortel(reglages), p.epuisement + niveaux)
+	bus.annoncer(&"epuisement_change", {"identifiant": p.identifiant, "niveau": p.epuisement, "cause": cause})
+	if p.epuisement >= Vivres.niveau_mortel(reglages):
+		faire_mourir(p, "épuisement")
 
 
 func _reposer_au_crepuscule(jour: int, non_jouees: int) -> void:

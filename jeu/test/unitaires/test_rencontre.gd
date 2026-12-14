@@ -43,7 +43,7 @@ func test_une_rencontre_coute_une_action_et_rend_son_bilan() -> void:
 	assert_eq(partie.rencontres_jouees, 1)
 	assert_false(ordre.journal_du_combat.is_empty())
 	if fins[0]["issue"] == "victoire":
-		assert_eq(heros.xp, 50, "XP du gobelin (fiche) au seul héros")
+		assert_eq(heros.xp, 100, "XP du gobelin (fiche, 50) × xp_combat_mult (2) au seul héros")
 		assert_between(heros.pv, 1, heros.pv_max)
 
 

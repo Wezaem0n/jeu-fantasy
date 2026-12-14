@@ -300,8 +300,16 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 			survivants.append(p)
 			# 2 fins d'action : celle du combat, puis la suivante.
 			p.reprise_dans = 2 if p.pv == 0 else 0
+	# Défaite (Règles du jeu) : les survivants se relèvent avec 1 niveau d'épuisement.
+	if str(bilan["issue"]) == "defaite":
+		for p in survivants:
+			partie.ajouter_epuisement(p, 1, "défaite")
+	survivants = survivants.filter(func(p: Personnage) -> bool: return not p.mort)
 	if not survivants.is_empty():
-		var part := int(bilan["xp"]) / survivants.size()
+		# Multiplicateur d'XP de combat (Provisoire, [01] : l'XP du code est environ deux
+		# fois trop faible face à la table Validée ; question posée à Alexandre).
+		var xp_total := roundi(int(bilan["xp"]) * float(partie.reglages.valeur("progression.xp_combat_mult", 1.0)))
+		var part := xp_total / survivants.size()
 		for p in survivants:
 			partie.donner_xp(p, part)
 	# Les morts en dernier : la succession lit le groupe tel qu'il est après le combat.

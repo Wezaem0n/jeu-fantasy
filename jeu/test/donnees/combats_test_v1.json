@@ -2,6 +2,7 @@
  "fil": "[02] Combat",
  "statut": "Provisoire (fiches de l'app, règles Proposées et Mort rare Provisoire)",
  "moteur_reference": "combat/sim_combat.py (graines fixes, reproductible)",
+ "niveau_de_jeu": "Fin de rang (5 × niveau D&D ; 1 pour J1) : tous les PV du rang versés, comme les héros de la référence (réponse à [06], 14 déc.).",
  "note": "Héros : chiffres de sim_combat.py (guerrier, magicien, clerc, roublard, rodeur, occultiste, heros_haut). Le moteur de [06] compte les abris et le terrain ; ces tests se jouent sur un plan vide pour rester comparables. Un écart hors tolérance signale soit un bug, soit une règle codée autrement : me le signaler avec le test.",
  "combats": [
   {
@@ -12,7 +13,8 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     }
    ],
    "ennemis": [
@@ -44,6 +46,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1000,
    "tirages": 1000,
    "jauge": 1.5,
@@ -71,7 +74,8 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     }
    ],
    "ennemis": [
@@ -103,6 +107,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1001,
    "tirages": 1000,
    "jauge": 1.5,
@@ -130,7 +135,8 @@
     {
      "classe": "Magicien",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     }
    ],
    "ennemis": [
@@ -162,6 +168,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1002,
    "tirages": 1000,
    "jauge": 1.5,
@@ -189,7 +196,8 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     }
    ],
    "ennemis": [
@@ -221,6 +229,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1003,
    "tirages": 1000,
    "jauge": 0.75,
@@ -248,7 +257,8 @@
     {
      "classe": "Roublard",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
     }
    ],
    "ennemis": [
@@ -280,6 +290,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1004,
    "tirages": 1000,
    "jauge": 0.5,
@@ -307,7 +318,8 @@
     {
      "classe": "Rôdeur",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "arc long, archer ; Marque du chasseur (2 lancers gratuits d'Ennemi juré) ; style Archerie dès D&D 2"
     }
    ],
    "ennemis": [
@@ -339,6 +351,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1005,
    "tirages": 1000,
    "jauge": 0.5,
@@ -366,7 +379,8 @@
     {
      "classe": "Occultiste",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "Décharge occulte (24 cases) ; Maléfice sur emplacement de pacte (connu dès le niveau 1) ; Décharge améliorée dès D&D 2"
     }
    ],
    "ennemis": [
@@ -398,6 +412,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1006,
    "tirages": 1000,
    "jauge": 1.0,
@@ -425,22 +440,26 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     },
     {
      "classe": "Roublard",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
     }
    ],
    "ennemis": [
@@ -472,6 +491,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1007,
    "tirages": 1000,
    "jauge": 0.5,
@@ -499,22 +519,26 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     },
     {
      "classe": "Rôdeur",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "arc long, archer ; Marque du chasseur (2 lancers gratuits d'Ennemi juré) ; style Archerie dès D&D 2"
     },
     {
      "classe": "Occultiste",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "Décharge occulte (24 cases) ; Maléfice sur emplacement de pacte (connu dès le niveau 1) ; Décharge améliorée dès D&D 2"
     }
    ],
    "ennemis": [
@@ -568,6 +592,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1008,
    "tirages": 1000,
    "jauge": 0.5,
@@ -595,12 +620,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -632,6 +659,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1009,
    "tirages": 1000,
    "jauge": 0.5,
@@ -659,12 +687,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -696,6 +726,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1010,
    "tirages": 1000,
    "jauge": 0.25,
@@ -723,22 +754,26 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     },
     {
      "classe": "Roublard",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
     }
    ],
    "ennemis": [
@@ -792,6 +827,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1011,
    "tirages": 1000,
    "jauge": 0.27,
@@ -819,12 +855,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 5,
-     "niveau_de_jeu": 21
+     "niveau_de_jeu": 25,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 5,
-     "niveau_de_jeu": 21
+     "niveau_de_jeu": 25,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     }
    ],
    "ennemis": [
@@ -856,6 +894,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": "Boule de feu (Magicien D&D 5)",
    "graine_sim": 1012,
    "tirages": 1000,
    "jauge": 0.83,
@@ -883,12 +922,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 10,
-     "niveau_de_jeu": 46
+     "niveau_de_jeu": 50,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 10,
-     "niveau_de_jeu": 46
+     "niveau_de_jeu": 50,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     }
    ],
    "ennemis": [
@@ -920,6 +961,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": "Cône de froid, Boule de feu (D&D 10)",
    "graine_sim": 1013,
    "tirages": 1000,
    "jauge": 0.44,
@@ -947,12 +989,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 10,
-     "niveau_de_jeu": 46
+     "niveau_de_jeu": 50,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 10,
-     "niveau_de_jeu": 46
+     "niveau_de_jeu": 50,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -984,6 +1028,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": "Esprits gardiens (Clerc D&D 10)",
    "graine_sim": 1014,
    "tirages": 1000,
    "jauge": 0.97,
@@ -1011,12 +1056,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     }
    ],
    "ennemis": [
@@ -1048,6 +1095,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1015,
    "tirages": 1000,
    "jauge": 0.5,
@@ -1075,17 +1123,20 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     },
     {
      "classe": "Roublard",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
     }
    ],
    "ennemis": [
@@ -1117,6 +1168,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1016,
    "tirages": 1000,
    "jauge": 0.75,
@@ -1144,12 +1196,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 4,
-     "niveau_de_jeu": 16
+     "niveau_de_jeu": 20,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 4,
-     "niveau_de_jeu": 16
+     "niveau_de_jeu": 20,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     }
    ],
    "ennemis": [
@@ -1181,6 +1235,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": "héros D&D 4 complets",
    "graine_sim": 1017,
    "tirages": 1000,
    "jauge": 0.28,
@@ -1208,17 +1263,20 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 4,
-     "niveau_de_jeu": 16
+     "niveau_de_jeu": 20,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 4,
-     "niveau_de_jeu": 16
+     "niveau_de_jeu": 20,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 4,
-     "niveau_de_jeu": 16
+     "niveau_de_jeu": 20,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -1250,6 +1308,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": "héros D&D 4 complets",
    "graine_sim": 1018,
    "tirages": 1000,
    "jauge": 0.54,
@@ -1277,12 +1336,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 6,
-     "niveau_de_jeu": 26
+     "niveau_de_jeu": 30,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 6,
-     "niveau_de_jeu": 26
+     "niveau_de_jeu": 30,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -1314,6 +1375,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": "Esprits gardiens, Attaque supplémentaire (D&D 6)",
    "graine_sim": 1019,
    "tirages": 1000,
    "jauge": 0.55,
@@ -1341,17 +1403,20 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 6,
-     "niveau_de_jeu": 26
+     "niveau_de_jeu": 30,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 6,
-     "niveau_de_jeu": 26
+     "niveau_de_jeu": 30,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 6,
-     "niveau_de_jeu": 26
+     "niveau_de_jeu": 30,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -1383,6 +1448,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": "Boule de feu, Esprits gardiens (D&D 6)",
    "graine_sim": 1020,
    "tirages": 1000,
    "jauge": 0.93,
@@ -1410,12 +1476,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 8,
-     "niveau_de_jeu": 36
+     "niveau_de_jeu": 40,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 8,
-     "niveau_de_jeu": 36
+     "niveau_de_jeu": 40,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     }
    ],
    "ennemis": [
@@ -1447,6 +1515,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": "Boule de feu (D&D 8)",
    "graine_sim": 1021,
    "tirages": 1000,
    "jauge": 0.52,
@@ -1474,17 +1543,20 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 8,
-     "niveau_de_jeu": 36
+     "niveau_de_jeu": 40,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 8,
-     "niveau_de_jeu": 36
+     "niveau_de_jeu": 40,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     },
     {
      "classe": "Roublard",
      "niveau_dnd": 8,
-     "niveau_de_jeu": 36
+     "niveau_de_jeu": 40,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
     }
    ],
    "ennemis": [
@@ -1538,6 +1610,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": "Esprits gardiens, sournoise 4d6 (D&D 8)",
    "graine_sim": 1022,
    "tirages": 1000,
    "jauge": 0.64,
@@ -1565,7 +1638,8 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     }
    ],
    "ennemis": [
@@ -1597,6 +1671,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1023,
    "tirages": 1000,
    "jauge": 0.5,
@@ -1624,12 +1699,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -1661,6 +1738,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1024,
    "tirages": 1000,
    "jauge": 0.5,
@@ -1688,12 +1766,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     }
    ],
    "ennemis": [
@@ -1725,6 +1805,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1025,
    "tirages": 1000,
    "jauge": 0.5,
@@ -1752,12 +1833,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -1789,6 +1872,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1026,
    "tirages": 1000,
    "jauge": 0.5,
@@ -1816,22 +1900,26 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     },
     {
      "classe": "Roublard",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
     }
    ],
    "ennemis": [
@@ -1863,6 +1951,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1027,
    "tirages": 1000,
    "jauge": 0.86,
@@ -1890,17 +1979,20 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     },
     {
      "classe": "Roublard",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
     }
    ],
    "ennemis": [
@@ -1932,6 +2024,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1028,
    "tirages": 1000,
    "jauge": 0.75,
@@ -1959,12 +2052,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     }
    ],
    "ennemis": [
@@ -1996,6 +2091,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1029,
    "tirages": 1000,
    "jauge": 0.5,
@@ -2023,12 +2119,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -2060,6 +2158,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1030,
    "tirages": 1000,
    "jauge": 0.43,
@@ -2087,17 +2186,20 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Magicien",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 2,
-     "niveau_de_jeu": 6
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -2129,6 +2231,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1031,
    "tirages": 1000,
    "jauge": 1.0,
@@ -2156,12 +2259,14 @@
     {
      "classe": "Guerrier",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
     },
     {
      "classe": "Clerc",
      "niveau_dnd": 1,
-     "niveau_de_jeu": 1
+     "niveau_de_jeu": 1,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
     }
    ],
    "ennemis": [
@@ -2193,6 +2298,7 @@
     "plan": "30 x 30 cases vides, départ à 12 cases",
     "initiative": "monstres identiques groupés"
    },
+   "en_attente_de": null,
    "graine_sim": 1032,
    "tirages": 1000,
    "jauge": 0.5,

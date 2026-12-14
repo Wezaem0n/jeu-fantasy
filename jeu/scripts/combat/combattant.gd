@@ -46,6 +46,17 @@ var attaques: Array[Dictionary] = []
 ## Les fiches Capacité de la créature (pouvoirs, actions de classe).
 var capacites: Array[FicheData] = []
 var profil: String = "agressif"
+## Profil d'IA de [02] (ProfilsIA) : rôle (melee, polyvalent, lanceur), héros à terre
+## (« ignore » : jamais frappé avec la Mort rare ; « achever » : frappé s'il n'a pas mieux à
+## faire), cibles préférées dans l'ordre, moral.
+var role: String = "polyvalent"
+var a_terre: String = "ignore"
+var cibles_preferees: Array = []
+var moral_immunise: bool = false
+var repli_sous_25: bool = false
+var avantage_moral: int = 0
+## Déjà passé sous 25 % de ses PV (test de moral individuel fait).
+var moral_sous_25_teste: bool = false
 var intelligence: int = 10
 var type_creature: String = ""
 var est_chef: bool = false
@@ -270,6 +281,7 @@ static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) 
 			c.attaques = c.attaques.filter(func(a: Dictionary) -> bool:
 				return not RecettesMonstres.nom_normalise(str(a["nom"])).begins_with(nom_pouvoir))
 	c.profil = str(fiche.valeur("comportement", "agressif"))
+	ProfilsIA.appliquer(c)
 	c.intelligence = int(c.caracteristiques.get("intelligence", 10))
 	c.type_creature = str(fiche.valeur("type_creature", ""))
 	c.vision_nuit = int((fiche.valeur("sens", {}) as Dictionary).get("vision_nuit", 0))

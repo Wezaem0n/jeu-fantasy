@@ -1,0 +1,2945 @@
+{
+ "fil": "[02] Combat",
+ "statut": "Proposé (profils et finesse, doc 2.7) ; Provisoire (engagement, achever, protège, pouvoirs)",
+ "sources": [
+  "export/fiches-app.json",
+  "temps-actions/agressivite_monstres.json ([01])",
+  "doc [02] 2.7 et 2.8"
+ ],
+ "regles": {
+  "profils": {
+   "agressif": {
+    "approche": "fonce_au_contact",
+    "cibles": [
+     "peut_faire_tomber",
+     "plus_proche"
+    ],
+    "moral": "normal",
+    "poursuite_rounds": 2
+   },
+   "territorial": {
+    "approche": "defend_sa_zone",
+    "cibles": [
+     "entre_dans_la_zone",
+     "plus_proche"
+    ],
+    "moral": "avantage_dans_repaire",
+    "poursuite_rounds": 0,
+    "rayon_zone_cases": 10,
+    "avertit_d_abord": true
+   },
+   "embuscade": {
+    "approche": "cache_frappe_se_retire",
+    "cibles": [
+     "isolee",
+     "plus_fragile"
+    ],
+    "moral": "normal",
+    "poursuite_rounds": 99
+   },
+   "passif": {
+    "approche": "s_eloigne_se_bat_accule",
+    "cibles": [
+     "bloque_la_fuite"
+    ],
+    "moral": "desavantage",
+    "poursuite_rounds": 0
+   },
+   "meute": {
+    "approche": "encercle_allie_au_contact",
+    "cibles": [
+     "cible_de_la_meute",
+     "isolee"
+    ],
+    "moral": "normal_tant_que_la_meute_tient",
+    "poursuite_rounds": 99
+   },
+   "fuyard": {
+    "approche": "harcele_a_distance",
+    "cibles": [
+     "plus_fragile"
+    ],
+    "moral": "desavantage_fuit_tot",
+    "poursuite_rounds": 0
+   },
+   "prudent": {
+    "approche": "garde_la_distance_a_couvert",
+    "cibles": [
+     "mieux_touchee"
+    ],
+    "moral": "normal",
+    "poursuite_rounds": 0
+   }
+  },
+  "finesse_par_intelligence": [
+   {
+    "intelligence_max": 3,
+    "finesse": "bete",
+    "effet": "Cible visible la plus proche ou la plus blessée ; ignore abris et risque."
+   },
+   {
+    "intelligence_max": 7,
+    "finesse": "tactique",
+    "effet": "Note les coups, évite les attaques d'opportunité, profite des abris."
+   },
+   {
+    "intelligence_max": 99,
+    "finesse": "fine",
+    "effet": "Vise lanceurs et soigneurs (+25 %), s'écarte des zones, protège son chef, se replie blessé."
+   }
+  ],
+  "engagement_par_agressivite": {
+   "0": "n_attaque_jamais_en_premier",
+   "25": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "50": "attaque_si_estimation_favorable",
+   "100": "attaque_toujours"
+  },
+  "moral": "Sagesse DD 10 du groupe (meilleur modificateur) au 1er mort, à la moitié hors de combat, à la chute du chef, et seul sous 25 % PV. base = avantage/désavantage du profil ; bonus_agressivite s'y ajoute (avantage et désavantage s'annulent, D&D).",
+  "emporte": "Un héros emporté va au repaire de la zone le plus proche, à 1 jour de marche au plus (sinon le plus proche) ; délai 3 jours ; textes : narration/textes/sauvetage_textes.json ([04]).",
+  "poursuite": "poursuite_rounds : 0 laisse partir, 2 poursuit 2 rounds, 99 poursuit jusqu'au bord du plan. Un héros qui porte un allié est la cible prioritaire.",
+  "a_terre": "Mort rare : 'ignore' ne frappe jamais un héros à terre ; 'achever' le frappe dès qu'il n'a pas mieux à faire (coup sans risque).",
+  "protege": "Un protecteur reste à 1 case du protégé si possible et prend pour cible qui l'attaque. 'chef_du_groupe' = le monstre de plus haut rang du groupe ; 'tireurs_du_groupe' = tient la ligne devant les tireurs.",
+  "role": "tireur : tire tant qu'il n'est pas au contact ; lanceur : pouvoir fort d'abord ; polyvalent : tire tant qu'il n'est pas au contact (doc 2.7), frappe au contact ; melee : va au contact."
+ },
+ "par_biome": {
+  "Plaines et prairies": [
+   "monstres-loup",
+   "monstres-sanglier",
+   "monstres-lion",
+   "monstres-hyene",
+   "monstres-cheval-de-selle-de-trait-de-guerre",
+   "monstres-gnoll",
+   "monstres-ankheg",
+   "monstres-bulette",
+   "monstres-centaure",
+   "monstres-griffon"
+  ],
+  "Forêt tempérée": [
+   "monstres-loup",
+   "monstres-ours-brun-noir-polaire",
+   "monstres-araignee-geante",
+   "monstres-dragon-vert",
+   "monstres-esprit-follet-sprite",
+   "monstres-lutin-pixie",
+   "monstres-guenaude-verte",
+   "monstres-gobelin",
+   "monstres-gobelours",
+   "monstres-loup-garou",
+   "monstres-ettercap",
+   "monstres-hibours-owlbear",
+   "monstres-worg",
+   "monstres-chef-de-bande-gobelin-leger"
+  ],
+  "Montagnes": [
+   "monstres-aigle-geant",
+   "monstres-dragon-rouge",
+   "monstres-vouivre",
+   "monstres-gargouille",
+   "monstres-geant-de-pierre",
+   "monstres-geant-des-nuages",
+   "monstres-troll",
+   "monstres-kobold",
+   "monstres-griffon",
+   "monstres-harpie",
+   "monstres-roc"
+  ],
+  "Forêt ancienne et féerique": [
+   "monstres-licorne",
+   "monstres-dragon-feerique",
+   "monstres-dryade",
+   "monstres-satyre",
+   "monstres-chien-esquiveur",
+   "monstres-sylvanien-treant",
+   "monstres-arbre-eveille",
+   "monstres-brindilles-malfaisantes-blights",
+   "monstres-feu-follet"
+  ],
+  "Ruines, cimetières, tertres": [
+   "monstres-armure-animee",
+   "monstres-mimique",
+   "monstres-squelette",
+   "monstres-zombie",
+   "monstres-goule",
+   "monstres-bleme-ghast",
+   "monstres-ombre",
+   "monstres-spectre",
+   "monstres-necrophage-wight",
+   "monstres-fantome",
+   "monstres-banshee",
+   "monstres-liche",
+   "monstres-demi-liche",
+   "monstres-vampire",
+   "monstres-chevalier-de-la-mort"
+  ],
+  "Collines": [
+   "monstres-dragon-de-cuivre",
+   "monstres-geant-des-collines",
+   "monstres-ettin",
+   "monstres-ogre",
+   "monstres-gobelin",
+   "monstres-hobgobelin",
+   "monstres-orc",
+   "monstres-chimere",
+   "monstres-cocatrix",
+   "monstres-hippogriffe",
+   "monstres-manticore",
+   "monstres-chef-de-bande-gobelin-leger"
+  ]
+ },
+ "monstres": [
+  {
+   "id": "monstres-loup",
+   "nom": "Loup",
+   "biomes_v1": [
+    "Plaines et prairies",
+    "Forêt tempérée"
+   ],
+   "fp": "1/4",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "bete",
+   "intelligence": 3,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [
+    "loup-garou"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-ours-brun-noir-polaire",
+   "nom": "Ours (brun, noir, polaire)",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "territorial",
+   "finesse": "bete",
+   "intelligence": 2,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-sanglier",
+   "nom": "Sanglier",
+   "biomes_v1": [
+    "Plaines et prairies"
+   ],
+   "fp": "1/4",
+   "rang": "commun",
+   "profil": "territorial",
+   "finesse": "bete",
+   "intelligence": 2,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-lion",
+   "nom": "Lion",
+   "biomes_v1": [
+    "Plaines et prairies"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "bete",
+   "intelligence": 3,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-hyene",
+   "nom": "Hyène",
+   "biomes_v1": [
+    "Plaines et prairies"
+   ],
+   "fp": "0",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "bete",
+   "intelligence": 2,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-cheval-de-selle-de-trait-de-guerre",
+   "nom": "Cheval (de selle, de trait, de guerre)",
+   "biomes_v1": [
+    "Plaines et prairies"
+   ],
+   "fp": "1/4",
+   "rang": "commun",
+   "profil": "fuyard",
+   "finesse": "bete",
+   "intelligence": 2,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage_fuit_tot",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "part_sans_rien_emporter",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-aigle-geant",
+   "nom": "Aigle géant",
+   "biomes_v1": [
+    "Montagnes"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 8,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-araignee-geante",
+   "nom": "Araignée géante",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "bete",
+   "intelligence": 2,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": [
+    "Toile (recharge 5-6, dans la fiche)"
+   ]
+  },
+  {
+   "id": "monstres-licorne",
+   "nom": "Licorne",
+   "biomes_v1": [
+    "Forêt ancienne et féerique"
+   ],
+   "fp": "5",
+   "rang": "elite",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 11,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "part_sans_rien_emporter",
+   "pouvoirs_forts": [
+    "Soins et téléportation"
+   ]
+  },
+  {
+   "id": "monstres-qilin-ki-rin",
+   "nom": "Qilin (ki-rin)",
+   "biomes_v1": [],
+   "fp": "12",
+   "rang": "rare",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 19,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "part_sans_rien_emporter",
+   "pouvoirs_forts": [
+    "Soins et téléportation"
+   ],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-armure-animee",
+   "nom": "Armure animée",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "territorial",
+   "finesse": "bete",
+   "intelligence": 1,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [
+    "pnj-mages-mage-archimage",
+    "liche"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": true,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-dragon-rouge",
+   "nom": "Dragon rouge",
+   "biomes_v1": [
+    "Montagnes"
+   ],
+   "fp": "17",
+   "rang": "boss",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 16,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Souffle de feu (cône, recharge 5-6)"
+   ]
+  },
+  {
+   "id": "monstres-dragon-vert",
+   "nom": "Dragon vert",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "15",
+   "rang": "rare",
+   "profil": "embuscade",
+   "finesse": "fine",
+   "intelligence": 18,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Souffle empoisonné (cône, recharge 5-6)"
+   ]
+  },
+  {
+   "id": "monstres-dragon-d-or",
+   "nom": "Dragon d'or",
+   "biomes_v1": [],
+   "fp": "17",
+   "rang": "boss",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 16,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Souffle de feu ou d'affaiblissement (recharge 5-6)"
+   ],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-dragon-d-argent",
+   "nom": "Dragon d'argent",
+   "biomes_v1": [],
+   "fp": "16",
+   "rang": "rare",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 16,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Souffle de froid ou paralysant (recharge 5-6)"
+   ],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-dragon-de-cuivre",
+   "nom": "Dragon de cuivre",
+   "biomes_v1": [
+    "Collines"
+   ],
+   "fp": "14",
+   "rang": "rare",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 18,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Souffle d'acide ou ralentissant (recharge 5-6)"
+   ]
+  },
+  {
+   "id": "monstres-dragon-d-airain",
+   "nom": "Dragon d'airain",
+   "biomes_v1": [],
+   "fp": "13",
+   "rang": "rare",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 14,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Souffle de feu ou soporifique (recharge 5-6)"
+   ],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-vouivre",
+   "nom": "Vouivre",
+   "biomes_v1": [
+    "Montagnes"
+   ],
+   "fp": "6",
+   "rang": "elite",
+   "profil": "agressif",
+   "finesse": "tactique",
+   "intelligence": 5,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-dragon-feerique",
+   "nom": "Dragon féerique",
+   "biomes_v1": [
+    "Forêt ancienne et féerique"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 14,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-dracoliche",
+   "nom": "Dracoliche",
+   "biomes_v1": [],
+   "fp": "17",
+   "rang": "boss",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 16,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "achever",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Souffle (recharge 5-6)"
+   ],
+   "a_terre_raison": "malveillant",
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-gargouille",
+   "nom": "Gargouille",
+   "biomes_v1": [
+    "Montagnes"
+   ],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "tactique",
+   "intelligence": 6,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-dryade",
+   "nom": "Dryade",
+   "biomes_v1": [
+    "Forêt ancienne et féerique"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 14,
+   "role": "lanceur",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Charme"
+   ]
+  },
+  {
+   "id": "monstres-esprit-follet-sprite",
+   "nom": "Esprit follet (sprite)",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "1/4",
+   "rang": "commun",
+   "profil": "fuyard",
+   "finesse": "fine",
+   "intelligence": 14,
+   "role": "polyvalent",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "plus_fragile"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage_fuit_tot",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Flèche du sommeil"
+   ]
+  },
+  {
+   "id": "monstres-lutin-pixie",
+   "nom": "Lutin (pixie)",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "1/4",
+   "rang": "commun",
+   "profil": "fuyard",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "lanceur",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "plus_fragile"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage_fuit_tot",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Sorts (Sommeil, Confusion)"
+   ]
+  },
+  {
+   "id": "monstres-satyre",
+   "nom": "Satyre",
+   "biomes_v1": [
+    "Forêt ancienne et féerique"
+   ],
+   "fp": "1/2",
+   "rang": "commun",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 12,
+   "role": "polyvalent",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Flûte (charme, sommeil, effroi)"
+   ]
+  },
+  {
+   "id": "monstres-chien-esquiveur",
+   "nom": "Chien esquiveur",
+   "biomes_v1": [
+    "Forêt ancienne et féerique"
+   ],
+   "fp": "1/4",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [
+    "licorne",
+    "dryade",
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-guenaude-verte",
+   "nom": "Guenaude verte",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "3",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "fine",
+   "intelligence": 13,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Illusions",
+    "Invisibilité"
+   ]
+  },
+  {
+   "id": "monstres-rakshasa",
+   "nom": "Rakshasa",
+   "biomes_v1": [],
+   "fp": "13",
+   "rang": "rare",
+   "profil": "embuscade",
+   "finesse": "fine",
+   "intelligence": 13,
+   "role": "lanceur",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "achever",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Sorts"
+   ],
+   "a_terre_raison": "malveillant",
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-geant-des-collines",
+   "nom": "Géant des collines",
+   "biomes_v1": [
+    "Collines"
+   ],
+   "fp": "5",
+   "rang": "elite",
+   "profil": "agressif",
+   "finesse": "tactique",
+   "intelligence": 5,
+   "role": "polyvalent",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-geant-de-pierre",
+   "nom": "Géant de pierre",
+   "biomes_v1": [
+    "Montagnes"
+   ],
+   "fp": "7",
+   "rang": "elite",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "polyvalent",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-geant-des-nuages",
+   "nom": "Géant des nuages",
+   "biomes_v1": [
+    "Montagnes"
+   ],
+   "fp": "9",
+   "rang": "elite",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 12,
+   "role": "polyvalent",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-geant-des-tempetes",
+   "nom": "Géant des tempêtes",
+   "biomes_v1": [],
+   "fp": "13",
+   "rang": "rare",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 16,
+   "role": "polyvalent",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Éclair"
+   ],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-ettin",
+   "nom": "Ettin",
+   "biomes_v1": [
+    "Collines"
+   ],
+   "fp": "4",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "tactique",
+   "intelligence": 6,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-ogre",
+   "nom": "Ogre",
+   "biomes_v1": [
+    "Collines"
+   ],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "tactique",
+   "intelligence": 5,
+   "role": "polyvalent",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-troll",
+   "nom": "Troll",
+   "biomes_v1": [
+    "Montagnes"
+   ],
+   "fp": "5",
+   "rang": "elite",
+   "profil": "agressif",
+   "finesse": "tactique",
+   "intelligence": 7,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-titan",
+   "nom": "Titan",
+   "biomes_v1": [],
+   "fp": "16",
+   "rang": "rare",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 18,
+   "role": "polyvalent",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-jotun",
+   "nom": "Jotun",
+   "biomes_v1": [],
+   "fp": "12",
+   "rang": "rare",
+   "profil": "agressif",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "polyvalent",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "nom": "PNJ combattants (garde, bandit, chef bandit, chevalier, vétéran, gladiateur, berserker)",
+   "biomes_v1": [],
+   "fp": "3",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "polyvalent",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [
+    "pnj-mages-mage-archimage",
+    "pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+    "pnj-civils-noble-roturier",
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": [],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-pnj-discrets-eclaireur-espion-assassin",
+   "nom": "PNJ discrets (éclaireur, espion, assassin)",
+   "biomes_v1": [],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "fine",
+   "intelligence": 12,
+   "role": "polyvalent",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": [],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-pnj-civils-noble-roturier",
+   "nom": "PNJ civils (noble, roturier)",
+   "biomes_v1": [],
+   "fp": "0",
+   "rang": "commun",
+   "profil": "fuyard",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "plus_fragile"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage_fuit_tot",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": [],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+   "nom": "PNJ religieux (cultiste, fanatique, acolyte, prêtre, druide)",
+   "biomes_v1": [],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "fine",
+   "intelligence": 13,
+   "role": "lanceur",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": [
+    "Sorts de soin et Flamme sacrée"
+   ],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-pnj-mages-mage-archimage",
+   "nom": "PNJ mages (mage, archimage)",
+   "biomes_v1": [],
+   "fp": "6",
+   "rang": "elite",
+   "profil": "prudent",
+   "finesse": "fine",
+   "intelligence": 17,
+   "role": "lanceur",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "mieux_touchee"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": [
+    "Boule de feu",
+    "Contresort"
+   ],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-gobelin",
+   "nom": "Gobelin",
+   "biomes_v1": [
+    "Forêt tempérée",
+    "Collines"
+   ],
+   "fp": "1/4",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "polyvalent",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [
+    "chef-de-bande-gobelin-leger",
+    "gobelours",
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-hobgobelin",
+   "nom": "Hobgobelin",
+   "biomes_v1": [
+    "Collines"
+   ],
+   "fp": "1/2",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "polyvalent",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [
+    "tireurs_du_groupe",
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-gobelours",
+   "nom": "Gobelours",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "fine",
+   "intelligence": 8,
+   "role": "polyvalent",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-kobold",
+   "nom": "Kobold",
+   "biomes_v1": [
+    "Montagnes"
+   ],
+   "fp": "1/8",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "fine",
+   "intelligence": 8,
+   "role": "polyvalent",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [
+    "tireurs_du_groupe",
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-gnoll",
+   "nom": "Gnoll",
+   "biomes_v1": [
+    "Plaines et prairies"
+   ],
+   "fp": "1/2",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "tactique",
+   "intelligence": 6,
+   "role": "polyvalent",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": [
+    "Déchaînement (attaque bonus quand il fait tomber)"
+   ]
+  },
+  {
+   "id": "monstres-orc",
+   "nom": "Orc",
+   "biomes_v1": [
+    "Collines"
+   ],
+   "fp": "1/2",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "tactique",
+   "intelligence": 7,
+   "role": "polyvalent",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-loup-garou",
+   "nom": "Loup-garou",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "3",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": [
+    "Lycanthropie (morsure)"
+   ]
+  },
+  {
+   "id": "monstres-ankheg",
+   "nom": "Ankheg",
+   "biomes_v1": [
+    "Plaines et prairies"
+   ],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "bete",
+   "intelligence": 1,
+   "role": "polyvalent",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": [
+    "Jet d'acide (ligne 6 cases, recharge 6)"
+   ]
+  },
+  {
+   "id": "monstres-bulette",
+   "nom": "Bulette",
+   "biomes_v1": [
+    "Plaines et prairies"
+   ],
+   "fp": "5",
+   "rang": "elite",
+   "profil": "agressif",
+   "finesse": "bete",
+   "intelligence": 2,
+   "role": "melee",
+   "agressivite_01": 100,
+   "engagement": "attaque_toujours",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false,
+    "bonus_agressivite": "avantage"
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": [
+    "Saut mortel (zone)"
+   ]
+  },
+  {
+   "id": "monstres-centaure",
+   "nom": "Centaure",
+   "biomes_v1": [
+    "Plaines et prairies"
+   ],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 9,
+   "role": "polyvalent",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-chimere",
+   "nom": "Chimère",
+   "biomes_v1": [
+    "Collines"
+   ],
+   "fp": "6",
+   "rang": "elite",
+   "profil": "agressif",
+   "finesse": "bete",
+   "intelligence": 3,
+   "role": "melee",
+   "agressivite_01": 100,
+   "engagement": "attaque_toujours",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false,
+    "bonus_agressivite": "avantage"
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": [
+    "Souffle de feu (cône 3 cases, recharge 5-6)"
+   ]
+  },
+  {
+   "id": "monstres-cocatrix",
+   "nom": "Cocatrix",
+   "biomes_v1": [
+    "Collines"
+   ],
+   "fp": "1/2",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "bete",
+   "intelligence": 2,
+   "role": "melee",
+   "agressivite_01": 100,
+   "engagement": "attaque_toujours",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false,
+    "bonus_agressivite": "avantage"
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": [
+    "Morsure pétrifiante"
+   ]
+  },
+  {
+   "id": "monstres-ettercap",
+   "nom": "Ettercap",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "tactique",
+   "intelligence": 7,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [
+    "araignee-geante"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Toile"
+   ]
+  },
+  {
+   "id": "monstres-griffon",
+   "nom": "Griffon",
+   "biomes_v1": [
+    "Plaines et prairies",
+    "Montagnes"
+   ],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "territorial",
+   "finesse": "bete",
+   "intelligence": 2,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-harpie",
+   "nom": "Harpie",
+   "biomes_v1": [
+    "Montagnes"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "tactique",
+   "intelligence": 7,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Chant envoûtant (charme, zone)"
+   ]
+  },
+  {
+   "id": "monstres-hippogriffe",
+   "nom": "Hippogriffe",
+   "biomes_v1": [
+    "Collines"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "fuyard",
+   "finesse": "bete",
+   "intelligence": 2,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage_fuit_tot",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-hibours-owlbear",
+   "nom": "Hibours (owlbear)",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "3",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "bete",
+   "intelligence": 3,
+   "role": "melee",
+   "agressivite_01": 100,
+   "engagement": "attaque_toujours",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false,
+    "bonus_agressivite": "avantage"
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-manticore",
+   "nom": "Manticore",
+   "biomes_v1": [
+    "Collines"
+   ],
+   "fp": "3",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "tactique",
+   "intelligence": 7,
+   "role": "polyvalent",
+   "agressivite_01": 100,
+   "engagement": "attaque_toujours",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": false,
+    "bonus_agressivite": "avantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-mimique",
+   "nom": "Mimique",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "tactique",
+   "intelligence": 5,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-roc",
+   "nom": "Roc",
+   "biomes_v1": [
+    "Montagnes"
+   ],
+   "fp": "11",
+   "rang": "rare",
+   "profil": "territorial",
+   "finesse": "bete",
+   "intelligence": 3,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-androsphinx",
+   "nom": "Androsphinx",
+   "biomes_v1": [],
+   "fp": "17",
+   "rang": "boss",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 16,
+   "role": "polyvalent",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Rugissement"
+   ],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-ver-pourpre",
+   "nom": "Ver pourpre",
+   "biomes_v1": [],
+   "fp": "15",
+   "rang": "rare",
+   "profil": "agressif",
+   "finesse": "bete",
+   "intelligence": 1,
+   "role": "melee",
+   "agressivite_01": 100,
+   "engagement": "attaque_toujours",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false,
+    "bonus_agressivite": "avantage"
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": [
+    "Avaler"
+   ],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-worg",
+   "nom": "Worg",
+   "biomes_v1": [
+    "Forêt tempérée"
+   ],
+   "fp": "1/2",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "tactique",
+   "intelligence": 7,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [
+    "gobelin",
+    "hobgobelin",
+    "chef-de-bande-gobelin-leger"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-sylvanien-treant",
+   "nom": "Sylvanien (treant)",
+   "biomes_v1": [
+    "Forêt ancienne et féerique"
+   ],
+   "fp": "9",
+   "rang": "elite",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 12,
+   "role": "polyvalent",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [
+    "dryade",
+    "licorne",
+    "esprit-follet-sprite",
+    "lutin-pixie"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": [
+    "Animer les arbres"
+   ]
+  },
+  {
+   "id": "monstres-arbre-eveille",
+   "nom": "Arbre éveillé",
+   "biomes_v1": [
+    "Forêt ancienne et féerique"
+   ],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "passif",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "bloque_la_fuite"
+   ],
+   "protege": [
+    "dryade",
+    "sylvanien-treant"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "desavantage",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "desavantage"
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-brindilles-malfaisantes-blights",
+   "nom": "Brindilles malfaisantes (blights)",
+   "biomes_v1": [
+    "Forêt ancienne et féerique"
+   ],
+   "fp": "1/8",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "tactique",
+   "intelligence": 4,
+   "role": "melee",
+   "agressivite_01": 0,
+   "engagement": "n_attaque_jamais_en_premier",
+   "cibles": [
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": true,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-squelette",
+   "nom": "Squelette",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "1/4",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "tactique",
+   "intelligence": 6,
+   "role": "polyvalent",
+   "agressivite_01": 100,
+   "engagement": "attaque_toujours",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [
+    "liche",
+    "demi-liche",
+    "chevalier-de-la-mort",
+    "seigneur-momie",
+    "pnj-religieux-cultiste-fanatique-acolyte-pretre-dru"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": true,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-zombie",
+   "nom": "Zombie",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "1/4",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "bete",
+   "intelligence": 3,
+   "role": "melee",
+   "agressivite_01": 100,
+   "engagement": "attaque_toujours",
+   "cibles": [
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [
+    "liche",
+    "chevalier-de-la-mort",
+    "seigneur-momie",
+    "pnj-religieux-cultiste-fanatique-acolyte-pretre-dru"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": true,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-goule",
+   "nom": "Goule",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "tactique",
+   "intelligence": 7,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [
+    "bleme-ghast"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_corps_suite_04",
+   "pouvoirs_forts": [],
+   "a_terre_note": "achever retiré (mortalité trop haute, voir resultats dans profils_ia_v1.py) ; après une défaite, emporte un corps"
+  },
+  {
+   "id": "monstres-bleme-ghast",
+   "nom": "Blême (ghast)",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "meute",
+   "finesse": "fine",
+   "intelligence": 11,
+   "role": "melee",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "emporte_un_corps_suite_04",
+   "pouvoirs_forts": [],
+   "a_terre_note": "achever retiré (mortalité trop haute, voir resultats dans profils_ia_v1.py) ; après une défaite, emporte un corps"
+  },
+  {
+   "id": "monstres-ombre",
+   "nom": "Ombre",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "1/2",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "tactique",
+   "intelligence": 6,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [
+    "seigneur-momie",
+    "liche"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": false
+   },
+   "apres_victoire": "emporte_un_mort_laisse_les_autres",
+   "pouvoirs_forts": []
+  },
+  {
+   "id": "monstres-spectre",
+   "nom": "Spectre",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "1",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "melee",
+   "agressivite_01": 100,
+   "engagement": "attaque_toujours",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "avantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Absorption de vie (PV max)"
+   ]
+  },
+  {
+   "id": "monstres-necrophage-wight",
+   "nom": "Nécrophage (wight)",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "3",
+   "rang": "commun",
+   "profil": "agressif",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "polyvalent",
+   "agressivite_01": 100,
+   "engagement": "attaque_toujours",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "peut_faire_tomber",
+    "plus_proche"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 2,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true,
+    "bonus_agressivite": "avantage"
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Absorption de vie"
+   ]
+  },
+  {
+   "id": "monstres-fantome",
+   "nom": "Fantôme",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "4",
+   "rang": "commun",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Visage horrifiant",
+    "Possession"
+   ]
+  },
+  {
+   "id": "monstres-banshee",
+   "nom": "Banshee",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "4",
+   "rang": "commun",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 12,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Gémissement (1 fois)",
+    "Visage horrifiant"
+   ]
+  },
+  {
+   "id": "monstres-seigneur-momie",
+   "nom": "Seigneur momie",
+   "biomes_v1": [],
+   "fp": "15",
+   "rang": "rare",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 11,
+   "role": "lanceur",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Regard terrifiant",
+    "Sorts"
+   ],
+   "hors_biome_v1": "rencontré en ville, donjon, évènement ou autre biome (patch)"
+  },
+  {
+   "id": "monstres-liche",
+   "nom": "Liche",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "21",
+   "rang": "boss",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 20,
+   "role": "lanceur",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "achever",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Sorts (Boule de feu, Doigt de mort)",
+    "Actions légendaires"
+   ],
+   "a_terre_raison": "malveillant"
+  },
+  {
+   "id": "monstres-demi-liche",
+   "nom": "Demi-liche",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "18",
+   "rang": "boss",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 20,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "achever",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Hurlement",
+    "Siphon de vie"
+   ],
+   "a_terre_raison": "malveillant"
+  },
+  {
+   "id": "monstres-vampire",
+   "nom": "Vampire",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "13",
+   "rang": "rare",
+   "profil": "embuscade",
+   "finesse": "fine",
+   "intelligence": 17,
+   "role": "lanceur",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [],
+   "a_terre": "achever",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Charme",
+    "Morsure (se soigne)"
+   ],
+   "a_terre_raison": "se_nourrit"
+  },
+  {
+   "id": "monstres-feu-follet",
+   "nom": "Feu follet",
+   "biomes_v1": [
+    "Forêt ancienne et féerique"
+   ],
+   "fp": "2",
+   "rang": "commun",
+   "profil": "embuscade",
+   "finesse": "fine",
+   "intelligence": 13,
+   "role": "melee",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "isolee",
+    "plus_fragile"
+   ],
+   "protege": [
+    "chef_du_groupe"
+   ],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "emporte_un_corps_suite_04",
+   "pouvoirs_forts": [],
+   "a_terre_note": "achever retiré (mortalité trop haute, voir resultats dans profils_ia_v1.py) ; après une défaite, emporte un corps"
+  },
+  {
+   "id": "monstres-chevalier-de-la-mort",
+   "nom": "Chevalier de la mort",
+   "biomes_v1": [
+    "Ruines, cimetières, tertres"
+   ],
+   "fp": "17",
+   "rang": "boss",
+   "profil": "territorial",
+   "finesse": "fine",
+   "intelligence": 12,
+   "role": "polyvalent",
+   "agressivite_01": 25,
+   "engagement": "attaque_si_on_entre_dans_sa_zone_ou_s_il_surprend",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "entre_dans_la_zone",
+    "plus_proche"
+   ],
+   "protege": [],
+   "a_terre": "achever",
+   "poursuite_rounds": 0,
+   "moral": {
+    "base": "avantage_dans_repaire",
+    "immunise": false,
+    "se_rend": false,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": [
+    "Orbe de feu infernal (1 fois)"
+   ],
+   "a_terre_raison": "malveillant"
+  },
+  {
+   "id": "monstres-chef-de-bande-gobelin-leger",
+   "nom": "Chef de bande gobelin léger",
+   "biomes_v1": [
+    "Forêt tempérée",
+    "Collines"
+   ],
+   "fp": "1/2",
+   "rang": "elite",
+   "profil": "meute",
+   "finesse": "fine",
+   "intelligence": 10,
+   "role": "polyvalent",
+   "agressivite_01": 50,
+   "engagement": "attaque_si_estimation_favorable",
+   "cibles": [
+    "lanceur_ou_soigneur (+25 %)",
+    "cible_de_la_meute",
+    "isolee"
+   ],
+   "protege": [],
+   "a_terre": "ignore",
+   "poursuite_rounds": 99,
+   "moral": {
+    "base": "normal_tant_que_la_meute_tient",
+    "immunise": false,
+    "se_rend": true,
+    "repli_individuel_sous_25pc": true
+   },
+   "apres_victoire": "pille_or_et_un_objet_ou_prisonniers_si_faction",
+   "pouvoirs_forts": [],
+   "note": "absent de agressivite_monstres.json de [01] : 50 par défaut (comme le gobelin)"
+  }
+ ]
+}

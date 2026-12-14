@@ -16,6 +16,8 @@
   "rare",
   "boss"
  ],
+ "option_academie_tres_rares_active": false,
+ "_options": "Deux drapeaux de fin de partie recommandés par [05], désactivés en attendant Alexandre : option_puits_or_active (aux paliers 3 et 4, la moitié des pièces de l'amas devient un objet magique de même valeur) et option_academie_tres_rares_active (l'académie vend aussi 1d2 objets très rares par mois).",
  "statut": "Propose ([05], 10 dec.). Tient avec l'or des 4 styles (5.10) : en moyenne, une rencontre rapporte T(palier), comme dans la simulation.",
  "paliers": {
   "1": {
@@ -163,5 +165,44 @@
    "chance": 0.6,
    "rarete": "rare ou tres rare"
   }
+ },
+ "tirage_objets": {
+  "par_palier": {
+   "1": {
+    "chance": 0.25,
+    "raretes": {
+     "commun": 1.0
+    }
+   },
+   "2": {
+    "chance": 0.4,
+    "raretes": {
+     "commun": 0.6,
+     "peu commun": 0.4
+    }
+   },
+   "3": {
+    "chance": 0.5,
+    "raretes": {
+     "peu commun": 0.7,
+     "rare": 0.3
+    }
+   },
+   "4": {
+    "chance": 0.6,
+    "raretes": {
+     "rare": 0.8,
+     "tres rare": 0.2
+    }
+   }
+  },
+  "nomme_rarete_assuree": {
+   "1": "peu commun",
+   "2": "peu commun",
+   "3": "rare",
+   "4": "tres rare"
+  },
+  "methode": "par amas : tirer u < chance ; tirer la rarete selon la repartition ; tirer un objet de cette rarete dans objets_magiques_v1.json, poids 2 pour un consommable, 1 sinon. Un individu nomme donne en plus un objet de la rarete assuree.",
+  "objets": "objets_magiques_v1.json"
  }
 }

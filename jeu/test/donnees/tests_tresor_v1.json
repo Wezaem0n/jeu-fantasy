@@ -1,0 +1,155 @@
+{
+ "statut": "Propose ([05], 10 dec.) : 10 cas de test du tresor ; po_par_xp lu dans tresor_v1.json",
+ "cas": [
+  {
+   "id": "T01",
+   "sujet": "valeur_groupe",
+   "etat": {
+    "anneau": 3,
+    "xp_bruts": 2027
+   },
+   "attendu": {
+    "V": 237.97
+   },
+   "regle": "V = po_par_xp(3) x XP bruts ; un groupe moyen de l'anneau 3 vaut T(2) ~ 238"
+  },
+  {
+   "id": "T02",
+   "sujet": "individuel",
+   "etat": {
+    "anneau": 3,
+    "xp_bruts": 2027,
+    "type": "humanoide",
+    "2d6": 7
+   },
+   "attendu": {
+    "pieces_po": 59.49
+   },
+   "regle": "25 % de V x (2d6 / 7)"
+  },
+  {
+   "id": "T03",
+   "sujet": "individuel_bete",
+   "etat": {
+    "anneau": 1,
+    "xp_bruts": 100,
+    "type": "bete",
+    "2d6": 7
+   },
+   "attendu": {
+    "pieces_po": 0
+   },
+   "regle": "les betes ne portent rien"
+  },
+  {
+   "id": "T04",
+   "sujet": "amas_bete",
+   "etat": {
+    "anneau": 1,
+    "xp_bruts": 100,
+    "type": "bete",
+    "repaire": true,
+    "2d6": 7
+   },
+   "attendu": {
+    "amas_po": 15.95,
+    "pieces_po": 11.16,
+    "gemmes_art_po": 4.78
+   },
+   "regle": "amas des betes : 150 % de V ; palier 1 : 70 % pieces, 30 % gemmes et art"
+  },
+  {
+   "id": "T05",
+   "sujet": "amas_palier4",
+   "etat": {
+    "anneau": 9,
+    "xp_bruts": 20000,
+    "type": "geant",
+    "repaire": true,
+    "2d6": 10
+   },
+   "attendu": {
+    "amas_po": 7248.21,
+    "pieces_po": 3624.11
+   },
+   "regle": "112,5 % de V x (10 / 7) ; palier 4 : 50 % pieces"
+  },
+  {
+   "id": "T06",
+   "sujet": "tirage_2d6_min",
+   "etat": {
+    "anneau": 3,
+    "xp_bruts": 2027,
+    "type": "humanoide",
+    "2d6": 2
+   },
+   "attendu": {
+    "pieces_po": 17.0
+   },
+   "regle": "minimum : 2d6 = 2"
+  },
+  {
+   "id": "T07",
+   "sujet": "nomme",
+   "etat": {
+    "anneau": 7,
+    "xp_bruts": 18000,
+    "rang": "boss",
+    "repaire": true,
+    "2d6": 7,
+    "palier": 3
+   },
+   "attendu": {
+    "V": 1998.0,
+    "objet_assure": "rare"
+   },
+   "regle": "nomme : V x 2 et un objet de la rarete assuree (palier 3 : rare)"
+  },
+  {
+   "id": "T08",
+   "sujet": "source",
+   "etat": {
+    "anneau": 5,
+    "xp_bruts": 4000,
+    "type": "mort_vivant",
+    "repaire": false
+   },
+   "attendu": {
+    "pieces_po": 0,
+    "amas_po": 0
+   },
+   "regle": "source hors repaire : rien ; son amas est dans le repaire de la source"
+  },
+  {
+   "id": "T09",
+   "sujet": "vente_gemmes",
+   "etat": {
+    "lieu": "ville",
+    "gemmes_po": 500,
+    "bourse": 10000
+   },
+   "attendu": {
+    "or_recu": 500,
+    "bourse": 9500
+   },
+   "regle": "gemmes et objets d'art a pleine valeur locale (Valide)"
+  },
+  {
+   "id": "T10",
+   "sujet": "vente_objet_magique",
+   "etat": {
+    "lieu": "bourg",
+    "tour_de_mage": true,
+    "objet": "Arme +2",
+    "prix_dd": 4000,
+    "bourse": 2000
+   },
+   "attendu": {
+    "or_recu": 2000,
+    "bourse": 0,
+    "refus_si_pas_de_tour": true
+   },
+   "regle": "50 % du prix D&D (2 000), dans la limite de la bourse ; refuse sans tour de mage ni academie"
+  }
+ ]
+}

@@ -38,11 +38,20 @@ func _gobelin(combat: Combat) -> Combattant:
 func test_depart_et_finesse() -> void:
 	var partie := _partie()
 	var p: Personnage = partie.groupe[0]
-	assert_eq(Inventaire.porte(p, "main_principale")["objet"], "armes-epee-courte")
-	assert_eq(Inventaire.porte(p, "seconde_main")["objet"], "armes-dague")
-	assert_eq(Inventaire.combien(p.sac, "armes-arc-court", "neuf"), 1)
+	# Archer au départ (paquetage des combats de test de [02], 14 déc.) : l'épée courte et la
+	# dague restent au sac.
+	assert_eq(Inventaire.porte(p, "main_principale")["objet"], "armes-arc-court")
+	assert_true(Inventaire.porte(p, "seconde_main").is_empty())
+	assert_eq(Inventaire.combien(p.sac, "armes-epee-courte", "neuf"), 1)
+	assert_eq(Inventaire.combien(p.sac, "armes-dague", "neuf"), 1)
 	var c := Combattant.depuis_personnage(p, catalogue, partie.reglages)
 	assert_eq(c.ca(), 11 + 3, "armure de cuir + Dex")
+	assert_eq(c.attaques[0]["nom"], "Arc court")
+	assert_eq(c.attaques[0]["bonus"], 3 + 2, "Dextérité + maîtrise")
+	assert_false(Combattant.est_au_contact(c.attaques[0]))
+	# L'épée courte en main : finesse.
+	p.equipe["main_principale"] = Inventaire.nouvel_unique(partie.nouvel_uid(), "armes-epee-courte")
+	c = Combattant.depuis_personnage(p, catalogue, partie.reglages)
 	assert_eq(c.attaques[0]["nom"], "Épée courte")
 	assert_eq(c.attaques[0]["bonus"], 3 + 2, "finesse : Dextérité + maîtrise")
 	assert_true(c.attaques[0]["finesse"])
@@ -73,7 +82,8 @@ func test_attaque_sournoise() -> void:
 	for i in 40:
 		r.deja_ce_tour.clear()
 		var avant := g.pv
-		var resultat := combat._resoudre_attaque(r, g, r.attaques[0].merged({"bonus": 30}))
+		var resultat := combat._resoudre_attaque(r, g, {"nom": "Épée courte", "bonus": 30, "des": Vector3i(1, 6, 3), "portee": 1,
+			"type": "perforant", "qualite": "ordinaire", "finesse": true, "arme": true})
 		if resultat["touche"]:
 			assert_gt(avant - g.pv, int(resultat["degats"]) if int(resultat["avantage"]) > 0 else -1)
 			if int(resultat["avantage"]) > 0:

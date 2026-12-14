@@ -990,8 +990,9 @@
          "neutralise",
          "se_deplace_vers_la_source"
         ],
-        "fin_si": [
-         "degats_subis"
+        "sauvegarde_si": [
+         "degats_subis_d_une_autre_source_que_la_harpie",
+         "fin_de_son_tour"
         ],
         "id": "capacites-chant-envoutant#1.1"
        }

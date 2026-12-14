@@ -10,6 +10,8 @@ const JOUEUR: StringName = &"joueur"
 const MONSTRES: StringName = &"monstres"
 ## Rangs de fiche qui font d'un monstre le chef de son groupe (moral).
 const RANGS_DE_CHEF: Array[String] = ["elite", "chef", "boss"]
+## Allonge la plus longue d'une attaque au contact, en cases (3 = 4,5 m, géants).
+const ALLONGE_MAX: int = 3
 
 var id: String = ""
 var nom: String = ""
@@ -31,6 +33,8 @@ var pv_max_fiche: int = 1
 var force_perdue: int = 0
 ## Case au début du tour et types de dégâts subis depuis le début du tour (Charge, Bond,
 ## Régénération).
+## Marque du chasseur ou Maléfice posé par cette créature : {cible, des (Vector3i), type, origine}.
+var marque: Dictionary = {}
 var case_debut_tour: Vector2i = Vector2i.ZERO
 var types_subis: Dictionary = {}
 var ca_base: int = 10
@@ -220,11 +224,17 @@ func capacite(id_capacite: StringName) -> FicheData:
 
 
 func attaques_au_contact() -> Array[Dictionary]:
-	return attaques.filter(func(a: Dictionary) -> bool: return int(a["portee"]) <= 1)
+	return attaques.filter(func(a: Dictionary) -> bool: return Combattant.est_au_contact(a))
 
 
 func attaques_a_distance() -> Array[Dictionary]:
-	return attaques.filter(func(a: Dictionary) -> bool: return int(a["portee"]) > 1)
+	return attaques.filter(func(a: Dictionary) -> bool: return not Combattant.est_au_contact(a))
+
+
+## Une attaque au contact, allonge comprise (Massue du géant à 3 cases, Morsure du dragon à
+## 2) ; au-delà de ALLONGE_MAX cases, ou marquée « distance », c'est un tir ou un lancer.
+static func est_au_contact(attaque: Dictionary) -> bool:
+	return not bool(attaque.get("distance", false)) and int(attaque.get("portee", 1)) <= ALLONGE_MAX
 
 
 ## Un monstre tiré de sa fiche de l'app (stats_combat, attaques, capacités).
@@ -297,7 +307,7 @@ static func _preparer_pouvoir(c: Combattant, capacite_fiche: FicheData, bonus_at
 					var attaque := {"nom": capacite_fiche.nom, "bonus": bonus_attaque,
 						"des": Vector3i(int(des.get("nombre", 1)), int(des.get("faces", 6)), int(des.get("bonus", 0))),
 						"portee": int(brique.get("portee", 1)), "type": str(brique.get("type", "contondant")), "qualite": "",
-						"pouvoir": cle}
+						"pouvoir": cle, "distance": bool(brique.get("distance", false))}
 					# « à terre (For DD 17) » : l'effet du coup, lu dans le texte de la recette.
 					var effet := str(brique.get("effets_si_touche", ""))
 					var dd := RegEx.create_from_string("DD\\s*(\\d+)").search(effet)

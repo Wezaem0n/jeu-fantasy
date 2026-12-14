@@ -136,6 +136,16 @@ static func victoire_dans_la_tolerance(un_cas: Dictionary, resultat: Dictionary)
 	return absf(float(resultat.get("victoire", 0.0)) - attendu) <= tolerance
 
 
+## « ok », « en attente » (le cas attend des sorts ou capacités pas encore codés, champ
+## en_attente_de de [02]) ou « hors tolérance ».
+static func statut(un_cas: Dictionary, resultat: Dictionary) -> String:
+	if victoire_dans_la_tolerance(un_cas, resultat):
+		return "ok"
+	if un_cas.get("en_attente_de") != null and not str(un_cas.get("en_attente_de")).is_empty():
+		return "en attente (%s)" % un_cas["en_attente_de"]
+	return "**hors tolérance**"
+
+
 ## Une ligne de rapport Markdown pour le cas.
 static func ligne(un_cas: Dictionary, resultat: Dictionary) -> String:
 	var attendu: Dictionary = un_cas.get("attendu", {})
@@ -143,7 +153,7 @@ static func ligne(un_cas: Dictionary, resultat: Dictionary) -> String:
 		return "| %s | %s | %s | — | — | — | — | %s |" % [un_cas.get("id"), un_cas.get("titre"), attendu.get("victoire"), resultat["erreur"]]
 	return "| %s | %s | %.3f | %.3f | %s | %.2f / %.2f | %.1f / %.1f | %.2f / %.2f |" % [
 		un_cas.get("id"), un_cas.get("titre"), float(attendu.get("victoire", 0)), float(resultat["victoire"]),
-		"ok" if victoire_dans_la_tolerance(un_cas, resultat) else "**hors tolérance**",
+		statut(un_cas, resultat),
 		float(attendu.get("rounds_moyens", 0)), float(resultat["rounds_moyens"]),
 		float(attendu.get("rencontres_avec_mort_pour_1000", 0)), float(resultat["rencontres_avec_mort_pour_1000"]),
 		float(attendu.get("pv_restants_si_victoire", 0)), float(resultat["pv_restants_si_victoire"])]

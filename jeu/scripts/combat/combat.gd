@@ -27,6 +27,8 @@ const FAIBLE: int = 1
 const VIVE: int = 2
 
 var grille: GrillePlan
+## Pouvoirs déjà utilisés par un camp ce combat (« camp|capacité » : Chant envoûtant).
+var pouvoirs_de_groupe_utilises: Dictionary = {}
 var catalogue: Catalogue
 var reglages: Reglages
 var flux: FluxHasard
@@ -619,6 +621,8 @@ func finir_concentration(c: Combattant) -> void:
 		return
 	var origine := String(c.concentration)
 	c.concentration = &""
+	if str(c.marque.get("origine", "")) == origine:
+		c.marque = {}
 	for autre in combattants:
 		autre.modificateurs = autre.modificateurs.filter(func(m: Dictionary) -> bool:
 			return not (m.get("fin") == "concentration" and m.get("proprietaire") == c.id and m.get("origine") == origine))
@@ -1275,7 +1279,7 @@ func _peut_viser(a: Combattant, cible: Combattant, attaque: Dictionary) -> bool:
 func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 	var avantages := 0
 	var desavantages := 0
-	var au_contact_ := int(attaque["portee"]) <= 1 or distance_entre(a, cible) <= 1
+	var au_contact_ := Combattant.est_au_contact(attaque) or distance_entre(a, cible) <= 1
 	if cible.a_etat(&"etats-a-terre"):
 		if au_contact_:
 			avantages += 1
@@ -1286,7 +1290,7 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 		avantages += 1
 	if a.a_etat(&"etats-a-terre") or a.a_etat(&"etats-empoisonne") or a.a_etat(&"etats-aveugle"):
 		desavantages += 1
-	if int(attaque["portee"]) > 1 and not ennemis_debout_au_contact(a).is_empty():
+	if not Combattant.est_au_contact(attaque) and not ennemis_debout_au_contact(a).is_empty():
 		desavantages += 1
 	if cible.a_modificateur("desavantage_contre"):
 		desavantages += 1
@@ -1377,7 +1381,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 	# Brute (gobelours) : un dé d'arme de plus au contact. Provisoire, fil [06] : pas si
 	# l'attaque de la fiche a déjà plusieurs dés (Morgenstern 2d8 + 2 : Brute déjà comptée).
 	var des_en_plus := a.total_modificateurs("des_d_arme_supplementaires")
-	if des_en_plus > 0 and int(attaque["portee"]) <= 1 and (attaque["des"] as Vector3i).x <= 1:
+	if des_en_plus > 0 and Combattant.est_au_contact(attaque) and (attaque["des"] as Vector3i).x <= 1:
 		degats += flux.des(des_en_plus * (2 if critique else 1), (attaque["des"] as Vector3i).y)
 	resultat["critique"] = critique
 	_noter("%s touche %s (%s, %d %%)%s : %d dégâts." % [a.nom, cible.nom, attaque["nom"], chance, " — critique" if critique else "", degats])
@@ -1388,6 +1392,11 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 	var non_magique := bool(attaque.get("arme", false)) and not str(attaque.get("qualite", "")).contains("magi") \
 		and int(attaque.get("enchantement", 0)) == 0
 	resultat["degats"] = infliger_degats(cible, degats, str(attaque["type"]), critique, a, non_magique)
+	# Marque du chasseur, Maléfice : les dés de la marque à chaque coup qui touche la cible marquée.
+	if str(a.marque.get("cible", "")) == cible.id and cible.est_present() and cible.pv > 0:
+		var des_marque: Vector3i = a.marque["des"]
+		resultat["degats"] = int(resultat["degats"]) + infliger_degats(cible,
+			flux.des(des_marque.x * (2 if critique else 1), des_marque.y, des_marque.z), str(a.marque["type"]), critique, a)
 	if cible.est_present() and cible.pv > 0:
 		# Rocher du géant de pierre : à terre sur une sauvegarde de Force ratée.
 		if attaque.has("renverse_dd") and not cible.a_etat(&"etats-a-terre") \
@@ -1441,9 +1450,15 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 		return 0
 	cible.types_subis[type_degats] = true
 	for id_etat: StringName in cible.etats.keys():
-		if (cible.etats[id_etat] as Dictionary).get("fin_si_degats", false):
+		var info: Dictionary = cible.etats[id_etat]
+		if info.get("fin_si_degats", false):
 			cible.etats.erase(id_etat)
 			_noter("%s reprend ses esprits." % cible.nom)
+		elif info.has("sauvegarde_si_degats") and (source == null or source.id != str(info.get("source", ""))):
+			var jet: Dictionary = info["sauvegarde_si_degats"]
+			if flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde(str(jet["stat"])), int(jet["dd"]))):
+				cible.etats.erase(id_etat)
+				_noter("%s reprend ses esprits." % cible.nom)
 	for id_etat: StringName in cible.etats.keys():
 		if (cible.etats[id_etat] as Dictionary).get("endormi", false):
 			cible.etats.erase(id_etat)
@@ -1646,6 +1661,13 @@ func _appliquer_brique(brique: Dictionary, source: Combattant, cible: Combattant
 				donnees_etat["suite_petrifie"] = {"stat": str(sauvegarde.get("stat", "constitution")), "dd": _dd(sauvegarde.get("dd", 10), source, contexte)}
 			if (brique.get("fin_si", []) as Array).has("degats_subis"):
 				donnees_etat["fin_si_degats"] = true
+			# Chant de la harpie (recette corrigée de [02], 14 déc.) : un dégât d'une autre source
+			# que la chanteuse donne une nouvelle sauvegarde, sans casser le charme d'office.
+			for quand_sauver: Variant in brique.get("sauvegarde_si", []):
+				if str(quand_sauver).begins_with("degats_subis_d_une_autre_source"):
+					donnees_etat["sauvegarde_si_degats"] = {"stat": str(sauvegarde.get("stat", "sagesse")), "dd": _dd(sauvegarde.get("dd", 10), source, contexte)}
+				elif str(quand_sauver) == "fin_de_son_tour" and not sauvegarde.is_empty():
+					donnees_etat["sauvegarde_fin_de_tour"] = {"stat": str(sauvegarde.get("stat", "sagesse")), "dd": _dd(sauvegarde.get("dd", 10), source, contexte)}
 			if (brique.get("effets_etat", []) as Array).has("se_deplace_vers_la_source"):
 				donnees_etat["attire_vers"] = source.id
 			if brique.has("dd_evasion"):
@@ -1840,7 +1862,7 @@ func _conditions_vraies(conditions: Variant, a: Combattant, cible: Combattant, a
 				if contexte.get("critique", false):
 					return false
 			"arme_finesse_ou_distance":
-				if not (attaque.get("finesse", false) or int(attaque.get("portee", 1)) > 1):
+				if not (attaque.get("finesse", false) or not Combattant.est_au_contact(attaque)):
 					return false
 			"avantage_ou_allie_au_contact_cible":
 				var allie_au_contact := cible != null and allies_de(a).any(func(x: Combattant) -> bool: return x.est_debout() and au_contact(x, cible))
@@ -1899,7 +1921,7 @@ func _attaque_nommee(a: Combattant, attaque: Dictionary, condition: String) -> b
 		return true
 	var une_attaque_porte_ce_nom := a.attaques.any(func(x: Dictionary) -> bool:
 		return RecettesMonstres.nom_normalise(str(x["nom"])).begins_with(nom_condition.trim_suffix("s")))
-	return not une_attaque_porte_ce_nom and int(attaque.get("portee", 1)) <= 1 and nom_condition in ["morsure", "griffes", "griffe", "bec"]
+	return not une_attaque_porte_ce_nom and Combattant.est_au_contact(attaque) and nom_condition in ["morsure", "griffes", "griffe", "bec"]
 
 
 func _expirer(c: Combattant, moment: String) -> void:
@@ -2125,9 +2147,8 @@ func _ia_pouvoir_de_zone(c: Combattant, cibles: Array) -> bool:
 			var taille := int(brique.get("taille", 0))
 			var touches: Array[Combattant] = []
 			if forme == "aura":
-				# Un seul chant à la fois : pas si un ennemi est déjà sous un charme.
-				if ennemis_de(c).any(func(e: Combattant) -> bool:
-						return e.etats.values().any(func(et: Dictionary) -> bool: return et.has("attire_vers"))):
+				# Un seul chant par combat pour le groupe (Provisoire, comme sim_combat.py de [02]).
+				if pouvoirs_de_groupe_utilises.has("%s|%s" % [c.camp, cle]):
 					continue
 				for e in ennemis_de(c):
 					if e.est_debout() and distance_entre(c, e) <= taille:
@@ -2145,6 +2166,8 @@ func _ia_pouvoir_de_zone(c: Combattant, cibles: Array) -> bool:
 			c.actions -= 1
 			if c.ressources.has(cle):
 				c.ressources[cle] = int(c.ressources[cle]) - 1
+			if forme == "aura":
+				pouvoirs_de_groupe_utilises["%s|%s" % [c.camp, cle]] = true
 			_noter("%s utilise %s." % [c.nom, fiche.nom])
 			for e in touches:
 				for effet: Dictionary in brique.get("a_l_apparition", []):
@@ -2167,6 +2190,9 @@ func _ia_personnage(c: Combattant) -> void:
 	if _ia_sort(c, cibles):
 		return
 	var distances := c.attaques_a_distance()
+	var au_contact_seul := c.attaques_au_contact()
+	_ia_marquer(c, cibles, not distances.is_empty() and (au_contact_seul.is_empty() \
+		or _degats_moyens(distances[0]) > _degats_moyens(au_contact_seul[0])))
 	var contact := c.attaques_au_contact()
 	if not distances.is_empty() and (contact.is_empty() or _degats_moyens(distances[0]) > _degats_moyens(contact[0])):
 		var tir := _meilleure_attaque(c, distances)
@@ -2253,6 +2279,8 @@ func _ia_sort(c: Combattant, cibles: Array) -> bool:
 	var meilleur_score := 0
 	for fiche in c.sorts:
 		var id := fiche.identifiant
+		if not Combat.marque_du_sort(fiche).is_empty():
+			continue # Marque du chasseur, Maléfice : posés par _ia_marquer
 		var zone := not str(fiche.valeur("forme_zone", "")).is_empty() and int(fiche.valeur("zone", 0)) > 0
 		var des: Dictionary = fiche.valeur("des", {})
 		var moyenne := int(des.get("nombre", 0)) * (int(des.get("faces", 1)) + 1) / 2 + int(des.get("bonus", 0))
@@ -2281,6 +2309,62 @@ func _ia_sort(c: Combattant, cibles: Array) -> bool:
 	if meilleur.is_empty():
 		return false
 	return lancer_sort(c, meilleur["id"], meilleur["case"]).is_empty()
+
+
+## Les dés et le type de la marque d'un sort (Marque du chasseur : recette de [02], 1d6 de
+## force à chaque coup ; Maléfice : 1d6 nécrotique de la fiche), ou {} pour un autre sort.
+static func marque_du_sort(fiche: FicheData) -> Dictionary:
+	if fiche == null:
+		return {}
+	for brique: Dictionary in fiche.valeur("effets", []):
+		if brique.get("brique") == "declencheur" and (brique.get("condition", []) as Array).has("cible_marquee"):
+			for effet: Dictionary in brique.get("effets", []):
+				if effet.get("brique") == "degats":
+					var des: Dictionary = effet.get("des", {})
+					return {"des": Vector3i(int(des.get("nombre", 1)), int(des.get("faces", 6)), int(des.get("bonus", 0))),
+						"type": str(effet.get("type", "force"))}
+	if str(fiche.valeur("etat_inflige", "")).begins_with("marque_du_chasseur"):
+		var des_fiche: Dictionary = fiche.valeur("des", {})
+		return {"des": Vector3i(int(des_fiche.get("nombre", 1)), int(des_fiche.get("faces", 6)), int(des_fiche.get("bonus", 0))),
+			"type": str(fiche.valeur("degats_type", "necrotique"))}
+	return {}
+
+
+## Pose (ou déplace) la marque en action bonus sur l'ennemi que c va frapper : gratuite avec
+## Ennemi juré (sort_sans_mana) ou quand la cible marquée est tombée (D&D), sinon au prix
+## du sort de niveau 1. Concentration.
+func _ia_marquer(c: Combattant, cibles: Array, au_tir: bool) -> void:
+	if c.actions_bonus <= 0 or cibles.is_empty():
+		return
+	var actuelle := _par_id(str(c.marque.get("cible", "")))
+	if actuelle != null and actuelle.est_present() and actuelle.pv > 0:
+		return
+	var visee: Combattant = _plus_faible(c, cibles) if au_tir else _plus_proche(c, cibles)
+	for fiche in c.sorts:
+		var marque := Combat.marque_du_sort(fiche)
+		if marque.is_empty() or grille.distance(c.case, visee.case) > int(fiche.valeur("portee", 18)):
+			continue
+		var deplacee := not c.marque.is_empty() and str(c.marque.get("origine", "")) == String(fiche.identifiant)
+		var gratuite := false
+		for m: Dictionary in c.modificateurs:
+			if m.get("chiffre") == "sort_sans_mana" and str(m.get("valeur", "")) == String(fiche.identifiant) \
+					and int(c.ressources.get(str(m.get("origine", "")), 0)) > 0:
+				gratuite = true
+				if not deplacee:
+					c.ressources[str(m["origine"])] = int(c.ressources[str(m["origine"])]) - 1
+				break
+		var cout := Mana.cout(int(fiche.valeur("niveau", 1)), reglages)
+		if not deplacee and not gratuite:
+			if c.mana < cout:
+				continue
+			c.mana -= cout
+		if not deplacee:
+			finir_concentration(c)
+			c.concentration = fiche.identifiant
+		c.actions_bonus -= 1
+		c.marque = {"cible": visee.id, "des": marque["des"], "type": marque["type"], "origine": String(fiche.identifiant)}
+		_noter("%s marque %s (%s)." % [c.nom, visee.nom, fiche.nom])
+		return
 
 
 ## Fuite agile : après un tir, se cacher en action bonus si l'endroit s'y prête.

@@ -86,9 +86,19 @@ func _marche(partie: Partie) -> Dictionary:
 			break
 		faits.append(c)
 		depense += cout
-		if depense >= budget or not partie.population().groupes_sur(c).is_empty():
+		if depense >= budget or not OrdreMarcher.groupes_visibles_sur(partie, c).is_empty():
 			break
 	return {"faits": faits, "reste": maxi(0, budget - depense)}
+
+
+## Les groupes de cette case qu'on rencontre : pas ceux d'un site caché pas encore trouvé
+## (Vision : le groupe passe à côté sans le voir).
+static func groupes_visibles_sur(partie: Partie, c: Vector2i) -> Array[Dictionary]:
+	var liste: Array[Dictionary] = []
+	for g in partie.population().groupes_sur(c):
+		if not Vision.groupe_cache(partie, g):
+			liste.append(g)
+	return liste
 
 
 func appliquer(partie: Partie) -> void:
@@ -98,7 +108,8 @@ func appliquer(partie: Partie) -> void:
 	partie.points_de_marche = int(marche["reste"])
 	for c: Vector2i in marche["faits"]:
 		partie.position = c
-		var groupes := partie.population().groupes_sur(c)
+		partie.voir()
+		var groupes := OrdreMarcher.groupes_visibles_sur(partie, c)
 		if not groupes.is_empty():
 			partie.rencontre_en_attente = int(groupes[0]["id"])
 	partie.bus.annoncer(&"marche", {"depuis": [depart.x, depart.y], "vers": [partie.position.x, partie.position.y],

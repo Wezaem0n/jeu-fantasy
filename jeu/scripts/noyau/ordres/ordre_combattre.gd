@@ -101,6 +101,8 @@ func verifier(partie: Partie) -> String:
 			return "Ce groupe n'est pas sur votre case."
 		if Population.effectif(cible) == 0:
 			return "Il ne reste personne dans ce groupe."
+		if Vision.groupe_cache(partie, cible):
+			return "Vous n'avez pas encore trouvé ce lieu."
 		var quete := partie.quete_du_groupe(cible)
 		if not quete.is_empty():
 			var raison_site := QueteJ1.raison_combat(quete, cible)

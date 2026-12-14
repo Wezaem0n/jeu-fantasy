@@ -306,6 +306,24 @@
     "dd_froid": 10,
     "repos_long_retire": 1
   },
+  "vision": {
+    "_regle": "Vision et brouillard (écart E6 de [01], Proposé) : portée 2 + modif_vision de la case du groupe, entre 1 et 5 ; case sous couvert (modif_vision négatif) vue à 1 case ; ville et 2 cases autour connues au départ. Lieu caché : dd_cache contre la meilleure Perception passive (10 + Sagesse, +2 Œil exercé) à sa case ou à côté, sinon l'ordre Explorer ; site de la quête J1 = 12 (Provisoire). Un site caché pas encore trouvé ne déclenche pas de rencontre. Lieu trouvé : 5 % de l'XP du niveau du héros principal à chaque héros (lecture Provisoire). Pas encore : allure rapide (−5), maîtrise de Perception, affichage du brouillard sur la carte.",
+    "base": 2,
+    "min": 1,
+    "max": 5,
+    "couvert_vu_a": 1,
+    "connu_autour_de_la_ville": 2,
+    "lieux_caches_actifs": true,
+    "dd_cache_quete_j1": 12,
+    "malus_perception_rapide": 5,
+    "part_xp_lieu": 0.05
+  },
+  "fourrage": {
+    "_regle": "Fourrager et Explorer (écart E9 de [01]) : 1 action chacun. Fourrager : Sagesse (Survie) DD 20 − 5 × nourriture de la case (+ saison, à venir), avantage si un autre héros aide, 1d6 + Sagesse rations (1 au moins), une fois par case et par jour. Explorer : max(Perception, Investigation) contre le DD de chaque lieu caché de la case, une fois par case et par mois (Provisoire).",
+    "dd_base": 20,
+    "dd_par_nourriture": 5,
+    "min_rations": 1
+  },
   "progression": {
     "_regle": "Multiplicateur de l'XP de combat (Provisoire, [01] journee_solo_trio.md : l'XP de combat du code est environ deux fois trop faible face à la table Validée ; question posée à Alexandre, option recommandée = 2). L'XP reste partagée entre les héros survivants.",
     "xp_combat_mult": 2

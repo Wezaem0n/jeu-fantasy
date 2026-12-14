@@ -96,4 +96,4 @@ static func xp_d_un_lieu(partie: Partie) -> int:
 	var h := partie.heros_principal()
 	var niveau := h.niveau if h else 1
 	var ecart := Progression.xp_pour_niveau(niveau + 1) - Progression.xp_pour_niveau(niveau)
-	return roundi(maxi(0, ecart) * float(_r(partie, "part_xp_lieu", 0.05)))
+	return roundi(maxi(0, ecart) * float(_r(partie, "part_xp_lieu", 0.05)) * OptionsV1.mult_xp_source(partie.reglages, "exploration"))

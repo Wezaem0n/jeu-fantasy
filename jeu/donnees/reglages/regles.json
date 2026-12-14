@@ -382,5 +382,29 @@
     "cout_par_niveau": [0, 2, 3, 5, 6, 7, 9, 10, 11, 13],
     "complete": {"mana": [4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 7, 9, 10, 12, 14, 14, 15, 15, 16, 17, 19, 21, 23, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 44, 46, 49, 51, 54, 57, 58, 59, 61, 62, 64, 65, 67, 69, 71, 73, 73, 73, 73, 73, 73, 75, 77, 79, 81, 83, 83, 83, 83, 83, 83, 85, 87, 89, 91, 94, 94, 94, 94, 94, 94, 96, 99, 101, 104, 107, 108, 109, 111, 112, 114, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133], "sort_max": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]},
     "demi": {"mana": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 9, 10, 12, 14, 14, 14, 14, 14, 14, 14, 15, 15, 16, 17, 17, 17, 17, 17, 17, 19, 21, 23, 25, 27, 27, 27, 27, 27, 27, 28, 29, 30, 31, 32, 32, 32, 32, 32, 32, 33, 34, 35, 36, 38, 38, 38, 38, 38, 38, 39, 40, 41, 42, 44, 44, 44, 44, 44, 44, 46, 49, 51, 54, 57, 57, 57, 57, 57, 57, 58, 59, 61, 62, 64, 64, 64, 64, 64, 64], "sort_max": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]}
+  },
+  "options": {
+    "_regle": "Drapeaux des 11 points ouverts de la Progression ([03], reglages_defaut.json du 10 décembre, Provisoire). Valeur 'A', 'B' ou 'C' ; les paramètres de chaque option sont dans options_v1.json. 'A' est l'option recommandée par [03]. Quand Alexandre tranche, on change seulement la lettre.",
+    "prog": {
+      "niveaux": "A",
+      "niveaux_etires": true,
+      "courbe": "A",
+      "sources_xp": "A",
+      "xp_selon": "A",
+      "jauge": "A",
+      "gains_etapes": "A"
+    },
+    "monde": {
+      "histoires": "A"
+    },
+    "groupe": {
+      "arrivee": "A",
+      "resurrection": "A",
+      "prime": "A"
+    },
+    "ville": {
+      "murs": "A"
+    },
+    "_en_attente": "Avec effet en jeu : courbe, sources d'XP, XP selon la difficulté, arrivée des compagnons, résurrection, prime, gains entre rangs (C retire les dons de palier, B attend les dons D&D), murs (multiplicateur prêt pour les raids). Lus seulement, sans effet pour l'instant : niveaux B et C (refonte de l'échelle), jauge (écran à venir), histoires ([04])."
   }
 }

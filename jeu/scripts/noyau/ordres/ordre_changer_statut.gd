@@ -30,8 +30,8 @@ func charger_parametres(donnees: Dictionary) -> void:
 
 
 ## La différence de prime à payer pour passer de la part à la solde (pc).
-static func difference_de_prime_pc(p: Personnage) -> int:
-	return (Auberge.prime_po(p.niveau) - Auberge.prime_part_po(p.niveau)) * 100
+static func difference_de_prime_pc(p: Personnage, reglages: Reglages = null) -> int:
+	return (Auberge.prime_po(p.niveau, reglages) - Auberge.prime_part_po(p.niveau, reglages)) * 100
 
 
 ## Vrai si p accepte de passer à la part : c'est sa préférence, ou affinité +5, ou 90 jours
@@ -55,8 +55,8 @@ func verifier(partie: Partie) -> String:
 		return "Plus d'action aujourd'hui."
 	if p.mois_changement_statut == partie.horloge.mois():
 		return "%s a déjà changé de statut ce mois-ci." % p.nom
-	if statut == &"solde" and partie.tresor_pc < difference_de_prime_pc(p):
-		return "Il faut %s pour la différence de prime." % Marchand.en_pieces(difference_de_prime_pc(p))
+	if statut == &"solde" and partie.tresor_pc < difference_de_prime_pc(p, partie.reglages):
+		return "Il faut %s pour la différence de prime." % Marchand.en_pieces(difference_de_prime_pc(p, partie.reglages))
 	if statut == &"part" and not accepte_la_part(partie, p):
 		return "%s préfère la solde : il faudrait une affinité de +%d ou %d jours de service." % [p.nom,
 			int(partie.reglages.valeur("auberge.affinite_pour_la_part", 5)), int(partie.reglages.valeur("auberge.jours_de_service_pour_la_part", 90))]
@@ -66,7 +66,7 @@ func verifier(partie: Partie) -> String:
 func appliquer(partie: Partie) -> void:
 	var p := partie.membre(personnage)
 	if statut == &"solde":
-		partie.tresor_pc -= difference_de_prime_pc(p)
+		partie.tresor_pc -= difference_de_prime_pc(p, partie.reglages)
 	p.statut = statut
 	p.mois_changement_statut = partie.horloge.mois()
 	partie.bus.annoncer(&"statut_change", {"personnage": personnage, "statut": String(statut)})

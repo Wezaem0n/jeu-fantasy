@@ -43,7 +43,10 @@ static func don(id: String) -> Dictionary:
 
 
 ## Les niveaux de palier atteints dont le don n'est pas encore choisi, du plus bas au plus haut.
-static func paliers_a_choisir(p: Personnage) -> Array[int]:
+## Drapeau options.prog.gains_etapes ([03] point 10) : l'option C retire les dons de palier.
+static func paliers_a_choisir(p: Personnage, reglages: Reglages = null) -> Array[int]:
+	if reglages and not OptionsV1.dons_de_palier(reglages):
+		return []
 	var faits := {}
 	for pris: Dictionary in p.dons:
 		faits[int(pris.get("palier", 0))] = true

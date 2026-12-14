@@ -162,10 +162,11 @@ static func chance_du_test(quete: Dictionary, sujet: String, heros: Personnage, 
 	return RegleReussite.chance(bonus, int(test.get("dd", 10)), avantage)
 
 
-## L'XP d'une quête réussie, pour chaque héros : part × XP du niveau du héros principal.
-static func xp_de_recompense(quete: Dictionary, niveau_principal: int) -> int:
+## L'XP d'une quête réussie, pour chaque héros : part × XP du niveau du héros principal,
+## × la part des quêtes de l'option choisie face à l'option A ([03] 3b et 2, drapeaux).
+static func xp_de_recompense(quete: Dictionary, niveau_principal: int, reglages: Reglages = null) -> int:
 	var xp_du_niveau := Progression.xp_pour_niveau(niveau_principal + 1) - Progression.xp_pour_niveau(niveau_principal)
-	return roundi(float(quete["xp_part"]) * xp_du_niveau)
+	return roundi(float(quete["xp_part"]) * xp_du_niveau * OptionsV1.mult_xp_source(reglages, "quetes"))
 
 
 ## Remet les nombres d'une quête relue du JSON dans leur type.

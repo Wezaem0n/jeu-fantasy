@@ -33,6 +33,8 @@ var groupe: int = -1
 
 ## Le bilan du dernier combat joué par cet ordre (pour l'écran), pas sauvegardé.
 var bilan: Dictionary = {}
+## L'XP gagnée selon les drapeaux de [03] (bilan["xp"] reste l'XP brute des fiches).
+var xp_du_combat: int = 0
 var journal_du_combat: Array[String] = []
 
 
@@ -177,6 +179,7 @@ func appliquer(partie: Partie) -> void:
 	var heros := combat.heros()
 	OrdreCombattre.derouler(combat, decisions if joue else [])
 	bilan = combat.bilan()
+	xp_du_combat = OrdreCombattre.xp_selon_options(combat, partie.catalogue, partie.reglages)
 	journal_du_combat = combat.journal
 	_rendre_a_la_partie(partie, heros)
 	var amas := false
@@ -193,7 +196,7 @@ func appliquer(partie: Partie) -> void:
 		partie.noter_combat(groupe, str(bilan["issue"]))
 		var g: Dictionary = partie.population().groupes[groupe]
 		amas = bool(g.get("repaire", false)) and Population.effectif(g) == 0
-	partie.bus.annoncer(&"combat_fini", {"rencontre": numero, "issue": bilan["issue"], "xp": bilan["xp"],
+	partie.bus.annoncer(&"combat_fini", {"rencontre": numero, "issue": bilan["issue"], "xp": xp_du_combat,
 		"morts": bilan["morts"], "jour": partie.horloge.jour, "groupe": groupe})
 	if cout > 0:
 		partie.horloge.terminer_actions(cout)
@@ -247,6 +250,37 @@ func _ramasser_le_butin(partie: Partie, combat: Combat, numero: int, amas: bool)
 
 ## Ce qui reste pour la bourse après la part (10 % chacun, arrondi en dessous au pc) des
 ## compagnons à la part présents ([03], Provisoire).
+## L'XP du combat selon les drapeaux de [03] (Provisoire) : XP des fiches tombées (moitié
+## pour les fuyards), × l'écart de niveau (point 4, options B et C), × la difficulté de la
+## rencontre face au groupe au début du combat (point 4, option A = R5 : triviale ×0,1,
+## facile ×0,5, moyenne et difficile ×1, mortelle ×1,25), × la part des monstres et la
+## courbe (points 3b et 2). Le multiplicateur de [01] (xp_combat_mult) vient après.
+static func xp_selon_options(combat: Combat, catalogue: Catalogue, reglages: Reglages) -> int:
+	var heros := combat.heros()
+	var niveau_moyen := 0.0
+	for h in heros:
+		niveau_moyen += h.personnage.niveau if h.personnage else 1
+	niveau_moyen /= maxi(1, heros.size())
+	var xp := 0.0
+	var xp_rencontre := 0.0
+	var nombre := 0
+	for c in combat.combattants:
+		if c.camp != Combattant.MONSTRES:
+			continue
+		var fiche := catalogue.fiche(c.fiche_id)
+		var xp_fiche := float(fiche.valeur("xp_donnee", 0)) if fiche else 0.0
+		xp_rencontre += xp_fiche
+		nombre += 1
+		var fp := DifficulteRencontre.fp_en_nombre(str(fiche.valeur("fp", "0"))) if fiche else 0.0
+		var part := 1.0 if (c.mort or c.rendu) else (0.5 if c.sorti else 0.0)
+		xp += xp_fiche * part * OptionsV1.mult_xp_ecart(reglages, fp, niveau_moyen)
+	if OptionsV1.xp_selon_difficulte(reglages) and nombre > 0:
+		var seuils := DifficulteRencontre.seuils_du_groupe(niveau_moyen, maxi(1, heros.size()))
+		var ajustes := xp_rencontre * DifficulteRencontre.multiplicateur(nombre, heros.size())
+		xp *= OptionsV1.mult_xp_difficulte(reglages, DifficulteRencontre.difficulte(ajustes, seuils))
+	return roundi(xp * OptionsV1.mult_xp_source(reglages, "monstres"))
+
+
 static func partager_l_or(or_pc: int, presents: Array[Personnage], reglages: Reglages) -> int:
 	var reste := or_pc
 	for p in presents:
@@ -312,7 +346,7 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 	if not survivants.is_empty():
 		# Multiplicateur d'XP de combat (Provisoire, [01] : l'XP du code est environ deux
 		# fois trop faible face à la table Validée ; question posée à Alexandre).
-		var xp_total := roundi(int(bilan["xp"]) * float(partie.reglages.valeur("progression.xp_combat_mult", 1.0)))
+		var xp_total := roundi(xp_du_combat * float(partie.reglages.valeur("progression.xp_combat_mult", 1.0)))
 		var part := xp_total / survivants.size()
 		# Rattrapage ×3 sous le niveau moyen du groupe ([03] R2 ; drapeau).
 		var niveau_moyen := 0.0

@@ -86,6 +86,8 @@ var attaques_restantes: int = 0
 ## Dons de palier joués en combat (DonsPalier) : Vif, Tacticien (alliés à 9 m), Œil exercé,
 ## Concentration de maître, Insaisissable.
 var bonus_initiative: int = 0
+## Malus d'épuisement aux jets d20 (sauvegardes ; déjà retiré des attaques et de l'initiative).
+var malus_d20: int = 0
 var initiative_aux_allies: int = 0
 var bonus_perception_passive: int = 0
 var avantage_concentration: bool = false
@@ -126,7 +128,7 @@ func modificateur_de(carac: String) -> int:
 
 ## Bonus à une sauvegarde : modificateur, plus la maîtrise si la classe la maîtrise.
 func bonus_sauvegarde(carac: String) -> int:
-	return modificateur_de(carac) + (maitrise if sauvegardes_maitrisees.has(carac) else 0) + total_modificateurs("sauvegarde")
+	return modificateur_de(carac) + (maitrise if sauvegardes_maitrisees.has(carac) else 0) + total_modificateurs("sauvegarde") - malus_d20
 
 
 ## Somme des modificateurs actifs d'un chiffre (ca, attaque, degats, vitesse…).
@@ -328,7 +330,21 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 				var deja := int(p.charges_utilisees.get(String(capacite_fiche.identifiant), 0)) if Repos.charges_gardees(capacite_fiche) else 0
 				c.ressources[String(capacite_fiche.identifiant)] = maxi(0, utilisations - deja)
 	_appliquer_les_dons(c, p)
+	_appliquer_l_epuisement(c, p, reglages)
 	return c
+
+
+## L'épuisement (Vivres, D&D 2024) : −2 par niveau aux attaques, sauvegardes et à
+## l'initiative ; −1 case de vitesse par niveau.
+static func _appliquer_l_epuisement(c: Combattant, p: Personnage, reglages: Reglages) -> void:
+	if p.epuisement <= 0:
+		return
+	var malus := Vivres.malus_d20(p, reglages)
+	c.malus_d20 = malus
+	for attaque: Dictionary in c.attaques:
+		attaque["bonus"] = int(attaque["bonus"]) - malus
+	c.bonus_initiative -= malus
+	c.vitesse_base = maxi(0, c.vitesse_base - Vivres.malus_vitesse(p, reglages))
 
 
 ## Les utilisations d'une capacité : un nombre, ou une table par niveau D&D (recettes de

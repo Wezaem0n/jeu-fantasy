@@ -14,8 +14,11 @@ func _partie(classe: String = "classes-guerrier") -> Partie:
 		"classe": classe, "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), catalogue)
 
 
+## Le héros, sans ses rations de départ (Vivres) : ces essais regardent les objets uniques.
 func _heros(partie: Partie) -> Personnage:
-	return partie.groupe[0]
+	var p := partie.groupe[0]
+	Inventaire.changer(p.sac, Vivres.RATION, "neuf", -Inventaire.combien(p.sac, Vivres.RATION, "neuf"))
+	return p
 
 
 func test_equipement_de_depart_et_combat() -> void:
@@ -167,9 +170,9 @@ func test_sauvegarde_et_rejeu() -> void:
 	assert_eq(relue.nouvel_uid(), partie.nouvel_uid())
 	# Rejeu : les mêmes ordres redonnent la même partie (uids compris).
 	var jouee := _partie()
-	var h := _heros(jouee)
+	var h := jouee.groupe[0]  # avec ses rations : le rejeu part du même lancement
 	assert_eq(jouee.executer(OrdreEquiper.new(h.identifiant, "bouclier")), "")
-	assert_eq(jouee.executer(OrdreEquiper.new(h.identifiant, "bouclier", h.sac[0]["uid"])), "")
+	assert_eq(jouee.executer(OrdreEquiper.new(h.identifiant, "bouclier", h.sac[h.sac.size() - 1]["uid"])), "")
 	assert_eq(jouee.executer(OrdreDeplacerObjet.new(h.identifiant, "sol", "", "", "neuf", 1)), "Il n'y en a pas assez.")
 	var rejouee := Partie.rejouer(jouee.lancement, jouee.journal_ordres, catalogue)
 	assert_eq(rejouee.empreinte(), jouee.empreinte())

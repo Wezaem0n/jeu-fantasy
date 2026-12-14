@@ -36,6 +36,10 @@ var des_de_vie_depenses: int = 0
 ## Charges de capacités utilisées depuis leur dernière recharge (id de capacité -> nombre),
 ## gardées d'un combat à l'autre (écart E2 de [01]).
 var charges_utilisees: Dictionary = {}
+## Épuisement, de 0 à 6 (Vivres, D&D 2024) ; jours de suite sans manger (0 = a mangé au
+## dernier crépuscule).
+var epuisement: int = 0
+var jours_sans_manger: int = 0
 ## Sorts préparés au dernier repos long (ids ; vide = préparation par défaut), Grimoire.
 var sorts_prepares: Array[String] = []
 ## Armure de mage active jusqu'au crépuscule (fiche : durée « crépuscule », fil [01]).
@@ -110,6 +114,8 @@ func vers_dict() -> Dictionary:
 	}.merged({"sorts_prepares": sorts_prepares.duplicate()} if not sorts_prepares.is_empty() else {}) \
 		.merged({"armure_de_mage": true} if armure_de_mage else {}) \
 		.merged({"des_de_vie_depenses": des_de_vie_depenses} if des_de_vie_depenses > 0 else {}) \
+		.merged({"epuisement": epuisement} if epuisement > 0 else {}) \
+		.merged({"jours_sans_manger": jours_sans_manger} if jours_sans_manger > 0 else {}) \
 		.merged({"charges_utilisees": charges_utilisees.duplicate()} if not charges_utilisees.is_empty() else {}) \
 		.merged({"dons": dons.duplicate(true)} if not dons.is_empty() else {}) \
 		.merged({"equipe": equipe.duplicate(true)} if not equipe.is_empty() else {}) \
@@ -143,6 +149,8 @@ static func depuis_dict(donnees: Dictionary) -> Personnage:
 	personnage.mana_depense = int(donnees.get("mana_depense", 0))
 	personnage.armure_de_mage = bool(donnees.get("armure_de_mage", false))
 	personnage.des_de_vie_depenses = int(donnees.get("des_de_vie_depenses", 0))
+	personnage.epuisement = int(donnees.get("epuisement", 0))
+	personnage.jours_sans_manger = int(donnees.get("jours_sans_manger", 0))
 	var charges: Dictionary = donnees.get("charges_utilisees", {})
 	for id: Variant in charges:
 		personnage.charges_utilisees[str(id)] = int(charges[id])

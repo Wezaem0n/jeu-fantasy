@@ -38,8 +38,9 @@ func test_inventaire() -> void:
 	assert_has(textes, "Coffre de la ville")
 	assert_has(textes, "Chemise de mailles (bon)")
 	assert_has(textes, "Butin au sol (à partager)")
+	assert_has(textes, "Sac : 10 × Ration (1 jour)", "rations de départ (Vivres)")
 	assert_has(textes, "2 × Cimeterre (usé)")
-	assert_true(textes.any(func(t: String) -> bool: return t.begins_with("Aldric : Charge 32 / ")))
+	assert_true(textes.any(func(t: String) -> bool: return t.begins_with("Aldric : Charge 42 / ")))
 	var p := partie.groupe[0]
 	assert_eq(ecran.donner(OrdreDeplacerObjet.new("sol", p.identifiant, "", "armes-cimeterre", "use", 2)), "")
 	assert_eq(ecran.donner(OrdreEquiper.new(p.identifiant, "seconde_main", "", "armes-cimeterre", "use")),

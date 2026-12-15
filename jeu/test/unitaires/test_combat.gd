@@ -310,6 +310,26 @@ func test_moral_au_premier_mort_puis_fuite() -> void:
 	assert_gt(fuites, 0, "Sagesse DD 10 : le moral flanche parfois")
 
 
+func test_moral_premier_puis_moitie_meme_avec_un_endormi() -> void:
+	for n in 20:
+		var g := Combattant.depuis_personnage(_heros(), catalogue, reglages)
+		var loups := _monstres("monstres-loup", 4)
+		g.case = Vector2i(15, 15)
+		for i in 4:
+			loups[i].case = Vector2i(2 + i, 2)
+		var liste: Array[Combattant] = [g]
+		liste.append_array(loups)
+		var combat := _combat_place(liste, 600 + n)
+		loups[3].etats[&"etats-inconscient"] = {"endormi": true}
+		combat.infliger_degats(loups[0], 100, "tranchant", false, g)
+		assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("(premier)")), "le premier mort teste « premier »")
+		if loups[1].en_fuite:
+			continue
+		combat.infliger_degats(loups[1], 100, "tranchant", false, g)
+		assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("(moitie)")), "le second mort teste « moitié »")
+		return
+
+
 func test_victoire_quand_tous_les_monstres_sont_tombes() -> void:
 	var g := Combattant.depuis_personnage(_heros(), catalogue, reglages)
 	var loup := _monstres("monstres-loup", 1)[0]

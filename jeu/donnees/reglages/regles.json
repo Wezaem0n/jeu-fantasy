@@ -157,6 +157,9 @@
   },
   "population": {
     "_regle": "Règles du jeu, Le monde et les populations de monstres (modèle de [05], Proposé) : stock de groupes par anneau réparti au prorata des cases des zones ; 3 à 8 espèces par zone ; rencontres moyennes ou difficiles pour 4 héros au niveau 10p − 5 ; 8 créatures au plus ; communs et élites jusqu'à 2 fois la taille dès l'anneau 4 ; 2 groupes sur 3 en repaire ; effectifs de départ à 80 % du plafond (Proposé (provisoire)). Un site de repaire pour 3 groupes : Proposé (provisoire) (fil [06]). Fin de mois : naissances = taux × N × (1 − N ÷ plafond) si N ≥ 2, taux 30/15/8/4/1 % selon le FP (Proposé (provisoire)) ; sources : fournée de 25 % du lot de départ (Proposé).",
+    "_regle_terrain": "Carte « au hasard mais crédible » (Alexandre, 15 déc.), Proposé (provisoire) (fil [06]) : chaque repaire va sur la case de sa zone qui convient le mieux à l'espèce la plus forte qui y vit (eau pour qui nage, hauteurs pour qui vole, galeries pour qui creuse, tombes pour les morts-vivants, sinon un abri ; loin des routes) ; les errants rôdent à 4 cases ou moins d'un repaire de leur zone ; aucun groupe à 3 cases ou moins d'une ville ou d'un village (zone tampon de [05]), sauf faute de place (alors 2 ou 3 cases, jamais 1).",
+    "tampon_lieux": 3,
+    "errance_max": 4,
     "stock_par_anneau": [22, 60, 100, 150, 195, 240, 280, 325, 365, 410],
     "especes_min": 3,
     "especes_max": 8,

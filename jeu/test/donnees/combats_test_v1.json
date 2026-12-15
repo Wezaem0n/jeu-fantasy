@@ -1,6 +1,6 @@
 {
  "fil": "[02] Combat",
- "statut": "Provisoire (fiches de l'app, règles Proposées et Mort rare Provisoire)",
+ "statut": "Provisoire (fiches D&D 2024 du SRD 5.2.1, Validé 14 déc. ; jauge 2024 Proposée ; Mort rare Provisoire)",
  "moteur_reference": "combat/sim_combat.py (graines fixes, reproductible)",
  "niveau_de_jeu": "Fin de rang (5 × niveau D&D ; 1 pour J1) : tous les PV du rang versés, comme les héros de la référence (réponse à [06], 14 déc.).",
  "note": "Héros : chiffres de sim_combat.py (guerrier, magicien, clerc, roublard, rodeur, occultiste, heros_haut). Le moteur de [06] compte les abris et le terrain ; ces tests se jouent sur un plan vide pour rester comparables. Un écart hors tolérance signale soit un bug, soit une règle codée autrement : me le signaler avec le test.",
@@ -8,7 +8,7 @@
   {
    "id": "T01",
    "titre": "J1 : guerrier seul contre un loup",
-   "verifie": "attaque de base, Second souffle, Morsure qui renverse",
+   "verifie": "attaque de base, Second souffle, Morsure qui renverse (2024 : à terre sans sauvegarde)",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -27,11 +27,11 @@
        8,
        2
       ],
-      "ca": 13,
+      "ca": 12,
       "att": 4,
       "dmg": [
-       2,
-       4,
+       1,
+       6,
        2
       ],
       "vit": 8,
@@ -52,12 +52,12 @@
    "jauge": 1.5,
    "bande_jauge": "favorable",
    "attendu": {
-    "victoire": 0.917,
-    "defaite": 0.083,
+    "victoire": 0.928,
+    "defaite": 0.072,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.917,
-    "rounds_moyens": 2.846
+    "pv_restants_si_victoire": 0.895,
+    "rounds_moyens": 3.335
    },
    "tolerance": {
     "victoire": 0.04,
@@ -84,7 +84,7 @@
      "nombre": 1,
      "stats_sim": {
       "dv": [
-       2,
+       3,
        6,
        0
       ],
@@ -113,12 +113,12 @@
    "jauge": 1.5,
    "bande_jauge": "favorable",
    "attendu": {
-    "victoire": 0.972,
-    "defaite": 0.028,
+    "victoire": 0.935,
+    "defaite": 0.065,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.869,
-    "rounds_moyens": 2.997
+    "pv_restants_si_victoire": 0.846,
+    "rounds_moyens": 4.057
    },
    "tolerance": {
     "victoire": 0.04,
@@ -145,15 +145,15 @@
      "nombre": 1,
      "stats_sim": {
       "dv": [
-       3,
+       2,
        8,
-       9
+       6
       ],
       "ca": 8,
       "att": 3,
       "dmg": [
        1,
-       6,
+       8,
        1
       ],
       "vit": 4,
@@ -174,15 +174,15 @@
    "jauge": 1.5,
    "bande_jauge": "favorable",
    "attendu": {
-    "victoire": 0.755,
-    "defaite": 0.245,
+    "victoire": 0.786,
+    "defaite": 0.214,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.68,
-    "rounds_moyens": 5.384
+    "pv_restants_si_victoire": 0.79,
+    "rounds_moyens": 4.003
    },
    "tolerance": {
-    "victoire": 0.041,
+    "victoire": 0.04,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -233,14 +233,14 @@
    "graine_sim": 1003,
    "tirages": 1000,
    "jauge": 0.75,
-   "bande_jauge": "incertain",
+   "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.885,
-    "defaite": 0.115,
+    "victoire": 0.832,
+    "defaite": 0.168,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.857,
-    "rounds_moyens": 3.906
+    "pv_restants_si_victoire": 0.826,
+    "rounds_moyens": 4.59
    },
    "tolerance": {
     "victoire": 0.04,
@@ -271,11 +271,11 @@
        8,
        2
       ],
-      "ca": 13,
+      "ca": 12,
       "att": 4,
       "dmg": [
-       2,
-       4,
+       1,
+       6,
        2
       ],
       "vit": 8,
@@ -293,18 +293,18 @@
    "en_attente_de": null,
    "graine_sim": 1004,
    "tirages": 1000,
-   "jauge": 0.5,
+   "jauge": 0.75,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.308,
-    "defaite": 0.692,
+    "victoire": 0.44,
+    "defaite": 0.56,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.717,
-    "rounds_moyens": 3.208
+    "pv_restants_si_victoire": 0.723,
+    "rounds_moyens": 3.489
    },
    "tolerance": {
-    "victoire": 0.044,
+    "victoire": 0.047,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -328,7 +328,7 @@
      "nombre": 2,
      "stats_sim": {
       "dv": [
-       2,
+       3,
        6,
        0
       ],
@@ -354,18 +354,18 @@
    "en_attente_de": null,
    "graine_sim": 1005,
    "tirages": 1000,
-   "jauge": 0.5,
+   "jauge": 0.75,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.653,
-    "defaite": 0.347,
+    "victoire": 0.506,
+    "defaite": 0.494,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.678,
-    "rounds_moyens": 2.748
+    "pv_restants_si_victoire": 0.661,
+    "rounds_moyens": 2.93
    },
    "tolerance": {
-    "victoire": 0.045,
+    "victoire": 0.047,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -393,15 +393,15 @@
        8,
        4
       ],
-      "ca": 13,
-      "att": 4,
+      "ca": 14,
+      "att": 5,
       "dmg": [
        1,
        6,
-       2
+       3
       ],
       "vit": 6,
-      "ini": 2,
+      "ini": 3,
       "xp": 50,
       "fp": 0.25
      }
@@ -415,18 +415,18 @@
    "en_attente_de": null,
    "graine_sim": 1006,
    "tirages": 1000,
-   "jauge": 1.0,
-   "bande_jauge": "incertain",
+   "jauge": 1.5,
+   "bande_jauge": "favorable",
    "attendu": {
-    "victoire": 0.458,
-    "defaite": 0.542,
+    "victoire": 0.271,
+    "defaite": 0.729,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.481,
-    "rounds_moyens": 3.316
+    "pv_restants_si_victoire": 0.462,
+    "rounds_moyens": 2.815
    },
    "tolerance": {
-    "victoire": 0.047,
+    "victoire": 0.042,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -435,7 +435,7 @@
   {
    "id": "T08",
    "titre": "Groupe de 4 contre six gobelins",
-   "verifie": "Sommeil, Mains brûlantes, Mot de guérison, moral à la moitié",
+   "verifie": "Sommeil, Mains brûlantes, Mot de guérison, moral à la moitié ; gobelin 2024 : +1d4 avec Avantage",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -468,7 +468,7 @@
      "nombre": 6,
      "stats_sim": {
       "dv": [
-       2,
+       3,
        6,
        0
       ],
@@ -494,18 +494,18 @@
    "en_attente_de": null,
    "graine_sim": 1007,
    "tirages": 1000,
-   "jauge": 0.5,
-   "bande_jauge": "défavorable",
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.809,
-    "defaite": 0.191,
+    "victoire": 0.651,
+    "defaite": 0.349,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.706,
-    "rounds_moyens": 4.666
+    "pv_restants_si_victoire": 0.705,
+    "rounds_moyens": 4.972
    },
    "tolerance": {
-    "victoire": 0.04,
+    "victoire": 0.045,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -514,7 +514,7 @@
   {
    "id": "T09",
    "titre": "Groupe mixte contre une araignée géante et deux loups",
-   "verifie": "Toile (recharge 5-6), poison, entravé",
+   "verifie": "Toile (recharge 5-6, 2024 : JS Dex DD 13), Morsure +2d6 poison, entravé",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -573,11 +573,11 @@
        8,
        2
       ],
-      "ca": 13,
+      "ca": 12,
       "att": 4,
       "dmg": [
-       2,
-       4,
+       1,
+       6,
        2
       ],
       "vit": 8,
@@ -595,15 +595,15 @@
    "en_attente_de": null,
    "graine_sim": 1008,
    "tirages": 1000,
-   "jauge": 0.5,
-   "bande_jauge": "défavorable",
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.991,
-    "defaite": 0.009,
+    "victoire": 0.995,
+    "defaite": 0.005,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.898,
-    "rounds_moyens": 3.44
+    "pv_restants_si_victoire": 0.901,
+    "rounds_moyens": 3.486
    },
    "tolerance": {
     "victoire": 0.04,
@@ -662,18 +662,18 @@
    "en_attente_de": null,
    "graine_sim": 1009,
    "tirages": 1000,
-   "jauge": 0.5,
-   "bande_jauge": "défavorable",
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.754,
-    "defaite": 0.246,
+    "victoire": 0.689,
+    "defaite": 0.311,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.641,
-    "rounds_moyens": 5.599
+    "pv_restants_si_victoire": 0.618,
+    "rounds_moyens": 5.8
    },
    "tolerance": {
-    "victoire": 0.041,
+    "victoire": 0.044,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -682,7 +682,7 @@
   {
    "id": "T11",
    "titre": "Duo contre trois goules",
-   "verifie": "paralysie (Con DD 10, coups critiques au contact) ; goule sans « achever » (voir note)",
+   "verifie": "2024 : Griffe paralysante (Con DD 10) puis deux Morsures +1d6 nécrotiques sur la cible paralysée ; goule sans « achever » (décision du 14 déc.)",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -710,8 +710,8 @@
       "ca": 12,
       "att": 4,
       "dmg": [
-       2,
-       4,
+       1,
+       6,
        2
       ],
       "vit": 6,
@@ -729,18 +729,18 @@
    "en_attente_de": null,
    "graine_sim": 1010,
    "tirages": 1000,
-   "jauge": 0.25,
+   "jauge": 0.5,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.772,
-    "defaite": 0.228,
+    "victoire": 0.745,
+    "defaite": 0.255,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.71,
-    "rounds_moyens": 6.831
+    "pv_restants_si_victoire": 0.7,
+    "rounds_moyens": 7.536
    },
    "tolerance": {
-    "victoire": 0.04,
+    "victoire": 0.041,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -749,7 +749,7 @@
   {
    "id": "T12",
    "titre": "Groupe de 4 contre deux ogres et deux hobgobelins",
-   "verifie": "Avantage martial, chef qui tombe, moral",
+   "verifie": "hobgobelin 2024 : Tactique de meute, arc long +3d4 poison ; chef qui tombe, moral",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -782,9 +782,9 @@
      "nombre": 2,
      "stats_sim": {
       "dv": [
-       7,
+       8,
        10,
-       21
+       24
       ],
       "ca": 11,
       "att": 6,
@@ -811,12 +811,12 @@
       "ca": 18,
       "att": 3,
       "dmg": [
-       1,
-       8,
+       2,
+       10,
        1
       ],
       "vit": 6,
-      "ini": 1,
+      "ini": 3,
       "xp": 100,
       "fp": 0.5
      }
@@ -830,18 +830,18 @@
    "en_attente_de": null,
    "graine_sim": 1011,
    "tirages": 1000,
-   "jauge": 0.27,
+   "jauge": 0.55,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.845,
-    "defaite": 0.155,
+    "victoire": 0.758,
+    "defaite": 0.242,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.758,
-    "rounds_moyens": 6.667
+    "pv_restants_si_victoire": 0.678,
+    "rounds_moyens": 6.818
    },
    "tolerance": {
-    "victoire": 0.04,
+    "victoire": 0.041,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -871,9 +871,9 @@
      "nombre": 1,
      "stats_sim": {
       "dv": [
-       8,
+       9,
        10,
-       40
+       45
       ],
       "ca": 15,
       "att": 7,
@@ -898,17 +898,17 @@
    "graine_sim": 1012,
    "tirages": 1000,
    "jauge": 0.83,
-   "bande_jauge": "incertain",
+   "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.723,
-    "defaite": 0.277,
+    "victoire": 0.466,
+    "defaite": 0.534,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.634,
-    "rounds_moyens": 4.558
+    "pv_restants_si_victoire": 0.603,
+    "rounds_moyens": 5.746
    },
    "tolerance": {
-    "victoire": 0.042,
+    "victoire": 0.047,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -946,11 +946,11 @@
       "att": 9,
       "dmg": [
        3,
-       8,
+       10,
        6
       ],
       "vit": 8,
-      "ini": 2,
+      "ini": 5,
       "xp": 2900,
       "fp": 7
      }
@@ -964,15 +964,15 @@
    "en_attente_de": "Cône de froid, Boule de feu (D&D 10)",
    "graine_sim": 1013,
    "tirages": 1000,
-   "jauge": 0.44,
+   "jauge": 0.79,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.569,
-    "defaite": 0.431,
+    "victoire": 0.444,
+    "defaite": 0.556,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.517,
-    "rounds_moyens": 4.958
+    "pv_restants_si_victoire": 0.483,
+    "rounds_moyens": 4.718
    },
    "tolerance": {
     "victoire": 0.047,
@@ -1017,7 +1017,7 @@
        4
       ],
       "vit": 8,
-      "ini": 1,
+      "ini": 4,
       "xp": 3900,
       "fp": 8
      }
@@ -1031,18 +1031,18 @@
    "en_attente_de": "Esprits gardiens (Clerc D&D 10)",
    "graine_sim": 1014,
    "tirages": 1000,
-   "jauge": 0.97,
+   "jauge": 1.18,
    "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.892,
-    "defaite": 0.108,
+    "victoire": 0.702,
+    "defaite": 0.298,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.433,
-    "rounds_moyens": 5.304
+    "pv_restants_si_victoire": 0.385,
+    "rounds_moyens": 5.391
    },
    "tolerance": {
-    "victoire": 0.04,
+    "victoire": 0.043,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -1079,8 +1079,8 @@
       "ca": 13,
       "att": 5,
       "dmg": [
-       2,
-       6,
+       1,
+       8,
        3
       ],
       "vit": 10,
@@ -1098,18 +1098,18 @@
    "en_attente_de": null,
    "graine_sim": 1015,
    "tirages": 1000,
-   "jauge": 0.5,
-   "bande_jauge": "défavorable",
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.74,
-    "defaite": 0.26,
+    "victoire": 0.862,
+    "defaite": 0.138,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.82,
-    "rounds_moyens": 6.375
+    "pv_restants_si_victoire": 0.805,
+    "rounds_moyens": 7.026
    },
    "tolerance": {
-    "victoire": 0.042,
+    "victoire": 0.04,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -1149,11 +1149,11 @@
        8,
        2
       ],
-      "ca": 13,
+      "ca": 12,
       "att": 4,
       "dmg": [
-       2,
-       4,
+       1,
+       6,
        2
       ],
       "vit": 8,
@@ -1171,18 +1171,18 @@
    "en_attente_de": null,
    "graine_sim": 1016,
    "tirages": 1000,
-   "jauge": 0.75,
-   "bande_jauge": "incertain",
+   "jauge": 1.5,
+   "bande_jauge": "favorable",
    "attendu": {
-    "victoire": 0.738,
-    "defaite": 0.262,
+    "victoire": 0.874,
+    "defaite": 0.126,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.778,
-    "rounds_moyens": 4.922
+    "pv_restants_si_victoire": 0.763,
+    "rounds_moyens": 5.346
    },
    "tolerance": {
-    "victoire": 0.042,
+    "victoire": 0.04,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -1212,9 +1212,9 @@
      "nombre": 3,
      "stats_sim": {
       "dv": [
-       7,
+       8,
        10,
-       21
+       24
       ],
       "ca": 11,
       "att": 6,
@@ -1238,15 +1238,15 @@
    "en_attente_de": "héros D&D 4 complets",
    "graine_sim": 1017,
    "tirages": 1000,
-   "jauge": 0.28,
+   "jauge": 0.56,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.549,
-    "defaite": 0.451,
+    "victoire": 0.447,
+    "defaite": 0.553,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.626,
-    "rounds_moyens": 9.408
+    "pv_restants_si_victoire": 0.584,
+    "rounds_moyens": 9.935
    },
    "tolerance": {
     "victoire": 0.047,
@@ -1292,8 +1292,8 @@
       "ca": 13,
       "att": 7,
       "dmg": [
-       1,
-       10,
+       2,
+       8,
        5
       ],
       "vit": 8,
@@ -1311,18 +1311,18 @@
    "en_attente_de": "héros D&D 4 complets",
    "graine_sim": 1018,
    "tirages": 1000,
-   "jauge": 0.54,
+   "jauge": 0.8,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.693,
-    "defaite": 0.307,
+    "victoire": 0.417,
+    "defaite": 0.583,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.556,
-    "rounds_moyens": 7.824
+    "pv_restants_si_victoire": 0.501,
+    "rounds_moyens": 7.388
    },
    "tolerance": {
-    "victoire": 0.044,
+    "victoire": 0.047,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -1378,18 +1378,18 @@
    "en_attente_de": "Esprits gardiens, Attaque supplémentaire (D&D 6)",
    "graine_sim": 1019,
    "tirages": 1000,
-   "jauge": 0.55,
+   "jauge": 0.91,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.558,
-    "defaite": 0.442,
+    "victoire": 0.052,
+    "defaite": 0.948,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.485,
-    "rounds_moyens": 5.595
+    "pv_restants_si_victoire": 0.36,
+    "rounds_moyens": 4.34
    },
    "tolerance": {
-    "victoire": 0.047,
+    "victoire": 0.04,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -1433,11 +1433,11 @@
       "att": 9,
       "dmg": [
        3,
-       8,
+       10,
        6
       ],
       "vit": 8,
-      "ini": 2,
+      "ini": 5,
       "xp": 2900,
       "fp": 7
      }
@@ -1451,18 +1451,18 @@
    "en_attente_de": "Boule de feu, Esprits gardiens (D&D 6)",
    "graine_sim": 1020,
    "tirages": 1000,
-   "jauge": 0.93,
+   "jauge": 1.03,
    "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.698,
-    "defaite": 0.302,
+    "victoire": 0.469,
+    "defaite": 0.531,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.501,
-    "rounds_moyens": 5.354
+    "pv_restants_si_victoire": 0.453,
+    "rounds_moyens": 5.741
    },
    "tolerance": {
-    "victoire": 0.044,
+    "victoire": 0.047,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -1504,7 +1504,7 @@
        5
       ],
       "vit": 8,
-      "ini": -1,
+      "ini": 2,
       "xp": 1800,
       "fp": 5
      }
@@ -1518,18 +1518,18 @@
    "en_attente_de": "Boule de feu (D&D 8)",
    "graine_sim": 1021,
    "tirages": 1000,
-   "jauge": 0.52,
+   "jauge": 0.94,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.721,
-    "defaite": 0.279,
+    "victoire": 0.473,
+    "defaite": 0.527,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.6,
-    "rounds_moyens": 4.44
+    "pv_restants_si_victoire": 0.517,
+    "rounds_moyens": 4.135
    },
    "tolerance": {
-    "victoire": 0.043,
+    "victoire": 0.047,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -1577,7 +1577,7 @@
        4
       ],
       "vit": 8,
-      "ini": 1,
+      "ini": 4,
       "xp": 3900,
       "fp": 8
      }
@@ -1587,9 +1587,9 @@
      "nombre": 1,
      "stats_sim": {
       "dv": [
-       7,
+       8,
        10,
-       21
+       24
       ],
       "ca": 11,
       "att": 6,
@@ -1613,18 +1613,18 @@
    "en_attente_de": "Esprits gardiens, sournoise 4d6 (D&D 8)",
    "graine_sim": 1022,
    "tirages": 1000,
-   "jauge": 0.64,
-   "bande_jauge": "défavorable",
+   "jauge": 1.17,
+   "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.915,
-    "defaite": 0.085,
+    "victoire": 0.725,
+    "defaite": 0.275,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.587,
-    "rounds_moyens": 5.123
+    "pv_restants_si_victoire": 0.496,
+    "rounds_moyens": 5.723
    },
    "tolerance": {
-    "victoire": 0.04,
+    "victoire": 0.042,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -1633,7 +1633,7 @@
   {
    "id": "T24",
    "titre": "Guerrier D&D 1 contre deux sangliers",
-   "verifie": "Charge : +1d6 et à terre (For DD 11) après 4 cases",
+   "verifie": "2024 : après 4 cases, +1d6 et à terre sans sauvegarde ; Fureur du péril (Avantage En péril)",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -1650,7 +1650,7 @@
       "dv": [
        2,
        8,
-       2
+       4
       ],
       "ca": 11,
       "att": 3,
@@ -1674,15 +1674,15 @@
    "en_attente_de": null,
    "graine_sim": 1023,
    "tirages": 1000,
-   "jauge": 0.5,
+   "jauge": 0.75,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.934,
-    "defaite": 0.066,
+    "victoire": 0.843,
+    "defaite": 0.157,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.882,
-    "rounds_moyens": 4.523
+    "pv_restants_si_victoire": 0.808,
+    "rounds_moyens": 5.391
    },
    "tolerance": {
     "victoire": 0.04,
@@ -1694,7 +1694,7 @@
   {
    "id": "T25",
    "titre": "Duo D&D 2 contre deux lions",
-   "verifie": "Bond : à terre (For DD 13) puis morsure bonus ; Tactique de meute",
+   "verifie": "2024 : deux Saignées, Tactique de meute (Rugissement non simulé)",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -1717,13 +1717,13 @@
       "dv": [
        4,
        10,
-       4
+       0
       ],
       "ca": 12,
       "att": 5,
       "dmg": [
        1,
-       6,
+       8,
        3
       ],
       "vit": 10,
@@ -1741,18 +1741,18 @@
    "en_attente_de": null,
    "graine_sim": 1024,
    "tirages": 1000,
-   "jauge": 0.5,
+   "jauge": 0.75,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.856,
-    "defaite": 0.144,
+    "victoire": 0.453,
+    "defaite": 0.547,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.632,
-    "rounds_moyens": 5.631
+    "pv_restants_si_victoire": 0.584,
+    "rounds_moyens": 4.216
    },
    "tolerance": {
-    "victoire": 0.04,
+    "victoire": 0.047,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -1761,7 +1761,7 @@
   {
    "id": "T26",
    "titre": "Duo D&D 2 contre trois gnolls déchaînés",
-   "verifie": "Déchaînement : demi-déplacement et morsure quand il fait tomber un héros",
+   "verifie": "2024 : Déchaînement 1/jour, demi-déplacement et Saignée après des dégâts à un héros déjà En péril",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -1782,7 +1782,7 @@
      "nombre": 3,
      "stats_sim": {
       "dv": [
-       5,
+       6,
        8,
        0
       ],
@@ -1808,15 +1808,15 @@
    "en_attente_de": null,
    "graine_sim": 1025,
    "tirages": 1000,
-   "jauge": 0.5,
-   "bande_jauge": "défavorable",
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.96,
-    "defaite": 0.04,
+    "victoire": 0.903,
+    "defaite": 0.097,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.786,
-    "rounds_moyens": 7.536
+    "pv_restants_si_victoire": 0.759,
+    "rounds_moyens": 9.308
    },
    "tolerance": {
     "victoire": 0.04,
@@ -1828,7 +1828,7 @@
   {
    "id": "T27",
    "titre": "Duo D&D 2 contre deux gobelours",
-   "verifie": "Brute : un dé d'arme de plus (Attaque surprise non simulée)",
+   "verifie": "2024 : Empoignade 2d6+2, Marteau léger 3d4+2 (lien d'empoignade non simulé)",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -1849,15 +1849,15 @@
      "nombre": 2,
      "stats_sim": {
       "dv": [
-       5,
+       6,
        8,
-       5
+       6
       ],
-      "ca": 16,
+      "ca": 14,
       "att": 4,
       "dmg": [
        2,
-       8,
+       6,
        2
       ],
       "vit": 6,
@@ -1875,18 +1875,18 @@
    "en_attente_de": null,
    "graine_sim": 1026,
    "tirages": 1000,
-   "jauge": 0.5,
+   "jauge": 0.75,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.66,
-    "defaite": 0.34,
+    "victoire": 0.681,
+    "defaite": 0.319,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.596,
-    "rounds_moyens": 7.608
+    "pv_restants_si_victoire": 0.56,
+    "rounds_moyens": 8.639
    },
    "tolerance": {
-    "victoire": 0.045,
+    "victoire": 0.044,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -1895,7 +1895,7 @@
   {
    "id": "T28",
    "titre": "Groupe de 4 D&D 2 contre un loup-garou",
-   "verifie": "immunité aux armes ordinaires : seuls le mage et les sorts le blessent",
+   "verifie": "2024 : plus d'immunité aux armes ordinaires ; deux Éraflures, Tactique de meute",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -1928,19 +1928,19 @@
      "nombre": 1,
      "stats_sim": {
       "dv": [
-       9,
+       11,
        8,
-       18
+       22
       ],
-      "ca": 12,
-      "att": 4,
+      "ca": 15,
+      "att": 5,
       "dmg": [
-       1,
-       8,
-       2
+       2,
+       6,
+       3
       ],
       "vit": 6,
-      "ini": 1,
+      "ini": 4,
       "xp": 700,
       "fp": 3
      }
@@ -1955,17 +1955,17 @@
    "graine_sim": 1027,
    "tirages": 1000,
    "jauge": 0.86,
-   "bande_jauge": "incertain",
+   "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.742,
-    "defaite": 0.258,
+    "victoire": 0.887,
+    "defaite": 0.113,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.542,
-    "rounds_moyens": 13.292
+    "pv_restants_si_victoire": 0.646,
+    "rounds_moyens": 5.652
    },
    "tolerance": {
-    "victoire": 0.042,
+    "victoire": 0.04,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -2027,15 +2027,15 @@
    "en_attente_de": null,
    "graine_sim": 1028,
    "tirages": 1000,
-   "jauge": 0.75,
+   "jauge": 1.12,
    "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.824,
-    "defaite": 0.176,
+    "victoire": 0.863,
+    "defaite": 0.137,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.753,
-    "rounds_moyens": 5.297
+    "pv_restants_si_victoire": 0.854,
+    "rounds_moyens": 5.419
    },
    "tolerance": {
     "victoire": 0.04,
@@ -2047,7 +2047,7 @@
   {
    "id": "T30",
    "titre": "Duo D&D 2 contre trois ombres",
-   "verifie": "Drain de Force (mort à Force 0), résistance aux armes ordinaires et au feu",
+   "verifie": "Drain de Force (Mort rare : à terre et stable à Force 0), résistance au feu (2024 : plus de résistance aux armes ordinaires)",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -2068,14 +2068,14 @@
      "nombre": 3,
      "stats_sim": {
       "dv": [
-       3,
+       5,
        8,
-       3
+       5
       ],
       "ca": 12,
       "att": 4,
       "dmg": [
-       2,
+       1,
        6,
        2
       ],
@@ -2094,15 +2094,15 @@
    "en_attente_de": null,
    "graine_sim": 1029,
    "tirages": 1000,
-   "jauge": 0.5,
-   "bande_jauge": "défavorable",
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.452,
-    "defaite": 0.548,
+    "victoire": 0.554,
+    "defaite": 0.446,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.657,
-    "rounds_moyens": 7.809
+    "pv_restants_si_victoire": 0.692,
+    "rounds_moyens": 11.704
    },
    "tolerance": {
     "victoire": 0.047,
@@ -2114,7 +2114,7 @@
   {
    "id": "T31",
    "titre": "Duo D&D 2 contre un nécrophage",
-   "verifie": "Absorption de vie (Con DD 13, PV max réduits), résistance aux armes ordinaires",
+   "verifie": "Absorption de vie (Con DD 13, PV max réduits), armes +1d8 nécrotiques (2024 : plus de résistance aux armes ordinaires)",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -2135,9 +2135,9 @@
      "nombre": 1,
      "stats_sim": {
       "dv": [
-       6,
+       11,
        8,
-       18
+       33
       ],
       "ca": 14,
       "att": 4,
@@ -2147,7 +2147,7 @@
        2
       ],
       "vit": 6,
-      "ini": 1,
+      "ini": 4,
       "xp": 700,
       "fp": 3
      }
@@ -2164,15 +2164,15 @@
    "jauge": 0.43,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.357,
-    "defaite": 0.643,
+    "victoire": 0.071,
+    "defaite": 0.929,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.575,
-    "rounds_moyens": 10.363
+    "pv_restants_si_victoire": 0.491,
+    "rounds_moyens": 7.393
    },
    "tolerance": {
-    "victoire": 0.045,
+    "victoire": 0.04,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -2181,7 +2181,7 @@
   {
    "id": "T32",
    "titre": "Trio D&D 2 contre un ankheg",
-   "verifie": "Jet d'acide (ligne 6 cases, recharge 6, Dex DD 13)",
+   "verifie": "Aspersion acide (ligne 6 cases, recharge 6, 2024 : Dex DD 12, 4d6), Morsure +1d6 acide",
    "groupe": [
     {
      "classe": "Guerrier",
@@ -2210,7 +2210,7 @@
       "dv": [
        6,
        10,
-       6
+       12
       ],
       "ca": 14,
       "att": 5,
@@ -2237,12 +2237,12 @@
    "jauge": 1.0,
    "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.98,
-    "defaite": 0.02,
+    "victoire": 0.861,
+    "defaite": 0.139,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.706,
-    "rounds_moyens": 3.802
+    "pv_restants_si_victoire": 0.571,
+    "rounds_moyens": 5.01
    },
    "tolerance": {
     "victoire": 0.04,
@@ -2275,9 +2275,9 @@
      "nombre": 2,
      "stats_sim": {
       "dv": [
+       5,
        6,
-       6,
-       6
+       5
       ],
       "ca": 11,
       "att": 3,
@@ -2301,15 +2301,15 @@
    "en_attente_de": null,
    "graine_sim": 1032,
    "tirages": 1000,
-   "jauge": 0.5,
+   "jauge": 0.75,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.922,
-    "defaite": 0.078,
+    "victoire": 0.918,
+    "defaite": 0.082,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.759,
-    "rounds_moyens": 6.459
+    "pv_restants_si_victoire": 0.784,
+    "rounds_moyens": 6.202
    },
    "tolerance": {
     "victoire": 0.04,

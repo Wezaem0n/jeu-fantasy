@@ -46,15 +46,15 @@ func _mort_rare() -> Reglages:
 
 func test_recettes_reglees_par_monstre() -> void:
 	var troll := _monstre("monstres-troll")
-	assert_eq(troll.attaques_par_action, 3, "Multiattaque : morsure + 2 griffes")
+	assert_eq(troll.attaques_par_action, 3, "Multiattaque : 3 Saignées (D&D 2024)")
 	var regeneration := troll.capacite(&"capacites-regeneration")
 	var declencheur: Dictionary = (regeneration.valeur("effets", []) as Array)[0]
 	assert_eq(declencheur["condition"], ["pv_au_moins_1", "pas_subi_acide_ou_feu_depuis_mon_tour"])
 	var geant := _monstre("monstres-geant-de-pierre")
 	var rochers := geant.attaques.filter(func(a: Dictionary) -> bool: return int(a["portee"]) == 12)
 	assert_eq(rochers.size(), 1, "le Rocher de la fiche est remplacé par Lancer de rocher")
-	assert_eq(int(rochers[0]["renverse_dd"]), 17)
-	assert_eq(rochers[0]["des"], Vector3i(4, 10, 6))
+	assert_eq(int(rochers[0]["renverse_taille_max"]), 2, "D&D 2024 : à terre sans jet, taille G au plus")
+	assert_eq(rochers[0]["des"], Vector3i(2, 8, 6))
 	var ankheg := _monstre("monstres-ankheg")
 	assert_false(ankheg.attaques.any(func(a: Dictionary) -> bool: return str(a["nom"]).begins_with("Jet")),
 		"le Jet d'acide est un pouvoir de zone, plus une attaque")
@@ -70,33 +70,33 @@ func test_regeneration_sauf_acide_ou_feu() -> void:
 	var combat := _combat([heros, troll] as Array[Combattant])
 	troll.pv = 40
 	combat._commencer_tour(troll)
-	assert_eq(troll.pv, 50, "10 PV au début de son tour")
+	assert_eq(troll.pv, 55, "15 PV au début de son tour (D&D 2024)")
 	combat.infliger_degats(troll, 5, "feu", false, heros)
 	combat._commencer_tour(troll)
-	assert_eq(troll.pv, 45, "pas de régénération après du feu")
+	assert_eq(troll.pv, 50, "pas de régénération après du feu")
 	combat._commencer_tour(troll)
-	assert_eq(troll.pv, 55, "elle reprend au tour suivant")
+	assert_eq(troll.pv, 65, "elle reprend au tour suivant")
 
 
-func test_implacable_une_fois() -> void:
+func test_fureur_du_peril_du_sanglier() -> void:
+	# D&D 2024 : plus d'Implacable ; Avantage aux attaques quand il est En péril.
 	var sanglier := _monstre("monstres-sanglier")
 	var heros := _heros()
+	heros.case = Vector2i(10, 10)
+	sanglier.case = Vector2i(10, 11)
 	var combat := _combat([heros, sanglier] as Array[Combattant])
-	sanglier.pv = 5
-	combat.infliger_degats(sanglier, 6, "tranchant", false, heros)
-	assert_eq(sanglier.pv, 1, "7 dégâts ou moins : reste à 1 PV")
-	assert_false(sanglier.mort)
-	combat.infliger_degats(sanglier, 3, "tranchant", false, heros)
-	assert_true(sanglier.mort, "une seule fois par repos court")
+	var defense := sanglier.attaques[0]
+	assert_eq(combat._avantage(sanglier, heros, defense), 0, "PV pleins : pas d'Avantage")
+	sanglier.pv = sanglier.pv_max / 2
+	assert_eq(combat._avantage(sanglier, heros, defense), 1, "En péril : Avantage")
 
 
-func test_immunite_aux_armes_ordinaires() -> void:
+func test_plus_d_immunite_aux_armes_ordinaires_en_2024() -> void:
 	var loup_garou := _monstre("monstres-loup-garou")
 	var heros := _heros()
 	var combat := _combat([heros, loup_garou] as Array[Combattant])
 	var pv := loup_garou.pv
-	assert_eq(combat.infliger_degats(loup_garou, 10, "tranchant", false, heros, true), 0, "épée ordinaire : rien")
-	assert_eq(combat.infliger_degats(loup_garou, 10, "force", false, heros), 10, "sort : touché")
+	assert_eq(combat.infliger_degats(loup_garou, 10, "tranchant", false, heros, true), 10, "épée ordinaire : touché (SRD 5.2)")
 	assert_eq(loup_garou.pv, pv - 10)
 
 
@@ -147,7 +147,7 @@ func test_paralysie_de_la_goule() -> void:
 	heros.case = Vector2i(10, 10)
 	goule.case = Vector2i(10, 11)
 	var combat := _combat([heros, goule] as Array[Combattant])
-	var griffes: Dictionary = goule.attaques.filter(func(a: Dictionary) -> bool: return a["nom"] == "Griffes")[0]
+	var griffes: Dictionary = goule.attaques.filter(func(a: Dictionary) -> bool: return a["nom"] == "Griffe")[0]
 	for i in 30:
 		if heros.a_etat(&"etats-paralyse") or heros.pv <= 0:
 			break

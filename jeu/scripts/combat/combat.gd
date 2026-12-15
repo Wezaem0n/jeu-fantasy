@@ -1300,8 +1300,11 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 	if cible.a_modificateur("pas_d_avantage_contre") and not cible.a_etat_neutralisant():
 		avantages = 0
 	for modif in a.modificateurs:
-		if modif.get("chiffre") == "avantage_attaque" and _conditions_vraies(modif.get("condition", []), a, cible, attaque, {}):
+		if modif.get("chiffre") in ["avantage_attaque", "avantage_attaques"] and _conditions_vraies(modif.get("condition", []), a, cible, attaque, {}):
 			avantages += 1
+	# Exposé (worg, D&D 2024) : la prochaine attaque contre la cible a l'avantage.
+	if cible.a_modificateur("avantage_prochaine_attaque_contre_moi"):
+		avantages += 1
 	# Aider : la prochaine attaque d'un allié de l'aidant contre cette cible a l'avantage.
 	if cible.modificateurs.any(func(m: Dictionary) -> bool: return m.get("chiffre") == "aide_contre" and m.get("camp") == a.camp \
 			and m.get("proprietaire") != a.id):
@@ -1369,6 +1372,9 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 			touche = false
 	# Attaquer révèle l'attaquant caché (après l'avantage de ce coup).
 	a.cache = 0
+	# « Exposé » ne sert qu'à une attaque.
+	cible.modificateurs = cible.modificateurs.filter(func(m: Dictionary) -> bool:
+		return m.get("chiffre") != "avantage_prochaine_attaque_contre_moi")
 	var resultat := {"touche": touche, "critique": false, "degats": 0, "chance": chance, "avantage": avantage}
 	if not touche:
 		_noter("%s attaque %s (%s, %d %%) : raté." % [a.nom, cible.nom, attaque["nom"], chance])
@@ -1397,10 +1403,19 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 		var des_marque: Vector3i = a.marque["des"]
 		resultat["degats"] = int(resultat["degats"]) + infliger_degats(cible,
 			flux.des(des_marque.x * (2 if critique else 1), des_marque.y, des_marque.z), str(a.marque["type"]), critique, a)
+	# Dégâts « plus » de la fiche SRD 5.2 (poison de l'araignée…) : un second instant.
+	if attaque.has("degats_plus") and cible.est_present() and cible.pv > 0:
+		var plus: Dictionary = attaque["degats_plus"]
+		var des_plus: Vector3i = plus["des"]
+		resultat["degats"] = int(resultat["degats"]) + infliger_degats(cible,
+			flux.des(des_plus.x * (2 if critique else 1), des_plus.y, des_plus.z), str(plus["type"]), critique, a)
 	if cible.est_present() and cible.pv > 0:
 		# Rocher du géant de pierre : à terre sur une sauvegarde de Force ratée.
 		if attaque.has("renverse_dd") and not cible.a_etat(&"etats-a-terre") \
 				and not flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde("force"), int(attaque["renverse_dd"]))):
+			cible.etats[&"etats-a-terre"] = {"source": a.id, "round": round}
+			_noter("%s est renversé." % cible.nom)
+		elif attaque.has("renverse_taille_max") and not cible.a_etat(&"etats-a-terre") and cible.taille <= int(attaque["renverse_taille_max"]):
 			cible.etats[&"etats-a-terre"] = {"source": a.id, "round": round}
 			_noter("%s est renversé." % cible.nom)
 		_declencher(a, "attaque_touchee", cible, attaque, resultat)
@@ -1606,6 +1621,9 @@ func _appliquer_brique(brique: Dictionary, source: Combattant, cible: Combattant
 	# Évasion (Roublard) : sauvegarde de Dex réussie, aucun dégât ; ratée, la moitié.
 	var evasion := str(sauvegarde.get("stat", "")) == "dexterite" and cible.a_modificateur("sauvegarde_dexterite_moitie") \
 		and not cible.a_etat_neutralisant()
+	# Un dd à null veut dire « sans jet de sauvegarde » (recettes 2024 de [02]).
+	if sauvegarde.has("dd") and sauvegarde["dd"] == null:
+		sauvegarde = {}
 	if not sauvegarde.is_empty():
 		var dd := _dd(sauvegarde.get("dd", 10), source, contexte)
 		var stat := str(sauvegarde.get("stat", "constitution"))
@@ -1899,8 +1917,23 @@ func _conditions_vraies(conditions: Variant, a: Combattant, cible: Combattant, a
 			"premier_round":
 				if round != 1:
 					return false
+			"en_peril":
+				# En péril (D&D 2024, « Bloodied ») : à la moitié de ses PV ou moins.
+				if a == null or a.pv * 2 > a.pv_max:
+					return false
+			"attaque_avec_avantage":
+				if int(contexte.get("avantage", 0)) <= 0:
+					return false
+			"cible_humanoide":
+				if cible == null or not (cible.est_personnage or cible.type_creature.begins_with("humano")):
+					return false
 			_:
-				if condition.begins_with("degats_au_plus_"):
+				if condition.begins_with("cible_taille_au_plus_"):
+					var tailles := {"tres_petite": 1, "petite": 1, "moyenne": 1, "grande": 2, "tres_grande": 3, "gigantesque": 4}
+					var maxi_taille := int(tailles.get(condition.trim_prefix("cible_taille_au_plus_"), 1))
+					if cible == null or cible.taille > maxi_taille:
+						return false
+				elif condition.begins_with("degats_au_plus_"):
 					if int(contexte.get("degats", 0)) > condition.trim_prefix("degats_au_plus_").to_int():
 						return false
 				elif condition.begins_with("pas_subi_") and condition.ends_with("_depuis_mon_tour"):

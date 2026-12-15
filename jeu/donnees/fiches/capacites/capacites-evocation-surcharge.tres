@@ -6,7 +6,7 @@
 script = ExtResource("1_4t1tk")
 identifiant = &"capacites-evocation-surcharge"
 categorie = &"capacites"
-nom = "Surcharge"
+nom = "Surcharge magique"
 sous_categorie = "Magicien"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "evocation_surcharge",
 "licence": "srd",
 "niveau_obtention": 14,
-"nom": "Surcharge",
+"nom": "Surcharge magique",
 "pv_soignes": 0,
 "recharge": "repos_long",
 "resistance_pct": 0,

@@ -6,7 +6,7 @@
 script = ExtResource("1_260tv")
 identifiant = &"capacites-evocation-tour-de-magie-puissant"
 categorie = &"capacites"
-nom = "Tour de magie puissant"
+nom = "Sort mineur appuyé"
 sous_categorie = "Magicien"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "evocation_tour_de_magie_puissant",
 "licence": "srd",
 "niveau_obtention": 3,
-"nom": "Tour de magie puissant",
+"nom": "Sort mineur appuyé",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

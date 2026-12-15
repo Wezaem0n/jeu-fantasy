@@ -6,7 +6,7 @@
 script = ExtResource("1_6cyan")
 identifiant = &"capacites-frappes-benies"
 categorie = &"capacites"
-nom = "Frappes bénies"
+nom = "Impacts bénis"
 sous_categorie = "Clerc"
 licence = "srd 5.2"
 tri = "v1"
@@ -21,13 +21,13 @@ fiche = {
 "bonus_deplacement": 0,
 "classe": "clerc",
 "cout_energie": 0,
-"description": "Choix : Frappe divine (+1d8 radiant ou nécrotique une fois par tour avec une arme) ou Incantation puissante (+Sagesse aux dégâts des tours de magie). Améliorée au niveau 14 (2d8).",
+"description": "Choix : Impact divin (+1d8 radiants ou nécrotiques une fois par tour avec une arme) ou Incantation puissante (+Sagesse aux dégâts des sorts mineurs de clerc). Au niveau 14 : Impact divin 2d8, ou Incantation puissante donne aussi 2 × Sagesse PV temporaires à une créature à 12 cases.",
 "duree": 0,
-"effet": "Choix : Frappe divine (+1d8 radiant ou nécrotique une fois par tour avec une arme) ou Incantation puissante (+Sagesse aux dégâts des tours de magie). Améliorée au niveau 14 (2d8).",
+"effet": "Choix : Impact divin (+1d8 radiants ou nécrotiques une fois par tour avec une arme) ou Incantation puissante (+Sagesse aux dégâts des sorts mineurs de clerc). Au niveau 14 : Impact divin 2d8, ou Incantation puissante donne aussi 2 × Sagesse PV temporaires à une créature à 12 cases.",
 "id": "frappes_benies",
 "licence": "srd",
 "niveau_obtention": 7,
-"nom": "Frappes bénies",
+"nom": "Impacts bénis",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

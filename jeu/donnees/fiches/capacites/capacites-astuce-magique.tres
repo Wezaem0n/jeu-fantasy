@@ -6,7 +6,7 @@
 script = ExtResource("1_ypdts")
 identifiant = &"capacites-astuce-magique"
 categorie = &"capacites"
-nom = "Astuce magique"
+nom = "Rouerie magique"
 sous_categorie = "Occultiste"
 licence = "srd 5.2"
 tri = "v1"
@@ -27,7 +27,7 @@ fiche = {
 "id": "astuce_magique",
 "licence": "srd",
 "niveau_obtention": 2,
-"nom": "Astuce magique",
+"nom": "Rouerie magique",
 "pv_soignes": 0,
 "recharge": "repos_long",
 "resistance_pct": 0,

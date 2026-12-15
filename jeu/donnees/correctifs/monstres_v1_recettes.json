@@ -1,6 +1,6 @@
 {
  "fil": "[02] Combat",
- "statut": "Provisoire (D&D 2014 SRD de mémoire ; FP 5 et moins relus le 14 déc., champ verification_14_dec)",
+ "statut": "Validé pour le passage en 2024 (14 déc.) ; chiffres du SRD 5.2.1 FR relus le 15 déc. (champ verification_15_dec) ; recettes Provisoires",
  "mode_emploi": "Chaque pouvoir générique est une capacité ; « param:x » se lit dans correctifs[monstre].parametres[capacité].x. Un même générique lié deux fois prend le suffixe ~2. effets_propres = briques propres au monstre (id <monstre>@propres#n).",
  "pouvoirs_generiques": [
   {
@@ -229,13 +229,15 @@
    "t": 1796990000000,
    "data": {
     "suite": "param:suite",
+    "note": "2024 : a_terre = 'toujours' (sans jet de sauvegarde, dd null) ; 2014 : 'si_echec'.",
     "effets": [
      {
       "brique": "declencheur",
       "quand": "toujours",
       "evenement": "attaque_touchee",
       "condition": [
-       "deplacement_en_ligne_droite_au_moins_4_cases_ce_tour"
+       "deplacement_en_ligne_droite_au_moins_4_cases_ce_tour",
+       "cible_taille_au_plus_param:taille_max"
       ],
       "limite": "1_par_tour",
       "effets": [
@@ -247,7 +249,7 @@
        },
        {
         "brique": "etat",
-        "quand": "si_echec",
+        "quand": "param:a_terre",
         "etat": "etats-a-terre",
         "duree": {
          "type": "instantane"
@@ -324,9 +326,9 @@
      {
       "brique": "declencheur",
       "quand": "toujours",
-      "evenement": "je_fais_tomber_une_creature",
+      "evenement": "degats_a_une_creature_deja_en_peril",
       "condition": [],
-      "limite": "1_par_tour",
+      "limite": "1_par_jour",
       "effets": [
        {
         "brique": "deplacement",
@@ -337,7 +339,7 @@
        },
        {
         "brique": "action_accordee",
-        "action": "morsure",
+        "action": "saignee",
         "type_action": "action_bonus",
         "id": "capacites-dechainement#1.2"
        }
@@ -515,6 +517,7 @@
    "from": "capacites-paralysie-au-contact",
    "t": 1796990000000,
    "data": {
+    "note": "2024 (goule, blême) : paralysé jusqu'à la fin de son tour suivant, pas de nouveau jet. Liche : sans jet, jusqu'au début du tour suivant de la liche (dd null).",
     "effets": [
      {
       "brique": "declencheur",
@@ -531,15 +534,12 @@
         "brique": "etat",
         "quand": "si_echec",
         "etat": "etats-paralyse",
-        "duree": {
-         "type": "rounds",
-         "valeur": 10
-        },
+        "duree": "param:duree",
         "sauvegarde": {
          "stat": "constitution",
          "dd": "param:dd"
         },
-        "sauvegarde_chaque_tour": true,
+        "sauvegarde_chaque_tour": "param:sauvegarde_chaque_tour",
         "id": "capacites-paralysie-au-contact#1.1"
        }
       ],
@@ -557,6 +557,7 @@
    "from": "capacites-absorption-de-vie",
    "t": 1796990000000,
    "data": {
+    "note": "2024 : spectre sans jet (dd null, réduit à chaque coup) ; nécronte : action à JS Con DD 13 qui remplace une attaque. Mort rare (Provisoire) : PV max 0 = à terre et stable, pas mort.",
     "effets": [
      {
       "brique": "declencheur",
@@ -1627,7 +1628,7 @@
        {
         "brique": "degats",
         "des": "param:des",
-        "type": "poison",
+        "type": "param:type",
         "sauvegarde": {
          "stat": "constitution",
          "dd": "param:dd"
@@ -2273,6 +2274,397 @@
     "statut": "Provisoire",
     "fiche_a_creer": true
    }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-fureur-du-peril",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Fureur du péril",
+      "chiffre": "avantage_attaques",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "condition": [
+       "en_peril"
+      ],
+      "id": "capacites-fureur-du-peril#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-renverse-a-la-touche",
+   "t": 1796990000000,
+   "data": {
+    "note": "2024 : à terre sans jet de sauvegarde.",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "param:attaque",
+       "cible_taille_au_plus_param:taille_max"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "toujours",
+        "etat": "etats-a-terre",
+        "duree": {
+         "type": "instantane"
+        },
+        "id": "capacites-renverse-a-la-touche#1.1"
+       }
+      ],
+      "id": "capacites-renverse-a-la-touche#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-expose-a-la-touche",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "param:attaque"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Exposé",
+        "chiffre": "avantage_prochaine_attaque_contre_moi",
+        "valeur": true,
+        "duree": {
+         "type": "jusqu_au_debut_du_tour_du_lanceur"
+        },
+        "id": "capacites-expose-a-la-touche#1.1"
+       }
+      ],
+      "id": "capacites-expose-a-la-touche#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-repli-aerien",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Repli aérien",
+      "chiffre": "pas_d_attaque_d_opportunite_en_volant",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-repli-aerien#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-degats-si-avantage",
+   "t": 1796990000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "attaque_avec_avantage"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": "param:des",
+        "type": "comme_arme",
+        "id": "capacites-degats-si-avantage#1.1"
+       }
+      ],
+      "id": "capacites-degats-si-avantage#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-malediction-au-contact",
+   "t": 1796990000000,
+   "data": {
+    "note": "Rakshasa : pas de bénéfice des repos ; momie auguste : pas de soins ni de repos long, PV max -3d6 par 24 h.",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "param:attaque"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "toujours",
+        "etat": "maudit",
+        "duree": {
+         "type": "dissipation"
+        },
+        "etat_sans_fiche": true,
+        "effets_etat": "param:effets",
+        "id": "capacites-malediction-au-contact#1.1"
+       }
+      ],
+      "id": "capacites-malediction-au-contact#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-injonction-lugubre",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "5-6",
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 6,
+      "duree": {
+       "type": "instantane"
+      },
+      "a_l_apparition": [
+       {
+        "brique": "degats",
+        "quand": "toujours",
+        "des": {
+         "nombre": 8,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "psychique",
+        "sauvegarde": {
+         "stat": "sagesse",
+         "dd": 18
+        },
+        "moitie_si_reussite": false,
+        "id": "capacites-injonction-lugubre#1.1"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-effraye",
+        "duree": {
+         "type": "rounds",
+         "valeur": 1
+        },
+        "id": "capacites-injonction-lugubre#1.2"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-neutralise",
+        "duree": {
+         "type": "rounds",
+         "valeur": 1
+        },
+        "id": "capacites-injonction-lugubre#1.3"
+       }
+      ],
+      "id": "capacites-injonction-lugubre#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-aspersion-de-zone",
+   "t": 1796990000000,
+   "data": {
+    "recharge": "param:recharge",
+    "type_action": "action",
+    "note": "Zones à dégâts 2024 hors souffle : saut de la bulette, tempête du géant des tempêtes, charge du centaure.",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "param:forme",
+      "taille": "param:taille",
+      "duree": {
+       "type": "instantane"
+      },
+      "a_l_apparition": [
+       {
+        "brique": "degats",
+        "des": "param:des",
+        "type": "param:type",
+        "sauvegarde": {
+         "stat": "param:stat",
+         "dd": "param:dd"
+        },
+        "moitie_si_reussite": true,
+        "id": "capacites-aspersion-de-zone#1.1"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "param:etat",
+        "duree": {
+         "type": "rounds",
+         "valeur": 1
+        },
+        "id": "capacites-aspersion-de-zone#1.2"
+       }
+      ],
+      "id": "capacites-aspersion-de-zone#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-regard-effroyable",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "dans_multiattaque",
+    "effets": [
+     {
+      "brique": "choix_cible",
+      "portee": 12,
+      "effets": [
+       {
+        "brique": "degats",
+        "des": {
+         "nombre": 6,
+         "faces": 6,
+         "bonus": 4
+        },
+        "type": "psychique",
+        "sauvegarde": {
+         "stat": "sagesse",
+         "dd": 17
+        },
+        "id": "capacites-regard-effroyable#1.1"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-paralyse",
+        "duree": {
+         "type": "rounds",
+         "valeur": 1
+        },
+        "id": "capacites-regard-effroyable#1.2"
+       }
+      ],
+      "id": "capacites-regard-effroyable#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-festin-d-essence-vitale",
+   "t": 1796990000000,
+   "data": {
+    "type_action": "action_bonus",
+    "note": "À décider en Mort rare : le feu follet n'est pas parmi les 6 qui achèvent (décision du 14 déc.) ; proposé : inactif contre les héros.",
+    "effets": [
+     {
+      "brique": "choix_cible",
+      "portee": 1,
+      "cible": "creature_a_0_pv",
+      "effets": [
+       {
+        "brique": "resultat_force",
+        "valeur": "mort_si_echec",
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": 10
+        },
+        "id": "capacites-festin-d-essence-vitale#1.1"
+       },
+       {
+        "brique": "soin",
+        "des": {
+         "nombre": 3,
+         "faces": 6,
+         "bonus": 0
+        },
+        "cible": "soi",
+        "quand": "si_echec",
+        "id": "capacites-festin-d-essence-vitale#1.2"
+       }
+      ],
+      "id": "capacites-festin-d-essence-vitale#1"
+     }
+    ],
+    "classe": "monstre",
+    "generique": true,
+    "statut": "Provisoire",
+    "fiche_a_creer": true
+   }
   }
  ],
  "correctifs_monstres": [
@@ -2282,15 +2674,23 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-multiattaque"
+     "capacites-multiattaque",
+     "capacites-renverse-a-la-touche"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "morsure + griffes"
+      "attaques": "griffe + morsure (brun) ; 2 Saignées (noir, polaire)"
+     },
+     "capacites-renverse-a-la-touche": {
+      "attaque": "griffe",
+      "taille_max": "grande"
      }
     },
-    "verification_14_dec": "ok"
+    "notes": [
+     "Ours noir et polaire : 2 Saignées, pas de mise à terre."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2300,7 +2700,7 @@
    "data": {
     "capacites": [
      "capacites-charge",
-     "capacites-implacable"
+     "capacites-fureur-du-peril"
     ],
     "parametres": {
      "capacites-charge": {
@@ -2309,14 +2709,13 @@
        "faces": 6,
        "bonus": 0
       },
-      "dd": 11,
+      "dd": null,
+      "a_terre": "toujours",
+      "taille_max": "moyenne",
       "suite": null
-     },
-     "capacites-implacable": {
-      "seuil": 7
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2326,15 +2725,23 @@
    "data": {
     "capacites": [
      "capacites-tactique-de-meute",
-     "capacites-bond"
+     "capacites-multiattaque",
+     "capacites-rugissement"
     ],
     "parametres": {
-     "capacites-bond": {
-      "dd": 13,
-      "attaque_bonus": "morsure"
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Saignées (une peut être Rugissement)"
+     },
+     "capacites-rugissement": {
+      "dd": 11,
+      "note": "2024 lion : Effrayé jusqu'au début de son tour suivant, rayon 3 cases ; pas la version du sphinx"
      }
     },
-    "verification_14_dec": "corrigé : pas de multiattaque en 2014 (morsure OU griffe)"
+    "notes": [
+     "Saut avec élan : 5 cases de saut en longueur après 2 cases d'élan (déplacement seulement)."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2343,9 +2750,9 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-dechainement"
+     "capacites-tactique-de-meute"
     ],
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2359,15 +2766,20 @@
     "parametres": {
      "capacites-charge": {
       "bonus": {
-       "nombre": 0,
-       "faces": 6,
+       "nombre": 2,
+       "faces": 4,
        "bonus": 0
       },
-      "dd": 14,
-      "suite": "sabots en action bonus si à terre"
+      "dd": null,
+      "a_terre": "toujours",
+      "taille_max": "grande",
+      "suite": null
      }
     },
-    "verification_14_dec": "ok"
+    "notes": [
+     "Destrier seulement (cheval de guerre) ; chevaux de selle et de trait : aucun pouvoir."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2376,15 +2788,31 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-multiattaque"
+     "capacites-multiattaque",
+     "capacites-poison-a-la-touche"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "bec + serres"
+      "attaques": "2 Saignées +1d6 radiants"
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 1,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "radiant",
+      "attaque": "saignee",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2393,53 +2821,46 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-charge",
+     "capacites-resistance-a-la-magie",
+     "capacites-resistance-legendaire",
      "capacites-multiattaque",
      "capacites-toucher-guerisseur",
-     "capacites-resistance-a-la-magie",
-     "capacites-teleportation-courte",
      "capacites-actions-legendaires",
      "capacites-sorts-innes"
     ],
     "parametres": {
-     "capacites-charge": {
-      "bonus": {
-       "nombre": 2,
-       "faces": 8,
-       "bonus": 0
-      },
-      "dd": 15,
-      "suite": null
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
      },
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "sabots + corne"
+      "attaques": "Corne radiante + Sabots"
      },
-     "capacites-teleportation-courte": {
-      "cases": 200,
-      "recharge": "aube"
+     "capacites-toucher-guerisseur": {
+      "note": "2024 : Faveur de la licorne, action bonus 3/jour : restauration partielle ou soins"
      },
      "capacites-actions-legendaires": {
       "nombre": 3,
       "options": [
-       "sabots",
-       "bouclier scintillant (2)",
-       "se soigner (3)"
+       "Corne la première (demi-vitesse sans opportunité + Corne radiante)",
+       "Pavois chatoyant (3d6 PV temporaires et +2 CA)"
       ]
      },
      "capacites-sorts-innes": {
       "sorts": [
        "sorts-detection-du-mal-et-du-bien",
-       "sorts-lumieres-dansantes",
+       "sorts-druidisme",
        "sorts-apaisement-des-emotions",
        "sorts-dissipation-du-mal-et-du-bien",
-       "sorts-intermede"
+       "sorts-enchevetrement",
+       "sorts-mot-de-retour",
+       "sorts-passage-sans-trace"
       ],
-      "carac": "sagesse",
+      "carac": "charisme",
       "dd": 14
      }
     },
-    "verification_14_dec": "corrigé : Charge +2d8 (et non 2d6)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2470,7 +2891,10 @@
       "dd": 20
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "Absent du SRD 5.2 : fiche 2014 gardée (À décider)."
+    ],
+    "verification_15_dec": "fiche 2014 gardée : absent du SRD 5.2 (À décider)"
    }
   },
   {
@@ -2479,16 +2903,18 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-multiattaque",
-     "capacites-faux-semblant"
+     "capacites-multiattaque"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 coups"
+      "attaques": "2 Coups"
      }
     },
-    "verification_14_dec": "ok"
+    "notes": [
+     "2024 : plus de Faux-semblant ; Vision aveugle 12 cases."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2498,24 +2924,21 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-presence-terrifiante",
      "capacites-souffle",
      "capacites-resistance-legendaire",
-     "capacites-actions-legendaires"
+     "capacites-actions-legendaires",
+     "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 3,
-      "attaques": "effroi + morsure + 2 griffes"
-     },
-     "capacites-presence-terrifiante": {
-      "dd": 19
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
      },
      "capacites-souffle": {
       "forme": "cone",
       "taille": 12,
       "des": {
-       "nombre": 18,
+       "nombre": 17,
        "faces": 6,
        "bonus": 0
       },
@@ -2525,18 +2948,30 @@
       "variante": null
      },
      "capacites-resistance-legendaire": {
-      "par_jour": 3
+      "par_jour": 3,
+      "antre": 4
      },
      "capacites-actions-legendaires": {
       "nombre": 3,
+      "antre": 4,
       "options": [
-       "détection",
-       "queue",
-       "battement d'ailes (2)"
+       "Assaut incisif (demi-vitesse + Saignée)",
+       "Autorité naturelle (injonction)",
+       "Rayons ignés (rayon ardent)"
       ]
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-detection-de-la-magie",
+       "sorts-injonction",
+       "sorts-rayon-ardent",
+       "sorts-boule-de-feu"
+      ],
+      "carac": "charisme",
+      "dd": 20
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2546,18 +2981,15 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-presence-terrifiante",
      "capacites-souffle",
      "capacites-resistance-legendaire",
-     "capacites-actions-legendaires"
+     "capacites-actions-legendaires",
+     "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 3,
-      "attaques": "effroi + morsure + 2 griffes"
-     },
-     "capacites-presence-terrifiante": {
-      "dd": 16
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
      },
      "capacites-souffle": {
       "forme": "cone",
@@ -2573,18 +3005,42 @@
       "variante": null
      },
      "capacites-resistance-legendaire": {
-      "par_jour": 3
+      "par_jour": 3,
+      "antre": 4
      },
      "capacites-actions-legendaires": {
       "nombre": 3,
+      "antre": 4,
       "options": [
-       "détection",
-       "queue",
-       "battement d'ailes (2)"
+       "Assaut incisif",
+       "Invasion mentale (épine mentale)",
+       "Miasmes nocifs (sphère 4 cases, 2d6 poison, -2 CA, Con DD 17)"
       ]
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-detection-de-la-magie",
+       "sorts-epine-mentale",
+       "sorts-quete"
+      ],
+      "carac": "charisme",
+      "dd": 17
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Amphibie",
+      "chiffre": "respire_sous_l_eau",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-dragon-vert@propres#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2594,18 +3050,16 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-presence-terrifiante",
      "capacites-souffle",
      "capacites-resistance-legendaire",
-     "capacites-actions-legendaires"
+     "capacites-actions-legendaires",
+     "capacites-souffle~2",
+     "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 3,
-      "attaques": "effroi + morsure + 2 griffes"
-     },
-     "capacites-presence-terrifiante": {
-      "dd": 21
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
      },
      "capacites-souffle": {
       "forme": "cone",
@@ -2618,21 +3072,56 @@
       "type": "feu",
       "stat": "dexterite",
       "dd": 21,
-      "variante": "affaiblissement : désavantage en Force 1 min (For DD 21)"
+      "variante": null
      },
      "capacites-resistance-legendaire": {
-      "par_jour": 3
+      "par_jour": 3,
+      "antre": 4
      },
      "capacites-actions-legendaires": {
       "nombre": 3,
+      "antre": 4,
       "options": [
-       "détection",
-       "queue",
-       "battement d'ailes (2)"
+       "Assaut incisif",
+       "Bannissement (3d6 force, Neutralisé, Cha DD 21)",
+       "Lumière traçante (rayon traçant)"
       ]
+     },
+     "capacites-souffle~2": {
+      "forme": "cone",
+      "taille": 12,
+      "des": null,
+      "type": null,
+      "stat": "force",
+      "dd": 21,
+      "variante": "Souffle affaiblissant : Désavantage en Force et -1d6 aux dégâts, sans recharge, remplace une Saignée"
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-changement-de-forme",
+       "sorts-detection-de-la-magie",
+       "sorts-rayon-tracant",
+       "sorts-colonne-de-flamme",
+       "sorts-zone-de-verite"
+      ],
+      "carac": "charisme",
+      "dd": 21
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Amphibie",
+      "chiffre": "respire_sous_l_eau",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "monstres-dragon-d-or@propres#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2642,45 +3131,66 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-presence-terrifiante",
      "capacites-souffle",
      "capacites-resistance-legendaire",
-     "capacites-actions-legendaires"
+     "capacites-actions-legendaires",
+     "capacites-souffle~2",
+     "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 3,
-      "attaques": "effroi + morsure + 2 griffes"
-     },
-     "capacites-presence-terrifiante": {
-      "dd": 18
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
      },
      "capacites-souffle": {
       "forme": "cone",
       "taille": 12,
       "des": {
-       "nombre": 13,
+       "nombre": 12,
        "faces": 8,
        "bonus": 0
       },
       "type": "froid",
       "stat": "constitution",
       "dd": 20,
-      "variante": "paralysant : paralysé 1 min (Con DD 20)"
+      "variante": null
      },
      "capacites-resistance-legendaire": {
-      "par_jour": 3
+      "par_jour": 3,
+      "antre": 4
      },
      "capacites-actions-legendaires": {
       "nombre": 3,
+      "antre": 4,
       "options": [
-       "détection",
-       "queue",
-       "battement d'ailes (2)"
+       "Assaut incisif",
+       "On ne bouge plus (immobilisation de monstre)",
+       "Rafale gelée (ligne 12 cases, 4d6 froid, recul 6 cases, Dex DD 19)"
       ]
+     },
+     "capacites-souffle~2": {
+      "forme": "cone",
+      "taille": 12,
+      "des": null,
+      "type": null,
+      "stat": "constitution",
+      "dd": 20,
+      "variante": "Souffle paralysant : Neutralisé puis Paralysé au 2e échec, sans recharge, remplace une Saignée"
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-changement-de-forme",
+       "sorts-couteau-de-glace",
+       "sorts-detection-de-la-magie",
+       "sorts-immobilisation-de-monstre",
+       "sorts-tempete-de-grele",
+       "sorts-zone-de-verite"
+      ],
+      "carac": "charisme",
+      "dd": 19
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2690,18 +3200,16 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-presence-terrifiante",
      "capacites-souffle",
      "capacites-resistance-legendaire",
-     "capacites-actions-legendaires"
+     "capacites-actions-legendaires",
+     "capacites-souffle~2",
+     "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 3,
-      "attaques": "effroi + morsure + 2 griffes"
-     },
-     "capacites-presence-terrifiante": {
-      "dd": 17
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
      },
      "capacites-souffle": {
       "forme": "ligne",
@@ -2714,21 +3222,44 @@
       "type": "acide",
       "stat": "dexterite",
       "dd": 18,
-      "variante": "ralentissant : vitesse /2, pas de réaction (Con DD 18)"
+      "variante": null
      },
      "capacites-resistance-legendaire": {
-      "par_jour": 3
+      "par_jour": 3,
+      "antre": 4
      },
      "capacites-actions-legendaires": {
       "nombre": 3,
+      "antre": 4,
       "options": [
-       "détection",
-       "queue",
-       "battement d'ailes (2)"
+       "Assaut incisif",
+       "Décharge mentale (épine mentale)",
+       "Gloussement magique (7d6 psychiques, -1d6 aux tests, Cha DD 17)"
       ]
+     },
+     "capacites-souffle~2": {
+      "forme": "cone",
+      "taille": 12,
+      "des": null,
+      "type": null,
+      "stat": "constitution",
+      "dd": 18,
+      "variante": "Souffle ralentissant : demi-vitesse, pas de réaction, action ou action bonus, sans recharge"
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-changement-de-forme",
+       "sorts-detection-de-la-magie",
+       "sorts-epine-mentale",
+       "sorts-illusion-mineure",
+       "sorts-image-majeure",
+       "sorts-restauration-supreme"
+      ],
+      "carac": "charisme",
+      "dd": 17
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2738,45 +3269,67 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-presence-terrifiante",
      "capacites-souffle",
      "capacites-resistance-legendaire",
-     "capacites-actions-legendaires"
+     "capacites-actions-legendaires",
+     "capacites-souffle~2",
+     "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 3,
-      "attaques": "effroi + morsure + 2 griffes"
-     },
-     "capacites-presence-terrifiante": {
-      "dd": 17
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
      },
      "capacites-souffle": {
       "forme": "ligne",
-      "taille": 18,
+      "taille": 12,
       "des": {
-       "nombre": 13,
-       "faces": 6,
+       "nombre": 10,
+       "faces": 8,
        "bonus": 0
       },
       "type": "feu",
       "stat": "dexterite",
       "dd": 18,
-      "variante": "soporifique : inconscient 10 min (Con DD 18)"
+      "variante": null
      },
      "capacites-resistance-legendaire": {
-      "par_jour": 3
+      "par_jour": 3,
+      "antre": 4
      },
      "capacites-actions-legendaires": {
       "nombre": 3,
+      "antre": 4,
       "options": [
-       "détection",
-       "queue",
-       "battement d'ailes (2)"
+       "Assaut incisif",
+       "Lumière aveuglante (rayon ardent)",
+       "Sables brûlants (6d8 feu, demi-vitesse, Dex DD 16)"
       ]
+     },
+     "capacites-souffle~2": {
+      "forme": "cone",
+      "taille": 12,
+      "des": null,
+      "type": null,
+      "stat": "constitution",
+      "dd": 18,
+      "variante": "Souffle soporifique : Neutralisé puis Inconscient 10 min au 2e échec, sans recharge"
+     },
+     "capacites-sorts-innes": {
+      "sorts": [
+       "sorts-changement-de-forme",
+       "sorts-communication-avec-les-animaux",
+       "sorts-detection-de-la-magie",
+       "sorts-illusion-mineure",
+       "sorts-rayon-ardent",
+       "sorts-controle-du-climat",
+       "sorts-detection-des-pensees"
+      ],
+      "carac": "charisme",
+      "dd": 16
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2813,7 +3366,10 @@
       "id": "monstres-dragon-feerique@propres#1"
      }
     ],
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "Absent du SRD 5.2 : fiche 2014 gardée (À décider ; le plus proche : Pseudodragon)."
+    ],
+    "verification_15_dec": "fiche 2014 gardée : absent du SRD 5.2 (À décider)"
    }
   },
   {
@@ -2862,7 +3418,10 @@
       ]
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "Absent du SRD 5.2 : fiche 2014 gardée (À décider)."
+    ],
+    "verification_15_dec": "fiche 2014 gardée : absent du SRD 5.2 (À décider)"
    }
   },
   {
@@ -2877,7 +3436,7 @@
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "morsure + dard"
+      "attaques": "Dard + Morsure"
      },
      "capacites-poison-a-la-touche": {
       "des": {
@@ -2885,15 +3444,17 @@
        "faces": 6,
        "bonus": 0
       },
-      "dd": 15,
+      "dd": null,
+      "type": "poison",
       "attaque": "dard",
       "duree": {
-       "type": "instantane"
+       "type": "rounds",
+       "valeur": 1
       },
-      "etat": "aucun"
+      "etat": "si_touche"
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2903,15 +3464,18 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-faux-semblant"
+     "capacites-repli-aerien"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "morsure + griffes"
+      "attaques": "2 Griffes"
      }
     },
-    "verification_14_dec": "ok"
+    "notes": [
+     "2024 : plus de Faux-semblant."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2921,22 +3485,23 @@
    "data": {
     "capacites": [
      "capacites-resistance-a-la-magie",
-     "capacites-sorts-innes",
-     "capacites-charme-du-vampire"
+     "capacites-multiattaque",
+     "capacites-sorts-innes"
     ],
     "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 1,
+      "attaques": "Vrille cinglante ou Décharge d'épines, + charme-monstre"
+     },
      "capacites-sorts-innes": {
       "sorts": [
-       "sorts-gourdin-magique",
+       "sorts-amitie-avec-les-animaux",
+       "sorts-charme-monstre",
+       "sorts-druidisme",
        "sorts-enchevetrement",
-       "sorts-baies-nourricieres",
-       "sorts-passage-sans-trace",
-       "sorts-peau-d-ecorce"
+       "sorts-passage-sans-trace"
       ],
       "carac": "charisme",
-      "dd": 14
-     },
-     "capacites-charme-du-vampire": {
       "dd": 14
      }
     },
@@ -2944,16 +3509,17 @@
      {
       "brique": "modificateur",
       "quand": "toujours",
-      "nom": "Pas d'arbre",
+      "nom": "Passage par les arbres",
       "chiffre": "teleportation_d_arbre_en_arbre",
       "valeur": 12,
       "duree": {
        "type": "permanent"
       },
+      "type_action": "action_bonus",
       "id": "monstres-dryade@propres#1"
      }
     ],
-    "verification_14_dec": "corrigé : charme DD 14"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2964,6 +3530,11 @@
     "capacites": [
      "capacites-fleche-du-sommeil"
     ],
+    "parametres": {
+     "capacites-fleche-du-sommeil": {
+      "note": "2024 : Arc enchanté, 1 dégât et Charmé jusqu'au début du tour suivant de l'esprit follet, sans jet"
+     }
+    },
     "effets_propres": [
      {
       "brique": "modificateur",
@@ -2980,7 +3551,7 @@
       "id": "monstres-esprit-follet-sprite@propres#1"
      }
     ],
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3020,7 +3591,10 @@
       "id": "monstres-lutin-pixie@propres#1"
      }
     ],
-    "verification_14_dec": "doute : pas dans le SRD, liste de sorts de mémoire"
+    "notes": [
+     "Absent du SRD 5.2 : fiche 2014 gardée (À décider)."
+    ],
+    "verification_15_dec": "fiche 2014 gardée : absent du SRD 5.2 (À décider)"
    }
   },
   {
@@ -3029,10 +3603,12 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-resistance-a-la-magie",
-     "capacites-flute-du-satyre"
+     "capacites-resistance-a-la-magie"
     ],
-    "verification_14_dec": "ok"
+    "notes": [
+     "2024 : plus de flûte ; Sabots repoussent de 2 cases (taille M au plus) ; Moquerie 1d6+2 psychiques, Sag DD 12, 18 cases."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3049,7 +3625,7 @@
       "recharge": "4-6"
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3058,34 +3634,43 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
+     "capacites-multiattaque",
+     "capacites-poison-a-la-touche",
      "capacites-sorts-innes"
     ],
     "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Griffes +1d6 poison"
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 1,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "poison",
+      "attaque": "griffe",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
+     },
      "capacites-sorts-innes": {
       "sorts": [
-       "sorts-lumieres-dansantes",
+       "sorts-deguisement",
        "sorts-illusion-mineure",
-       "sorts-moquerie-cruelle"
+       "sorts-invisibilite",
+       "sorts-lumieres-dansantes",
+       "sorts-rayon-empoisonne"
       ],
-      "carac": "charisme",
+      "carac": "sagesse",
       "dd": 12
      }
     },
     "effets_propres": [
-     {
-      "brique": "modificateur",
-      "quand": "toujours",
-      "nom": "Passage invisible",
-      "chiffre": "invisible_a_volonte",
-      "valeur": true,
-      "duree": {
-       "type": "permanent"
-      },
-      "fin_si": [
-       "attaque_ou_sort"
-      ],
-      "id": "monstres-guenaude-verte@propres#1"
-     },
      {
       "brique": "modificateur",
       "quand": "toujours",
@@ -3095,10 +3680,13 @@
       "duree": {
        "type": "permanent"
       },
-      "id": "monstres-guenaude-verte@propres#2"
+      "id": "monstres-guenaude-verte@propres#1"
      }
     ],
-    "verification_14_dec": "doute : liste de sorts innés"
+    "notes": [
+     "Magie d'assemblée (hors combat) non recettée."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3108,23 +3696,48 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
+     "capacites-poison-a-la-touche",
+     "capacites-malediction-au-contact",
+     "capacites-injonction-lugubre",
      "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-multiattaque": {
-      "nombre": 2,
-      "attaques": "2 griffes (malédiction)"
+      "nombre": 3,
+      "attaques": "3 Contacts maudits +3d12 nécrotiques"
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 3,
+       "faces": 12,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "necrotique",
+      "attaque": "contact_maudit",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
+     },
+     "capacites-malediction-au-contact": {
+      "attaque": "contact_maudit",
+      "effets": [
+       "pas_de_benefice_des_repos"
+      ]
      },
      "capacites-sorts-innes": {
       "sorts": [
-       "sorts-detection-des-pensees",
        "sorts-deguisement",
+       "sorts-detection-de-la-magie",
+       "sorts-detection-des-pensees",
+       "sorts-illusion-mineure",
+       "sorts-main-du-mage",
+       "sorts-changement-de-plan",
        "sorts-image-majeure",
-       "sorts-charme-personne",
-       "sorts-suggestion",
-       "sorts-domination-de-personne",
-       "sorts-vol",
-       "sorts-terreur"
+       "sorts-invisibilite",
+       "sorts-vol"
       ],
       "carac": "charisme",
       "dd": 18
@@ -3134,16 +3747,16 @@
      {
       "brique": "modificateur",
       "quand": "toujours",
-      "nom": "Immunité aux sorts",
-      "chiffre": "immunite_sorts_niveau_max",
-      "valeur": 6,
+      "nom": "Résistance à la magie suprême",
+      "chiffre": "reussite_auto_sauvegardes_contre_sorts",
+      "valeur": true,
       "duree": {
        "type": "permanent"
       },
       "id": "monstres-rakshasa@propres#1"
      }
     ],
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3153,24 +3766,29 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
+     "capacites-renverse-a-la-touche",
      "capacites-lancer-de-rocher"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 massues"
+      "attaques": "Arbre-massue ou Lancer de détritus"
+     },
+     "capacites-renverse-a-la-touche": {
+      "attaque": "arbre_massue",
+      "taille_max": "grande"
      },
      "capacites-lancer-de-rocher": {
       "portee": 12,
       "des": {
-       "nombre": 3,
+       "nombre": 2,
        "faces": 10,
        "bonus": 5
       },
-      "effet": null
+      "effet": "Empoisonné jusqu'à la fin de son tour suivant, sans jet"
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3180,42 +3798,41 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-lancer-de-rocher",
-     "capacites-faux-semblant"
+     "capacites-lancer-de-rocher"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 massues"
+      "attaques": "Gourdin de pierre ou Rocher"
      },
      "capacites-lancer-de-rocher": {
       "portee": 12,
       "des": {
-       "nombre": 4,
-       "faces": 10,
+       "nombre": 2,
+       "faces": 8,
        "bonus": 6
       },
-      "effet": "à terre (For DD 17)"
+      "effet": "à terre sans jet (taille G au plus)"
      }
     },
     "effets_propres": [
      {
       "brique": "declencheur",
       "quand": "toujours",
-      "evenement": "rocher_lance_sur_moi",
+      "evenement": "touche_a_distance_contondant_perforant_tranchant",
       "condition": [],
-      "limite": "1_par_round",
+      "limite": "recharge_5_6",
       "effets": [
        {
         "brique": "resultat_force",
-        "valeur": "rattrape_si_dex_dd_10",
+        "valeur": "degats_reduits_de_1d10_plus_6",
         "id": "monstres-geant-de-pierre@propres#1.1"
        }
       ],
       "id": "monstres-geant-de-pierre@propres#1"
      }
     ],
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3225,37 +3842,28 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-lancer-de-rocher",
      "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 morgensterns"
-     },
-     "capacites-lancer-de-rocher": {
-      "portee": 12,
-      "des": {
-       "nombre": 4,
-       "faces": 10,
-       "bonus": 8
-      },
-      "effet": null
+      "attaques": "Masse d'armes tonitruante ou Nuage de tonnerre (Neutralisé)"
      },
      "capacites-sorts-innes": {
       "sorts": [
        "sorts-detection-de-la-magie",
        "sorts-lumiere",
        "sorts-nappe-de-brouillard",
-       "sorts-vol",
+       "sorts-controle-du-climat",
        "sorts-forme-gazeuse",
-       "sorts-levitation"
+       "sorts-telekinesie",
+       "sorts-foulee-brumeuse"
       ],
       "carac": "charisme",
       "dd": 15
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3265,35 +3873,26 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-lancer-de-rocher",
-     "capacites-souffle"
+     "capacites-aspersion-de-zone"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 épées à deux mains"
+      "attaques": "Épée des orages ou Foudroiement (Assourdi et Aveuglé)"
      },
-     "capacites-lancer-de-rocher": {
-      "portee": 20,
+     "capacites-aspersion-de-zone": {
+      "forme": "cylindre",
+      "taille": 2,
       "des": {
-       "nombre": 4,
-       "faces": 12,
-       "bonus": 9
-      },
-      "effet": null
-     },
-     "capacites-souffle": {
-      "forme": "ligne",
-      "taille": 20,
-      "des": {
-       "nombre": 12,
-       "faces": 8,
+       "nombre": 10,
+       "faces": 10,
        "bonus": 0
       },
       "type": "foudre",
       "stat": "dexterite",
-      "dd": 17,
-      "variante": "éclair à 100 m, une cible ou ligne"
+      "dd": 18,
+      "etat": null,
+      "recharge": "5-6"
      }
     },
     "effets_propres": [
@@ -3309,7 +3908,7 @@
       "id": "monstres-geant-des-tempetes@propres#1"
      }
     ],
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3319,15 +3918,36 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-deux-tetes"
+     "capacites-renverse-a-la-touche"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "hache + morgenstern"
+      "attaques": "Hache d'armes + Morgenstern"
+     },
+     "capacites-renverse-a-la-touche": {
+      "attaque": "hache_d_armes",
+      "taille_max": "grande"
      }
     },
-    "verification_14_dec": "ok"
+    "effets_propres": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Morgenstern",
+      "chiffre": "desavantage_prochaine_attaque_de_la_cible",
+      "valeur": true,
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "id": "monstres-ettin@propres#1"
+     }
+    ],
+    "notes": [
+     "2024 : immunités d'état (Assourdi, Aveuglé, Charmé, Effrayé, Étourdi, Inconscient) à la place de Deux têtes."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3342,14 +3962,17 @@
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 3,
-      "attaques": "morsure + 2 griffes"
+      "attaques": "3 Saignées"
      },
      "capacites-regeneration": {
-      "pv": 10,
+      "pv": 15,
       "sauf": "acide_ou_feu"
      }
     },
-    "verification_14_dec": "ok"
+    "notes": [
+     "Membres abominables (4/jour) et Charge (action bonus, demi-vitesse) non recettés ; le troll ne meurt que s'il commence son tour à 0 PV sans régénérer."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3380,7 +4003,10 @@
       "par_jour": 1
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "Absent du SRD 5.2 (À décider)."
+    ],
+    "verification_15_dec": "fiche 2014 gardée : absent du SRD 5.2 (À décider)"
    }
   },
   {
@@ -3407,7 +4033,10 @@
       "effet": null
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "Absent du SRD 5.2 (À décider)."
+    ],
+    "verification_15_dec": "fiche 2014 gardée : absent du SRD 5.2 (À décider)"
    }
   },
   {
@@ -3417,22 +4046,21 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-parade",
-     "capacites-commandement"
+     "capacites-parade"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 épées (chevalier, chef bandit : 3)"
+      "attaques": "2 attaques (chef de bande, chevalier, vétéran)"
      },
      "capacites-parade": {
       "bonus": 2
      }
     },
     "notes": [
-     "Garde et bandit : une attaque, aucun pouvoir."
+     "Garde et bandit : une attaque, aucun pouvoir. Chevalier : +1d8 radiants. Commandement disparaît en 2024."
     ],
-    "verification_14_dec": "doute : regroupe 4 fiches D&D"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3441,22 +4069,35 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-assassinat",
-     "capacites-attaque-sournoise",
-     "capacites-evasion",
      "capacites-ruse",
-     "capacites-multiattaque"
+     "capacites-multiattaque",
+     "capacites-poison-a-la-touche"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 épées courtes"
+      "attaques": "2 attaques (éclaireur), 3 (assassin)"
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 2,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "poison",
+      "attaque": "toutes",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
      }
     },
     "notes": [
-     "Attaque sournoise : 1d6 éclaireur, 2d6 espion, 4d6 assassin. Assassinat et Évasion : assassin seulement."
+     "2024 : plus d'Attaque sournoise ni d'Assassinat. Espion +2d6 poison ; assassin +5d6 (contact, Empoisonné) ou +6d6 (distance), Esquive totale. Éclaireur : aucun pouvoir."
     ],
-    "verification_14_dec": "doute : regroupe 3 fiches"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3473,9 +4114,9 @@
      }
     },
     "notes": [
-     "Parade : noble seulement."
+     "Parade : noble seulement. Roturier : Formation (une compétence avec Avantage)."
     ],
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3489,41 +4130,30 @@
     "parametres": {
      "capacites-sorts-innes": {
       "sorts": [
-       "sorts-flamme-sacree",
-       "sorts-mot-de-guerison",
-       "sorts-soins",
-       "sorts-benediction",
-       "sorts-fleau",
-       "sorts-arme-spirituelle",
-       "sorts-esprits-gardiens",
+       "sorts-lumiere",
+       "sorts-thaumaturgie",
+       "sorts-injonction",
        "sorts-immobilisation-de-personne",
+       "sorts-arme-spirituelle",
+       "sorts-benediction",
+       "sorts-mot-de-guerison",
+       "sorts-sanctuaire",
+       "sorts-esprits-gardiens",
+       "sorts-dissipation-de-la-magie",
+       "sorts-restauration-partielle",
+       "sorts-druidisme",
        "sorts-enchevetrement",
-       "sorts-gourdin-magique"
+       "sorts-vague-tonnante",
+       "sorts-rayon-de-lune"
       ],
       "carac": "sagesse",
       "dd": 13
      }
     },
-    "effets_propres": [
-     {
-      "brique": "modificateur",
-      "quand": "toujours",
-      "nom": "Dévotion obscure",
-      "chiffre": "avantage_sauvegarde_contre",
-      "valeur": [
-       "etats-charme",
-       "etats-effraye"
-      ],
-      "duree": {
-       "type": "permanent"
-      },
-      "id": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru@propres#1"
-     }
-    ],
     "notes": [
-     "Cultiste et fanatique : Dévotion obscure ; acolyte, prêtre, druide : sorts selon le rang."
+     "2024 : plus de Dévotion obscure. Fanatique DD 12 ; prêtre et druide DD 13 ; armes avec dégâts « en plus » (nécrotique, radiant, poison)."
     ],
-    "verification_14_dec": "doute : regroupe 5 fiches"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3532,30 +4162,36 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
+     "capacites-multiattaque",
      "capacites-sorts-innes",
      "capacites-resistance-a-la-magie"
     ],
     "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "3 Jaillissements arcaniques (4 pour l'archimage)"
+     },
      "capacites-sorts-innes": {
       "sorts": [
-       "sorts-projectile-magique",
-       "sorts-bouclier",
+       "sorts-armure-du-mage",
+       "sorts-detection-de-la-magie",
        "sorts-boule-de-feu",
-       "sorts-contresort",
+       "sorts-invisibilite",
        "sorts-cone-de-froid",
-       "sorts-invisibilite-superieure",
-       "sorts-lenteur",
        "sorts-vol",
-       "sorts-mur-de-force"
+       "sorts-foulee-brumeuse",
+       "sorts-bouclier",
+       "sorts-contresort",
+       "sorts-eclair"
       ],
       "carac": "intelligence",
       "dd": 14
      }
     },
     "notes": [
-     "Résistance à la magie et mur de force : archimage seulement (DD 17)."
+     "Résistance à la magie : archimage seulement (DD 17). Magie protectrice 3/jour : bouclier ou contresort."
     ],
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3564,10 +4200,19 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-brute",
-     "capacites-attaque-surprise"
+     "capacites-agrippe-a-la-touche"
     ],
-    "verification_14_dec": "ok"
+    "parametres": {
+     "capacites-agrippe-a-la-touche": {
+      "dd": 12,
+      "attaque": "empoignade",
+      "entrave": false
+     }
+    },
+    "notes": [
+     "2024 : plus de Brute ni d'Attaque surprise ; Marteau léger avec Avantage contre la cible agrippée."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3579,7 +4224,7 @@
      "capacites-tactique-de-meute",
      "capacites-sensibilite-au-soleil"
     ],
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3590,7 +4235,7 @@
     "capacites": [
      "capacites-dechainement"
     ],
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3599,20 +4244,23 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
+     "capacites-tactique-de-meute",
      "capacites-multiattaque",
-     "capacites-immunite-armes-ordinaires",
      "capacites-lycanthropie"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "morsure + griffes"
+      "attaques": "Éraflure ou Arc long (une peut être Morsure)"
      },
      "capacites-lycanthropie": {
       "dd": 12
      }
     },
-    "verification_14_dec": "ok"
+    "notes": [
+     "2024 : plus d'immunité aux armes ordinaires."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3622,6 +4270,7 @@
    "data": {
     "capacites": [
      "capacites-agrippe-a-la-touche",
+     "capacites-poison-a-la-touche",
      "capacites-jet-d-acide"
     ],
     "parametres": {
@@ -3630,17 +4279,35 @@
       "attaque": "morsure",
       "entrave": false
      },
-     "capacites-jet-d-acide": {
-      "taille": 6,
+     "capacites-poison-a-la-touche": {
       "des": {
-       "nombre": 3,
+       "nombre": 1,
        "faces": 6,
        "bonus": 0
       },
-      "dd": 13
+      "dd": null,
+      "type": "acide",
+      "attaque": "morsure",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
+     },
+     "capacites-jet-d-acide": {
+      "taille": 6,
+      "des": {
+       "nombre": 4,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": 12
      }
     },
-    "verification_14_dec": "ok"
+    "notes": [
+     "Aspersion acide : recharge 6 seulement."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3649,9 +4316,30 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-bond-prodigieux"
+     "capacites-multiattaque",
+     "capacites-aspersion-de-zone"
     ],
-    "verification_14_dec": "ok"
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Morsures"
+     },
+     "capacites-aspersion-de-zone": {
+      "forme": "saut",
+      "taille": 3,
+      "des": {
+       "nombre": 3,
+       "faces": 12,
+       "bonus": 0
+      },
+      "type": "contondant",
+      "stat": "dexterite",
+      "dd": 15,
+      "etat": "etats-a-terre",
+      "recharge": null
+     }
+    },
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3660,25 +4348,30 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-charge",
-     "capacites-multiattaque"
+     "capacites-multiattaque",
+     "capacites-aspersion-de-zone"
     ],
     "parametres": {
-     "capacites-charge": {
-      "bonus": {
-       "nombre": 3,
-       "faces": 6,
-       "bonus": 0
-      },
-      "dd": null,
-      "suite": "pique seulement, pas de à terre"
-     },
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "pique + sabots ou 2 flèches"
+      "attaques": "Pique ou Arc long"
+     },
+     "capacites-aspersion-de-zone": {
+      "forme": "charge_traversante",
+      "taille": null,
+      "des": {
+       "nombre": 1,
+       "faces": 6,
+       "bonus": 4
+      },
+      "type": "contondant",
+      "stat": "force",
+      "dd": 14,
+      "etat": "etats-a-terre",
+      "recharge": "5-6"
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3688,12 +4381,18 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-souffle"
+     "capacites-renverse-a-la-touche",
+     "capacites-souffle",
+     "capacites-degats-si-avantage"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 3,
-      "attaques": "morsure + cornes + griffes"
+      "attaques": "Coup de bélier + Griffe + Morsure (Griffe remplaçable par le souffle)"
+     },
+     "capacites-renverse-a-la-touche": {
+      "attaque": "coup_de_belier",
+      "taille_max": "moyenne"
      },
      "capacites-souffle": {
       "forme": "cone",
@@ -3707,9 +4406,16 @@
       "stat": "dexterite",
       "dd": 15,
       "variante": null
+     },
+     "capacites-degats-si-avantage": {
+      "des": {
+       "nombre": 2,
+       "faces": 6,
+       "bonus": 0
+      }
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3725,7 +4431,7 @@
       "dd": 11
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3742,24 +4448,28 @@
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "morsure + griffes"
+      "attaques": "Griffe + Morsure"
+     },
+     "capacites-toile-ettercap": {
+      "note": "2024 : Filandre, JS Dex DD 12 ; Traction en action bonus (5 cases)"
      },
      "capacites-poison-a-la-touche": {
       "des": {
        "nombre": 1,
-       "faces": 8,
+       "faces": 4,
        "bonus": 0
       },
-      "dd": 11,
+      "dd": null,
+      "type": "poison",
       "attaque": "morsure",
       "duree": {
        "type": "rounds",
-       "valeur": 10
+       "valeur": 1
       },
-      "etat": "si_echec"
+      "etat": "si_touche"
      }
     },
-    "verification_14_dec": "doute : poison 1d8 sans maintien de DD fixe"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3768,15 +4478,21 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-multiattaque"
+     "capacites-multiattaque",
+     "capacites-agrippe-a-la-touche"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "bec + griffes"
+      "attaques": "2 Saignées"
+     },
+     "capacites-agrippe-a-la-touche": {
+      "dd": 14,
+      "attaque": "saignee",
+      "entrave": false
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3785,19 +4501,14 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-multiattaque",
      "capacites-chant-envoutant"
     ],
     "parametres": {
-     "capacites-multiattaque": {
-      "nombre": 2,
-      "attaques": "griffes + gourdin"
-     },
      "capacites-chant-envoutant": {
       "dd": 11
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3806,15 +4517,16 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-multiattaque"
+     "capacites-multiattaque",
+     "capacites-repli-aerien"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "bec + griffes"
+      "attaques": "2 Saignées"
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3828,10 +4540,10 @@
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "bec + griffes"
+      "attaques": "2 Saignées"
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3845,23 +4557,13 @@
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 3,
-      "attaques": "morsure + 2 griffes ou 3 pointes"
+      "attaques": "Saignée ou Piquant caudal, au choix"
      }
     },
-    "effets_propres": [
-     {
-      "brique": "modificateur",
-      "quand": "toujours",
-      "nom": "Pointes de queue",
-      "chiffre": "munitions",
-      "valeur": 24,
-      "duree": {
-       "type": "repos_long"
-      },
-      "id": "monstres-manticore@propres#1"
-     }
+    "notes": [
+     "2024 : plus de limite de piquants."
     ],
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3870,21 +4572,36 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-faux-semblant",
-     "capacites-agrippe-a-la-touche"
+     "capacites-agrippe-a-la-touche",
+     "capacites-poison-a-la-touche"
     ],
     "parametres": {
      "capacites-agrippe-a-la-touche": {
       "dd": 13,
       "attaque": "pseudopode",
       "entrave": false
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 1,
+       "faces": 8,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "acide",
+      "attaque": "toutes",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
      }
     },
     "effets_propres": [
      {
       "brique": "modificateur",
       "quand": "toujours",
-      "nom": "Adhésif",
+      "nom": "Engluage",
       "chiffre": "colle_aux_objets",
       "valeur": true,
       "duree": {
@@ -3893,7 +4610,10 @@
       "id": "monstres-mimique@propres#1"
      }
     ],
-    "verification_14_dec": "ok"
+    "notes": [
+     "Morsure 2d8+3 contre une cible agrippée. 2024 : plus de Faux-semblant ; Changement d'aspect en action bonus."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3908,7 +4628,7 @@
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "bec + serres"
+      "attaques": "2 Becs (un peut être Serres)"
      },
      "capacites-agrippe-a-la-touche": {
       "dd": 19,
@@ -3916,7 +4636,7 @@
       "entrave": true
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3927,37 +4647,46 @@
     "capacites": [
      "capacites-multiattaque",
      "capacites-rugissement",
-     "capacites-resistance-a-la-magie",
+     "capacites-resistance-legendaire",
      "capacites-actions-legendaires",
      "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 griffes"
+      "attaques": "2 Griffes + Rugissement"
+     },
+     "capacites-rugissement": {
+      "dd": 20
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
      },
      "capacites-actions-legendaires": {
       "nombre": 3,
       "options": [
-       "griffe",
-       "téléportation (2)",
-       "sort (3)"
+       "Poids des années (Épuisement, Con DD 16)",
+       "Traque arcanique (téléport 6 cases + Griffe)"
       ]
      },
      "capacites-sorts-innes": {
       "sorts": [
-       "sorts-flamme-sacree",
        "sorts-detection-du-mal-et-du-bien",
+       "sorts-thaumaturgie",
+       "sorts-detection-de-la-magie",
        "sorts-dissipation-de-la-magie",
-       "sorts-bannissement",
-       "sorts-fleau",
-       "sorts-soins"
+       "sorts-festin-des-heros",
+       "sorts-restauration-supreme",
+       "sorts-zone-de-verite"
       ],
       "carac": "sagesse",
-      "dd": 18
+      "dd": 20
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "Rugissement 2024 : 1er Effrayé, 2e Paralysé, 3e 8d10 tonnerre et à terre, DD 20 ; la recette générique (DD 18, 2e Assourdi) est celle de 2014 et doit suivre ces paramètres."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -3967,37 +4696,45 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-avaler",
-     "capacites-poison-a-la-touche"
+     "capacites-poison-a-la-touche",
+     "capacites-agrippe-a-la-touche",
+     "capacites-avaler"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "morsure + dard"
-     },
-     "capacites-avaler": {
-      "degats": {
-       "nombre": 6,
-       "faces": 6,
-       "bonus": 0
-      },
-      "sortie": "30 dégâts en un tour depuis l'intérieur, Con DD 21"
+      "attaques": "Dard caudal + Morsure"
      },
      "capacites-poison-a-la-touche": {
       "des": {
-       "nombre": 12,
+       "nombre": 10,
        "faces": 6,
        "bonus": 0
       },
-      "dd": 19,
+      "dd": null,
+      "type": "poison",
       "attaque": "dard",
       "duree": {
-       "type": "instantane"
+       "type": "rounds",
+       "valeur": 1
       },
       "etat": "aucun"
+     },
+     "capacites-agrippe-a-la-touche": {
+      "dd": 19,
+      "attaque": "morsure",
+      "entrave": true
+     },
+     "capacites-avaler": {
+      "degats": {
+       "nombre": 5,
+       "faces": 6,
+       "bonus": 0
+      },
+      "sortie": "30 dégâts en un tour depuis l'intérieur, Con DD 21 ; 2024 : action bonus, JS For DD 19, cible agrippée"
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4006,12 +4743,14 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-morsure-qui-renverse"
+     "capacites-expose-a-la-touche"
     ],
-    "notes": [
-     "DD 13 pour le worg (la recette J1 dit 11, celle du loup) : paramètre à ajouter."
-    ],
-    "verification_14_dec": "corrigé : renversement DD 13"
+    "parametres": {
+     "capacites-expose-a-la-touche": {
+      "attaque": "morsure"
+     }
+    },
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4022,20 +4761,19 @@
     "capacites": [
      "capacites-multiattaque",
      "capacites-lancer-de-rocher",
-     "capacites-faux-semblant",
      "capacites-animer-les-arbres"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 coups"
+      "attaques": "2 Coups"
      },
      "capacites-lancer-de-rocher": {
-      "portee": 12,
+      "portee": 36,
       "des": {
        "nombre": 4,
        "faces": 10,
-       "bonus": 5
+       "bonus": 6
       },
       "effet": null
      }
@@ -4053,7 +4791,10 @@
       "id": "monstres-sylvanien-treant@propres#1"
      }
     ],
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "2024 : Pluie d'écorce (perforant) ; plus de Faux-semblant."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4061,10 +4802,11 @@
    "from": "monstres-arbre-eveille",
    "t": 1796990000000,
    "data": {
-    "capacites": [
-     "capacites-faux-semblant"
+    "capacites": [],
+    "notes": [
+     "2024 : aucun pouvoir (allonge 2 cases)."
     ],
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4075,7 +4817,10 @@
     "capacites": [
      "capacites-faux-semblant"
     ],
-    "verification_14_dec": "ok"
+    "notes": [
+     "Absent du SRD 5.2 : fiche 2014 gardée (À décider ; le plus proche : Arbuste éveillé)."
+    ],
+    "verification_15_dec": "fiche 2014 gardée : absent du SRD 5.2 (À décider)"
    }
   },
   {
@@ -4084,16 +4829,42 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
+     "capacites-multiattaque",
+     "capacites-poison-a-la-touche",
      "capacites-paralysie-au-contact"
     ],
     "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Morsures +1d6 nécrotiques (ou Griffe paralysante)"
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 1,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "necrotique",
+      "attaque": "morsure",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
+     },
      "capacites-paralysie-au-contact": {
       "dd": 10,
-      "attaque": "griffes",
-      "exclus": "cible_pas_elfe"
+      "attaque": "griffe",
+      "exclus": "cible_pas_elfe",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "sauvegarde_chaque_tour": false
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4103,33 +4874,43 @@
    "data": {
     "capacites": [
      "capacites-paralysie-au-contact",
-     "capacites-puanteur"
+     "capacites-puanteur",
+     "capacites-poison-a-la-touche"
     ],
     "parametres": {
      "capacites-paralysie-au-contact": {
       "dd": 10,
-      "attaque": "griffes",
-      "exclus": "aucun"
+      "attaque": "griffe",
+      "exclus": "aucun",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "sauvegarde_chaque_tour": false
      },
      "capacites-puanteur": {
       "dd": 10
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 2,
+       "faces": 8,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "necrotique",
+      "attaque": "morsure",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
      }
     },
-    "effets_propres": [
-     {
-      "brique": "modificateur",
-      "quand": "toujours",
-      "nom": "Défi au renvoi",
-      "chiffre": "avantage_contre_renvoi",
-      "valeur": true,
-      "duree": {
-       "type": "permanent"
-      },
-      "aura": 6,
-      "id": "monstres-bleme-ghast@propres#1"
-     }
+    "notes": [
+     "2024 : plus de Défi au renvoi ; Griffe OU Morsure (pas de multiattaque)."
     ],
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4139,7 +4920,6 @@
    "data": {
     "capacites": [
      "capacites-drain-de-force",
-     "capacites-intangible",
      "capacites-sensibilite-au-soleil"
     ],
     "effets_propres": [
@@ -4156,7 +4936,10 @@
       "id": "monstres-ombre@propres#1"
      }
     ],
-    "verification_14_dec": "ok"
+    "notes": [
+     "2024 : plus d'Intangible ; résistances acide, feu, foudre, froid, tonnerre ; Informe."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4171,11 +4954,11 @@
     ],
     "parametres": {
      "capacites-absorption-de-vie": {
-      "dd": 10,
+      "dd": null,
       "attaque": "absorption_de_vie"
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4185,20 +4968,36 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
+     "capacites-poison-a-la-touche",
      "capacites-absorption-de-vie",
      "capacites-sensibilite-au-soleil"
     ],
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 épées ou 2 arcs (une peut être Absorption de vie)"
+      "attaques": "Épée ou Arc nécrotiques (une peut être Absorption de vie)"
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 1,
+       "faces": 8,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "necrotique",
+      "attaque": "toutes",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
      },
      "capacites-absorption-de-vie": {
       "dd": 13,
       "attaque": "absorption_de_vie"
      }
     },
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4207,19 +5006,24 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-visage-horrifiant",
+     "capacites-multiattaque",
      "capacites-possession",
      "capacites-intangible"
     ],
     "parametres": {
-     "capacites-visage-horrifiant": {
-      "dd": 13
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Contacts flétrissants"
      },
      "capacites-possession": {
-      "dd": 13
+      "dd": 13,
+      "note": "2024 : recharge 6"
      }
     },
-    "verification_14_dec": "ok"
+    "notes": [
+     "2024 : plus de Visage horrifiant ; Forme éthérée."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4240,7 +5044,10 @@
       "dd": 13
      }
     },
-    "verification_14_dec": "ok"
+    "notes": [
+     "Absent du SRD 5.2 : fiche 2014 gardée (À décider)."
+    ],
+    "verification_15_dec": "fiche 2014 gardée : absent du SRD 5.2 (À décider)"
    }
   },
   {
@@ -4250,44 +5057,69 @@
    "data": {
     "capacites": [
      "capacites-multiattaque",
-     "capacites-regard-terrifiant",
-     "capacites-pourriture-de-momie",
+     "capacites-regard-effroyable",
+     "capacites-poison-a-la-touche",
+     "capacites-malediction-au-contact",
      "capacites-resistance-a-la-magie",
+     "capacites-resistance-legendaire",
      "capacites-actions-legendaires",
      "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-multiattaque": {
-      "nombre": 2,
-      "attaques": "regard + poing"
+      "nombre": 1,
+      "attaques": "Poing putréfié ou Conduit d'énergie négative, + Regard effroyable"
      },
-     "capacites-regard-terrifiant": {
-      "dd": 16
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 3,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "necrotique",
+      "attaque": "poing",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
      },
-     "capacites-pourriture-de-momie": {
-      "dd": 16
+     "capacites-malediction-au-contact": {
+      "attaque": "poing",
+      "effets": [
+       "pas_de_soins",
+       "pas_de_repos_long",
+       "pv_max_-3d6_par_24h"
+      ]
+     },
+     "capacites-resistance-legendaire": {
+      "par_jour": 3
      },
      "capacites-actions-legendaires": {
       "nombre": 3,
       "options": [
        "attaque",
-       "aveuglement de poussière",
-       "mot blasphématoire (2)",
-       "tourbillon de sable (2)"
+       "Injonction effroyable",
+       "Regard de biais"
       ]
      },
      "capacites-sorts-innes": {
       "sorts": [
-       "sorts-flamme-sacree",
-       "sorts-immobilisation-de-personne",
        "sorts-dissipation-de-la-magie",
-       "sorts-fleau"
+       "sorts-thaumaturgie",
+       "sorts-animation-des-morts",
+       "sorts-contamination",
+       "sorts-fleau-d-insectes"
       ],
       "carac": "sagesse",
       "dd": 17
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "À décider en Mort rare : « tombe à 0 PV = réduit en poussière » ; la momie n'est pas parmi les 6 qui achèvent. Proposé : sans effet sur les héros."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4297,45 +5129,60 @@
    "data": {
     "capacites": [
      "capacites-resistance-legendaire",
+     "capacites-multiattaque",
      "capacites-paralysie-au-contact",
      "capacites-actions-legendaires",
      "capacites-sorts-innes"
     ],
     "parametres": {
      "capacites-resistance-legendaire": {
-      "par_jour": 3
+      "par_jour": 4
+     },
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "Contact paralysant ou Explosion occulte"
      },
      "capacites-paralysie-au-contact": {
-      "dd": 18,
-      "attaque": "toucher_paralysant",
-      "exclus": "aucun"
+      "dd": null,
+      "attaque": "contact_paralysant",
+      "exclus": "aucun",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "sauvegarde_chaque_tour": false
      },
      "capacites-actions-legendaires": {
       "nombre": 3,
       "options": [
-       "tour de magie",
-       "toucher paralysant (2)",
-       "regard effrayant (2)",
-       "perturber la vie 6d6 (3)"
+       "Regard horrifique (terreur)",
+       "Téléportation funeste (2d10 nécrotiques)",
+       "Trouble vital (9d6, Con DD 20)"
       ]
      },
      "capacites-sorts-innes": {
       "sorts": [
-       "sorts-projectile-magique",
-       "sorts-bouclier",
        "sorts-boule-de-feu",
-       "sorts-contresort",
-       "sorts-cone-de-froid",
-       "sorts-invisibilite-superieure",
+       "sorts-detection-de-la-magie",
+       "sorts-detection-des-pensees",
        "sorts-dissipation-de-la-magie",
-       "sorts-mur-de-force",
-       "sorts-doigt-de-mort"
+       "sorts-eclair",
+       "sorts-invisibilite",
+       "sorts-main-du-mage",
+       "sorts-animation-des-morts",
+       "sorts-changement-de-plan",
+       "sorts-porte-dimensionnelle",
+       "sorts-chaine-d-eclairs",
+       "sorts-doigt-de-mort",
+       "sorts-mot-de-pouvoir-mortel",
+       "sorts-bouclier",
+       "sorts-contresort"
       ],
       "carac": "intelligence",
       "dd": 20
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4364,7 +5211,10 @@
       ]
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "Absent du SRD 5.2 (À décider)."
+    ],
+    "verification_15_dec": "fiche 2014 gardée : absent du SRD 5.2 (À décider)"
    }
   },
   {
@@ -4373,25 +5223,46 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-regeneration",
-     "capacites-charme-du-vampire",
-     "capacites-morsure-du-vampire",
      "capacites-multiattaque",
+     "capacites-poison-a-la-touche",
+     "capacites-agrippe-a-la-touche",
+     "capacites-morsure-du-vampire",
+     "capacites-charme-du-vampire",
      "capacites-pattes-d-araignee",
      "capacites-resistance-legendaire",
      "capacites-actions-legendaires"
     ],
     "parametres": {
-     "capacites-regeneration": {
-      "pv": 20,
-      "sauf": "radiant_ou_eau_courante"
-     },
-     "capacites-charme-du-vampire": {
-      "dd": 17
-     },
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "coup + morsure"
+      "attaques": "2 Frappes funéraires +2d6 nécrotiques + Morsure"
+     },
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 2,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "necrotique",
+      "attaque": "frappe",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
+     },
+     "capacites-agrippe-a-la-touche": {
+      "dd": 14,
+      "attaque": "frappe",
+      "entrave": false
+     },
+     "capacites-morsure-du-vampire": {
+      "note": "2024 : JS Con DD 17, 1d4+4 perforants + 3d8 nécrotiques"
+     },
+     "capacites-charme-du-vampire": {
+      "dd": 17,
+      "note": "2024 : recharge 5-6, charme-personne 24 h"
      },
      "capacites-resistance-legendaire": {
       "par_jour": 3
@@ -4399,13 +5270,15 @@
      "capacites-actions-legendaires": {
       "nombre": 3,
       "options": [
-       "déplacement",
-       "coup",
-       "morsure (2)"
+       "déplacement + Frappe funéraire",
+       "Subjugation (injonction)"
       ]
      }
     },
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "2024 : plus de Régénération ; Échappatoire brumeuse à 0 PV."
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4414,23 +5287,26 @@
    "t": 1796990000000,
    "data": {
     "capacites": [
-     "capacites-consommer-la-vie",
+     "capacites-festin-d-essence-vitale",
      "capacites-intangible"
     ],
     "effets_propres": [
      {
       "brique": "modificateur",
       "quand": "toujours",
-      "nom": "Invisibilité",
+      "nom": "Disparition",
       "chiffre": "invisible_a_volonte",
       "valeur": true,
       "duree": {
        "type": "permanent"
       },
+      "fin_si": [
+       "attaque_ou_festin"
+      ],
       "id": "monstres-feu-follet@propres#1"
      }
     ],
-    "verification_14_dec": "ok"
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -4479,7 +5355,204 @@
       "id": "monstres-chevalier-de-la-mort@propres#1"
      }
     ],
-    "verification_14_dec": "non relu (FP > 5)"
+    "notes": [
+     "Absent du SRD 5.2 : fiche 2014 gardée (À décider)."
+    ],
+    "verification_15_dec": "fiche 2014 gardée : absent du SRD 5.2 (À décider)"
+   }
+  }
+ ],
+ "correctifs_j1_2024": [
+  {
+   "type": "monstre",
+   "from": "monstres-loup",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-tactique-de-meute",
+     "capacites-renverse-a-la-touche"
+    ],
+    "remplace": "j1/recettes_j1.json correctifs_monstres",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR",
+    "parametres": {
+     "capacites-renverse-a-la-touche": {
+      "attaque": "morsure",
+      "taille_max": "moyenne"
+     }
+    },
+    "notes": [
+     "Remplace capacites-morsure-qui-renverse (2014, For DD 11) : à terre sans jet."
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-gobelin",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-fuite-agile",
+     "capacites-degats-si-avantage"
+    ],
+    "remplace": "j1/recettes_j1.json correctifs_monstres",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR",
+    "parametres": {
+     "capacites-degats-si-avantage": {
+      "des": {
+       "nombre": 1,
+       "faces": 4,
+       "bonus": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-chef-de-bande-gobelin-leger",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-fuite-agile",
+     "capacites-degats-si-avantage"
+    ],
+    "remplace": "j1/recettes_j1.json correctifs_monstres",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR",
+    "parametres": {
+     "capacites-degats-si-avantage": {
+      "des": {
+       "nombre": 1,
+       "faces": 4,
+       "bonus": 0
+      }
+     }
+    },
+    "notes": [
+     "Fiche propre au jeu (chef allégé du donjon J1), gardée : le Chef gobelin 2024 (FP 1) est trop fort pour un héros seul de J1 (47 % contre 83 %)."
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-hobgobelin",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-tactique-de-meute",
+     "capacites-poison-a-la-touche"
+    ],
+    "remplace": "j1/recettes_j1.json correctifs_monstres",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR",
+    "parametres": {
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 3,
+       "faces": 4,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "poison",
+      "attaque": "arc_long",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
+     }
+    },
+    "notes": [
+     "Remplace capacites-avantage-martial (disparu en 2024)."
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-orc",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-agressif"
+    ],
+    "remplace": "j1/recettes_j1.json correctifs_monstres",
+    "verification_15_dec": "absent du SRD 5.2",
+    "notes": [
+     "Absent du SRD 5.2 : fiche 2014 gardée (À décider)."
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-squelette",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [],
+    "remplace": "j1/recettes_j1.json correctifs_monstres",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR",
+    "notes": [
+     "Aucun pouvoir ; immunités Empoisonné et Épuisement, vulnérable au contondant."
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-zombie",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-tenacite-des-morts-vivants"
+    ],
+    "remplace": "j1/recettes_j1.json correctifs_monstres",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR",
+    "notes": [
+     "Inchangé en 2024 (JS Con DD 5 + dégâts, sauf radiant ou critique)."
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-araignee-geante",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [
+     "capacites-poison-a-la-touche",
+     "capacites-toile",
+     "capacites-pattes-d-araignee"
+    ],
+    "remplace": "j1/recettes_j1.json correctifs_monstres",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR",
+    "parametres": {
+     "capacites-poison-a-la-touche": {
+      "des": {
+       "nombre": 2,
+       "faces": 6,
+       "bonus": 0
+      },
+      "dd": null,
+      "type": "poison",
+      "attaque": "morsure",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "etat": "aucun"
+     }
+    },
+    "notes": [
+     "Remplace capacites-morsure-venimeuse (2014, 2d8 avec jet) : +2d6 poison sans jet. Toile 2024 : JS Dex DD 13, 12 cases, recharge 5-6 (la recette J1 utilise un jet d'attaque : paramètre à changer)."
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-ogre",
+   "t": 1796990000000,
+   "data": {
+    "capacites": [],
+    "remplace": "j1/recettes_j1.json correctifs_monstres",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR",
+    "notes": [
+     "Aucun pouvoir."
+    ]
    }
   }
  ],
@@ -4500,9 +5573,25 @@
   "sans_recette": [],
   "capacites_citees_absentes": [],
   "sorts_cites_hors_v1": [
+   "sorts-armure-du-mage",
+   "sorts-chaine-d-eclairs",
+   "sorts-changement-de-forme",
+   "sorts-changement-de-plan",
+   "sorts-charme-monstre",
    "sorts-commandement",
+   "sorts-contamination",
+   "sorts-controle-du-climat",
+   "sorts-couteau-de-glace",
    "sorts-doigt-de-mort",
-   "sorts-intermede"
+   "sorts-epine-mentale",
+   "sorts-festin-des-heros",
+   "sorts-foulee-brumeuse",
+   "sorts-main-du-mage",
+   "sorts-mot-de-pouvoir-mortel",
+   "sorts-mot-de-retour",
+   "sorts-rayon-empoisonne",
+   "sorts-rayon-tracant",
+   "sorts-restauration-supreme"
   ],
   "ids_inconnus": []
  }

@@ -6,7 +6,7 @@
 script = ExtResource("1_3pt2n")
 identifiant = &"capacites-champion-athlete-remarquable"
 categorie = &"capacites"
-nom = "Athlète remarquable"
+nom = "Athlète accompli"
 sous_categorie = "Guerrier"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "champion_athlete_remarquable",
 "licence": "srd",
 "niveau_obtention": 3,
-"nom": "Athlète remarquable",
+"nom": "Athlète accompli",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

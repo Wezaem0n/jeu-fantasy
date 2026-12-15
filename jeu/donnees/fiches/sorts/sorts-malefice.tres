@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_lh2ft"]
+
+[resource]
+script = ExtResource("1_lh2ft")
+identifiant = &"sorts-malefice"
+categorie = &"sorts"
+nom = "Maléfice"
+sous_categorie = "Niveau 1"
+licence = "srd"
+tri = "v1"
+catalogue = {
+"Durée en jeu": "fin de l'action en cours (Proposé, fil [01])",
+"Niveau": "1",
+"Origine": "SRD 5.2.1 (sort « Maléfice »)",
+"École": "à préciser"
+}
+fiche = {
+"cible": "une_creature",
+"classes": "occultiste",
+"concentration": true,
+"cout_energie": 2,
+"degats_type": "necrotique",
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 1
+},
+"description": "+1d6 nécrotique contre la cible. Coût en mana : points de sort de D&D.",
+"duree": 600,
+"ecole": "enchantement",
+"etat_inflige": "etats-marque-du-chasseur-malefice",
+"id": "malefice",
+"licence": "renomme",
+"moitie_si_reussite": false,
+"niveau": 1,
+"nom": "Maléfice",
+"par_niveau_sup": 0,
+"portee": 18,
+"resolution": "automatique",
+"rituel": false,
+"sauvegarde_stat": "",
+"version": "v1",
+"zone": 0
+}

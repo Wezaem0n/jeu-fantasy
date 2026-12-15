@@ -1,0 +1,5797 @@
+{
+ "fil": "[02] fiches de monstres D&D 2024 (SRD 5.2.1), livrées le 15 décembre ; copie de combat/v1/srd52/fiches_monstres_2024.json",
+ "statut": "Validé (tout en 2024, décision d'Alexandre du 14 décembre) ; chiffres du SRD. Les 11 monstres absents du SRD 5.2 gardent leur fiche 2014. Les variantes des regroupements ne sont pas encore jouées. attaques_multiples (texte) n'est pas repris : la Multiattaque vient des recettes de [02]. immunites_etats : noms traduits en ids d'états importés (fil [06]).",
+ "fiches": [
+  {
+   "from": "monstres-loup",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "2d8+2",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 11
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 15,
+     "constitution": 12,
+     "intelligence": 3,
+     "sagesse": 12,
+     "charisme": 6
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 15
+    },
+    "taille": 1,
+    "competences": "Discrétion +4, Perception +5"
+   }
+  },
+  {
+   "from": "monstres-ours-brun-noir-polaire",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 11,
+     "des_de_vie": "3d10+6",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 12,
+     "constitution": 15,
+     "intelligence": 2,
+     "sagesse": 13,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 2,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 6
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 4,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "1d4+3"
+     },
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3"
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 2,
+    "competences": "Perception +3"
+   }
+  },
+  {
+   "from": "monstres-sanglier",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 11,
+     "des_de_vie": "2d8+4",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 13
+    },
+    "caracteristiques": {
+     "force": 13,
+     "dexterite": 11,
+     "constitution": 14,
+     "intelligence": 2,
+     "sagesse": 9,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 0,
+     "constitution": 2,
+     "intelligence": -4,
+     "sagesse": -1,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup de défense",
+      "min": 2,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 3,
+      "des": "1d6+1"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 9
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-lion",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 12,
+     "des_de_vie": "4d10",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 15,
+     "constitution": 11,
+     "intelligence": 3,
+     "sagesse": 12,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "1d8+3"
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 2,
+    "competences": "Discrétion +4, Perception +3"
+   }
+  },
+  {
+   "from": "monstres-hyene",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 2,
+     "ca": 11,
+     "des_de_vie": "1d8+1",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 5
+    },
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 13,
+     "constitution": 12,
+     "intelligence": 2,
+     "sagesse": 12,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 1,
+      "max": 6,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 2,
+      "des": "1d6"
+     }
+    ],
+    "fp": "0",
+    "xp_donnee": 10,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 1,
+    "competences": "Perception +3"
+   }
+  },
+  {
+   "from": "monstres-cheval-de-selle-de-trait-de-guerre",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 11,
+     "des_de_vie": "2d10+2",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 13
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 13,
+     "constitution": 12,
+     "intelligence": 2,
+     "sagesse": 11,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 0,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 12,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Sabots",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 5,
+      "des": "1d8+3"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "taille": 2
+   }
+  },
+  {
+   "from": "monstres-aigle-geant",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "4d10+4",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 26
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 17,
+     "constitution": 13,
+     "intelligence": 8,
+     "sagesse": 14,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 3,
+     "constitution": 1,
+     "intelligence": -1,
+     "sagesse": 2,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 2,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 4,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "1d4+3",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "radiant"
+      }
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 50,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 16
+    },
+    "taille": 2,
+    "competences": "Perception +6"
+   }
+  },
+  {
+   "from": "monstres-araignee-geante",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 14,
+     "des_de_vie": "4d10+4",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 26
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 16,
+     "constitution": 12,
+     "intelligence": 2,
+     "sagesse": 11,
+     "charisme": 4
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 3,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 0,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 6
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 2,
+    "competences": "Discrétion +7, Perception +4"
+   }
+  },
+  {
+   "from": "monstres-licorne",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 12,
+     "des_de_vie": "13d10+26",
+     "energie_max": 0,
+     "initiative": 8,
+     "pv_max": 97
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 14,
+     "constitution": 15,
+     "intelligence": 11,
+     "sagesse": 17,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 2,
+     "constitution": 2,
+     "intelligence": 0,
+     "sagesse": 3,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Corne radiante",
+      "min": 5,
+      "max": 14,
+      "portee": 1,
+      "type_degats": "radiant",
+      "bonus": 7,
+      "des": "1d10+4"
+     },
+     {
+      "nom": "Sabots",
+      "min": 6,
+      "max": 16,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 7,
+      "des": "2d6+4"
+     }
+    ],
+    "fp": "5",
+    "xp_donnee": 1800,
+    "bonus_maitrise": 3,
+    "immunites_etats": [
+     "etats-charme",
+     "etats-empoisonne",
+     "etats-paralyse"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 2
+   }
+  },
+  {
+   "from": "monstres-armure-animee",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 18,
+     "des_de_vie": "6d8+6",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 33
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 11,
+     "constitution": 13,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 1
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 0,
+     "constitution": 1,
+     "intelligence": -5,
+     "sagesse": -4,
+     "charisme": -5
+    },
+    "mouvement": {
+     "marche": 5,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 4,
+      "des": "1d6+2"
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-assourdi",
+     "etats-charme",
+     "etats-effraye",
+     "etats-empoisonne",
+     "etats-paralyse",
+     "etats-petrifie"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 100
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "vision_aveugle": 12,
+     "perception_passive": 6
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-dragon-rouge",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 14,
+     "ca": 19,
+     "des_de_vie": "19d12+133",
+     "energie_max": 0,
+     "initiative": 12,
+     "pv_max": 256
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 10,
+     "constitution": 21,
+     "intelligence": 16,
+     "sagesse": 13,
+     "charisme": 19
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 6,
+     "constitution": 5,
+     "intelligence": 3,
+     "sagesse": 7,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0,
+     "escalade": 8
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 9,
+      "max": 18,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 14,
+      "des": "1d10+8",
+      "degats_plus": {
+       "des": "2d4",
+       "min": 2,
+       "max": 8,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "fp": "17",
+    "xp_donnee": 18000,
+    "bonus_maitrise": 0,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 100,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 23
+    },
+    "taille": 3,
+    "competences": "Discrétion +6, Perception +13"
+   }
+  },
+  {
+   "from": "monstres-dragon-vert",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 11,
+     "ca": 19,
+     "des_de_vie": "18d12+90",
+     "energie_max": 0,
+     "initiative": 11,
+     "pv_max": 207
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 12,
+     "constitution": 21,
+     "intelligence": 18,
+     "sagesse": 15,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 6,
+     "constitution": 5,
+     "intelligence": 4,
+     "sagesse": 7,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 8,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 8,
+      "max": 22,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 11,
+      "des": "2d8+6",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "fp": "15",
+    "xp_donnee": 13000,
+    "bonus_maitrise": 0,
+    "immunites_etats": [
+     "etats-empoisonne"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 22
+    },
+    "taille": 3,
+    "competences": "Discrétion +6, Perception +12, Persuasion +9, Tromperie +9"
+   }
+  },
+  {
+   "from": "monstres-dragon-d-or",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 14,
+     "ca": 19,
+     "des_de_vie": "18d12+126",
+     "energie_max": 0,
+     "initiative": 14,
+     "pv_max": 243
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 14,
+     "constitution": 25,
+     "intelligence": 16,
+     "sagesse": 15,
+     "charisme": 24
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 8,
+     "constitution": 7,
+     "intelligence": 3,
+     "sagesse": 8,
+     "charisme": 7
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 8,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 10,
+      "max": 24,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 14,
+      "des": "2d8+8",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "fp": "17",
+    "xp_donnee": 18000,
+    "bonus_maitrise": 0,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 100,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 24
+    },
+    "taille": 3,
+    "competences": "Discrétion +8, Intuition +8, Perception +14, Persuasion +13"
+   }
+  },
+  {
+   "from": "monstres-dragon-d-argent",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 13,
+     "ca": 19,
+     "des_de_vie": "16d12+112",
+     "energie_max": 0,
+     "initiative": 10,
+     "pv_max": 216
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 10,
+     "constitution": 25,
+     "intelligence": 16,
+     "sagesse": 13,
+     "charisme": 22
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 5,
+     "constitution": 7,
+     "intelligence": 3,
+     "sagesse": 6,
+     "charisme": 6
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 10,
+      "max": 24,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 13,
+      "des": "2d8+8",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "froid"
+      }
+     }
+    ],
+    "fp": "16",
+    "xp_donnee": 15000,
+    "bonus_maitrise": 0,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 100,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 21
+    },
+    "taille": 3,
+    "competences": "Discrétion +5, Histoire +8, Perception +11"
+   }
+  },
+  {
+   "from": "monstres-dragon-de-cuivre",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 11,
+     "ca": 18,
+     "des_de_vie": "16d12+80",
+     "energie_max": 0,
+     "initiative": 11,
+     "pv_max": 184
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 12,
+     "constitution": 21,
+     "intelligence": 18,
+     "sagesse": 15,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 6,
+     "constitution": 5,
+     "intelligence": 4,
+     "sagesse": 7,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0,
+     "escalade": 8
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 8,
+      "max": 26,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 11,
+      "des": "2d10+6",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "acide"
+      }
+     }
+    ],
+    "fp": "14",
+    "xp_donnee": 11500,
+    "bonus_maitrise": 5,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 100,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 22
+    },
+    "taille": 3,
+    "competences": "Discrétion +6, Perception +12, Tromperie +9"
+   }
+  },
+  {
+   "from": "monstres-dragon-d-airain",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 11,
+     "ca": 18,
+     "des_de_vie": "15d12+75",
+     "energie_max": 0,
+     "initiative": 10,
+     "pv_max": 172
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 10,
+     "constitution": 21,
+     "intelligence": 14,
+     "sagesse": 13,
+     "charisme": 17
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 5,
+     "constitution": 5,
+     "intelligence": 2,
+     "sagesse": 6,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 6
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 8,
+      "max": 26,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 11,
+      "des": "2d10+6",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "fp": "13",
+    "xp_donnee": 10000,
+    "bonus_maitrise": 0,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 100,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 21
+    },
+    "taille": 3,
+    "competences": "Discrétion +5, Histoire +7, Perception +11, Persuasion +8"
+   }
+  },
+  {
+   "from": "monstres-vouivre",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 14,
+     "des_de_vie": "15d10+45",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 127
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 10,
+     "constitution": 16,
+     "intelligence": 5,
+     "sagesse": 12,
+     "charisme": 6
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 0,
+     "constitution": 3,
+     "intelligence": -3,
+     "sagesse": 1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Dard",
+      "min": 6,
+      "max": 16,
+      "portee": 2,
+      "type_degats": "perforant",
+      "bonus": 7,
+      "des": "2d6+4",
+      "degats_plus": {
+       "des": "7d6",
+       "min": 7,
+       "max": 42,
+       "type_degats": "poison"
+      }
+     },
+     {
+      "nom": "Morsure",
+      "min": 6,
+      "max": 20,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 7,
+      "des": "2d8+4"
+     }
+    ],
+    "fp": "6",
+    "xp_donnee": 2300,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 14
+    },
+    "taille": 2,
+    "competences": "Perception +4"
+   }
+  },
+  {
+   "from": "monstres-gargouille",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 15,
+     "des_de_vie": "9d8+27",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 67
+    },
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 11,
+     "constitution": 16,
+     "intelligence": 6,
+     "sagesse": 11,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 0,
+     "constitution": 3,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 4,
+      "max": 10,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 4,
+      "des": "2d4+2"
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-empoisonne",
+     "etats-petrifie"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1,
+    "competences": "Discrétion +4"
+   }
+  },
+  {
+   "from": "monstres-dryade",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 16,
+     "des_de_vie": "5d8",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 12,
+     "constitution": 11,
+     "intelligence": 14,
+     "sagesse": 15,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 1,
+     "constitution": 0,
+     "intelligence": 2,
+     "sagesse": 2,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Vrille cinglante",
+      "min": 5,
+      "max": 12,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 6,
+      "des": "1d8+4"
+     },
+     {
+      "nom": "Décharge d’épines",
+      "min": 5,
+      "max": 10,
+      "portee": 12,
+      "type_degats": "perforant",
+      "bonus": 6,
+      "des": "1d6+4",
+      "portee_longue": 12
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 1,
+    "competences": "Discrétion +5, Perception +4"
+   }
+  },
+  {
+   "from": "monstres-esprit-follet-sprite",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 15,
+     "des_de_vie": "4d4",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 10
+    },
+    "caracteristiques": {
+     "force": 3,
+     "dexterite": 18,
+     "constitution": 10,
+     "intelligence": 14,
+     "sagesse": 13,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": -4,
+     "dexterite": 4,
+     "constitution": 0,
+     "intelligence": 2,
+     "sagesse": 1,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 2,
+     "nage": 0,
+     "vol": 8,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée-ingle",
+      "min": 5,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 6,
+      "des": "1d4+4"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 13
+    },
+    "taille": 1,
+    "competences": "Discrétion +8, Perception +3"
+   }
+  },
+  {
+   "from": "monstres-satyre",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "7d8",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 31
+    },
+    "caracteristiques": {
+     "force": 12,
+     "dexterite": 16,
+     "constitution": 11,
+     "intelligence": 12,
+     "sagesse": 10,
+     "charisme": 14
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 3,
+     "constitution": 0,
+     "intelligence": 1,
+     "sagesse": 0,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Sabots",
+      "min": 4,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 5,
+      "des": "1d4+3"
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "taille": 1,
+    "competences": "Discrétion +5, Perception +2, Représentation +6"
+   }
+  },
+  {
+   "from": "monstres-chien-esquiveur",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "4d8+4",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 12,
+     "dexterite": 17,
+     "constitution": 12,
+     "intelligence": 10,
+     "sagesse": 13,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 3,
+     "constitution": 1,
+     "intelligence": 0,
+     "sagesse": 1,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d4+3"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 15
+    },
+    "taille": 1,
+    "competences": "Discrétion +5, Perception +5"
+   }
+  },
+  {
+   "from": "monstres-guenaude-verte",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 17,
+     "des_de_vie": "11d8+33",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 82
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 12,
+     "constitution": 16,
+     "intelligence": 13,
+     "sagesse": 14,
+     "charisme": 14
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 1,
+     "constitution": 3,
+     "intelligence": 1,
+     "sagesse": 2,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 6,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 5,
+      "max": 12,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 6,
+      "des": "1d8+4",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 1,
+    "competences": "Arcanes +5, Discrétion +3, Perception +4, Tromperie +4"
+   }
+  },
+  {
+   "from": "monstres-rakshasa",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 10,
+     "ca": 17,
+     "des_de_vie": "26d8+104",
+     "energie_max": 0,
+     "initiative": 8,
+     "pv_max": 221
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 17,
+     "constitution": 18,
+     "intelligence": 13,
+     "sagesse": 16,
+     "charisme": 20
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 3,
+     "constitution": 4,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 5
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Contact maudit",
+      "min": 7,
+      "max": 17,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 10,
+      "des": "2d6+5",
+      "degats_plus": {
+       "des": "3d12",
+       "min": 3,
+       "max": 36,
+       "type_degats": "necrotique"
+      }
+     }
+    ],
+    "fp": "13",
+    "xp_donnee": 10000,
+    "bonus_maitrise": 5,
+    "vulnerabilite_speciale": "dégâts perforants infligés avec une arme maniée par une créature sous l’effet du sort bénédiction",
+    "immunites_etats": [
+     "etats-charme",
+     "etats-effraye"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "vision_lucide": 12,
+     "perception_passive": 18
+    },
+    "taille": 1,
+    "competences": "Intuition +8, Perception +8, Tromperie +10"
+   }
+  },
+  {
+   "from": "monstres-geant-des-collines",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 8,
+     "ca": 13,
+     "des_de_vie": "10d12+40",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 105
+    },
+    "caracteristiques": {
+     "force": 21,
+     "dexterite": 8,
+     "constitution": 19,
+     "intelligence": 5,
+     "sagesse": 9,
+     "charisme": 6
+    },
+    "jets_de_sauvegarde": {
+     "force": 5,
+     "dexterite": -1,
+     "constitution": 4,
+     "intelligence": -3,
+     "sagesse": -1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Arbre-massue",
+      "min": 8,
+      "max": 29,
+      "portee": 2,
+      "type_degats": "contondant",
+      "bonus": 8,
+      "des": "3d8+5"
+     },
+     {
+      "nom": "Lancer de détritus",
+      "min": 7,
+      "max": 25,
+      "portee": 12,
+      "type_degats": "contondant",
+      "bonus": 8,
+      "des": "2d10+5",
+      "portee_longue": 48
+     }
+    ],
+    "fp": "5",
+    "xp_donnee": 1800,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "taille": 3,
+    "competences": "Perception +2"
+   }
+  },
+  {
+   "from": "monstres-geant-de-pierre",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 9,
+     "ca": 17,
+     "des_de_vie": "11d12+55",
+     "energie_max": 0,
+     "initiative": 5,
+     "pv_max": 126
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 15,
+     "constitution": 20,
+     "intelligence": 10,
+     "sagesse": 12,
+     "charisme": 9
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 5,
+     "constitution": 8,
+     "intelligence": 0,
+     "sagesse": 4,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Gourdin de pierre",
+      "min": 9,
+      "max": 36,
+      "portee": 3,
+      "type_degats": "contondant",
+      "bonus": 9,
+      "des": "3d10+6"
+     },
+     {
+      "nom": "Rocher",
+      "min": 8,
+      "max": 22,
+      "portee": 12,
+      "type_degats": "contondant",
+      "bonus": 9,
+      "des": "2d8+6",
+      "portee_longue": 48
+     }
+    ],
+    "fp": "7",
+    "xp_donnee": 2900,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 3,
+    "competences": "Athlétisme +12, Discrétion +5, Perception +4"
+   }
+  },
+  {
+   "from": "monstres-geant-des-nuages",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 12,
+     "ca": 14,
+     "des_de_vie": "16d12+96",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 200
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 10,
+     "constitution": 22,
+     "intelligence": 12,
+     "sagesse": 16,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 0,
+     "constitution": 10,
+     "intelligence": 1,
+     "sagesse": 7,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 4,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Masse d’armes tonitruante",
+      "min": 11,
+      "max": 32,
+      "portee": 2,
+      "type_degats": "contondant",
+      "bonus": 12,
+      "des": "3d8+8",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "tonnerre"
+      }
+     },
+     {
+      "nom": "Nuage de tonnerre",
+      "min": 11,
+      "max": 26,
+      "portee": 48,
+      "type_degats": "tonnerre",
+      "bonus": 12,
+      "des": "3d6+8",
+      "portee_longue": 48
+     }
+    ],
+    "fp": "9",
+    "xp_donnee": 5000,
+    "bonus_maitrise": 4,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 21
+    },
+    "taille": 3,
+    "competences": "Intuition +7, Perception +11"
+   }
+  },
+  {
+   "from": "monstres-geant-des-tempetes",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 14,
+     "ca": 16,
+     "des_de_vie": "20d12+100",
+     "energie_max": 0,
+     "initiative": 7,
+     "pv_max": 230
+    },
+    "caracteristiques": {
+     "force": 29,
+     "dexterite": 14,
+     "constitution": 20,
+     "intelligence": 16,
+     "sagesse": 20,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 14,
+     "dexterite": 2,
+     "constitution": 10,
+     "intelligence": 3,
+     "sagesse": 10,
+     "charisme": 9
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 10,
+     "vol": 5,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée des orages",
+      "min": 13,
+      "max": 33,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 14,
+      "des": "4d6+9",
+      "degats_plus": {
+       "des": "3d8",
+       "min": 3,
+       "max": 24,
+       "type_degats": "foudre"
+      }
+     },
+     {
+      "nom": "Foudroiement",
+      "min": 11,
+      "max": 33,
+      "portee": 100,
+      "type_degats": "foudre",
+      "bonus": 14,
+      "des": "2d12+9",
+      "portee_longue": 100
+     }
+    ],
+    "fp": "13",
+    "xp_donnee": 10000,
+    "bonus_maitrise": 5,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 100,
+     "tonnerre": 100,
+     "froid": 50,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_lucide": 6,
+     "perception_passive": 20
+    },
+    "taille": 3,
+    "competences": "Arcanes +8, Athlétisme +14, Histoire +8, Perception +10"
+   }
+  },
+  {
+   "from": "monstres-ettin",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 12,
+     "des_de_vie": "10d10+30",
+     "energie_max": 0,
+     "initiative": -1,
+     "pv_max": 85
+    },
+    "caracteristiques": {
+     "force": 21,
+     "dexterite": 8,
+     "constitution": 17,
+     "intelligence": 6,
+     "sagesse": 10,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 5,
+     "dexterite": -1,
+     "constitution": 3,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Hache d’armes",
+      "min": 7,
+      "max": 21,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 7,
+      "des": "2d8+5"
+     },
+     {
+      "nom": "Morgenstern",
+      "min": 7,
+      "max": 21,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 7,
+      "des": "2d8+5"
+     }
+    ],
+    "fp": "4",
+    "xp_donnee": 1100,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-assourdi",
+     "etats-aveugle",
+     "etats-charme",
+     "etats-effraye",
+     "etats-etourdi",
+     "etats-inconscient"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 2,
+    "competences": "Perception +4"
+   }
+  },
+  {
+   "from": "monstres-ogre",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 11,
+     "des_de_vie": "8d10+24",
+     "energie_max": 0,
+     "initiative": -1,
+     "pv_max": 68
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 8,
+     "constitution": 16,
+     "intelligence": 5,
+     "sagesse": 7,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": -1,
+     "constitution": 3,
+     "intelligence": -3,
+     "sagesse": -2,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Massue",
+      "min": 6,
+      "max": 20,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 6,
+      "des": "2d8+4"
+     },
+     {
+      "nom": "Javeline",
+      "min": 6,
+      "max": 16,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 6,
+      "des": "2d6+4",
+      "portee_longue": 24,
+      "portee_distance": 6
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 8
+    },
+    "taille": 2
+   }
+  },
+  {
+   "from": "monstres-troll",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 15,
+     "des_de_vie": "9d10+45",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 94
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 13,
+     "constitution": 20,
+     "intelligence": 7,
+     "sagesse": 9,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 1,
+     "constitution": 5,
+     "intelligence": -2,
+     "sagesse": -1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 6,
+      "max": 16,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 7,
+      "des": "2d6+4"
+     }
+    ],
+    "fp": "5",
+    "xp_donnee": 1800,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 15
+    },
+    "taille": 2,
+    "competences": "Perception +5"
+   }
+  },
+  {
+   "from": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 17,
+     "des_de_vie": "10d8+20",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 65
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 13,
+     "constitution": 14,
+     "intelligence": 10,
+     "sagesse": 11,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 2,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée à deux mains",
+      "min": 5,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "2d6+3"
+     },
+     {
+      "nom": "Arbalète lourde",
+      "min": 3,
+      "max": 21,
+      "portee": 20,
+      "type_degats": "perforant",
+      "bonus": 3,
+      "des": "2d10+1",
+      "portee_longue": 80
+     }
+    ],
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "taille": 1,
+    "competences": "Athlétisme +5, Perception +2"
+   }
+  },
+  {
+   "from": "monstres-pnj-discrets-eclaireur-espion-assassin",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "6d8",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 27
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 15,
+     "constitution": 10,
+     "intelligence": 12,
+     "sagesse": 14,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": 1,
+     "sagesse": 2,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 6
+    },
+    "attaques": [
+     {
+      "nom": "Épée courte",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     },
+     {
+      "nom": "Arbalète de poing",
+      "min": 3,
+      "max": 8,
+      "portee": 6,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2",
+      "portee_longue": 24,
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 16
+    },
+    "taille": 1,
+    "competences": "Discrétion +6, Escamotage +4, Intuition +4, Investigation +5, Perception +6, Tromperie +5"
+   }
+  },
+  {
+   "from": "monstres-pnj-civils-noble-roturier",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 2,
+     "ca": 10,
+     "des_de_vie": "1d8",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 4
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 10,
+     "constitution": 10,
+     "intelligence": 10,
+     "sagesse": 10,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 0,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Gourdin",
+      "min": 1,
+      "max": 4,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 2,
+      "des": "1d4"
+     }
+    ],
+    "fp": "0",
+    "xp_donnee": 10,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "7d8+7",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 38
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 10,
+     "constitution": 12,
+     "intelligence": 13,
+     "sagesse": 16,
+     "charisme": 13
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 0,
+     "constitution": 1,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Masse d’armes",
+      "min": 4,
+      "max": 9,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 5,
+      "des": "1d6+3",
+      "degats_plus": {
+       "des": "2d4",
+       "min": 2,
+       "max": 8,
+       "type_degats": "radiant"
+      }
+     },
+     {
+      "nom": "Flamme radiante",
+      "min": 2,
+      "max": 20,
+      "portee": 12,
+      "type_degats": "radiant",
+      "bonus": 5,
+      "des": "2d10",
+      "portee_longue": 12
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 15
+    },
+    "taille": 1,
+    "competences": "Médecine +7, Perception +5, Religion +5"
+   }
+  },
+  {
+   "from": "monstres-pnj-mages-mage-archimage",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 15,
+     "des_de_vie": "18d8",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 81
+    },
+    "caracteristiques": {
+     "force": 9,
+     "dexterite": 14,
+     "constitution": 11,
+     "intelligence": 17,
+     "sagesse": 12,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": -1,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": 6,
+     "sagesse": 4,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Jaillissement arcanique",
+      "min": 6,
+      "max": 27,
+      "portee": 1,
+      "type_degats": "force",
+      "bonus": 6,
+      "des": "3d8+3",
+      "portee_longue": 24,
+      "portee_distance": 24
+     }
+    ],
+    "fp": "6",
+    "xp_donnee": 2300,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 14
+    },
+    "taille": 1,
+    "competences": "Arcanes +6, Histoire +6, Perception +4"
+   }
+  },
+  {
+   "from": "monstres-gobelin",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 15,
+     "des_de_vie": "3d6",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 10
+    },
+    "caracteristiques": {
+     "force": 8,
+     "dexterite": 15,
+     "constitution": 10,
+     "intelligence": 10,
+     "sagesse": 8,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": -1,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": -1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Cimeterre",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 4,
+      "des": "1d6+2"
+     },
+     {
+      "nom": "Arc court",
+      "min": 3,
+      "max": 8,
+      "portee": 16,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2",
+      "portee_longue": 64
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 9
+    },
+    "taille": 1,
+    "competences": "Discrétion +6"
+   }
+  },
+  {
+   "from": "monstres-hobgobelin",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 18,
+     "des_de_vie": "2d8+2",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 11
+    },
+    "caracteristiques": {
+     "force": 13,
+     "dexterite": 12,
+     "constitution": 12,
+     "intelligence": 10,
+     "sagesse": 10,
+     "charisme": 9
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée longue",
+      "min": 3,
+      "max": 21,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 3,
+      "des": "2d10+1"
+     },
+     {
+      "nom": "Arc long",
+      "min": 2,
+      "max": 9,
+      "portee": 30,
+      "type_degats": "perforant",
+      "bonus": 3,
+      "des": "1d8+1",
+      "portee_longue": 120,
+      "degats_plus": {
+       "des": "3d4",
+       "min": 3,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-gobelours",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 14,
+     "des_de_vie": "6d8+6",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 33
+    },
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 14,
+     "constitution": 13,
+     "intelligence": 8,
+     "sagesse": 11,
+     "charisme": 9
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": -1,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Empoignade",
+      "min": 4,
+      "max": 14,
+      "portee": 2,
+      "type_degats": "contondant",
+      "bonus": 4,
+      "des": "2d6+2"
+     },
+     {
+      "nom": "Marteau léger",
+      "min": 5,
+      "max": 14,
+      "portee": 2,
+      "type_degats": "contondant",
+      "bonus": 4,
+      "des": "3d4+2",
+      "portee_longue": 12,
+      "portee_distance": 4
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1,
+    "competences": "Discrétion +6, Survie +2"
+   }
+  },
+  {
+   "from": "monstres-kobold",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 14,
+     "des_de_vie": "3d6-3",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 7
+    },
+    "caracteristiques": {
+     "force": 7,
+     "dexterite": 15,
+     "constitution": 9,
+     "intelligence": 8,
+     "sagesse": 7,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": -2,
+     "dexterite": 2,
+     "constitution": -1,
+     "intelligence": -1,
+     "sagesse": -2,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Dague",
+      "min": 3,
+      "max": 6,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d4+2",
+      "portee_longue": 12,
+      "portee_distance": 4
+     }
+    ],
+    "fp": "1/8",
+    "xp_donnee": 25,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 8
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-gnoll",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 15,
+     "des_de_vie": "6d8",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 27
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 12,
+     "constitution": 11,
+     "intelligence": 6,
+     "sagesse": 10,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 1,
+     "constitution": 0,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2"
+     },
+     {
+      "nom": "Arc en os",
+      "min": 2,
+      "max": 11,
+      "portee": 30,
+      "type_degats": "perforant",
+      "bonus": 3,
+      "des": "1d10+1",
+      "portee_longue": 120
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-loup-garou",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 15,
+     "des_de_vie": "11d8+22",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 71
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 14,
+     "constitution": 14,
+     "intelligence": 10,
+     "sagesse": 11,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 2,
+     "constitution": 2,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Éraflure",
+      "min": 5,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "2d6+3"
+     },
+     {
+      "nom": "Morsure",
+      "min": 5,
+      "max": 19,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "2d8+3",
+      "note": "forme de loup ou hybride uniquement"
+     },
+     {
+      "nom": "Arc long",
+      "min": 4,
+      "max": 18,
+      "portee": 30,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "2d8+2",
+      "portee_longue": 120,
+      "note": "forme humanoïde ou hybride uniquement"
+     }
+    ],
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 1,
+    "competences": "Discrétion +4, Perception +4"
+   }
+  },
+  {
+   "from": "monstres-ankheg",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 14,
+     "des_de_vie": "6d10+12",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 45
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 11,
+     "constitution": 14,
+     "intelligence": 1,
+     "sagesse": 13,
+     "charisme": 6
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 0,
+     "constitution": 2,
+     "intelligence": -5,
+     "sagesse": 1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 2
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 5,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "2d6+3",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "acide"
+      }
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_des_vibrations": 12,
+     "perception_passive": 11
+    },
+    "taille": 2
+   }
+  },
+  {
+   "from": "monstres-bulette",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 17,
+     "des_de_vie": "9d10+45",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 94
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 11,
+     "constitution": 21,
+     "intelligence": 2,
+     "sagesse": 10,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 0,
+     "constitution": 5,
+     "intelligence": -4,
+     "sagesse": 0,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 8
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 6,
+      "max": 28,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 7,
+      "des": "2d12+4"
+     }
+    ],
+    "fp": "5",
+    "xp_donnee": 1800,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_des_vibrations": 24,
+     "perception_passive": 16
+    },
+    "taille": 2,
+    "competences": "Perception +6"
+   }
+  },
+  {
+   "from": "monstres-centaure",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 16,
+     "des_de_vie": "6d10+12",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 45
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 14,
+     "constitution": 14,
+     "intelligence": 9,
+     "sagesse": 13,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 2,
+     "constitution": 2,
+     "intelligence": -1,
+     "sagesse": 1,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Pique",
+      "min": 5,
+      "max": 14,
+      "portee": 2,
+      "type_degats": "perforant",
+      "bonus": 6,
+      "des": "1d10+4"
+     },
+     {
+      "nom": "Arc long",
+      "min": 3,
+      "max": 10,
+      "portee": 30,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d8+2",
+      "portee_longue": 120
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 13
+    },
+    "taille": 2,
+    "competences": "Athlétisme +6, Perception +3"
+   }
+  },
+  {
+   "from": "monstres-chimere",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 14,
+     "des_de_vie": "12d10+48",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 114
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 11,
+     "constitution": 19,
+     "intelligence": 3,
+     "sagesse": 14,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 0,
+     "constitution": 4,
+     "intelligence": -4,
+     "sagesse": 2,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup de bélier",
+      "min": 5,
+      "max": 16,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 7,
+      "des": "1d12+4"
+     },
+     {
+      "nom": "Griffe",
+      "min": 5,
+      "max": 10,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 7,
+      "des": "1d6+4"
+     },
+     {
+      "nom": "Morsure",
+      "min": 6,
+      "max": 16,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 7,
+      "des": "2d6+4"
+     }
+    ],
+    "fp": "6",
+    "xp_donnee": 2300,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 18
+    },
+    "taille": 2,
+    "competences": "Perception +8"
+   }
+  },
+  {
+   "from": "monstres-cocatrix",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 11,
+     "des_de_vie": "5d6+5",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 6,
+     "dexterite": 12,
+     "constitution": 12,
+     "intelligence": 2,
+     "sagesse": 13,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": -2,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 8,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure pétrifiante",
+      "min": 2,
+      "max": 5,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 3,
+      "des": "1d4+1"
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-petrifie"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 11
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-ettercap",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 13,
+     "des_de_vie": "8d8+8",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 44
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 15,
+     "constitution": 13,
+     "intelligence": 7,
+     "sagesse": 12,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": -2,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 6
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 4,
+      "max": 10,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 4,
+      "des": "2d4+2"
+     },
+     {
+      "nom": "Morsure",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2",
+      "degats_plus": {
+       "des": "1d4",
+       "min": 1,
+       "max": 4,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 1,
+    "competences": "Discrétion +4, Perception +3, Survie +3"
+   }
+  },
+  {
+   "from": "monstres-griffon",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 12,
+     "des_de_vie": "7d10+21",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 59
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 15,
+     "constitution": 16,
+     "intelligence": 2,
+     "sagesse": 13,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 2,
+     "constitution": 3,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 5,
+      "max": 12,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 6,
+      "des": "1d8+4"
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 15
+    },
+    "taille": 2,
+    "competences": "Perception +5"
+   }
+  },
+  {
+   "from": "monstres-harpie",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 11,
+     "des_de_vie": "7d8+7",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 38
+    },
+    "caracteristiques": {
+     "force": 12,
+     "dexterite": 13,
+     "constitution": 12,
+     "intelligence": 7,
+     "sagesse": 10,
+     "charisme": 13
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 8,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 3,
+      "max": 9,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 3,
+      "des": "2d4+1"
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-hippogriffe",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 11,
+     "des_de_vie": "4d10+4",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 26
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 13,
+     "constitution": 13,
+     "intelligence": 2,
+     "sagesse": 12,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "1d8+3"
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 15
+    },
+    "taille": 2,
+    "competences": "Perception +5"
+   }
+  },
+  {
+   "from": "monstres-hibours-owlbear",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 13,
+     "des_de_vie": "7d10+21",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 59
+    },
+    "caracteristiques": {
+     "force": 20,
+     "dexterite": 12,
+     "constitution": 17,
+     "intelligence": 3,
+     "sagesse": 12,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 5,
+     "dexterite": 1,
+     "constitution": 3,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 8
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 7,
+      "max": 21,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 7,
+      "des": "2d8+5"
+     }
+    ],
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 15
+    },
+    "taille": 2,
+    "competences": "Perception +5"
+   }
+  },
+  {
+   "from": "monstres-manticore",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 14,
+     "des_de_vie": "8d10+24",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 68
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 16,
+     "constitution": 17,
+     "intelligence": 7,
+     "sagesse": 12,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 3,
+     "constitution": 3,
+     "intelligence": -2,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 10,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "1d8+3"
+     },
+     {
+      "nom": "Piquant caudal",
+      "min": 4,
+      "max": 11,
+      "portee": 20,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3",
+      "portee_longue": 40
+     }
+    ],
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 11
+    },
+    "taille": 2
+   }
+  },
+  {
+   "from": "monstres-mimique",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 12,
+     "des_de_vie": "9d8+18",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 58
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 12,
+     "constitution": 15,
+     "intelligence": 5,
+     "sagesse": 13,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 2,
+     "intelligence": -3,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3"
+     },
+     {
+      "nom": "Pseudopode",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 5,
+      "des": "1d8+3",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "acide"
+      }
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-a-terre"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 100,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 11
+    },
+    "taille": 1,
+    "competences": "Discrétion +5"
+   }
+  },
+  {
+   "from": "monstres-roc",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 13,
+     "ca": 15,
+     "des_de_vie": "16d20+80",
+     "energie_max": 0,
+     "initiative": 8,
+     "pv_max": 248
+    },
+    "caracteristiques": {
+     "force": 28,
+     "dexterite": 10,
+     "constitution": 20,
+     "intelligence": 3,
+     "sagesse": 10,
+     "charisme": 9
+    },
+    "jets_de_sauvegarde": {
+     "force": 9,
+     "dexterite": 4,
+     "constitution": 5,
+     "intelligence": -4,
+     "sagesse": 4,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 24,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Bec",
+      "min": 12,
+      "max": 45,
+      "portee": 2,
+      "type_degats": "perforant",
+      "bonus": 13,
+      "des": "3d12+9"
+     },
+     {
+      "nom": "Serres",
+      "min": 13,
+      "max": 33,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 13,
+      "des": "4d6+9"
+     }
+    ],
+    "fp": "11",
+    "xp_donnee": 7200,
+    "bonus_maitrise": 4,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 18
+    },
+    "taille": 3,
+    "competences": "Perception +8"
+   }
+  },
+  {
+   "from": "monstres-androsphinx",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 12,
+     "ca": 17,
+     "des_de_vie": "19d10+95",
+     "energie_max": 0,
+     "initiative": 12,
+     "pv_max": 199
+    },
+    "caracteristiques": {
+     "force": 22,
+     "dexterite": 10,
+     "constitution": 20,
+     "intelligence": 16,
+     "sagesse": 23,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 6,
+     "constitution": 11,
+     "intelligence": 9,
+     "sagesse": 12,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 10,
+      "max": 30,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 12,
+      "des": "4d6+6"
+     }
+    ],
+    "fp": "17",
+    "xp_donnee": 18000,
+    "bonus_maitrise": 0,
+    "immunites_etats": [
+     "etats-charme",
+     "etats-effraye"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 50,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 100
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 20,
+     "vision_lucide": 24,
+     "perception_passive": 22
+    },
+    "taille": 2,
+    "competences": "Arcanes +9, Perception +12, Religion +15"
+   }
+  },
+  {
+   "from": "monstres-ver-pourpre",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 14,
+     "ca": 18,
+     "des_de_vie": "15d20+90",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 247
+    },
+    "caracteristiques": {
+     "force": 28,
+     "dexterite": 7,
+     "constitution": 22,
+     "intelligence": 1,
+     "sagesse": 8,
+     "charisme": 4
+    },
+    "jets_de_sauvegarde": {
+     "force": 9,
+     "dexterite": -2,
+     "constitution": 11,
+     "intelligence": -5,
+     "sagesse": 4,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 10
+    },
+    "attaques": [
+     {
+      "nom": "Dard caudal",
+      "min": 11,
+      "max": 21,
+      "portee": 2,
+      "type_degats": "perforant",
+      "bonus": 14,
+      "des": "2d6+9",
+      "degats_plus": {
+       "des": "10d6",
+       "min": 10,
+       "max": 60,
+       "type_degats": "poison"
+      }
+     },
+     {
+      "nom": "Morsure",
+      "min": 12,
+      "max": 33,
+      "portee": 2,
+      "type_degats": "perforant",
+      "bonus": 14,
+      "des": "3d8+9"
+     }
+    ],
+    "fp": "15",
+    "xp_donnee": 13000,
+    "bonus_maitrise": 5,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "vision_aveugle": 6,
+     "perception_des_vibrations": 12,
+     "perception_passive": 9
+    },
+    "taille": 3
+   }
+  },
+  {
+   "from": "monstres-worg",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "4d10+4",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 26
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 13,
+     "constitution": 13,
+     "intelligence": 7,
+     "sagesse": 11,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3"
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 2,
+    "competences": "Perception +4"
+   }
+  },
+  {
+   "from": "monstres-sylvanien-treant",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 10,
+     "ca": 16,
+     "des_de_vie": "12d12+60",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 138
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 8,
+     "constitution": 21,
+     "intelligence": 12,
+     "sagesse": 16,
+     "charisme": 12
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": -1,
+     "constitution": 5,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup",
+      "min": 9,
+      "max": 24,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 10,
+      "des": "3d6+6"
+     },
+     {
+      "nom": "Pluie d’écorce",
+      "min": 10,
+      "max": 46,
+      "portee": 36,
+      "type_degats": "perforant",
+      "bonus": 10,
+      "des": "4d10+6",
+      "portee_longue": 36
+     }
+    ],
+    "fp": "9",
+    "xp_donnee": 5000,
+    "bonus_maitrise": 4,
+    "resistances": {
+     "perforant": 50,
+     "tranchant": 0,
+     "contondant": 50,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": -100,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 13
+    },
+    "taille": 3
+   }
+  },
+  {
+   "from": "monstres-arbre-eveille",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 13,
+     "des_de_vie": "7d12+14",
+     "energie_max": 0,
+     "initiative": -2,
+     "pv_max": 59
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 6,
+     "intelligence": 10,
+     "sagesse": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": -2,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup",
+      "min": 7,
+      "max": 22,
+      "portee": 2,
+      "type_degats": "contondant",
+      "bonus": 6,
+      "des": "3d6+4"
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 50,
+     "tranchant": 0,
+     "contondant": 50,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": -100,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "taille": 3
+   }
+  },
+  {
+   "from": "monstres-squelette",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 14,
+     "des_de_vie": "2d8+4",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 13
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 16,
+     "constitution": 15,
+     "intelligence": 6,
+     "sagesse": 8,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 3,
+     "constitution": 2,
+     "intelligence": -2,
+     "sagesse": -1,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée courte",
+      "min": 4,
+      "max": 9,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d6+3"
+     },
+     {
+      "nom": "Arc court",
+      "min": 4,
+      "max": 9,
+      "portee": 16,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d6+3",
+      "portee_longue": 64
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-empoisonne"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": -100,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 9
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-zombie",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 8,
+     "des_de_vie": "2d8+6",
+     "energie_max": 0,
+     "initiative": -2,
+     "pv_max": 15
+    },
+    "caracteristiques": {
+     "force": 13,
+     "dexterite": 6,
+     "constitution": 16,
+     "intelligence": 3,
+     "sagesse": 6,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": -2,
+     "constitution": 3,
+     "intelligence": -4,
+     "sagesse": 0,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup",
+      "min": 2,
+      "max": 9,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 3,
+      "des": "1d8+1"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-empoisonne"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 8
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-goule",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "5d8",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 13,
+     "dexterite": 15,
+     "constitution": 10,
+     "intelligence": 7,
+     "sagesse": 10,
+     "charisme": 6
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 3,
+      "max": 6,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 4,
+      "des": "1d4+2"
+     },
+     {
+      "nom": "Morsure",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "necrotique"
+      }
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-charme",
+     "etats-empoisonne"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-bleme-ghast",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "8d8",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 36
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 17,
+     "constitution": 10,
+     "intelligence": 11,
+     "sagesse": 10,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 3,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": 2,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 5,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "2d6+3"
+     },
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3",
+      "degats_plus": {
+       "des": "2d8",
+       "min": 2,
+       "max": 16,
+       "type_degats": "necrotique"
+      }
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-charme",
+     "etats-empoisonne"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-ombre",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "5d8+5",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 27
+    },
+    "caracteristiques": {
+     "force": 6,
+     "dexterite": 14,
+     "constitution": 13,
+     "intelligence": 6,
+     "sagesse": 10,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": -2,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Caresse dévitalisante",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "necrotique",
+      "bonus": 4,
+      "des": "1d6+2"
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-a-terre",
+     "etats-agrippe",
+     "etats-effraye",
+     "etats-empoisonne",
+     "etats-entrave",
+     "etats-inconscient",
+     "etats-paralyse",
+     "etats-petrifie"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": -100,
+     "necrotique": 100,
+     "force": 0,
+     "foudre": 50,
+     "tonnerre": 50,
+     "froid": 50,
+     "feu": 50,
+     "acide": 50,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1,
+    "competences": "Discrétion +6"
+   }
+  },
+  {
+   "from": "monstres-spectre",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "5d8",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 1,
+     "dexterite": 14,
+     "constitution": 11,
+     "intelligence": 10,
+     "sagesse": 10,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": -5,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 10,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Absorption de vie",
+      "min": 2,
+      "max": 12,
+      "portee": 1,
+      "type_degats": "necrotique",
+      "bonus": 4,
+      "des": "2d6"
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-a-terre",
+     "etats-agrippe",
+     "etats-charme",
+     "etats-empoisonne",
+     "etats-entrave",
+     "etats-inconscient",
+     "etats-paralyse",
+     "etats-petrifie"
+    ],
+    "resistances": {
+     "perforant": 50,
+     "tranchant": 50,
+     "contondant": 50,
+     "radiant": 0,
+     "necrotique": 100,
+     "force": 0,
+     "foudre": 50,
+     "tonnerre": 50,
+     "froid": 50,
+     "feu": 50,
+     "acide": 50,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-necrophage-wight",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 14,
+     "des_de_vie": "11d8+33",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 82
+    },
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 14,
+     "constitution": 16,
+     "intelligence": 10,
+     "sagesse": 13,
+     "charisme": 15
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 2,
+     "constitution": 3,
+     "intelligence": 0,
+     "sagesse": 1,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée nécrotique",
+      "min": 3,
+      "max": 10,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 4,
+      "des": "1d8+2",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "necrotique"
+      }
+     },
+     {
+      "nom": "Arc nécrotique",
+      "min": 3,
+      "max": 10,
+      "portee": 30,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d8+2",
+      "portee_longue": 120,
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "necrotique"
+      }
+     }
+    ],
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-empoisonne"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 1,
+    "competences": "Discrétion +4, Perception +3"
+   }
+  },
+  {
+   "from": "monstres-fantome",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 11,
+     "des_de_vie": "10d8",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 45
+    },
+    "caracteristiques": {
+     "force": 7,
+     "dexterite": 13,
+     "constitution": 10,
+     "intelligence": 10,
+     "sagesse": 12,
+     "charisme": 17
+    },
+    "jets_de_sauvegarde": {
+     "force": -2,
+     "dexterite": 1,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": 1,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 1,
+     "nage": 0,
+     "vol": 8,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Contact flétrissant",
+      "min": 6,
+      "max": 33,
+      "portee": 1,
+      "type_degats": "necrotique",
+      "bonus": 5,
+      "des": "3d10+3"
+     }
+    ],
+    "fp": "4",
+    "xp_donnee": 1100,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-a-terre",
+     "etats-agrippe",
+     "etats-charme",
+     "etats-effraye",
+     "etats-empoisonne",
+     "etats-entrave",
+     "etats-paralyse",
+     "etats-petrifie"
+    ],
+    "resistances": {
+     "perforant": 50,
+     "tranchant": 50,
+     "contondant": 50,
+     "radiant": 0,
+     "necrotique": 100,
+     "force": 0,
+     "foudre": 50,
+     "tonnerre": 50,
+     "froid": 50,
+     "feu": 50,
+     "acide": 50,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 11
+    },
+    "taille": 1
+   }
+  },
+  {
+   "from": "monstres-seigneur-momie",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 9,
+     "ca": 17,
+     "des_de_vie": "25d8+75",
+     "energie_max": 0,
+     "initiative": 10,
+     "pv_max": 187
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 10,
+     "constitution": 17,
+     "intelligence": 11,
+     "sagesse": 19,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 0,
+     "constitution": 3,
+     "intelligence": 5,
+     "sagesse": 9,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Poing putréfié",
+      "min": 6,
+      "max": 24,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 9,
+      "des": "2d10+4",
+      "degats_plus": {
+       "des": "3d6",
+       "min": 3,
+       "max": 18,
+       "type_degats": "necrotique"
+      }
+     },
+     {
+      "nom": "Conduit d’énergie négative",
+      "min": 10,
+      "max": 40,
+      "portee": 12,
+      "type_degats": "necrotique",
+      "bonus": 9,
+      "des": "6d6+4",
+      "portee_longue": 12
+     }
+    ],
+    "fp": "15",
+    "xp_donnee": 13000,
+    "bonus_maitrise": 0,
+    "immunites_etats": [
+     "etats-charme",
+     "etats-effraye",
+     "etats-empoisonne",
+     "etats-paralyse"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 100,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": -100,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "vision_lucide": 12,
+     "perception_passive": 19
+    },
+    "taille": 1,
+    "competences": "Histoire +5, Perception +9, Religion +5"
+   }
+  },
+  {
+   "from": "monstres-liche",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 12,
+     "ca": 20,
+     "des_de_vie": "42d8+126",
+     "energie_max": 0,
+     "initiative": 17,
+     "pv_max": 315
+    },
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 16,
+     "constitution": 16,
+     "intelligence": 21,
+     "sagesse": 14,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 10,
+     "constitution": 10,
+     "intelligence": 12,
+     "sagesse": 9,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Explosion occulte",
+      "min": 9,
+      "max": 53,
+      "portee": 1,
+      "type_degats": "force",
+      "bonus": 12,
+      "des": "4d12+5",
+      "portee_longue": 24,
+      "portee_distance": 24
+     },
+     {
+      "nom": "Contact paralysant",
+      "min": 8,
+      "max": 23,
+      "portee": 1,
+      "type_degats": "froid",
+      "bonus": 12,
+      "des": "3d6+5"
+     }
+    ],
+    "fp": "21",
+    "xp_donnee": 33000,
+    "bonus_maitrise": 0,
+    "immunites_etats": [
+     "etats-charme",
+     "etats-effraye",
+     "etats-empoisonne",
+     "etats-paralyse"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 100,
+     "force": 0,
+     "foudre": 50,
+     "tonnerre": 0,
+     "froid": 50,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 20,
+     "vision_lucide": 24,
+     "perception_passive": 19
+    },
+    "taille": 1,
+    "competences": "Arcanes +19, Histoire +12, Intuition +9, Perception +9"
+   }
+  },
+  {
+   "from": "monstres-vampire",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 9,
+     "ca": 16,
+     "des_de_vie": "23d8+92",
+     "energie_max": 0,
+     "initiative": 14,
+     "pv_max": 195
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 18,
+     "constitution": 18,
+     "intelligence": 17,
+     "sagesse": 15,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 9,
+     "constitution": 9,
+     "intelligence": 3,
+     "sagesse": 7,
+     "charisme": 9
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 8
+    },
+    "attaques": [
+     {
+      "nom": "Frappe funéraire",
+      "min": 5,
+      "max": 12,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 9,
+      "des": "1d8+4",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "necrotique"
+      },
+      "note": "forme de vampire uniquement"
+     }
+    ],
+    "fp": "13",
+    "xp_donnee": 10000,
+    "bonus_maitrise": 0,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 17
+    },
+    "taille": 1,
+    "competences": "Discrétion +9, Perception +7"
+   }
+  },
+  {
+   "from": "monstres-feu-follet",
+   "data": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 19,
+     "des_de_vie": "11d4",
+     "energie_max": 0,
+     "initiative": 9,
+     "pv_max": 27
+    },
+    "caracteristiques": {
+     "force": 1,
+     "dexterite": 28,
+     "constitution": 10,
+     "intelligence": 13,
+     "sagesse": 14,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": -5,
+     "dexterite": 9,
+     "constitution": 0,
+     "intelligence": 1,
+     "sagesse": 2,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 1,
+     "nage": 0,
+     "vol": 10,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Décharge",
+      "min": 4,
+      "max": 18,
+      "portee": 1,
+      "type_degats": "foudre",
+      "bonus": 4,
+      "des": "2d8+2"
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "etats-a-terre",
+     "etats-agrippe",
+     "etats-empoisonne",
+     "etats-entrave",
+     "etats-inconscient",
+     "etats-paralyse",
+     "etats-petrifie"
+    ],
+    "resistances": {
+     "perforant": 50,
+     "tranchant": 50,
+     "contondant": 50,
+     "radiant": 0,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 100,
+     "tonnerre": 0,
+     "froid": 50,
+     "feu": 50,
+     "acide": 50,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 12
+    },
+    "taille": 1
+   }
+  }
+ ]
+}

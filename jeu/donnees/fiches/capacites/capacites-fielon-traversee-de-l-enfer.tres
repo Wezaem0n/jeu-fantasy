@@ -6,7 +6,7 @@
 script = ExtResource("1_kyxha")
 identifiant = &"capacites-fielon-traversee-de-l-enfer"
 categorie = &"capacites"
-nom = "Traversée de l'Enfer"
+nom = "Traversée des enfers"
 sous_categorie = "Occultiste"
 licence = "srd 5.2"
 tri = "v1"
@@ -22,13 +22,13 @@ fiche = {
 "bonus_deplacement": 0,
 "classe": "occultiste",
 "cout_energie": 0,
-"description": "Une fois par tour quand il touche : sauvegarde de Charisme ou la cible disparaît jusqu'à la fin de son prochain tour, puis revient avec 8d10 psychiques et neutralisée. Une fois par repos long (ou 1 emplacement de pacte).",
+"description": "Une fois par tour, sur une attaque qui touche : JS Charisme ou la cible disparaît dans les Plans Inférieurs, subit 8d10 psychiques (sauf fiélon) et reste Neutralisée jusqu'à la fin du prochain tour de l'occultiste, puis revient. 1 par repos long ou 1 emplacement de pacte.",
 "duree": 0,
-"effet": "Une fois par tour quand il touche : sauvegarde de Charisme ou la cible disparaît jusqu'à la fin de son prochain tour, puis revient avec 8d10 psychiques et neutralisée. Une fois par repos long (ou 1 emplacement de pacte).",
+"effet": "Une fois par tour, sur une attaque qui touche : JS Charisme ou la cible disparaît dans les Plans Inférieurs, subit 8d10 psychiques (sauf fiélon) et reste Neutralisée jusqu'à la fin du prochain tour de l'occultiste, puis revient. 1 par repos long ou 1 emplacement de pacte.",
 "id": "fielon_traversee_de_l_enfer",
 "licence": "srd",
 "niveau_obtention": 14,
-"nom": "Traversée de l'Enfer",
+"nom": "Traversée des enfers",
 "pv_soignes": 0,
 "recharge": "repos_long",
 "resistance_pct": 0,

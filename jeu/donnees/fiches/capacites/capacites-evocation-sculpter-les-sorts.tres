@@ -6,7 +6,7 @@
 script = ExtResource("1_yutgk")
 identifiant = &"capacites-evocation-sculpter-les-sorts"
 categorie = &"capacites"
-nom = "Sculpter les sorts"
+nom = "Façonneur de sorts"
 sous_categorie = "Magicien"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "evocation_sculpter_les_sorts",
 "licence": "srd",
 "niveau_obtention": 6,
-"nom": "Sculpter les sorts",
+"nom": "Façonneur de sorts",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

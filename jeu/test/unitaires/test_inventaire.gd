@@ -28,7 +28,7 @@ func test_equipement_de_depart_et_combat() -> void:
 	assert_eq(Inventaire.porte(p, "bouclier")["objet"], "equipement-boucliers")
 	assert_eq(Inventaire.porte(p, "main_principale")["objet"], "armes-epee-longue")
 	var c := Combattant.depuis_personnage(p, catalogue, partie.reglages)
-	assert_eq(c.ca(), 18, "cotte de mailles 16 + bouclier 2, comme le paquetage")
+	assert_eq(c.ca(), 19, "cotte de mailles 16 + bouclier 2 + style Défense (D&D 2024)")
 	assert_eq(c.attaques.size(), 1)
 	assert_eq(c.attaques[0]["nom"], "Épée longue")
 	assert_false(c.sans_armure)
@@ -73,7 +73,7 @@ func test_arme_a_deux_mains() -> void:
 	assert_ne(bouclier_uid, "")
 	assert_ne(partie.executer(OrdreEquiper.new(p.identifiant, "bouclier", bouclier_uid)), "", "deux mains prises")
 	var c := Combattant.depuis_personnage(p, catalogue, partie.reglages)
-	assert_eq(c.ca(), 16)
+	assert_eq(c.ca(), 17, "cotte de mailles 16 + Défense")
 	assert_eq(c.attaques[0]["nom"], "Épée à deux mains")
 
 

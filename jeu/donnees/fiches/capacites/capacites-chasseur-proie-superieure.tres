@@ -6,7 +6,7 @@
 script = ExtResource("1_jxyt3")
 identifiant = &"capacites-chasseur-proie-superieure"
 categorie = &"capacites"
-nom = "Proie supérieure"
+nom = "Proie du chasseur supérieure"
 sous_categorie = "Rôdeur"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "chasseur_proie_superieure",
 "licence": "srd",
 "niveau_obtention": 11,
-"nom": "Proie supérieure",
+"nom": "Proie du chasseur supérieure",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

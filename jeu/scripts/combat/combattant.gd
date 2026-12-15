@@ -41,6 +41,9 @@ var ca_base: int = 10
 var vitesse_base: int = 6 ## en cases de 1,5 m
 var caracteristiques: Dictionary = {}
 var sauvegardes_maitrisees: Array[String] = []
+## Bonus de sauvegarde écrits sur la fiche d'un monstre (SRD 5.2, « jets_de_sauvegarde ») :
+## ils remplacent modificateur + maîtrise.
+var sauvegardes_fiche: Dictionary = {}
 ## {nom, bonus, des (Vector3i), portee, type, qualite}
 var attaques: Array[Dictionary] = []
 ## Les fiches Capacité de la créature (pouvoirs, actions de classe).
@@ -158,6 +161,10 @@ func valeur_de(carac: String) -> int:
 
 ## Bonus à une sauvegarde : modificateur, plus la maîtrise si la classe la maîtrise.
 func bonus_sauvegarde(carac: String) -> int:
+	if sauvegardes_fiche.has(carac):
+		# La Force drainée compte encore (modificateur de la fiche moins celui d'aujourd'hui).
+		var drain := modificateur_de(carac) - Personnage.modificateur_de(int(caracteristiques.get(carac, 10))) if carac == "force" else 0
+		return int(sauvegardes_fiche[carac]) + drain + total_modificateurs("sauvegarde") - malus_d20
 	return modificateur_de(carac) + (maitrise if sauvegardes_maitrisees.has(carac) else 0) + total_modificateurs("sauvegarde") - malus_d20
 
 
@@ -263,17 +270,41 @@ static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) 
 	c.vitesse_base = int((fiche.valeur("mouvement", {}) as Dictionary).get("marche", 6))
 	c.caracteristiques = (fiche.valeur("caracteristiques", {}) as Dictionary).duplicate()
 	var bonus_attaque := int(stats.get("bonus_attaque", 0))
+	for carac: String in fiche.valeur("jets_de_sauvegarde", {}):
+		c.sauvegardes_fiche[carac] = int(fiche.valeur("jets_de_sauvegarde", {})[carac])
 	for attaque: Dictionary in fiche.valeur("attaques", []):
 		var nom_attaque := str(attaque.get("nom", "Attaque"))
-		var des_attaque := RegleReussite.des_depuis_texte(nom_attaque)
+		# Fiches SRD 5.2 de [02] : dés écrits (« 1d6+2 ») et bonus par attaque.
+		var des_attaque := RegleReussite.des_depuis_texte(str(attaque.get("des", "")))
+		if des_attaque == Vector3i.ZERO:
+			des_attaque = RegleReussite.des_depuis_texte(nom_attaque)
 		if des_attaque == Vector3i.ZERO:
 			des_attaque = RegleReussite.des_depuis_bornes(int(attaque.get("min", 1)), int(attaque.get("max", 1)))
-		c.attaques.append({"nom": nom_attaque.get_slice(" (", 0), "bonus": bonus_attaque, "des": des_attaque,
-			"portee": int(attaque.get("portee", 1)), "type": str(attaque.get("type_degats", "contondant")), "qualite": ""})
+		var ligne := {"nom": nom_attaque.get_slice(" (", 0), "bonus": int(attaque.get("bonus", bonus_attaque)), "des": des_attaque,
+			"portee": int(attaque.get("portee", 1)), "type": str(attaque.get("type_degats", "contondant")), "qualite": ""}
+		# Dégâts « plus » du même coup (poison, nécrotique…) : un second instant de dégâts.
+		var plus: Dictionary = attaque.get("degats_plus", {})
+		if not plus.is_empty():
+			var des_plus := RegleReussite.des_depuis_texte(str(plus.get("des", "")))
+			if des_plus == Vector3i.ZERO:
+				des_plus = RegleReussite.des_depuis_bornes(int(plus.get("min", 1)), int(plus.get("max", 1)))
+			ligne["degats_plus"] = {"des": des_plus, "type": str(plus.get("type_degats", "poison"))}
+		c.attaques.append(ligne)
+		# « Corps à corps ou à distance » : la même attaque, lancée jusqu'à portee_distance.
+		if int(attaque.get("portee_distance", 0)) > int(ligne["portee"]):
+			var lancer := ligne.duplicate(true)
+			lancer["portee"] = int(attaque["portee_distance"])
+			lancer["distance"] = true
+			c.attaques.append(lancer)
 	# Capacités réglées par les paramètres du monstre (recettes de [02], RecettesMonstres).
 	c.capacites = RecettesMonstres.capacites_du_monstre(fiche, catalogue)
 	for capacite_fiche in c.capacites:
 		_preparer_pouvoir(c, capacite_fiche, bonus_attaque)
+	# Les dégâts « plus » d'une fiche 2024 sont déjà joués par la recette « poison à la
+	# touche » de [02] (dd null = sans jet) : on ne les compte pas deux fois.
+	if c.capacites.any(func(f: FicheData) -> bool: return String(f.identifiant).begins_with("capacites-poison-a-la-touche")):
+		for attaque in c.attaques:
+			attaque.erase("degats_plus")
 	# Un pouvoir de zone (Souffle, Jet d'acide) n'est plus une attaque de la liste.
 	for capacite_fiche in c.capacites:
 		if (capacite_fiche.valeur("effets", []) as Array).any(func(b: Dictionary) -> bool: return b.get("brique") == "zone"):
@@ -325,6 +356,9 @@ static func _preparer_pouvoir(c: Combattant, capacite_fiche: FicheData, bonus_at
 					var dd := RegEx.create_from_string("DD\\s*(\\d+)").search(effet)
 					if effet.contains("à terre") and dd:
 						attaque["renverse_dd"] = dd.get_string(1).to_int()
+					elif effet.contains("à terre") and effet.contains("sans jet"):
+						# Lancer de rocher 2024 : à terre sans jet, taille G au plus.
+						attaque["renverse_taille_max"] = 2 if effet.contains("taille G") else 1
 					c.attaques.append(attaque)
 
 
@@ -363,6 +397,14 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 	else:
 		c.ca_base = int(paquetage.get("ca_fixe", 10)) + (c.modificateur_de("dexterite") if bool(paquetage.get("ca_plus_dex", true)) else 0)
 		c.sans_armure = int(paquetage.get("ca_fixe", 10)) == 10 and bool(paquetage.get("ca_plus_dex", true))
+	# Styles de combat (D&D 2024, [02] 15 décembre) : « style_de_combat » = {style: niveau D&D}.
+	# Défense : +1 CA en armure. Duel : +2 dégâts aux armes de corps à corps.
+	var styles: Dictionary = paquetage.get("style_de_combat", {})
+	var dnd := RegleReussite.niveau_dnd(p.niveau)
+	var porte_armure := (not Inventaire.porte(p, "armure").is_empty()) if equipe else int(paquetage.get("ca_fixe", 10)) > 10
+	if styles.has("defense") and int(styles["defense"]) <= dnd and porte_armure:
+		c.ca_base += 1
+	var bonus_duel := 2 if styles.has("duel") and int(styles["duel"]) <= dnd else 0
 	var par_niveau: Dictionary = paquetage.get("attaques_par_action", {})
 	for cle: String in par_niveau:
 		if cle.is_valid_int() and int(cle) <= RegleReussite.niveau_dnd(p.niveau):
@@ -384,7 +426,8 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 		if finesse:
 			carac_arme = "dexterite" if c.modificateur_de("dexterite") >= c.modificateur_de("force") else "force"
 		c.attaques.append({"nom": arme.nom, "bonus": c.modificateur_de(carac_arme) + c.maitrise,
-			"des": Vector3i(1, int(arme.valeur("degats_max", 4)), c.modificateur_de(carac_arme) + int(paquetage.get("bonus_degats", 0))),
+			"des": Vector3i(1, int(arme.valeur("degats_max", 4)), c.modificateur_de(carac_arme) + int(paquetage.get("bonus_degats", 0))
+				+ (bonus_duel if int((arme.valeur("portee", {}) as Dictionary).get("max", 1)) <= 1 else 0)),
 			"portee": int((arme.valeur("portee", {}) as Dictionary).get("max", 1)),
 			"type": str(arme.valeur("degats_type", "contondant")), "qualite": str(arme.valeur("qualite", "ordinaire")),
 			"finesse": finesse, "arme": true})
@@ -397,8 +440,13 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 		if sort and str(sort.valeur("resolution", "")) == "attaque":
 			var des_sort: Dictionary = sort.valeur("des", {})
 			var carac_sort := str((classe.valeur("incantation", {}) as Dictionary).get("carac", "intelligence")) if classe else "intelligence"
+			# Décharge déchirante (manifestation occulte, D&D 2024) : + la caractéristique
+			# d'incantation aux dégâts dès le niveau D&D donné (« carac_aux_degats_des »).
+			var carac_aux_degats: Dictionary = paquetage.get("carac_aux_degats_des", {})
+			var bonus_carac := c.modificateur_de(carac_sort) if carac_aux_degats.has(String(sort.identifiant)) \
+				and int(carac_aux_degats[String(sort.identifiant)]) <= RegleReussite.niveau_dnd(p.niveau) else 0
 			c.attaques.append({"nom": sort.nom, "bonus": c.modificateur_de(carac_sort) + c.maitrise,
-				"des": Vector3i(int(des_sort.get("nombre", 1)), int(des_sort.get("faces", 4)), int(des_sort.get("bonus", 0))),
+				"des": Vector3i(int(des_sort.get("nombre", 1)), int(des_sort.get("faces", 4)), int(des_sort.get("bonus", 0)) + bonus_carac),
 				"portee": int(sort.valeur("portee", 1)), "type": str(sort.valeur("degats_type", "force")), "qualite": ""})
 	c.carac_incantation = str((classe.valeur("incantation", {}) as Dictionary).get("carac", "intelligence")) if classe else "intelligence"
 	c.mana = Mana.disponible(p, catalogue, reglages)

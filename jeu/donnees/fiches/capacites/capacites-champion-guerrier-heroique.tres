@@ -6,7 +6,7 @@
 script = ExtResource("1_hrsiq")
 identifiant = &"capacites-champion-guerrier-heroique"
 categorie = &"capacites"
-nom = "Guerrier héroïque"
+nom = "Héros du champ d'honneur"
 sous_categorie = "Guerrier"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "champion_guerrier_heroique",
 "licence": "srd",
 "niveau_obtention": 10,
-"nom": "Guerrier héroïque",
+"nom": "Héros du champ d'honneur",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

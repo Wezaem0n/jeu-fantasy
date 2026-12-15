@@ -1,6 +1,6 @@
 {
  "fil": "[02] Combat",
- "statut": "Provisoire, tout en D&D 2024 (choix d'Alexandre, 10 déc.)",
+ "statut": "Provisoire (recettes), tout en D&D 2024 (choix d'Alexandre, 10 déc.) ; chiffres et noms relus contre le SRD 5.2.1 FR le 15 déc.",
  "regle_ids": "id de brique = <from>#<rang> ; jamais renumerote.",
  "hors_combat": [
   "expertise",
@@ -45,7 +45,8 @@
       "recharge": "repos_long",
       "id": "capacites-incantation-emplacements-de-sorts#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -71,7 +72,8 @@
       "compte": "attaques en plus de la premiere (guerrier : 2 au niveau 5, 3 au 11, 4 au 20)",
       "id": "capacites-attaque-supplementaire#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -123,7 +125,8 @@
       ],
       "id": "capacites-renvoi-des-morts-vivants#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -131,7 +134,8 @@
    "from": "capacites-destruction-des-morts-vivants",
    "t": 1796900000000,
    "data": {
-    "note": "Renvoi brulant (D&D 2024).",
+    "niveau_dnd": 5,
+    "note": "Calcination de Mort-vivant (D&D 2024).",
     "effets": [
      {
       "brique": "declencheur",
@@ -144,14 +148,17 @@
       "effets": [
        {
         "brique": "degats",
-        "des": "mod_sagesse x d8",
+        "des": "mod_sagesse x d8 (minimum 1d8)",
         "type": "radiant",
+        "ne_met_pas_fin_au_renvoi": true,
         "id": "capacites-destruction-des-morts-vivants#1.1"
        }
       ],
       "id": "capacites-destruction-des-morts-vivants#1"
      }
-    ]
+    ],
+    "nom_srd52": "Calcination de Mort-vivant",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -240,7 +247,8 @@
       },
       "id": "capacites-conduit-divin#2"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -270,7 +278,9 @@
       ],
       "id": "capacites-indomptable#1"
      }
-    ]
+    ],
+    "nom_srd52": "Inflexible",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -288,7 +298,9 @@
       "utilisations": 1,
       "id": "capacites-restauration-arcanique#1"
      }
-    ]
+    ],
+    "nom_srd52": "Restauration magique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -311,7 +323,9 @@
       },
       "id": "capacites-maitrise-des-sorts#1"
      }
-    ]
+    ],
+    "nom_srd52": "Maîtrise des sorts",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -334,7 +348,8 @@
       },
       "id": "capacites-sorts-de-predilection#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -360,7 +375,9 @@
       ],
       "id": "capacites-evasion#1"
      }
-    ]
+    ],
+    "nom_srd52": "Esquive totale",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -422,7 +439,9 @@
       },
       "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1"
      }
-    ]
+    ],
+    "nom_srd52": "Pacte de la lame / de la chaîne / du grimoire (manifestations)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -501,7 +520,9 @@
       },
       "id": "capacites-manifestations-occultes-invocations#1"
      }
-    ]
+    ],
+    "nom_srd52": "Manifestations occultes (Décharge déchirante, Décharge répulsive, Armure d'ombres, Vision du diable)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -518,7 +539,8 @@
       "recharge": "repos_court",
       "id": "capacites-magie-de-pacte#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -540,7 +562,8 @@
       "id": "capacites-arcanum-mystique#1"
      }
     ],
-    "hors_v1": "sorts de niveau 6 à 9 hors V1 (choix d'Alexandre, 10 déc.)"
+    "hors_v1": "sorts de niveau 6 à 9 hors V1 (choix d'Alexandre, 10 déc.)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -560,7 +583,8 @@
       "id": "capacites-maitre-de-l-occulte#1"
      }
     ],
-    "note": "2024 : Astuce magique rend tous les emplacements."
+    "note": "2024 : Astuce magique rend tous les emplacements.",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -589,7 +613,8 @@
       ],
       "id": "capacites-attaque-sournoise#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -612,7 +637,8 @@
       ],
       "id": "capacites-insaisissable#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -632,7 +658,8 @@
       ],
       "id": "capacites-ruse#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -640,14 +667,14 @@
    "from": "capacites-coup-de-chance",
    "t": 1796900000000,
    "data": {
-    "recharge": "repos_court",
+    "recharge": "repos_court_ou_long",
     "effets": [
      {
       "brique": "declencheur",
       "quand": "toujours",
       "evenement": "jet_d20_rate",
       "condition": [
-       "attaque_ou_test"
+       "test_d20_quelconque"
       ],
       "limite": "aucune",
       "effets": [
@@ -659,7 +686,8 @@
       ],
       "id": "capacites-coup-de-chance#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -692,7 +720,8 @@
       ],
       "id": "capacites-esquive-instinctive#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -720,7 +749,8 @@
       },
       "id": "capacites-ennemi-jure#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -750,7 +780,8 @@
       "id": "capacites-disparition#2"
      }
     ],
-    "retiree_2024": "remplacée par voile-de-la-nature (niveau 14)"
+    "retiree_2024": "remplacée par voile-de-la-nature (niveau 14)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -770,7 +801,8 @@
       },
       "id": "capacites-tueur-d-ennemis#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -837,7 +869,8 @@
       },
       "id": "capacites-ordre-divin#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -901,7 +934,9 @@
       },
       "id": "capacites-frappes-benies#1"
      }
-    ]
+    ],
+    "nom_srd52": "Impacts bénis (Impact divin ou Incantation puissante)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -923,7 +958,8 @@
       "type_action": "action",
       "id": "capacites-intervention-divine#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -946,7 +982,9 @@
       },
       "id": "capacites-intervention-divine-amelioree#1"
      }
-    ]
+    ],
+    "nom_srd52": "Intervention divine suprême",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -977,7 +1015,9 @@
       ],
       "id": "capacites-vie-disciple-de-la-vie#1"
      }
-    ]
+    ],
+    "nom_srd52": "Disciple de la Vie",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1003,7 +1043,9 @@
       "plafond": "moitie_pv_max_par_cible",
       "id": "capacites-vie-preservation-de-la-vie#1"
      }
-    ]
+    ],
+    "nom_srd52": "Survivance",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1035,7 +1077,8 @@
       ],
       "id": "capacites-vie-guerisseur-beni#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1059,7 +1102,8 @@
       },
       "id": "capacites-vie-guerison-supreme#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1088,7 +1132,8 @@
       "cible": "soi",
       "id": "capacites-infatigable#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1111,7 +1156,8 @@
       },
       "id": "capacites-chasseur-implacable#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1137,7 +1183,8 @@
       "jusqu_a": "fin_de_mon_prochain_tour",
       "id": "capacites-voile-de-la-nature#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1163,7 +1210,8 @@
       ],
       "id": "capacites-chasseur-precis#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1186,7 +1234,8 @@
       },
       "id": "capacites-sens-sauvages#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1213,7 +1262,9 @@
       ],
       "id": "capacites-chasseur-savoir-du-chasseur#1"
      }
-    ]
+    ],
+    "nom_srd52": "Savoir du Chasseur",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1276,7 +1327,9 @@
       },
       "id": "capacites-chasseur-proie-du-chasseur#1"
      }
-    ]
+    ],
+    "nom_srd52": "Proie du chasseur (Goût du sang ou Briseur de hordes)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1286,7 +1339,6 @@
    "data": {
     "sous_classe": "Rôdeur Chasseur",
     "niveau_dnd": 7,
-    "doute": "Défense multiattaque 2024 : désavantage aux autres attaques de l'attaquant ce tour (2014 : +4 CA). À relire.",
     "fiche_a_creer": true,
     "source": "D&D 2024",
     "effets": [
@@ -1295,11 +1347,11 @@
       "quand": "toujours",
       "changer": "repos_court_ou_long",
       "options": {
-       "echapper_a_la_horde": [
+       "cauchemar_de_la_horde": [
         {
          "brique": "modificateur",
          "quand": "toujours",
-         "nom": "Échapper à la horde",
+         "nom": "Cauchemar de la horde",
          "chiffre": "desavantage_attaques_d_opportunite_contre",
          "valeur": true,
          "duree": {
@@ -1334,7 +1386,9 @@
       },
       "id": "capacites-chasseur-tactiques-defensives#1"
      }
-    ]
+    ],
+    "nom_srd52": "Tactiques défensives (Cauchemar de la horde ou Défense contre les attaques multiples)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1370,7 +1424,9 @@
       ],
       "id": "capacites-chasseur-proie-superieure#1"
      }
-    ]
+    ],
+    "nom_srd52": "Proie du chasseur supérieure",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1405,7 +1461,9 @@
       ],
       "id": "capacites-chasseur-defense-superieure#1"
      }
-    ]
+    ],
+    "nom_srd52": "Défense de chasseur supérieure",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1421,8 +1479,8 @@
      {
       "brique": "modificateur",
       "quand": "toujours",
-      "nom": "Visée assurée",
-      "chiffre": "avantage_attaque",
+      "nom": "Visée appliquée",
+      "chiffre": "avantage_prochaine_attaque",
       "valeur": true,
       "duree": {
        "type": "tour"
@@ -1431,8 +1489,21 @@
        "ne_bouge_pas_ce_tour"
       ],
       "id": "capacites-visee-assuree#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Visée appliquée",
+      "chiffre": "vitesse",
+      "valeur": 0,
+      "duree": {
+       "type": "tour"
+      },
+      "id": "capacites-visee-assuree#2"
      }
-    ]
+    ],
+    "nom_srd52": "Visée appliquée",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1465,12 +1536,16 @@
            "etat": "etats-empoisonne",
            "duree": {
             "type": "rounds",
-            "valeur": 1
+            "valeur": 10
            },
            "sauvegarde": {
             "stat": "constitution"
            },
+           "sauvegarde_chaque_tour": true,
            "cout_des": "1d6",
+           "condition": [
+            "materiel_d_empoisonneur"
+           ],
            "id": "capacites-frappe-astucieuse#1.1.1"
           }
          ],
@@ -1508,7 +1583,9 @@
       ],
       "id": "capacites-frappe-astucieuse#1"
      }
-    ]
+    ],
+    "nom_srd52": "Frappe malicieuse",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1565,14 +1642,13 @@
          "id": "capacites-frappes-sournoises#1.1"
         }
        ],
-       "obscurcir": [
+       "aveugler": [
         {
          "brique": "etat",
          "quand": "si_echec",
          "etat": "etats-aveugle",
          "duree": {
-          "type": "rounds",
-          "valeur": 1
+          "type": "jusqu_a_la_fin_de_son_prochain_tour"
          },
          "sauvegarde": {
           "stat": "dexterite"
@@ -1584,7 +1660,9 @@
       },
       "id": "capacites-frappes-sournoises#1"
      }
-    ]
+    ],
+    "nom_srd52": "Coups vicieux",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1610,7 +1688,8 @@
       },
       "id": "capacites-esprit-fuyant#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1635,7 +1714,8 @@
       ],
       "id": "capacites-voleur-mains-lestes#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1670,7 +1750,9 @@
       },
       "id": "capacites-voleur-monte-en-l-air#2"
      }
-    ]
+    ],
+    "nom_srd52": "Monte-en-l'air",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1680,7 +1762,7 @@
    "data": {
     "sous_classe": "Roublard Voleur",
     "niveau_dnd": 9,
-    "doute": "Option de Frappe astucieuse « Attaque furtive » (coût 1d6), de mémoire.",
+    "note": "Option de Frappe malicieuse « Attaque furtive » (coût 1d6), relue dans le SRD 5.2.1.",
     "fiche_a_creer": true,
     "source": "D&D 2024",
     "effets": [
@@ -1699,7 +1781,9 @@
       "cout_des": "1d6",
       "id": "capacites-voleur-discretion-supreme#1"
      }
-    ]
+    ],
+    "nom_srd52": "Furtivité suprême",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1734,7 +1818,8 @@
       },
       "id": "capacites-voleur-utilisation-d-objets-magiques#2"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1762,7 +1847,8 @@
       ],
       "id": "capacites-voleur-reflexes-de-voleur#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1785,7 +1871,9 @@
       "duree_rite": "1 minute",
       "id": "capacites-astuce-magique#1"
      }
-    ]
+    ],
+    "nom_srd52": "Rouerie magique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1818,7 +1906,9 @@
       ],
       "id": "capacites-fielon-benediction-du-tenebreux#1"
      }
-    ]
+    ],
+    "nom_srd52": "Bénédiction du ténébreux",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1859,7 +1949,8 @@
       ],
       "id": "capacites-fielon-chance-du-tenebreux#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1892,7 +1983,8 @@
       },
       "id": "capacites-fielon-resistance-fielonne#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -1936,7 +2028,7 @@
        },
        {
         "brique": "degats",
-        "quand": "fin_d_etat",
+        "quand": "si_echec",
         "des": {
          "nombre": 8,
          "faces": 10,
@@ -1950,18 +2042,19 @@
        },
        {
         "brique": "etat",
-        "quand": "fin_d_etat",
+        "quand": "si_echec",
         "etat": "etats-neutralise",
         "duree": {
-         "type": "rounds",
-         "valeur": 1
+         "type": "jusqu_a_la_fin_de_mon_prochain_tour"
         },
         "id": "capacites-fielon-traversee-de-l-enfer#1.3"
        }
       ],
       "id": "capacites-fielon-traversee-de-l-enfer#1"
      }
-    ]
+    ],
+    "nom_srd52": "Traversée des enfers",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2155,7 +2248,9 @@
       },
       "id": "capacites-maitrise-des-armes#1"
      }
-    ]
+    ],
+    "nom_srd52": "Bottes d'arme",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2192,7 +2287,9 @@
       ],
       "id": "capacites-esprit-tactique#1"
      }
-    ]
+    ],
+    "nom_srd52": "Sens tactique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2221,7 +2318,9 @@
       ],
       "id": "capacites-changement-tactique#1"
      }
-    ]
+    ],
+    "nom_srd52": "Décalage tactique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2254,7 +2353,9 @@
       ],
       "id": "capacites-attaques-etudiees#1"
      }
-    ]
+    ],
+    "nom_srd52": "Attaques avisées",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2282,7 +2383,8 @@
       },
       "id": "capacites-champion-critique-ameliore#1"
      }
-    ]
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2334,7 +2436,9 @@
       ],
       "id": "capacites-champion-athlete-remarquable#3"
      }
-    ]
+    ],
+    "nom_srd52": "Athlète accompli",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2357,7 +2461,9 @@
       },
       "id": "capacites-champion-style-supplementaire#1"
      }
-    ]
+    ],
+    "nom_srd52": "Style de combat supplémentaire",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2394,7 +2500,9 @@
       ],
       "id": "capacites-champion-guerrier-heroique#1"
      }
-    ]
+    ],
+    "nom_srd52": "Héros du champ d'honneur",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2438,7 +2546,9 @@
       },
       "id": "capacites-champion-survivant#2"
      }
-    ]
+    ],
+    "nom_srd52": "Survivant (Trompe-la-mort, Ralliement héroïque)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2462,7 +2572,9 @@
       },
       "id": "capacites-evocation-tour-de-magie-puissant#1"
      }
-    ]
+    ],
+    "nom_srd52": "Sort mineur appuyé",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2509,7 +2621,9 @@
       ],
       "id": "capacites-evocation-sculpter-les-sorts#1"
      }
-    ]
+    ],
+    "nom_srd52": "Façonneur de sorts",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2537,7 +2651,9 @@
       "limite": "un_jet_par_sort",
       "id": "capacites-evocation-evocation-renforcee#1"
      }
-    ]
+    ],
+    "nom_srd52": "Évocation améliorée",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   },
   {
@@ -2584,7 +2700,55 @@
       ],
       "id": "capacites-evocation-surcharge#2"
      }
-    ]
+    ],
+    "nom_srd52": "Surcharge magique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-botte-tactique",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 9,
+    "classes": [
+     "guerrier"
+    ],
+    "note": "Remplace la botte de l'arme par Poussée, Ralentissement ou Sape pour cette attaque.",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_arme_effectuee",
+      "condition": [
+       "arme_dont_la_botte_est_maitrisee"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "choix",
+        "quand": "toujours",
+        "options": {
+         "poussee": [
+          "voir maitrise-des-armes"
+         ],
+         "ralentissement": [
+          "voir maitrise-des-armes"
+         ],
+         "sape": [
+          "voir maitrise-des-armes"
+         ]
+        },
+        "id": "capacites-botte-tactique#1.1"
+       }
+      ],
+      "id": "capacites-botte-tactique#1"
+     }
+    ],
+    "nom_srd52": "Botte tactique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
    }
   }
  ]

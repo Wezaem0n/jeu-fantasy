@@ -296,15 +296,15 @@
    "jauge": 0.75,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.44,
-    "defaite": 0.56,
+    "victoire": 0.34,
+    "defaite": 0.66,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.723,
-    "rounds_moyens": 3.489
+    "pv_restants_si_victoire": 0.791,
+    "rounds_moyens": 3.355
    },
    "tolerance": {
-    "victoire": 0.047,
+    "victoire": 0.045,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -598,12 +598,12 @@
    "jauge": 1.0,
    "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.995,
-    "defaite": 0.005,
+    "victoire": 0.987,
+    "defaite": 0.013,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.901,
-    "rounds_moyens": 3.486
+    "pv_restants_si_victoire": 0.902,
+    "rounds_moyens": 3.521
    },
    "tolerance": {
     "victoire": 0.04,
@@ -2030,12 +2030,12 @@
    "jauge": 1.12,
    "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.863,
-    "defaite": 0.137,
+    "victoire": 1.0,
+    "defaite": 0.0,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.854,
-    "rounds_moyens": 5.419
+    "pv_restants_si_victoire": 0.83,
+    "rounds_moyens": 6.385
    },
    "tolerance": {
     "victoire": 0.04,

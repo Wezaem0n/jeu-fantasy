@@ -60,6 +60,9 @@ static func heros_du_cas(un_cas: Dictionary, catalogue: Catalogue, fin_de_rang: 
 		var p := CreationHeros.creer_depuis_series(choix, [TABLEAU_STANDARD], catalogue)
 		p.identifiant = partie._nouvel_identifiant()
 		partie.equiper_au_depart(p)
+		# « armure lourde » dans le paquetage écrit (Clerc de [02], CA 18) : cotte de mailles.
+		if str(membre.get("paquetage", "")).to_lower().contains("armure lourde") and catalogue.a(&"equipement-armures-lourdes"):
+			p.equipe["armure"] = Inventaire.nouvel_unique(partie.nouvel_uid(), "equipement-armures-lourdes")
 		var niveau := int(membre.get("niveau_de_jeu", 1))
 		if fin_de_rang:
 			niveau = 5 * int(membre.get("niveau_dnd", 1))

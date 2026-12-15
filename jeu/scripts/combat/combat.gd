@@ -1508,7 +1508,6 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 	evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
 	if cible.camp == Combattant.MONSTRES:
 		_tester_le_repli(cible)
-		_tester_le_dernier(cible)
 	if cible.pv <= 0:
 		if cible.est_personnage:
 			var en_trop := -cible.pv
@@ -1996,8 +1995,7 @@ func _etats_fin_de_tour(c: Combattant) -> void:
 # --- Moral, fuite et fin -------------------------------------------------------
 
 ## Test de moral d'un groupe de monstres (Sagesse DD 10 avec le meilleur modificateur) :
-## au premier mort, quand la moitié est hors de combat, quand le chef tombe, quand le
-## dernier est sous 25 % de ses PV.
+## au premier mort, quand la moitié est hors de combat, quand le chef tombe.
 func _tester_moral(camp: StringName, raison: String) -> void:
 	var groupe := combattants.filter(func(c: Combattant) -> bool: return c.camp == camp)
 	var hors := groupe.filter(func(c: Combattant) -> bool: return not c.est_present()).size()
@@ -2024,18 +2022,6 @@ func _tester_moral(camp: StringName, raison: String) -> void:
 	for c: Combattant in vivants:
 		c.en_fuite = true
 	evenement.emit(&"moral_brise", {"camp": String(camp)})
-
-
-## [02], 15 déc. : un monstre resté seul de son groupe et sous 25 % de ses PV teste le
-## moral du groupe (une fois par combat).
-func _tester_le_dernier(c: Combattant) -> void:
-	if c.pv <= 0 or c.pv * 4 >= c.pv_max or c.en_fuite or _moral_teste.has("seul"):
-		return
-	var presents := combattants.filter(func(m: Combattant) -> bool:
-		return m.camp == c.camp and m.est_present() and m.pv > 0)
-	var tombes := combattants.filter(func(m: Combattant) -> bool: return m.camp == c.camp).size() - presents.size()
-	if presents.size() == 1 and tombes > 0:
-		_tester_moral(c.camp, "seul")
 
 
 ## Morts-vivants sans esprit et créatures artificielles ne connaissent pas la peur.
@@ -2159,8 +2145,9 @@ func _ia_monstre(c: Combattant) -> void:
 	if _ia_achever(c):
 		return
 	var tirs := c.attaques_a_distance()
-	# Rôle « melee » : va au contact, ne tire que s'il n'a aucune attaque au contact.
-	if c.role == "melee" and not c.attaques_au_contact().is_empty():
+	# Rôle « melee » : va au contact, ne tire que s'il n'a aucune attaque au contact. Un
+	# monstre Agressif (orc) fonce au contact et ne lance jamais sa javeline ([02], 15 déc.).
+	if (c.role == "melee" or c.capacite(&"capacites-agressif") != null) and not c.attaques_au_contact().is_empty():
 		tirs = []
 	if not tirs.is_empty() and ennemis_debout_au_contact(c).is_empty():
 		var tir := _meilleure_attaque(c, tirs)
@@ -2200,6 +2187,7 @@ func _ia_monstre(c: Combattant) -> void:
 		return
 	if not au_contact(c, cible):
 		_s_approcher(c, cible, 1)
+		_foncer_si_agressif(c, cible)
 	if c.est_debout() and au_contact(c, cible) and c.actions > 0:
 		attaquer(c, cible, c.attaques.find(coup))
 		# Multiattaque (recettes de [02]) : les autres attaques de l'action, chacune à son
@@ -2213,6 +2201,17 @@ func _ia_monstre(c: Combattant) -> void:
 				break
 			var visee: Combattant = cible if a_portee.has(cible) else _plus_faible(c, a_portee)
 			attaquer(c, visee, c.attaques.find(suivante))
+
+
+## Agressif (orc) : encore loin après son déplacement, il fonce vers la cible en action
+## bonus (déplacement doublé).
+func _foncer_si_agressif(c: Combattant, cible: Combattant) -> void:
+	if not c.est_debout() or au_contact(c, cible) or c.actions_bonus <= 0 or c.capacite(&"capacites-agressif") == null:
+		return
+	c.actions_bonus -= 1
+	c.deplacement += c.vitesse()
+	_noter("%s fonce vers %s (Agressif)." % [c.nom, cible.nom])
+	_s_approcher(c, cible, 1)
 
 
 ## Mort rare, profil « achever » (liche, vampire…) : sans ennemi debout au contact, il frappe
@@ -2473,7 +2472,8 @@ static func marque_du_sort(fiche: FicheData) -> Dictionary:
 					var des: Dictionary = effet.get("des", {})
 					return {"des": Vector3i(int(des.get("nombre", 1)), int(des.get("faces", 6)), int(des.get("bonus", 0))),
 						"type": str(effet.get("type", "force"))}
-	if str(fiche.valeur("etat_inflige", "")).begins_with("marque_du_chasseur"):
+	# « marque_du_chasseur_malefice » dans l'app, « etats-marque-du-chasseur-malefice » importé.
+	if str(fiche.valeur("etat_inflige", "")).trim_prefix("etats-").replace("-", "_").begins_with("marque_du_chasseur"):
 		var des_fiche: Dictionary = fiche.valeur("des", {})
 		return {"des": Vector3i(int(des_fiche.get("nombre", 1)), int(des_fiche.get("faces", 6)), int(des_fiche.get("bonus", 0))),
 			"type": str(fiche.valeur("degats_type", "necrotique"))}

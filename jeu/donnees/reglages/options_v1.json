@@ -1,5 +1,5 @@
 {
- "_statut": "Provisoire — réglages par défaut du fil [03] pour les 11 points ouverts de la V1 (10 décembre). Chaque point a un drapeau ; la valeur 'A' est celle recommandée et codable tout de suite. Rien n'est Validé : quand Alexandre tranche, on change seulement la valeur du drapeau (ou les paramètres) sans toucher au code.",
+  "_statut": "Validé par Alexandre (15 décembre) : les 11 points de la Progression gardent leur option A (courbe 0,12, XP 50/25, multiplicateurs R5, jauge 4 barres, histoires selon la menace, compagnons formule + marché, rappel à la vie 500 + 5N², prime max(50N, 5N²), 30 dons de palier, murs ×2 / ×3,5 / ×4). Réglages par défaut du fil [03] du 10 décembre ; les options B et C restent codables.",
  "_convention": {
   "drapeau": "clé dans reglages.json côté Godot, valeur 'A', 'B' ou 'C'",
   "parametres": "les valeurs que le code lit selon l'option ; toutes les options sont données pour que les 3 soient codables",

@@ -543,7 +543,7 @@
     }
   },
   "options": {
-    "_regle": "Drapeaux des 11 points ouverts de la Progression ([03], reglages_defaut.json du 10 décembre, Proposé (provisoire)). Valeur 'A', 'B' ou 'C' ; les paramètres de chaque option sont dans options_v1.json. 'A' est l'option recommandée par [03]. Quand Alexandre tranche, on change seulement la lettre.",
+    "_regle": "Drapeaux des 11 points de la Progression ([03], reglages_defaut.json du 10 décembre). Validé par Alexandre le 15 décembre : option A pour les 11. Valeur 'A', 'B' ou 'C' ; les paramètres de chaque option sont dans options_v1.json.",
     "prog": {
       "niveaux": "A",
       "niveaux_etires": true,

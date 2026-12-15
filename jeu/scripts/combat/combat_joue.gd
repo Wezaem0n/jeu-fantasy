@@ -79,7 +79,7 @@ func finir_avec_l_ia() -> void:
 
 
 ## Les actions courantes qu'on joue sans viser personne (fiches Capacité « commune »).
-## Aider, Agripper et Bousculer, qui visent quelqu'un, viendront ensuite (Provisoire).
+## Aider, Agripper et Bousculer, qui visent quelqu'un, viendront ensuite (Proposé, provisoire).
 const ACTIONS_COMMUNES: Array[StringName] = [&"capacites-esquiver", &"capacites-se-desengager", &"capacites-foncer",
 	&"capacites-se-cacher"]
 

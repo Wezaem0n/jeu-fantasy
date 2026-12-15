@@ -1,6 +1,6 @@
 class_name OrdreRamasser
 extends Ordre
-## Reprendre le butin laissé sur la case du groupe (R11 de [03], Provisoire) : 1 action,
+## Reprendre le butin laissé sur la case du groupe (R11 de [03], Proposé (provisoire)) : 1 action,
 ## tout le butin d'un coup. Les objets vont au sac du personnage choisi (ensuite,
 ## OrdreDeplacerObjet les répartit), l'or à la bourse commune.
 

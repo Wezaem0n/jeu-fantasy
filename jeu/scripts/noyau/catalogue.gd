@@ -17,7 +17,7 @@ static func depuis_dossier(dossier: String = ImporteurFiches.DOSSIER_PAR_DEFAUT)
 	return catalogue
 
 
-## Correctifs de [02] en attente dans l'app (donnees/correctifs/*.json, Provisoire) : chaque
+## Correctifs de [02] en attente dans l'app (donnees/correctifs/*.json, Proposé (provisoire)) : chaque
 ## champ remplace celui de la fiche, sauf les effets encore « A_ECRIRE ». Quand l'app sera
 ## réexportée avec ces corrections, ils ne changeront plus rien.
 const DOSSIER_CORRECTIFS: String = "res://donnees/correctifs"
@@ -46,7 +46,7 @@ func appliquer_correctifs(dossier: String) -> void:
 			var id := StringName(str(correctif.get("from", "")))
 			var donnees: Dictionary = correctif.get("data", {})
 			# Capacité 2024 sans fiche dans l'app (« fiche_a_creer » des recettes de [02]) :
-			# on la crée, en attendant l'app (Provisoire, fil [06]).
+			# on la crée, en attendant l'app (Proposé (provisoire), fil [06]).
 			# (Seulement dans un catalogue qui a déjà des capacités : pas dans un export d'essai.)
 			if not _fiches.has(id) and bool(donnees.get("fiche_a_creer", false)) and _par_categorie.has(&"capacites"):
 				_creer_fiche_de_capacite(id, donnees)
@@ -77,7 +77,7 @@ func _creer_fiche_de_capacite(id: StringName, donnees: Dictionary) -> void:
 	ajouter(cree)
 
 
-## Une variante d'une fiche de l'app (Provisoire, fil [06]) : les objets du marchand qui
+## Une variante d'une fiche de l'app (Proposé (provisoire), fil [06]) : les objets du marchand qui
 ## n'ont pas de fiche propre (chemise de mailles, armure de cuir…) copient la fiche de leur
 ## famille et en changent quelques champs (CA, poids, prix).
 func _ajouter_variante(variante: Dictionary) -> void:

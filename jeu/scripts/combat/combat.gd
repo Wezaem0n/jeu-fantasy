@@ -91,7 +91,7 @@ static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage],
 		combat.sources.append_array((grille_du_plan as GrilleCarree).lumieres)
 	combat.eclairer(int(eclairage.get("ouvert", VIVE)), int(eclairage.get("leger", -1)), int(eclairage.get("dense", -1)))
 	if bool(eclairage.get("feu", false)) and not heros.is_empty():
-		# Le feu du camp, au milieu des héros (decor_j1.json, Camp de nuit ; Provisoire : pas un obstacle).
+		# Le feu du camp, au milieu des héros (decor_j1.json, Camp de nuit ; Proposé (provisoire) : pas un obstacle).
 		var somme := Vector2i.ZERO
 		for h in heros:
 			somme += h.case
@@ -102,7 +102,7 @@ static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage],
 
 
 ## Pose la lumière du plan. S'il y fait noir quelque part, chaque héros ou humanoïde sans
-## vision dans le noir allume une torche (Provisoire, fil [06] : la main qu'elle prend n'est pas
+## vision dans le noir allume une torche (Proposé (provisoire), fil [06] : la main qu'elle prend n'est pas
 ## encore comptée ; les bêtes et les autres créatures n'en portent pas).
 func eclairer(ouvert: int, leger: int = -1, dense: int = -1) -> void:
 	lumiere = clampi(ouvert, OBSCURITE, VIVE)
@@ -178,7 +178,7 @@ func _eclaire_pour(observateur: Combattant, cible: Combattant) -> bool:
 	return false
 
 
-## Se cacher ([02] 2.3, D&D 2024 ; Provisoire, fil [06]) : dans les hautes herbes ou les
+## Se cacher ([02] 2.3, D&D 2024 ; Proposé (provisoire), fil [06]) : dans les hautes herbes ou les
 ## broussailles, ou hors de la vue de tous les ennemis (obscurité), jamais au contact d'un
 ## ennemi. Jet de Discrétion contre DD 15 ; le total devient la difficulté pour le trouver.
 func raison_cachette(c: Combattant) -> String:
@@ -203,7 +203,7 @@ func en_cachette(c: Combattant) -> bool:
 
 
 ## Discrétion : Dextérité, plus la maîtrise pour les classes discrètes et les monstres
-## d'embuscade ou à Fuite agile (Provisoire : les fiches n'ont pas encore de compétences).
+## d'embuscade ou à Fuite agile (Proposé (provisoire) : les fiches n'ont pas encore de compétences).
 func discretion(c: Combattant) -> int:
 	var maitrise_ := false
 	if c.est_personnage and c.personnage:
@@ -274,7 +274,7 @@ func commencer() -> void:
 		if not jets.has(cle):
 			jets[cle] = flux.de(20) + c.modificateur_de("dexterite")
 		c.initiative = jets[cle] + c.bonus_initiative
-	# Don Tacticien : les alliés à 9 m (6 cases) ou moins gagnent +1 (fil [03], Provisoire).
+	# Don Tacticien : les alliés à 9 m (6 cases) ou moins gagnent +1 (fil [03], Proposé (provisoire)).
 	for t in combattants:
 		if t.initiative_aux_allies <= 0:
 			continue
@@ -489,7 +489,7 @@ func raison_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 
 
 ## Lance un sort ([02], recette par défaut) : « automatique » touche sans jet (Projectile
-## magique : dard par dard, le surplus passe à l'ennemi le plus proche, Provisoire) ; « sauvegarde » : chaque créature
+## magique : dard par dard, le surplus passe à l'ennemi le plus proche, Proposé (provisoire)) ; « sauvegarde » : chaque créature
 ## de la zone sauvegarde contre DD 8 + maîtrise + caractéristique d'incantation, moitié des
 ## dégâts si réussi quand la fiche le dit, état infligé si raté. Les dégâts sont tirés une
 ## fois pour toute la zone (D&D). Coûte l'action et le mana du niveau du sort.
@@ -531,7 +531,7 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 				if protege.revetir_armure_de_mage():
 					_noter("%s : CA %d jusqu'au crépuscule." % [protege.nom, protege.ca()])
 			elif not _lancer_soin_ou_renfort(c, fiche, case_visee):
-				_noter("%s : effet pas encore joué (Provisoire)." % fiche.nom)
+				_noter("%s : effet pas encore joué." % fiche.nom)
 		"automatique" when not dards.is_empty() and touches.size() == 1:
 			_lancer_les_dards(c, fiche, touches[0], dards)
 		"automatique":
@@ -571,7 +571,7 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 							and str(brique.get("quand", "si_echec")) == "si_echec" and not reussie and cible.est_present():
 						pousser(c, cible, int(brique.get("cases", 1)))
 		_:
-			_noter("%s : effet pas encore joué (Provisoire)." % fiche.nom)
+			_noter("%s : effet pas encore joué." % fiche.nom)
 	evenement.emit(&"sort", {"id": c.id, "sort": String(id_sort), "cases": cases.size(), "touches": touches.size()})
 	_verifier_fin()
 	return ""
@@ -586,7 +586,7 @@ static func _etat_en_deux_temps(fiche: FicheData) -> Dictionary:
 
 
 ## Les créatures qui ne dorment pas réussissent d'office (D&D 2024 : elfes, morts-vivants,
-## créatures artificielles ; Provisoire : lu sur le type et l'espèce).
+## créatures artificielles ; Proposé (provisoire) : lu sur le type et l'espèce).
 func _ne_dort_pas(c: Combattant) -> bool:
 	if c.type_creature in ["mort_vivant", "artificiel"]:
 		return true
@@ -712,7 +712,7 @@ static func _action_du_sort(fiche: FicheData) -> String:
 
 
 ## Un modificateur de sort à dés (« +1d4 » de Bénédiction) compte pour sa moyenne arrondie
-## (Provisoire, fil [06] : le moteur additionne des nombres).
+## (Proposé (provisoire), fil [06] : le moteur additionne des nombres).
 static func _valeur_de_modificateur(valeur: Variant) -> Variant:
 	if valeur is String and (valeur as String).contains("d"):
 		var texte := (valeur as String).trim_prefix("+")
@@ -791,7 +791,7 @@ static func _dards(fiche: FicheData) -> Dictionary:
 
 
 ## Les dards touchent la cible un par un ; ceux qui restent quand elle tombe vont à l'ennemi
-## debout le plus proche du lanceur, à portée et en vue (Provisoire, fil [06] : le joueur ne
+## debout le plus proche du lanceur, à portée et en vue (Proposé (provisoire), fil [06] : le joueur ne
 ## répartit pas encore lui-même).
 func _lancer_les_dards(c: Combattant, fiche: FicheData, cible: Combattant, brique: Dictionary) -> void:
 	var des: Dictionary = brique.get("des", {})
@@ -877,7 +877,7 @@ func _dans_une_fosse(coin: Vector2i, taille: int) -> bool:
 	return g != null and Combat.empreinte(coin, taille).any(func(x: Vector2i) -> bool: return g.decor.get(x, &"") == GrilleCarree.FOSSE)
 
 
-## Tomber dans une fosse (Provisoire, fil [06] ; D&D : 1d6 par 3 m de chute) : 1d6
+## Tomber dans une fosse (Proposé (provisoire), fil [06] ; D&D : 1d6 par 3 m de chute) : 1d6
 ## contondants, à terre, fin du déplacement.
 func _tomber(c: Combattant) -> void:
 	_noter("%s tombe dans une fosse." % c.nom)
@@ -918,7 +918,7 @@ func pousser(source: Combattant, cible: Combattant, cases: int) -> int:
 	return faites
 
 
-## Une prise cesse quand celui qui agrippe tombe ou s'éloigne (Provisoire : il ne traîne
+## Une prise cesse quand celui qui agrippe tombe ou s'éloigne (Proposé (provisoire) : il ne traîne
 ## pas sa prise en se déplaçant).
 func _verifier_les_prises() -> void:
 	for c in combattants:
@@ -1360,7 +1360,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 	var jet := flux.de(100)
 	var touche := jet <= chance
 	# Bouclier (réaction) : lancé si +5 à la CA fait rater ce coup (fiche : « le jeu propose
-	# Bouclier quand +5 le ferait rater » ; Provisoire, fil [06] : lancé d'office).
+	# Bouclier quand +5 le ferait rater » ; Proposé (provisoire), fil [06] : lancé d'office).
 	if touche and peut_lancer_bouclier(cible):
 		var chance_bouclier := RegleReussite.chance(int(attaque["bonus"]) + a.total_modificateurs("attaque"),
 			cible.ca() + 5 + abri_depuis(a.case, a.taille, a, cible), _avantage(a, cible, attaque))
@@ -1378,7 +1378,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 		or flux.reussite(chance_critique(a))
 	var degats := RegleReussite.degats(flux, attaque["des"], critique, str(attaque.get("qualite", ""))) \
 		+ a.total_modificateurs("degats")
-	# Brute (gobelours) : un dé d'arme de plus au contact. Provisoire, fil [06] : pas si
+	# Brute (gobelours) : un dé d'arme de plus au contact. Proposé (provisoire), fil [06] : pas si
 	# l'attaque de la fiche a déjà plusieurs dés (Morgenstern 2d8 + 2 : Brute déjà comptée).
 	var des_en_plus := a.total_modificateurs("des_d_arme_supplementaires")
 	if des_en_plus > 0 and Combattant.est_au_contact(attaque) and (attaque["des"] as Vector3i).x <= 1:
@@ -1411,7 +1411,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 
 ## Esquive instinctive (recette de [02]) : réaction, 1 fois par round, quand un attaquant
 ## qu'il voit le touche ; les dégâts sont multipliés par la valeur (0,5). Lancée d'office
-## (Provisoire, comme Bouclier). Renvoie le multiplicateur, 1 si rien ne joue.
+## (Proposé (provisoire), comme Bouclier). Renvoie le multiplicateur, 1 si rien ne joue.
 func _esquive_instinctive(cible: Combattant, attaquant: Combattant) -> float:
 	if not (cible.reaction and cible.est_debout()):
 		return 1.0
@@ -1881,7 +1881,7 @@ func _conditions_vraies(conditions: Variant, a: Combattant, cible: Combattant, a
 				if a.pv < 1:
 					return false
 			"deplacement_en_ligne_droite_au_moins_4_cases_ce_tour":
-				# Provisoire, fil [06] : 4 cases ou plus entre la case du début du tour et celle-ci.
+				# Proposé (provisoire), fil [06] : 4 cases ou plus entre la case du début du tour et celle-ci.
 				if grille.distance(a.case_debut_tour, a.case) < 4:
 					return false
 			"cible_pas_mort_vivant":
@@ -1914,7 +1914,7 @@ func _conditions_vraies(conditions: Variant, a: Combattant, cible: Combattant, a
 
 ## Condition « morsure », « griffes », « absorption_de_vie » des recettes de [02] : vraie si
 ## l'attaque porte ce nom. Une créature qui n'a aucune attaque de ce nom (la cocatrix
-## mord avec son « Bec ») l'applique à ses attaques au contact (Provisoire, fil [06]).
+## mord avec son « Bec ») l'applique à ses attaques au contact (Proposé (provisoire), fil [06]).
 func _attaque_nommee(a: Combattant, attaque: Dictionary, condition: String) -> bool:
 	if attaque.is_empty() or a == null:
 		return false
@@ -2234,7 +2234,7 @@ func _ia_pouvoir_de_zone(c: Combattant, cibles: Array) -> bool:
 			var taille := int(brique.get("taille", 0))
 			var touches: Array[Combattant] = []
 			if forme == "aura":
-				# Un seul chant par combat pour le groupe (Provisoire, comme sim_combat.py de [02]).
+				# Un seul chant par combat pour le groupe (Proposé (provisoire), comme sim_combat.py de [02]).
 				if pouvoirs_de_groupe_utilises.has("%s|%s" % [c.camp, cle]):
 					continue
 				for e in ennemis_de(c):
@@ -2328,13 +2328,13 @@ func _ia_reveiller(c: Combattant) -> bool:
 	return false
 
 
-## Sorts à mana d'un héros joué par l'IA (Provisoire, fil [06]) : une zone qui prend au
+## Sorts à mana d'un héros joué par l'IA (Proposé (provisoire), fil [06]) : une zone qui prend au
 ## moins 2 ennemis et aucun allié, sinon Projectile magique pour achever un ennemi debout
 ## que les dégâts moyens suffisent à tuer. Sans déplacement préalable.
 func _ia_sort(c: Combattant, cibles: Array) -> bool:
 	if c.sorts.is_empty():
 		return false
-	# Soins d'abord (Provisoire, fil [06]) : l'allié à terre ou sous la moitié de ses PV le
+	# Soins d'abord (Proposé (provisoire), fil [06]) : l'allié à terre ou sous la moitié de ses PV le
 	# plus bas, avec le sort qu'on peut lancer (l'action bonus d'abord, Mot de guérison).
 	var blesses := ([c] + allies_de(c)).filter(func(x: Combattant) -> bool: return x.est_present() and x.pv * 2 <= x.pv_max)
 	blesses.sort_custom(func(a: Combattant, b: Combattant) -> bool: return float(a.pv) / a.pv_max < float(b.pv) / b.pv_max)

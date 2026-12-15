@@ -1,6 +1,6 @@
 class_name OrdreExplorer
 extends Ordre
-## Explorer la case (écart E9 de [01], Provisoire) : 1 action. Le meilleur héros fait
+## Explorer la case (écart E9 de [01], Proposé (provisoire)) : 1 action. Le meilleur héros fait
 ## Sagesse (Perception) ou Intelligence (Investigation), la plus haute, contre le DD de
 ## chaque lieu caché de la case. Une case explorée ne se réexplore qu'au mois suivant.
 ## Annonce « exploration » {trouves, message}.

@@ -1,6 +1,6 @@
 class_name RecettesMonstres
 extends RefCounted
-## Les pouvoirs génériques des monstres de [02] (recettes_v1_monstres.json, Provisoire) :
+## Les pouvoirs génériques des monstres de [02] (recettes_v1_monstres.json, Proposé (provisoire)) :
 ## une capacité générique (Multiattaque, Souffle…) est réglée monstre par monstre avec
 ## « param:x », lu dans parametres[capacité].x de la fiche du monstre. Un même générique lié
 ## deux fois prend le suffixe ~2. effets_propres = une capacité propre au monstre.

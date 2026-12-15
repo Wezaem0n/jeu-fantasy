@@ -1,5 +1,5 @@
 extends GutTest
-## L'auberge du jour 1, le recrutement et les salaires (Provisoire, [03]).
+## L'auberge du jour 1, le recrutement et les salaires (Proposé (provisoire), [03]).
 
 var catalogue: Catalogue
 
@@ -76,8 +76,13 @@ func test_refus_et_depart_faute_de_salaire() -> void:
 	assert_eq(partie.executer(OrdreRecruterCompagnon.new(0)), "")
 	var departs: Array = []
 	partie.bus.ecouter(&"compagnon_parti", func(d: Dictionary) -> void: departs.append(d))
+	# Trésor vide : −3 d'affinité par jour impayé, et il part au 7e jour d'affilée ([03]).
+	for jour in 6:
+		partie.executer(OrdreFinirJournee.new())
+	assert_eq(departs.size(), 0, "6 jours impayés : il reste")
+	assert_eq(partie.groupe[1].jours_impayes, 6)
 	partie.executer(OrdreFinirJournee.new())
-	assert_eq(departs.size(), 1, "trésor vide : le compagnon s'en va")
+	assert_eq(departs.size(), 1, "7e jour impayé : le compagnon s'en va")
 	assert_eq(partie.groupe.size(), 1)
 
 

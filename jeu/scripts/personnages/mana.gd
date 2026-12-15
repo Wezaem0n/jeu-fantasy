@@ -1,7 +1,7 @@
 class_name Mana
 extends RefCounted
 ## Le mana des lanceurs de sorts (Règles du jeu, Validé pour les coûts et les repos ;
-## réserve par niveau de [03], Provisoire). Un personnage garde le mana dépensé depuis son
+## réserve par niveau de [03], Proposé (provisoire)). Un personnage garde le mana dépensé depuis son
 ## dernier repos long ; sa réserve vient de son niveau et du type d'incantation de sa classe.
 
 
@@ -13,7 +13,7 @@ static func type_d_incantation(p: Personnage, catalogue: Catalogue) -> String:
 
 
 static func _table(type_incantation: String) -> String:
-	# Provisoire : la magie de pacte suit la table des lanceurs complets.
+	# Proposé (provisoire) : la magie de pacte suit la table des lanceurs complets.
 	return "complete" if type_incantation in ["complete", "pacte"] else "demi" if type_incantation == "demi" else ""
 
 

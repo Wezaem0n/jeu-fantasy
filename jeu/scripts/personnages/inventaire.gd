@@ -1,6 +1,6 @@
 class_name Inventaire
 extends RefCounted
-## L'inventaire de J1 (R11, fil [03], Provisoire) : équipement porté et sac par personnage,
+## L'inventaire de J1 (R11, fil [03], Proposé (provisoire)) : équipement porté et sac par personnage,
 ## coffre de la ville, butin laissé au sol (Partie). Ce fichier ne garde aucun état : il
 ## lit et change les listes d'objets d'un personnage ou de la partie.
 ##

@@ -1,5 +1,5 @@
 extends GutTest
-## La jauge à bandes fixes (R15 de [03], Provisoire).
+## La jauge à bandes fixes (R15 de [03], Proposé (provisoire)).
 
 
 func test_bandes() -> void:

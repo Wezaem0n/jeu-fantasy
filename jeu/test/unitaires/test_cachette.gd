@@ -1,6 +1,6 @@
 extends GutTest
 ## Se cacher dans les hautes herbes, les broussailles ou le noir ([02] 2.3, D&D 2024 ;
-## Provisoire, fil [06]).
+## Proposé (provisoire), fil [06]).
 
 var catalogue: Catalogue
 var reglages: Reglages

@@ -1,5 +1,5 @@
 extends GutTest
-## Le Roublard de la V1 (D&D 2024 ; recettes de capacités de [02], Provisoire).
+## Le Roublard de la V1 (D&D 2024 ; recettes de capacités de [02], Proposé (provisoire)).
 
 var catalogue: Catalogue
 

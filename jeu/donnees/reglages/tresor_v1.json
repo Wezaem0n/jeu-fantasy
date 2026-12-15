@@ -1,7 +1,7 @@
 {
  "_source": "/mnt/project-files/ville-territoire/v1/tresor_v1.json ([05], 10 décembre, Proposé). « actif » : le drapeau de config ; « option_puits_or_active » reste false tant qu'Alexandre n'a pas tranché.",
  "actif": true,
- "option_puits_or_active": false,
+ "option_puits_or_active": true,
  "types_sources": [
   "mort_vivant",
   "elementaire",
@@ -16,8 +16,8 @@
   "rare",
   "boss"
  ],
- "option_academie_tres_rares_active": false,
- "_options": "Deux drapeaux de fin de partie recommandés par [05], désactivés en attendant Alexandre : option_puits_or_active (aux paliers 3 et 4, la moitié des pièces de l'amas devient un objet magique de même valeur) et option_academie_tres_rares_active (l'académie vend aussi 1d2 objets très rares par mois).",
+ "option_academie_tres_rares_active": true,
+ "_options": "Deux drapeaux de fin de partie recommandés par [05], désactivés en attendant Alexandre : option_puits_or_active (aux paliers 3 et 4, la moitié des pièces de l'amas devient un objet magique de même valeur) et option_academie_tres_rares_active (l'académie vend aussi 1d2 objets très rares par mois). Activés par défaut : Validés par Alexandre le 14 décembre.",
  "statut": "Propose ([05], 10 dec.). Tient avec l'or des 4 styles (5.10) : en moyenne, une rencontre rapporte T(palier), comme dans la simulation.",
  "paliers": {
   "1": {

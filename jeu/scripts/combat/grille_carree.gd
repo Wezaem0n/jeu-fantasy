@@ -21,7 +21,7 @@ const DIFFICILE := &"difficile"   ## eau peu profonde, boue, gravats, neige
 const ARBRE := &"arbre"           ## tronc : comme un rocher haut (infranchissable, bloque la vue)
 const HAUTES_HERBES := &"hautes_herbes" ## normal, vue légèrement obscurcie (cachette, pas encore jouée)
 const EAU := &"eau"               ## eau peu profonde : difficile
-const EAU_PROFONDE := &"eau_profonde" ## nage : difficile en attendant la nage (Provisoire)
+const EAU_PROFONDE := &"eau_profonde" ## nage : difficile en attendant la nage (Proposé, provisoire)
 const FOSSE := &"fosse"           ## fosse : difficile ; y entrer fait tomber (1d6, à terre, fin du déplacement)
 
 ## Demi-angle d'un cône D&D : largeur au bout = longueur, soit atan(1/2).
@@ -294,7 +294,7 @@ func _zone_atteint(origine: Vector2i, case: Vector2i) -> bool:
 	return true
 
 
-## Plan de pleine nature (Provisoire) : les héros sur la ligne 3, les monstres « ecart »
+## Plan de pleine nature (Proposé, provisoire) : les héros sur la ligne 3, les monstres « ecart »
 ## lignes plus bas (les petits en quinconce sur deux lignes), au milieu du plan.
 ## Une case occupée par le décor ou par une autre créature est sautée.
 func cases_de_depart(camp: int, tailles: Array, ecart: int) -> Array[Vector2i]:

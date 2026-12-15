@@ -1,6 +1,6 @@
 class_name OrdreChoisirCamp
 extends Ordre
-## Choisir le camp de la nuit ([01], Proposé ; Provisoire, fil [06]) : caché (pas de feu ;
+## Choisir le camp de la nuit ([01], Proposé ; Proposé (provisoire), fil [06]) : caché (pas de feu ;
 ## un monstre doit réussir sa Perception contre la Discrétion du camp) ou avec feu (repéré
 ## sans test par les groupes à 2 cases au plus qui sortent, mais le feu éclaire le combat).
 ## Une garde veille toujours (automatique) : le camp n'est jamais surpris. Gratuit, valable

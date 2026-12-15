@@ -1,5 +1,5 @@
 extends GutTest
-## Pouvoirs des monstres de [02] (recettes_v1_monstres.json, Provisoire) : capacités génériques
+## Pouvoirs des monstres de [02] (recettes_v1_monstres.json, Proposé (provisoire)) : capacités génériques
 ## réglées par les paramètres de chaque monstre, et leurs effets dans le moteur.
 
 const SEED := 777

@@ -1,0 +1,261 @@
+{
+ "_statut": "Proposé (fil [03], 10 décembre). Reprend et complète la fiche « Cohésion du groupe » de l'app (fil Liens), sans la contredire. Prêt à coder.",
+ "echelle": {
+  "min": -100,
+  "max": 100,
+  "type": "entier, borné",
+  "paires": "une affinité par paire du groupe : héros principal + 3 compagnons = 6 paires au plus ; clé = les deux id triés",
+  "hors_groupe": "un compagnon resté en ville ou en expédition garde ses paires ; elles ne bougent que par les événements où il est présent"
+ },
+ "depart": {
+  "_regle": "à l'arrivée d'un membre, chaque nouvelle paire = somme des termes ci-dessous, bornée à [-100, 100]",
+  "peuples": {
+   "memes": 20,
+   "allies": 20,
+   "paix": 10,
+   "neutres": 0,
+   "mefiants": -10,
+   "hostiles": -20,
+   "guerre": -40
+  },
+  "relations_peuples_v1": {
+   "Humain": {
+    "Humain": "memes",
+    "Nain": "allies",
+    "Elfe": "paix",
+    "Halfelin": "paix",
+    "Orc": "mefiants",
+    "Drakéide": "neutres"
+   },
+   "Nain": {
+    "Nain": "memes",
+    "Elfe": "mefiants",
+    "Halfelin": "paix",
+    "Orc": "guerre",
+    "Drakéide": "neutres"
+   },
+   "Elfe": {
+    "Elfe": "memes",
+    "Halfelin": "paix",
+    "Orc": "hostiles",
+    "Drakéide": "neutres"
+   },
+   "Halfelin": {
+    "Halfelin": "memes",
+    "Orc": "mefiants",
+    "Drakéide": "neutres"
+   },
+   "Orc": {
+    "Orc": "memes",
+    "Drakéide": "neutres"
+   },
+   "Drakéide": {
+    "Drakéide": "memes"
+   },
+   "_note": "Provisoire ; table symétrique, lire dans un sens ou dans l'autre. Le fil Liens peut la remplacer par celle de ses factions."
+  },
+  "meme_faction_servie": 20,
+  "axe_loi_chaos": {
+   "meme": 10,
+   "oppose": -10,
+   "neutre_avec_autre": 0
+  },
+  "axe_bien_mal": {
+   "meme": 10,
+   "bon_et_mauvais": -20,
+   "neutre_avec_autre": 0
+  },
+  "charisme_magnetique": 10,
+  "charisme_du_heros_principal": "paires avec le héros principal seulement : + 5 × modificateur de Charisme du héros principal (la loyauté de départ de D&D)",
+  "famille_du_mort": "nouveau héros (R13) de la famille du héros mort : +10 avec chaque compagnon qui avait une paire positive avec le mort",
+  "tirage": "± 5 tiré par la seed, pour que deux candidats identiques ne soient pas pareils"
+ },
+ "evenements": [
+  {
+   "id": "combat_gagne",
+   "points": 2,
+   "qui": "toutes les paires présentes",
+   "plafond": "3 fois par jour"
+  },
+  {
+   "id": "sauver_la_vie",
+   "points": 10,
+   "qui": "le sauveur et le sauvé",
+   "def": "relever un allié à 0 PV ou tuer le monstre qui allait l'achever"
+  },
+  {
+   "id": "soigner_en_danger",
+   "points": 3,
+   "qui": "soigneur et soigné",
+   "def": "soin sur un allié à moins de 25 % de ses PV",
+   "plafond": "1 fois par combat et par paire"
+  },
+  {
+   "id": "veillee",
+   "points": 1,
+   "qui": "toutes les paires présentes",
+   "def": "repos long au camp ou en ville",
+   "plafond": "1 fois par jour"
+  },
+  {
+   "id": "cadeau_ou_part_genereuse",
+   "points": 5,
+   "qui": "héros principal et le bénéficiaire",
+   "def": "donner un objet magique utilisable par sa classe, ou une prime d'au moins 10 × son salaire du jour",
+   "plafond": "1 fois par mois et par compagnon"
+  },
+  {
+   "id": "selon_ses_ideaux",
+   "points": 3,
+   "qui": "héros principal et le compagnon concerné",
+   "def": "choix de quête ou de dialogue marqué « idéal » de ce compagnon (fil [04])"
+  },
+  {
+   "id": "faction_aimee_semaine",
+   "points": 1,
+   "qui": "héros principal et le compagnon",
+   "def": "par semaine passée au service d'une faction à laquelle il tient"
+  },
+  {
+   "id": "resurrection_payee",
+   "points": 15,
+   "qui": "le ressuscité avec le héros principal ; +5 avec les autres"
+  },
+  {
+   "id": "contre_ses_ideaux",
+   "points": -5,
+   "qui": "héros principal et le compagnon concerné"
+  },
+  {
+   "id": "butin_mal_partage",
+   "points": -5,
+   "qui": "héros principal et le compagnon",
+   "def": "un objet magique qu'il « veut » (de sa classe) donné à un autre"
+  },
+  {
+   "id": "touche_par_erreur",
+   "points": -5,
+   "qui": "l'auteur et la victime",
+   "def": "sort de zone ou tir raté qui le blesse",
+   "plafond": "1 fois par combat et par paire"
+  },
+  {
+   "id": "faction_detestee_semaine",
+   "points": -2,
+   "qui": "héros principal et le compagnon"
+  },
+  {
+   "id": "salaire_impaye_jour",
+   "points": -3,
+   "qui": "héros principal et le compagnon à la solde",
+   "def": "par jour sans solde ; au 7e jour d'affilée, il part"
+  },
+  {
+   "id": "abandonne_au_sol_fuite",
+   "points": -5,
+   "qui": "chaque compagnon resté avec le héros principal (R17)"
+  },
+  {
+   "id": "abandonne_en_plein_combat",
+   "points": -20,
+   "qui": "l'abandonné, s'il survit, avec chaque membre qui a fui"
+  },
+  {
+   "id": "laisser_mourir",
+   "points": -10,
+   "qui": "héros principal et le compagnon qui voulait sauver la victime (PNJ de quête ou membre du groupe non ressuscité)"
+  }
+ ],
+ "effets": {
+  "cohesion_du_groupe": {
+   "_calcul": "moyenne des paires du groupe présent (héros principal compris)",
+   "paliers": [
+    {
+     "nom": "Soudé",
+     "min": 60,
+     "reussite_pct": 10,
+     "initiative": 1,
+     "autre": "une action coordonnée par combat"
+    },
+    {
+     "nom": "Uni",
+     "min": 20,
+     "reussite_pct": 5,
+     "initiative": 1
+    },
+    {
+     "nom": "Neutre",
+     "min": -19
+    },
+    {
+     "nom": "Tendu",
+     "min": -59,
+     "reussite_pct": -5,
+     "autre": "refus d'un ordre risqué : 25 %"
+    },
+    {
+     "nom": "Brisé",
+     "min": -100,
+     "reussite_pct": -10,
+     "initiative": -2,
+     "autre": "refus d'ordre risqué : 50 % ; chaque semaine, 10 % que le compagnon le moins loyal parte"
+    }
+   ],
+   "xp": "cohésion −10 % à +10 % sur l'XP du combat = cohésion ÷ 10 en %"
+  },
+  "liens_de_paire": [
+   {
+    "nom": "Frères d'armes",
+    "min": 60,
+    "effet": "+5 % pour toucher quand ils sont côte à côte"
+   },
+   {
+    "nom": "Protecteur",
+    "min": 80,
+    "effet": "réaction : désavantage à qui attaque l'autre au contact, ou −(1d10 + maîtrise) dégâts",
+    "nombre_max": 1
+   },
+   {
+    "nom": "Mentor et élève",
+    "min": 40,
+    "condition": "au moins 3 niveaux d'écart",
+    "effet": "+10 % d'XP pour l'élève"
+   },
+   {
+    "nom": "Rivalité",
+    "min": -59,
+    "max": -20,
+    "effet": "+10 % de dégâts, −5 % de réussite"
+   },
+   {
+    "nom": "Rancune",
+    "max": -60,
+    "effet": "refuse de soigner ou d'aider l'autre, −10 % côte à côte"
+   }
+  ],
+  "loyaute": {
+   "_def": "la loyauté d'un compagnon est son affinité avec le héros principal (pas de deuxième compteur)",
+   "seuils": [
+    {
+     "min": 50,
+     "effet": "accepte toujours les ordres risqués, même si le groupe est tendu"
+    },
+    {
+     "min": 5,
+     "effet": "accepte de passer de la solde à la part même si ce n'est pas sa préférence"
+    },
+    {
+     "max": -80,
+     "effet": "seuil de trahison : dans un groupe brisé, il peut trahir au lieu de partir (vol de la bourse 25 %, ou passe à l'ennemi au combat suivant)"
+    },
+    {
+     "max": -100,
+     "effet": "part aussitôt, avec son équipement"
+    }
+   ]
+  },
+  "depart_d_un_compagnon": "il quitte le groupe à la prochaine aube ; ses paires sont effacées ; ses objets du sac restent au groupe, son équipement porté part avec lui"
+ },
+ "affichage": "fiche du groupe : 6 jauges de paire de −100 à +100, palier de cohésion, liens actifs ; un message à chaque changement d'au moins 5 points",
+ "remplace": "la règle de remplacement des 90 jours de service (solde vers part) dès que ce fichier est codé"
+}

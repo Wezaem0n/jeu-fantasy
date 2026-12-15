@@ -1,5 +1,5 @@
 extends GutTest
-## L'inventaire de J1 (R11 de [03], Provisoire) : équipement porté, sacs, coffre de la
+## L'inventaire de J1 (R11 de [03], Proposé (provisoire)) : équipement porté, sacs, coffre de la
 ## ville, butin au sol, charge et harmonisation.
 
 var catalogue: Catalogue

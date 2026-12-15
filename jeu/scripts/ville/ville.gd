@@ -13,7 +13,7 @@ extends RefCounted
 ## Aube de la ville (Proposé, dans l'ordre) : production, consommation, arrivées et
 ## départs, chantiers, entretien, impôts. L'or est le trésor de la partie (Partie.tresor_pc).
 ##
-## Les chiffres sont dans regles.json, section « ville » (Provisoire sauf mention).
+## Les chiffres sont dans regles.json, section « ville » (Proposé (provisoire) sauf mention).
 
 const RESSOURCES: Array[String] = ["nourriture", "bois", "pierre", "fer", "cuir"]
 ## Un bâtiment sans case de la carte (parcelle du plan).
@@ -252,7 +252,7 @@ func _repartir_le_travail(reglages: Reglages, carte: CarteMonde, catalogue: Cata
 	return {"produit": produit, "travailleurs": travailleurs}
 
 
-## Prospérité de 0 à 1,5 (Provisoire) : 1 ; impôts bas ×1,25, hauts ×0,5 ; surplus de
+## Prospérité de 0 à 1,5 (Proposé, provisoire) : 1 ; impôts bas ×1,25, hauts ×0,5 ; surplus de
 ## nourriture sous 10 % ×0,5, déficit ×0 ; +0,1 par service (marché, auberge, temple, muraille).
 func _prosperite(production: float, consommation: int, reglages: Reglages) -> float:
 	var p := float(reglages.valeur("ville.prosperite_impots", {}).get(String(taux_impots), 1.0))

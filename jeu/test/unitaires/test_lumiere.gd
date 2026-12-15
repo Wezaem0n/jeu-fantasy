@@ -1,5 +1,5 @@
 extends GutTest
-## La lumière en combat ([02] 2.3 et D&D ; Provisoire, fil [06]).
+## La lumière en combat ([02] 2.3 et D&D ; Proposé (provisoire), fil [06]).
 
 var catalogue: Catalogue
 var reglages: Reglages

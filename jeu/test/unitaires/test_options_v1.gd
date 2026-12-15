@@ -1,6 +1,6 @@
 extends GutTest
 ## Les 11 points ouverts de la Progression en drapeaux ([03], reglages_defaut.json,
-## Provisoire) : l'option A par défaut, et chaque autre lettre codable sans toucher au code.
+## Proposé (provisoire)) : l'option A par défaut, et chaque autre lettre codable sans toucher au code.
 
 
 func _avec(drapeaux: Dictionary) -> Reglages:

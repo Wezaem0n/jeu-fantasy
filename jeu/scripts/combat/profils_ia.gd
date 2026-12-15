@@ -1,7 +1,7 @@
 class_name ProfilsIA
 extends RefCounted
 ## Profils d'IA des monstres de [02] (donnees/reglages/profils_ia_v1.json ; profils et finesse
-## Proposés, engagement, achever, protège et pouvoirs Provisoires) : profil, rôle, cibles
+## Proposés, engagement, achever, protège et pouvoirs Proposé (provisoire)s) : profil, rôle, cibles
 ## préférées, héros à terre (« ignore » ou « achever ») et moral, monstre par monstre.
 
 const CHEMIN := "res://donnees/reglages/profils_ia_v1.json"

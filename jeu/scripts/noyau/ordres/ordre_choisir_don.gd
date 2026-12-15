@@ -1,6 +1,6 @@
 class_name OrdreChoisirDon
 extends Ordre
-## Choisir le don d'un palier atteint (niveaux 10, 20… 100 ; fil [03], Provisoire) :
+## Choisir le don d'un palier atteint (niveaux 10, 20… 100 ; fil [03], Proposé (provisoire)) :
 ## +1 à une caractéristique permise par le don, et son effet (DonsPalier). Gratuit.
 ## Le changer plus tard sera un service payant de la ville (20 po × palier²), pas encore là.
 

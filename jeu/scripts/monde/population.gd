@@ -19,7 +19,7 @@ extends RefCounted
 ##   une seule créature de FP ¼ ou moins ; de 4 à 6 cases, un groupe sur deux reste
 ##   petit ; pas d'araignée géante à moins de 4 cases.
 ##
-## Provisoire (fil [06]) :
+## Proposé (provisoire) (fil [06]) :
 ## - espèces, tailles de groupe et variantes viennent du champ « rencontres » des fiches
 ##   Biome de l'app (Proposé, [05]) ; le rang donné par la fiche fait foi ;
 ## - le moteur de combat joue une variante avec les chiffres de sa fiche (un dragonnet
@@ -326,7 +326,7 @@ static func _creature_seule(liste_especes: Array[StringName], habitats: Dictiona
 	return {"chef": &"", "membres": {faibles[flux.entier(0, faibles.size() - 1)]: 1}}
 
 
-## Près de la ville, de 4 à 6 cases : 2 ou 3 créatures de FP ¼ ou moins (Provisoire).
+## Près de la ville, de 4 à 6 cases : 2 ou 3 créatures de FP ¼ ou moins (Proposé, provisoire).
 static func _petit_groupe(liste_especes: Array[StringName], habitats: Dictionary, flux: FluxHasard) -> Dictionary:
 	var faibles := _faibles(liste_especes, habitats).filter(
 		func(id: StringName) -> bool: return int(habitats[String(id)]["gmax"]) >= 2)
@@ -360,7 +360,7 @@ static func se_reproduit(espece: Dictionary) -> bool:
 	return not TYPES_SANS_REPRODUCTION.has(str(espece.get("type", "")))
 
 
-## Taux de reproduction par mois (Provisoire) : 30 % (FP ½ et moins), 15 % (1 à 2),
+## Taux de reproduction par mois (Proposé, provisoire) : 30 % (FP ½ et moins), 15 % (1 à 2),
 ## 8 % (3 à 5), 4 % (6 à 10), 1 % au-delà et pour les rares et boss (très lent, Validé).
 static func taux_mensuel(espece: Dictionary, reglages: Reglages) -> float:
 	var taux: Array = reglages.valeur("population.taux_par_mois", [0.30, 0.15, 0.08, 0.04, 0.01])
@@ -381,7 +381,7 @@ static func taux_mensuel(espece: Dictionary, reglages: Reglages) -> float:
 ##   taux × N × (1 − N ÷ plafond) naissances, arrondies par la seed ; elles complètent
 ##   d'abord les groupes de la zone, puis forment de nouveaux groupes ;
 ## - sources (Proposé) : une espèce sans reproduction reçoit une fournée de 25 % de son
-##   lot de départ, sans le dépasser, tant que son maître vit (Provisoire : les maîtres
+##   lot de départ, sans le dépasser, tant que son maître vit (Proposé (provisoire) : les maîtres
 ##   ne sont pas encore posés, ils vivent tous).
 ## Renvoie {naissances, fournees, nouveaux_groupes}.
 func mise_a_jour_du_mois(carte: CarteMonde, catalogue: Catalogue, reglages: Reglages, mois: int) -> Dictionary:

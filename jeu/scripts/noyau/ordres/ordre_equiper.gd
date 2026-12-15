@@ -1,9 +1,9 @@
 class_name OrdreEquiper
 extends Ordre
-## Porter ou ranger un objet (R11 de [03], Provisoire) : l'objet vient du sac du personnage
+## Porter ou ranger un objet (R11 de [03], Proposé (provisoire)) : l'objet vient du sac du personnage
 ## (un objet unique par son uid, ou un objet d'une pile par objet et état) et va à
 ## l'emplacement donné ; ce qui l'occupait retourne au sac. Sans objet, l'emplacement se
-## vide dans le sac. Gratuit (Provisoire), hors combat.
+## vide dans le sac. Gratuit (Proposé, provisoire), hors combat.
 
 var personnage: String = ""
 var emplacement: String = ""

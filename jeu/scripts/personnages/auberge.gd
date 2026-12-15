@@ -1,19 +1,19 @@
 class_name Auberge
 extends RefCounted
-## L'auberge de la ville de départ : les compagnons à recruter (Provisoire, détail à
+## L'auberge de la ville de départ : les compagnons à recruter (Proposé (provisoire), détail à
 ## venir de [03]).
 ##
 ## - 1 à 2 candidats dès le jour 1, tirés par la seed (domaine « auberge ») : ils ne
 ##   dépendent ni du héros ni de ce que fait le joueur.
-## - Niveau : au jour 1, 1, 2 ou 3 à 17, 78 et 5 % ([03], Provisoire) ; ensuite
+## - Niveau : au jour 1, 1, 2 ou 3 à 17, 78 et 5 % ([03], Proposé (provisoire)) ; ensuite
 ##   ([03] R2, Proposé) le plus grand de √(niveau moyen² − 670) et du marché, 0,5 à
 ##   1,0 × le niveau du joueur normal du jour.
 ## - Espèce et classe parmi celles de J1 ; une série de 4d6 placée comme pour l'héritier.
 ## - Prime = le plus grand de 50 × N et 5 × N² po (Proposé) ; salaire 3 × 1,06^N po par
 ##   jour (Validé), payé à l'aube sur le trésor.
-## - Chacun préfère la solde ou la part (tirage à part, 50 %, Provisoire) et arrive avec
+## - Chacun préfère la solde ou la part (tirage à part, 50 %, Proposé (provisoire)) et arrive avec
 ##   ce statut (Validé) ; à la part : demi-prime, pas de salaire, 10 % de l'or des butins.
-## Tous les chiffres Provisoires sont dans regles.json (« auberge »).
+## Tous les chiffres Proposé (provisoire)s sont dans regles.json (« auberge »).
 
 const DOMAINE := "auberge"
 
@@ -80,7 +80,7 @@ static func tirer_candidats(seed_partie: int, ville: StringName, jour: int, nive
 		var niveau := 1
 		var au_jour_1: Array = reglages.valeur("auberge.niveaux_jour_1", [])
 		if jour <= 1 and not au_jour_1.is_empty():
-			# Jour 1 : niveau 1, 2 ou 3 selon les poids de [03] (Provisoire).
+			# Jour 1 : niveau 1, 2 ou 3 selon les poids de [03] (Proposé, provisoire).
 			var poids: Array = au_jour_1.map(func(ligne: Array) -> int: return int(ligne[1]))
 			niveau = int(au_jour_1[flux.choisir_pondere(poids)][0])
 		else:

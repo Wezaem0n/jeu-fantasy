@@ -1,5 +1,5 @@
 extends GutTest
-## Les dons de palier (fil [03], 9 décembre, Provisoire) : niveaux 10, 20… 100.
+## Les dons de palier (fil [03], 9 décembre, Proposé (provisoire)) : niveaux 10, 20… 100.
 
 var catalogue: Catalogue
 

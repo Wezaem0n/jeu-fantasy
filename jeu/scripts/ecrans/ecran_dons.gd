@@ -1,6 +1,6 @@
 class_name EcranDons
 extends Control
-## Le choix des dons de palier (fil [03], Provisoire) : pour chaque personnage qui a un
+## Le choix des dons de palier (fil [03], Proposé (provisoire)) : pour chaque personnage qui a un
 ## palier atteint sans don, les 3 dons du plus bas de ces paliers, chacun avec un bouton
 ## par caractéristique qu'il peut monter. Les dons qui demandent un second choix (compétence,
 ## sauvegarde, type de dégâts, faction) le prennent dans un menu. Donne OrdreChoisirDon.

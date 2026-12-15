@@ -1,5 +1,5 @@
 {
-  "_note": "Chiffres des règles encore Proposées ou Provisoires, gardés hors du code pour pouvoir les changer sans toucher aux scripts. Chaque valeur cite sa règle.",
+  "_note": "Chiffres des règles encore Proposées ou Proposé (provisoire)s, gardés hors du code pour pouvoir les changer sans toucher aux scripts. Chaque valeur cite sa règle.",
   "succession": {
     "_regle": "Règles du jeu, Personnages : R12 (Validé, une seule vie) et R13 (Proposé) : le nouveau héros arrive quand le joueur renonce ou au plus tard après les 10 jours de Rappel à la vie ; niveau = max(règle d'arrivée avec le niveau moyen des seuls compagnons vivants, 20 % de l'XP du mort) ; sans compagnon vivant, max(20 % de l'XP du mort, 0,5 × joueur normal du jour), sans rattrapage. Résurrection : 500 + 5 × N² po, niveau × 0,975 (Proposé).",
     "delai_rappel_a_la_vie_jours": 10,
@@ -10,8 +10,8 @@
     "part_joueur_normal_sans_compagnon": 0.5
   },
   "paquetage_j1": {
-    "_regle_2024": "Capacités de classe en D&D 2024 (choix d'Alexandre du 10 décembre, Validé ; recettes 2024 de [02] et classes_v1_par_niveau de [03], Provisoire), jusqu'au niveau D&D 10 seulement (rang 10, en attendant la portée de la V1). Sous-classes au niveau D&D 3 : Champion, Voleur, Domaine de la Vie, Chasseur, Fiélon, Évocation. Chaque capacité garde son niveau d'obtention ; le moteur n'en joue encore qu'une partie (voir le fil [06]).",
-    "_regle": "Provisoire : équipement de départ de J1 en attendant l'inventaire de [03] (R11) et les armures de l'app. Chiffres de D&D : cotte de mailles 16 + bouclier 2 ; sans armure 10 + Dex.",
+    "_regle_2024": "Capacités de classe en D&D 2024 (choix d'Alexandre du 10 décembre, Validé ; recettes 2024 de [02] et classes_v1_par_niveau de [03], Proposé (provisoire)), jusqu'au niveau D&D 10 seulement (rang 10, en attendant la portée de la V1). Sous-classes au niveau D&D 3 : Champion, Voleur, Domaine de la Vie, Chasseur, Fiélon, Évocation. Chaque capacité garde son niveau d'obtention ; le moteur n'en joue encore qu'une partie (voir le fil [06]).",
+    "_regle": "Proposé (provisoire) : équipement de départ de J1 en attendant l'inventaire de [03] (R11) et les armures de l'app. Chiffres de D&D : cotte de mailles 16 + bouclier 2 ; sans armure 10 + Dex.",
     "classes-guerrier": {
    "equipement_de_depart": {"armure": "equipement-armures-lourdes", "bouclier": "equipement-boucliers", "main_principale": "armes-epee-longue"},
       "arme": "armes-epee-longue",
@@ -34,7 +34,7 @@
       "attaques_par_action": {"_regle": "Attaque supplémentaire (D&D 2024, classes_v1_par_niveau de [03]) : nombre d'attaques de l'action Attaquer selon le niveau D&D.", "1": 1, "5": 2, "11": 3, "20": 4}
     },
     "classes-roublard": {
-   "_regle": "V1 (Provisoire, fil [06]) : Roublard D&D 2024. Départ : armure de cuir, arc court porté (archer, paquetage des combats de test de [02], 14 déc.) ; épée courte, dague, 20 flèches et outils de voleur au sac. Capacités par niveau D&D (recettes de [02], capacites_v1.json) : Attaque sournoise (1), Ruse (2), Esquive instinctive (5), Évasion (7), Insaisissable (18), Coup de chance (20, pas encore joué).",
+   "_regle": "V1 (Proposé (provisoire), fil [06]) : Roublard D&D 2024. Départ : armure de cuir, arc court porté (archer, paquetage des combats de test de [02], 14 déc.) ; épée courte, dague, 20 flèches et outils de voleur au sac. Capacités par niveau D&D (recettes de [02], capacites_v1.json) : Attaque sournoise (1), Ruse (2), Esquive instinctive (5), Évasion (7), Insaisissable (18), Coup de chance (20, pas encore joué).",
    "equipement_de_depart": {"armure": "equipement-armures-legeres", "main_principale": "armes-arc-court", "sac": [{"objet": "armes-epee-courte", "nombre": 1}, {"objet": "armes-dague", "nombre": 1}, {"objet": "equipement-20_fleches", "nombre": 1}, {"objet": "equipement-outils-et-kits", "nombre": 1}]},
    "arme": "armes-arc-court",
    "ca_fixe": 11,
@@ -43,7 +43,7 @@
    "sous_classe": "Voleur"
   },
   "classes-clerc": {
-   "_regle": "V1 (Provisoire, fil [06]) : Clerc D&D 2024. Départ : chemise de mailles, bouclier, masse d'armes. Sorts : Flamme sacrée, Soins, Mot de guérison (action bonus), Bénédiction, Bouclier de la foi (action bonus). Pas encore : Conduit divin, préparation des sorts.",
+   "_regle": "V1 (Proposé (provisoire), fil [06]) : Clerc D&D 2024. Départ : chemise de mailles, bouclier, masse d'armes. Sorts : Flamme sacrée, Soins, Mot de guérison (action bonus), Bénédiction, Bouclier de la foi (action bonus). Pas encore : Conduit divin, préparation des sorts.",
    "equipement_de_depart": {"armure": "equipement-armures-intermediaires", "bouclier": "equipement-boucliers", "main_principale": "armes-masse-d-armes"},
    "arme": "armes-masse-d-armes",
    "ca_fixe": 18,
@@ -53,7 +53,7 @@
    "sous_classe": "Domaine de la Vie"
   },
   "classes-rodeur": {
-   "_regle": "V1 (Provisoire, fil [06]) : Rôdeur D&D 2024. Départ : cuir clouté, arc long porté (archer, paquetage des combats de test de [02], 14 déc.) ; cimeterre, épée courte et 20 flèches au sac. Attaque supplémentaire au niveau D&D 5. Sorts : Soins, Marque du chasseur (lancers gratuits d'Ennemi juré).",
+   "_regle": "V1 (Proposé (provisoire), fil [06]) : Rôdeur D&D 2024. Départ : cuir clouté, arc long porté (archer, paquetage des combats de test de [02], 14 déc.) ; cimeterre, épée courte et 20 flèches au sac. Attaque supplémentaire au niveau D&D 5. Sorts : Soins, Marque du chasseur (lancers gratuits d'Ennemi juré).",
    "equipement_de_depart": {"armure": "equipement-armure_de_cuir_cloute", "main_principale": "armes-arc-long", "sac": [{"objet": "armes-cimeterre", "nombre": 1}, {"objet": "armes-epee-courte", "nombre": 1}, {"objet": "equipement-20_fleches", "nombre": 1}]},
    "arme": "armes-arc-long",
    "ca_fixe": 12,
@@ -64,7 +64,7 @@
    "sous_classe": "Chasseur"
   },
   "classes-occultiste-warlock": {
-   "_regle": "V1 (Provisoire, fil [06]) : Occultiste D&D 2024. Départ : armure de cuir, dague. Décharge occulte (attaque de sort, Charisme). Magie de pacte : mana rendu au repos court. Maléfice demandé par [02] (14 déc.) mais hors SRD dans l'app (licence wotc, tri patch) : pas en V1. Pas encore : manifestations occultes.",
+   "_regle": "V1 (Proposé (provisoire), fil [06]) : Occultiste D&D 2024. Départ : armure de cuir, dague. Décharge occulte (attaque de sort, Charisme). Magie de pacte : mana rendu au repos court. Maléfice demandé par [02] (14 déc.) mais hors SRD dans l'app (licence wotc, tri patch) : pas en V1. Pas encore : manifestations occultes.",
    "equipement_de_depart": {"armure": "equipement-armures-legeres", "main_principale": "armes-dague"},
    "arme": "armes-dague",
    "ca_fixe": 11,
@@ -92,14 +92,14 @@
         "sorts-armure-de-mage"
       ],
       "grimoire_par_niveau_de_sort": {
-        "_regle": "Provisoire (fil [06]) : sorts ajoutés au grimoire quand le Magicien atteint ce niveau de sort (D&D 2024 : 2 sorts par niveau D&D ; choix par défaut parmi les sorts que le moteur joue déjà).",
+        "_regle": "Proposé (provisoire) (fil [06]) : sorts ajoutés au grimoire quand le Magicien atteint ce niveau de sort (D&D 2024 : 2 sorts par niveau D&D ; choix par défaut parmi les sorts que le moteur joue déjà).",
         "2": ["sorts-rayon-ardent", "sorts-fracassement"],
         "3": ["sorts-boule-de-feu", "sorts-eclair"],
         "4": ["sorts-fletrissement", "sorts-tempete-de-grele"],
         "5": ["sorts-cone-de-froid"]
       },
       "preparation": {
-        "_regle": "Grimoire et sorts préparés ([03], D&D 2024 ; Provisoire) : le grimoire de départ contient les sorts ci-dessus (plus Armure du mage quand elle sera codée) ; le Magicien en prépare une partie à chaque repos long ; seuls les sorts préparés se lancent ; les tours de magie restent toujours disponibles. Sorts préparés par rang (niveau D&D) : 4, 5, 6… (table D&D 2024 du Magicien).",
+        "_regle": "Grimoire et sorts préparés ([03], D&D 2024 ; Proposé (provisoire)) : le grimoire de départ contient les sorts ci-dessus (plus Armure du mage quand elle sera codée) ; le Magicien en prépare une partie à chaque repos long ; seuls les sorts préparés se lancent ; les tours de magie restent toujours disponibles. Sorts préparés par rang (niveau D&D) : 4, 5, 6… (table D&D 2024 du Magicien).",
         "par_defaut": ["sorts-projectile-magique", "sorts-sommeil", "sorts-bouclier", "sorts-mains-brulantes"],
         "par_rang": [4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 16, 17, 18, 19, 21, 22, 23, 24, 25]
       }
@@ -113,7 +113,7 @@
     "dd_moral": 10
   },
   "carte": {
-    "_regle": "Règles du jeu, Le temps et la carte : hexagone de rayon 60 autour de la ville, 10 anneaux de 6 cases (Proposé) ; zones de 15 à 40 cases de même biome et de même anneau (Validé : zone = biome ou morceau de biome ; Proposé : découpage). Fréquence du bruit : Provisoire (fil [06]), réglée pour que moins de 3 % des cases tombent dans des zones de moins de 15 cases.",
+    "_regle": "Règles du jeu, Le temps et la carte : hexagone de rayon 60 autour de la ville, 10 anneaux de 6 cases (Proposé) ; zones de 15 à 40 cases de même biome et de même anneau (Validé : zone = biome ou morceau de biome ; Proposé : découpage). Fréquence du bruit : Proposé (provisoire) (fil [06]), réglée pour que moins de 3 % des cases tombent dans des zones de moins de 15 cases.",
     "rayon": 60,
     "largeur_anneau": 6,
     "zone_min_cases": 15,
@@ -121,7 +121,7 @@
     "frequence_bruit": 0.012
   },
   "population": {
-    "_regle": "Règles du jeu, Le monde et les populations de monstres (modèle de [05], Proposé) : stock de groupes par anneau réparti au prorata des cases des zones ; 3 à 8 espèces par zone ; rencontres moyennes ou difficiles pour 4 héros au niveau 10p − 5 ; 8 créatures au plus ; communs et élites jusqu'à 2 fois la taille dès l'anneau 4 ; 2 groupes sur 3 en repaire ; effectifs de départ à 80 % du plafond (Provisoire). Un site de repaire pour 3 groupes : Provisoire (fil [06]). Fin de mois : naissances = taux × N × (1 − N ÷ plafond) si N ≥ 2, taux 30/15/8/4/1 % selon le FP (Provisoire) ; sources : fournée de 25 % du lot de départ (Proposé).",
+    "_regle": "Règles du jeu, Le monde et les populations de monstres (modèle de [05], Proposé) : stock de groupes par anneau réparti au prorata des cases des zones ; 3 à 8 espèces par zone ; rencontres moyennes ou difficiles pour 4 héros au niveau 10p − 5 ; 8 créatures au plus ; communs et élites jusqu'à 2 fois la taille dès l'anneau 4 ; 2 groupes sur 3 en repaire ; effectifs de départ à 80 % du plafond (Proposé (provisoire)). Un site de repaire pour 3 groupes : Proposé (provisoire) (fil [06]). Fin de mois : naissances = taux × N × (1 − N ÷ plafond) si N ≥ 2, taux 30/15/8/4/1 % selon le FP (Proposé (provisoire)) ; sources : fournée de 25 % du lot de départ (Proposé).",
     "stock_par_anneau": [22, 60, 100, 150, 195, 240, 280, 325, 365, 410],
     "especes_min": 3,
     "especes_max": 8,
@@ -141,7 +141,7 @@
     "recit_aubes_gardees": 3
   },
   "ville": {
-    "_regle": "Ville de départ de J1 (fil [05], « La ville de départ de J1 » et 5.4 ; Provisoire sauf mention) : campement de rayon 1, feu de camp, 2 maisons, ferme sur une case de prairie voisine, sanctuaire offert ; 10 habitants, 500 po, 100 nourriture, 20 bois, 10 pierre ; plafond 100 par ressource, 1 000 pour la nourriture. Arrivées = attraction × prospérité (campement 2 par jour) avec surplus de nourriture et logements libres (Validé) ; 1 nourriture par habitant (Validé) ; impôts bas 5 pc, moyen 1 pa (Validé), haut 2 pa ; famine 1 sur 10 par jour. Chiffres des bâtiments repris du catalogue (Économie du jeu). Provisoire (fil [06]) : en J1 tout se paie en or, les matériaux ne sont pas encore chiffrés.",
+    "_regle": "Ville de départ de J1 (fil [05], « La ville de départ de J1 » et 5.4 ; Proposé (provisoire) sauf mention) : campement de rayon 1, feu de camp, 2 maisons, ferme sur une case de prairie voisine, sanctuaire offert ; 10 habitants, 500 po, 100 nourriture, 20 bois, 10 pierre ; plafond 100 par ressource, 1 000 pour la nourriture. Arrivées = attraction × prospérité (campement 2 par jour) avec surplus de nourriture et logements libres (Validé) ; 1 nourriture par habitant (Validé) ; impôts bas 5 pc, moyen 1 pa (Validé), haut 2 pa ; famine 1 sur 10 par jour. Chiffres des bâtiments repris du catalogue (Économie du jeu). Proposé (provisoire) (fil [06]) : en J1 tout se paie en or, les matériaux ne sont pas encore chiffrés.",
     "tresor_depart_po": 500,
     "habitants_depart": 10,
     "stocks_depart": {"nourriture": 100, "bois": 20, "pierre": 10, "fer": 0, "cuir": 0},
@@ -166,8 +166,8 @@
   },
 
   "auberge": {
-    "_regle": "Provisoire (doc [06] tranche J1 ; [03] R2, Proposé ; détail à venir de [03]) : 1 à 2 candidats dès le jour 1, niveau du marché 0,5 à 1,0 × le niveau du joueur normal du jour (niveau L au jour 0,18 × (L² − 1)). Prime = le plus grand de 50 × N et 5 × N² po (Proposé). Salaire 3 × 1,06^N po par jour (Validé), payé à l'aube ; impayé, le compagnon s'en va (Provisoire).",
-    "_part": "Compagnons à la solde ou à la part ([03], 10 décembre, Provisoire) : préférence tirée à l'auberge (chance_preference_part %), statut = préférence au recrutement (Validé). À la part : prime max(25 × N, 2,5 × N²), pas de salaire, 10 % de l'or de chaque butin où il était (avant la bourse) et 10 % du prix de vente des objets uniques de ces butins. Changer de statut : 1 action en ville, 1 fois par mois ; part → solde en payant la différence de prime ; solde → part sans frais si la préférence est la part, sinon à une affinité de +5, ou après 90 jours de service continu tant que l'affinité n'existe pas (prime non rendue).",
+    "_regle": "Proposé (provisoire) (doc [06] tranche J1 ; [03] R2, Proposé ; détail à venir de [03]) : 1 à 2 candidats dès le jour 1, niveau du marché 0,5 à 1,0 × le niveau du joueur normal du jour (niveau L au jour 0,18 × (L² − 1)). Prime = le plus grand de 50 × N et 5 × N² po (Proposé). Salaire 3 × 1,06^N po par jour (Validé), payé à l'aube ; impayé, le compagnon s'en va (Proposé (provisoire)).",
+    "_part": "Compagnons à la solde ou à la part ([03], 10 décembre, Proposé (provisoire)) : préférence tirée à l'auberge (chance_preference_part %), statut = préférence au recrutement (Validé). À la part : prime max(25 × N, 2,5 × N²), pas de salaire, 10 % de l'or de chaque butin où il était (avant la bourse) et 10 % du prix de vente des objets uniques de ces butins. Changer de statut : 1 action en ville, 1 fois par mois ; part → solde en payant la différence de prime ; solde → part sans frais si la préférence est la part, sinon à une affinité de +5, ou après 90 jours de service continu tant que l'affinité n'existe pas (prime non rendue).",
   "chance_preference_part": 50,
   "part_pourcent": 10,
   "affinite_pour_la_part": 5,
@@ -180,7 +180,7 @@
     "noms": ["Bran", "Edda", "Garreth", "Ilse", "Joran", "Kaela", "Merrik", "Nessa", "Orrin", "Talia", "Wendel", "Ysolde"]
   },
   "marchand": {
-    "_regle": "Marchand de J1 (fil [05], 5.8) : prix D&D × variation de −10 à +10 % retirée à chaque aube de semaine (jours 1, 8, 15…) × type de lieu (Validé) ; la ville de départ compte comme un hameau : matières premières −10 %, objets fabriqués +20 % (Proposé). Bourse remise à 500 po chaque semaine, rachat dans cette limite (Provisoire). Rachat selon l'état : neuf 75 %, bon 50 %, usé 30 %, abîmé 10 %, cassé 5 % (Validé). Stock tiré chaque semaine (Provisoire). Commercer ne coûte aucune action (Proposé). Un objet racheté se revend au prix du neuf × état ÷ 75 %, au plus le prix du neuf (fil [05], Proposé). Les objets vendus sont les fiches de l'app (armures et objets d'aventure de [05], 10 décembre ; armure de cuir, chemise de mailles, bouclier, potion de soins et outils de voleur sont les exemples des fiches de famille). Matériaux (fil [05], Proposé) : bois 1 po, pierre 1 po, fer 2 po l'unité, revendus à 50 % ; ils entrent dans les réserves de la ville et en sortent Stock de 1d10 × max(10, habitants ÷ 2) unités de chacun par semaine ; leurs prix suivent la variation et le type de lieu comme le reste (fil [05], Proposé).",
+    "_regle": "Marchand de J1 (fil [05], 5.8) : prix D&D × variation de −10 à +10 % retirée à chaque aube de semaine (jours 1, 8, 15…) × type de lieu (Validé) ; la ville de départ compte comme un hameau : matières premières −10 %, objets fabriqués +20 % (Proposé). Bourse remise à 500 po chaque semaine, rachat dans cette limite (Proposé (provisoire)). Rachat selon l'état : neuf 75 %, bon 50 %, usé 30 %, abîmé 10 %, cassé 5 % (Validé). Stock tiré chaque semaine (Proposé (provisoire)). Commercer ne coûte aucune action (Proposé). Un objet racheté se revend au prix du neuf × état ÷ 75 %, au plus le prix du neuf (fil [05], Proposé). Les objets vendus sont les fiches de l'app (armures et objets d'aventure de [05], 10 décembre ; armure de cuir, chemise de mailles, bouclier, potion de soins et outils de voleur sont les exemples des fiches de famille). Matériaux (fil [05], Proposé) : bois 1 po, pierre 1 po, fer 2 po l'unité, revendus à 50 % ; ils entrent dans les réserves de la ville et en sortent Stock de 1d10 × max(10, habitants ÷ 2) unités de chacun par semaine ; leurs prix suivent la variation et le type de lieu comme le reste (fil [05], Proposé).",
     "bourse_po": 500,
     "variation_max": 0.1,
     "jours_par_semaine": 7,
@@ -213,7 +213,7 @@
     ]
   },
   "quetes": {
-    "_regle": "Quête de J1 de [04] (4.1, 4.2 ; Proposé ou Provisoire) : un donjon de 3 à 6 salles à 4 à 6 cases de la ville, un gobelin en salle 1, le chef de bande gobelin léger au fond, un captif 1 fois sur 2. Délai = 2 × (aller-retour + 1 jour par 4 salles), entre 7 et 60 jours, compté à l'acceptation ; accepter avant 7 jours. Or = points de menace × 0,5 po ± 10 % (Validé : ± 10 %). XP au retour = 0,25 × l'XP du niveau du héros principal, pour chaque héros. Parler ne coûte aucune action ; Perspicacité DD 10 révèle les salles et le chef, Persuasion DD 12 (avantage si le donneur est amical) porte la prime à × 1,25 ; un test ne se retente pas. Échec (échéance passée, fuite du site, abandon) : renommée −1 et la bande pille la ferme (7 jours d'arrêt). Chef enfui : moitié de l'or, quête réussie. Captif libéré : candidat compagnon sans prime. Provisoire (fil [06]) : bonus d'un test = modificateur de la caractéristique, sans maîtrise de compétence ; terrain = coût de la case du site ; les salles se font dans l'ordre, 1 action chacune ; le pillage arrête la ferme sans vider les réserves ; captif de niveau 1.",
+    "_regle": "Quête de J1 de [04] (4.1, 4.2 ; Proposé ou Proposé (provisoire)) : un donjon de 3 à 6 salles à 4 à 6 cases de la ville, un gobelin en salle 1, le chef de bande gobelin léger au fond, un captif 1 fois sur 2. Délai = 2 × (aller-retour + 1 jour par 4 salles), entre 7 et 60 jours, compté à l'acceptation ; accepter avant 7 jours. Or = points de menace × 0,5 po ± 10 % (Validé : ± 10 %). XP au retour = 0,25 × l'XP du niveau du héros principal, pour chaque héros. Parler ne coûte aucune action ; Perspicacité DD 10 révèle les salles et le chef, Persuasion DD 12 (avantage si le donneur est amical) porte la prime à × 1,25 ; un test ne se retente pas. Échec (échéance passée, fuite du site, abandon) : renommée −1 et la bande pille la ferme (7 jours d'arrêt). Chef enfui : moitié de l'or, quête réussie. Captif libéré : candidat compagnon sans prime. Proposé (provisoire) (fil [06]) : bonus d'un test = modificateur de la caractéristique, sans maîtrise de compétence ; terrain = coût de la case du site ; les salles se font dans l'ordre, 1 action chacune ; le pillage arrête la ferme sans vider les réserves ; captif de niveau 1.",
     "taille_j1": "moyenne",
     "tailles": {"petite": {"xp": 0.10, "or_par_point": 0.25, "renommee": 1}, "moyenne": {"xp": 0.25, "or_par_point": 0.5, "renommee": 2}, "majeure": {"xp": 0.50, "or_par_point": 1.0, "renommee": 3}},
     "variation_or": 0.1,
@@ -242,11 +242,11 @@
     ]
   },
   "sorts": {
-    "_regle": "Sorts à mana (Provisoire, fil [06]) : nombre de rayons des sorts à jet d'attaque qui en tirent plusieurs (D&D) ; chaque rayon est une attaque de sort.",
+    "_regle": "Sorts à mana (Proposé (provisoire), fil [06]) : nombre de rayons des sorts à jet d'attaque qui en tirent plusieurs (D&D) ; chaque rayon est une attaque de sort.",
     "rayons": {"sorts-rayon-ardent": 3}
   },
   "inventaire": {
-  "_regle": "R11 (Provisoire, fil [03]) : capacité de port = Force × 7,5 kg ; au-delà, surchargé : le groupe marche 1 case par action au lieu de 2 (proposition à [01]). Butin laissé au sol effacé à l'aube du 30e jour. Équipement de départ : paquetage_j1.<classe>.equipement_de_depart (cotte de mailles + bouclier + épée longue, CA 18 ; bâton).",
+  "_regle": "R11 (Proposé (provisoire), fil [03]) : capacité de port = Force × 7,5 kg ; au-delà, surchargé : le groupe marche 1 case par action au lieu de 2 (proposition à [01]). Butin laissé au sol effacé à l'aube du 30e jour. Équipement de départ : paquetage_j1.<classe>.equipement_de_depart (cotte de mailles + bouclier + épée longue, CA 18 ; bâton).",
   "kg_par_force": 7.5,
   "butin_au_sol_jours": 30,
   "cases_par_action_surcharge": 1
@@ -256,7 +256,7 @@
     "types_infranchissables": ["Pic infranchissable"]
   },
   "lumiere": {
-    "_regle": "Lumière en combat ([02] 2.3 et decor_j1.json, D&D ; Provisoire, fil [06]) : le jour, vive, mais faible sous le couvert dense (toute la Forêt dense, lisière de la Clairière) ; la nuit, faible à découvert (lune ; ténèbres si nuit sans lune) et ténèbres sous le couvert (Forêt dense, lisière de la Clairière, abords des arbres du Bosquet et du Ruisseau, fond du Vallon), avec le feu du camp, si le camp a un feu (vive 4 cases, faible 4 de plus), au milieu des héros ; obscurité dans un site (donjon). Torche : vive sur 4 cases, faible sur 4 de plus ; quand le plan a des ténèbres, chaque héros ou humanoïde sans vision dans le noir en porte une (la main prise n'est pas encore comptée ; pas de torche pour les bêtes et les autres créatures). Vision dans le noir, à sa portée : obscurité vue comme lumière faible, faible comme vive. On ne voit pas une créature dans l'obscurité : désavantage pour l'attaquer, avantage pour elle. Chaque camp vise d'abord ce que ses unités voient, sinon il va au bruit. Pas encore : torches murales du donjon, sorts de lumière et de ténèbres.",
+    "_regle": "Lumière en combat ([02] 2.3 et decor_j1.json, D&D ; Proposé (provisoire), fil [06]) : le jour, vive, mais faible sous le couvert dense (toute la Forêt dense, lisière de la Clairière) ; la nuit, faible à découvert (lune ; ténèbres si nuit sans lune) et ténèbres sous le couvert (Forêt dense, lisière de la Clairière, abords des arbres du Bosquet et du Ruisseau, fond du Vallon), avec le feu du camp, si le camp a un feu (vive 4 cases, faible 4 de plus), au milieu des héros ; obscurité dans un site (donjon). Torche : vive sur 4 cases, faible sur 4 de plus ; quand le plan a des ténèbres, chaque héros ou humanoïde sans vision dans le noir en porte une (la main prise n'est pas encore comptée ; pas de torche pour les bêtes et les autres créatures). Vision dans le noir, à sa portée : obscurité vue comme lumière faible, faible comme vive. On ne voit pas une créature dans l'obscurité : désavantage pour l'attaquer, avantage pour elle. Chaque camp vise d'abord ce que ses unités voient, sinon il va au bruit. Pas encore : torches murales du donjon, sorts de lumière et de ténèbres.",
     "jour": {"ouvert": "vive", "leger": "vive", "dense": "faible"},
     "nuit": {"ouvert": "faible", "leger": "obscurite", "dense": "obscurite"},
     "donjon": {"ouvert": "obscurite", "leger": "obscurite", "dense": "obscurite"},
@@ -270,13 +270,13 @@
     "torche_faible": 4
   },
   "cachette": {
-    "_regle": "Se cacher ([02] 2.3, D&D 2024 ; Provisoire, fil [06]) : action (action bonus avec Fuite agile), possible dans les hautes herbes ou les broussailles, ou hors de la vue de tous les ennemis (obscurité), jamais au contact d'un ennemi. Jet de Discrétion (Dextérité, plus la maîtrise pour les classes discrètes et les monstres d'embuscade ou à Fuite agile) contre DD 15 ; le total devient la difficulté pour le trouver. Caché : on ne le voit pas (désavantage pour l'attaquer, avantage pour lui). Il est trouvé par un ennemi au contact, ou qui le voit à la lumière avec une Perception passive (10 + Sagesse, −5 en lumière faible, hautes herbes ou broussailles) au moins égale à son jet ; hors des herbes et broussailles, il suffit d'être vu à la lumière. Attaquer, lancer un sort, agripper ou bousculer le révèle. L'IA va au bruit quand elle ne voit personne. Pas encore : l'action Chercher, l'IA des héros qui se cache, l'embuscade de l'araignée.",
+    "_regle": "Se cacher ([02] 2.3, D&D 2024 ; Proposé (provisoire), fil [06]) : action (action bonus avec Fuite agile), possible dans les hautes herbes ou les broussailles, ou hors de la vue de tous les ennemis (obscurité), jamais au contact d'un ennemi. Jet de Discrétion (Dextérité, plus la maîtrise pour les classes discrètes et les monstres d'embuscade ou à Fuite agile) contre DD 15 ; le total devient la difficulté pour le trouver. Caché : on ne le voit pas (désavantage pour l'attaquer, avantage pour lui). Il est trouvé par un ennemi au contact, ou qui le voit à la lumière avec une Perception passive (10 + Sagesse, −5 en lumière faible, hautes herbes ou broussailles) au moins égale à son jet ; hors des herbes et broussailles, il suffit d'être vu à la lumière. Attaquer, lancer un sort, agripper ou bousculer le révèle. L'IA va au bruit quand elle ne voit personne. Pas encore : l'action Chercher, l'IA des héros qui se cache, l'embuscade de l'araignée.",
     "dd": 15,
     "malus_vue_obscurcie": 5,
     "classes_discretes": ["classes-roublard", "classes-rodeur"]
   },
   "nuit": {
-    "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Provisoire (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité lue dans le champ « Agressivité (%) » des fiches ([01], Proposé), la valeur par type ne sert que de repli ; le camp est caché ou avec feu au choix (ordre « choisir le camp », gratuit) : avec feu, il est repéré sans test à 2 cases et le feu éclaire le combat ; caché, pas de feu ; une garde veille toujours (pas de surprise) ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
+    "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Proposé (provisoire) (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité lue dans le champ « Agressivité (%) » des fiches ([01], Proposé), la valeur par type ne sert que de repli ; le camp est caché ou avec feu au choix (ordre « choisir le camp », gratuit) : avec feu, il est repéré sans test à 2 cases et le feu éclaire le combat ; caché, pas de feu ; une garde veille toujours (pas de surprise) ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
     "distance_max": 2,
     "feu_vu_a": 2,
     "part_de_la_chance": 0.5,
@@ -284,7 +284,7 @@
     "agressivite_par_type": {"Bêtes": 50, "Humanoïdes": 25, "Monstruosités": 50, "Morts-vivants": 50, "Géants": 25, "Dragons": 25, "Fées": 0, "Plantes": 0, "Créatures artificielles": 0, "Célestes": 0, "Fiélons": 50, "Élémentaires": 25}
   },
   "plan": {
-    "_regle": "Plan de combat d'une case de carte ([02], decor_j1.json ; Proposé, densités Provisoires) : 30 × 30 cases, chaque élément couvre la part donnée du plan, en amas ; même case, même plan (tiré de la seed et de la case). Les zones de déploiement restent libres d'obstacles infranchissables et un chemin libre relie les deux camps. Provisoire (fil [06]) : Ruines et Cimetière, et le repli des types de case que [02] n'a pas encore décrits ; pas encore de relief (pentes), de lumière ni d'eau profonde nageable (elle compte comme terrain difficile).",
+    "_regle": "Plan de combat d'une case de carte ([02], decor_j1.json ; Proposé, densités Proposé (provisoire)s) : 30 × 30 cases, chaque élément couvre la part donnée du plan, en amas ; même case, même plan (tiré de la seed et de la case). Les zones de déploiement restent libres d'obstacles infranchissables et un chemin libre relie les deux camps. Proposé (provisoire) (fil [06]) : Ruines et Cimetière, et le repli des types de case que [02] n'a pas encore décrits ; pas encore de relief (pentes), de lumière ni d'eau profonde nageable (elle compte comme terrain difficile).",
     "taille": 30,
     "amas_min": 2,
     "amas_max": 9,
@@ -302,17 +302,17 @@
       "Ruines": {"rocher_haut": 6, "gravats": 10, "rocher_bas": 5, "hautes_herbes": 10},
       "Cimetière": {"rocher_bas": 8, "hautes_herbes": 12, "arbre": 2, "broussailles": 4}
     },
-    "salle_de_donjon": {"_regle": "Salle de donjon ([02] decor_j1.json ; Provisoire, fil [06]) : pièce de 8 à 14 cases de côté murée au milieu du plan, héros entrant par le haut, monstres au fond ; colonnes 3 %, caisses 5 %, gravats 5 % ; ténèbres, 1 salle habitée sur 2 éclairée par deux torches murales (vive 4, faible 4). Porte d'entrée en haut et 0 à 2 autres portes, chacune avec un couloir de 2 cases de large jusqu'au bord du plan (on peut fuir par là). Fosse (1 %) : terrain difficile ; y entrer fait tomber : 1d6 contondants, à terre, fin du déplacement. Pas encore : l'estrade (attend le relief, V1).", "cote_min": 8, "cote_max": 14, "elements": {"colonne": 3, "caisse_meuble": 5, "gravats": 5, "fosse": 1}, "salles_eclairees_pct": 50, "portes_en_plus_max": 2},
+    "salle_de_donjon": {"_regle": "Salle de donjon ([02] decor_j1.json ; Proposé (provisoire), fil [06]) : pièce de 8 à 14 cases de côté murée au milieu du plan, héros entrant par le haut, monstres au fond ; colonnes 3 %, caisses 5 %, gravats 5 % ; ténèbres, 1 salle habitée sur 2 éclairée par deux torches murales (vive 4, faible 4). Porte d'entrée en haut et 0 à 2 autres portes, chacune avec un couloir de 2 cases de large jusqu'au bord du plan (on peut fuir par là). Fosse (1 %) : terrain difficile ; y entrer fait tomber : 1d6 contondants, à terre, fin du déplacement. Pas encore : l'estrade (attend le relief, V1).", "cote_min": 8, "cote_max": 14, "elements": {"colonne": 3, "caisse_meuble": 5, "gravats": 5, "fosse": 1}, "salles_eclairees_pct": 50, "portes_en_plus_max": 2},
     "repli": {"Forêt tempérée": "Forêt dense", "Forêt ancienne": "Forêt dense", "Forêt ancienne et féerique": "Forêt dense", "Clairière féerique": "Clairière", "Cercle de champignons": "Clairière", "Plaines et prairies": "Prairie", "Collines": "Colline", "Montagnes": "Affleurement rocheux", "Pente rocheuse": "Affleurement rocheux", "Col": "Affleurement rocheux", "Pic infranchissable": "Affleurement rocheux", "Tertre funéraire": "Colline basse", "Ruines, cimetières, tertres": "Ruines"},
     "par_defaut": "Prairie"
   },
   "repos": {
-    "_regle": "Effets du repos (Règles du jeu, Validé ; écarts E1 à E3 de [01]) : court = dés de vie (un par rang, dé de la classe + Constitution), dépensés automatiquement jusqu'à 75 % des PV max ou au choix, et charges « repos court » ; moyen = en plus la moitié du mana et la moitié des charges « repos long » ; long = tous les PV, tout le mana, toutes les charges, la moitié des dés de vie. Actions non jouées au crépuscule : 1 = court, 2 ou 3 = moyen (Validé), 4 = long (Proposé). Provisoire (fil [06]) : moitié arrondie au-dessus pour les charges, au-dessous (1 au moins) pour les dés de vie ; seuil de 75 %.",
+    "_regle": "Effets du repos (Règles du jeu, Validé ; écarts E1 à E3 de [01]) : court = dés de vie (un par rang, dé de la classe + Constitution), dépensés automatiquement jusqu'à 75 % des PV max ou au choix, et charges « repos court » ; moyen = en plus la moitié du mana et la moitié des charges « repos long » ; long = tous les PV, tout le mana, toutes les charges, la moitié des dés de vie. Actions non jouées au crépuscule : 1 = court, 2 ou 3 = moyen (Validé), 4 = long (Proposé). Proposé (provisoire) (fil [06]) : moitié arrondie au-dessus pour les charges, au-dessous (1 au moins) pour les dés de vie ; seuil de 75 %.",
     "seuil_des_de_vie_auto": 0.75,
     "actions_libres_reposent": true
   },
   "epuisement": {
-    "_regle": "Rations et épuisement (écarts E4 et E5 de [01], ecarts_moyens_spec.md ; D&D 2024 et Règles du jeu) : 1 ration par héros au crépuscule hors de la ville ; sans ration, Constitution DD 10 ou 1 niveau ; jeûne de plus de 3 + mod. Con jours = +1 sans jet. Épuisement 0 à 6 : −2 par niveau aux jets d20, −1 case de vitesse, mort au niveau 6 ; le repos long retire 1 niveau si le héros a mangé. Défaite : les survivants prennent 1 niveau. Provisoire (fil [06]) : l'auberge nourrit le groupe en ville ; 10 rations de départ par héros (sac d'explorateur D&D). Pas encore : marche forcée (DD 13), froid d'hiver en montagne (DD 10), nuit blanche.",
+    "_regle": "Rations et épuisement (écarts E4 et E5 de [01], ecarts_moyens_spec.md ; D&D 2024 et Règles du jeu) : 1 ration par héros au crépuscule hors de la ville ; sans ration, Constitution DD 10 ou 1 niveau ; jeûne de plus de 3 + mod. Con jours = +1 sans jet. Épuisement 0 à 6 : −2 par niveau aux jets d20, −1 case de vitesse, mort au niveau 6 ; le repos long retire 1 niveau si le héros a mangé. Défaite : les survivants prennent 1 niveau. Proposé (provisoire) (fil [06]) : l'auberge nourrit le groupe en ville ; 10 rations de départ par héros (sac d'explorateur D&D). Pas encore : marche forcée (DD 13), froid d'hiver en montagne (DD 10), nuit blanche.",
     "rations_au_crepuscule": true,
     "rations_de_depart": 10,
     "malus_d20_par_niveau": 2,
@@ -326,7 +326,7 @@
     "repos_long_retire": 1
   },
   "vision": {
-    "_regle": "Vision et brouillard (écart E6 de [01], Proposé) : portée 2 + modif_vision de la case du groupe, entre 1 et 5 ; case sous couvert (modif_vision négatif) vue à 1 case ; ville et 2 cases autour connues au départ. Lieu caché : dd_cache contre la meilleure Perception passive (10 + Sagesse, +2 Œil exercé) à sa case ou à côté, sinon l'ordre Explorer ; site de la quête J1 = 12 (Provisoire). Un site caché pas encore trouvé ne déclenche pas de rencontre. Lieu trouvé : 5 % de l'XP du niveau du héros principal à chaque héros (lecture Provisoire). Pas encore : allure rapide (−5), maîtrise de Perception, affichage du brouillard sur la carte.",
+    "_regle": "Vision et brouillard (écart E6 de [01], Proposé) : portée 2 + modif_vision de la case du groupe, entre 1 et 5 ; case sous couvert (modif_vision négatif) vue à 1 case ; ville et 2 cases autour connues au départ. Lieu caché : dd_cache contre la meilleure Perception passive (10 + Sagesse, +2 Œil exercé) à sa case ou à côté, sinon l'ordre Explorer ; site de la quête J1 = 12 (Proposé (provisoire)). Un site caché pas encore trouvé ne déclenche pas de rencontre. Lieu trouvé : 5 % de l'XP du niveau du héros principal à chaque héros (lecture Proposé (provisoire)). Pas encore : allure rapide (−5), maîtrise de Perception, affichage du brouillard sur la carte.",
     "base": 2,
     "min": 1,
     "max": 5,
@@ -338,7 +338,7 @@
     "part_xp_lieu": 0.05
   },
   "fourrage": {
-    "_regle": "Fourrager et Explorer (écart E9 de [01]) : 1 action chacun. Fourrager : Sagesse (Survie) DD 20 − 5 × nourriture de la case (+ saison, à venir), avantage si un autre héros aide, 1d6 + Sagesse rations (1 au moins), une fois par case et par jour. Explorer : max(Perception, Investigation) contre le DD de chaque lieu caché de la case, une fois par case et par mois (Provisoire).",
+    "_regle": "Fourrager et Explorer (écart E9 de [01]) : 1 action chacun. Fourrager : Sagesse (Survie) DD 20 − 5 × nourriture de la case (+ saison, à venir), avantage si un autre héros aide, 1d6 + Sagesse rations (1 au moins), une fois par case et par jour. Explorer : max(Perception, Investigation) contre le DD de chaque lieu caché de la case, une fois par case et par mois (Proposé (provisoire)).",
     "dd_base": 20,
     "dd_par_nourriture": 5,
     "min_rations": 1
@@ -357,7 +357,7 @@
     "part_de_la_chance": 1.0
   },
   "progression": {
-    "_regle": "Multiplicateur de l'XP de combat (Provisoire, [01] journee_solo_trio.md : l'XP de combat du code est environ deux fois trop faible face à la table Validée ; question posée à Alexandre, option recommandée = 2). L'XP reste partagée entre les héros survivants.",
+    "_regle": "Multiplicateur de l'XP de combat : ×2, toujours partagé entre les héros survivants (Validé par Alexandre le 14 décembre).",
     "xp_combat_mult": 2,
     "rattrapage_x3": true,
     "_rattrapage_x3": "[03] R2 et cas T05 (Proposé) : un héros sous le niveau moyen du groupe reçoit l'XP de combat ×3 jusqu'à l'XP de ce niveau, puis ×1.",
@@ -376,15 +376,15 @@
     "mots": [[0.10, "faible"], [0.25, "réel"], [0.50, "élevé"], [1.01, "très élevé"]]
   },
   "mana": {
-    "_regle": "Mana (Règles du jeu, Validé) : coût d'un sort selon son niveau, 0 = gratuit, 1 = 2, 2 = 3, 3 = 5 … 9 = 13 ; repos long = toute la réserve, moyen = la moitié, court = Occultiste seulement. Réserve par niveau ([03], Provisoire : mana_par_niveau.json) : points de sort D&D du niveau D&D égal au rang, 1/5 par niveau du rang arrondi en dessous ; sort maximum au niveau de rang. Lanceurs complets et demi-lanceurs selon le champ incantation.type de la classe. Provisoire (fil [06]) : la magie de pacte de l'Occultiste suit la table des lanceurs complets en attendant la sienne ; sorts du Magicien de J1 dans paquetage_j1.",
+    "_regle": "Mana (Règles du jeu, Validé) : coût d'un sort selon son niveau, 0 = gratuit, 1 = 2, 2 = 3, 3 = 5 … 9 = 13 ; repos long = toute la réserve, moyen = la moitié, court = Occultiste seulement. Réserve par niveau ([03], Proposé (provisoire) : mana_par_niveau.json) : points de sort D&D du niveau D&D égal au rang, 1/5 par niveau du rang arrondi en dessous ; sort maximum au niveau de rang. Lanceurs complets et demi-lanceurs selon le champ incantation.type de la classe. Proposé (provisoire) (fil [06]) : la magie de pacte de l'Occultiste suit la table des lanceurs complets en attendant la sienne ; sorts du Magicien de J1 dans paquetage_j1. Plafond V1 choisi par Alexandre le 14 décembre (Validé) : sorts limités au niveau 5, 100 niveaux gardés ; lanceur complet 64 dès le rang 10, 71 aux rangs 18 à 20 (mana_par_niveau.json régénéré par [03]).",
     "sort_max_v1": 5,
-    "_sort_max_v1": "Alexandre, 10 décembre (Validé) : pas d'emplacements 6 à 9 en V1 ; les sorts s'arrêtent au niveau 5 en attendant la portée exacte de la V1. Tables de mana : mana_par_niveau.json de [03] du 14 décembre (demi-lanceurs dès le rang 1, Provisoire).",
+    "_sort_max_v1": "Alexandre, 10 décembre (Validé) : pas d'emplacements 6 à 9 en V1 ; les sorts s'arrêtent au niveau 5 en attendant la portée exacte de la V1. Tables de mana : mana_par_niveau.json de [03] du 14 décembre (demi-lanceurs dès le rang 1, Proposé (provisoire)).",
     "cout_par_niveau": [0, 2, 3, 5, 6, 7, 9, 10, 11, 13],
-    "complete": {"mana": [4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 7, 9, 10, 12, 14, 14, 15, 15, 16, 17, 19, 21, 23, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 44, 46, 49, 51, 54, 57, 58, 59, 61, 62, 64, 65, 67, 69, 71, 73, 73, 73, 73, 73, 73, 75, 77, 79, 81, 83, 83, 83, 83, 83, 83, 85, 87, 89, 91, 94, 94, 94, 94, 94, 94, 96, 99, 101, 104, 107, 108, 109, 111, 112, 114, 115, 117, 119, 121, 123, 125, 127, 129, 131, 133], "sort_max": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]},
+    "complete": {"mana": [4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 7, 9, 10, 12, 14, 14, 15, 15, 16, 17, 19, 21, 23, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 44, 46, 49, 51, 54, 57, 58, 59, 61, 62, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 64, 65, 66, 68, 69, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71, 71], "sort_max": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]},
     "demi": {"mana": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 7, 9, 10, 12, 14, 14, 14, 14, 14, 14, 14, 15, 15, 16, 17, 17, 17, 17, 17, 17, 19, 21, 23, 25, 27, 27, 27, 27, 27, 27, 28, 29, 30, 31, 32, 32, 32, 32, 32, 32, 33, 34, 35, 36, 38, 38, 38, 38, 38, 38, 39, 40, 41, 42, 44, 44, 44, 44, 44, 44, 46, 49, 51, 54, 57, 57, 57, 57, 57, 57, 58, 59, 61, 62, 64, 64, 64, 64, 64, 64], "sort_max": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]}
   },
   "options": {
-    "_regle": "Drapeaux des 11 points ouverts de la Progression ([03], reglages_defaut.json du 10 décembre, Provisoire). Valeur 'A', 'B' ou 'C' ; les paramètres de chaque option sont dans options_v1.json. 'A' est l'option recommandée par [03]. Quand Alexandre tranche, on change seulement la lettre.",
+    "_regle": "Drapeaux des 11 points ouverts de la Progression ([03], reglages_defaut.json du 10 décembre, Proposé (provisoire)). Valeur 'A', 'B' ou 'C' ; les paramètres de chaque option sont dans options_v1.json. 'A' est l'option recommandée par [03]. Quand Alexandre tranche, on change seulement la lettre.",
     "prog": {
       "niveaux": "A",
       "niveaux_etires": true,

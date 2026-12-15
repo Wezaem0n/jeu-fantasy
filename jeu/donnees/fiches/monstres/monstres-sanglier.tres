@@ -22,6 +22,20 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-charge", "capacites-fureur-du-peril"],
+"capacites_parametres": {
+"capacites-charge": {
+"a_terre": "toujours",
+"bonus": {
+"bonus": 0,
+"faces": 6,
+"nombre": 1
+},
+"dd": null,
+"suite": null,
+"taille_max": "moyenne"
+}
+},
 "caracteristiques": {
 "charisme": 5,
 "constitution": 12,

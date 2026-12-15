@@ -22,6 +22,12 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-morsure-petrifiante"],
+"capacites_parametres": {
+"capacites-morsure-petrifiante": {
+"dd": 11
+}
+},
 "caracteristiques": {
 "charisme": 5,
 "constitution": 12,

@@ -28,6 +28,25 @@ fiche = {
 "portee": 20,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-lancer-de-rocher", "capacites-resistance-legendaire"],
+"capacites_parametres": {
+"capacites-lancer-de-rocher": {
+"des": {
+"bonus": 10,
+"faces": 10,
+"nombre": 6
+},
+"effet": null,
+"portee": 20
+},
+"capacites-multiattaque": {
+"attaques": "2 poings",
+"nombre": 2
+},
+"capacites-resistance-legendaire": {
+"par_jour": 1
+}
+},
 "caracteristiques": {
 "charisme": 22,
 "constitution": 23,

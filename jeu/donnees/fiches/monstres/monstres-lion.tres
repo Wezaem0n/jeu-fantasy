@@ -28,6 +28,17 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-tactique-de-meute", "capacites-multiattaque", "capacites-rugissement"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "2 Saignées (une peut être Rugissement)",
+"nombre": 2
+},
+"capacites-rugissement": {
+"dd": 11,
+"note": "2024 lion : Effrayé jusqu'au début de son tour suivant, rayon 3 cases ; pas la version du sphinx"
+}
+},
 "caracteristiques": {
 "charisme": 8,
 "constitution": 13,

@@ -34,6 +34,32 @@ fiche = {
 "portee": 20,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-poison-a-la-touche", "capacites-absorption-de-vie", "capacites-sensibilite-au-soleil"],
+"capacites_parametres": {
+"capacites-absorption-de-vie": {
+"attaque": "absorption_de_vie",
+"dd": 13
+},
+"capacites-multiattaque": {
+"attaques": "Épée ou Arc nécrotiques (une peut être Absorption de vie)",
+"nombre": 2
+},
+"capacites-poison-a-la-touche": {
+"attaque": "toutes",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 1
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "necrotique"
+}
+},
 "caracteristiques": {
 "charisme": 15,
 "constitution": 16,

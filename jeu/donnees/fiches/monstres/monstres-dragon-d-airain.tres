@@ -40,6 +40,49 @@ fiche = {
 "portee": 12,
 "type_degats": "feu"
 }],
+"capacites": ["capacites-multiattaque", "capacites-souffle", "capacites-resistance-legendaire", "capacites-actions-legendaires", "capacites-souffle~2", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"antre": 4,
+"nombre": 3,
+"options": ["Assaut incisif", "Lumière aveuglante (rayon ardent)", "Sables brûlants (6d8 feu, demi-vitesse, Dex DD 16)"]
+},
+"capacites-multiattaque": {
+"attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+"nombre": 3
+},
+"capacites-resistance-legendaire": {
+"antre": 4,
+"par_jour": 3
+},
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 16,
+"sorts": ["sorts-changement-de-forme", "sorts-communication-avec-les-animaux", "sorts-detection-de-la-magie", "sorts-illusion-mineure", "sorts-rayon-ardent", "sorts-controle-du-climat", "sorts-detection-des-pensees"]
+},
+"capacites-souffle": {
+"dd": 18,
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 10
+},
+"forme": "ligne",
+"stat": "dexterite",
+"taille": 12,
+"type": "feu",
+"variante": null
+},
+"capacites-souffle~2": {
+"dd": 18,
+"des": null,
+"forme": "cone",
+"stat": "constitution",
+"taille": 12,
+"type": null,
+"variante": "Souffle soporifique : Neutralisé puis Inconscient 10 min au 2e échec, sans recharge"
+}
+},
 "caracteristiques": {
 "charisme": 17,
 "constitution": 21,

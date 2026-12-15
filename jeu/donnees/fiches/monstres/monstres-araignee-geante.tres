@@ -22,7 +22,24 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
-"capacites": ["capacites-morsure-venimeuse", "capacites-toile", "capacites-pattes-d-araignee"],
+"capacites": ["capacites-poison-a-la-touche", "capacites-toile", "capacites-pattes-d-araignee"],
+"capacites_parametres": {
+"capacites-poison-a-la-touche": {
+"attaque": "morsure",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 2
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "poison"
+}
+},
 "caracteristiques": {
 "charisme": 4,
 "constitution": 12,

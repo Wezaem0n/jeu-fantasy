@@ -28,6 +28,12 @@ fiche = {
 "portee": 8,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-fleche-du-sommeil"],
+"capacites_parametres": {
+"capacites-fleche-du-sommeil": {
+"note": "2024 : Arc enchanté, 1 dégât et Charmé jusqu'au début du tour suivant de l'esprit follet, sans jet"
+}
+},
 "caracteristiques": {
 "charisme": 11,
 "constitution": 10,

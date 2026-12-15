@@ -28,6 +28,27 @@ fiche = {
 "portee": 20,
 "type_degats": "foudre"
 }],
+"capacites": ["capacites-multiattaque", "capacites-aspersion-de-zone"],
+"capacites_parametres": {
+"capacites-aspersion-de-zone": {
+"dd": 18,
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 10
+},
+"etat": null,
+"forme": "cylindre",
+"recharge": "5-6",
+"stat": "dexterite",
+"taille": 2,
+"type": "foudre"
+},
+"capacites-multiattaque": {
+"attaques": "Épée des orages ou Foudroiement (Assourdi et Aveuglé)",
+"nombre": 2
+}
+},
 "caracteristiques": {
 "charisme": 18,
 "constitution": 20,

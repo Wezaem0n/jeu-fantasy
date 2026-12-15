@@ -22,6 +22,27 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-aspersion-de-zone"],
+"capacites_parametres": {
+"capacites-aspersion-de-zone": {
+"dd": 15,
+"des": {
+"bonus": 0,
+"faces": 12,
+"nombre": 3
+},
+"etat": "etats-a-terre",
+"forme": "saut",
+"recharge": null,
+"stat": "dexterite",
+"taille": 3,
+"type": "contondant"
+},
+"capacites-multiattaque": {
+"attaques": "2 Morsures",
+"nombre": 2
+}
+},
 "caracteristiques": {
 "charisme": 5,
 "constitution": 21,

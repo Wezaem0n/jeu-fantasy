@@ -28,6 +28,28 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-poison-a-la-touche"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "2 Saignées +1d6 radiants",
+"nombre": 2
+},
+"capacites-poison-a-la-touche": {
+"attaque": "saignee",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 1
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "radiant"
+}
+},
 "caracteristiques": {
 "charisme": 10,
 "constitution": 13,

@@ -28,6 +28,7 @@ fiche = {
 "portee": 6,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-tactique-de-meute", "capacites-sensibilite-au-soleil"],
 "caracteristiques": {
 "charisme": 8,
 "constitution": 9,

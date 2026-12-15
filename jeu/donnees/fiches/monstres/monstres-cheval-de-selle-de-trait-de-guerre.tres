@@ -22,6 +22,20 @@ fiche = {
 "portee": 1,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-charge"],
+"capacites_parametres": {
+"capacites-charge": {
+"a_terre": "toujours",
+"bonus": {
+"bonus": 0,
+"faces": 4,
+"nombre": 2
+},
+"dd": null,
+"suite": null,
+"taille_max": "grande"
+}
+},
 "caracteristiques": {
 "charisme": 7,
 "constitution": 12,

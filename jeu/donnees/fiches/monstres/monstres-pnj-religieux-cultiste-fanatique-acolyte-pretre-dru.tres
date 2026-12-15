@@ -28,6 +28,14 @@ fiche = {
 "portee": 12,
 "type_degats": "radiant"
 }],
+"capacites": ["capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-sorts-innes": {
+"carac": "sagesse",
+"dd": 13,
+"sorts": ["sorts-lumiere", "sorts-thaumaturgie", "sorts-injonction", "sorts-immobilisation-de-personne", "sorts-arme-spirituelle", "sorts-benediction", "sorts-mot-de-guerison", "sorts-sanctuaire", "sorts-esprits-gardiens", "sorts-dissipation-de-la-magie", "sorts-restauration-partielle", "sorts-druidisme", "sorts-enchevetrement", "sorts-vague-tonnante", "sorts-rayon-de-lune"]
+}
+},
 "caracteristiques": {
 "charisme": 13,
 "constitution": 12,

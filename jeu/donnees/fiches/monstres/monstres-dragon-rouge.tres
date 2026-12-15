@@ -40,6 +40,40 @@ fiche = {
 "portee": 12,
 "type_degats": "feu"
 }],
+"capacites": ["capacites-multiattaque", "capacites-souffle", "capacites-resistance-legendaire", "capacites-actions-legendaires", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"antre": 4,
+"nombre": 3,
+"options": ["Assaut incisif (demi-vitesse + Saignée)", "Autorité naturelle (injonction)", "Rayons ignés (rayon ardent)"]
+},
+"capacites-multiattaque": {
+"attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+"nombre": 3
+},
+"capacites-resistance-legendaire": {
+"antre": 4,
+"par_jour": 3
+},
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 20,
+"sorts": ["sorts-detection-de-la-magie", "sorts-injonction", "sorts-rayon-ardent", "sorts-boule-de-feu"]
+},
+"capacites-souffle": {
+"dd": 21,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 17
+},
+"forme": "cone",
+"stat": "dexterite",
+"taille": 12,
+"type": "feu",
+"variante": null
+}
+},
 "caracteristiques": {
 "charisme": 21,
 "constitution": 25,

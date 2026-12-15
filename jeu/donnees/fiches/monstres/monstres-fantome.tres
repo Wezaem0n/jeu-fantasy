@@ -22,6 +22,17 @@ fiche = {
 "portee": 1,
 "type_degats": "necrotique"
 }],
+"capacites": ["capacites-multiattaque", "capacites-possession", "capacites-intangible"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "2 Contacts flétrissants",
+"nombre": 2
+},
+"capacites-possession": {
+"dd": 13,
+"note": "2024 : recharge 6"
+}
+},
 "caracteristiques": {
 "charisme": 17,
 "constitution": 10,

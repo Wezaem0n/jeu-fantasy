@@ -28,6 +28,17 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-regeneration"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "3 Saignées",
+"nombre": 3
+},
+"capacites-regeneration": {
+"pv": 15,
+"sauf": "acide_ou_feu"
+}
+},
 "caracteristiques": {
 "charisme": 7,
 "constitution": 20,

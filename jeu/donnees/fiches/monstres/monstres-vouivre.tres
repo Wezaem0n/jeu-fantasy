@@ -28,6 +28,28 @@ fiche = {
 "portee": 2,
 "type_degats": "poison"
 }],
+"capacites": ["capacites-multiattaque", "capacites-poison-a-la-touche"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "Dard + Morsure",
+"nombre": 2
+},
+"capacites-poison-a-la-touche": {
+"attaque": "dard",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 7
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "si_touche",
+"type": "poison"
+}
+},
 "caracteristiques": {
 "charisme": 6,
 "constitution": 16,

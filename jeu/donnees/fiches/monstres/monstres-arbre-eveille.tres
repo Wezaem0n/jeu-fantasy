@@ -22,6 +22,7 @@ fiche = {
 "portee": 2,
 "type_degats": "contondant"
 }],
+"capacites": [],
 "caracteristiques": {
 "charisme": 7,
 "constitution": 15,

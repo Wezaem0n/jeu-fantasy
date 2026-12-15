@@ -34,6 +34,7 @@ fiche = {
 "portee": 16,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-resistance-a-la-magie"],
 "caracteristiques": {
 "charisme": 14,
 "constitution": 11,

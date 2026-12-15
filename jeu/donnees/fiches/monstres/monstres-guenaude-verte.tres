@@ -22,6 +22,33 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-poison-a-la-touche", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "2 Griffes +1d6 poison",
+"nombre": 2
+},
+"capacites-poison-a-la-touche": {
+"attaque": "griffe",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 1
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "poison"
+},
+"capacites-sorts-innes": {
+"carac": "sagesse",
+"dd": 12,
+"sorts": ["sorts-deguisement", "sorts-illusion-mineure", "sorts-invisibilite", "sorts-lumieres-dansantes", "sorts-rayon-empoisonne"]
+}
+},
 "caracteristiques": {
 "charisme": 14,
 "constitution": 16,

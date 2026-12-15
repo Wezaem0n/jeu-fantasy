@@ -16,6 +16,14 @@ catalogue = {
 }
 fiche = {
 "attaques": [],
+"capacites": ["capacites-resistance-a-la-magie", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 12,
+"sorts": ["sorts-confusion", "sorts-sommeil", "sorts-levitation", "sorts-lumieres-dansantes", "sorts-enchevetrement", "sorts-metamorphose", "sorts-image-silencieuse"]
+}
+},
 "caracteristiques": {
 "charisme": 15,
 "constitution": 8,

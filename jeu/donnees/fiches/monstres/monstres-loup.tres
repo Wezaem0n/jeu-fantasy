@@ -22,7 +22,13 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
-"capacites": ["capacites-tactique-de-meute", "capacites-morsure-qui-renverse"],
+"capacites": ["capacites-tactique-de-meute", "capacites-renverse-a-la-touche"],
+"capacites_parametres": {
+"capacites-renverse-a-la-touche": {
+"attaque": "morsure",
+"taille_max": "moyenne"
+}
+},
 "caracteristiques": {
 "charisme": 6,
 "constitution": 12,

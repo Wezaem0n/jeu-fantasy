@@ -40,6 +40,36 @@ fiche = {
 "portee": 18,
 "type_degats": "foudre"
 }],
+"capacites": ["capacites-multiattaque", "capacites-presence-terrifiante", "capacites-souffle", "capacites-resistance-legendaire", "capacites-actions-legendaires", "capacites-resistance-a-la-magie"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"nombre": 3,
+"options": ["détection", "queue", "battement d'ailes (2)"]
+},
+"capacites-multiattaque": {
+"attaques": "effroi + morsure + 2 griffes",
+"nombre": 3
+},
+"capacites-presence-terrifiante": {
+"dd": 19
+},
+"capacites-resistance-legendaire": {
+"par_jour": 3
+},
+"capacites-souffle": {
+"dd": 20,
+"des": {
+"bonus": 0,
+"faces": 10,
+"nombre": 16
+},
+"forme": "cone",
+"stat": "dexterite",
+"taille": 18,
+"type": "foudre",
+"variante": null
+}
+},
 "caracteristiques": {
 "charisme": 19,
 "constitution": 23,

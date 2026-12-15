@@ -28,6 +28,26 @@ fiche = {
 "portee": 12,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-renverse-a-la-touche", "capacites-lancer-de-rocher"],
+"capacites_parametres": {
+"capacites-lancer-de-rocher": {
+"des": {
+"bonus": 5,
+"faces": 10,
+"nombre": 2
+},
+"effet": "Empoisonné jusqu'à la fin de son tour suivant, sans jet",
+"portee": 12
+},
+"capacites-multiattaque": {
+"attaques": "Arbre-massue ou Lancer de détritus",
+"nombre": 2
+},
+"capacites-renverse-a-la-touche": {
+"attaque": "arbre_massue",
+"taille_max": "grande"
+}
+},
 "caracteristiques": {
 "charisme": 6,
 "constitution": 19,

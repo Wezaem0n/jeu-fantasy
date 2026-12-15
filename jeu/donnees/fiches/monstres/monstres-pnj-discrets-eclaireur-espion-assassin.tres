@@ -28,6 +28,28 @@ fiche = {
 "portee": 6,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-ruse", "capacites-multiattaque", "capacites-poison-a-la-touche"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "2 attaques (éclaireur), 3 (assassin)",
+"nombre": 2
+},
+"capacites-poison-a-la-touche": {
+"attaque": "toutes",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 2
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "poison"
+}
+},
 "caracteristiques": {
 "charisme": 16,
 "constitution": 10,

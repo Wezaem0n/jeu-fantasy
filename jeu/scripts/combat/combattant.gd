@@ -44,6 +44,9 @@ var sauvegardes_maitrisees: Array[String] = []
 ## Bonus de sauvegarde écrits sur la fiche d'un monstre (SRD 5.2, « jets_de_sauvegarde ») :
 ## ils remplacent modificateur + maîtrise.
 var sauvegardes_fiche: Dictionary = {}
+## Multiattaque « (ou Griffe paralysante) » : une attaque qui est une action à part, hors
+## de la série (goule 2024 : Griffe seule, ou 2 Morsures). Nom normalisé, ou "".
+var attaque_a_part: String = ""
 ## {nom, bonus, des (Vector3i), portee, type, qualite}
 var attaques: Array[Dictionary] = []
 ## Les fiches Capacité de la créature (pouvoirs, actions de classe).
@@ -300,6 +303,13 @@ static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) 
 	c.capacites = RecettesMonstres.capacites_du_monstre(fiche, catalogue)
 	for capacite_fiche in c.capacites:
 		_preparer_pouvoir(c, capacite_fiche, bonus_attaque)
+	# Absorption de vie 2024 (nécrophage, [02] 15 déc.) : une action qui remplace une attaque.
+	# Approximation (fil [06]) : une attaque au contact « Absorption de vie », 1d8 + 2
+	# nécrotiques, dont la recette réduit les PV max sur une sauvegarde de Con ratée.
+	if c.capacites.any(func(f: FicheData) -> bool: return String(f.identifiant).begins_with("capacites-absorption-de-vie")) \
+			and not c.attaques.any(func(a: Dictionary) -> bool: return RecettesMonstres.nom_normalise(str(a["nom"])).contains("absorption")):
+		c.attaques.append({"nom": "Absorption de vie", "bonus": bonus_attaque, "des": Vector3i(1, 8, 2), "portee": 1,
+			"type": "necrotique", "qualite": ""})
 	# Les dégâts « plus » d'une fiche 2024 sont déjà joués par la recette « poison à la
 	# touche » de [02] (dd null = sans jet) : on ne les compte pas deux fois.
 	if c.capacites.any(func(f: FicheData) -> bool: return String(f.identifiant).begins_with("capacites-poison-a-la-touche")):
@@ -339,6 +349,9 @@ static func _preparer_pouvoir(c: Combattant, capacite_fiche: FicheData, bonus_at
 			"ressource":
 				if str(brique.get("ressource", "")) == "attaque" and (brique.get("quantite") is int or brique.get("quantite") is float):
 					c.attaques_par_action = maxi(c.attaques_par_action, int(brique["quantite"]))
+					var a_part := RegEx.create_from_string("\\(ou ([^)]+)\\)").search(str(brique.get("detail", "")))
+					if a_part:
+						c.attaque_a_part = RecettesMonstres.nom_normalise(a_part.get_string(1).get_slice(" ", 0))
 			"attaque_arme":
 				var des: Variant = brique.get("des", {})
 				# Déjà dans les attaques de la fiche (Rocher du géant) : on la règle au lieu d'en ajouter une.

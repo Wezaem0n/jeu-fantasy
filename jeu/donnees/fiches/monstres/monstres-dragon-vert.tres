@@ -40,6 +40,40 @@ fiche = {
 "portee": 12,
 "type_degats": "poison"
 }],
+"capacites": ["capacites-multiattaque", "capacites-souffle", "capacites-resistance-legendaire", "capacites-actions-legendaires", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"antre": 4,
+"nombre": 3,
+"options": ["Assaut incisif", "Invasion mentale (épine mentale)", "Miasmes nocifs (sphère 4 cases, 2d6 poison, -2 CA, Con DD 17)"]
+},
+"capacites-multiattaque": {
+"attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+"nombre": 3
+},
+"capacites-resistance-legendaire": {
+"antre": 4,
+"par_jour": 3
+},
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 17,
+"sorts": ["sorts-detection-de-la-magie", "sorts-epine-mentale", "sorts-quete"]
+},
+"capacites-souffle": {
+"dd": 18,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 16
+},
+"forme": "cone",
+"stat": "constitution",
+"taille": 12,
+"type": "poison",
+"variante": null
+}
+},
 "caracteristiques": {
 "charisme": 17,
 "constitution": 21,

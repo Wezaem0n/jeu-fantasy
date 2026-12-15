@@ -22,6 +22,15 @@ fiche = {
 "portee": 1,
 "type_degats": "necrotique"
 }],
+"capacites": ["capacites-gemissement", "capacites-visage-horrifiant", "capacites-intangible"],
+"capacites_parametres": {
+"capacites-gemissement": {
+"dd": 13
+},
+"capacites-visage-horrifiant": {
+"dd": 13
+}
+},
 "caracteristiques": {
 "charisme": 17,
 "constitution": 10,

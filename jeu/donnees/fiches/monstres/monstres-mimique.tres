@@ -28,6 +28,29 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-agrippe-a-la-touche", "capacites-poison-a-la-touche"],
+"capacites_parametres": {
+"capacites-agrippe-a-la-touche": {
+"attaque": "pseudopode",
+"dd": 13,
+"entrave": false
+},
+"capacites-poison-a-la-touche": {
+"attaque": "toutes",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 1
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "acide"
+}
+},
 "caracteristiques": {
 "charisme": 8,
 "constitution": 15,

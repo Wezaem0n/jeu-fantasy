@@ -28,6 +28,22 @@ fiche = {
 "portee": 12,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-lancer-de-rocher", "capacites-animer-les-arbres"],
+"capacites_parametres": {
+"capacites-lancer-de-rocher": {
+"des": {
+"bonus": 6,
+"faces": 10,
+"nombre": 4
+},
+"effet": null,
+"portee": 36
+},
+"capacites-multiattaque": {
+"attaques": "2 Coups",
+"nombre": 2
+}
+},
 "caracteristiques": {
 "charisme": 12,
 "constitution": 21,

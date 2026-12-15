@@ -121,7 +121,15 @@
     "largeur_anneau": 6,
     "zone_min_cases": 15,
     "zone_max_cases": 40,
-    "frequence_bruit": 0.012
+    "frequence_bruit": 0.012,
+    "rivieres": {
+      "_regle": "Carte « au hasard mais crédible » (Alexandre, 15 déc.). Tracé Proposé (provisoire) (fil [06]) : sources tirées par la seed sur les cases hautes (rang d'altitude ≥ 0,8), à 15 cases au moins l'une de l'autre ; l'eau descend jusqu'au bord de la carte, à un lac (biome aquatique) ou à une autre rivière, en débordant des creux par le col le plus bas ; rivières de moins de 8 cases oubliées. Entrer sur une case de rivière coûte au moins 2 (gué ou nage, terrain difficile D&D) ; une route y fait un pont.",
+      "nombre": 10,
+      "altitude_source_min": 0.8,
+      "ecart_sources": 15,
+      "longueur_min": 8,
+      "cout_min": 2
+    }
   },
   "population": {
     "_regle": "Règles du jeu, Le monde et les populations de monstres (modèle de [05], Proposé) : stock de groupes par anneau réparti au prorata des cases des zones ; 3 à 8 espèces par zone ; rencontres moyennes ou difficiles pour 4 héros au niveau 10p − 5 ; 8 créatures au plus ; communs et élites jusqu'à 2 fois la taille dès l'anneau 4 ; 2 groupes sur 3 en repaire ; effectifs de départ à 80 % du plafond (Proposé (provisoire)). Un site de repaire pour 3 groupes : Proposé (provisoire) (fil [06]). Fin de mois : naissances = taux × N × (1 − N ÷ plafond) si N ≥ 2, taux 30/15/8/4/1 % selon le FP (Proposé (provisoire)) ; sources : fournée de 25 % du lot de départ (Proposé).",

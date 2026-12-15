@@ -6,7 +6,7 @@
 script = ExtResource("1_1mttr")
 identifiant = &"capacites-visee-assuree"
 categorie = &"capacites"
-nom = "Visée assurée"
+nom = "Visée appliquée"
 sous_categorie = "Roublard"
 licence = "srd 5.2"
 tri = "v1"
@@ -21,13 +21,13 @@ fiche = {
 "bonus_deplacement": 0,
 "classe": "roublard",
 "cout_energie": 0,
-"description": "S'il n'a pas bougé ce tour, avantage à sa prochaine attaque du tour ; il ne peut plus bouger ce tour.",
+"description": "Action bonus, si le roublard n'a pas bougé : Avantage à sa prochaine attaque du tour ; sa Vitesse tombe à 0 jusqu'à la fin du tour.",
 "duree": 0,
-"effet": "S'il n'a pas bougé ce tour, avantage à sa prochaine attaque du tour ; il ne peut plus bouger ce tour.",
+"effet": "Action bonus, si le roublard n'a pas bougé : Avantage à sa prochaine attaque du tour ; sa Vitesse tombe à 0 jusqu'à la fin du tour.",
 "id": "visee_assuree",
 "licence": "srd",
 "niveau_obtention": 3,
-"nom": "Visée assurée",
+"nom": "Visée appliquée",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

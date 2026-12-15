@@ -1,6 +1,6 @@
 {
  "fil": "[02] Combat",
- "statut": "Proposé (profils et finesse, doc 2.7) ; Provisoire (engagement, achever, protège, pouvoirs)",
+ "statut": "Proposé (profils et finesse, doc 2.7) ; Validé (seuls 6 grands monstres FP 13+ achèvent, les goules emportent, 14 déc.) ; Provisoire (engagement, protège, pouvoirs)",
  "sources": [
   "export/fiches-app.json",
   "temps-actions/agressivite_monstres.json ([01])",
@@ -97,7 +97,7 @@
   "moral": "Sagesse DD 10 du groupe (meilleur modificateur) au 1er mort, à la moitié hors de combat, à la chute du chef, et seul sous 25 % PV. base = avantage/désavantage du profil ; bonus_agressivite s'y ajoute (avantage et désavantage s'annulent, D&D).",
   "emporte": "Un héros emporté va au repaire de la zone le plus proche, à 1 jour de marche au plus (sinon le plus proche) ; délai 3 jours ; textes : narration/textes/sauvetage_textes.json ([04]).",
   "poursuite": "poursuite_rounds : 0 laisse partir, 2 poursuit 2 rounds, 99 poursuit jusqu'au bord du plan. Un héros qui porte un allié est la cible prioritaire.",
-  "a_terre": "Mort rare : 'ignore' ne frappe jamais un héros à terre ; 'achever' le frappe dès qu'il n'a pas mieux à faire (coup sans risque).",
+  "a_terre": "Mort rare (Validé, décision d'Alexandre du 14 déc.) : un héros à terre ne meurt pas ; 'ignore' (cas général) ne le frappe jamais ; 'achever' (6 grands monstres FP 13+) le frappe dès qu'il n'a pas mieux à faire (coup sans risque) ; 'emporter' (goules) ne le frappe pas, le ramasse à la fin du combat et l'emporte au repaire (quête Sauvetage, 3 jours). La fuite reste possible.",
   "protege": "Un protecteur reste à 1 case du protégé si possible et prend pour cible qui l'attaque. 'chef_du_groupe' = le monstre de plus haut rang du groupe ; 'tireurs_du_groupe' = tient la ligne devant les tireurs.",
   "role": "tireur : tire tant qu'il n'est pas au contact ; lanceur : pouvoir fort d'abord ; polyvalent : tire tant qu'il n'est pas au contact (doc 2.7), frappe au contact ; melee : va au contact."
  },
@@ -2483,7 +2483,7 @@
    "protege": [
     "bleme-ghast"
    ],
-   "a_terre": "ignore",
+   "a_terre": "emporter",
    "poursuite_rounds": 99,
    "moral": {
     "base": "normal_tant_que_la_meute_tient",
@@ -2493,7 +2493,7 @@
    },
    "apres_victoire": "emporte_un_corps_suite_04",
    "pouvoirs_forts": [],
-   "a_terre_note": "achever retiré (mortalité trop haute, voir resultats dans profils_ia_v1.py) ; après une défaite, emporte un corps"
+   "a_terre_raison": "se_nourrit (garde-manger)"
   },
   {
    "id": "monstres-bleme-ghast",
@@ -2517,7 +2517,7 @@
    "protege": [
     "chef_du_groupe"
    ],
-   "a_terre": "ignore",
+   "a_terre": "emporter",
    "poursuite_rounds": 99,
    "moral": {
     "base": "normal_tant_que_la_meute_tient",
@@ -2527,7 +2527,7 @@
    },
    "apres_victoire": "emporte_un_corps_suite_04",
    "pouvoirs_forts": [],
-   "a_terre_note": "achever retiré (mortalité trop haute, voir resultats dans profils_ia_v1.py) ; après une défaite, emporte un corps"
+   "a_terre_raison": "se_nourrit (garde-manger)"
   },
   {
    "id": "monstres-ombre",
@@ -2870,9 +2870,8 @@
     "se_rend": false,
     "repli_individuel_sous_25pc": true
    },
-   "apres_victoire": "emporte_un_corps_suite_04",
-   "pouvoirs_forts": [],
-   "a_terre_note": "achever retiré (mortalité trop haute, voir resultats dans profils_ia_v1.py) ; après une défaite, emporte un corps"
+   "apres_victoire": "pille_or_et_un_objet",
+   "pouvoirs_forts": []
   },
   {
    "id": "monstres-chevalier-de-la-mort",

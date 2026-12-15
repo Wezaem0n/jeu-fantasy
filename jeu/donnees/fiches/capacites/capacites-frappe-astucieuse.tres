@@ -6,7 +6,7 @@
 script = ExtResource("1_e84bx")
 identifiant = &"capacites-frappe-astucieuse"
 categorie = &"capacites"
-nom = "Frappe astucieuse"
+nom = "Frappe malicieuse"
 sous_categorie = "Roublard"
 licence = "srd 5.2"
 tri = "v1"
@@ -21,13 +21,13 @@ fiche = {
 "bonus_deplacement": 0,
 "classe": "roublard",
 "cout_energie": 0,
-"description": "Dépense des dés d'Attaque sournoise pour un effet : Poison (1d6), Croc-en-jambe (1d6), Repli (1d6). Deux effets au niveau 11.",
+"description": "Renonce à des dés d'Attaque sournoise pour un effet : Croc-en-jambe (1d6, à terre, Dex), Poison (1d6, Empoisonné 1 min, Con, nouveau jet à chaque tour), Repli (1d6, demi-vitesse sans attaque d'opportunité). DD 8 + Dex + maîtrise. Deux effets au niveau 11.",
 "duree": 0,
-"effet": "Dépense des dés d'Attaque sournoise pour un effet : Poison (1d6), Croc-en-jambe (1d6), Repli (1d6). Deux effets au niveau 11.",
+"effet": "Renonce à des dés d'Attaque sournoise pour un effet : Croc-en-jambe (1d6, à terre, Dex), Poison (1d6, Empoisonné 1 min, Con, nouveau jet à chaque tour), Repli (1d6, demi-vitesse sans attaque d'opportunité). DD 8 + Dex + maîtrise. Deux effets au niveau 11.",
 "id": "frappe_astucieuse",
 "licence": "srd",
 "niveau_obtention": 5,
-"nom": "Frappe astucieuse",
+"nom": "Frappe malicieuse",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

@@ -6,7 +6,7 @@
 script = ExtResource("1_wnp7r")
 identifiant = &"capacites-maitrise-des-armes"
 categorie = &"capacites"
-nom = "Maîtrise des armes"
+nom = "Bottes d'arme"
 sous_categorie = "Guerrier"
 licence = "srd 5.2"
 tri = "v1"
@@ -27,7 +27,7 @@ fiche = {
 "id": "maitrise_des_armes",
 "licence": "srd",
 "niveau_obtention": 1,
-"nom": "Maîtrise des armes",
+"nom": "Bottes d'arme",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

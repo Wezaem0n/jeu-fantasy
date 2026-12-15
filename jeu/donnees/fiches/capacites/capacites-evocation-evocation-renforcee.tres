@@ -6,7 +6,7 @@
 script = ExtResource("1_jqil5")
 identifiant = &"capacites-evocation-evocation-renforcee"
 categorie = &"capacites"
-nom = "Évocation renforcée"
+nom = "Évocation améliorée"
 sous_categorie = "Magicien"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "evocation_evocation_renforcee",
 "licence": "srd",
 "niveau_obtention": 10,
-"nom": "Évocation renforcée",
+"nom": "Évocation améliorée",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

@@ -6,7 +6,7 @@
 script = ExtResource("1_8k3u2")
 identifiant = &"capacites-frappes-sournoises"
 categorie = &"capacites"
-nom = "Frappes sournoises"
+nom = "Coups vicieux"
 sous_categorie = "Roublard"
 licence = "srd 5.2"
 tri = "v1"
@@ -27,7 +27,7 @@ fiche = {
 "id": "frappes_sournoises",
 "licence": "srd",
 "niveau_obtention": 14,
-"nom": "Frappes sournoises",
+"nom": "Coups vicieux",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

@@ -6,7 +6,7 @@
 script = ExtResource("1_ekfsa")
 identifiant = &"capacites-voleur-discretion-supreme"
 categorie = &"capacites"
-nom = "Discrétion suprême"
+nom = "Furtivité suprême"
 sous_categorie = "Roublard"
 licence = "srd 5.2"
 tri = "v1"
@@ -22,13 +22,13 @@ fiche = {
 "bonus_deplacement": 0,
 "classe": "roublard",
 "cout_energie": 0,
-"description": "Option Attaque furtive (1d6) : attaquer ne rompt pas l'invisibilité de Se cacher s'il finit derrière un abri.",
+"description": "Nouvelle option de Frappe malicieuse, Attaque furtive (1d6) : attaquer ne met pas fin à l'Invisibilité due à Furtivité s'il finit son tour derrière un Abri supérieur ou total.",
 "duree": 0,
-"effet": "Option Attaque furtive (1d6) : attaquer ne rompt pas l'invisibilité de Se cacher s'il finit derrière un abri.",
+"effet": "Nouvelle option de Frappe malicieuse, Attaque furtive (1d6) : attaquer ne met pas fin à l'Invisibilité due à Furtivité s'il finit son tour derrière un Abri supérieur ou total.",
 "id": "voleur_discretion_supreme",
 "licence": "srd",
 "niveau_obtention": 9,
-"nom": "Discrétion suprême",
+"nom": "Furtivité suprême",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

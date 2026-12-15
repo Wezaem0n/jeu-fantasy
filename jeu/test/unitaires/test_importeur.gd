@@ -98,7 +98,7 @@ func test_les_fiches_du_jeu_sont_a_jour_avec_l_export() -> void:
 	assert_eq(catalogue.categorie(&"classes").size(), 6)
 	assert_eq(catalogue.categorie(&"especes").size(), 6)
 	assert_eq(catalogue.categorie(&"biomes").size(), 6)
-	assert_eq(catalogue.categorie(&"sorts").size(), 236)
+	assert_eq(catalogue.categorie(&"sorts").size(), 237, "Maléfice compris (SRD 5.2.1)")
 	for nom in ["monstres-loup", "monstres-gobelin", "monstres-ogre", "monstres-chef-de-bande-gobelin-leger", "classes-guerrier", "classes-magicien"]:
 		assert_true(catalogue.a(StringName(nom)), nom)
 	for sort in catalogue.categorie(&"sorts"):
@@ -109,8 +109,8 @@ func test_les_fiches_du_jeu_sont_a_jour_avec_l_export() -> void:
 	for monstre in catalogue.categorie(&"monstres"):
 		for champ in ["capacites", "immunites_etats"]:
 			for lien: Variant in monstre.valeur(champ, []):
-				assert_true(catalogue.a(StringName(str(lien))), "%s : %s %s" % [monstre.identifiant, champ, lien])
-	assert_eq(catalogue.fiche(&"monstres-loup").valeur("capacites"), ["capacites-tactique-de-meute", "capacites-morsure-qui-renverse"])
+				assert_true(catalogue.a(StringName(str(lien).get_slice("~", 0))), "%s : %s %s" % [monstre.identifiant, champ, lien])
+	assert_eq(catalogue.fiche(&"monstres-loup").valeur("capacites"), ["capacites-tactique-de-meute", "capacites-renverse-a-la-touche"], "recette 2024 de [02]")
 
 
 func _vider(dossier: String) -> void:

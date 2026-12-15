@@ -44,7 +44,7 @@ func test_obscurite_torche_et_vision_dans_le_noir() -> void:
 	var gobelin := combat.combattants[1]
 	var loup := combat.combattants[2]
 	assert_eq(gobelin.vision_nuit, 12)
-	assert_eq(loup.vision_nuit, 0)
+	assert_eq(loup.vision_nuit, 12, "loup D&D 2024 : vision dans le noir")
 	assert_true(heros.torche, "le héros sans vision dans le noir allume une torche")
 	assert_false(gobelin.torche, "le gobelin voit dans le noir")
 	assert_false(loup.torche, "une bête ne porte pas de torche")
@@ -60,7 +60,7 @@ func test_obscurite_torche_et_vision_dans_le_noir() -> void:
 	# Vision dans le noir : le gobelin voit le loup à 10 cases dans l'obscurité, le héros non.
 	assert_true(combat.voit(gobelin, loup))
 	assert_false(combat.voit(heros, loup))
-	assert_false(combat.voit(loup, gobelin), "le loup ne voit rien dans le noir")
+	assert_true(combat.voit(loup, gobelin), "le loup 2024 voit dans le noir")
 	assert_true(combat.camp_voit(Combattant.MONSTRES, heros))
 	assert_false(combat.camp_voit(Combattant.JOUEUR, gobelin))
 	# Le gobelin entre dans la lumière de la torche : tout le monde se voit.

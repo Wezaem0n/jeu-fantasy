@@ -53,7 +53,7 @@ func test_marque_du_chasseur_avec_ennemi_jure() -> void:
 
 func test_allonge_des_monstres() -> void:
 	var geant := Combattant.depuis_monstre(catalogue.fiche(&"monstres-geant-de-pierre"), 1, catalogue)
-	var massue: Dictionary = geant.attaques.filter(func(a: Dictionary) -> bool: return a["nom"] == "Massue")[0]
+	var massue: Dictionary = geant.attaques.filter(func(a: Dictionary) -> bool: return a["nom"] == "Gourdin de pierre")[0]
 	assert_true(Combattant.est_au_contact(massue), "allonge 3 cases : au contact")
 	assert_true(geant.attaques_au_contact().has(massue))
 	assert_false(geant.attaques_a_distance().has(massue))

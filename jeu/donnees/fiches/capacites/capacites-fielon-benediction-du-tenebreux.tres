@@ -6,7 +6,7 @@
 script = ExtResource("1_e8hqd")
 identifiant = &"capacites-fielon-benediction-du-tenebreux"
 categorie = &"capacites"
-nom = "Bénédiction du Ténébreux"
+nom = "Bénédiction du ténébreux"
 sous_categorie = "Occultiste"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "fielon_benediction_du_tenebreux",
 "licence": "srd",
 "niveau_obtention": 3,
-"nom": "Bénédiction du Ténébreux",
+"nom": "Bénédiction du ténébreux",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

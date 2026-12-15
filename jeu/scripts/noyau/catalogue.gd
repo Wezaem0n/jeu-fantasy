@@ -40,7 +40,7 @@ func appliquer_correctifs(dossier: String) -> void:
 		# « correctifs » (sorts de [02]), « fiches » (recettes des capacités de [02]),
 		# « pouvoirs_generiques » et « correctifs_monstres » (recettes des monstres de [02]).
 		var liste: Array = []
-		for cle in ["correctifs", "fiches", "pouvoirs_generiques", "correctifs_monstres"]:
+		for cle in ["correctifs", "fiches", "pouvoirs_generiques", "correctifs_monstres", "correctifs_j1_2024"]:
 			liste.append_array((contenu as Dictionary).get(cle, []))
 		for correctif: Dictionary in liste:
 			var id := StringName(str(correctif.get("from", "")))

@@ -18,6 +18,7 @@
       "ca_fixe": 18,
       "ca_plus_dex": false,
       "bonus_degats": 0,
+      "style_de_combat": {"_regle": "D&D 2024, [02] 15 déc. : un style jusqu'au Champion 7 (Défense, +1 CA en armure), le Duel s'ajoute au niveau D&D 8 (style supplémentaire du Champion).", "defense": 1, "duel": 8},
       "capacites": [
         "capacites-second-souffle",
         "capacites-fougue-action-supplementaire",
@@ -64,12 +65,14 @@
    "sous_classe": "Chasseur"
   },
   "classes-occultiste-warlock": {
-   "_regle": "V1 (Proposé (provisoire), fil [06]) : Occultiste D&D 2024. Départ : armure de cuir, dague. Décharge occulte (attaque de sort, Charisme). Magie de pacte : mana rendu au repos court. Maléfice demandé par [02] (14 déc.) mais hors SRD dans l'app (licence wotc, tri patch) : pas en V1. Pas encore : manifestations occultes.",
+   "_regle": "V1 (Proposé (provisoire), fil [06]) : Occultiste D&D 2024. Départ : armure de cuir, dague. Décharge occulte (attaque de sort, Charisme) ; Décharge déchirante (manifestation occulte, + Charisme aux dégâts) dès le niveau D&D 2. Maléfice (SRD 5.2.1, [02] 15 déc.) dès le niveau 1. Magie de pacte : mana rendu au repos court. Pas encore : autres manifestations occultes.",
    "equipement_de_depart": {"armure": "equipement-armures-legeres", "main_principale": "armes-dague"},
    "arme": "armes-dague",
    "ca_fixe": 11,
    "ca_plus_dex": true,
-   "sorts_d_attaque": ["sorts-decharge-occulte"],
+   "sorts": ["sorts-malefice"],
+      "carac_aux_degats_des": {"sorts-decharge-occulte": 2},
+      "sorts_d_attaque": ["sorts-decharge-occulte"],
    "capacites": ["capacites-magie-de-pacte", "capacites-astuce-magique", "capacites-fielon-benediction-du-tenebreux", "capacites-fielon-chance-du-tenebreux", "capacites-fielon-resistance-fielonne"],
    "sous_classe": "Fiélon"
   },

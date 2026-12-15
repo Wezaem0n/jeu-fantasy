@@ -6,7 +6,7 @@
 script = ExtResource("1_euwhq")
 identifiant = &"capacites-chasseur-savoir-du-chasseur"
 categorie = &"capacites"
-nom = "Savoir du chasseur"
+nom = "Savoir du Chasseur"
 sous_categorie = "Rôdeur"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "chasseur_savoir_du_chasseur",
 "licence": "srd",
 "niveau_obtention": 3,
-"nom": "Savoir du chasseur",
+"nom": "Savoir du Chasseur",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

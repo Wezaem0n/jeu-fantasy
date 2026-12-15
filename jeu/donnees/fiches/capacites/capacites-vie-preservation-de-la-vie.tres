@@ -6,7 +6,7 @@
 script = ExtResource("1_amtgt")
 identifiant = &"capacites-vie-preservation-de-la-vie"
 categorie = &"capacites"
-nom = "Préservation de la vie"
+nom = "Survivance"
 sous_categorie = "Clerc"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "vie_preservation_de_la_vie",
 "licence": "srd",
 "niveau_obtention": 3,
-"nom": "Préservation de la vie",
+"nom": "Survivance",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

@@ -71,6 +71,26 @@ static func heros_du_cas(un_cas: Dictionary, catalogue: Catalogue, fin_de_rang: 
 	return groupe
 
 
+## Le Clerc ne garde que les sorts nommés dans le paquetage écrit du cas ([02], 15 décembre :
+## « Mot de guérison seul », sans Bénédiction ni Soins). Les autres classes gardent leur
+## paquetage J1.
+static func sorts_du_paquetage_ecrit(un_cas: Dictionary, catalogue: Catalogue, reglages: Reglages) -> Reglages:
+	for membre: Dictionary in un_cas.get("groupe", []):
+		var texte := str(membre.get("paquetage", "")).to_lower()
+		if str(membre.get("classe", "")) != "Clerc" or texte.is_empty():
+			continue
+		var donnees: Dictionary = reglages._donnees.duplicate(true)
+		var paquetage: Dictionary = donnees["paquetage_j1"]["classes-clerc"]
+		var gardes: Array = []
+		for id: Variant in paquetage.get("sorts", []):
+			var fiche := catalogue.fiche(StringName(str(id)))
+			if fiche and texte.contains(fiche.nom.to_lower()):
+				gardes.append(id)
+		paquetage["sorts"] = gardes
+		return Reglages.depuis_dict(donnees)
+	return reglages
+
+
 ## Joue le cas `tirages` fois. Retourne les mêmes clés que « attendu », plus « issues ».
 static func jouer(un_cas: Dictionary, catalogue: Catalogue, reglages: Reglages, tirages: int = -1,
 		fin_de_rang: bool = false) -> Dictionary:
@@ -86,6 +106,7 @@ static func jouer(un_cas: Dictionary, catalogue: Catalogue, reglages: Reglages, 
 		var donnees: Dictionary = reglages._donnees.duplicate(true)
 		(donnees["combat"] as Dictionary)["letalite"] = "mort_rare"
 		reglages = Reglages.depuis_dict(donnees)
+	reglages = sorts_du_paquetage_ecrit(un_cas, catalogue, reglages)
 	var victoires := 0
 	var defaites := 0
 	var avec_mort := 0

@@ -6,7 +6,7 @@
 script = ExtResource("1_s0qw7")
 identifiant = &"capacites-vie-disciple-de-la-vie"
 categorie = &"capacites"
-nom = "Disciple de la vie"
+nom = "Disciple de la Vie"
 sous_categorie = "Clerc"
 licence = "srd 5.2"
 tri = "v1"
@@ -28,7 +28,7 @@ fiche = {
 "id": "vie_disciple_de_la_vie",
 "licence": "srd",
 "niveau_obtention": 3,
-"nom": "Disciple de la vie",
+"nom": "Disciple de la Vie",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

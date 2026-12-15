@@ -6,7 +6,7 @@
 script = ExtResource("1_7bwve")
 identifiant = &"capacites-changement-tactique"
 categorie = &"capacites"
-nom = "Changement tactique"
+nom = "Décalage tactique"
 sous_categorie = "Guerrier"
 licence = "srd 5.2"
 tri = "v1"
@@ -27,7 +27,7 @@ fiche = {
 "id": "changement_tactique",
 "licence": "srd",
 "niveau_obtention": 5,
-"nom": "Changement tactique",
+"nom": "Décalage tactique",
 "pv_soignes": 0,
 "recharge": "illimitee",
 "resistance_pct": 0,

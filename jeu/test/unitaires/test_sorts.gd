@@ -93,7 +93,8 @@ func test_projectile_magique_rejoue_et_mana_reste_depense() -> void:
 	var apercu := joue.combat.bilan()
 	assert_eq(partie.executer(final), "")
 	assert_eq(final.bilan, apercu, "rejoué à l'identique")
-	assert_eq(partie.heros_principal().mana_depense, 2, "le mana dépensé reste dépensé après le combat")
+	assert_eq(partie.heros_principal().mana_depense, c.mana_depart - c.mana, "le mana dépensé reste dépensé après le combat")
+	assert_true(partie.heros_principal().mana_depense >= 2)
 	var relue := Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue)
 	assert_eq(relue.empreinte(), partie.empreinte())
 

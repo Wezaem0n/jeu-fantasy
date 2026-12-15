@@ -1,6 +1,6 @@
 {
  "source": "App de suivi du jeu (https://claude.ai/artifact/B2XVaV427rw7vtNv3BDkwa)",
- "exporte_le": "2026-12-14",
+ "exporte_le": "2026-12-15",
  "note": "tri : v1 = dans la Version 1, patch = plus tard, ecarte = écarté, null = pas trié. 'catalogue' = la ligne du catalogue ; 'fiche' = la fiche remplie (valeurs D&D ; les champs provisoires sont signalés dans la fiche). En cas de doute, les Règles du jeu font foi.",
  "categories": {
   "especes": [
@@ -53135,12 +53135,12 @@
     "id": "sorts-malefice",
     "nom": "Maléfice",
     "sous_categorie": "Niveau 1",
-    "licence": "wotc",
-    "tri": "patch",
+    "licence": "srd",
+    "tri": "v1",
     "catalogue": {
      "École": "à préciser",
      "Niveau": "1",
-     "Origine": "Hors SRD (sort officiel de D&D)",
+     "Origine": "SRD 5.2.1 (sort « Maléfice »)",
      "Durée en jeu": "fin de l'action en cours (Proposé, fil [01])"
     },
     "fiche": {
@@ -66256,8 +66256,6 @@
    {
     "id": "capacites-intervention-divine",
     "nom": "Intervention divine",
-    "sous_categorie": "Clerc",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Clerc"
@@ -66284,8 +66282,10 @@
      "utilisations": 1,
      "version": "v1"
     },
+    "sous_categorie": "Clerc",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire",
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
     "remplace_fiche_existante": true
    },
    {
@@ -68693,8 +68693,6 @@
    {
     "id": "capacites-ordre-divin",
     "nom": "Ordre divin",
-    "sous_categorie": "Clerc",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Clerc"
@@ -68721,14 +68719,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Clerc",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-frappes-benies",
-    "nom": "Frappes bénies",
-    "sous_categorie": "Clerc",
-    "licence": "srd 5.2",
+    "nom": "Impacts bénis",
     "tri": "v1",
     "catalogue": {
      "Classe": "Clerc"
@@ -68741,13 +68740,13 @@
      "bonus_deplacement": 0,
      "classe": "clerc",
      "cout_energie": 0,
-     "description": "Choix : Frappe divine (+1d8 radiant ou nécrotique une fois par tour avec une arme) ou Incantation puissante (+Sagesse aux dégâts des tours de magie). Améliorée au niveau 14 (2d8).",
+     "description": "Choix : Impact divin (+1d8 radiants ou nécrotiques une fois par tour avec une arme) ou Incantation puissante (+Sagesse aux dégâts des sorts mineurs de clerc). Au niveau 14 : Impact divin 2d8, ou Incantation puissante donne aussi 2 × Sagesse PV temporaires à une créature à 12 cases.",
      "duree": 0,
-     "effet": "Choix : Frappe divine (+1d8 radiant ou nécrotique une fois par tour avec une arme) ou Incantation puissante (+Sagesse aux dégâts des tours de magie). Améliorée au niveau 14 (2d8).",
+     "effet": "Choix : Impact divin (+1d8 radiants ou nécrotiques une fois par tour avec une arme) ou Incantation puissante (+Sagesse aux dégâts des sorts mineurs de clerc). Au niveau 14 : Impact divin 2d8, ou Incantation puissante donne aussi 2 × Sagesse PV temporaires à une créature à 12 cases.",
      "id": "frappes_benies",
      "licence": "srd",
      "niveau_obtention": 7,
-     "nom": "Frappes bénies",
+     "nom": "Impacts bénis",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -68755,15 +68754,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Clerc",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire",
-    "doute": "Effet exact d'Incantation puissante améliorée (PV temporaires)"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Frappes bénies",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-intervention-divine-amelioree",
-    "nom": "Intervention divine améliorée",
-    "sous_categorie": "Clerc",
-    "licence": "srd 5.2",
+    "nom": "Intervention divine suprême",
     "tri": "patch",
     "catalogue": {
      "Classe": "Clerc"
@@ -68782,7 +68782,7 @@
      "id": "intervention_divine_amelioree",
      "licence": "srd",
      "niveau_obtention": 20,
-     "nom": "Intervention divine améliorée",
+     "nom": "Intervention divine suprême",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -68790,14 +68790,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Clerc",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Intervention divine améliorée",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-vie-disciple-de-la-vie",
-    "nom": "Disciple de la vie",
-    "sous_categorie": "Clerc",
-    "licence": "srd 5.2",
+    "nom": "Disciple de la Vie",
     "tri": "v1",
     "catalogue": {
      "Classe": "Clerc",
@@ -68817,7 +68819,7 @@
      "id": "vie_disciple_de_la_vie",
      "licence": "srd",
      "niveau_obtention": 3,
-     "nom": "Disciple de la vie",
+     "nom": "Disciple de la Vie",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -68825,14 +68827,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Clerc",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Disciple de la vie",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-vie-preservation-de-la-vie",
-    "nom": "Préservation de la vie",
-    "sous_categorie": "Clerc",
-    "licence": "srd 5.2",
+    "nom": "Survivance",
     "tri": "v1",
     "catalogue": {
      "Classe": "Clerc",
@@ -68852,7 +68856,7 @@
      "id": "vie_preservation_de_la_vie",
      "licence": "srd",
      "niveau_obtention": 3,
-     "nom": "Préservation de la vie",
+     "nom": "Survivance",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -68860,14 +68864,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Clerc",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Préservation de la vie",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-vie-guerisseur-beni",
     "nom": "Guérisseur béni",
-    "sous_categorie": "Clerc",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Clerc",
@@ -68895,14 +68901,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Clerc",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-vie-guerison-supreme",
     "nom": "Guérison suprême",
-    "sous_categorie": "Clerc",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Clerc",
@@ -68930,14 +68937,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Clerc",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-infatigable",
     "nom": "Infatigable",
-    "sous_categorie": "Rôdeur",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Rôdeur"
@@ -68965,14 +68973,15 @@
      "version": "v1",
      "utilisations_texte": "mod_sagesse (min 1)"
     },
+    "sous_categorie": "Rôdeur",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-chasseur-implacable",
     "nom": "Chasseur implacable",
-    "sous_categorie": "Rôdeur",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Rôdeur",
@@ -69000,14 +69009,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Rôdeur",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-voile-de-la-nature",
     "nom": "Voile de la nature",
-    "sous_categorie": "Rôdeur",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Rôdeur"
@@ -69035,14 +69045,15 @@
      "version": "v1",
      "utilisations_texte": "mod_sagesse (min 1)"
     },
+    "sous_categorie": "Rôdeur",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-chasseur-precis",
     "nom": "Chasseur précis",
-    "sous_categorie": "Rôdeur",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Rôdeur",
@@ -69070,14 +69081,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Rôdeur",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-sens-sauvages",
     "nom": "Sens sauvages",
-    "sous_categorie": "Rôdeur",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Rôdeur"
@@ -69104,14 +69116,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Rôdeur",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-chasseur-savoir-du-chasseur",
-    "nom": "Savoir du chasseur",
-    "sous_categorie": "Rôdeur",
-    "licence": "srd 5.2",
+    "nom": "Savoir du Chasseur",
     "tri": "v1",
     "catalogue": {
      "Classe": "Rôdeur",
@@ -69131,7 +69144,7 @@
      "id": "chasseur_savoir_du_chasseur",
      "licence": "srd",
      "niveau_obtention": 3,
-     "nom": "Savoir du chasseur",
+     "nom": "Savoir du Chasseur",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69139,14 +69152,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Rôdeur",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Savoir du chasseur",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-chasseur-proie-du-chasseur",
     "nom": "Proie du chasseur",
-    "sous_categorie": "Rôdeur",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Rôdeur",
@@ -69174,14 +69189,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Rôdeur",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-chasseur-tactiques-defensives",
     "nom": "Tactiques défensives",
-    "sous_categorie": "Rôdeur",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Rôdeur",
@@ -69195,9 +69211,9 @@
      "bonus_deplacement": 0,
      "classe": "rodeur",
      "cout_energie": 0,
-     "description": "Choix modifiable au repos : Échapper à la horde (désavantage aux attaques d'opportunité contre lui) ou Défense multiattaque.",
+     "description": "Choix, modifiable à chaque repos : Cauchemar de la horde (Désavantage aux attaques d'opportunité contre lui) ou Défense contre les attaques multiples (une créature qui le touche a le Désavantage à ses autres attaques contre lui ce tour).",
      "duree": 0,
-     "effet": "Choix modifiable au repos : Échapper à la horde (désavantage aux attaques d'opportunité contre lui) ou Défense multiattaque.",
+     "effet": "Choix, modifiable à chaque repos : Cauchemar de la horde (Désavantage aux attaques d'opportunité contre lui) ou Défense contre les attaques multiples (une créature qui le touche a le Désavantage à ses autres attaques contre lui ce tour).",
      "id": "chasseur_tactiques_defensives",
      "licence": "srd",
      "niveau_obtention": 7,
@@ -69209,15 +69225,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Rôdeur",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire",
-    "doute": "Effet 2024 de Défense multiattaque (désavantage aux attaques suivantes de l'attaquant ?)"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-chasseur-proie-superieure",
-    "nom": "Proie supérieure",
-    "sous_categorie": "Rôdeur",
-    "licence": "srd 5.2",
+    "nom": "Proie du chasseur supérieure",
     "tri": "v1",
     "catalogue": {
      "Classe": "Rôdeur",
@@ -69237,7 +69253,7 @@
      "id": "chasseur_proie_superieure",
      "licence": "srd",
      "niveau_obtention": 11,
-     "nom": "Proie supérieure",
+     "nom": "Proie du chasseur supérieure",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69245,14 +69261,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Rôdeur",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Proie supérieure",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-chasseur-defense-superieure",
-    "nom": "Défense supérieure",
-    "sous_categorie": "Rôdeur",
-    "licence": "srd 5.2",
+    "nom": "Défense de chasseur supérieure",
     "tri": "v1",
     "catalogue": {
      "Classe": "Rôdeur",
@@ -69272,7 +69290,7 @@
      "id": "chasseur_defense_superieure",
      "licence": "srd",
      "niveau_obtention": 15,
-     "nom": "Défense supérieure",
+     "nom": "Défense de chasseur supérieure",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 50,
@@ -69280,14 +69298,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Rôdeur",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Défense supérieure",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-visee-assuree",
-    "nom": "Visée assurée",
-    "sous_categorie": "Roublard",
-    "licence": "srd 5.2",
+    "nom": "Visée appliquée",
     "tri": "v1",
     "catalogue": {
      "Classe": "Roublard"
@@ -69300,13 +69320,13 @@
      "bonus_deplacement": 0,
      "classe": "roublard",
      "cout_energie": 0,
-     "description": "S'il n'a pas bougé ce tour, avantage à sa prochaine attaque du tour ; il ne peut plus bouger ce tour.",
+     "description": "Action bonus, si le roublard n'a pas bougé : Avantage à sa prochaine attaque du tour ; sa Vitesse tombe à 0 jusqu'à la fin du tour.",
      "duree": 0,
-     "effet": "S'il n'a pas bougé ce tour, avantage à sa prochaine attaque du tour ; il ne peut plus bouger ce tour.",
+     "effet": "Action bonus, si le roublard n'a pas bougé : Avantage à sa prochaine attaque du tour ; sa Vitesse tombe à 0 jusqu'à la fin du tour.",
      "id": "visee_assuree",
      "licence": "srd",
      "niveau_obtention": 3,
-     "nom": "Visée assurée",
+     "nom": "Visée appliquée",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69314,14 +69334,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Roublard",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Visée assurée",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-frappe-astucieuse",
-    "nom": "Frappe astucieuse",
-    "sous_categorie": "Roublard",
-    "licence": "srd 5.2",
+    "nom": "Frappe malicieuse",
     "tri": "v1",
     "catalogue": {
      "Classe": "Roublard"
@@ -69334,13 +69356,13 @@
      "bonus_deplacement": 0,
      "classe": "roublard",
      "cout_energie": 0,
-     "description": "Dépense des dés d'Attaque sournoise pour un effet : Poison (1d6), Croc-en-jambe (1d6), Repli (1d6). Deux effets au niveau 11.",
+     "description": "Renonce à des dés d'Attaque sournoise pour un effet : Croc-en-jambe (1d6, à terre, Dex), Poison (1d6, Empoisonné 1 min, Con, nouveau jet à chaque tour), Repli (1d6, demi-vitesse sans attaque d'opportunité). DD 8 + Dex + maîtrise. Deux effets au niveau 11.",
      "duree": 0,
-     "effet": "Dépense des dés d'Attaque sournoise pour un effet : Poison (1d6), Croc-en-jambe (1d6), Repli (1d6). Deux effets au niveau 11.",
+     "effet": "Renonce à des dés d'Attaque sournoise pour un effet : Croc-en-jambe (1d6, à terre, Dex), Poison (1d6, Empoisonné 1 min, Con, nouveau jet à chaque tour), Repli (1d6, demi-vitesse sans attaque d'opportunité). DD 8 + Dex + maîtrise. Deux effets au niveau 11.",
      "id": "frappe_astucieuse",
      "licence": "srd",
      "niveau_obtention": 5,
-     "nom": "Frappe astucieuse",
+     "nom": "Frappe malicieuse",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69348,14 +69370,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Roublard",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Frappe astucieuse",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-frappes-sournoises",
-    "nom": "Frappes sournoises",
-    "sous_categorie": "Roublard",
-    "licence": "srd 5.2",
+    "nom": "Coups vicieux",
     "tri": "v1",
     "catalogue": {
      "Classe": "Roublard"
@@ -69374,7 +69398,7 @@
      "id": "frappes_sournoises",
      "licence": "srd",
      "niveau_obtention": 14,
-     "nom": "Frappes sournoises",
+     "nom": "Coups vicieux",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69382,14 +69406,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Roublard",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Frappes sournoises",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-esprit-fuyant",
     "nom": "Esprit fuyant",
-    "sous_categorie": "Roublard",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Roublard"
@@ -69416,14 +69442,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Roublard",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-voleur-mains-lestes",
     "nom": "Mains lestes",
-    "sous_categorie": "Roublard",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Roublard",
@@ -69451,14 +69478,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Roublard",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-voleur-monte-en-l-air",
     "nom": "Monte-en-l'air",
-    "sous_categorie": "Roublard",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Roublard",
@@ -69486,14 +69514,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Roublard",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-voleur-discretion-supreme",
-    "nom": "Discrétion suprême",
-    "sous_categorie": "Roublard",
-    "licence": "srd 5.2",
+    "nom": "Furtivité suprême",
     "tri": "v1",
     "catalogue": {
      "Classe": "Roublard",
@@ -69507,13 +69536,13 @@
      "bonus_deplacement": 0,
      "classe": "roublard",
      "cout_energie": 0,
-     "description": "Option Attaque furtive (1d6) : attaquer ne rompt pas l'invisibilité de Se cacher s'il finit derrière un abri.",
+     "description": "Nouvelle option de Frappe malicieuse, Attaque furtive (1d6) : attaquer ne met pas fin à l'Invisibilité due à Furtivité s'il finit son tour derrière un Abri supérieur ou total.",
      "duree": 0,
-     "effet": "Option Attaque furtive (1d6) : attaquer ne rompt pas l'invisibilité de Se cacher s'il finit derrière un abri.",
+     "effet": "Nouvelle option de Frappe malicieuse, Attaque furtive (1d6) : attaquer ne met pas fin à l'Invisibilité due à Furtivité s'il finit son tour derrière un Abri supérieur ou total.",
      "id": "voleur_discretion_supreme",
      "licence": "srd",
      "niveau_obtention": 9,
-     "nom": "Discrétion suprême",
+     "nom": "Furtivité suprême",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69521,15 +69550,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Roublard",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire",
-    "doute": "Nom et effet de l'option de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Discrétion suprême",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-voleur-utilisation-d-objets-magiques",
     "nom": "Utilisation d'objets magiques",
-    "sous_categorie": "Roublard",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Roublard",
@@ -69543,9 +69573,9 @@
      "bonus_deplacement": 0,
      "classe": "roublard",
      "cout_energie": 0,
-     "description": "Jusqu'à 4 objets harmonisés ; peut utiliser tout parchemin de sort.",
+     "description": "Quatre objets harmonisés ; d6 à chaque usage de charge (6 = pas de charge dépensée) ; utilise tout parchemin de sort (Intelligence).",
      "duree": 0,
-     "effet": "Jusqu'à 4 objets harmonisés ; peut utiliser tout parchemin de sort.",
+     "effet": "Quatre objets harmonisés ; d6 à chaque usage de charge (6 = pas de charge dépensée) ; utilise tout parchemin de sort (Intelligence).",
      "id": "voleur_utilisation_d_objets_magiques",
      "licence": "srd",
      "niveau_obtention": 13,
@@ -69557,15 +69587,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Roublard",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire",
-    "doute": "Détail des charges économisées"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-voleur-reflexes-de-voleur",
     "nom": "Réflexes de voleur",
-    "sous_categorie": "Roublard",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Roublard",
@@ -69593,14 +69623,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Roublard",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-astuce-magique",
-    "nom": "Astuce magique",
-    "sous_categorie": "Occultiste",
-    "licence": "srd 5.2",
+    "nom": "Rouerie magique",
     "tri": "v1",
     "catalogue": {
      "Classe": "Occultiste"
@@ -69619,7 +69650,7 @@
      "id": "astuce_magique",
      "licence": "srd",
      "niveau_obtention": 2,
-     "nom": "Astuce magique",
+     "nom": "Rouerie magique",
      "pv_soignes": 0,
      "recharge": "repos_long",
      "resistance_pct": 0,
@@ -69627,14 +69658,16 @@
      "utilisations": 1,
      "version": "v1"
     },
+    "sous_categorie": "Occultiste",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Astuce magique",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-fielon-benediction-du-tenebreux",
-    "nom": "Bénédiction du Ténébreux",
-    "sous_categorie": "Occultiste",
-    "licence": "srd 5.2",
+    "nom": "Bénédiction du ténébreux",
     "tri": "v1",
     "catalogue": {
      "Classe": "Occultiste",
@@ -69654,7 +69687,7 @@
      "id": "fielon_benediction_du_tenebreux",
      "licence": "srd",
      "niveau_obtention": 3,
-     "nom": "Bénédiction du Ténébreux",
+     "nom": "Bénédiction du ténébreux",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69662,14 +69695,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Occultiste",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Bénédiction du Ténébreux",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-fielon-chance-du-tenebreux",
-    "nom": "Chance du Ténébreux",
-    "sous_categorie": "Occultiste",
-    "licence": "srd 5.2",
+    "nom": "Chance du ténébreux",
     "tri": "v1",
     "catalogue": {
      "Classe": "Occultiste",
@@ -69689,7 +69724,7 @@
      "id": "fielon_chance_du_tenebreux",
      "licence": "srd",
      "niveau_obtention": 6,
-     "nom": "Chance du Ténébreux",
+     "nom": "Chance du ténébreux",
      "pv_soignes": 0,
      "recharge": "repos_long",
      "resistance_pct": 0,
@@ -69698,14 +69733,16 @@
      "version": "v1",
      "utilisations_texte": "mod_charisme (min 1)"
     },
+    "sous_categorie": "Occultiste",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Chance du Ténébreux",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-fielon-resistance-fielonne",
     "nom": "Résistance fiélonne",
-    "sous_categorie": "Occultiste",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Occultiste",
@@ -69733,14 +69770,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Occultiste",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-fielon-traversee-de-l-enfer",
-    "nom": "Traversée de l'Enfer",
-    "sous_categorie": "Occultiste",
-    "licence": "srd 5.2",
+    "nom": "Traversée des enfers",
     "tri": "v1",
     "catalogue": {
      "Classe": "Occultiste",
@@ -69754,13 +69792,13 @@
      "bonus_deplacement": 0,
      "classe": "occultiste",
      "cout_energie": 0,
-     "description": "Une fois par tour quand il touche : sauvegarde de Charisme ou la cible disparaît jusqu'à la fin de son prochain tour, puis revient avec 8d10 psychiques et neutralisée. Une fois par repos long (ou 1 emplacement de pacte).",
+     "description": "Une fois par tour, sur une attaque qui touche : JS Charisme ou la cible disparaît dans les Plans Inférieurs, subit 8d10 psychiques (sauf fiélon) et reste Neutralisée jusqu'à la fin du prochain tour de l'occultiste, puis revient. 1 par repos long ou 1 emplacement de pacte.",
      "duree": 0,
-     "effet": "Une fois par tour quand il touche : sauvegarde de Charisme ou la cible disparaît jusqu'à la fin de son prochain tour, puis revient avec 8d10 psychiques et neutralisée. Une fois par repos long (ou 1 emplacement de pacte).",
+     "effet": "Une fois par tour, sur une attaque qui touche : JS Charisme ou la cible disparaît dans les Plans Inférieurs, subit 8d10 psychiques (sauf fiélon) et reste Neutralisée jusqu'à la fin du prochain tour de l'occultiste, puis revient. 1 par repos long ou 1 emplacement de pacte.",
      "id": "fielon_traversee_de_l_enfer",
      "licence": "srd",
      "niveau_obtention": 14,
-     "nom": "Traversée de l'Enfer",
+     "nom": "Traversée des enfers",
      "pv_soignes": 0,
      "recharge": "repos_long",
      "resistance_pct": 0,
@@ -69768,15 +69806,16 @@
      "utilisations": 1,
      "version": "v1"
     },
+    "sous_categorie": "Occultiste",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire",
-    "doute": "Neutralisé au retour : de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Traversée de l'Enfer",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-maitrise-des-armes",
-    "nom": "Maîtrise des armes",
-    "sous_categorie": "Guerrier",
-    "licence": "srd 5.2",
+    "nom": "Bottes d'arme",
     "tri": "v1",
     "catalogue": {
      "Classe": "Guerrier"
@@ -69795,7 +69834,7 @@
      "id": "maitrise_des_armes",
      "licence": "srd",
      "niveau_obtention": 1,
-     "nom": "Maîtrise des armes",
+     "nom": "Bottes d'arme",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69803,14 +69842,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Guerrier",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Maîtrise des armes",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-esprit-tactique",
-    "nom": "Esprit tactique",
-    "sous_categorie": "Guerrier",
-    "licence": "srd 5.2",
+    "nom": "Sens tactique",
     "tri": "v1",
     "catalogue": {
      "Classe": "Guerrier"
@@ -69829,7 +69870,7 @@
      "id": "esprit_tactique",
      "licence": "srd",
      "niveau_obtention": 2,
-     "nom": "Esprit tactique",
+     "nom": "Sens tactique",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69837,14 +69878,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Guerrier",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Esprit tactique",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-changement-tactique",
-    "nom": "Changement tactique",
-    "sous_categorie": "Guerrier",
-    "licence": "srd 5.2",
+    "nom": "Décalage tactique",
     "tri": "v1",
     "catalogue": {
      "Classe": "Guerrier"
@@ -69863,7 +69906,7 @@
      "id": "changement_tactique",
      "licence": "srd",
      "niveau_obtention": 5,
-     "nom": "Changement tactique",
+     "nom": "Décalage tactique",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69871,14 +69914,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Guerrier",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Changement tactique",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-attaques-etudiees",
-    "nom": "Attaques étudiées",
-    "sous_categorie": "Guerrier",
-    "licence": "srd 5.2",
+    "nom": "Attaques avisées",
     "tri": "v1",
     "catalogue": {
      "Classe": "Guerrier"
@@ -69897,7 +69942,7 @@
      "id": "attaques_etudiees",
      "licence": "srd",
      "niveau_obtention": 13,
-     "nom": "Attaques étudiées",
+     "nom": "Attaques avisées",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69905,14 +69950,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Guerrier",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Attaques étudiées",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-champion-critique-ameliore",
     "nom": "Critique amélioré",
-    "sous_categorie": "Guerrier",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Guerrier",
@@ -69940,14 +69987,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Guerrier",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-champion-athlete-remarquable",
-    "nom": "Athlète remarquable",
-    "sous_categorie": "Guerrier",
-    "licence": "srd 5.2",
+    "nom": "Athlète accompli",
     "tri": "v1",
     "catalogue": {
      "Classe": "Guerrier",
@@ -69967,7 +70015,7 @@
      "id": "champion_athlete_remarquable",
      "licence": "srd",
      "niveau_obtention": 3,
-     "nom": "Athlète remarquable",
+     "nom": "Athlète accompli",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -69975,14 +70023,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Guerrier",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Athlète remarquable",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-champion-style-supplementaire",
     "nom": "Style de combat supplémentaire",
-    "sous_categorie": "Guerrier",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Guerrier",
@@ -70010,14 +70060,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Guerrier",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-champion-guerrier-heroique",
-    "nom": "Guerrier héroïque",
-    "sous_categorie": "Guerrier",
-    "licence": "srd 5.2",
+    "nom": "Héros du champ d'honneur",
     "tri": "v1",
     "catalogue": {
      "Classe": "Guerrier",
@@ -70037,7 +70088,7 @@
      "id": "champion_guerrier_heroique",
      "licence": "srd",
      "niveau_obtention": 10,
-     "nom": "Guerrier héroïque",
+     "nom": "Héros du champ d'honneur",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -70045,14 +70096,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Guerrier",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Guerrier héroïque",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-champion-survivant",
     "nom": "Survivant",
-    "sous_categorie": "Guerrier",
-    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "Classe": "Guerrier",
@@ -70066,9 +70119,9 @@
      "bonus_deplacement": 0,
      "classe": "guerrier",
      "cout_energie": 0,
-     "description": "Au début de son tour, en sang et à 1 PV au moins : regagne 5 + Constitution PV.",
+     "description": "Au début de son tour, En péril et à 1 PV au moins : regagne 5 + Constitution PV (Ralliement héroïque). Trompe-la-mort : Avantage aux jets contre la mort (sans effet sous Mort rare, qui n'a pas de jets contre la mort).",
      "duree": 0,
-     "effet": "Au début de son tour, en sang et à 1 PV au moins : regagne 5 + Constitution PV.",
+     "effet": "Au début de son tour, En péril et à 1 PV au moins : regagne 5 + Constitution PV (Ralliement héroïque). Trompe-la-mort : Avantage aux jets contre la mort (sans effet sous Mort rare, qui n'a pas de jets contre la mort).",
      "id": "champion_survivant",
      "licence": "srd",
      "niveau_obtention": 18,
@@ -70080,15 +70133,15 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Guerrier",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire",
-    "doute": "Défier la mort (jets contre la mort) sans effet sous Mort rare"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-evocation-tour-de-magie-puissant",
-    "nom": "Tour de magie puissant",
-    "sous_categorie": "Magicien",
-    "licence": "srd 5.2",
+    "nom": "Sort mineur appuyé",
     "tri": "v1",
     "catalogue": {
      "Classe": "Magicien",
@@ -70108,7 +70161,7 @@
      "id": "evocation_tour_de_magie_puissant",
      "licence": "srd",
      "niveau_obtention": 3,
-     "nom": "Tour de magie puissant",
+     "nom": "Sort mineur appuyé",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -70116,14 +70169,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Magicien",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Tour de magie puissant",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-evocation-sculpter-les-sorts",
-    "nom": "Sculpter les sorts",
-    "sous_categorie": "Magicien",
-    "licence": "srd 5.2",
+    "nom": "Façonneur de sorts",
     "tri": "v1",
     "catalogue": {
      "Classe": "Magicien",
@@ -70143,7 +70198,7 @@
      "id": "evocation_sculpter_les_sorts",
      "licence": "srd",
      "niveau_obtention": 6,
-     "nom": "Sculpter les sorts",
+     "nom": "Façonneur de sorts",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -70151,14 +70206,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Magicien",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Sculpter les sorts",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-evocation-evocation-renforcee",
-    "nom": "Évocation renforcée",
-    "sous_categorie": "Magicien",
-    "licence": "srd 5.2",
+    "nom": "Évocation améliorée",
     "tri": "v1",
     "catalogue": {
      "Classe": "Magicien",
@@ -70178,7 +70235,7 @@
      "id": "evocation_evocation_renforcee",
      "licence": "srd",
      "niveau_obtention": 10,
-     "nom": "Évocation renforcée",
+     "nom": "Évocation améliorée",
      "pv_soignes": 0,
      "recharge": "illimitee",
      "resistance_pct": 0,
@@ -70186,14 +70243,16 @@
      "utilisations": 0,
      "version": "v1"
     },
+    "sous_categorie": "Magicien",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Évocation renforcée",
+    "remplace_fiche_existante": true
    },
    {
     "id": "capacites-evocation-surcharge",
-    "nom": "Surcharge",
-    "sous_categorie": "Magicien",
-    "licence": "srd 5.2",
+    "nom": "Surcharge magique",
     "tri": "v1",
     "catalogue": {
      "Classe": "Magicien",
@@ -70213,7 +70272,7 @@
      "id": "evocation_surcharge",
      "licence": "srd",
      "niveau_obtention": 14,
-     "nom": "Surcharge",
+     "nom": "Surcharge magique",
      "pv_soignes": 0,
      "recharge": "repos_long",
      "resistance_pct": 0,
@@ -70221,8 +70280,12 @@
      "utilisations": 1,
      "version": "v1"
     },
+    "sous_categorie": "Magicien",
+    "licence": "srd 5.2",
     "statut": "Provisoire",
-    "source": "D&D 2024 (SRD 5.2), de mémoire"
+    "source": "SRD 5.2.1 FR (relu le 15 déc.)",
+    "nom_liste_06": "Surcharge",
+    "remplace_fiche_existante": true
    }
   ],
   "dons": [
@@ -73222,7 +73285,7 @@
     "nom": "Marque du chasseur / Maléfice",
     "sous_categorie": "Malédiction",
     "licence": "generique",
-    "tri": "patch",
+    "tri": "v1",
     "catalogue": {
      "Effet": "Reçoit plus de dégâts d'un ennemi",
      "Famille": "Malédiction",

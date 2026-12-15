@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FicheData" format=3]
+
+[ext_resource type="Script" path="res://scripts/donnees/fiche_data.gd" id="1_s060n"]
+
+[resource]
+script = ExtResource("1_s060n")
+identifiant = &"etats-marque-du-chasseur-malefice"
+categorie = &"etats"
+nom = "Marque du chasseur / Maléfice"
+sous_categorie = "Malédiction"
+licence = "generique"
+tri = "v1"
+catalogue = {
+"Effet": "Reçoit plus de dégâts d'un ennemi",
+"Famille": "Malédiction",
+"Statut": "[SRD] / [Générique]"
+}
+fiche = {
+"attaques_faites": "normal",
+"attaques_subies": "normal",
+"degats_par_tour": 0,
+"description": "Reçoit +1d6 dégâts de celui qui l'a marqué.",
+"duree": 600,
+"famille": "malediction",
+"fin": "fin_de_duree",
+"id": "marque_du_chasseur_malefice",
+"licence": "generique",
+"modif_attaque": 0,
+"modif_ca": 0,
+"modif_deplacement_pct": 0,
+"nom": "Marque du chasseur / Maléfice",
+"perte_tour_pct": 0,
+"sauvegarde_dd": 0,
+"sauvegarde_stat": "",
+"version": "v1"
+}

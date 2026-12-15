@@ -357,16 +357,16 @@ func _statistiques(classe: String, id_fiche: String, nombre: int, parties: int, 
 	return {"victoire": float(victoires) / parties, "mort": float(morts) / parties, "rounds": float(rounds) / parties}
 
 
-## Chiffres de sim_combat.py (1 000 combats, Guerrier D&D 1 seul) : victoire et mort.
+## Chiffres de sim_combat.py de [02] en D&D 2024 (fiches SRD 5.2.1, 15 décembre ; 3 000
+## combats, Guerrier D&D 1 seul, jets contre la mort D&D) : victoire et mort.
 ## Marge de 15 points : 150 combats ici, et le moteur de référence tire les PV des
-## monstres et fait charger l'orc. Le Magicien n'est pas comparé : Sommeil, Mains
-## brûlantes, Projectile magique et Bouclier attendent le mana et les zones.
+## monstres et fait charger l'orc. Le Magicien n'est pas comparé.
 const REFERENCE := [
-	["monstres-loup", 2, 0.62, 0.14],
-	["monstres-gobelin", 3, 0.55, 0.18],
-	["monstres-orc", 1, 0.63, 0.16],
-	["monstres-zombie", 2, 0.82, 0.07],
-	["monstres-hobgobelin", 2, 0.48, 0.21],
+	["monstres-loup", 2, 0.58, 0.17],
+	["monstres-gobelin", 3, 0.41, 0.24],
+	["monstres-orc", 1, 0.58, 0.17],
+	["monstres-zombie", 2, 0.68, 0.13],
+	["monstres-hobgobelin", 2, 0.15, 0.37],
 ]
 
 
@@ -379,12 +379,12 @@ func test_statistiques_comparees_au_moteur_de_reference() -> void:
 		assert_almost_eq(r.mort, cas[3], 0.15, "morts contre %s" % cas[0])
 
 
-## Le Guerrier du moteur de référence a CA 19 et 1d8+5 (Défense et Duel) : on l'aligne
-## pour comparer les moteurs, pas les paquetages.
+## Le Guerrier du moteur de référence a CA 19 et 1d8+3 (Défense seule, D&D 2024) : on
+## l'aligne pour comparer les moteurs, pas les paquetages.
 func _comme_la_reference(c: Combattant) -> void:
 	if c.personnage.classe == &"classes-guerrier":
 		c.ca_base = 19
-		c.attaques[0]["des"] = Vector3i(1, 8, 5)
+		c.attaques[0]["des"] = Vector3i(1, 8, 3)
 
 
 func test_un_tireur_degage_sa_ligne_de_tir() -> void:

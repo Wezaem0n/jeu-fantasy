@@ -4,8 +4,8 @@ extends RefCounted
 ## ville, remplace R2 et les candidats tirés de l'auberge ; chiffres Proposés de [03] et
 ## [05], progression-groupe/pnj_aventuriers.json et ville-territoire/v1/nomade_v1.json).
 ##
-## - Départ : 1 PNJ par village non hostile, 2 à la plaque tournante, 3 par ville de faction
-##   non hostile. Ville du joueur : les candidats du jour 1 (niveaux 1 à 3).
+## - Départ : 1 PNJ par village non hostile avec auberge (champ « auberge » de [05]), 2 à la
+##   plaque tournante, 3 par ville de faction non hostile. Ville du joueur : les candidats du jour 1 (niveaux 1 à 3).
 ## - Chacun a un facteur m tiré une fois : 0,5 à 1,0, ou 1,2 une fois sur 10. Niveau =
 ##   arrondi(m × niveau_normal(jour)), au moins 1 ; à chaque mois il devient le plus grand
 ##   du niveau actuel et de cette valeur.
@@ -26,13 +26,14 @@ static func _r(reglages: Reglages, cle: String, defaut: Variant) -> Variant:
 	return reglages.valeur("pnj_aventuriers." + cle, defaut)
 
 
-## Les lieux non hostiles de la carte où vivent des PNJ aventuriers.
+## Les lieux non hostiles de la carte où vivent des PNJ aventuriers (ceux qui ont une auberge).
 static func lieux(carte: CarteMonde) -> Array[Dictionary]:
 	var liste: Array[Dictionary] = []
 	if carte == null or carte.etablissements == null:
 		return liste
 	for lieu: Dictionary in carte.etablissements.lieux:
-		if not bool(lieu.get("hostile", false)) and PAR_GENRE.has(str(lieu["genre"])):
+		if not bool(lieu.get("hostile", false)) and PAR_GENRE.has(str(lieu["genre"])) \
+				and bool(lieu.get("auberge", true)):
 			liste.append(lieu)
 	return liste
 

@@ -129,6 +129,30 @@
       "ecart_sources": 15,
       "longueur_min": 8,
       "cout_min": 2
+    },
+    "etablissements": {
+      "_regle": "Villes de faction, plaque tournante, villages et routes : règles de [01] et [05] (Proposé, economie_villages_factions_v1.json placement_villes_faction revu le 15 déc. ; villages_pnj_v1.json reseau). Ajout du fil [06], Proposé (provisoire) : la plaque tournante est aussi reliée à la ville du joueur ; sur une route, entrer sur une case coûte 1 et les rivières se passent par un pont.",
+      "distance_joueur": 18,
+      "distance_joueur_hostile": 30,
+      "distance_ville": 12,
+      "distance_village": 6,
+      "distance_guerre": 24,
+      "distance_allies_max": 40,
+      "siege_min": 6,
+      "siege_max": 24,
+      "capitale_eau_max": 3,
+      "autres_villes_min": 8,
+      "autres_villes_max": 20,
+      "territoire": 24,
+      "plaque_min": 8,
+      "plaque_max": 12,
+      "villages_au_depart": 12,
+      "part_dans_le_territoire": 0.6667,
+      "routes": {
+        "villages_max": 12,
+        "plaques_max": 30,
+        "cout": 1
+      }
     }
   },
   "population": {

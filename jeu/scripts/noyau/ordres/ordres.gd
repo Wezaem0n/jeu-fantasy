@@ -26,6 +26,8 @@ static func types() -> Dictionary:
 		&"changer_statut": OrdreChangerStatut,
 		&"explorer": OrdreExplorer,
 		&"fourrager": OrdreFourrager,
+		&"dormir_a_l_auberge": OrdreDormirALAuberge,
+		&"soigner_au_temple": OrdreSoignerAuTemple,
 	}
 
 

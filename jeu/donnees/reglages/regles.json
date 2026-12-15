@@ -327,6 +327,14 @@
     "malus_vue_obscurcie": 5,
     "classes_discretes": ["classes-roublard", "classes-rodeur"]
   },
+  "services_des_lieux": {
+    "_regle": "Services payants des villages PNJ et des villes de faction non hostiles (Alexandre, 15 déc., Validé : le repos à l'auberge et les soins se paient ; prix Proposés de [05]). Auberge (champ « auberge » de villages_pnj_v1 ; une ville de faction en a une) : 0,5 po par héros vivant et par nuit, pas de rencontre de nuit ; le repos long ailleurs reste gratuit et risqué. Temple (champ « temple » ; une ville de faction en a un) aux prix du Petit temple : sort de niveau 1 10 po, de niveau 2 50 po. Proposé (provisoire) (fil [06]) : le sort de niveau 1 est Soins (2d8 + 3 PV à un héros), celui de niveau 2 Prière de guérison (2d8 + 3 PV à chaque héros) ; ni l'un ni l'autre ne coûte d'action. Poison et maladie (10 po) : pas encore, le jeu ne garde ni l'un ni l'autre hors combat.",
+    "auberge_pc_par_heros": 50,
+    "temple": {
+      "soins": {"niveau": 1, "prix_po": 10, "des": 2, "faces": 8, "bonus": 3, "groupe": false},
+      "priere_de_guerison": {"niveau": 2, "prix_po": 50, "des": 2, "faces": 8, "bonus": 3, "groupe": true}
+    }
+  },
   "nuit": {
     "_regle": "Test de rencontre de nuit ([01] 1.4, cas 4 ; Proposé) : un seul test, chaque groupe agressif à 2 cases au plus peut venir avec la moitié de sa chance d'agressivité (fiche monstre : 0, 25, 50 ou 100 %). Un camp caché oblige le monstre à réussir sa Perception contre la Discrétion du camp, avec avantage pour le camp. Aucune chance en ville. Un combat de nuit ne coûte aucune action. Proposé (provisoire) (fil [06]) : seuls les groupes errants (hors repaires et sites) sortent ; agressivité lue dans le champ « Agressivité (%) » des fiches ([01], Proposé), la valeur par type ne sert que de repli ; le camp est caché ou avec feu au choix (ordre « choisir le camp », gratuit) : avec feu, il est repéré sans test à 2 cases et le feu éclaire le combat ; caché, pas de feu ; une garde veille toujours (pas de surprise) ; Perception du monstre = modificateur de Sagesse avec désavantage, contre 10 + meilleur modificateur de Dextérité des héros ; le groupe qui vient rejoint la case du héros ; le premier qui réussit vient, les autres non.",
     "distance_max": 2,

@@ -92,6 +92,8 @@ var fabrique_de_plan: Callable = Partie.plan_par_defaut
 var points_de_marche: int = 0
 ## Le camp de la nuit : &"cache" ou &"feu" (OrdreChoisirCamp).
 var camp: StringName = &"cache"
+## Le jour dont la nuit est payée à l'auberge d'un lieu (OrdreDormirALAuberge), sinon 0.
+var nuit_a_l_auberge: int = 0
 ## Vrai pendant le combat du test de rencontre de nuit (lumière faible), pas sauvegardé.
 var combat_de_nuit: bool = false
 ## Le groupe de monstres du combat qu'on prépare (salle de donjon), pas sauvegardé.
@@ -619,6 +621,7 @@ func vers_dict() -> Dictionary:
 		"rencontres_jouees": rencontres_jouees,
 		"points_de_marche": points_de_marche,
 		"camp": String(camp),
+		"nuit_a_l_auberge": nuit_a_l_auberge,
 		"tresor_pc": tresor_pc,
 		"candidats_auberge": candidats_auberge.duplicate(true),
 		"pnj_pool": pnj_pool.duplicate(true),
@@ -678,6 +681,7 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	partie.rencontres_jouees = int(donnees.get("rencontres_jouees", 0))
 	partie.points_de_marche = int(donnees.get("points_de_marche", 0))
 	partie.camp = StringName(str(donnees.get("camp", "cache")))
+	partie.nuit_a_l_auberge = int(donnees.get("nuit_a_l_auberge", 0))
 	partie.tresor_pc = int(donnees.get("tresor_pc", 0))
 	for candidat: Dictionary in donnees.get("candidats_auberge", []):
 		partie.candidats_auberge.append(_entree_pnj_relue(candidat))
@@ -999,6 +1003,9 @@ func agressivite(fiche_monstre: StringName) -> int:
 ## venir ; s'il repère le camp caché, le combat se joue sans coûter d'action.
 func _test_de_rencontre_de_nuit(jour: int) -> void:
 	if lancement == null or ville == null or position == ville.case_ville or est_terminee() or chef_a_choisir:
+		return
+	# Une nuit payée à l'auberge d'un lieu est sûre (Validé le 15 déc.).
+	if nuit_a_l_auberge == jour:
 		return
 	if not groupe.any(func(p: Personnage) -> bool: return p.pv > 0):
 		return

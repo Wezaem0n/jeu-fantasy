@@ -47,7 +47,9 @@ const MOTS_BIOMES: Array = [
 ]
 
 ## Les lieux : {id, nom, genre ("capitale", "ville", "plaque_tournante", "village"),
-## faction (id ou ""), village (id de villages_pnj_v1 ou ""), case: Vector2i, hostile: bool}.
+## faction (id ou ""), village (id de villages_pnj_v1 ou ""), case: Vector2i, hostile: bool,
+## auberge: bool, temple: bool}. Auberge et temple : champs de villages_pnj_v1 (fil [05],
+## 15 déc.) ; une ville de faction a les deux.
 var lieux: Array[Dictionary] = []
 ## Les factions qui n'ont pas trouvé de place : elles n'existent qu'en rumeur.
 var hors_carte: Array[String] = []
@@ -287,7 +289,7 @@ func _placer_faction(fiche: FicheData) -> void:
 				capitale = c
 	var nom := fiche.nom
 	_ajouter({"id": "%s#0" % id, "nom": nom, "genre": "capitale", "faction": id, "village": "",
-		"case": capitale, "hostile": hostile})
+		"case": capitale, "hostile": hostile, "auberge": true, "temple": true})
 	var biome_capitale := biome_id(capitale)
 	var nombre := int((fiche.valeur("economie", {}) as Dictionary).get("villes_depart", 1))
 	for n in range(1, nombre):
@@ -303,7 +305,8 @@ func _placer_faction(fiche: FicheData) -> void:
 		if not meme.is_empty():
 			autour.assign(meme)
 		_ajouter({"id": "%s#%d" % [id, n], "nom": nom, "genre": "ville", "faction": id, "village": "",
-			"case": autour[flux.entier(0, autour.size() - 1)], "hostile": hostile})
+			"case": autour[flux.entier(0, autour.size() - 1)], "hostile": hostile,
+			"auberge": true, "temple": true})
 
 
 func _touche_la_cote(c: Vector2i) -> bool:
@@ -375,7 +378,8 @@ static func _vers(c: Vector2i, cible: Vector2i) -> float:
 func _lieu_village(village: Dictionary, c: Vector2i, genre: String) -> Dictionary:
 	return {"id": str(village.get("id", "")), "nom": str(village.get("nom", "")), "genre": genre,
 		"faction": str(village.get("faction", "")), "village": str(village.get("id", "")), "case": c,
-		"hostile": bool(village.get("hostile", false))}
+		"hostile": bool(village.get("hostile", false)), "auberge": bool(village.get("auberge", false)),
+		"temple": bool(village.get("temple", false))}
 
 
 func _placer_villages() -> void:

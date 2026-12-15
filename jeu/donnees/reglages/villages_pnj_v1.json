@@ -118,6 +118,8 @@
    "richesse_depart": 150,
    "commerce": true,
    "plaque_tournante": false,
+   "auberge": true,
+   "temple": true,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + nourriture, cuir",
@@ -159,6 +161,8 @@
    "richesse_depart": 200,
    "commerce": true,
    "plaque_tournante": false,
+   "auberge": true,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + nourriture, tabac",
@@ -200,6 +204,8 @@
    "richesse_depart": 800,
    "commerce": true,
    "plaque_tournante": false,
+   "auberge": true,
+   "temple": true,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + fer, pierre, armes, armures",
@@ -243,6 +249,8 @@
    "richesse_depart": 300,
    "commerce": false,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + bois, arcs, herbes",
@@ -285,6 +293,8 @@
    "richesse_depart": 100,
    "commerce": false,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8)",
@@ -323,6 +333,8 @@
    "richesse_depart": 50,
    "commerce": false,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8)",
@@ -361,6 +373,8 @@
    "richesse_depart": 120,
    "commerce": false,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + fer",
@@ -401,6 +415,8 @@
    "richesse_depart": 80,
    "commerce": true,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + cuir, montures",
@@ -442,6 +458,8 @@
    "richesse_depart": 40,
    "commerce": false,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8)",
@@ -480,6 +498,8 @@
    "richesse_depart": 200,
    "commerce": true,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": true,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + armes",
@@ -523,6 +543,8 @@
    "richesse_depart": 1500,
    "commerce": true,
    "plaque_tournante": true,
+   "auberge": true,
+   "temple": true,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + tout",
@@ -565,6 +587,8 @@
    "richesse_depart": 2000,
    "commerce": true,
    "plaque_tournante": true,
+   "auberge": true,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + luxe",
@@ -606,6 +630,8 @@
    "richesse_depart": 250,
    "commerce": true,
    "plaque_tournante": false,
+   "auberge": true,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + nourriture, pierre",
@@ -649,6 +675,8 @@
    "richesse_depart": 300,
    "commerce": true,
    "plaque_tournante": false,
+   "auberge": true,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + bois, cuir",
@@ -691,6 +719,8 @@
    "richesse_depart": 500,
    "commerce": true,
    "plaque_tournante": false,
+   "auberge": true,
+   "temple": true,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + armes",
@@ -733,6 +763,8 @@
    "richesse_depart": 200,
    "commerce": false,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8)",
@@ -774,6 +806,8 @@
    "richesse_depart": 250,
    "commerce": false,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8)",
@@ -814,6 +848,8 @@
    "richesse_depart": 400,
    "commerce": false,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + recel",
@@ -856,6 +892,8 @@
    "richesse_depart": 150,
    "commerce": true,
    "plaque_tournante": false,
+   "auberge": true,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + poisons, marche_noir",
@@ -899,6 +937,8 @@
    "richesse_depart": 200,
    "commerce": true,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8) + herbes, potions",
@@ -943,6 +983,8 @@
    "richesse_depart": 20,
    "commerce": false,
    "plaque_tournante": false,
+   "auberge": false,
+   "temple": true,
    "marchand": {
     "bourse": "richesse, remise a chaque aube de semaine",
     "stock": "equipement de base (5.8)",

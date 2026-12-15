@@ -30,6 +30,7 @@ static func tracer(carte: CarteMonde, reglages: Reglages) -> Array:
 	var longueur_min := int(reglages.valeur("carte.rivieres.longueur_min", 8))
 	var cout_min := int(reglages.valeur("carte.rivieres.cout_min", 2))
 	var rivieres: Array = []
+	var eau := biomes_aquatiques(carte)
 	for source: Vector2i in sources:
 		var trace: Array[Vector2i] = []
 		var case_axiale := source
@@ -43,7 +44,7 @@ static func tracer(carte: CarteMonde, reglages: Reglages) -> Array:
 				trace.append(case_axiale)
 				confluent = true
 				break
-			if est_aquatique(carte, case_axiale):
+			if eau.has(carte.biome(case_axiale)):
 				break
 		if trace.size() < longueur_min:
 			continue
@@ -59,11 +60,16 @@ static func tracer(carte: CarteMonde, reglages: Reglages) -> Array:
 
 
 static func est_aquatique(carte: CarteMonde, case_axiale: Vector2i) -> bool:
-	var id := carte.biome(case_axiale)
+	return biomes_aquatiques(carte).has(carte.biome(case_axiale))
+
+
+## Les biomes d'eau de la carte (clés d'un dictionnaire).
+static func biomes_aquatiques(carte: CarteMonde) -> Dictionary:
+	var liste: Dictionary = {}
 	for fiche in carte.biomes:
-		if fiche.identifiant == id:
-			return str(fiche.valeur("famille", "")) == AQUATIQUE
-	return false
+		if str(fiche.valeur("famille", "")) == AQUATIQUE:
+			liste[fiche.identifiant] = true
+	return liste
 
 
 ## Pour chaque case qui n'est pas un exutoire, la case voisine vers laquelle l'eau coule.
@@ -71,11 +77,12 @@ static func est_aquatique(carte: CarteMonde, case_axiale: Vector2i) -> bool:
 static func calculer_aval(carte: CarteMonde) -> Dictionary:
 	var aval: Dictionary = {}
 	var niveau: Dictionary = {}
-	var tas := _Tas.new()
+	var tas := TasMin.new()
 	var ordre := 0
+	var eau := biomes_aquatiques(carte)
 	for case_axiale in CarteMonde.cases_de_l_hexagone(carte.rayon):
 		var bord := CarteMonde.distance(case_axiale, Vector2i.ZERO) == carte.rayon
-		if bord or est_aquatique(carte, case_axiale):
+		if bord or eau.has(carte.biome(case_axiale)):
 			var h := float(carte.cases[case_axiale].get("altitude", 0.0))
 			niveau[case_axiale] = h
 			tas.pousser(h, ordre, case_axiale)
@@ -96,9 +103,10 @@ static func calculer_aval(carte: CarteMonde) -> Dictionary:
 
 static func _choisir_sources(carte: CarteMonde, nombre: int, altitude_min: float, ecart: int) -> Array[Vector2i]:
 	var candidates: Array = []
+	var eau := biomes_aquatiques(carte)
 	for case_axiale in CarteMonde.cases_de_l_hexagone(carte.rayon):
 		if float(carte.cases[case_axiale].get("altitude", 0.0)) >= altitude_min \
-				and not est_aquatique(carte, case_axiale):
+				and not eau.has(carte.biome(case_axiale)):
 			candidates.append(case_axiale)
 	Hasard.flux(carte.seed_partie, CarteMonde.DOMAINE, ["sources"]).melanger(candidates)
 	var sources: Array[Vector2i] = []
@@ -114,55 +122,3 @@ static func _choisir_sources(carte: CarteMonde, nombre: int, altitude_min: float
 				break
 	return sources
 
-
-## Un petit tas binaire (le plus bas d'abord, puis l'ordre d'entrée) : le tracé ne
-## dépend que de la seed.
-class _Tas:
-	var cles: Array[Vector2] = []
-	var valeurs: Array[Vector2i] = []
-
-	func vide() -> bool:
-		return cles.is_empty()
-
-	func _avant(a: int, b: int) -> bool:
-		return cles[a].x < cles[b].x or (cles[a].x == cles[b].x and cles[a].y < cles[b].y)
-
-	func _echanger(a: int, b: int) -> void:
-		var k := cles[a]
-		cles[a] = cles[b]
-		cles[b] = k
-		var v := valeurs[a]
-		valeurs[a] = valeurs[b]
-		valeurs[b] = v
-
-	func pousser(priorite: float, ordre: int, valeur: Vector2i) -> void:
-		cles.append(Vector2(priorite, ordre))
-		valeurs.append(valeur)
-		var i := cles.size() - 1
-		while i > 0:
-			var parent := (i - 1) / 2
-			if not _avant(i, parent):
-				break
-			_echanger(i, parent)
-			i = parent
-
-	func retirer() -> Vector2i:
-		var resultat := valeurs[0]
-		var dernier := cles.size() - 1
-		_echanger(0, dernier)
-		cles.resize(dernier)
-		valeurs.resize(dernier)
-		var i := 0
-		while true:
-			var g := 2 * i + 1
-			var d := g + 1
-			var plus_petit := i
-			if g < cles.size() and _avant(g, plus_petit):
-				plus_petit = g
-			if d < cles.size() and _avant(d, plus_petit):
-				plus_petit = d
-			if plus_petit == i:
-				break
-			_echanger(i, plus_petit)
-			i = plus_petit
-		return resultat

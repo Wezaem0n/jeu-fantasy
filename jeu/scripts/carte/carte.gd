@@ -31,6 +31,11 @@ var _carte_de_partie: bool = false
 ## Les rivières de la carte de partie, en points (centres des cases), pour le dessin.
 var _rivieres_en_pixels: Array[PackedVector2Array] = []
 const COULEUR_RIVIERE := Color(0.22, 0.5, 0.92)
+const COULEUR_ROUTE := Color(0.55, 0.4, 0.22)
+## Les routes et les lieux (villes, villages) de la carte de partie, pour le dessin.
+var _routes_en_pixels: Array[PackedVector2Array] = []
+## {centre: Vector2, genre: String, hostile: bool}.
+var _lieux_en_pixels: Array[Dictionary] = []
 
 
 func generer(nouvelle_graine: int) -> void:
@@ -121,6 +126,17 @@ func afficher_monde(monde: CarteMonde, catalogue: Catalogue) -> void:
 		for case_axiale: Vector2i in trace:
 			points.append(GrilleHex.case_vers_pixel(GrilleHex.axial_vers_case(case_axiale)))
 		_rivieres_en_pixels.append(points)
+	_routes_en_pixels.clear()
+	_lieux_en_pixels.clear()
+	if monde.etablissements:
+		for trace: Array in monde.etablissements.routes:
+			var points := PackedVector2Array()
+			for case_axiale: Vector2i in trace:
+				points.append(GrilleHex.case_vers_pixel(GrilleHex.axial_vers_case(case_axiale)))
+			_routes_en_pixels.append(points)
+		for lieu: Dictionary in monde.etablissements.lieux:
+			_lieux_en_pixels.append({"centre": GrilleHex.case_vers_pixel(GrilleHex.axial_vers_case(lieu["case"])),
+				"genre": lieu["genre"], "hostile": lieu["hostile"]})
 	queue_redraw()
 	carte_generee.emit()
 
@@ -258,6 +274,21 @@ func _draw() -> void:
 			_dessiner_symbole(type_case.symbole, centre, couleur)
 	for points in _rivieres_en_pixels:
 		draw_polyline(points, COULEUR_RIVIERE, maxf(2.0, GrilleHex.TAILLE * 0.25), true)
+	for points in _routes_en_pixels:
+		draw_polyline(points, COULEUR_ROUTE, maxf(1.5, GrilleHex.TAILLE * 0.12), true)
+	for lieu in _lieux_en_pixels:
+		var t := GrilleHex.TAILLE
+		var fond := Color(0.75, 0.2, 0.15) if lieu["hostile"] else Color(0.95, 0.92, 0.82)
+		var centre: Vector2 = lieu["centre"]
+		match str(lieu["genre"]):
+			"capitale", "ville":
+				var demi := t * (0.4 if lieu["genre"] == "capitale" else 0.3)
+				var carre := Rect2(centre - Vector2(demi, demi), Vector2(demi, demi) * 2.0)
+				draw_rect(carre, fond)
+				draw_rect(carre, Color.BLACK, false, 1.5)
+			_:
+				draw_circle(centre, t * 0.22, fond)
+				draw_arc(centre, t * 0.22, 0.0, TAU, 12, Color.BLACK, 1.5)
 	# Les contours en dernier, pour qu'ils passent par-dessus.
 	for case_carte: Vector2i in _cases:
 		var points := GrilleHex.coins(GrilleHex.case_vers_pixel(case_carte))

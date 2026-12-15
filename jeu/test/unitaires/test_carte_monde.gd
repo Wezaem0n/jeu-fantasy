@@ -136,3 +136,57 @@ func test_traverser_une_riviere_coute_au_moins_2() -> void:
 	var trace: Array = carte.rivieres[0]
 	for case_axiale: Vector2i in trace.slice(0, trace.size() - 1):
 		assert_gte(carte.cout(case_axiale), 2)
+
+
+func test_villes_de_faction_loin_du_joueur_et_les_unes_des_autres() -> void:
+	var e := carte.etablissements
+	var villes := e.lieux.filter(func(l: Dictionary) -> bool: return l["genre"] in ["capitale", "ville"])
+	assert_gt(villes.size(), 10)
+	for ville: Dictionary in villes:
+		var d := CarteMonde.distance(ville["case"], Vector2i.ZERO)
+		assert_gte(d, 30 if ville["hostile"] else 18, "%s loin de la ville du joueur" % ville["id"])
+		assert_false(Rivieres.est_aquatique(carte, ville["case"]), "pas dans l'eau")
+		for autre: Dictionary in villes:
+			if autre != ville:
+				assert_gte(CarteMonde.distance(ville["case"], autre["case"]), 12)
+	var royaume := e.villes_de("royaume_des_hommes")
+	assert_eq(royaume.size(), 4, "villes_depart du Royaume des Hommes")
+	for ville in royaume.slice(1):
+		var d := CarteMonde.distance(ville["case"], royaume[0]["case"])
+		assert_true(d >= 8 and d <= 20, "autres villes à 8 à 20 cases de la capitale")
+
+
+func test_plaque_tournante_et_douze_villages() -> void:
+	var e := carte.etablissements
+	var plaques := e.lieux.filter(func(l: Dictionary) -> bool: return l["genre"] == "plaque_tournante")
+	assert_eq(plaques.size(), 1)
+	var d := CarteMonde.distance(plaques[0]["case"], Vector2i.ZERO)
+	assert_true(d >= 8 and d <= 12, "à 8 à 12 cases de la ville du joueur")
+	var villages := e.lieux.filter(func(l: Dictionary) -> bool: return l["genre"] in ["village", "plaque_tournante"])
+	assert_eq(villages.size(), 12, "12 villages au départ, plaque tournante comprise")
+	for v: Dictionary in villages:
+		for lieu: Dictionary in e.lieux:
+			if lieu != v:
+				assert_gte(CarteMonde.distance(v["case"], lieu["case"]), 6)
+
+
+func test_les_routes_partent_de_la_plaque_tournante_et_coutent_1() -> void:
+	var e := carte.etablissements
+	assert_gt(e.routes.size(), 0)
+	var plaque: Vector2i = e.lieux.filter(func(l: Dictionary) -> bool: return l["genre"] == "plaque_tournante")[0]["case"]
+	var vers_le_joueur := false
+	for route: Array in e.routes:
+		assert_eq(route[0], plaque)
+		vers_le_joueur = vers_le_joueur or route.back() == Vector2i.ZERO
+		for i in range(1, route.size()):
+			assert_eq(CarteMonde.distance(route[i - 1], route[i]), 1)
+		for c: Vector2i in route:
+			assert_eq(carte.cout(c), 1, "une route (et un pont sur une rivière) coûte 1")
+	assert_true(vers_le_joueur, "la plaque tournante est reliée à la ville du joueur")
+
+
+func test_biomes_du_texte_des_fiches() -> void:
+	assert_eq(Etablissements.biomes_du_texte("plaines, collines, rivières"),
+		["plaines_et_prairies", "collines", "rivieres_et_lacs"] as Array[String])
+	assert_eq(Etablissements.biomes_du_texte("forêts, marais"),
+		["foret_temperee", "foret_ancienne_et_feerique", "marais"] as Array[String])

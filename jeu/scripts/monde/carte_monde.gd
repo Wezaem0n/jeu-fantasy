@@ -39,6 +39,8 @@ var cases: Dictionary = {}
 var zones: Array[Dictionary] = []
 ## Les rivières, chacune de la source à l'embouchure (Array[Vector2i]) ; voir Rivieres.
 var rivieres: Array = []
+## Les villes, villages et routes ; voir Etablissements.
+var etablissements: Etablissements
 
 
 ## Les cartes déjà calculées : une carte ne change jamais une fois générée, et la même
@@ -70,6 +72,7 @@ static func generer(seed_de_partie: int, catalogue: Catalogue, reglages: Reglage
 	carte.zones = DecoupageZones.decouper(carte,
 		int(reglages.valeur("carte.zone_min_cases", 15)), int(reglages.valeur("carte.zone_max_cases", 40)))
 	carte.rivieres = Rivieres.tracer(carte, reglages)
+	carte.etablissements = Etablissements.generer(carte, catalogue, reglages)
 	if _cartes_en_cache.size() >= TAILLE_DU_CACHE:
 		_cartes_en_cache.erase(_cartes_en_cache.keys()[0])
 	_cartes_en_cache[cle] = carte
@@ -94,6 +97,17 @@ static func voisines(case_axiale: Vector2i) -> Array[Vector2i]:
 	var liste: Array[Vector2i] = []
 	for direction in DIRECTIONS:
 		liste.append(case_axiale + direction)
+	return liste
+
+
+## Les cases de la carte à « portee » cases ou moins de la case (elle comprise).
+func cases_autour(centre: Vector2i, portee: int) -> Array[Vector2i]:
+	var liste: Array[Vector2i] = []
+	for dr in range(-portee, portee + 1):
+		for dq in range(maxi(-portee, -dr - portee), mini(portee, -dr + portee) + 1):
+			var c := centre + Vector2i(dq, dr)
+			if cases.has(c):
+				liste.append(c)
 	return liste
 
 
@@ -128,6 +142,11 @@ func empreinte() -> String:
 		var c: Dictionary = cases[case_axiale]
 		contexte.update(("%d,%d:%s:%s:%d:%d;" % [case_axiale.x, case_axiale.y, c["biome"], c["type"], c["zone"],
 			int(c.get("riviere", -1))]).to_utf8_buffer())
+		if c.has("route"):
+			contexte.update("R".to_utf8_buffer())
+	if etablissements:
+		for lieu in etablissements.lieux:
+			contexte.update(("%s@%d,%d;" % [lieu["id"], lieu["case"].x, lieu["case"].y]).to_utf8_buffer())
 	return contexte.finish().hex_encode()
 
 

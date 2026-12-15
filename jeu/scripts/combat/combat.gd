@@ -40,6 +40,9 @@ var index_tour: int = -1
 var issue: String = ""
 var journal: Array[String] = []
 var _moral_teste: Dictionary = {}
+## Les sorts que l'IA d'un héros ne lance qu'une fois par combat ([02], 15 déc. : Sommeil).
+const SORTS_UNE_FOIS: Array[StringName] = [&"sorts-sommeil"]
+var _deja_lances: Dictionary = {}
 ## Lumière du plan à découvert, sous un couvert léger et sous un couvert dense (cases de
 ## GrilleCarree.couvert) ; « moment » : jour, nuit ou donjon (affichage).
 var lumiere: int = VIVE
@@ -1358,6 +1361,8 @@ func chance_critique(a: Combattant) -> int:
 
 
 func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) -> Dictionary:
+	if attaque.has("sauvegarde"):
+		return _resoudre_par_sauvegarde(a, cible, attaque)
 	var avantage := _avantage(a, cible, attaque)
 	var chance := chance_de_toucher(a, cible, attaque)
 	var jet := flux.de(100)
@@ -1623,6 +1628,10 @@ func _appliquer_brique(brique: Dictionary, source: Combattant, cible: Combattant
 		and not cible.a_etat_neutralisant()
 	# Un dd à null veut dire « sans jet de sauvegarde » (recettes 2024 de [02]).
 	if sauvegarde.has("dd") and sauvegarde["dd"] == null:
+		sauvegarde = {}
+	# Déjà ratée par l'« attaque » à sauvegarde qui déclenche l'effet (Absorption de vie) :
+	# pas de second jet.
+	if contexte.get("sauvegarde_ratee", false):
 		sauvegarde = {}
 	if not sauvegarde.is_empty():
 		var dd := _dd(sauvegarde.get("dd", 10), source, contexte)
@@ -1998,14 +2007,15 @@ func _etats_fin_de_tour(c: Combattant) -> void:
 ## au premier mort, quand la moitié est hors de combat, quand le chef tombe.
 func _tester_moral(camp: StringName, raison: String) -> void:
 	var groupe := combattants.filter(func(c: Combattant) -> bool: return c.camp == camp)
-	var hors := groupe.filter(func(c: Combattant) -> bool: return not c.est_present()).size()
+	# Les endormis comptent hors de combat quand une mort déclenche le test ([02], 15 déc.).
+	var hors := groupe.filter(func(c: Combattant) -> bool: return not c.est_present() or _endormi(c)).size()
 	var cle := raison
 	if cle.is_empty():
 		cle = "premier" if hors == 1 else ("moitie" if hors * 2 >= groupe.size() else "")
 	if cle.is_empty() or _moral_teste.has(cle):
 		return
 	_moral_teste[cle] = true
-	var vivants := groupe.filter(func(c: Combattant) -> bool: return c.est_present() and not _sans_peur(c))
+	var vivants := groupe.filter(func(c: Combattant) -> bool: return c.est_present() and not _endormi(c) and not _sans_peur(c))
 	if vivants.is_empty():
 		return
 	var meilleur := -10
@@ -2022,6 +2032,10 @@ func _tester_moral(camp: StringName, raison: String) -> void:
 	for c: Combattant in vivants:
 		c.en_fuite = true
 	evenement.emit(&"moral_brise", {"camp": String(camp)})
+
+
+func _endormi(c: Combattant) -> bool:
+	return c.etats.values().any(func(info: Dictionary) -> bool: return info.get("endormi", false))
 
 
 ## Morts-vivants sans esprit et créatures artificielles ne connaissent pas la peur.
@@ -2212,6 +2226,25 @@ func _foncer_si_agressif(c: Combattant, cible: Combattant) -> void:
 	c.deplacement += c.vitesse()
 	_noter("%s fonce vers %s (Agressif)." % [c.nom, cible.nom])
 	_s_approcher(c, cible, 1)
+
+
+## Une « attaque » sans jet d'attaque (Absorption de vie 2024 : JS Con DD 13) : la cible
+## subit les dégâts si elle rate sa sauvegarde, rien sinon.
+func _resoudre_par_sauvegarde(a: Combattant, cible: Combattant, attaque: Dictionary) -> Dictionary:
+	var jet: Dictionary = attaque["sauvegarde"]
+	var stat := str(jet.get("stat", "constitution"))
+	var reussite := flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde(stat), int(jet.get("dd", 10))))
+	a.cache = 0
+	var resultat := {"touche": not reussite, "critique": false, "degats": 0, "chance": 0, "avantage": 0}
+	if reussite:
+		_noter("%s : %s de %s, sauvegarde de %s DD %d réussie." % [cible.nom, attaque["nom"], a.nom, stat, int(jet.get("dd", 10))])
+		return resultat
+	var degats := RegleReussite.degats(flux, attaque["des"], false, "")
+	_noter("%s : %s de %s, sauvegarde de %s DD %d ratée : %d dégâts." % [cible.nom, attaque["nom"], a.nom, stat, int(jet.get("dd", 10)), degats])
+	resultat["degats"] = infliger_degats(cible, degats, str(attaque["type"]), false, a)
+	if cible.est_present() and cible.pv > 0:
+		_declencher(a, "attaque_touchee", cible, attaque, resultat.merged({"sauvegarde_ratee": true}))
+	return resultat
 
 
 ## Mort rare, profil « achever » (liche, vampire…) : sans ennemi debout au contact, il frappe
@@ -2430,6 +2463,8 @@ func _ia_sort(c: Combattant, cibles: Array) -> bool:
 		var id := fiche.identifiant
 		if not Combat.marque_du_sort(fiche).is_empty():
 			continue # Marque du chasseur, Maléfice : posés par _ia_marquer
+		if SORTS_UNE_FOIS.has(id) and _deja_lances.has("%s|%s" % [c.id, id]):
+			continue
 		var zone := not str(fiche.valeur("forme_zone", "")).is_empty() and int(fiche.valeur("zone", 0)) > 0
 		var des: Dictionary = fiche.valeur("des", {})
 		var moyenne := int(des.get("nombre", 0)) * (int(des.get("faces", 1)) + 1) / 2 + int(des.get("bonus", 0))
@@ -2457,6 +2492,7 @@ func _ia_sort(c: Combattant, cibles: Array) -> bool:
 				meilleur = {"id": id, "case": e.case}
 	if meilleur.is_empty():
 		return false
+	_deja_lances["%s|%s" % [c.id, meilleur["id"]]] = true
 	return lancer_sort(c, meilleur["id"], meilleur["case"]).is_empty()
 
 

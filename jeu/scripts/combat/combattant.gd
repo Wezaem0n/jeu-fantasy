@@ -304,12 +304,12 @@ static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) 
 	for capacite_fiche in c.capacites:
 		_preparer_pouvoir(c, capacite_fiche, bonus_attaque)
 	# Absorption de vie 2024 (nécrophage, [02] 15 déc.) : une action qui remplace une attaque.
-	# Approximation (fil [06]) : une attaque au contact « Absorption de vie », 1d8 + 2
-	# nécrotiques, dont la recette réduit les PV max sur une sauvegarde de Con ratée.
+	# Une « attaque » au contact sans jet d'attaque : JS Con DD 13 ou 1d8 + 2 nécrotiques,
+	# et la recette réduit les PV max.
 	if c.capacites.any(func(f: FicheData) -> bool: return String(f.identifiant).begins_with("capacites-absorption-de-vie")) \
 			and not c.attaques.any(func(a: Dictionary) -> bool: return RecettesMonstres.nom_normalise(str(a["nom"])).contains("absorption")):
 		c.attaques.append({"nom": "Absorption de vie", "bonus": bonus_attaque, "des": Vector3i(1, 8, 2), "portee": 1,
-			"type": "necrotique", "qualite": ""})
+			"type": "necrotique", "qualite": "", "sauvegarde": {"stat": "constitution", "dd": 13}})
 	# Les dégâts « plus » d'une fiche 2024 sont déjà joués par la recette « poison à la
 	# touche » de [02] (dd null = sans jet) : on ne les compte pas deux fois.
 	if c.capacites.any(func(f: FicheData) -> bool: return String(f.identifiant).begins_with("capacites-poison-a-la-touche")):

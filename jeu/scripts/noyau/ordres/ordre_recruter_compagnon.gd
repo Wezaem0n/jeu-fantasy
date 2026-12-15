@@ -2,7 +2,7 @@ class_name OrdreRecruterCompagnon
 extends Ordre
 ## Recruter un candidat de l'auberge de la capitale : 1 action (gouverner = 1 ordre,
 ## Validé), la prime payée sur le trésor, au plus 3 compagnons (Validé).
-## Provisoire : le héros principal est censé être en ville (la position sur la carte
+## Proposé (provisoire) : le héros principal est censé être en ville (la position sur la carte
 ## sera vérifiée quand la carte sera branchée, 6.8).
 
 ## Rang du candidat dans la liste de l'auberge (0 = le premier).

@@ -1,6 +1,6 @@
 class_name OrdreChangerStatut
 extends Ordre
-## Passer un compagnon à la solde ou à la part ([03], 10 décembre, Provisoire) : 1 action,
+## Passer un compagnon à la solde ou à la part ([03], 10 décembre, Proposé (provisoire)) : 1 action,
 ## en ville, au plus une fois par mois et par compagnon.
 ## - Part → solde : toujours accepté, en payant la différence de prime au niveau actuel.
 ## - Solde → part : sans frais si sa préférence est la part ; sinon seulement à une affinité

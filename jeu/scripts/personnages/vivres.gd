@@ -5,7 +5,7 @@ extends RefCounted
 ## Au crépuscule, hors de la ville, chaque héros vivant mange 1 ration (la sienne d'abord,
 ## puis celles des autres). Sans ration : Constitution DD 10 ou 1 niveau d'épuisement ;
 ## après plus de 3 + mod. Con jours de suite sans manger, +1 automatique chaque jour (D&D
-## 2024). En ville, l'auberge nourrit le groupe (Provisoire, en attendant le stock de la
+## 2024). En ville, l'auberge nourrit le groupe (Proposé (provisoire), en attendant le stock de la
 ## ville de [05]).
 ##
 ## Épuisement (D&D 2024) : 0 à 6 ; −2 par niveau aux jets d20, −1 case de vitesse par

@@ -45,7 +45,7 @@ var sorts_prepares: Array[String] = []
 ## Armure de mage active jusqu'au crépuscule (fiche : durée « crépuscule », fil [01]).
 var armure_de_mage: bool = false
 ## Compagnon à la solde (salaire chaque jour) ou à la part (10 % de l'or des butins où il
-## était, fil [03], Provisoire) ; vide pour le héros principal. La préférence est tirée à
+## était, fil [03], Proposé (provisoire)) ; vide pour le héros principal. La préférence est tirée à
 ## l'auberge (Validé) et décide du passage à la part sans conditions.
 var statut: StringName = &""
 var preference: StringName = &""

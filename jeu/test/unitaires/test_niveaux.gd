@@ -1,6 +1,6 @@
 extends GutTest
 ## Le combat aux niveaux D&D 5 et 10 : Attaque supplémentaire, grimoire qui grandit,
-## sorts à jet d'attaque, correctifs de [02] (Provisoire).
+## sorts à jet d'attaque, correctifs de [02] (Proposé, provisoire).
 
 var catalogue: Catalogue
 var reglages: Reglages

@@ -1,6 +1,6 @@
 class_name EcranInventaire
 extends Control
-## L'inventaire du groupe (R11 de [03], Provisoire) : pour chaque personnage, ce qu'il porte,
+## L'inventaire du groupe (R11 de [03], Proposé (provisoire)) : pour chaque personnage, ce qu'il porte,
 ## son sac et sa charge ; puis le coffre de la ville (en ville) et le butin au sol de la
 ## case. Chaque bouton donne un ordre à la partie (OrdreEquiper, OrdreDeplacerObjet,
 ## OrdreRamasser) : l'écran ne change jamais la partie lui-même. Construit en code.

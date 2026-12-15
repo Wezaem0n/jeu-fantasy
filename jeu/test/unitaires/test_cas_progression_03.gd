@@ -1,5 +1,5 @@
 extends GutTest
-## Les cas de test de progression de [03] (cas_de_test_progression.json, Provisoire).
+## Les cas de test de progression de [03] (cas_de_test_progression.json, Proposé (provisoire)).
 ## T06 et T07 gardent le niveau du joueur normal de [03] (√(jour / 0,18 + 1)) : depuis le
 ## 14 décembre, le jeu prend niveau_normal(jour), qui baisse après le jour 15 ; ces cas
 ## vérifient donc les formules avec la valeur donnée.

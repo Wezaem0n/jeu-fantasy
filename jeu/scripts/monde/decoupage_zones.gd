@@ -9,7 +9,7 @@ extends RefCounted
 ##    s'il ne dépasse pas alors 40 cases.
 ## Une région entière de moins de 15 cases reste une petite zone : elle ne peut pas
 ## grandir sans changer de biome ou d'anneau. Un reste qui ferait dépasser 40 cases
-## à son voisin reste aussi une petite zone (Provisoire, à voir avec [05]).
+## à son voisin reste aussi une petite zone (Proposé (provisoire), à voir avec [05]).
 ## Tout est fait dans un ordre fixe, sans tirage : la carte suffit à redonner les zones.
 
 

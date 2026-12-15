@@ -1,7 +1,7 @@
 class_name OrdreChangerImpots
 extends Ordre
 ## Changer le taux d'impôts (Gouverner, 1 action) : bas 5 pc, moyen 1 pa (Validé), haut 2 pa
-## par habitant sans travail et par jour ; la prospérité suit (×1,25, ×1, ×0,5, Provisoire).
+## par habitant sans travail et par jour ; la prospérité suit (×1,25, ×1, ×0,5, Proposé (provisoire)).
 
 const TAUX: Array[StringName] = [&"bas", &"moyen", &"haut"]
 

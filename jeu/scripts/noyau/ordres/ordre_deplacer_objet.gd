@@ -1,6 +1,6 @@
 class_name OrdreDeplacerObjet
 extends Ordre
-## Passer des objets d'un lieu à un autre (R11 de [03], Provisoire). Un lieu est le sac
+## Passer des objets d'un lieu à un autre (R11 de [03], Proposé (provisoire)). Un lieu est le sac
 ## d'un personnage (son identifiant), « coffre » (le coffre de la ville, en ville
 ## seulement) ou « sol » (le butin de la case du groupe). Gratuit.
 ##

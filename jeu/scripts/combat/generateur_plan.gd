@@ -1,7 +1,7 @@
 class_name GenerateurPlan
 extends RefCounted
 ## Le plan de combat d'une case de la carte ([02], table de décor de J1 ; Proposé,
-## densités Provisoires). Chaque élément couvre la part donnée des cases du plan, posé en
+## densités Proposé (provisoire)s). Chaque élément couvre la part donnée des cases du plan, posé en
 ## amas (bouquets d'arbres, plaques de broussailles). Le plan vient de la seed et de la
 ## case (flux « plan ») : même case, même plan, sans rien sauvegarder.
 ## Les zones de déploiement (lignes des deux camps) restent libres d'obstacles qui
@@ -95,7 +95,7 @@ static func pour_case(seed_partie: int, case_carte: Vector2i, type_case: String,
 	return grille
 
 
-## Une salle de donjon ([02], decor_j1.json, « Salle de donjon » ; Provisoire, fil [06]) :
+## Une salle de donjon ([02], decor_j1.json, « Salle de donjon » ; Proposé (provisoire), fil [06]) :
 ## une pièce de 8 × 8 à 14 × 14 cases murée au milieu du plan, les héros entrent par une
 ## porte en haut ; 0 à 2 autres portes ; chaque porte ouvre sur un couloir de 2 cases de
 ## large qui mène au bord du plan (on peut fuir par là) ; colonnes, caisses, gravats et

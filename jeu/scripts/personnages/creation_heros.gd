@@ -24,7 +24,7 @@ const LONGUEUR_MAX_NOM: int = 24
 ## autre dé de la partie, et ils ne dépendent que de la seed.
 const DOMAINE: String = "creation"
 
-## Espèces et classes proposées par l'écran en J1 (proposition de [03], Provisoire).
+## Espèces et classes proposées par l'écran en J1 (proposition de [03], Proposé (provisoire)).
 ## La vérification accepte toute espèce jouable et toute classe du catalogue.
 const ESPECES_J1: Array[StringName] = [&"especes-humain", &"especes-nain"]
 const CLASSES_J1: Array[StringName] = [&"classes-guerrier", &"classes-magicien", &"classes-roublard",

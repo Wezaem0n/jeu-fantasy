@@ -70,7 +70,7 @@ static func pv_max_au_niveau(p: Personnage, pv_niveau_1: int, niveau: int, seed_
 	for r in range(2, rang(niveau) + 1):
 		gains[r] = pv_du_rang(p, r, seed_partie, catalogue)
 	var total := pv_max_avec_gains(pv_niveau_1, gains, niveau)
-	# Don de palier Endurci : +1 PV max par rang atteint (fil [03], Provisoire).
+	# Don de palier Endurci : +1 PV max par rang atteint (fil [03], Proposé (provisoire)).
 	if p.a_le_don("endurci"):
 		total += rang(niveau)
 	return total

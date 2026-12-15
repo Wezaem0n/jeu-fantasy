@@ -200,7 +200,7 @@ func _jusqu_a_l_heritier_deja_mort(partie: Partie) -> void:
 	assert_eq(partie.executer(OrdreRenoncerResurrection.new()), "")
 
 
-func test_resurrection_payee_au_temple() -> void:
+func test_resurrection_payee_au_grand_temple() -> void:
 	var partie := _partie()
 	var heros := partie.heros_principal()
 	partie.donner_xp(heros, Progression.xp_pour_niveau(40))
@@ -208,6 +208,8 @@ func test_resurrection_payee_au_temple() -> void:
 	partie.faire_mourir(heros, "Flèche")
 	var prix := OrdreRessusciter.prix_po(niveau, partie.reglages)
 	assert_eq(prix, 500 + 5 * 40 * 40)
+	assert_string_contains(partie.executer(OrdreRessusciter.new()), "grand temple", "pas au petit temple")
+	partie.grands_temples.append("grand-temple-essai")
 	assert_string_contains(partie.executer(OrdreRessusciter.new()), "po au temple")
 	partie.tresor_pc = prix * 100
 	assert_eq(partie.executer(OrdreRessusciter.new()), "")

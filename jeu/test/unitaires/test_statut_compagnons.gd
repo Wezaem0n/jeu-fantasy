@@ -1,5 +1,5 @@
 extends GutTest
-## Compagnons à la solde ou à la part ([03], 10 décembre, Provisoire).
+## Compagnons à la solde ou à la part ([03], 10 décembre, Proposé (provisoire)).
 
 var catalogue: Catalogue
 

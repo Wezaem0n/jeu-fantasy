@@ -1,5 +1,5 @@
 extends GutTest
-## Clerc, Rôdeur et Occultiste de la V1 (Provisoire) : départ, soins, renforts, attaques.
+## Clerc, Rôdeur et Occultiste de la V1 (Proposé, provisoire) : départ, soins, renforts, attaques.
 
 var catalogue: Catalogue
 

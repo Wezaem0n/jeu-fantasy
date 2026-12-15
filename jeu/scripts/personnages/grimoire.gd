@@ -1,6 +1,6 @@
 class_name Grimoire
 extends RefCounted
-## Grimoire et sorts préparés ([03], D&D 2024 ; Provisoire) : le Magicien a un grimoire
+## Grimoire et sorts préparés ([03], D&D 2024 ; Proposé (provisoire)) : le Magicien a un grimoire
 ## (paquetage « sorts ») et en prépare une partie à chaque repos long ; seuls les sorts
 ## préparés se lancent. Nombre de sorts préparés selon le rang (niveau D&D) : section
 ## « preparation » du paquetage. Une classe sans préparation lance tout son paquetage.
@@ -12,7 +12,7 @@ static func _paquetage(p: Personnage, reglages: Reglages) -> Dictionary:
 
 
 ## Les sorts du grimoire (ids) : ceux de départ, plus ceux des niveaux de sort atteints
-## (« grimoire_par_niveau_de_sort » du paquetage, Provisoire).
+## (« grimoire_par_niveau_de_sort » du paquetage, Proposé (provisoire)).
 static func grimoire(p: Personnage, reglages: Reglages) -> Array[String]:
 	var liste: Array[String] = []
 	for id: Variant in _paquetage(p, reglages).get("sorts", []):

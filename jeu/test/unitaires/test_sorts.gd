@@ -1,5 +1,5 @@
 extends GutTest
-## Le mana et les sorts à mana (coûts et repos Validés ; réserve de [03], Provisoire).
+## Le mana et les sorts à mana (coûts et repos Validés ; réserve de [03], Proposé (provisoire)).
 
 var catalogue: Catalogue
 var reglages: Reglages

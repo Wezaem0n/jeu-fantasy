@@ -57,7 +57,7 @@ var _numero_suivant: int = 1
 ## Nombre de rencontres jouées : le numéro de la suivante choisit son flux de combat.
 var rencontres_jouees: int = 0
 ## Trésor de la capitale, en pièces de cuivre (1 po = 100 pc) pour compter juste.
-## (Provisoire : en attendant l'économie de la ville, fil [05].)
+## (Proposé (provisoire) : en attendant l'économie de la ville, fil [05].)
 var tresor_pc: int = 0
 ## Les candidats de l'auberge de la capitale : [{personnage (dict), prime_po}].
 var candidats_auberge: Array[Dictionary] = []
@@ -79,6 +79,8 @@ var quetes: Array[Dictionary] = []
 var renommee: Dictionary = {}
 ## Les affinités entre membres du groupe ([03], Proposé).
 var affinites := Affinites.new()
+## Les grands temples connus (trouvés en explorant ou bâtis), seuls lieux de résurrection.
+var grands_temples: Array[String] = []
 ## Crée le plan d'une rencontre : (partie, numéro) -> GrillePlan. Pas sauvegardé :
 ## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
 ## du biome et les salles de donjon ([02] 2.9) prendront la place.
@@ -166,8 +168,8 @@ func peut_gouverner() -> String:
 ## Le mode de sauvegarde (D1) : « heroique » par défaut, « recit » en option.
 ## D2 (Validé) : dès qu'un héros est présent, le combat se joue sur le plan (écran de
 ## combat, CombatJoue) ; sinon il est calculé. L'écran rend un OrdreCombattre « joué ».
-## Provisoire : le combat de nuit reste calculé tant que la carte ne s'arrête pas la nuit.
-## Lumière d'un combat ([02] 2.3 et decor_j1.json ; Provisoire, fil [06]), section
+## Proposé (provisoire) : le combat de nuit reste calculé tant que la carte ne s'arrête pas la nuit.
+## Lumière d'un combat ([02] 2.3 et decor_j1.json ; Proposé (provisoire), fil [06]), section
 ## « lumiere » des réglages : obscurité dans un site (donjon) ; la nuit, lumière faible à
 ## découvert (ténèbres si nuit sans lune) et ténèbres sous le couvert, avec le feu du camp ;
 ## le jour, vive, sauf sous le couvert dense (faible).
@@ -297,7 +299,7 @@ func en_ville() -> bool:
 	return ville != null and villes.has(VILLE_DE_DEPART) and position == ville.case_ville
 
 
-## L'équipement de départ du paquetage de classe (« equipement_de_depart », Provisoire),
+## L'équipement de départ du paquetage de classe (« equipement_de_depart », Proposé (provisoire)),
 ## porté par un nouveau venu qui n'a encore rien.
 func equiper_au_depart(p: Personnage) -> void:
 	if not p.equipe.is_empty() or not p.sac.is_empty():
@@ -309,7 +311,7 @@ func equiper_au_depart(p: Personnage) -> void:
 			p.equipe[emplacement] = Inventaire.nouvel_unique(nouvel_uid(), id)
 	for pile: Dictionary in depart.get("sac", []):
 		Inventaire.changer(p.sac, str(pile["objet"]), "neuf", int(pile.get("nombre", 1)))
-	# Rations de départ (Provisoire, fil [06] : le sac d'explorateur de D&D en a 10).
+	# Rations de départ (Proposé (provisoire), fil [06] : le sac d'explorateur de D&D en a 10).
 	var rations := int(reglages.valeur("epuisement.rations_de_depart", 0))
 	if rations > 0 and catalogue.a(StringName(Vivres.RATION)):
 		Inventaire.changer(p.sac, Vivres.RATION, "neuf", rations)
@@ -643,6 +645,7 @@ func vers_dict() -> Dictionary:
 		"quetes": quetes.duplicate(true),
 		"renommee": renommee.duplicate(),
 		"affinites": affinites.vers_dict(),
+		"grands_temples": grands_temples.duplicate(),
 		"cases_connues": cases_connues.keys().map(func(c: Vector2i) -> Array: return [c.x, c.y]),
 		"groupes_vus": groupes_vus.duplicate(true),
 		"lieux_trouves": lieux_trouves.duplicate(),
@@ -719,6 +722,8 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	for q: Dictionary in donnees.get("quetes", []):
 		partie.quetes.append(QueteJ1.depuis_dict(q))
 	partie.affinites = Affinites.depuis_dict(donnees.get("affinites", {}))
+	for temple: Variant in donnees.get("grands_temples", []):
+		partie.grands_temples.append(str(temple))
 	var renommee_lue: Dictionary = donnees.get("renommee", {})
 	for faction: String in renommee_lue:
 		partie.renommee[faction] = int(renommee_lue[faction])
@@ -940,7 +945,7 @@ func _sur_crepuscule(jour: int, non_jouees: int) -> void:
 
 
 ## Chaque héros vivant mange 1 ration au crépuscule ; en ville, l'auberge le nourrit
-## (Provisoire). Sans ration : Constitution DD 10 ou épuisement, et le jeûne long épuise
+## (Proposé, provisoire). Sans ration : Constitution DD 10 ou épuisement, et le jeûne long épuise
 ## sans jet (Vivres).
 func _manger_au_crepuscule(jour: int) -> void:
 	if not bool(reglages.valeur("epuisement.rations_au_crepuscule", true)):

@@ -1,11 +1,14 @@
 class_name OrdreRessusciter
 extends Ordre
-## Faire ressusciter le héros principal mort au temple de la capitale ([03], Proposé),
-## tant que le nouveau héros n'est pas arrivé (10 jours au plus, Rappel à la vie) :
+## Faire ressusciter le héros principal mort dans un grand temple (décision d'Alexandre du
+## 14 décembre, Validé : les grands temples des religions existantes se trouvent en
+## explorant, un culte fondé par le joueur ressuscite dans le grand temple qu'il bâtit ;
+## pas de résurrection au petit temple), tant que le nouveau héros n'est pas arrivé (10 jours au plus, Rappel à la vie) :
 ## prix 500 + 5 × N² po sur le trésor, perte de 5 % du temps investi (niveau × 0,975
 ## en gardant la fraction). Il revient à 1 PV (D&D). 1 action d'un compagnon présent,
-## aucune s'il ne reste personne. Provisoire : le temple de la ville de départ est
-## supposé ouvert (la ville minimale de J1 en a un).
+## aucune s'il ne reste personne. Il faut au moins un grand temple connu
+## (Partie.grands_temples) ; la religion du héros et le trajet jusqu'au temple ne sont pas
+## encore comptés (à venir avec les religions et la carte des lieux).
 
 
 func type() -> StringName:
@@ -34,6 +37,8 @@ func verifier(partie: Partie) -> String:
 	var mort := _mort(partie)
 	if mort == null:
 		return "Aucun héros mort à ressusciter."
+	if partie.grands_temples.is_empty():
+		return "Aucun grand temple connu : il faut en trouver un en explorant (le petit temple ne ressuscite pas)."
 	if OptionsV1.quete_de_resurrection(partie.reglages, mort.niveau):
 		# Option C : la quête du temple n'existe pas encore (à venir avec les quêtes de [04]).
 		return "Le temple demande d'abord une quête pour un héros de ce niveau."

@@ -1,6 +1,6 @@
 class_name DonsPalier
 extends RefCounted
-## Les dons de palier (fil [03], 9 décembre, Provisoire) : aux niveaux 10, 20… 100, le
+## Les dons de palier (fil [03], 9 décembre, Proposé (provisoire)) : aux niveaux 10, 20… 100, le
 ## personnage choisit 1 don dans la liste de son palier. Chaque don donne +1 à une
 ## caractéristique (plafond 20 ; 22 pour celle de « Nom immortel ») et un petit effet.
 ## Un don pris ne se reprend pas. Les données : donnees/reglages/dons_palier.json.

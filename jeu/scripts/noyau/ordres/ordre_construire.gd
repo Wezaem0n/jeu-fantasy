@@ -6,7 +6,7 @@ extends Ordre
 ## - Palissade : 100 po par case enclose ; sans case donnée, la case de la ville.
 ## - Logements (maison) : hors des places de chantier ; les autres en prennent une
 ##   (campement : 1 place).
-## Le prix est pris sur le trésor au lancement (Provisoire : tout en or en J1).
+## Le prix est pris sur le trésor au lancement (Proposé (provisoire) : tout en or en J1).
 
 var batiment: StringName = &""
 ## La case visée (bâtiment de production ou palissade) ; SANS_CASE sinon.

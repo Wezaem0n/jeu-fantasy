@@ -1,5 +1,5 @@
 extends GutTest
-## L'auberge du jour 1, le recrutement et les salaires (Provisoire, [03]).
+## L'auberge du jour 1, le recrutement et les salaires (Proposé (provisoire), [03]).
 
 var catalogue: Catalogue
 

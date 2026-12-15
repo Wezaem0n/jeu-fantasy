@@ -68,7 +68,7 @@ static func difficulte(xp_ajustes: float, seuils: Array[float]) -> int:
 	return MORTELLE
 
 
-## La jauge à bandes fixes (R15 de [03], Provisoire) : pour les menaces, les expéditions et
+## La jauge à bandes fixes (R15 de [03], Proposé (provisoire)) : pour les menaces, les expéditions et
 ## l'aperçu sur la carte ; avant un combat joué, c'est l'estimation en 20 essais.
 ## Favorable = triviale ou facile ; incertaine = moyenne ou difficile, plus « mortelle »
 ## jusqu'à 1,5 fois le seuil difficile pour un groupe de 3 ou plus aux rangs 1 à 4, et

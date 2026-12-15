@@ -1,7 +1,7 @@
 class_name OptionsV1
 extends RefCounted
 ## Les 11 points ouverts de la Progression en drapeaux ([03], reglages_defaut.json du
-## 10 décembre, Provisoire). La lettre choisie est dans regles.json (« options »), les
+## 10 décembre, Proposé (provisoire)). La lettre choisie est dans regles.json (« options »), les
 ## paramètres de chaque lettre dans donnees/reglages/options_v1.json. « A » est l'option
 ## recommandée par [03] : quand Alexandre tranche, on change seulement la lettre.
 ##

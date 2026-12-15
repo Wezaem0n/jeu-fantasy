@@ -90,7 +90,7 @@ static func groupe_cache(partie: Partie, g: Dictionary) -> bool:
 	return g.has("site") and site_cache(partie, str(g["site"]))
 
 
-## L'XP d'un lieu trouvé (Règles du jeu, « un lieu = 5 % » ; lecture Provisoire : 5 % de
+## L'XP d'un lieu trouvé (Règles du jeu, « un lieu = 5 % » ; lecture Proposé (provisoire) : 5 % de
 ## l'XP qu'il faut pour passer le niveau du héros principal, à chaque héros).
 static func xp_d_un_lieu(partie: Partie) -> int:
 	var h := partie.heros_principal()

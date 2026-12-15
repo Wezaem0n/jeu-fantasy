@@ -17,7 +17,7 @@ func _gobelins(n: int, tombes: int, type: String = "humanoide", rang: String = "
 
 func test_les_chiffres() -> void:
 	assert_true(Tresor.actif())
-	assert_false(bool(Tresor.donnees()["option_puits_or_active"]), "en attente d'Alexandre")
+	assert_true(bool(Tresor.donnees()["option_puits_or_active"]), "Validé par Alexandre le 14 décembre")
 	assert_almost_eq(Tresor.po_par_xp(1), 0.1063, 0.0001)
 	assert_eq(Tresor.palier_de(5), 2)
 	assert_eq(Tresor.palier_de(9), 4)
@@ -126,7 +126,7 @@ func test_objets_magiques_de_05() -> void:
 		if Tresor.rarete_tiree(Hasard.flux(4, "rarete", [n]), {"commun": 0.6, "peu commun": 0.4}) == "peu commun":
 			rares += 1
 	assert_almost_eq(rares / 1000.0, 0.4, 0.05, "répartition du palier 2")
-	assert_false(bool(Tresor.donnees()["option_academie_tres_rares_active"]), "en attente d'Alexandre")
+	assert_true(bool(Tresor.donnees()["option_academie_tres_rares_active"]), "Validé par Alexandre le 14 décembre")
 
 
 func test_nomme_en_repaire_peut_laisser_deux_objets() -> void:

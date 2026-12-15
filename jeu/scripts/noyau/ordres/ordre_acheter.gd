@@ -1,7 +1,7 @@
 class_name OrdreAcheter
 extends Ordre
 ## Acheter au marchand de la ville (fil [05], 5.8). Commercer ne coûte aucune action
-## (Proposé) ; le héros principal doit être en ville. Payé sur le trésor (Provisoire :
+## (Proposé) ; le héros principal doit être en ville. Payé sur le trésor (Proposé (provisoire) :
 ## en J1 la bourse du groupe et le trésor de la ville ne font qu'un). Un matériau (bois,
 ## pierre, fer) entre dans les réserves de la ville, dans la limite de leur place ;
 ## le reste va dans le coffre de la ville (R11).

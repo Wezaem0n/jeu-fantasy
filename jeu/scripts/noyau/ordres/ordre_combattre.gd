@@ -86,7 +86,7 @@ func composition(partie: Partie) -> Array:
 	ids.sort()
 	for id: StringName in ids:
 		# Une variante (âge de dragon, profil de PNJ) se bat avec les chiffres de sa fiche
-		# en attendant les siennes (Provisoire).
+		# en attendant les siennes (Proposé, provisoire).
 		liste.append({"fiche": String(Population.fiche_de(id)), "variante": Population.variante_de(id), "nombre": int(membres[id])})
 	return liste
 
@@ -249,8 +249,8 @@ func _ramasser_le_butin(partie: Partie, combat: Combat, numero: int, amas: bool)
 
 
 ## Ce qui reste pour la bourse après la part (10 % chacun, arrondi en dessous au pc) des
-## compagnons à la part présents ([03], Provisoire).
-## L'XP du combat selon les drapeaux de [03] (Provisoire) : XP des fiches tombées (moitié
+## compagnons à la part présents ([03], Proposé (provisoire)).
+## L'XP du combat selon les drapeaux de [03] (Proposé, provisoire) : XP des fiches tombées (moitié
 ## pour les fuyards), × l'écart de niveau (point 4, options B et C), × la difficulté de la
 ## rencontre face au groupe au début du combat (point 4, option A = R5 : triviale ×0,1,
 ## facile ×0,5, moyenne et difficile ×1, mortelle ×1,25), × la part des monstres et la
@@ -291,7 +291,7 @@ static func partager_l_or(or_pc: int, presents: Array[Personnage], reglages: Reg
 	return reste
 
 
-## Le butin des monstres tués ou rendus (R11 de [03], Provisoire) : chaque attaque qui
+## Le butin des monstres tués ou rendus (R11 de [03], Proposé (provisoire)) : chaque attaque qui
 ## porte le nom d'une arme de l'app laisse cette arme, usée. Pas d'or en J1 : les
 ## monstres n'ont pas de trésor dans leurs fiches (point ouvert à [03]).
 static func butin(combat: Combat, catalogue: Catalogue) -> Array:
@@ -344,8 +344,8 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 			partie.ajouter_epuisement(p, 1, "défaite")
 	survivants = survivants.filter(func(p: Personnage) -> bool: return not p.mort)
 	if not survivants.is_empty():
-		# Multiplicateur d'XP de combat (Provisoire, [01] : l'XP du code est environ deux
-		# fois trop faible face à la table Validée ; question posée à Alexandre).
+		# Multiplicateur d'XP de combat ×2, partagé (Validé par Alexandre le 14 décembre ;
+		# proposé par [01] : l'XP brute est environ deux fois trop faible face à la table).
 		var xp_total := roundi(xp_du_combat * float(partie.reglages.valeur("progression.xp_combat_mult", 1.0)))
 		var part := xp_total / survivants.size()
 		# Rattrapage ×3 sous le niveau moyen du groupe ([03] R2 ; drapeau).

@@ -5,7 +5,7 @@ extends RefCounted
 ## Un donjon de 3 à 6 salles posé à 4 à 6 cases de la ville, offert au jour 1 par un PNJ
 ## de la ville (marchand de passage ou gardien du sanctuaire). Chaque salle habitée est un
 ## groupe de la Population, sur la case du site, à combattre dans l'ordre (1 action par
-## salle, Provisoire). Le reste (dialogue, échéance, récompense, échec) passe par les ordres
+## salle, Proposé (provisoire)). Le reste (dialogue, échéance, récompense, échec) passe par les ordres
 ## de quête et par l'aube. Les chiffres sont dans regles.json, section « quetes ».
 ##
 ## La quête est un dictionnaire sauvegardé tel quel dans la partie :
@@ -151,7 +151,7 @@ static func raison_combat(quete: Dictionary, groupe: Dictionary) -> String:
 	return ""
 
 
-## Le bonus d'un test du héros (Provisoire : le modificateur, sans maîtrise de compétence).
+## Le bonus d'un test du héros (Proposé (provisoire) : le modificateur, sans maîtrise de compétence).
 static func chance_du_test(quete: Dictionary, sujet: String, heros: Personnage, reglages: Reglages) -> int:
 	var test: Dictionary = reglages.valeur("quetes.test_" + sujet, {})
 	var bonus := heros.modificateur(str(test.get("caracteristique", "sagesse")))

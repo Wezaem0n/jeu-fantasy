@@ -44,7 +44,7 @@ func _pas_vers(partie: Partie, cible: Vector2i) -> Array[Vector2i]:
 func _aller(partie: Partie, cible: Vector2i) -> int:
 	var combats := 0
 	for essai in 40:
-		if partie.est_terminee() or partie.position == cible or partie.heritier_a_creer():
+		if partie.est_terminee() or partie.position == cible or partie.chef_a_remplacer():
 			break
 		if partie.rencontre_en_attente >= 0:
 			assert_eq(partie.executer(OrdreCombattre.contre_groupe(partie.rencontre_en_attente)), "")
@@ -76,8 +76,8 @@ func test_une_partie_de_j1_survit_a_la_sauvegarde() -> void:
 		assert_eq(partie.executer(OrdreCombattre.contre_groupe(partie.rencontre_en_attente)), "")
 		combats += 1
 	assert_gt(combats, 0, "au moins un combat")
-	assert_false(partie.heritier_a_creer() or partie.est_terminee(), "seed choisie pour un héros qui revient")
-	if partie.heros_principal() == null:
+	assert_false(partie.chef_a_remplacer())
+	if partie.est_terminee() or partie.heros_principal() == null:
 		return
 	_aller(partie, partie.ville.case_ville)
 	assert_eq(partie.position, partie.ville.case_ville)

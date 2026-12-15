@@ -27,11 +27,12 @@ var morts: Array[Personnage] = []
 ## Les villes du joueur (ids), la capitale en premier. En J1 : la ville de départ.
 ## (Un simple id en attendant l'état complet de la ville, fil [05].)
 var villes: Array[StringName] = []
-## Le nouveau héros attendu après la mort du héros principal ([03] R12 et R13), ou {} :
-## numéro, mort (identifiant), jour d'arrivée (au plus tard 10 jours après la mort,
-## tant que Rappel à la vie reste possible), XP du mort, et « arrive » = vrai quand
-## il est là et que le joueur doit le créer.
-var heritier_attendu: Dictionary = {}
+## Vrai quand le héros principal vient de mourir et que le joueur doit choisir le compagnon
+## vivant qui le remplace (Alexandre, 15 déc., Validé ; OrdreChoisirChef).
+var chef_a_choisir: bool = false
+## Vrai une fois que le rapport de l'aube a prévenu qu'il ne reste qu'un héros ([04], une
+## fois par partie).
+var dernier_heros_averti: bool = false
 ## {} tant que la partie continue ; sinon {type, jour, cause} (6.4).
 var fin: Dictionary = {}
 ## Tous les ordres joués, dans l'ordre : de quoi rejouer la partie à l'identique.
@@ -404,9 +405,9 @@ func membre(identifiant: String) -> Personnage:
 	return null
 
 
-## Vrai quand l'héritier est arrivé et attend que le joueur le crée (écran de création).
-func heritier_a_creer() -> bool:
-	return bool(heritier_attendu.get("arrive", false))
+## Vrai tant que le joueur n'a pas choisi le compagnon qui remplace le héros principal mort.
+func chef_a_remplacer() -> bool:
+	return chef_a_choisir
 
 
 func est_terminee() -> bool:
@@ -431,11 +432,12 @@ func ajouter_compagnon(compagnon: Personnage) -> String:
 	return ""
 
 
-# --- Mort, succession et fin de partie (6.4 ; [03] R12 et R13) ---------------
+# --- Mort, succession et fin de partie (Alexandre, 15 déc., Validé) ---------
 
-## Un personnage du groupe meurt pour de bon (le combat décide quand, [02]).
-## Si c'est le héros principal : un compagnon lui succède, sinon un héritier
-## est attendu à la capitale, sinon la partie est perdue.
+## Un personnage du groupe meurt pour de bon (le combat décide quand, [02]). Si c'est le
+## héros principal et qu'un compagnon vit, le joueur choisit aussitôt lequel prend la tête
+## (OrdreChoisirChef). Plus aucun héros vivant : la partie est perdue, ville ou pas.
+## Un mort reste ressuscitable plus tard, jamais automatiquement (OrdreRessusciter).
 func faire_mourir(personnage: Personnage, cause: String) -> void:
 	if personnage.mort or not groupe.has(personnage):
 		return
@@ -445,11 +447,29 @@ func faire_mourir(personnage: Personnage, cause: String) -> void:
 	groupe.erase(personnage)
 	morts.append(personnage)
 	bus.annoncer(&"mort", {"identifiant": personnage.identifiant, "role": String(personnage.role), "cause": cause})
-	# R12 (Validé) : une seule vie. Les compagnons restent ; aucun ne devient héros
-	# principal. Un nouveau héros viendra (R13), sauf résurrection payée d'ici là.
-	if personnage.role == &"heros_principal":
-		_prevoir_heritier(personnage)
+	if personnage.role == &"heros_principal" and not _compagnons_vivants().is_empty():
+		chef_a_choisir = true
+		bus.annoncer(&"chef_a_choisir", {"mort": personnage.identifiant,
+			"candidats": _compagnons_vivants().map(func(p: Personnage) -> String: return p.identifiant)})
 	_evaluer_fin()
+
+
+## Rapport de l'aube ([04], Proposé) : une fois par partie, quand il ne reste qu'un héros.
+func _avertir_du_dernier_heros() -> void:
+	if dernier_heros_averti or lancement == null or groupe.size() != 1 or morts.is_empty():
+		return
+	dernier_heros_averti = true
+	bus.annoncer(&"dernier_heros", {"identifiant": groupe[0].identifiant, "nom": groupe[0].nom})
+
+
+## Le compagnon vivant choisi devient héros principal (OrdreChoisirChef).
+func choisir_chef(nouveau: Personnage) -> void:
+	nouveau.role = &"heros_principal"
+	groupe.erase(nouveau)
+	groupe.push_front(nouveau)
+	chef_a_choisir = false
+	synchroniser_loyaute()
+	bus.annoncer(&"nouveau_chef", {"identifiant": nouveau.identifiant})
 
 
 ## Donne de l'XP à un personnage du groupe et le fait monter de niveau si la table
@@ -463,14 +483,12 @@ func donner_xp(personnage: Personnage, montant: int) -> void:
 			"rang": Progression.rang(niveau), "pv_max": personnage.pv_max})
 
 
-## Le joueur perd une ville (raid, siège). Sans ville, plus de nouveau héros possible.
+## Le joueur perd une ville (raid, siège). La partie continue tant qu'un héros vit.
 func perdre_ville(ville: StringName) -> void:
 	if not villes.has(ville):
 		return
 	villes.erase(ville)
 	bus.annoncer(&"ville_perdue", {"ville": String(ville)})
-	if villes.is_empty() and not heritier_attendu.is_empty():
-		heritier_attendu = {}
 	_evaluer_fin()
 
 
@@ -491,63 +509,17 @@ func _compagnons_vivants() -> Array[Personnage]:
 	return vivants
 
 
-## Défaite (Validé) : plus aucun héros ni ville. Une partie d'essai (sans lancement)
-## ne se termine jamais toute seule.
+## Défaite (Alexandre, 15 déc., Validé) : plus aucun héros vivant, principal et compagnons,
+## avec ou sans ville. Une partie d'essai (sans lancement) ne se termine jamais toute seule.
 func _evaluer_fin() -> void:
 	if lancement == null or est_terminee():
 		return
-	if groupe.is_empty() and villes.is_empty():
-		terminer(&"defaite", "Plus aucun héros ni ville.")
+	if groupe.is_empty():
+		terminer(&"defaite", "Tous les héros sont morts.")
 
 
-## Après la mort du héros principal, s'il reste une ville ([03] R13, Proposé) : le
-## nouveau héros arrive à la capitale quand le joueur renonce à ressusciter le mort,
-## ou au plus tard à l'aube du 10e jour (Rappel à la vie, D&D). Délai en réglages.
-func _prevoir_heritier(mort: Personnage) -> void:
-	if villes.is_empty() or not heritier_attendu.is_empty():
-		return
-	var delai := int(reglages.valeur("succession.delai_rappel_a_la_vie_jours", 10))
-	# Niveau ([03] R13, Proposé) = le plus grand de la règle d'arrivée et de 20 % de l'XP
-	# du mort. Le mort ne compte jamais dans le niveau moyen : seuls les compagnons vivants.
-	# Sans compagnon vivant, pas de rattrapage : 0,5 × le niveau du joueur normal du jour.
-	var vivants := _compagnons_vivants()
-	var niveau_arrivee := 1
-	if vivants.is_empty():
-		var part_normal := float(reglages.valeur("succession.part_joueur_normal_sans_compagnon", 0.5))
-		niveau_arrivee = clampi(floori(part_normal * Auberge.niveau_normal(horloge.jour + delai, reglages)), 1, Progression.NIVEAU_MAX)
-	else:
-		var niveau_moyen := 0.0
-		for compagnon in vivants:
-			niveau_moyen += compagnon.niveau
-		niveau_moyen /= vivants.size()
-		var flux := Hasard.flux(hasard.seed_partie, CreationHeros.DOMAINE, ["heritier", _numero_suivant, "niveau"])
-		niveau_arrivee = Auberge.niveau_d_arrivee(flux, horloge.jour + delai, niveau_moyen, reglages)
-	var part := float(reglages.valeur("succession.part_xp_heritage", 0.2))
-	heritier_attendu = {
-		"numero": _numero_suivant,
-		"arrive": false,
-		"mort": mort.identifiant,
-		"jour_arrivee": horloge.jour + delai,
-		"xp_du_mort": mort.xp,
-		"xp": maxi(Progression.xp_pour_niveau(niveau_arrivee), floori(part * mort.xp)),
-		"niveau_du_mort": mort.niveau,
-		"espece": String(mort.espece),
-		"classe": String(mort.classe),
-		"nom_du_mort": mort.nom,
-	}
-	bus.annoncer(&"heritier_attendu", heritier_attendu.duplicate())
-
-
-## Le joueur renonce à ressusciter le mort : le nouveau héros arrive tout de suite.
-func faire_arriver_heritier() -> void:
-	if heritier_attendu.is_empty() or heritier_a_creer() or villes.is_empty():
-		return
-	heritier_attendu["arrive"] = true
-	bus.annoncer(&"heritier_arrive", {"ville": String(villes[0]),
-		"choix_par_defaut": CreationHeros.choix_heritier_par_defaut(heritier_attendu, hasard.seed_partie, catalogue)})
-
-
-## Le héros principal mort revient (résurrection payée, OrdreRessusciter).
+## Un mort revient (résurrection payée, OrdreRessusciter). L'ancien héros principal
+## reprend la tête s'il n'y a plus de héros principal, sinon il revient en compagnon.
 func ressusciter(mort: Personnage) -> void:
 	morts.erase(mort)
 	mort.mort = false
@@ -555,8 +527,15 @@ func ressusciter(mort: Personnage) -> void:
 	mort.jour_de_mort = 0
 	mort.pv = 1
 	mort.reprise_dans = 0
-	groupe.push_front(mort)
-	heritier_attendu = {}
+	if heros_principal() == null and not chef_a_choisir:
+		mort.role = &"heros_principal"
+		groupe.push_front(mort)
+	else:
+		if mort.role == &"heros_principal":
+			mort.role = &"compagnon"
+			if mort.statut == &"":
+				mort.statut = &"solde"
+		groupe.append(mort)
 	# Affinité ([03]) : +15 entre le ressuscité et le héros principal, +5 avec les autres.
 	var principal := heros_principal()
 	for autre in groupe:
@@ -565,24 +544,6 @@ func ressusciter(mort: Personnage) -> void:
 			_noter_affinite(mort, autre, affinites.ajuster(mort.identifiant, autre.identifiant, pts))
 	synchroniser_loyaute()
 	bus.annoncer(&"resurrection", {"identifiant": mort.identifiant})
-
-
-## Le nouveau héros créé par le joueur (OrdreCreerHeritier) rejoint le groupe en tête.
-func accueillir_heritier(heritier: Personnage) -> void:
-	heritier.role = &"heros_principal"
-	heritier.identifiant = _nouvel_identifiant()
-	Progression.appliquer(heritier, hasard.seed_partie, catalogue)
-	equiper_au_depart(heritier)
-	groupe.push_front(heritier)
-	# Affinité de départ ([03]) : le nouveau héros est de la famille du mort (R13).
-	var du_mort: Personnage = null
-	for m in morts:
-		if m.identifiant == str(heritier_attendu.get("mort", "")):
-			du_mort = m
-	affinites.accueillir(heritier, groupe, hasard.seed_partie, du_mort)
-	synchroniser_loyaute()
-	heritier_attendu = {}
-	bus.annoncer(&"heritier_cree", {"identifiant": heritier.identifiant})
 
 
 func _nouvel_identifiant() -> String:
@@ -596,10 +557,8 @@ func executer(ordre: Ordre) -> String:
 		return "Ordre inconnu."
 	if est_terminee():
 		return "La partie est terminée."
-	if heritier_a_creer() and not ordre.possible_pendant_la_succession():
-		return "Crée d'abord le nouveau héros arrivé à la capitale."
-	if lancement and groupe.is_empty() and not ordre.possible_sans_heros():
-		return "Aucun héros : l'héritier arrive à la capitale."
+	if chef_a_choisir and not ordre.possible_pendant_la_succession():
+		return "Choisis d'abord le compagnon qui prend la tête du groupe."
 	var raison := ordre.verifier(self)
 	if not raison.is_empty():
 		return raison
@@ -624,7 +583,8 @@ func vers_dict() -> Dictionary:
 		"groupe": groupe.map(func(p: Personnage) -> Dictionary: return p.vers_dict()),
 		"morts": morts.map(func(p: Personnage) -> Dictionary: return p.vers_dict()),
 		"villes": villes.map(func(v: StringName) -> String: return String(v)),
-		"heritier_attendu": heritier_attendu.duplicate(),
+		"chef_a_choisir": chef_a_choisir,
+		"dernier_heros_averti": dernier_heros_averti,
 		"fin": fin.duplicate(),
 		"numero_suivant": _numero_suivant,
 		"rencontres_jouees": rencontres_jouees,
@@ -679,11 +639,8 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 		partie.morts.append(Personnage.depuis_dict(personnage))
 	for ville: Variant in donnees.get("villes", []):
 		partie.villes.append(StringName(str(ville)))
-	var heritier: Dictionary = donnees.get("heritier_attendu", {})
-	if not heritier.is_empty():
-		partie.heritier_attendu = heritier.duplicate()
-		for cle in ["numero", "jour_arrivee", "xp", "xp_du_mort", "niveau_du_mort"]:
-			partie.heritier_attendu[cle] = int(heritier.get(cle, 0))
+	partie.chef_a_choisir = bool(donnees.get("chef_a_choisir", false))
+	partie.dernier_heros_averti = bool(donnees.get("dernier_heros_averti", false))
 	var fin_lue: Dictionary = donnees.get("fin", {})
 	if not fin_lue.is_empty():
 		partie.fin = {"type": str(fin_lue.get("type", "")), "jour": int(fin_lue.get("jour", 0)), "cause": str(fin_lue.get("cause", ""))}
@@ -795,7 +752,7 @@ func _sur_action_terminee(jour: int, action: int) -> void:
 func _test_d_approche(jour: int, action: int) -> void:
 	if not bool(reglages.valeur("approche_de_jour.actif", true)) or action >= Horloge.ACTIONS_PAR_JOUR:
 		return
-	if lancement == null or ville == null or _population == null or en_ville() or est_terminee() or heritier_a_creer():
+	if lancement == null or ville == null or _population == null or en_ville() or est_terminee() or chef_a_choisir:
 		return
 	if rencontre_en_attente >= 0 or not groupe.any(func(p: Personnage) -> bool: return p.pv > 0):
 		return
@@ -1011,7 +968,7 @@ func agressivite(fiche_monstre: StringName) -> int:
 ## Le test de rencontre de nuit ([01] 1.4, cas 4) : un groupe errant agressif proche peut
 ## venir ; s'il repère le camp caché, le combat se joue sans coûter d'action.
 func _test_de_rencontre_de_nuit(jour: int) -> void:
-	if lancement == null or ville == null or position == ville.case_ville or est_terminee() or heritier_a_creer():
+	if lancement == null or ville == null or position == ville.case_ville or est_terminee() or chef_a_choisir:
 		return
 	if not groupe.any(func(p: Personnage) -> bool: return p.pv > 0):
 		return
@@ -1114,8 +1071,7 @@ func _sur_aube(jour: int) -> void:
 			bus.annoncer(&"marchand_nouvelle_semaine", {"semaine": semaine, "jour": jour})
 	_payer_les_salaires()
 	_annoncer_les_anneaux_prets(jour)
-	if not heritier_attendu.is_empty() and not heritier_a_creer() and jour >= int(heritier_attendu["jour_arrivee"]):
-		faire_arriver_heritier()
+	_avertir_du_dernier_heros()
 	if _population:
 		voir()
 	bus.annoncer(&"aube", {"jour": jour})

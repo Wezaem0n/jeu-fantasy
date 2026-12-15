@@ -61,7 +61,7 @@ func test_meme_lancement_memes_ordres_meme_partie() -> void:
 	assert_eq(rechargee.empreinte(), partie.empreinte())
 
 
-func test_un_heros_principal_tue_ouvre_la_succession() -> void:
+func test_un_heros_seul_tue_perd_la_partie() -> void:
 	var trouve := false
 	for seed_partie in range(1, 40):
 		var partie := _partie(seed_partie)
@@ -70,8 +70,7 @@ func test_un_heros_principal_tue_ouvre_la_succession() -> void:
 			continue
 		trouve = true
 		assert_true(partie.groupe.is_empty())
-		assert_false(partie.heritier_attendu.is_empty(), "un nouveau héros est attendu")
-		assert_false(partie.est_terminee(), "la ville tient : la partie continue")
+		assert_eq(partie.fin.get("type", ""), "defaite", "plus aucun héros vivant : défaite, même avec la ville (15 déc.)")
 		assert_ne(partie.morts[0].cause_de_mort, "")
 		break
 	assert_true(trouve, "un ogre finit par tuer un Guerrier de niveau 1")

@@ -31,13 +31,13 @@ func verifier(_partie: Partie) -> String:
 	return ""
 
 
-## Vrai si l'ordre reste possible quand aucun héros n'est vivant (en attendant
-## l'héritier, la carte n'offre que « Finir la journée »).
+## Vrai si l'ordre reste possible quand aucun héros n'est vivant (partie d'essai sans
+## lancement ; une vraie partie est perdue dès que tous les héros sont morts).
 func possible_sans_heros() -> bool:
 	return false
 
 
-## Vrai si l'ordre reste possible pendant que le joueur choisit un successeur.
+## Vrai si l'ordre reste possible pendant que le joueur choisit le compagnon qui prend la tête.
 func possible_pendant_la_succession() -> bool:
 	return false
 

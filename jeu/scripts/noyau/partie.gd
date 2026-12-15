@@ -372,26 +372,39 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 		return null
 	var partie := Partie.new(depart.seed_partie, catalogue_du_jeu)
 	partie.lancement = depart
-	partie.villes.append(VILLE_DE_DEPART)
 	var heros := CreationHeros.creer(depart.heros, depart.seed_partie, catalogue_du_jeu)
 	heros.identifiant = partie._nouvel_identifiant()
 	partie.equiper_au_depart(heros)
 	partie.groupe.append(heros)
 	partie.tresor_pc = int(partie.reglages.valeur("ville.tresor_depart_po", 0)) * 100
-	partie.ville = Ville.de_depart(partie.reglages, partie.monde())
-	partie.marchand = Marchand.new()
-	partie.marchand.nouvelle_semaine(depart.seed_partie, VILLE_DE_DEPART, 1, partie.reglages, partie.ville.habitants)
-	partie.quetes.append(QueteJ1.generer(depart.seed_partie, partie.monde(), partie.ville.case_ville, partie.reglages))
-	partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
-		catalogue_du_jeu, partie.reglages)
-	PoolPnj.donner_m(partie.candidats_auberge, depart.seed_partie, partie.reglages)
+	if not depart.nomade:
+		partie.fonder_la_ville(Vector2i.ZERO)
+		partie.quetes.append(QueteJ1.generer(depart.seed_partie, partie.monde(), partie.ville.case_ville, partie.reglages))
+		partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
+			catalogue_du_jeu, partie.reglages)
+		PoolPnj.donner_m(partie.candidats_auberge, depart.seed_partie, partie.reglages)
 	partie.pnj_pool = PoolPnj.depart(depart.seed_partie, partie.monde(), catalogue_du_jeu, partie.reglages)
-	# La ville et ses environs sont connus au départ (Vision, [01]).
+	# La case de départ et ses environs sont connus (Vision, [01]).
 	var autour := int(partie.reglages.valeur("vision.connu_autour_de_la_ville", 2))
 	for c in partie.monde().cases:
-		if CarteMonde.distance(c, partie.ville.case_ville) <= autour:
+		if CarteMonde.distance(c, Vector2i.ZERO) <= autour:
 			partie.cases_connues[c] = true
 	return partie
+
+
+## Pose la ville du joueur sur cette case : au lancement, ou quand un nomade allume son feu
+## de camp (OrdreFonderVille). Elle a ce qu'a la ville de départ ; le marchand ouvre.
+func fonder_la_ville(case_axiale: Vector2i) -> void:
+	villes.append(VILLE_DE_DEPART)
+	ville = Ville.de_depart(reglages, monde(), case_axiale)
+	marchand = Marchand.new()
+	marchand.nouvelle_semaine(hasard.seed_partie, VILLE_DE_DEPART, Marchand.semaine_du_jour(horloge.jour, reglages) if horloge else 1,
+		reglages, ville.habitants)
+
+
+## Vrai pour une partie nomade qui n'a pas (encore) fondé de ville (Validé le 15 déc.).
+func est_nomade() -> bool:
+	return lancement != null and lancement.nomade and ville == null
 
 
 ## Le héros principal, ou null s'il n'y en a pas (partie d'essai, succession en cours,
@@ -786,7 +799,7 @@ func _sur_action_terminee(jour: int, action: int) -> void:
 func _test_d_approche(jour: int, action: int) -> void:
 	if not bool(reglages.valeur("approche_de_jour.actif", true)) or action >= Horloge.ACTIONS_PAR_JOUR:
 		return
-	if lancement == null or ville == null or _population == null or en_ville() or est_terminee() or chef_a_choisir:
+	if lancement == null or _population == null or en_ville() or est_terminee() or chef_a_choisir:
 		return
 	if rencontre_en_attente >= 0 or not groupe.any(func(p: Personnage) -> bool: return p.pv > 0):
 		return
@@ -864,7 +877,7 @@ func _annoncer_les_anneaux_prets(jour: int) -> void:
 ## hors de la case des héros. Agressif et à 2 cases des héros ou moins : il va vers eux
 ## avec sa chance d'agressivité ; sinon une case au hasard. Sans case possible, il reste.
 func deplacer_errants(jour: int) -> void:
-	if not bool(reglages.valeur("errants.actif", true)) or ville == null:
+	if not bool(reglages.valeur("errants.actif", true)) or (ville == null and not est_nomade()):
 		return
 	var infranchissables: Array = reglages.valeur("marche.types_infranchissables", [])
 	var distance_ville := int(reglages.valeur("errants.distance_ville_min", 2))
@@ -887,7 +900,7 @@ func deplacer_errants(jour: int) -> void:
 				continue
 			if infranchissables.has(str(monde().cases[v].get("type", ""))):
 				continue
-			if CarteMonde.distance(v, ville.case_ville) < distance_ville:
+			if ville != null and CarteMonde.distance(v, ville.case_ville) < distance_ville:
 				continue
 			possibles.append(v)
 		if possibles.is_empty():
@@ -1002,7 +1015,8 @@ func agressivite(fiche_monstre: StringName) -> int:
 ## Le test de rencontre de nuit ([01] 1.4, cas 4) : un groupe errant agressif proche peut
 ## venir ; s'il repère le camp caché, le combat se joue sans coûter d'action.
 func _test_de_rencontre_de_nuit(jour: int) -> void:
-	if lancement == null or ville == null or position == ville.case_ville or est_terminee() or chef_a_choisir:
+	if lancement == null or (ville == null and not est_nomade()) or (ville != null and position == ville.case_ville) \
+			or est_terminee() or chef_a_choisir:
 		return
 	# Une nuit payée à l'auberge d'un lieu est sûre (Validé le 15 déc.).
 	if nuit_a_l_auberge == jour:

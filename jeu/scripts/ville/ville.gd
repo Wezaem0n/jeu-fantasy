@@ -37,8 +37,9 @@ var enclos: Array[Vector2i] = []
 var dernier_bilan: Dictionary = {}
 
 
-static func de_depart(reglages: Reglages, carte: CarteMonde) -> Ville:
+static func de_depart(reglages: Reglages, carte: CarteMonde, case_de_la_ville: Vector2i = Vector2i.ZERO) -> Ville:
 	var ville := Ville.new()
+	ville.case_ville = case_de_la_ville
 	ville.habitants = int(reglages.valeur("ville.habitants_depart", 10))
 	var depart: Dictionary = reglages.valeur("ville.stocks_depart", {})
 	for r in RESSOURCES:

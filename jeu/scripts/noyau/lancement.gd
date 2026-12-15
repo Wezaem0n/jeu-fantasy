@@ -18,6 +18,9 @@ var seed_partie: int = 0
 var mode_jeu: StringName = &"monde_ouvert"
 var difficulte: StringName = &"normale"
 var mode_sauvegarde: StringName = &"heroique"
+## Partir sans ville (nomade, Alexandre, 15 déc., Validé) : pas de ville du joueur au départ ;
+## un feu de camp en fonde une plus tard (OrdreFonderVille).
+var nomade: bool = false
 ## Les choix de création du héros principal (voir CreationHeros).
 var heros: Dictionary = {}
 
@@ -47,6 +50,7 @@ func vers_dict() -> Dictionary:
 		"mode_jeu": String(mode_jeu),
 		"difficulte": String(difficulte),
 		"mode_sauvegarde": String(mode_sauvegarde),
+		"nomade": nomade,
 		"heros": heros.duplicate(true),
 	}
 
@@ -56,4 +60,5 @@ static func depuis_dict(donnees: Dictionary) -> Lancement:
 	lancement.mode_jeu = StringName(str(donnees.get("mode_jeu", "monde_ouvert")))
 	lancement.difficulte = StringName(str(donnees.get("difficulte", "normale")))
 	lancement.mode_sauvegarde = StringName(str(donnees.get("mode_sauvegarde", "heroique")))
+	lancement.nomade = bool(donnees.get("nomade", false))
 	return lancement

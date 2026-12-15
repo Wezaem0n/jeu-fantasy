@@ -59,6 +59,11 @@ func _construire() -> void:
 		bouton.disabled = texte != "Monde ouvert"
 		modes.add_child(bouton)
 	colonne.add_child(modes)
+	var case_nomade := CheckBox.new()
+	case_nomade.text = "Partir sans ville (nomade) : un feu de camp la fondera plus tard"
+	case_nomade.button_pressed = modele.nomade
+	case_nomade.toggled.connect(modele.changer_nomade)
+	colonne.add_child(case_nomade)
 
 	# 2. Seed.
 	colonne.add_child(_titre("2. Seed du monde", 18))

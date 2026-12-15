@@ -82,24 +82,29 @@ static func heros_du_cas(un_cas: Dictionary, catalogue: Catalogue, fin_de_rang: 
 	return groupe
 
 
-## Le Clerc ne garde que les sorts nommés dans le paquetage écrit du cas ([02], 15 décembre :
-## « Mot de guérison seul », sans Bénédiction ni Soins). Les autres classes gardent leur
-## paquetage J1.
+## Chaque héros ne garde que les sorts nommés dans le paquetage écrit du cas ([02], 15 décembre :
+## Clerc « Mot de guérison seul », Rôdeur « Marque du chasseur » sans Soins). Les tours de
+## magie (attaques de sort) ne sont pas touchés.
 static func sorts_du_paquetage_ecrit(un_cas: Dictionary, catalogue: Catalogue, reglages: Reglages) -> Reglages:
+	var donnees: Dictionary = reglages._donnees.duplicate(true)
+	var change := false
 	for membre: Dictionary in un_cas.get("groupe", []):
 		var texte := str(membre.get("paquetage", "")).to_lower()
-		if str(membre.get("classe", "")) != "Clerc" or texte.is_empty():
+		var classe := str(CLASSES.get(str(membre.get("classe", "")), ""))
+		if texte.is_empty() or not (donnees["paquetage_j1"] as Dictionary).has(classe):
 			continue
-		var donnees: Dictionary = reglages._donnees.duplicate(true)
-		var paquetage: Dictionary = donnees["paquetage_j1"]["classes-clerc"]
-		var gardes: Array = []
-		for id: Variant in paquetage.get("sorts", []):
-			var fiche := catalogue.fiche(StringName(str(id)))
-			if fiche and texte.contains(fiche.nom.to_lower()):
-				gardes.append(id)
-		paquetage["sorts"] = gardes
-		return Reglages.depuis_dict(donnees)
-	return reglages
+		var paquetage: Dictionary = donnees["paquetage_j1"][classe]
+		var nomme := func(id: Variant) -> bool:
+			var fiche := catalogue.fiche(StringName(str(id))) if catalogue.a(StringName(str(id))) else null
+			return fiche != null and texte.contains(fiche.nom.to_lower())
+		if paquetage.get("sorts") is Array:
+			paquetage["sorts"] = (paquetage["sorts"] as Array).filter(nomme)
+			change = true
+		var par_niveau: Dictionary = paquetage.get("grimoire_par_niveau_de_sort", {})
+		for niveau: Variant in par_niveau.keys():
+			if par_niveau[niveau] is Array:
+				par_niveau[niveau] = (par_niveau[niveau] as Array).filter(nomme)
+	return Reglages.depuis_dict(donnees) if change else reglages
 
 
 ## Joue le cas `tirages` fois. Retourne les mêmes clés que « attendu », plus « issues ».

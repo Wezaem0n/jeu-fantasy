@@ -204,7 +204,7 @@
   },
 
   "pnj_aventuriers": {
-    "_regle": "Pool de PNJ aventuriers (Alexandre, 15 déc., Validé : une seule règle avec ou sans ville, remplace R2 et les candidats tirés de l'auberge). Chiffres Proposés ([03], progression-groupe/pnj_aventuriers.json ; [05], nomade_v1.json) : départ 1 par village non hostile, 2 à la plaque tournante, 3 par ville de faction non hostile ; m de 0,5 à 1,0, ou 1,2 une fois sur 10 ; niveau = arrondi(m × niveau_normal(jour)), mis à jour chaque mois ; arrivées 1 par mois pour 5 lieux (au moins 1), dans un lieu à 40 cases ou moins du groupe, 1 sur 4 avec le plancher √(L̄² − 670) ; au plus 3 par lieu ; départ vers un autre lieu après 90 jours ; l'auberge de la ville attire 1 PNJ par semaine. Provisoire (fil [06]) : tous les villages non hostiles comptent comme ayant une auberge.",
+    "_regle": "Pool de PNJ aventuriers (Alexandre, 15 déc., Validé : une seule règle avec ou sans ville, remplace R2 et les candidats tirés de l'auberge). Chiffres Proposés ([03], progression-groupe/pnj_aventuriers.json ; [05], nomade_v1.json) : départ 1 par village non hostile, 2 à la plaque tournante, 3 par ville de faction non hostile ; m de 0,5 à 1,0, ou 1,2 une fois sur 10 ; niveau = arrondi(m × niveau_normal(jour)), mis à jour chaque mois ; arrivées 1 par mois pour 5 lieux (au moins 1), dans un lieu à 40 cases ou moins du groupe, 1 sur 4 avec le plancher √(L̄² − 670) ; au plus 3 par lieu ; départ vers un autre lieu après 90 jours ; l'auberge de la ville attire 1 PNJ par semaine. Seuls les villages avec auberge (champ « auberge » de villages_pnj_v1, [05]) ont des PNJ.",
     "m_min": 0.5,
     "m_max": 1.0,
     "m_fort": 1.2,
@@ -326,6 +326,10 @@
     "dd": 15,
     "malus_vue_obscurcie": 5,
     "classes_discretes": ["classes-roublard", "classes-rodeur"]
+  },
+  "nomade": {
+    "_regle": "Partir sans ville (Alexandre, 15 déc., Validé, nomade_v1.json de [05]) : choix à la création ; pas de ville du joueur, donc ni chantier, ni impôts, ni population, ni raid de ville, ni tribut, ni caravane ; la carte est la même que pour une partie avec ville ; un feu de camp fonde la ville à tout moment, et la partie devient normale. Proposé (provisoire) (fil [06]) : la ville fondée reçoit ce qu'a la ville de départ ; pas à moins de 3 cases d'un lieu de la carte ; 1 action ; pas de quête du jour 1 (elle est donnée par la ville).",
+    "distance_lieu_min": 3
   },
   "services_des_lieux": {
     "_regle": "Services payants des villages PNJ et des villes de faction non hostiles (Alexandre, 15 déc., Validé : le repos à l'auberge et les soins se paient ; prix Proposés de [05]). Auberge (champ « auberge » de villages_pnj_v1 ; une ville de faction en a une) : 0,5 po par héros vivant et par nuit, pas de rencontre de nuit ; le repos long ailleurs reste gratuit et risqué. Temple (champ « temple » ; une ville de faction en a un) aux prix du Petit temple : sort de niveau 1 10 po, de niveau 2 50 po. Proposé (provisoire) (fil [06]) : le sort de niveau 1 est Soins (2d8 + 3 PV à un héros), celui de niveau 2 Prière de guérison (2d8 + 3 PV à chaque héros) ; ni l'un ni l'autre ne coûte d'action. Poison et maladie (10 po) : pas encore, le jeu ne garde ni l'un ni l'autre hors combat.",

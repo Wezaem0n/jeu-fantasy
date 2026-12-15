@@ -17,6 +17,8 @@ var classe: StringName = CreationHeros.CLASSES_J1[0]
 var serie: int = 0
 ## placement[i] = position, dans la série, de la valeur de Personnage.CARACTERISTIQUES[i].
 var placement: Array = [0, 1, 2, 3, 4, 5]
+## Partir sans ville (nomade, Validé le 15 déc.).
+var nomade: bool = false
 
 var _series_en_cache: Array = []
 var _seed_en_cache: int = -1
@@ -101,7 +103,14 @@ func choix_heros() -> Dictionary:
 
 
 func lancement() -> Lancement:
-	return Lancement.new(seed_partie, choix_heros())
+	var l := Lancement.new(seed_partie, choix_heros())
+	l.nomade = nomade
+	return l
+
+
+func changer_nomade(oui: bool) -> void:
+	nomade = oui
+	modifie.emit()
 
 
 ## "" si la partie peut commencer, sinon ce qui manque (affiché sous le bouton).

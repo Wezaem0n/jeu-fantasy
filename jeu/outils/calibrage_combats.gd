@@ -67,6 +67,14 @@ static func heros_du_cas(un_cas: Dictionary, catalogue: Catalogue, fin_de_rang: 
 			p.xp = Progression.xp_pour_niveau(niveau)
 			Progression.appliquer(p, partie.hasard.seed_partie, catalogue)
 		p.armure_de_mage = classe == "classes-magicien"
+		# PV fixes de D&D 2024 au niveau D&D du cas, comme la sim de [02] (15 déc.) :
+		# dé max + Con au niveau 1, puis moyenne + 1 + Con par niveau.
+		var fiche_classe := catalogue.fiche(StringName(classe)) if catalogue.a(StringName(classe)) else null
+		if fiche_classe:
+			var con := p.modificateur("constitution")
+			p.pv_max = int(fiche_classe.valeur("pv_depart", 6)) + con \
+				+ (int(membre.get("niveau_dnd", 1)) - 1) * (int(fiche_classe.valeur("pv_par_niveau", 4)) + con)
+			p.pv = p.pv_max
 		groupe.append(p)
 	return groupe
 

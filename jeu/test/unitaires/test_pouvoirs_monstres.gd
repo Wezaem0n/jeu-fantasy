@@ -112,6 +112,21 @@ func test_drain_de_force_avec_la_mort_rare() -> void:
 	assert_false(heros.mort, "Mort rare : pas mort")
 
 
+func test_drain_de_force_baisse_les_attaques_a_la_force() -> void:
+	var heros := _heros()
+	var a_la_force: Array = heros.attaques.filter(func(x: Dictionary) -> bool: return str(x.get("carac", "")) == "force")
+	assert_false(a_la_force.is_empty(), "le Guerrier frappe à la Force")
+	var attaque: Dictionary = a_la_force[0]
+	var bonus := int(attaque["bonus"])
+	var des: Vector3i = attaque["des"]
+	var avant := heros.modificateur_de("force")
+	heros.perdre_force(4)
+	var ecart := heros.modificateur_de("force") - avant
+	assert_eq(ecart, -2, "4 points de Force : −2 au modificateur")
+	assert_eq(int(attaque["bonus"]), bonus + ecart, "toucher")
+	assert_eq((attaque["des"] as Vector3i).z, des.z + ecart, "dégâts")
+
+
 func test_absorption_de_vie_et_seuil_des_degats_massifs() -> void:
 	var necrophage := _monstre("monstres-necrophage-wight")
 	var heros := _heros()

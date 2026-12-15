@@ -162,6 +162,21 @@ func valeur_de(carac: String) -> int:
 	return int(caracteristiques.get(carac, 10)) - (force_perdue if carac == "force" else 0)
 
 
+## Perd de la Force (Drain de Force) : les attaques à la Force baissent avec le modificateur
+## (toucher et dégâts, D&D 2024).
+func perdre_force(perte: int) -> void:
+	var avant := modificateur_de("force")
+	force_perdue += perte
+	var ecart := modificateur_de("force") - avant
+	if ecart == 0:
+		return
+	for attaque: Dictionary in attaques:
+		if str(attaque.get("carac", "")) == "force":
+			attaque["bonus"] = int(attaque["bonus"]) + ecart
+			var des: Vector3i = attaque["des"]
+			attaque["des"] = Vector3i(des.x, des.y, des.z + ecart)
+
+
 ## Bonus à une sauvegarde : modificateur, plus la maîtrise si la classe la maîtrise.
 func bonus_sauvegarde(carac: String) -> int:
 	if sauvegardes_fiche.has(carac):
@@ -443,11 +458,11 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 				+ (bonus_duel if int((arme.valeur("portee", {}) as Dictionary).get("max", 1)) <= 1 else 0)),
 			"portee": int((arme.valeur("portee", {}) as Dictionary).get("max", 1)),
 			"type": str(arme.valeur("degats_type", "contondant")), "qualite": str(arme.valeur("qualite", "ordinaire")),
-			"finesse": finesse, "arme": true})
+			"finesse": finesse, "arme": true, "carac": carac_arme})
 	if equipe and armes.is_empty():
 		# Mains nues (D&D) : 1 + Force, contondant.
 		c.attaques.append({"nom": "Mains nues", "bonus": c.modificateur_de("force") + c.maitrise,
-			"des": Vector3i(0, 1, 1 + c.modificateur_de("force")), "portee": 1, "type": "contondant", "qualite": ""})
+			"des": Vector3i(0, 1, 1 + c.modificateur_de("force")), "portee": 1, "type": "contondant", "qualite": "", "carac": "force"})
 	for id_sort: Variant in paquetage.get("sorts_d_attaque", []):
 		var sort := catalogue.fiche(StringName(str(id_sort)))
 		if sort and str(sort.valeur("resolution", "")) == "attaque":

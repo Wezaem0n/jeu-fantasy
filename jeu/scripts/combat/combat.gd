@@ -1774,7 +1774,7 @@ func _drainer_la_force(cible: Combattant, des_texte: String, source: Combattant)
 		return
 	var des := RegleReussite.des_depuis_texte(des_texte)
 	var perte := flux.des(des.x, des.y, des.z) if des != Vector3i.ZERO else 1
-	cible.force_perdue += perte
+	cible.perdre_force(perte)
 	_noter("%s perd %d de Force (%d)." % [cible.nom, perte, cible.valeur_de("force")])
 	if cible.valeur_de("force") > 0:
 		return

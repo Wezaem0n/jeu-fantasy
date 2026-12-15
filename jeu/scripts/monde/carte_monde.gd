@@ -37,6 +37,8 @@ var biomes: Array[FicheData] = []
 var cases: Dictionary = {}
 ## Les zones, par numéro (index) : {numero, biome, anneau, cases: Array[Vector2i]}.
 var zones: Array[Dictionary] = []
+## Les rivières, chacune de la source à l'embouchure (Array[Vector2i]) ; voir Rivieres.
+var rivieres: Array = []
 
 
 ## Les cartes déjà calculées : une carte ne change jamais une fois générée, et la même
@@ -67,6 +69,7 @@ static func generer(seed_de_partie: int, catalogue: Catalogue, reglages: Reglage
 	carte._generer_biomes(float(reglages.valeur("carte.frequence_bruit", 0.012)))
 	carte.zones = DecoupageZones.decouper(carte,
 		int(reglages.valeur("carte.zone_min_cases", 15)), int(reglages.valeur("carte.zone_max_cases", 40)))
+	carte.rivieres = Rivieres.tracer(carte, reglages)
 	if _cartes_en_cache.size() >= TAILLE_DU_CACHE:
 		_cartes_en_cache.erase(_cartes_en_cache.keys()[0])
 	_cartes_en_cache[cle] = carte
@@ -107,6 +110,11 @@ func biome(case_axiale: Vector2i) -> StringName:
 	return cases[case_axiale]["biome"] if cases.has(case_axiale) else &""
 
 
+## Le numéro de la rivière qui passe sur la case, ou -1.
+func riviere(case_axiale: Vector2i) -> int:
+	return int(cases[case_axiale].get("riviere", -1)) if cases.has(case_axiale) else -1
+
+
 ## Le numéro de zone de la case, ou -1 (ville de départ, hors carte).
 func zone_de(case_axiale: Vector2i) -> int:
 	return int(cases[case_axiale]["zone"]) if cases.has(case_axiale) else -1
@@ -118,7 +126,8 @@ func empreinte() -> String:
 	contexte.start(HashingContext.HASH_SHA256)
 	for case_axiale in cases_de_l_hexagone(rayon):
 		var c: Dictionary = cases[case_axiale]
-		contexte.update(("%d,%d:%s:%s:%d;" % [case_axiale.x, case_axiale.y, c["biome"], c["type"], c["zone"]]).to_utf8_buffer())
+		contexte.update(("%d,%d:%s:%s:%d:%d;" % [case_axiale.x, case_axiale.y, c["biome"], c["type"], c["zone"],
+			int(c.get("riviere", -1))]).to_utf8_buffer())
 	return contexte.finish().hex_encode()
 
 
@@ -153,6 +162,7 @@ func _generer_biomes(frequence: float) -> void:
 			"cout": _cout_du_type(fiche, type_case),
 			"anneau": anneau(case_axiale),
 			"zone": -1,
+			"altitude": rangs[0][index],
 		}
 
 

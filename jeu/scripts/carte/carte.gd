@@ -28,6 +28,9 @@ var _cases: Dictionary = {}
 var _biomes_tries: Array[BiomeData] = []
 ## Vrai quand la carte vient d'une partie (afficher_monde), faux pour l'ancien générateur.
 var _carte_de_partie: bool = false
+## Les rivières de la carte de partie, en points (centres des cases), pour le dessin.
+var _rivieres_en_pixels: Array[PackedVector2Array] = []
+const COULEUR_RIVIERE := Color(0.22, 0.5, 0.92)
 
 
 func generer(nouvelle_graine: int) -> void:
@@ -109,7 +112,15 @@ func afficher_monde(monde: CarteMonde, catalogue: Catalogue) -> void:
 		for t in biome.types_cases:
 			if t.nom == infos["type"]:
 				type_case = t
-		_cases[GrilleHex.axial_vers_case(case_axiale)] = {"biome": biome, "type": type_case}
+		# Le coût de la carte de partie (rivière : gué ou nage) prime sur celui du type.
+		_cases[GrilleHex.axial_vers_case(case_axiale)] = {"biome": biome, "type": type_case,
+			"cout": monde.cout(case_axiale)}
+	_rivieres_en_pixels.clear()
+	for trace: Array in monde.rivieres:
+		var points := PackedVector2Array()
+		for case_axiale: Vector2i in trace:
+			points.append(GrilleHex.case_vers_pixel(GrilleHex.axial_vers_case(case_axiale)))
+		_rivieres_en_pixels.append(points)
 	queue_redraw()
 	carte_generee.emit()
 
@@ -156,6 +167,8 @@ func cout_pour_entrer(case_carte: Vector2i, mode: String = "marche") -> int:
 	var type_case := type_de(case_carte)
 	if type_case == null or not type_case.est_franchissable(mode):
 		return -1
+	if mode == "marche" and _cases[case_carte].has("cout"):
+		return maxi(type_case.cout_deplacement, int(_cases[case_carte]["cout"]))
 	return type_case.cout_deplacement
 
 
@@ -243,6 +256,8 @@ func _draw() -> void:
 		draw_colored_polygon(GrilleHex.coins(centre), couleur)
 		if type_case:
 			_dessiner_symbole(type_case.symbole, centre, couleur)
+	for points in _rivieres_en_pixels:
+		draw_polyline(points, COULEUR_RIVIERE, maxf(2.0, GrilleHex.TAILLE * 0.25), true)
 	# Les contours en dernier, pour qu'ils passent par-dessus.
 	for case_carte: Vector2i in _cases:
 		var points := GrilleHex.coins(GrilleHex.case_vers_pixel(case_carte))

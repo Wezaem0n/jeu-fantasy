@@ -116,3 +116,23 @@ func test_la_scene_de_carte_montre_la_carte_de_la_partie() -> void:
 		compte += 1
 	assert_eq(compte, 3)
 	assert_eq(GrilleHex.case_vers_axial(GrilleHex.axial_vers_case(Vector2i(-7, -13))), Vector2i(-7, -13))
+
+
+func test_des_rivieres_descendent_des_hauteurs_jusqu_a_un_exutoire() -> void:
+	assert_gt(carte.rivieres.size(), 4, "une dizaine de rivières")
+	for trace: Array in carte.rivieres:
+		assert_gte(trace.size(), 8)
+		assert_gte(float(carte.cases[trace[0]]["altitude"]), 0.8, "la source est sur une hauteur")
+		for i in range(1, trace.size()):
+			assert_eq(CarteMonde.distance(trace[i - 1], trace[i]), 1, "la rivière avance de case en case")
+		var fin: Vector2i = trace.back()
+		var au_bord := CarteMonde.distance(fin, Vector2i.ZERO) == carte.rayon
+		var confluent := carte.riviere(fin) != carte.riviere(trace[0])
+		assert_true(au_bord or confluent or Rivieres.est_aquatique(carte, fin),
+			"elle finit au bord, dans un lac ou dans une autre rivière")
+
+
+func test_traverser_une_riviere_coute_au_moins_2() -> void:
+	var trace: Array = carte.rivieres[0]
+	for case_axiale: Vector2i in trace.slice(0, trace.size() - 1):
+		assert_gte(carte.cout(case_axiale), 2)

@@ -1,13 +1,13 @@
 {
   "_note": "Chiffres des règles encore Proposées ou Proposé (provisoire)s, gardés hors du code pour pouvoir les changer sans toucher aux scripts. Chaque valeur cite sa règle.",
-  "succession": {
-    "_regle": "Règles du jeu, Personnages : R12 (Validé, une seule vie) et R13 (Proposé) : le nouveau héros arrive quand le joueur renonce ou au plus tard après les 10 jours de Rappel à la vie ; niveau = max(règle d'arrivée avec le niveau moyen des seuls compagnons vivants, 20 % de l'XP du mort) ; sans compagnon vivant, max(20 % de l'XP du mort, 0,5 × joueur normal du jour), sans rattrapage. Résurrection : 500 + 5 × N² po, niveau × 0,975 (Proposé).",
+  "resurrection": {
+    "_regle": "Alexandre, 15 déc., Validé : plus de nouveau héros ; défaite quand tous les héros sont morts ; si le héros principal meurt, le joueur choisit un compagnon vivant qui prend la tête ; les morts restent ressuscitables, jamais automatiquement. Dans les 10 jours : Rappel à la vie, 500 + 5 × N² po (option A de 8b) ; après : résurrection au grand temple, 2 000 + 10 × N² po, sans limite. Niveau × 0,975 (Proposé).",
     "delai_rappel_a_la_vie_jours": 10,
     "resurrection_base_po": 500,
     "resurrection_par_niveau_carre_po": 5,
-    "resurrection_facteur_niveau": 0.975,
-    "part_xp_heritage": 0.2,
-    "part_joueur_normal_sans_compagnon": 0.5
+    "grand_temple_base_po": 2000,
+    "grand_temple_par_niveau_carre_po": 10,
+    "facteur_niveau": 0.975
   },
   "paquetage_j1": {
     "_regle_2024": "Capacités de classe en D&D 2024 (choix d'Alexandre du 10 décembre, Validé ; recettes 2024 de [02] et classes_v1_par_niveau de [03], Proposé (provisoire)), jusqu'au niveau D&D 10 seulement (rang 10, en attendant la portée de la V1). Sous-classes au niveau D&D 3 : Champion, Voleur, Domaine de la Vie, Chasseur, Fiélon, Évocation. Chaque capacité garde son niveau d'obtention ; le moteur n'en joue encore qu'une partie (voir le fil [06]).",

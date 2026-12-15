@@ -36,11 +36,7 @@ static func series(seed_partie: int) -> Array:
 	return _tirer_series(Hasard.flux(seed_partie, DOMAINE, ["heros_principal"]))
 
 
-## Les 3 séries de l'héritier numéro « numero » ([03] R13 : même règle que la création).
-static func series_heritier(seed_partie: int, numero: int) -> Array:
-	return _tirer_series(Hasard.flux(seed_partie, DOMAINE, ["heritier", numero]))
-
-
+## Tire les 3 séries d'un flux.
 static func _tirer_series(flux: FluxHasard) -> Array:
 	var resultat: Array = []
 	for s in NOMBRE_DE_SERIES:
@@ -110,23 +106,6 @@ static func creer_depuis_series(choix: Dictionary, series_tirees: Array, catalog
 	return heros
 
 
-## Les choix proposés par défaut à l'arrivée de l'héritier ([03] R13) : espèce et
-## classe du mort, nom « Héritier de … », première série, la plus haute valeur sur
-## la caractéristique principale de la classe, la suivante en Constitution, les
-## autres dans l'ordre de la fiche. Le joueur peut tout changer sauf l'espèce.
-static func choix_heritier_par_defaut(attendu: Dictionary, seed_partie: int, catalogue: Catalogue) -> Dictionary:
-	var classe := catalogue.fiche(StringName(str(attendu.get("classe", ""))))
-	var serie: Array = series_heritier(seed_partie, int(attendu.get("numero", 0)))[0]
-	var placement := placement_par_defaut(serie, classe)
-	return {
-		"nom": "Héritier de %s" % attendu.get("nom_du_mort", ""),
-		"espece": str(attendu.get("espece", "")),
-		"classe": str(attendu.get("classe", "")),
-		"serie": 0,
-		"placement": placement,
-	}
-
-
 ## Le placement proposé par défaut : la plus haute valeur sur la caractéristique
 ## principale de la classe, la suivante en Constitution, les autres dans l'ordre de
 ## la fiche. placement[i] = position dans la série de la valeur de la i-ème caractéristique.
@@ -146,14 +125,6 @@ static func placement_par_defaut(serie: Array, classe: FicheData) -> Array:
 	for rang in ordre_des_caracs.size():
 		placement[Personnage.CARACTERISTIQUES.find(ordre_des_caracs[rang])] = positions[rang]
 	return placement
-
-
-## Le nouveau héros tel que le joueur l'a créé (R13 : création libre), avec l'XP prévue.
-static func creer_heritier(choix: Dictionary, attendu: Dictionary, seed_partie: int, catalogue: Catalogue) -> Personnage:
-	var propre := normaliser(choix)
-	var heritier := creer_depuis_series(propre, series_heritier(seed_partie, int(attendu.get("numero", 0))), catalogue)
-	heritier.xp = int(attendu.get("xp", 0))
-	return heritier
 
 
 static func _est_entier(valeur: Variant) -> bool:

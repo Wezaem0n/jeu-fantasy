@@ -75,14 +75,6 @@ func test_t06_niveau_d_arrivee() -> void:
 			int(attendus[i]["niveau"]), "T06 cas %d" % (i + 1))
 
 
-func test_t07_heritier_sans_compagnon() -> void:
-	for c: Dictionary in cas["T07"]["cas"]:
-		var heritage := floori(0.2 * int(c["xp_mort"]))
-		assert_eq(heritage, int(c["heritage_20pct"]))
-		var xp := maxi(Progression.xp_pour_niveau(int(c["niveau_0_5_normal"])), heritage)
-		assert_eq(Progression.niveau_pour_xp(xp), int(c["niveau_heros"]))
-
-
 func test_t08_le_mort_ne_compte_pas_dans_la_moyenne() -> void:
 	var t: Dictionary = cas["T08"]
 	var moyen := (34.0 + 38.0) / 2.0

@@ -29,7 +29,7 @@ static func depuis_dict(donnees: Dictionary) -> Reglages:
 	return reglages
 
 
-## La valeur d'un chemin pointé (« succession.delai_heritier_jours »), ou la valeur par défaut.
+## La valeur d'un chemin pointé (« resurrection.delai_rappel_a_la_vie_jours »), ou la valeur par défaut.
 func valeur(chemin: String, par_defaut: Variant = null) -> Variant:
 	var courant: Variant = _donnees
 	for cle in chemin.split("."):

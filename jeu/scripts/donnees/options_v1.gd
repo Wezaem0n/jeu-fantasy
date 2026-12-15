@@ -123,8 +123,8 @@ static func niveau_d_arrivee(reglages: Reglages, niveau_moyen: float, marche: fl
 
 ## Point 8b : prix de la résurrection en po (A et C : 500 + 5 × N² ; B : 500).
 static func prix_resurrection_po(reglages: Reglages, niveau: int) -> int:
-	var base := int(reglages.valeur("succession.resurrection_base_po", 500)) if reglages else 500
-	var carre := int(reglages.valeur("succession.resurrection_par_niveau_carre_po", 5)) if reglages else 5
+	var base := int(reglages.valeur("resurrection.resurrection_base_po", 500)) if reglages else 500
+	var carre := int(reglages.valeur("resurrection.resurrection_par_niveau_carre_po", 5)) if reglages else 5
 	if choix(reglages, "groupe.resurrection") == "B":
 		return base
 	return base + carre * niveau * niveau

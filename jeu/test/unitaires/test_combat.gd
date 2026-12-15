@@ -330,6 +330,21 @@ func test_moral_premier_puis_moitie_meme_avec_un_endormi() -> void:
 		return
 
 
+func test_le_heros_frappe_le_dernier_ennemi_endormi() -> void:
+	var g := Combattant.depuis_personnage(_heros(), catalogue, reglages)
+	var loup := _monstres("monstres-loup", 1)[0]
+	g.case = Vector2i(10, 10)
+	loup.case = Vector2i(11, 10)
+	var combat := _combat_place([g, loup] as Array[Combattant])
+	loup.etats[&"etats-inconscient"] = {"endormi": true}
+	combat.index_tour = combat.ordre.find(g)
+	g.actions = 1
+	g.attaques_restantes = 0
+	combat.jouer_ia(g)
+	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("Loup (")),
+		"il frappe le loup endormi au lieu d'attendre")
+
+
 func test_victoire_quand_tous_les_monstres_sont_tombes() -> void:
 	var g := Combattant.depuis_personnage(_heros(), catalogue, reglages)
 	var loup := _monstres("monstres-loup", 1)[0]

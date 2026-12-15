@@ -2366,12 +2366,17 @@ func _ia_pouvoir_de_zone(c: Combattant, cibles: Array) -> bool:
 func _ia_personnage(c: Combattant) -> void:
 	var cibles := ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_debout())
 	if cibles.is_empty():
+		# Plus qu'un ennemi endormi ou neutralisé : on va le frapper au lieu d'attendre
+		# qu'il se réveille ([02], 15 déc. : T16, un worg endormi restait seul des rounds).
+		cibles = ennemis_de(c).filter(func(e: Combattant) -> bool: return e.est_present() and e.pv > 0 and not e.en_fuite)
+	if cibles.is_empty():
 		return
 	cibles = _cibles_vues(c, cibles)
 	if _ia_reveiller(c):
 		return
 	if c.pv * 2 <= c.pv_max and c.capacite(&"capacites-second-souffle") and int(c.ressources.get("capacites-second-souffle", 0)) > 0:
 		utiliser_capacite(c, &"capacites-second-souffle")
+	_ia_s_ecarter(c, cibles)
 	if _ia_sort(c, cibles):
 		return
 	var distances := c.attaques_a_distance()
@@ -2405,6 +2410,36 @@ func _ia_personnage(c: Combattant) -> void:
 		utiliser_capacite(c, &"capacites-fougue-action-supplementaire")
 		attaquer(c, _plus_faible(c, encore), c.attaques.find(coup))
 		_finir_les_attaques(c, coup)
+
+
+## Le tireur (ou le lanceur) s'écarte d'abord quand un seul ennemi debout est à 3 cases ou
+## moins ; s'il y en a 2 ou plus, il reste pour un sort de zone ([02], 15 déc., sim_combat.py).
+## Il va le plus loin possible de cet ennemi, sans finir au contact d'un autre.
+func _ia_s_ecarter(c: Combattant, cibles: Array) -> void:
+	var distances := c.attaques_a_distance()
+	var contact := c.attaques_au_contact()
+	if distances.is_empty() or c.deplacement <= 0 or (not contact.is_empty() and _degats_moyens(distances[0]) <= _degats_moyens(contact[0])):
+		return
+	var proches := cibles.filter(func(e: Combattant) -> bool: return distance_entre(c, e) <= 3)
+	if proches.size() != 1:
+		return
+	var menace: Combattant = proches[0]
+	var accessibles := cases_accessibles(c)
+	var meilleure := c.case
+	var meilleure_distance := distance_entre(c, menace)
+	var meilleur_cout := 0
+	for case: Vector2i in accessibles:
+		if ennemis_de(c).any(func(e: Combattant) -> bool: return e != menace and e.est_debout() \
+				and _distance_empreintes(case, c.taille, e.case, e.taille) <= 1):
+			continue
+		var d := _distance_empreintes(case, c.taille, menace.case, menace.taille)
+		var cout: int = accessibles[case]["cout"]
+		if d > meilleure_distance or (d == meilleure_distance and cout < meilleur_cout):
+			meilleure = case
+			meilleure_distance = d
+			meilleur_cout = cout
+	if meilleure != c.case:
+		deplacer(c, meilleure)
 
 
 ## Les attaques qui restent de l'action Attaquer, sur l'ennemi debout le plus faible à portée.

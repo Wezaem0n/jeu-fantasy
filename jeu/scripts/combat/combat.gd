@@ -2011,7 +2011,9 @@ func _tester_moral(camp: StringName, raison: String) -> void:
 	var hors := groupe.filter(func(c: Combattant) -> bool: return not c.est_present() or _endormi(c)).size()
 	var cle := raison
 	if cle.is_empty():
-		cle = "premier" if hors == 1 else ("moitie" if hors * 2 >= groupe.size() else "")
+		# Le premier mort déclenche toujours « premier », même si un endormi compte déjà hors
+		# de combat ; « moitié » vient à une mort suivante ([02], 15 déc.).
+		cle = "premier" if not _moral_teste.has("premier") else ("moitie" if hors * 2 >= groupe.size() else "")
 	if cle.is_empty() or _moral_teste.has(cle):
 		return
 	_moral_teste[cle] = true
@@ -2285,7 +2287,9 @@ func _choisir_cible(c: Combattant, cibles: Array, attaque: Dictionary) -> Combat
 				"cible_de_la_meute":
 					cle.append(0 if allies_de(c).any(func(x: Combattant) -> bool: return x.est_debout() and au_contact(x, e)) else 1)
 				"isolee":
-					cle.append(0 if not allies_de(e).any(func(x: Combattant) -> bool: return x.est_debout() and distance_entre(x, e) <= 2) else 1)
+					# Isolée : aucun allié debout à 2 cases ou moins, et atteignable ce tour-ci ([02], 15 déc.).
+					cle.append(0 if distance_entre(c, e) <= c.vitesse() + 1
+						and not allies_de(e).any(func(x: Combattant) -> bool: return x.est_debout() and distance_entre(x, e) <= 2) else 1)
 				"plus_fragile":
 					cle.append(e.pv)
 				"peut_faire_tomber":

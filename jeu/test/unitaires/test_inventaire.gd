@@ -47,17 +47,17 @@ func test_le_coffre_le_sac_et_l_armure() -> void:
 	assert_eq(partie.executer(OrdreEquiper.new(p.identifiant, "armure", "", "equipement-armures-intermediaires", "bon")), "")
 	assert_eq(Inventaire.porte(p, "armure")["objet"], "equipement-armures-intermediaires")
 	assert_eq(Inventaire.porte(p, "armure")["etat"], "bon")
-	assert_eq(p.sac.size(), 1, "la cotte de mailles est retournée au sac")
-	assert_eq(p.sac[0]["objet"], "equipement-armures-lourdes")
+	assert_eq(Inventaire.places_prises(p, partie.reglages), 1, "la cotte de mailles est retournée au sac")
+	var cotte: Dictionary = p.sac.filter(func(o: Dictionary) -> bool: return o["objet"] == "equipement-armures-lourdes")[0]
 	var dex := p.modificateur("dexterite")
 	assert_eq(Inventaire.ca(p, catalogue), 13 + mini(dex, 2) + 2, "intermédiaire : Dex 2 au plus, + bouclier")
 	assert_ne(partie.executer(OrdreEquiper.new(p.identifiant, "bouclier", "", "equipement-armures-intermediaires", "bon")), "")
-	assert_ne(partie.executer(OrdreEquiper.new(p.identifiant, "amulette", p.sac[0]["uid"])), "", "pas un emplacement d'armure")
+	assert_ne(partie.executer(OrdreEquiper.new(p.identifiant, "amulette", cotte["uid"])), "", "pas un emplacement d'armure")
 	# Ranger, puis le coffre seulement en ville.
 	assert_eq(partie.executer(OrdreEquiper.new(p.identifiant, "bouclier")), "")
 	assert_true(Inventaire.porte(p, "bouclier").is_empty())
 	partie.position += Vector2i(1, 0)
-	assert_ne(partie.executer(OrdreDeplacerObjet.new(p.identifiant, "coffre", p.sac[0]["uid"])), "", "le coffre est en ville")
+	assert_ne(partie.executer(OrdreDeplacerObjet.new(p.identifiant, "coffre", cotte["uid"])), "", "le coffre est en ville")
 
 
 func test_arme_a_deux_mains() -> void:
@@ -86,16 +86,23 @@ func test_mains_nues() -> void:
 	assert_eq(c.attaques[0]["nom"], "Mains nues")
 
 
-func test_charge_et_surcharge() -> void:
+func test_pas_de_poids_un_sac_en_places() -> void:
 	var partie := _partie()
 	var p := _heros(partie)
-	assert_almost_eq(Inventaire.charge_kg(p, catalogue), 27.5 + 3 + 1.5, 0.01)
-	assert_eq(Inventaire.capacite_kg(p, partie.reglages), p.caracteristiques["force"] * 7.5)
-	assert_false(partie.groupe_surcharge())
-	assert_eq(OrdreMarcher.points_par_action(partie), 2)
+	assert_eq(Inventaire.places_du_sac(p, partie.reglages), 20, "sac à dos de départ : 20 places")
+	var avant := Inventaire.places_prises(p, partie.reglages)
+	var avait := p.sac.any(func(o: Dictionary) -> bool: return o["objet"] == "equipement-ration_1_jour")
 	Inventaire.changer(p.sac, "equipement-ration_1_jour", "neuf", 200)
-	assert_true(Inventaire.surcharge(p, catalogue, partie.reglages))
-	assert_eq(OrdreMarcher.points_par_action(partie), 1, "surchargé : 1 case par action")
+	assert_eq(OrdreMarcher.points_par_action(partie), 2, "pas de poids : la charge ne ralentit pas")
+	assert_eq(Inventaire.places_prises(p, partie.reglages), avant + (0 if avait else 1), "une pile = une place")
+	p.sac = p.sac.filter(func(o: Dictionary) -> bool: return o["objet"] != "equipement-sac_a_dos")
+	assert_eq(Inventaire.places_du_sac(p, partie.reglages), 6, "sans sac : 6 places")
+	var trop: Array = []
+	for i in 10:
+		trop.append({"uid": "test-%d" % i, "objet": "armes-dague", "etat": "neuf"})
+	assert_string_contains(Inventaire.raison_sac_plein(trop, p, catalogue, partie.reglages), "plein")
+	assert_eq(Inventaire.raison_sac_plein([{"objet": "equipement-ration_1_jour", "etat": "neuf", "nombre": 5}], p, catalogue, partie.reglages), "",
+		"une pile déjà là ne prend pas de place")
 
 
 func test_butin_des_gobelins() -> void:
@@ -142,17 +149,19 @@ func test_partage_puis_ramasser_puis_perdu() -> void:
 func test_harmonisation() -> void:
 	var partie := _partie()
 	var p := _heros(partie)
+	var magiques: Array[Dictionary] = []
 	for i in 4:
 		var o := Inventaire.nouvel_unique(partie.nouvel_uid(), "equipement-objets-magiques-classiques")
 		o["harmonisation"] = true
 		p.sac.append(o)
+		magiques.append(o)
 	assert_ne(partie.executer(OrdreSeReposer.new(&"court", {}).avec_harmonisation(p.identifiant, Inventaire.porte(p, "armure")["uid"])), "",
 		"une armure ordinaire ne s'harmonise pas")
 	for i in 3:
-		assert_eq(partie.executer(OrdreSeReposer.new(&"court").avec_harmonisation(p.identifiant, p.sac[i]["uid"])), "")
+		assert_eq(partie.executer(OrdreSeReposer.new(&"court").avec_harmonisation(p.identifiant, magiques[i]["uid"])), "")
 	assert_eq(p.harmonises.size(), 3)
-	assert_ne(partie.executer(OrdreSeReposer.new(&"court").avec_harmonisation(p.identifiant, p.sac[3]["uid"])), "", "3 au plus")
-	assert_eq(partie.executer(OrdreDeplacerObjet.new(p.identifiant, "sol", p.sac[0]["uid"])), "")
+	assert_ne(partie.executer(OrdreSeReposer.new(&"court").avec_harmonisation(p.identifiant, magiques[3]["uid"])), "", "3 au plus")
+	assert_eq(partie.executer(OrdreDeplacerObjet.new(p.identifiant, "sol", magiques[0]["uid"])), "")
 	assert_eq(p.harmonises.size(), 2, "l'objet laissé perd l'harmonisation")
 
 

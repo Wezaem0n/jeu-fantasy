@@ -365,18 +365,130 @@
     "rattrapage_x3": true,
     "_rattrapage_x3": "[03] R2 et cas T05 (Proposé) : un héros sous le niveau moyen du groupe reçoit l'XP de combat ×3 jusqu'à l'XP de ce niveau, puis ×1.",
     "niveau_normal": {
-      "_regle": "niveau_normal(jour) = L_norm × r ; r = 1 jusqu'au jour 15, puis baisse en ligne droite jusqu'à 0,83 au jour 90, puis 0,83 (courbe_longue.md, conclusion commune [01], [02], [03], Proposé). Remplace le niveau du joueur normal pour le marché de l'auberge (R2) et l'héritier (R13).",
+      "_regle": "niveau_normal(jour) = L_norm × r ; r = 1 jusqu'au jour 15, puis baisse en ligne droite jusqu'à 0,78 au jour 90, puis 0,78 (courbe_longue.md, conclusion commune [01], [02], [03], Proposé). Remplace le niveau du joueur normal pour le marché de l'auberge (R2) et l'héritier (R13). Révisé le 15 décembre ([01] et [03], Proposé (provisoire)) : 0,78 au lieu de 0,83 ; même fonction pour P_ref, R2 et R13.",
       "jour_debut": 15,
       "jour_fin": 90,
-      "r_fin": 0.83
+      "r_fin": 0.78
     }
   },
   "conseil_anneau": {
-    "_regle": "Proposé ([01] et [02], révisé le 10 déc.) : niveau conseillé = 10p − 9 (premier niveau du rang 2p − 1), solo 10p − 4 ; risque de défaite par combat lu à l'écart de rang (au-delà de +1 : ÷4 par rang ; en dessous de −1 : valeur de −1). Niveau du groupe = le plus bas des héros vivants. L'anneau 1 n'a pas de conseil.",
-    "decalage": {"1": -4, "2": -9, "3": -9, "4": -9},
-    "risque_defaite": {"1": [0.655, 0.542, 0.207], "2": [0.307, 0.214, 0.032], "3": [0.098, 0.051, 0.004], "4": [0.009, 0.006, 0.0]},
-    "decroissance_au_dela": 0.25,
-    "mots": [[0.10, "faible"], [0.25, "réel"], [0.50, "élevé"], [1.01, "très élevé"]]
+    "_regle": "Proposé ([01], 15 déc., monstres 2024 ; conseil_anneau.md) : niveau conseillé = 10p − 9 pour 2 héros ou plus, solo 10p + 1 ; risque de défaite par combat lu par anneau et par taille à l'écart de rang (−1, 0, +1 ; au-delà de +1 : × 0,5 par rang ; en dessous de −1 : valeur de −1). Niveau du groupe = le plus bas des héros vivants. L'anneau 1 n'a pas de conseil.",
+    "decalage": {
+      "1": 1,
+      "2": -9,
+      "3": -9,
+      "4": -9
+    },
+    "risque_defaite": {
+      "1": {
+        "1": [
+          0.63,
+          0.63,
+          0.268
+        ],
+        "2": [
+          0.277,
+          0.277,
+          0.053
+        ],
+        "3": [
+          0.08,
+          0.08,
+          0.007
+        ],
+        "4": [
+          0.012,
+          0.012,
+          0.001
+        ]
+      },
+      "2": {
+        "1": [
+          0.738,
+          0.626,
+          0.429
+        ],
+        "2": [
+          0.38,
+          0.212,
+          0.087
+        ],
+        "3": [
+          0.133,
+          0.027,
+          0.007
+        ],
+        "4": [
+          0.024,
+          0.002,
+          0.0
+        ]
+      },
+      "3": {
+        "1": [
+          0.968,
+          0.824,
+          0.762
+        ],
+        "2": [
+          0.833,
+          0.3,
+          0.238
+        ],
+        "3": [
+          0.533,
+          0.066,
+          0.034
+        ],
+        "4": [
+          0.201,
+          0.002,
+          0.0
+        ]
+      },
+      "4": {
+        "1": [
+          0.942,
+          0.84,
+          0.739
+        ],
+        "2": [
+          0.525,
+          0.36,
+          0.196
+        ],
+        "3": [
+          0.191,
+          0.103,
+          0.015
+        ],
+        "4": [
+          0.011,
+          0.004,
+          0.0
+        ]
+      }
+    },
+    "_anneaux": "anneau au-delà de 4 : ligne 4 ; taille au-delà de 4 : colonne 4",
+    "decroissance_au_dela": 0.5,
+    "mots": [
+      [
+        0.1,
+        "faible"
+      ],
+      [
+        0.25,
+        "réel"
+      ],
+      [
+        0.5,
+        "élevé"
+      ],
+      [
+        1.01,
+        "très élevé"
+      ]
+    ]
   },
   "mana": {
     "_regle": "Mana (Règles du jeu, Validé) : coût d'un sort selon son niveau, 0 = gratuit, 1 = 2, 2 = 3, 3 = 5 … 9 = 13 ; repos long = toute la réserve, moyen = la moitié, court = Occultiste seulement. Réserve par niveau ([03], Proposé (provisoire) : mana_par_niveau.json) : points de sort D&D du niveau D&D égal au rang, 1/5 par niveau du rang arrondi en dessous ; sort maximum au niveau de rang. Lanceurs complets et demi-lanceurs selon le champ incantation.type de la classe. Proposé (provisoire) (fil [06]) : la magie de pacte de l'Occultiste suit la table des lanceurs complets en attendant la sienne ; sorts du Magicien de J1 dans paquetage_j1. Plafond V1 choisi par Alexandre le 14 décembre (Validé) : sorts limités au niveau 5, 100 niveaux gardés ; lanceur complet 64 dès le rang 10, 71 aux rangs 18 à 20 (mana_par_niveau.json régénéré par [03]).",

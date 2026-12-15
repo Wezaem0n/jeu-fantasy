@@ -1,8 +1,9 @@
 class_name ConseilAnneau
 extends RefCounted
 ## Le niveau conseillé pour entrer dans un anneau (conseil_anneau.md de [01] et [02],
-## Proposé, révisé le 10 décembre) : 10p − 9 à 2 héros ou plus (premier niveau du rang
-## D&D 2p − 1), 10p − 4 en solo. Le risque de défaite par combat se lit à l'écart de rang.
+## Proposé, révisé le 15 décembre avec les monstres 2024) : 10p − 9 à 2 héros ou plus
+## (premier niveau du rang D&D 2p − 1), 10p + 1 en solo. Le risque de défaite par combat
+## se lit par anneau (au-delà de 4 : ligne 4) et par taille, à l'écart de rang.
 ## L'anneau 1 n'a pas de conseil. Le conseil n'interdit rien.
 
 
@@ -25,7 +26,10 @@ static func niveau_conseille(anneau: int, taille: int, reglages: Reglages) -> in
 static func risque(anneau: int, taille: int, niveau: int, reglages: Reglages) -> float:
 	if anneau <= 1:
 		return 0.0
-	var valeurs: Array = _ligne(_r(reglages, "risque_defaite", {}), taille)
+	var table: Dictionary = _r(reglages, "risque_defaite", {})
+	# Table par anneau puis par taille (15 décembre) ; l'ancienne était par taille seule.
+	var par_anneau: Variant = table.get(str(clampi(anneau, 1, 4)), table.get("4"))
+	var valeurs: Variant = _ligne(par_anneau, taille) if par_anneau is Dictionary else _ligne(table, taille)
 	if valeurs == null or valeurs.size() < 3:
 		return 0.0
 	var ecart := RegleReussite.niveau_dnd(niveau) - (2 * anneau - 1)
@@ -33,7 +37,7 @@ static func risque(anneau: int, taille: int, niveau: int, reglages: Reglages) ->
 		return float(valeurs[0])
 	if ecart == 0:
 		return float(valeurs[1])
-	return float(valeurs[2]) * pow(float(_r(reglages, "decroissance_au_dela", 0.25)), ecart - 1)
+	return float(valeurs[2]) * pow(float(_r(reglages, "decroissance_au_dela", 0.5)), ecart - 1)
 
 
 ## Le mot affiché pour un risque (jamais de pourcentage seul).

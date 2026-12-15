@@ -28,11 +28,11 @@ static func niveau_du_joueur_normal(jour: int, reglages: Reglages = null) -> flo
 
 ## Le niveau normal du jour, fixe pour un jour donné (courbe_longue.md de [01], [02] et
 ## [03], Proposé) : L_norm × r, r = 1 jusqu'au jour 15, puis une baisse en ligne droite
-## jusqu'à 0,83 au jour 90, puis 0,83. Sert au marché de l'auberge (R2) et à l'héritier (R13).
+## jusqu'à 0,78 au jour 90, puis 0,78 (15 décembre). Sert au marché de l'auberge (R2) et à l'héritier (R13).
 static func niveau_normal(jour: int, reglages: Reglages = null) -> float:
 	var debut := float(reglages.valeur("progression.niveau_normal.jour_debut", 15)) if reglages else 15.0
 	var fin := float(reglages.valeur("progression.niveau_normal.jour_fin", 90)) if reglages else 90.0
-	var r_fin := float(reglages.valeur("progression.niveau_normal.r_fin", 0.83)) if reglages else 0.83
+	var r_fin := float(reglages.valeur("progression.niveau_normal.r_fin", 0.78)) if reglages else 0.78
 	var r := 1.0 if jour <= debut else (r_fin if jour >= fin else lerpf(1.0, r_fin, (jour - debut) / (fin - debut)))
 	return niveau_du_joueur_normal(jour, reglages) * r
 

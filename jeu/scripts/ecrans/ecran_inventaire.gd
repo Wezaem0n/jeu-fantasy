@@ -47,15 +47,9 @@ func nom_objet(o: Dictionary) -> String:
 	return texte
 
 
-## La ligne de charge d'un personnage : « 32 / 112 kg », et « surchargé » au-delà.
+## La ligne du sac d'un personnage : « Sac : 7 / 20 places ».
 func ligne_de_charge(p: Personnage) -> String:
-	var charge := Inventaire.charge_kg(p, partie.catalogue)
-	var capacite := Inventaire.capacite_kg(p, partie.reglages)
-	return "Charge %s / %s kg%s" % [_kg(charge), _kg(capacite), " : surchargé, le groupe marche 1 case par action" if charge > capacite else ""]
-
-
-static func _kg(valeur: float) -> String:
-	return str(snappedf(valeur, 0.1)).trim_suffix(".0")
+	return "Sac : %d / %d places" % [Inventaire.places_prises(p, partie.reglages), Inventaire.places_du_sac(p, partie.reglages)]
 
 
 func _ready() -> void:

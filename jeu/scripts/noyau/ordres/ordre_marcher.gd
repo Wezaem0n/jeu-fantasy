@@ -10,8 +10,8 @@ extends Ordre
 ## ils restent jusqu'au crépuscule, [01]). Devant une case plus chère que le budget, le
 ## groupe attend et garde ses points pour l'action suivante (Validé par Alexandre le
 ## 10 décembre, option A de Q1 de [01]) ; ils se perdent au crépuscule. Les types de case
-## infranchissables à pied (Pic infranchissable) sont refusés. Un groupe surchargé
-## (Inventaire, R11) n'a que 1 point par action. Allures : plus tard.
+## infranchissables à pied (Pic infranchissable) sont refusés. Pas de poids d'équipement
+## (Alexandre, 15 déc.) : la charge ne ralentit pas la marche. Allures : plus tard.
 ##
 ## Entrer sur une case où vit un groupe de monstres arrête la marche : c'est la
 ## rencontre, qui se joue dans la même action (OrdreCombattre sur ce groupe ne coûte
@@ -62,11 +62,9 @@ func verifier(partie: Partie) -> String:
 	return ""
 
 
-## 2 points par action ; 1 si un membre du groupe est surchargé (R11 de [03], proposition à [01]).
+## 2 points par action (Validé ; réglage « marche.points_par_action »).
 static func points_par_action(partie: Partie) -> int:
-	if partie.groupe_surcharge():
-		return int(partie.reglages.valeur("inventaire.cases_par_action_surcharge", 1))
-	return POINTS_PAR_ACTION
+	return int(partie.reglages.valeur("marche.points_par_action", POINTS_PAR_ACTION))
 
 
 ## Les cases réellement parcourues pendant l'action.

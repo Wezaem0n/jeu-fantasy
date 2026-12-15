@@ -311,15 +311,14 @@ func equiper_au_depart(p: Personnage) -> void:
 			p.equipe[emplacement] = Inventaire.nouvel_unique(nouvel_uid(), id)
 	for pile: Dictionary in depart.get("sac", []):
 		Inventaire.changer(p.sac, str(pile["objet"]), "neuf", int(pile.get("nombre", 1)))
+	# Sac de départ (Proposé (provisoire), fil [06] : les paquetages de D&D en ont un).
+	var sac_de_depart := str(reglages.valeur("inventaire.sac_de_depart", ""))
+	if not sac_de_depart.is_empty() and catalogue.a(StringName(sac_de_depart)):
+		Inventaire.changer(p.sac, sac_de_depart, "neuf", 1)
 	# Rations de départ (Proposé (provisoire), fil [06] : le sac d'explorateur de D&D en a 10).
 	var rations := int(reglages.valeur("epuisement.rations_de_depart", 0))
 	if rations > 0 and catalogue.a(StringName(Vivres.RATION)):
 		Inventaire.changer(p.sac, Vivres.RATION, "neuf", rations)
-
-
-## Vrai si un membre vivant du groupe porte plus que sa capacité : le groupe marche moins vite.
-func groupe_surcharge() -> bool:
-	return groupe.any(func(p: Personnage) -> bool: return p.pv > 0 and Inventaire.surcharge(p, catalogue, reglages))
 
 
 ## Le butin au sol de cette case, ou {}.

@@ -11,9 +11,10 @@ extends RefCounted
 ##   objet porté en est un, et les objets magiques ou nommés le restent. L'objet voyage
 ##   avec ses données (pas de table d'uid à part, comme dans l'exemple de [03]).
 ##
-## Charge = somme des poids (kg) de l'équipé et du sac ; capacité = Force × 7,5 kg ;
-## au-delà, le personnage est surchargé et le groupe marche 1 case par action au lieu
-## de 2 (proposition de [03] à [01]).
+## Pas de poids d'équipement (Alexandre, 15 déc., Validé) : le sac a une capacité en places
+## (une pile ou un objet unique = 1 place ; un seul sac sert, le meilleur) ; certains objets
+## ne se portent pas (« non_portable »). L'or n'a pas de limite. Capacités de [05], Proposé :
+## sans sac 6, besace 12, sac à dos 20, grand sac de voyage 28, sac sans fond 40, havresac 60.
 
 const EMPLACEMENTS: Array[String] = ["armure", "bouclier", "main_principale", "seconde_main", "munitions",
 	"cape", "amulette", "anneau_1", "anneau_2"]
@@ -112,30 +113,62 @@ static func verser(source: Array, cible: Array) -> void:
 			changer(cible, o["objet"], o["etat"], int(o["nombre"]))
 
 
-# --- Poids et charge ------------------------------------------------------------
+# --- Places du sac ---------------------------------------------------------------
 
-static func poids(objet: String, catalogue: Catalogue) -> float:
+## Vrai si l'objet est un sac (regles.json « inventaire.places_par_sac »).
+static func est_un_sac(objet: String, reglages: Reglages) -> bool:
+	return reglages != null and (reglages.valeur("inventaire.places_par_sac", {}) as Dictionary).has(objet)
+
+
+## Places prises dans le sac : une par pile ou par objet unique, sans compter les sacs.
+static func places_prises(p: Personnage, reglages: Reglages = null) -> int:
+	return p.sac.filter(func(o: Dictionary) -> bool: return not est_un_sac(str(o["objet"]), reglages)).size()
+
+
+## Places du personnage : celles de son meilleur sac (un seul sac sert), sinon « sans_sac ».
+static func places_du_sac(p: Personnage, reglages: Reglages) -> int:
+	var places := int(reglages.valeur("inventaire.sans_sac", 6))
+	var par_sac: Dictionary = reglages.valeur("inventaire.places_par_sac", {})
+	for o: Variant in p.sac + p.equipe.values():
+		if o is Dictionary:
+			places = maxi(places, int(par_sac.get(str(o["objet"]), 0)))
+	return places
+
+
+## Places nouvelles que prendrait cette liste versée dans le sac (une pile déjà présente
+## ne prend pas de place ; un sac non plus).
+static func places_en_plus(source: Array, p: Personnage, reglages: Reglages) -> int:
+	var n := 0
+	var vues := {}
+	for o: Dictionary in source:
+		if est_un_sac(str(o["objet"]), reglages):
+			continue
+		if est_unique(o):
+			n += 1
+		else:
+			var cle := "%s|%s" % [o["objet"], o["etat"]]
+			if not vues.has(cle) and combien(p.sac, str(o["objet"]), str(o["etat"])) == 0:
+				n += 1
+			vues[cle] = true
+	return n
+
+
+## « » si la liste tient dans le sac de p, sinon la raison (sac plein, objet qui ne se porte pas).
+static func raison_sac_plein(source: Array, p: Personnage, catalogue: Catalogue, reglages: Reglages) -> String:
+	for o: Dictionary in source:
+		if non_portable(str(o["objet"]), catalogue):
+			return "Cet objet ne se porte pas : il reste au coffre ou au sol."
+	var libres := places_du_sac(p, reglages) - places_prises(p, reglages)
+	var il_faut := places_en_plus(source, p, reglages)
+	if il_faut > libres:
+		return "Le sac de %s est plein : il faut %d place(s), il en reste %d." % [p.nom, il_faut, maxi(0, libres)]
+	return ""
+
+
+## Vrai si cet objet ne peut pas se porter (attribut « non_portable » de sa fiche).
+static func non_portable(objet: String, catalogue: Catalogue) -> bool:
 	var fiche := catalogue.fiche(StringName(objet)) if catalogue and catalogue.a(StringName(objet)) else null
-	return float(fiche.valeur("poids", 0)) if fiche else 0.0
-
-
-static func poids_de_la_liste(liste: Array, catalogue: Catalogue) -> float:
-	var total := 0.0
-	for o: Dictionary in liste:
-		total += poids(o["objet"], catalogue) * (1 if est_unique(o) else int(o["nombre"]))
-	return total
-
-
-static func charge_kg(p: Personnage, catalogue: Catalogue) -> float:
-	return poids_de_la_liste(p.equipe.values(), catalogue) + poids_de_la_liste(p.sac, catalogue)
-
-
-static func capacite_kg(p: Personnage, reglages: Reglages) -> float:
-	return int(p.caracteristiques.get("force", 10)) * float(reglages.valeur("inventaire.kg_par_force", 7.5))
-
-
-static func surcharge(p: Personnage, catalogue: Catalogue, reglages: Reglages) -> bool:
-	return charge_kg(p, catalogue) > capacite_kg(p, reglages)
+	return fiche != null and bool(fiche.valeur("non_portable", false))
 
 
 # --- Équipement -----------------------------------------------------------------

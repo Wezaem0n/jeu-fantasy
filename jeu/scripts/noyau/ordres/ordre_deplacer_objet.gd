@@ -78,13 +78,20 @@ func verifier(partie: Partie) -> String:
 		if not bool(b["frais"]):
 			return "Reprendre le butin laissé ici prend une action (Ramasser)."
 	var source: Array = liste(partie, de)
+	var deplaces: Array = []
 	if not uid.is_empty():
-		return "" if Inventaire.indice_unique(source, uid) >= 0 else "Cet objet n'est pas là."
-	if nombre < 1:
-		return "Nombre invalide."
-	if Inventaire.combien(source, objet, etat) < nombre:
-		return "Il n'y en a pas assez."
-	return ""
+		var i := Inventaire.indice_unique(source, uid)
+		if i < 0:
+			return "Cet objet n'est pas là."
+		deplaces.append(source[i])
+	else:
+		if nombre < 1:
+			return "Nombre invalide."
+		if Inventaire.combien(source, objet, etat) < nombre:
+			return "Il n'y en a pas assez."
+		deplaces.append({"objet": objet, "etat": etat, "nombre": nombre})
+	var porteur := partie.membre(vers)
+	return Inventaire.raison_sac_plein(deplaces, porteur, partie.catalogue, partie.reglages) if porteur else ""
 
 
 func appliquer(partie: Partie) -> void:

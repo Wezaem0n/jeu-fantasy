@@ -284,14 +284,16 @@
     "rayons": {"sorts-rayon-ardent": 3}
   },
   "inventaire": {
-  "_regle": "R11 (Proposé (provisoire), fil [03]) : capacité de port = Force × 7,5 kg ; au-delà, surchargé : le groupe marche 1 case par action au lieu de 2 (proposition à [01]). Butin laissé au sol effacé à l'aube du 30e jour. Équipement de départ : paquetage_j1.<classe>.equipement_de_depart (cotte de mailles + bouclier + épée longue, CA 18 ; bâton).",
-  "kg_par_force": 7.5,
-  "butin_au_sol_jours": 30,
-  "cases_par_action_surcharge": 1
+  "_regle": "R11 (fil [03]). Pas de poids d'équipement (Alexandre, 15 déc., Validé) : le sac a une capacité en places (une pile ou un objet unique = 1 place), certains objets pourront être « non_portable ». Capacités de [05] (Proposé) : sans sac 6 places, besace 12, sac à dos 20, grand sac de voyage 28, sac sans fond 40, havresac magique 60 ; un seul sac sert (le meilleur) ; les sacs ne prennent pas de place ; l'or n'a pas de limite. Le sac plein bloque Ramasser et le passage d'un objet vers le sac. Butin laissé au sol effacé à l'aube du 30e jour (Proposé (provisoire)). Équipement de départ : paquetage_j1.<classe>.equipement_de_depart (cotte de mailles + bouclier + épée longue, CA 18 ; bâton).",
+  "sans_sac": 6,
+  "sac_de_depart": "equipement-sac_a_dos",
+  "places_par_sac": {"equipement-besace": 12, "equipement-sac_a_dos": 20, "equipement-grand_sac_de_voyage": 28, "objet_magique-sac_sans_fond": 40, "objet_magique-havresac_magique": 60},
+  "butin_au_sol_jours": 30
  },
  "marche": {
     "_regle": "Marche sur la carte (Validé : 2 points par action, 8 cases par jour). Les points non dépensés restent jusqu'au crépuscule ([01]). Types de case infranchissables à pied ([01]).",
-    "types_infranchissables": ["Pic infranchissable"]
+    "types_infranchissables": ["Pic infranchissable"],
+    "points_par_action": 2
   },
   "lumiere": {
     "_regle": "Lumière en combat ([02] 2.3 et decor_j1.json, D&D ; Proposé (provisoire), fil [06]) : le jour, vive, mais faible sous le couvert dense (toute la Forêt dense, lisière de la Clairière) ; la nuit, faible à découvert (lune ; ténèbres si nuit sans lune) et ténèbres sous le couvert (Forêt dense, lisière de la Clairière, abords des arbres du Bosquet et du Ruisseau, fond du Vallon), avec le feu du camp, si le camp a un feu (vive 4 cases, faible 4 de plus), au milieu des héros ; obscurité dans un site (donjon). Torche : vive sur 4 cases, faible sur 4 de plus ; quand le plan a des ténèbres, chaque héros ou humanoïde sans vision dans le noir en porte une (la main prise n'est pas encore comptée ; pas de torche pour les bêtes et les autres créatures). Vision dans le noir, à sa portée : obscurité vue comme lumière faible, faible comme vive. On ne voit pas une créature dans l'obscurité : désavantage pour l'attaquer, avantage pour elle. Chaque camp vise d'abord ce que ses unités voient, sinon il va au bruit. Pas encore : torches murales du donjon, sorts de lumière et de ténèbres.",

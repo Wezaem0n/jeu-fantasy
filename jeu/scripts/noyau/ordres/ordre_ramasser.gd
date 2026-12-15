@@ -31,7 +31,7 @@ func verifier(partie: Partie) -> String:
 		return "Rien au sol ici."
 	if partie.horloge.actions_restantes() < 1:
 		return "Il ne reste plus d'action aujourd'hui."
-	return ""
+	return Inventaire.raison_sac_plein(partie.butin_sur(partie.position)["objets"], p, partie.catalogue, partie.reglages)
 
 
 func appliquer(partie: Partie) -> void:

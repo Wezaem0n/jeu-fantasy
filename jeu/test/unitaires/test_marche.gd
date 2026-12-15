@@ -150,8 +150,9 @@ func test_le_pic_infranchissable_ne_se_traverse_pas_a_pied() -> void:
 ## (Validé par Alexandre, option A de Q1 de [01]).
 func test_une_case_trop_chere_fait_attendre_en_gardant_les_points() -> void:
 	var partie := _partie()
-	Inventaire.changer(partie.heros_principal().sac, "equipement-armures-lourdes", "neuf", 10)
-	assert_true(partie.groupe_surcharge())
+	var d: Dictionary = partie.reglages._donnees.duplicate(true)
+	(d["marche"] as Dictionary)["points_par_action"] = 1
+	partie.reglages = Reglages.depuis_dict(d)
 	assert_eq(OrdreMarcher.points_par_action(partie), 1)
 	for c: Vector2i in partie.monde().cases:
 		if partie.monde().cout(c) != 2 or not partie.population().groupes_sur(c).is_empty():

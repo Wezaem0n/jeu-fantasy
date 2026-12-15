@@ -1508,6 +1508,7 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 	evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
 	if cible.camp == Combattant.MONSTRES:
 		_tester_le_repli(cible)
+		_tester_le_dernier(cible)
 	if cible.pv <= 0:
 		if cible.est_personnage:
 			var en_trop := -cible.pv
@@ -1995,7 +1996,8 @@ func _etats_fin_de_tour(c: Combattant) -> void:
 # --- Moral, fuite et fin -------------------------------------------------------
 
 ## Test de moral d'un groupe de monstres (Sagesse DD 10 avec le meilleur modificateur) :
-## au premier mort, quand la moitié est hors de combat, quand le chef tombe.
+## au premier mort, quand la moitié est hors de combat, quand le chef tombe, quand le
+## dernier est sous 25 % de ses PV.
 func _tester_moral(camp: StringName, raison: String) -> void:
 	var groupe := combattants.filter(func(c: Combattant) -> bool: return c.camp == camp)
 	var hors := groupe.filter(func(c: Combattant) -> bool: return not c.est_present()).size()
@@ -2022,6 +2024,18 @@ func _tester_moral(camp: StringName, raison: String) -> void:
 	for c: Combattant in vivants:
 		c.en_fuite = true
 	evenement.emit(&"moral_brise", {"camp": String(camp)})
+
+
+## [02], 15 déc. : un monstre resté seul de son groupe et sous 25 % de ses PV teste le
+## moral du groupe (une fois par combat).
+func _tester_le_dernier(c: Combattant) -> void:
+	if c.pv <= 0 or c.pv * 4 >= c.pv_max or c.en_fuite or _moral_teste.has("seul"):
+		return
+	var presents := combattants.filter(func(m: Combattant) -> bool:
+		return m.camp == c.camp and m.est_present() and m.pv > 0)
+	var tombes := combattants.filter(func(m: Combattant) -> bool: return m.camp == c.camp).size() - presents.size()
+	if presents.size() == 1 and tombes > 0:
+		_tester_moral(c.camp, "seul")
 
 
 ## Morts-vivants sans esprit et créatures artificielles ne connaissent pas la peur.
@@ -2364,9 +2378,12 @@ func _finir_les_attaques(c: Combattant, attaque: Dictionary) -> void:
 		attaquer(c, _plus_faible(c, a_portee), c.attaques.find(attaque))
 
 
-## Sans ennemi au contact, secouer un allié endormi au contact.
+## Sans ennemi au contact, secouer un allié endormi au contact. Les bêtes et les monstres
+## d'Intelligence 5 ou moins ne le font pas ([02], 15 déc. : aucun profil ne le prévoit).
 func _ia_reveiller(c: Combattant) -> bool:
 	if not ennemis_debout_au_contact(c).is_empty():
+		return false
+	if c.camp == Combattant.MONSTRES and (c.type_creature == "bete" or c.intelligence <= 5):
 		return false
 	for allie in allies_de(c):
 		if raison_reveiller(c, allie).is_empty():

@@ -109,10 +109,10 @@ func test_resurrection_rappel_a_la_vie_puis_grand_temple() -> void:
 		partie.executer(OrdreFinirJournee.new())
 	assert_eq(OrdreRessusciter.prix_du_jour(heros, partie.horloge.jour, partie.reglages), 2000 + 10 * 40 * 40, "après 10 jours : grand temple")
 	partie.tresor_pc = (2000 + 10 * 40 * 40) * 100
-	assert_eq(partie.executer(OrdreRessusciter.new(heros.identifiant)), "")
+	assert_eq(partie.executer(OrdreRessusciter.new(heros.identifiant, false)), "")
 	assert_false(heros.mort)
 	assert_eq(heros.pv, 1)
-	assert_eq(heros.role, &"compagnon", "Brune reste à la tête : il revient en compagnon")
+	assert_eq(heros.role, &"compagnon", "le joueur garde Brune à la tête : il revient en compagnon")
 	assert_eq(partie.heros_principal(), brune)
 	assert_eq(heros.niveau, 39, "niveau 40 × 0,975 = 39")
 	assert_eq(partie.tresor_pc, 0)
@@ -191,3 +191,17 @@ func test_l_aube_previent_quand_il_ne_reste_qu_un_heros() -> void:
 	partie.executer(OrdreFinirJournee.new())
 	assert_eq(avis.size(), 1, "une fois par partie")
 	assert_eq(avis[0]["nom"], "Aldric")
+
+
+func test_par_defaut_le_ressuscite_reprend_la_tete() -> void:
+	var partie := _partie()
+	var heros := partie.heros_principal()
+	assert_eq(partie.ajouter_compagnon(_compagnon("Brune")), "")
+	var brune := partie.groupe[1]
+	partie.faire_mourir(heros, "Flèche")
+	partie.executer(OrdreChoisirChef.new(brune.identifiant))
+	partie.grands_temples.append("grand-temple-essai")
+	partie.tresor_pc = 100000000
+	assert_eq(partie.executer(OrdreRessusciter.new(heros.identifiant)), "")
+	assert_eq(partie.heros_principal(), heros)
+	assert_eq(brune.role, &"compagnon")

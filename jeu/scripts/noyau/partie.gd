@@ -62,6 +62,8 @@ var rencontres_jouees: int = 0
 var tresor_pc: int = 0
 ## Les candidats de l'auberge de la capitale : [{personnage (dict), prime_po}].
 var candidats_auberge: Array[Dictionary] = []
+## Les PNJ aventuriers des autres lieux de la carte (PoolPnj, Validé le 15 déc.).
+var pnj_pool: Array[Dictionary] = []
 ## Le marchand de la ville de départ (Marchand), ou null pour une partie d'essai.
 var marchand: Marchand
 ## Le coffre de la ville (R11 de [03]) : piles {objet, etat, nombre} et objets uniques,
@@ -380,6 +382,8 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 	partie.quetes.append(QueteJ1.generer(depart.seed_partie, partie.monde(), partie.ville.case_ville, partie.reglages))
 	partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
 		catalogue_du_jeu, partie.reglages)
+	PoolPnj.donner_m(partie.candidats_auberge, depart.seed_partie, partie.reglages)
+	partie.pnj_pool = PoolPnj.depart(depart.seed_partie, partie.monde(), catalogue_du_jeu, partie.reglages)
 	# La ville et ses environs sont connus au départ (Vision, [01]).
 	var autour := int(partie.reglages.valeur("vision.connu_autour_de_la_ville", 2))
 	for c in partie.monde().cases:
@@ -454,6 +458,23 @@ func faire_mourir(personnage: Personnage, cause: String) -> void:
 	_evaluer_fin()
 
 
+## Les PNJ aventuriers au changement de mois (PoolPnj) : progression, départs, arrivées.
+func _pnj_du_mois(mois: int) -> void:
+	if lancement == null:
+		return
+	var jour := horloge.jour
+	PoolPnj.progresser(candidats_auberge, jour, hasard.seed_partie, catalogue, reglages)
+	PoolPnj.progresser(pnj_pool, jour, hasard.seed_partie, catalogue, reglages)
+	PoolPnj.departs(pnj_pool, jour, hasard.seed_partie, monde(), reglages)
+	var moyen := 0.0
+	for p in groupe:
+		moyen += p.niveau
+	moyen /= maxi(1, groupe.size())
+	var arrives := PoolPnj.arrivees(pnj_pool, mois, jour, position, moyen, hasard.seed_partie, monde(), catalogue, reglages)
+	for e in arrives:
+		bus.annoncer(&"pnj_arrive", {"lieu": str(e["lieu"]), "nom": str(e["personnage"].get("nom", ""))})
+
+
 ## Rapport de l'aube ([04], Proposé) : une fois par partie, quand il ne reste qu'un héros.
 func _avertir_du_dernier_heros() -> void:
 	if dernier_heros_averti or lancement == null or groupe.size() != 1 or morts.is_empty():
@@ -518,18 +539,26 @@ func _evaluer_fin() -> void:
 		terminer(&"defaite", "Tous les héros sont morts.")
 
 
-## Un mort revient (résurrection payée, OrdreRessusciter). L'ancien héros principal
-## reprend la tête s'il n'y a plus de héros principal, sinon il revient en compagnon.
-func ressusciter(mort: Personnage) -> void:
+## Un mort revient (résurrection payée, OrdreRessusciter). « prend_la_tete » (par défaut,
+## Provisoire : [03] propose que le joueur choisisse) : il devient héros principal et
+## l'actuel redevient compagnon ; sinon il revient en compagnon. Sans héros principal, il
+## prend la tête.
+func ressusciter(mort: Personnage, prend_la_tete: bool = true) -> void:
 	morts.erase(mort)
 	mort.mort = false
 	mort.cause_de_mort = ""
 	mort.jour_de_mort = 0
 	mort.pv = 1
 	mort.reprise_dans = 0
-	if heros_principal() == null and not chef_a_choisir:
+	var actuel := heros_principal()
+	if actuel == null or prend_la_tete:
+		if actuel:
+			actuel.role = &"compagnon"
+			if actuel.statut == &"":
+				actuel.statut = &"solde"
 		mort.role = &"heros_principal"
 		groupe.push_front(mort)
+		chef_a_choisir = false
 	else:
 		if mort.role == &"heros_principal":
 			mort.role = &"compagnon"
@@ -592,6 +621,7 @@ func vers_dict() -> Dictionary:
 		"camp": String(camp),
 		"tresor_pc": tresor_pc,
 		"candidats_auberge": candidats_auberge.duplicate(true),
+		"pnj_pool": pnj_pool.duplicate(true),
 		"journal_ordres": journal_ordres.duplicate(true),
 		"ville": ville.vers_dict() if ville else {},
 		"position": [position.x, position.y],
@@ -650,9 +680,9 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	partie.camp = StringName(str(donnees.get("camp", "cache")))
 	partie.tresor_pc = int(donnees.get("tresor_pc", 0))
 	for candidat: Dictionary in donnees.get("candidats_auberge", []):
-		# Repasser par Personnage remet les nombres du JSON en entiers.
-		partie.candidats_auberge.append({"personnage": Personnage.depuis_dict(candidat.get("personnage", {})).vers_dict(),
-			"prime_po": int(candidat.get("prime_po", 0))})
+		partie.candidats_auberge.append(_entree_pnj_relue(candidat))
+	for entree: Dictionary in donnees.get("pnj_pool", []):
+		partie.pnj_pool.append(_entree_pnj_relue(entree))
 	for ordre: Dictionary in donnees.get("journal_ordres", []):
 		# Repasser par l'ordre remet les nombres du JSON dans leur type (entiers, cases).
 		var relu := Ordres.depuis_dict(ordre)
@@ -1069,6 +1099,11 @@ func _sur_aube(jour: int) -> void:
 		if marchand and semaine != marchand.semaine:
 			marchand.nouvelle_semaine(hasard.seed_partie, VILLE_DE_DEPART, semaine, reglages, ville.habitants)
 			bus.annoncer(&"marchand_nouvelle_semaine", {"semaine": semaine, "jour": jour})
+			# L'auberge de la ville attire 1 PNJ du pool par semaine ; sans auberge, rien.
+			if ville.nombre(&"batiments-auberge") > 0:
+				var venu := PoolPnj.attirer_a_l_auberge(pnj_pool, candidats_auberge, ville.case_ville, jour, monde(), reglages)
+				if not venu.is_empty():
+					bus.annoncer(&"pnj_a_l_auberge", {"nom": str(venu["personnage"].get("nom", ""))})
 	_payer_les_salaires()
 	_annoncer_les_anneaux_prets(jour)
 	_avertir_du_dernier_heros()
@@ -1156,4 +1191,15 @@ func _sur_fin_de_mois(mois: int) -> void:
 	# mises à jour soient toujours les mêmes, quel que soit le moment où on la regarde.
 	var bilan := population().mise_a_jour_du_mois(monde(), catalogue, reglages, mois)
 	bus.annoncer(&"population_mise_a_jour", bilan.merged({"mois": mois}))
+	_pnj_du_mois(mois)
 	bus.annoncer(&"fin_de_mois", {"mois": mois})
+
+
+## Une entrée de PNJ relue du JSON : repasser par Personnage remet les nombres en entiers.
+static func _entree_pnj_relue(d: Dictionary) -> Dictionary:
+	var e := {"personnage": Personnage.depuis_dict(d.get("personnage", {})).vers_dict(), "prime_po": int(d.get("prime_po", 0))}
+	if d.has("m"):
+		e["m"] = float(d["m"])
+		e["lieu"] = str(d.get("lieu", ""))
+		e["jour"] = int(d.get("jour", 1))
+	return e

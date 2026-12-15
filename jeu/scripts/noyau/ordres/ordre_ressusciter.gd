@@ -12,10 +12,14 @@ extends Ordre
 ## temple ne sont pas encore comptés (à venir avec les religions et la carte des lieux).
 
 var personnage: String = ""
+## Vrai (par défaut) : le ressuscité devient héros principal ; faux : il revient en compagnon
+## (Provisoire : [03] propose que le joueur choisisse, le ressuscité par défaut).
+var prend_la_tete: bool = true
 
 
-func _init(id_mort: String = "") -> void:
+func _init(id_mort: String = "", a_la_tete: bool = true) -> void:
 	personnage = id_mort
+	prend_la_tete = a_la_tete
 
 
 func type() -> StringName:
@@ -23,11 +27,12 @@ func type() -> StringName:
 
 
 func parametres() -> Dictionary:
-	return {"personnage": personnage}
+	return {"personnage": personnage, "prend_la_tete": prend_la_tete}
 
 
 func charger_parametres(donnees: Dictionary) -> void:
 	personnage = str(donnees.get("personnage", ""))
+	prend_la_tete = bool(donnees.get("prend_la_tete", true))
 
 
 ## Rappel à la vie (dans le délai) : drapeau options.groupe.resurrection ([03] 8b, A).
@@ -81,5 +86,5 @@ func appliquer(partie: Partie) -> void:
 	var facteur := float(partie.reglages.valeur("resurrection.facteur_niveau", 0.975))
 	mort.xp = Progression.xp_pour_niveau_fractionnaire(Progression.niveau_fractionnaire(mort.xp) * facteur)
 	Progression.recalculer(mort, partie.hasard.seed_partie, partie.catalogue)
-	partie.ressusciter(mort)
+	partie.ressusciter(mort, prend_la_tete)
 	partie.horloge.terminer_actions(1)

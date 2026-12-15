@@ -203,6 +203,18 @@
     }
   },
 
+  "pnj_aventuriers": {
+    "_regle": "Pool de PNJ aventuriers (Alexandre, 15 déc., Validé : une seule règle avec ou sans ville, remplace R2 et les candidats tirés de l'auberge). Chiffres Proposés ([03], progression-groupe/pnj_aventuriers.json ; [05], nomade_v1.json) : départ 1 par village non hostile, 2 à la plaque tournante, 3 par ville de faction non hostile ; m de 0,5 à 1,0, ou 1,2 une fois sur 10 ; niveau = arrondi(m × niveau_normal(jour)), mis à jour chaque mois ; arrivées 1 par mois pour 5 lieux (au moins 1), dans un lieu à 40 cases ou moins du groupe, 1 sur 4 avec le plancher √(L̄² − 670) ; au plus 3 par lieu ; départ vers un autre lieu après 90 jours ; l'auberge de la ville attire 1 PNJ par semaine. Provisoire (fil [06]) : tous les villages non hostiles comptent comme ayant une auberge.",
+    "m_min": 0.5,
+    "m_max": 1.0,
+    "m_fort": 1.2,
+    "chance_fort_pct": 10,
+    "lieux_par_arrivee": 5,
+    "portee_cases": 40,
+    "attires_pct": 25,
+    "max_par_lieu": 3,
+    "depart_apres_jours": 90
+  },
   "auberge": {
     "_regle": "Proposé (provisoire) (doc [06] tranche J1 ; [03] R2, Proposé ; détail à venir de [03]) : 1 à 2 candidats dès le jour 1, niveau du marché 0,5 à 1,0 × le niveau du joueur normal du jour (niveau L au jour 0,18 × (L² − 1)). Prime = le plus grand de 50 × N et 5 × N² po (Proposé). Salaire 3 × 1,06^N po par jour (Validé), payé à l'aube ; impayé, le compagnon s'en va (Proposé (provisoire)).",
     "_part": "Compagnons à la solde ou à la part ([03], 10 décembre, Proposé (provisoire)) : préférence tirée à l'auberge (chance_preference_part %), statut = préférence au recrutement (Validé). À la part : prime max(25 × N, 2,5 × N²), pas de salaire, 10 % de l'or de chaque butin où il était (avant la bourse) et 10 % du prix de vente des objets uniques de ces butins. Changer de statut : 1 action en ville, 1 fois par mois ; part → solde en payant la différence de prime ; solde → part sans frais si la préférence est la part, sinon à une affinité de +5, ou après 90 jours de service continu tant que l'affinité n'existe pas (prime non rendue).",

@@ -28,6 +28,35 @@ fiche = {
 "portee": 12,
 "type_degats": "necrotique"
 }],
+"capacites": ["capacites-resistance-legendaire", "capacites-multiattaque", "capacites-paralysie-au-contact", "capacites-actions-legendaires", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"nombre": 3,
+"options": ["Regard horrifique (terreur)", "Téléportation funeste (2d10 nécrotiques)", "Trouble vital (9d6, Con DD 20)"]
+},
+"capacites-multiattaque": {
+"attaques": "Contact paralysant ou Explosion occulte",
+"nombre": 3
+},
+"capacites-paralysie-au-contact": {
+"attaque": "contact_paralysant",
+"dd": null,
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"exclus": "aucun",
+"sauvegarde_chaque_tour": false
+},
+"capacites-resistance-legendaire": {
+"par_jour": 4
+},
+"capacites-sorts-innes": {
+"carac": "intelligence",
+"dd": 20,
+"sorts": ["sorts-boule-de-feu", "sorts-detection-de-la-magie", "sorts-detection-des-pensees", "sorts-dissipation-de-la-magie", "sorts-eclair", "sorts-invisibilite", "sorts-main-du-mage", "sorts-animation-des-morts", "sorts-changement-de-plan", "sorts-porte-dimensionnelle", "sorts-chaine-d-eclairs", "sorts-doigt-de-mort", "sorts-mot-de-pouvoir-mortel", "sorts-bouclier", "sorts-contresort"]
+}
+},
 "caracteristiques": {
 "charisme": 16,
 "constitution": 16,

@@ -28,6 +28,37 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-paralysie-au-contact", "capacites-puanteur", "capacites-poison-a-la-touche"],
+"capacites_parametres": {
+"capacites-paralysie-au-contact": {
+"attaque": "griffe",
+"dd": 10,
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"exclus": "aucun",
+"sauvegarde_chaque_tour": false
+},
+"capacites-poison-a-la-touche": {
+"attaque": "morsure",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 2
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "necrotique"
+},
+"capacites-puanteur": {
+"dd": 10
+}
+},
 "caracteristiques": {
 "charisme": 8,
 "constitution": 10,

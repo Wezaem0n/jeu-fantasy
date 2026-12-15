@@ -1893,7 +1893,7 @@ func _conditions_vraies(conditions: Variant, a: Combattant, cible: Combattant, a
 					return false
 			"ennemi_vu", "cible_vue", "attaquant_vu":
 				pass # pas encore d'invisibilité ni de créature cachée
-			"toucher":
+			"toucher", "toutes":
 				pass
 			"pv_au_moins_1":
 				if a.pv < 1:
@@ -2165,18 +2165,31 @@ func _ia_monstre(c: Combattant) -> void:
 		var visees := cibles.filter(func(e: Combattant) -> bool: return allies_de(c).any(func(x: Combattant) -> bool: return x.est_debout() and au_contact(x, e)))
 		if not visees.is_empty():
 			cible = _plus_proche(c, visees)
-	var coup := _meilleure_attaque(c, c.attaques_au_contact())
+	# Multiattaque « (ou Griffe paralysante) » : l'attaque à part sert seule tant que la cible
+	# n'est pas paralysée, puis la série sans elle (goule 2024, [02] 15 déc.).
+	var a_part := c.attaques_au_contact().filter(func(a: Dictionary) -> bool:
+		return not c.attaque_a_part.is_empty() and RecettesMonstres.nom_normalise(str(a["nom"])).begins_with(c.attaque_a_part))
+	var serie := c.attaques_au_contact().filter(func(a: Dictionary) -> bool: return not a_part.has(a))
+	if serie.is_empty():
+		serie = c.attaques_au_contact()
+	var coup := _meilleure_attaque(c, serie)
 	if coup.is_empty():
 		return
 	if not c.cibles_preferees.is_empty():
 		cible = _choisir_cible(c, cibles, coup)
+	if not a_part.is_empty() and not cible.a_etat(&"etats-paralyse"):
+		if not au_contact(c, cible):
+			_s_approcher(c, cible, 1)
+		if c.est_debout() and au_contact(c, cible) and c.actions > 0:
+			attaquer(c, cible, c.attaques.find(a_part[0]))
+			c.attaques_restantes = 0
+		return
 	if not au_contact(c, cible):
 		_s_approcher(c, cible, 1)
 	if c.est_debout() and au_contact(c, cible) and c.actions > 0:
 		attaquer(c, cible, c.attaques.find(coup))
 		# Multiattaque (recettes de [02]) : les autres attaques de l'action, chacune à son
 		# tour (morsure puis griffes, épée puis Absorption de vie).
-		var serie := c.attaques_au_contact()
 		var rang_dans_la_serie := serie.find(coup)
 		while issue.is_empty() and c.est_debout() and c.attaques_restantes > 0:
 			rang_dans_la_serie = (rang_dans_la_serie + 1) % serie.size()

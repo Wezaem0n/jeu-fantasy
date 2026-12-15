@@ -22,6 +22,13 @@ fiche = {
 "portee": 1,
 "type_degats": "necrotique"
 }],
+"capacites": ["capacites-absorption-de-vie", "capacites-intangible", "capacites-sensibilite-au-soleil"],
+"capacites_parametres": {
+"capacites-absorption-de-vie": {
+"attaque": "absorption_de_vie",
+"dd": null
+}
+},
 "caracteristiques": {
 "charisme": 11,
 "constitution": 11,

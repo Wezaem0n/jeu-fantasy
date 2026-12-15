@@ -23,6 +23,37 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-poison-a-la-touche", "capacites-malediction-au-contact", "capacites-injonction-lugubre", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-malediction-au-contact": {
+"attaque": "contact_maudit",
+"effets": ["pas_de_benefice_des_repos"]
+},
+"capacites-multiattaque": {
+"attaques": "3 Contacts maudits +3d12 nécrotiques",
+"nombre": 3
+},
+"capacites-poison-a-la-touche": {
+"attaque": "contact_maudit",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 12,
+"nombre": 3
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "necrotique"
+},
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 18,
+"sorts": ["sorts-deguisement", "sorts-detection-de-la-magie", "sorts-detection-des-pensees", "sorts-illusion-mineure", "sorts-main-du-mage", "sorts-changement-de-plan", "sorts-image-majeure", "sorts-invisibilite", "sorts-vol"]
+}
+},
 "caracteristiques": {
 "charisme": 20,
 "constitution": 18,

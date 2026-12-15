@@ -28,6 +28,18 @@ fiche = {
 "portee": 12,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "Masse d'armes tonitruante ou Nuage de tonnerre (Neutralisé)",
+"nombre": 2
+},
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 15,
+"sorts": ["sorts-detection-de-la-magie", "sorts-lumiere", "sorts-nappe-de-brouillard", "sorts-controle-du-climat", "sorts-forme-gazeuse", "sorts-telekinesie", "sorts-foulee-brumeuse"]
+}
+},
 "caracteristiques": {
 "charisme": 16,
 "constitution": 22,

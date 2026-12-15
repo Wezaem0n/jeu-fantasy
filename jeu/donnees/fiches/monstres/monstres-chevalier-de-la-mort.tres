@@ -28,6 +28,21 @@ fiche = {
 "portee": 20,
 "type_degats": "feu"
 }],
+"capacites": ["capacites-multiattaque", "capacites-parade", "capacites-orbe-de-feu-infernal", "capacites-resistance-a-la-magie", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "3 épées longues",
+"nombre": 3
+},
+"capacites-parade": {
+"bonus": 6
+},
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 18,
+"sorts": ["sorts-commandement", "sorts-immobilisation-de-personne", "sorts-fleau", "sorts-dissipation-de-la-magie", "sorts-bannissement"]
+}
+},
 "caracteristiques": {
 "charisme": 18,
 "constitution": 20,

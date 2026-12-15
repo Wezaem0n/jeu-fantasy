@@ -28,6 +28,18 @@ fiche = {
 "portee": 20,
 "type_degats": "feu"
 }],
+"capacites": ["capacites-multiattaque", "capacites-sorts-innes", "capacites-resistance-a-la-magie"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "3 Jaillissements arcaniques (4 pour l'archimage)",
+"nombre": 3
+},
+"capacites-sorts-innes": {
+"carac": "intelligence",
+"dd": 14,
+"sorts": ["sorts-armure-du-mage", "sorts-detection-de-la-magie", "sorts-boule-de-feu", "sorts-invisibilite", "sorts-cone-de-froid", "sorts-vol", "sorts-foulee-brumeuse", "sorts-bouclier", "sorts-contresort", "sorts-eclair"]
+}
+},
 "caracteristiques": {
 "charisme": 11,
 "constitution": 11,

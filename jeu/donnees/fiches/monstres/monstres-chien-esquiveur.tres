@@ -22,6 +22,13 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-teleportation-courte"],
+"capacites_parametres": {
+"capacites-teleportation-courte": {
+"cases": 8,
+"recharge": "4-6"
+}
+},
 "caracteristiques": {
 "charisme": 11,
 "constitution": 12,

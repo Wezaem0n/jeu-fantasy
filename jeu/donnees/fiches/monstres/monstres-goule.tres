@@ -28,6 +28,38 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-poison-a-la-touche", "capacites-paralysie-au-contact"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "2 Morsures +1d6 nécrotiques (ou Griffe paralysante)",
+"nombre": 2
+},
+"capacites-paralysie-au-contact": {
+"attaque": "griffe",
+"dd": 10,
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"exclus": "cible_pas_elfe",
+"sauvegarde_chaque_tour": false
+},
+"capacites-poison-a-la-touche": {
+"attaque": "morsure",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 1
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "necrotique"
+}
+},
 "caracteristiques": {
 "charisme": 6,
 "constitution": 10,

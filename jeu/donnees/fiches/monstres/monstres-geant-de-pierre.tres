@@ -28,6 +28,22 @@ fiche = {
 "portee": 12,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-lancer-de-rocher"],
+"capacites_parametres": {
+"capacites-lancer-de-rocher": {
+"des": {
+"bonus": 6,
+"faces": 8,
+"nombre": 2
+},
+"effet": "à terre sans jet (taille G au plus)",
+"portee": 12
+},
+"capacites-multiattaque": {
+"attaques": "Gourdin de pierre ou Rocher",
+"nombre": 2
+}
+},
 "caracteristiques": {
 "charisme": 9,
 "constitution": 20,

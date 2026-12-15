@@ -16,6 +16,16 @@ catalogue = {
 }
 fiche = {
 "attaques": [],
+"capacites": ["capacites-hurlement", "capacites-siphon-de-vie", "capacites-resistance-legendaire", "capacites-immunite-armes-ordinaires", "capacites-actions-legendaires"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"nombre": 3,
+"options": ["vol", "nuage de poussière", "siphon d'énergie (2)", "malédiction viciée (3)"]
+},
+"capacites-resistance-legendaire": {
+"par_jour": 3
+}
+},
 "caracteristiques": {
 "charisme": 20,
 "constitution": 10,

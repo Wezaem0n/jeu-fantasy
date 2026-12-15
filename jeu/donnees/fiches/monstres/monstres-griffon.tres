@@ -28,6 +28,18 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-agrippe-a-la-touche"],
+"capacites_parametres": {
+"capacites-agrippe-a-la-touche": {
+"attaque": "saignee",
+"dd": 14,
+"entrave": false
+},
+"capacites-multiattaque": {
+"attaques": "2 Saignées",
+"nombre": 2
+}
+},
 "caracteristiques": {
 "charisme": 8,
 "constitution": 16,

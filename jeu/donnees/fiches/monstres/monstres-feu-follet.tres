@@ -22,6 +22,7 @@ fiche = {
 "portee": 1,
 "type_degats": "foudre"
 }],
+"capacites": ["capacites-festin-d-essence-vitale", "capacites-intangible"],
 "caracteristiques": {
 "charisme": 11,
 "constitution": 10,

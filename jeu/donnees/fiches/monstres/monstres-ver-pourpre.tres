@@ -28,6 +28,41 @@ fiche = {
 "portee": 2,
 "type_degats": "poison"
 }],
+"capacites": ["capacites-multiattaque", "capacites-poison-a-la-touche", "capacites-agrippe-a-la-touche", "capacites-avaler"],
+"capacites_parametres": {
+"capacites-agrippe-a-la-touche": {
+"attaque": "morsure",
+"dd": 19,
+"entrave": true
+},
+"capacites-avaler": {
+"degats": {
+"bonus": 0,
+"faces": 6,
+"nombre": 5
+},
+"sortie": "30 dégâts en un tour depuis l'intérieur, Con DD 21 ; 2024 : action bonus, JS For DD 19, cible agrippée"
+},
+"capacites-multiattaque": {
+"attaques": "Dard caudal + Morsure",
+"nombre": 2
+},
+"capacites-poison-a-la-touche": {
+"attaque": "dard",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 10
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "poison"
+}
+},
 "caracteristiques": {
 "charisme": 4,
 "constitution": 22,

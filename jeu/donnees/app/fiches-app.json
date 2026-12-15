@@ -5550,8 +5550,14 @@
      "xp_donnee": 50,
      "capacites": [
       "capacites-tactique-de-meute",
-      "capacites-morsure-qui-renverse"
-     ]
+      "capacites-renverse-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-renverse-a-la-touche": {
+       "attaque": "morsure",
+       "taille_max": "moyenne"
+      }
+     }
     }
    },
    {
@@ -5742,7 +5748,21 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-renverse-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "griffe + morsure (brun) ; 2 Saignées (noir, polaire)"
+      },
+      "capacites-renverse-a-la-touche": {
+       "attaque": "griffe",
+       "taille_max": "grande"
+      }
+     }
     }
    },
    {
@@ -5835,7 +5855,24 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 50
+     "xp_donnee": 50,
+     "capacites": [
+      "capacites-charge",
+      "capacites-fureur-du-peril"
+     ],
+     "capacites_parametres": {
+      "capacites-charge": {
+       "bonus": {
+        "nombre": 1,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "a_terre": "toujours",
+       "taille_max": "moyenne",
+       "suite": null
+      }
+     }
     }
    },
    {
@@ -5935,7 +5972,22 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-tactique-de-meute",
+      "capacites-multiattaque",
+      "capacites-rugissement"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Saignées (une peut être Rugissement)"
+      },
+      "capacites-rugissement": {
+       "dd": 11,
+       "note": "2024 lion : Effrayé jusqu'au début de son tour suivant, rayon 3 cases ; pas la version du sphinx"
+      }
+     }
     }
    },
    {
@@ -6323,7 +6375,10 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 10
+     "xp_donnee": 10,
+     "capacites": [
+      "capacites-tactique-de-meute"
+     ]
     }
    },
    {
@@ -6416,7 +6471,23 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 50
+     "xp_donnee": 50,
+     "capacites": [
+      "capacites-charge"
+     ],
+     "capacites_parametres": {
+      "capacites-charge": {
+       "bonus": {
+        "nombre": 2,
+        "faces": 4,
+        "bonus": 0
+       },
+       "dd": null,
+       "a_terre": "toujours",
+       "taille_max": "grande",
+       "suite": null
+      }
+     }
     }
    },
    {
@@ -7450,7 +7521,32 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-poison-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Saignées +1d6 radiants"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 1,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "radiant",
+       "attaque": "saignee",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      }
+     }
     }
    },
    {
@@ -7817,14 +7913,31 @@
      "version": "v1",
      "xp_donnee": 200,
      "capacites": [
-      "capacites-morsure-venimeuse",
+      "capacites-poison-a-la-touche",
       "capacites-toile",
       "capacites-pattes-d-araignee"
      ],
      "recharges": {
       "capacites-toile": "recharge_5_6"
      },
-     "note_combat": "Toile en recharge 5-6 (charges : 1, regagnee sur 5 ou 6 au debut de son tour). Taille 2 = Grande."
+     "note_combat": "Toile en recharge 5-6 (charges : 1, regagnee sur 5 ou 6 au debut de son tour). Taille 2 = Grande.",
+     "capacites_parametres": {
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 2,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "poison",
+       "attaque": "morsure",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      }
+     }
     }
    },
    {
@@ -9424,7 +9537,47 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 1800
+     "xp_donnee": 1800,
+     "capacites": [
+      "capacites-resistance-a-la-magie",
+      "capacites-resistance-legendaire",
+      "capacites-multiattaque",
+      "capacites-toucher-guerisseur",
+      "capacites-actions-legendaires",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-resistance-legendaire": {
+       "par_jour": 3
+      },
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Corne radiante + Sabots"
+      },
+      "capacites-toucher-guerisseur": {
+       "note": "2024 : Faveur de la licorne, action bonus 3/jour : restauration partielle ou soins"
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "options": [
+        "Corne la première (demi-vitesse sans opportunité + Corne radiante)",
+        "Pavois chatoyant (3d6 PV temporaires et +2 CA)"
+       ]
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-detection-du-mal-et-du-bien",
+        "sorts-druidisme",
+        "sorts-apaisement-des-emotions",
+        "sorts-dissipation-du-mal-et-du-bien",
+        "sorts-enchevetrement",
+        "sorts-mot-de-retour",
+        "sorts-passage-sans-trace"
+       ],
+       "carac": "charisme",
+       "dd": 14
+      }
+     }
     }
    },
    {
@@ -9709,7 +9862,30 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 8400
+     "xp_donnee": 8400,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-resistance-a-la-magie",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "2 sabots + corne"
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-lumieres-dansantes",
+        "sorts-soins",
+        "sorts-vol",
+        "sorts-invisibilite-superieure",
+        "sorts-bouclier",
+        "sorts-eclair"
+       ],
+       "carac": "sagesse",
+       "dd": 20
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -10275,7 +10451,16 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-multiattaque"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Coups"
+      }
+     }
     }
    },
    {
@@ -10930,7 +11115,56 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 18000
+     "xp_donnee": 18000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-souffle",
+      "capacites-resistance-legendaire",
+      "capacites-actions-legendaires",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
+      },
+      "capacites-souffle": {
+       "forme": "cone",
+       "taille": 12,
+       "des": {
+        "nombre": 17,
+        "faces": 6,
+        "bonus": 0
+       },
+       "type": "feu",
+       "stat": "dexterite",
+       "dd": 21,
+       "variante": null
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 3,
+       "antre": 4
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "antre": 4,
+       "options": [
+        "Assaut incisif (demi-vitesse + Saignée)",
+        "Autorité naturelle (injonction)",
+        "Rayons ignés (rayon ardent)"
+       ]
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-detection-de-la-magie",
+        "sorts-injonction",
+        "sorts-rayon-ardent",
+        "sorts-boule-de-feu"
+       ],
+       "carac": "charisme",
+       "dd": 20
+      }
+     }
     }
    },
    {
@@ -11158,7 +11392,55 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 13000
+     "xp_donnee": 13000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-souffle",
+      "capacites-resistance-legendaire",
+      "capacites-actions-legendaires",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
+      },
+      "capacites-souffle": {
+       "forme": "cone",
+       "taille": 12,
+       "des": {
+        "nombre": 16,
+        "faces": 6,
+        "bonus": 0
+       },
+       "type": "poison",
+       "stat": "constitution",
+       "dd": 18,
+       "variante": null
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 3,
+       "antre": 4
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "antre": 4,
+       "options": [
+        "Assaut incisif",
+        "Invasion mentale (épine mentale)",
+        "Miasmes nocifs (sphère 4 cases, 2d6 poison, -2 CA, Con DD 17)"
+       ]
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-detection-de-la-magie",
+        "sorts-epine-mentale",
+        "sorts-quete"
+       ],
+       "carac": "charisme",
+       "dd": 17
+      }
+     }
     }
    },
    {
@@ -11496,7 +11778,67 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 18000
+     "xp_donnee": 18000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-souffle",
+      "capacites-resistance-legendaire",
+      "capacites-actions-legendaires",
+      "capacites-souffle~2",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
+      },
+      "capacites-souffle": {
+       "forme": "cone",
+       "taille": 12,
+       "des": {
+        "nombre": 12,
+        "faces": 10,
+        "bonus": 0
+       },
+       "type": "feu",
+       "stat": "dexterite",
+       "dd": 21,
+       "variante": null
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 3,
+       "antre": 4
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "antre": 4,
+       "options": [
+        "Assaut incisif",
+        "Bannissement (3d6 force, Neutralisé, Cha DD 21)",
+        "Lumière traçante (rayon traçant)"
+       ]
+      },
+      "capacites-souffle~2": {
+       "forme": "cone",
+       "taille": 12,
+       "des": null,
+       "type": null,
+       "stat": "force",
+       "dd": 21,
+       "variante": "Souffle affaiblissant : Désavantage en Force et -1d6 aux dégâts, sans recharge, remplace une Saignée"
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-changement-de-forme",
+        "sorts-detection-de-la-magie",
+        "sorts-rayon-tracant",
+        "sorts-colonne-de-flamme",
+        "sorts-zone-de-verite"
+       ],
+       "carac": "charisme",
+       "dd": 21
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -11617,7 +11959,68 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 15000
+     "xp_donnee": 15000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-souffle",
+      "capacites-resistance-legendaire",
+      "capacites-actions-legendaires",
+      "capacites-souffle~2",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
+      },
+      "capacites-souffle": {
+       "forme": "cone",
+       "taille": 12,
+       "des": {
+        "nombre": 12,
+        "faces": 8,
+        "bonus": 0
+       },
+       "type": "froid",
+       "stat": "constitution",
+       "dd": 20,
+       "variante": null
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 3,
+       "antre": 4
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "antre": 4,
+       "options": [
+        "Assaut incisif",
+        "On ne bouge plus (immobilisation de monstre)",
+        "Rafale gelée (ligne 12 cases, 4d6 froid, recul 6 cases, Dex DD 19)"
+       ]
+      },
+      "capacites-souffle~2": {
+       "forme": "cone",
+       "taille": 12,
+       "des": null,
+       "type": null,
+       "stat": "constitution",
+       "dd": 20,
+       "variante": "Souffle paralysant : Neutralisé puis Paralysé au 2e échec, sans recharge, remplace une Saignée"
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-changement-de-forme",
+        "sorts-couteau-de-glace",
+        "sorts-detection-de-la-magie",
+        "sorts-immobilisation-de-monstre",
+        "sorts-tempete-de-grele",
+        "sorts-zone-de-verite"
+       ],
+       "carac": "charisme",
+       "dd": 19
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -11853,7 +12256,68 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 11500
+     "xp_donnee": 11500,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-souffle",
+      "capacites-resistance-legendaire",
+      "capacites-actions-legendaires",
+      "capacites-souffle~2",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
+      },
+      "capacites-souffle": {
+       "forme": "ligne",
+       "taille": 12,
+       "des": {
+        "nombre": 12,
+        "faces": 8,
+        "bonus": 0
+       },
+       "type": "acide",
+       "stat": "dexterite",
+       "dd": 18,
+       "variante": null
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 3,
+       "antre": 4
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "antre": 4,
+       "options": [
+        "Assaut incisif",
+        "Décharge mentale (épine mentale)",
+        "Gloussement magique (7d6 psychiques, -1d6 aux tests, Cha DD 17)"
+       ]
+      },
+      "capacites-souffle~2": {
+       "forme": "cone",
+       "taille": 12,
+       "des": null,
+       "type": null,
+       "stat": "constitution",
+       "dd": 18,
+       "variante": "Souffle ralentissant : demi-vitesse, pas de réaction, action ou action bonus, sans recharge"
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-changement-de-forme",
+        "sorts-detection-de-la-magie",
+        "sorts-epine-mentale",
+        "sorts-illusion-mineure",
+        "sorts-image-majeure",
+        "sorts-restauration-supreme"
+       ],
+       "carac": "charisme",
+       "dd": 17
+      }
+     }
     }
    },
    {
@@ -11967,7 +12431,69 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 10000
+     "xp_donnee": 10000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-souffle",
+      "capacites-resistance-legendaire",
+      "capacites-actions-legendaires",
+      "capacites-souffle~2",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)"
+      },
+      "capacites-souffle": {
+       "forme": "ligne",
+       "taille": 12,
+       "des": {
+        "nombre": 10,
+        "faces": 8,
+        "bonus": 0
+       },
+       "type": "feu",
+       "stat": "dexterite",
+       "dd": 18,
+       "variante": null
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 3,
+       "antre": 4
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "antre": 4,
+       "options": [
+        "Assaut incisif",
+        "Lumière aveuglante (rayon ardent)",
+        "Sables brûlants (6d8 feu, demi-vitesse, Dex DD 16)"
+       ]
+      },
+      "capacites-souffle~2": {
+       "forme": "cone",
+       "taille": 12,
+       "des": null,
+       "type": null,
+       "stat": "constitution",
+       "dd": 18,
+       "variante": "Souffle soporifique : Neutralisé puis Inconscient 10 min au 2e échec, sans recharge"
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-changement-de-forme",
+        "sorts-communication-avec-les-animaux",
+        "sorts-detection-de-la-magie",
+        "sorts-illusion-mineure",
+        "sorts-rayon-ardent",
+        "sorts-controle-du-climat",
+        "sorts-detection-des-pensees"
+       ],
+       "carac": "charisme",
+       "dd": 16
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -12286,7 +12812,32 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 2300
+     "xp_donnee": 2300,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-poison-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Dard + Morsure"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 7,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "poison",
+       "attaque": "dard",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "si_touche"
+      }
+     }
     }
    },
    {
@@ -12379,7 +12930,23 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-souffle-euphorisant",
+      "capacites-resistance-a-la-magie",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-lumieres-dansantes",
+        "sorts-illusion-mineure",
+        "sorts-image-silencieuse"
+       ],
+       "carac": "charisme",
+       "dd": 13
+      }
+     }
     }
    },
    {
@@ -12798,7 +13365,48 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 18000
+     "xp_donnee": 18000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-presence-terrifiante",
+      "capacites-souffle",
+      "capacites-resistance-legendaire",
+      "capacites-actions-legendaires",
+      "capacites-resistance-a-la-magie"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "effroi + morsure + 2 griffes"
+      },
+      "capacites-presence-terrifiante": {
+       "dd": 19
+      },
+      "capacites-souffle": {
+       "forme": "cone",
+       "taille": 18,
+       "des": {
+        "nombre": 16,
+        "faces": 10,
+        "bonus": 0
+       },
+       "type": "foudre",
+       "stat": "dexterite",
+       "dd": 20,
+       "variante": null
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 3
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "options": [
+        "détection",
+        "queue",
+        "battement d'ailes (2)"
+       ]
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -13552,7 +14160,17 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 450
+     "xp_donnee": 450,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-repli-aerien"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Griffes"
+      }
+     }
     }
    },
    {
@@ -14405,7 +15023,29 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-resistance-a-la-magie",
+      "capacites-multiattaque",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 1,
+       "attaques": "Vrille cinglante ou Décharge d'épines, + charme-monstre"
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-amitie-avec-les-animaux",
+        "sorts-charme-monstre",
+        "sorts-druidisme",
+        "sorts-enchevetrement",
+        "sorts-passage-sans-trace"
+       ],
+       "carac": "charisme",
+       "dd": 14
+      }
+     }
     }
    },
    {
@@ -14505,7 +15145,15 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 50
+     "xp_donnee": 50,
+     "capacites": [
+      "capacites-fleche-du-sommeil"
+     ],
+     "capacites_parametres": {
+      "capacites-fleche-du-sommeil": {
+       "note": "2024 : Arc enchanté, 1 dégât et Charmé jusqu'au début du tour suivant de l'esprit follet, sans jet"
+      }
+     }
     }
    },
    {
@@ -14590,7 +15238,26 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 50
+     "xp_donnee": 50,
+     "capacites": [
+      "capacites-resistance-a-la-magie",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-confusion",
+        "sorts-sommeil",
+        "sorts-levitation",
+        "sorts-lumieres-dansantes",
+        "sorts-enchevetrement",
+        "sorts-metamorphose",
+        "sorts-image-silencieuse"
+       ],
+       "carac": "charisme",
+       "dd": 12
+      }
+     }
     }
    },
    {
@@ -14697,7 +15364,10 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 100
+     "xp_donnee": 100,
+     "capacites": [
+      "capacites-resistance-a-la-magie"
+     ]
     }
    },
    {
@@ -14790,7 +15460,16 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 50
+     "xp_donnee": 50,
+     "capacites": [
+      "capacites-teleportation-courte"
+     ],
+     "capacites_parametres": {
+      "capacites-teleportation-courte": {
+       "cases": 8,
+       "recharge": "4-6"
+      }
+     }
     }
    },
    {
@@ -14883,7 +15562,44 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 700
+     "xp_donnee": 700,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-poison-a-la-touche",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Griffes +1d6 poison"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 1,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "poison",
+       "attaque": "griffe",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-deguisement",
+        "sorts-illusion-mineure",
+        "sorts-invisibilite",
+        "sorts-lumieres-dansantes",
+        "sorts-rayon-empoisonne"
+       ],
+       "carac": "sagesse",
+       "dd": 12
+      }
+     }
     }
    },
    {
@@ -17577,7 +18293,56 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 10000
+     "xp_donnee": 10000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-poison-a-la-touche",
+      "capacites-malediction-au-contact",
+      "capacites-injonction-lugubre",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "3 Contacts maudits +3d12 nécrotiques"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 3,
+        "faces": 12,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "necrotique",
+       "attaque": "contact_maudit",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      },
+      "capacites-malediction-au-contact": {
+       "attaque": "contact_maudit",
+       "effets": [
+        "pas_de_benefice_des_repos"
+       ]
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-deguisement",
+        "sorts-detection-de-la-magie",
+        "sorts-detection-des-pensees",
+        "sorts-illusion-mineure",
+        "sorts-main-du-mage",
+        "sorts-changement-de-plan",
+        "sorts-image-majeure",
+        "sorts-invisibilite",
+        "sorts-vol"
+       ],
+       "carac": "charisme",
+       "dd": 18
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -18169,7 +18934,31 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 1800
+     "xp_donnee": 1800,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-renverse-a-la-touche",
+      "capacites-lancer-de-rocher"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Arbre-massue ou Lancer de détritus"
+      },
+      "capacites-renverse-a-la-touche": {
+       "attaque": "arbre_massue",
+       "taille_max": "grande"
+      },
+      "capacites-lancer-de-rocher": {
+       "portee": 12,
+       "des": {
+        "nombre": 2,
+        "faces": 10,
+        "bonus": 5
+       },
+       "effet": "Empoisonné jusqu'à la fin de son tour suivant, sans jet"
+      }
+     }
     }
    },
    {
@@ -18269,7 +19058,26 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 2900
+     "xp_donnee": 2900,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-lancer-de-rocher"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Gourdin de pierre ou Rocher"
+      },
+      "capacites-lancer-de-rocher": {
+       "portee": 12,
+       "des": {
+        "nombre": 2,
+        "faces": 8,
+        "bonus": 6
+       },
+       "effet": "à terre sans jet (taille G au plus)"
+      }
+     }
     }
    },
    {
@@ -18567,7 +19375,30 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 5000
+     "xp_donnee": 5000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Masse d'armes tonitruante ou Nuage de tonnerre (Neutralisé)"
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-detection-de-la-magie",
+        "sorts-lumiere",
+        "sorts-nappe-de-brouillard",
+        "sorts-controle-du-climat",
+        "sorts-forme-gazeuse",
+        "sorts-telekinesie",
+        "sorts-foulee-brumeuse"
+       ],
+       "carac": "charisme",
+       "dd": 15
+      }
+     }
     }
    },
    {
@@ -18665,7 +19496,31 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 10000
+     "xp_donnee": 10000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-aspersion-de-zone"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Épée des orages ou Foudroiement (Assourdi et Aveuglé)"
+      },
+      "capacites-aspersion-de-zone": {
+       "forme": "cylindre",
+       "taille": 2,
+       "des": {
+        "nombre": 10,
+        "faces": 10,
+        "bonus": 0
+       },
+       "type": "foudre",
+       "stat": "dexterite",
+       "dd": 18,
+       "etat": null,
+       "recharge": "5-6"
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -18774,7 +19629,21 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 1100
+     "xp_donnee": 1100,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-renverse-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Hache d'armes + Morgenstern"
+      },
+      "capacites-renverse-a-la-touche": {
+       "attaque": "hache_d_armes",
+       "taille_max": "grande"
+      }
+     }
     }
    },
    {
@@ -19170,7 +20039,21 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 1800
+     "xp_donnee": 1800,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-regeneration"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "3 Saignées"
+      },
+      "capacites-regeneration": {
+       "pv": 15,
+       "sauf": "acide_ou_feu"
+      }
+     }
     }
    },
    {
@@ -19462,7 +20345,30 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 15000
+     "xp_donnee": 15000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-lancer-de-rocher",
+      "capacites-resistance-legendaire"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 poings"
+      },
+      "capacites-lancer-de-rocher": {
+       "portee": 20,
+       "des": {
+        "nombre": 6,
+        "faces": 10,
+        "bonus": 10
+       },
+       "effet": null
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 1
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -19569,7 +20475,26 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 8400
+     "xp_donnee": 8400,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-lancer-de-rocher"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 haches"
+      },
+      "capacites-lancer-de-rocher": {
+       "portee": 12,
+       "des": {
+        "nombre": 4,
+        "faces": 10,
+        "bonus": 7
+       },
+       "effet": null
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -19683,7 +20608,20 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 700
+     "xp_donnee": 700,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-parade"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 attaques (chef de bande, chevalier, vétéran)"
+      },
+      "capacites-parade": {
+       "bonus": 2
+      }
+     }
     }
    },
    {
@@ -19781,7 +20719,33 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-ruse",
+      "capacites-multiattaque",
+      "capacites-poison-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 attaques (éclaireur), 3 (assassin)"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 2,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "poison",
+       "attaque": "toutes",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      }
+     }
     }
    },
    {
@@ -19872,7 +20836,15 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 10
+     "xp_donnee": 10,
+     "capacites": [
+      "capacites-parade"
+     ],
+     "capacites_parametres": {
+      "capacites-parade": {
+       "bonus": 2
+      }
+     }
     }
    },
    {
@@ -19970,7 +20942,33 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 450
+     "xp_donnee": 450,
+     "capacites": [
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-lumiere",
+        "sorts-thaumaturgie",
+        "sorts-injonction",
+        "sorts-immobilisation-de-personne",
+        "sorts-arme-spirituelle",
+        "sorts-benediction",
+        "sorts-mot-de-guerison",
+        "sorts-sanctuaire",
+        "sorts-esprits-gardiens",
+        "sorts-dissipation-de-la-magie",
+        "sorts-restauration-partielle",
+        "sorts-druidisme",
+        "sorts-enchevetrement",
+        "sorts-vague-tonnante",
+        "sorts-rayon-de-lune"
+       ],
+       "carac": "sagesse",
+       "dd": 13
+      }
+     }
     }
    },
    {
@@ -20068,7 +21066,34 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 2300
+     "xp_donnee": 2300,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-sorts-innes",
+      "capacites-resistance-a-la-magie"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "3 Jaillissements arcaniques (4 pour l'archimage)"
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-armure-du-mage",
+        "sorts-detection-de-la-magie",
+        "sorts-boule-de-feu",
+        "sorts-invisibilite",
+        "sorts-cone-de-froid",
+        "sorts-vol",
+        "sorts-foulee-brumeuse",
+        "sorts-bouclier",
+        "sorts-contresort",
+        "sorts-eclair"
+       ],
+       "carac": "intelligence",
+       "dd": 14
+      }
+     }
     }
    },
    {
@@ -20171,8 +21196,18 @@
      "version": "v1",
      "xp_donnee": 50,
      "capacites": [
-      "capacites-fuite-agile"
-     ]
+      "capacites-fuite-agile",
+      "capacites-degats-si-avantage"
+     ],
+     "capacites_parametres": {
+      "capacites-degats-si-avantage": {
+       "des": {
+        "nombre": 1,
+        "faces": 4,
+        "bonus": 0
+       }
+      }
+     }
     }
    },
    {
@@ -20274,8 +21309,26 @@
      "version": "v1",
      "xp_donnee": 100,
      "capacites": [
-      "capacites-avantage-martial"
-     ]
+      "capacites-tactique-de-meute",
+      "capacites-poison-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 3,
+        "faces": 4,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "poison",
+       "attaque": "arc_long",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      }
+     }
     }
    },
    {
@@ -20375,7 +21428,17 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-agrippe-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-agrippe-a-la-touche": {
+       "dd": 12,
+       "attaque": "empoignade",
+       "entrave": false
+      }
+     }
     }
    },
    {
@@ -20475,7 +21538,11 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 25
+     "xp_donnee": 25,
+     "capacites": [
+      "capacites-tactique-de-meute",
+      "capacites-sensibilite-au-soleil"
+     ]
     }
    },
    {
@@ -20583,7 +21650,10 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 100
+     "xp_donnee": 100,
+     "capacites": [
+      "capacites-dechainement"
+     ]
     }
    },
    {
@@ -21489,7 +22559,21 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 700
+     "xp_donnee": 700,
+     "capacites": [
+      "capacites-tactique-de-meute",
+      "capacites-multiattaque",
+      "capacites-lycanthropie"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Éraflure ou Arc long (une peut être Morsure)"
+      },
+      "capacites-lycanthropie": {
+       "dd": 12
+      }
+     }
     }
    },
    {
@@ -22185,7 +23269,43 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 450
+     "xp_donnee": 450,
+     "capacites": [
+      "capacites-agrippe-a-la-touche",
+      "capacites-poison-a-la-touche",
+      "capacites-jet-d-acide"
+     ],
+     "capacites_parametres": {
+      "capacites-agrippe-a-la-touche": {
+       "dd": 13,
+       "attaque": "morsure",
+       "entrave": false
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 1,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "acide",
+       "attaque": "morsure",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      },
+      "capacites-jet-d-acide": {
+       "taille": 6,
+       "des": {
+        "nombre": 4,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": 12
+      }
+     }
     }
    },
    {
@@ -22472,7 +23592,31 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 1800
+     "xp_donnee": 1800,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-aspersion-de-zone"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Morsures"
+      },
+      "capacites-aspersion-de-zone": {
+       "forme": "saut",
+       "taille": 3,
+       "des": {
+        "nombre": 3,
+        "faces": 12,
+        "bonus": 0
+       },
+       "type": "contondant",
+       "stat": "dexterite",
+       "dd": 15,
+       "etat": "etats-a-terre",
+       "recharge": null
+      }
+     }
     }
    },
    {
@@ -22579,7 +23723,31 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 450
+     "xp_donnee": 450,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-aspersion-de-zone"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Pique ou Arc long"
+      },
+      "capacites-aspersion-de-zone": {
+       "forme": "charge_traversante",
+       "taille": null,
+       "des": {
+        "nombre": 1,
+        "faces": 6,
+        "bonus": 4
+       },
+       "type": "contondant",
+       "stat": "force",
+       "dd": 14,
+       "etat": "etats-a-terre",
+       "recharge": "5-6"
+      }
+     }
     }
    },
    {
@@ -22693,7 +23861,43 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 2300
+     "xp_donnee": 2300,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-renverse-a-la-touche",
+      "capacites-souffle",
+      "capacites-degats-si-avantage"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "Coup de bélier + Griffe + Morsure (Griffe remplaçable par le souffle)"
+      },
+      "capacites-renverse-a-la-touche": {
+       "attaque": "coup_de_belier",
+       "taille_max": "moyenne"
+      },
+      "capacites-souffle": {
+       "forme": "cone",
+       "taille": 3,
+       "des": {
+        "nombre": 7,
+        "faces": 8,
+        "bonus": 0
+       },
+       "type": "feu",
+       "stat": "dexterite",
+       "dd": 15,
+       "variante": null
+      },
+      "capacites-degats-si-avantage": {
+       "des": {
+        "nombre": 2,
+        "faces": 6,
+        "bonus": 0
+       }
+      }
+     }
     }
    },
    {
@@ -22786,7 +23990,15 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 100
+     "xp_donnee": 100,
+     "capacites": [
+      "capacites-morsure-petrifiante"
+     ],
+     "capacites_parametres": {
+      "capacites-morsure-petrifiante": {
+       "dd": 11
+      }
+     }
     }
    },
    {
@@ -23070,7 +24282,37 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 450
+     "xp_donnee": 450,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-toile-ettercap",
+      "capacites-poison-a-la-touche",
+      "capacites-pattes-d-araignee"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Griffe + Morsure"
+      },
+      "capacites-toile-ettercap": {
+       "note": "2024 : Filandre, JS Dex DD 12 ; Traction en action bonus (5 cases)"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 1,
+        "faces": 4,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "poison",
+       "attaque": "morsure",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "si_touche"
+      }
+     }
     }
    },
    {
@@ -23367,7 +24609,22 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 450
+     "xp_donnee": 450,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-agrippe-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Saignées"
+      },
+      "capacites-agrippe-a-la-touche": {
+       "dd": 14,
+       "attaque": "saignee",
+       "entrave": false
+      }
+     }
     }
    },
    {
@@ -23468,7 +24725,15 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-chant-envoutant"
+     ],
+     "capacites_parametres": {
+      "capacites-chant-envoutant": {
+       "dd": 11
+      }
+     }
     }
    },
    {
@@ -23568,7 +24833,17 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-repli-aerien"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Saignées"
+      }
+     }
     }
    },
    {
@@ -23761,7 +25036,16 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 700
+     "xp_donnee": 700,
+     "capacites": [
+      "capacites-multiattaque"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Saignées"
+      }
+     }
     }
    },
    {
@@ -24073,7 +25357,16 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 700
+     "xp_donnee": 700,
+     "capacites": [
+      "capacites-multiattaque"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "Saignée ou Piquant caudal, au choix"
+      }
+     }
     }
    },
    {
@@ -24383,7 +25676,33 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 450
+     "xp_donnee": 450,
+     "capacites": [
+      "capacites-agrippe-a-la-touche",
+      "capacites-poison-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-agrippe-a-la-touche": {
+       "dd": 13,
+       "attaque": "pseudopode",
+       "entrave": false
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 1,
+        "faces": 8,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "acide",
+       "attaque": "toutes",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      }
+     }
     }
    },
    {
@@ -25227,7 +26546,22 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 7200
+     "xp_donnee": 7200,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-agrippe-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Becs (un peut être Serres)"
+      },
+      "capacites-agrippe-a-la-touche": {
+       "dd": 19,
+       "attaque": "serres",
+       "entrave": true
+      }
+     }
     }
    },
    {
@@ -25325,7 +26659,46 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 18000
+     "xp_donnee": 18000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-rugissement",
+      "capacites-resistance-legendaire",
+      "capacites-actions-legendaires",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Griffes + Rugissement"
+      },
+      "capacites-rugissement": {
+       "dd": 20
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 3
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "options": [
+        "Poids des années (Épuisement, Con DD 16)",
+        "Traque arcanique (téléport 6 cases + Griffe)"
+       ]
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-detection-du-mal-et-du-bien",
+        "sorts-thaumaturgie",
+        "sorts-detection-de-la-magie",
+        "sorts-dissipation-de-la-magie",
+        "sorts-festin-des-heros",
+        "sorts-restauration-supreme",
+        "sorts-zone-de-verite"
+       ],
+       "carac": "sagesse",
+       "dd": 20
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -25638,7 +27011,47 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 13000
+     "xp_donnee": 13000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-poison-a-la-touche",
+      "capacites-agrippe-a-la-touche",
+      "capacites-avaler"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Dard caudal + Morsure"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 10,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "poison",
+       "attaque": "dard",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      },
+      "capacites-agrippe-a-la-touche": {
+       "dd": 19,
+       "attaque": "morsure",
+       "entrave": true
+      },
+      "capacites-avaler": {
+       "degats": {
+        "nombre": 5,
+        "faces": 6,
+        "bonus": 0
+       },
+       "sortie": "30 dégâts en un tour depuis l'intérieur, Con DD 21 ; 2024 : action bonus, JS For DD 19, cible agrippée"
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -25740,7 +27153,15 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 100
+     "xp_donnee": 100,
+     "capacites": [
+      "capacites-expose-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-expose-a-la-touche": {
+       "attaque": "morsure"
+      }
+     }
     }
    },
    {
@@ -26953,7 +28374,27 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 5000
+     "xp_donnee": 5000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-lancer-de-rocher",
+      "capacites-animer-les-arbres"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Coups"
+      },
+      "capacites-lancer-de-rocher": {
+       "portee": 36,
+       "des": {
+        "nombre": 4,
+        "faces": 10,
+        "bonus": 6
+       },
+       "effet": null
+      }
+     }
     }
    },
    {
@@ -27310,7 +28751,8 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 450
+     "xp_donnee": 450,
+     "capacites": []
     }
    },
    {
@@ -27403,7 +28845,10 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 25
+     "xp_donnee": 25,
+     "capacites": [
+      "capacites-faux-semblant"
+     ]
     }
    },
    {
@@ -27892,7 +29337,43 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-poison-a-la-touche",
+      "capacites-paralysie-au-contact"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Morsures +1d6 nécrotiques (ou Griffe paralysante)"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 1,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "necrotique",
+       "attaque": "morsure",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      },
+      "capacites-paralysie-au-contact": {
+       "dd": 10,
+       "attaque": "griffe",
+       "exclus": "cible_pas_elfe",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "sauvegarde_chaque_tour": false
+      }
+     }
     }
    },
    {
@@ -27992,7 +29473,42 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 450
+     "xp_donnee": 450,
+     "capacites": [
+      "capacites-paralysie-au-contact",
+      "capacites-puanteur",
+      "capacites-poison-a-la-touche"
+     ],
+     "capacites_parametres": {
+      "capacites-paralysie-au-contact": {
+       "dd": 10,
+       "attaque": "griffe",
+       "exclus": "aucun",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "sauvegarde_chaque_tour": false
+      },
+      "capacites-puanteur": {
+       "dd": 10
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 2,
+        "faces": 8,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "necrotique",
+       "attaque": "morsure",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      }
+     }
     }
    },
    {
@@ -28086,7 +29602,11 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 100
+     "xp_donnee": 100,
+     "capacites": [
+      "capacites-drain-de-force",
+      "capacites-sensibilite-au-soleil"
+     ]
     }
    },
    {
@@ -28179,7 +29699,18 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 200
+     "xp_donnee": 200,
+     "capacites": [
+      "capacites-absorption-de-vie",
+      "capacites-intangible",
+      "capacites-sensibilite-au-soleil"
+     ],
+     "capacites_parametres": {
+      "capacites-absorption-de-vie": {
+       "dd": null,
+       "attaque": "absorption_de_vie"
+      }
+     }
     }
    },
    {
@@ -28376,7 +29907,38 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 700
+     "xp_donnee": 700,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-poison-a-la-touche",
+      "capacites-absorption-de-vie",
+      "capacites-sensibilite-au-soleil"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "Épée ou Arc nécrotiques (une peut être Absorption de vie)"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 1,
+        "faces": 8,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "necrotique",
+       "attaque": "toutes",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      },
+      "capacites-absorption-de-vie": {
+       "dd": 13,
+       "attaque": "absorption_de_vie"
+      }
+     }
     }
    },
    {
@@ -28469,7 +30031,22 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 1100
+     "xp_donnee": 1100,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-possession",
+      "capacites-intangible"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Contacts flétrissants"
+      },
+      "capacites-possession": {
+       "dd": 13,
+       "note": "2024 : recharge 6"
+      }
+     }
     }
    },
    {
@@ -28562,7 +30139,20 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 1100
+     "xp_donnee": 1100,
+     "capacites": [
+      "capacites-gemissement",
+      "capacites-visage-horrifiant",
+      "capacites-intangible"
+     ],
+     "capacites_parametres": {
+      "capacites-gemissement": {
+       "dd": 13
+      },
+      "capacites-visage-horrifiant": {
+       "dd": 13
+      }
+     }
     }
    },
    {
@@ -28747,7 +30337,68 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 13000
+     "xp_donnee": 13000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-regard-effroyable",
+      "capacites-poison-a-la-touche",
+      "capacites-malediction-au-contact",
+      "capacites-resistance-a-la-magie",
+      "capacites-resistance-legendaire",
+      "capacites-actions-legendaires",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 1,
+       "attaques": "Poing putréfié ou Conduit d'énergie négative, + Regard effroyable"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 3,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "necrotique",
+       "attaque": "poing",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      },
+      "capacites-malediction-au-contact": {
+       "attaque": "poing",
+       "effets": [
+        "pas_de_soins",
+        "pas_de_repos_long",
+        "pv_max_-3d6_par_24h"
+       ]
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 3
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "options": [
+        "attaque",
+        "Injonction effroyable",
+        "Regard de biais"
+       ]
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-dissipation-de-la-magie",
+        "sorts-thaumaturgie",
+        "sorts-animation-des-morts",
+        "sorts-contamination",
+        "sorts-fleau-d-insectes"
+       ],
+       "carac": "sagesse",
+       "dd": 17
+      }
+     }
     },
     "proposition_e4_provisoire": {
      "statut": "Provisoire (fil [05], D4 du 1er décembre)",
@@ -28856,7 +30507,62 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 33000
+     "xp_donnee": 33000,
+     "capacites": [
+      "capacites-resistance-legendaire",
+      "capacites-multiattaque",
+      "capacites-paralysie-au-contact",
+      "capacites-actions-legendaires",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-resistance-legendaire": {
+       "par_jour": 4
+      },
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "Contact paralysant ou Explosion occulte"
+      },
+      "capacites-paralysie-au-contact": {
+       "dd": null,
+       "attaque": "contact_paralysant",
+       "exclus": "aucun",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "sauvegarde_chaque_tour": false
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "options": [
+        "Regard horrifique (terreur)",
+        "Téléportation funeste (2d10 nécrotiques)",
+        "Trouble vital (9d6, Con DD 20)"
+       ]
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-boule-de-feu",
+        "sorts-detection-de-la-magie",
+        "sorts-detection-des-pensees",
+        "sorts-dissipation-de-la-magie",
+        "sorts-eclair",
+        "sorts-invisibilite",
+        "sorts-main-du-mage",
+        "sorts-animation-des-morts",
+        "sorts-changement-de-plan",
+        "sorts-porte-dimensionnelle",
+        "sorts-chaine-d-eclairs",
+        "sorts-doigt-de-mort",
+        "sorts-mot-de-pouvoir-mortel",
+        "sorts-bouclier",
+        "sorts-contresort"
+       ],
+       "carac": "intelligence",
+       "dd": 20
+      }
+     }
     }
    },
    {
@@ -28941,7 +30647,28 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 20000
+     "xp_donnee": 20000,
+     "capacites": [
+      "capacites-hurlement",
+      "capacites-siphon-de-vie",
+      "capacites-resistance-legendaire",
+      "capacites-immunite-armes-ordinaires",
+      "capacites-actions-legendaires"
+     ],
+     "capacites_parametres": {
+      "capacites-resistance-legendaire": {
+       "par_jour": 3
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "options": [
+        "vol",
+        "nuage de poussière",
+        "siphon d'énergie (2)",
+        "malédiction viciée (3)"
+       ]
+      }
+     }
     }
    },
    {
@@ -29041,7 +30768,60 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 10000
+     "xp_donnee": 10000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-poison-a-la-touche",
+      "capacites-agrippe-a-la-touche",
+      "capacites-morsure-du-vampire",
+      "capacites-charme-du-vampire",
+      "capacites-pattes-d-araignee",
+      "capacites-resistance-legendaire",
+      "capacites-actions-legendaires"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 2,
+       "attaques": "2 Frappes funéraires +2d6 nécrotiques + Morsure"
+      },
+      "capacites-poison-a-la-touche": {
+       "des": {
+        "nombre": 2,
+        "faces": 6,
+        "bonus": 0
+       },
+       "dd": null,
+       "type": "necrotique",
+       "attaque": "frappe",
+       "duree": {
+        "type": "rounds",
+        "valeur": 1
+       },
+       "etat": "aucun"
+      },
+      "capacites-agrippe-a-la-touche": {
+       "dd": 14,
+       "attaque": "frappe",
+       "entrave": false
+      },
+      "capacites-morsure-du-vampire": {
+       "note": "2024 : JS Con DD 17, 1d4+4 perforants + 3d8 nécrotiques"
+      },
+      "capacites-charme-du-vampire": {
+       "dd": 17,
+       "note": "2024 : recharge 5-6, charme-personne 24 h"
+      },
+      "capacites-resistance-legendaire": {
+       "par_jour": 3
+      },
+      "capacites-actions-legendaires": {
+       "nombre": 3,
+       "options": [
+        "déplacement + Frappe funéraire",
+        "Subjugation (injonction)"
+       ]
+      }
+     }
     }
    },
    {
@@ -29231,7 +31011,11 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 450
+     "xp_donnee": 450,
+     "capacites": [
+      "capacites-festin-d-essence-vitale",
+      "capacites-intangible"
+     ]
     }
    },
    {
@@ -29698,7 +31482,34 @@
      "variante": "",
      "variante_de": "",
      "version": "v1",
-     "xp_donnee": 18000
+     "xp_donnee": 18000,
+     "capacites": [
+      "capacites-multiattaque",
+      "capacites-parade",
+      "capacites-orbe-de-feu-infernal",
+      "capacites-resistance-a-la-magie",
+      "capacites-sorts-innes"
+     ],
+     "capacites_parametres": {
+      "capacites-multiattaque": {
+       "nombre": 3,
+       "attaques": "3 épées longues"
+      },
+      "capacites-parade": {
+       "bonus": 6
+      },
+      "capacites-sorts-innes": {
+       "sorts": [
+        "sorts-commandement",
+        "sorts-immobilisation-de-personne",
+        "sorts-fleau",
+        "sorts-dissipation-de-la-magie",
+        "sorts-bannissement"
+       ],
+       "carac": "charisme",
+       "dd": 18
+      }
+     }
     }
    },
    {
@@ -32741,8 +34552,18 @@
      "version": "v1",
      "xp_donnee": 100,
      "capacites": [
-      "capacites-fuite-agile"
-     ]
+      "capacites-fuite-agile",
+      "capacites-degats-si-avantage"
+     ],
+     "capacites_parametres": {
+      "capacites-degats-si-avantage": {
+       "des": {
+        "nombre": 1,
+        "faces": 4,
+        "bonus": 0
+       }
+      }
+     }
     }
    }
   ],
@@ -53135,12 +54956,12 @@
     "id": "sorts-malefice",
     "nom": "Maléfice",
     "sous_categorie": "Niveau 1",
-    "licence": "srd",
+    "licence": "srd 5.2",
     "tri": "v1",
     "catalogue": {
      "École": "à préciser",
      "Niveau": "1",
-     "Origine": "SRD 5.2.1 (sort « Maléfice »)",
+     "Origine": "Hors SRD (sort officiel de D&D)",
      "Durée en jeu": "fin de l'action en cours (Proposé, fil [01])"
     },
     "fiche": {
@@ -53159,7 +54980,7 @@
      "ecole": "enchantement",
      "etat_inflige": "marque_du_chasseur_malefice",
      "id": "malefice",
-     "licence": "renomme",
+     "licence": "srd",
      "moitie_si_reussite": false,
      "niveau": 1,
      "nom": "Maléfice",

@@ -22,6 +22,7 @@ fiche = {
 "portee": 1,
 "type_degats": "necrotique"
 }],
+"capacites": ["capacites-drain-de-force", "capacites-sensibilite-au-soleil"],
 "caracteristiques": {
 "charisme": 8,
 "constitution": 13,

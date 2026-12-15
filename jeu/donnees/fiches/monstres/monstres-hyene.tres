@@ -22,6 +22,7 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-tactique-de-meute"],
 "caracteristiques": {
 "charisme": 5,
 "constitution": 12,

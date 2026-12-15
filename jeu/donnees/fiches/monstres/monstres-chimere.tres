@@ -40,6 +40,37 @@ fiche = {
 "portee": 3,
 "type_degats": "feu"
 }],
+"capacites": ["capacites-multiattaque", "capacites-renverse-a-la-touche", "capacites-souffle", "capacites-degats-si-avantage"],
+"capacites_parametres": {
+"capacites-degats-si-avantage": {
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 2
+}
+},
+"capacites-multiattaque": {
+"attaques": "Coup de bélier + Griffe + Morsure (Griffe remplaçable par le souffle)",
+"nombre": 3
+},
+"capacites-renverse-a-la-touche": {
+"attaque": "coup_de_belier",
+"taille_max": "moyenne"
+},
+"capacites-souffle": {
+"dd": 15,
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 7
+},
+"forme": "cone",
+"stat": "dexterite",
+"taille": 3,
+"type": "feu",
+"variante": null
+}
+},
 "caracteristiques": {
 "charisme": 10,
 "constitution": 19,

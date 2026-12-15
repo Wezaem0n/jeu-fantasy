@@ -28,6 +28,28 @@ fiche = {
 "portee": 20,
 "type_degats": "tonnerre"
 }],
+"capacites": ["capacites-multiattaque", "capacites-rugissement", "capacites-resistance-legendaire", "capacites-actions-legendaires", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"nombre": 3,
+"options": ["Poids des années (Épuisement, Con DD 16)", "Traque arcanique (téléport 6 cases + Griffe)"]
+},
+"capacites-multiattaque": {
+"attaques": "2 Griffes + Rugissement",
+"nombre": 2
+},
+"capacites-resistance-legendaire": {
+"par_jour": 3
+},
+"capacites-rugissement": {
+"dd": 20
+},
+"capacites-sorts-innes": {
+"carac": "sagesse",
+"dd": 20,
+"sorts": ["sorts-detection-du-mal-et-du-bien", "sorts-thaumaturgie", "sorts-detection-de-la-magie", "sorts-dissipation-de-la-magie", "sorts-festin-des-heros", "sorts-restauration-supreme", "sorts-zone-de-verite"]
+}
+},
 "caracteristiques": {
 "charisme": 23,
 "constitution": 20,

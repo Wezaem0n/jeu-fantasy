@@ -40,6 +40,49 @@ fiche = {
 "portee": 12,
 "type_degats": "froid"
 }],
+"capacites": ["capacites-multiattaque", "capacites-souffle", "capacites-resistance-legendaire", "capacites-actions-legendaires", "capacites-souffle~2", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"antre": 4,
+"nombre": 3,
+"options": ["Assaut incisif", "On ne bouge plus (immobilisation de monstre)", "Rafale gelée (ligne 12 cases, 4d6 froid, recul 6 cases, Dex DD 19)"]
+},
+"capacites-multiattaque": {
+"attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+"nombre": 3
+},
+"capacites-resistance-legendaire": {
+"antre": 4,
+"par_jour": 3
+},
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 19,
+"sorts": ["sorts-changement-de-forme", "sorts-couteau-de-glace", "sorts-detection-de-la-magie", "sorts-immobilisation-de-monstre", "sorts-tempete-de-grele", "sorts-zone-de-verite"]
+},
+"capacites-souffle": {
+"dd": 20,
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 12
+},
+"forme": "cone",
+"stat": "constitution",
+"taille": 12,
+"type": "froid",
+"variante": null
+},
+"capacites-souffle~2": {
+"dd": 20,
+"des": null,
+"forme": "cone",
+"stat": "constitution",
+"taille": 12,
+"type": null,
+"variante": "Souffle paralysant : Neutralisé puis Paralysé au 2e échec, sans recharge, remplace une Saignée"
+}
+},
 "caracteristiques": {
 "charisme": 21,
 "constitution": 25,

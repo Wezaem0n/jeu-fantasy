@@ -28,6 +28,17 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-renverse-a-la-touche"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "griffe + morsure (brun) ; 2 Saignées (noir, polaire)",
+"nombre": 2
+},
+"capacites-renverse-a-la-touche": {
+"attaque": "griffe",
+"taille_max": "grande"
+}
+},
 "caracteristiques": {
 "charisme": 7,
 "constitution": 16,

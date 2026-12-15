@@ -28,6 +28,28 @@ fiche = {
 "portee": 1,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-resistance-a-la-magie", "capacites-resistance-legendaire", "capacites-multiattaque", "capacites-toucher-guerisseur", "capacites-actions-legendaires", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"nombre": 3,
+"options": ["Corne la première (demi-vitesse sans opportunité + Corne radiante)", "Pavois chatoyant (3d6 PV temporaires et +2 CA)"]
+},
+"capacites-multiattaque": {
+"attaques": "Corne radiante + Sabots",
+"nombre": 2
+},
+"capacites-resistance-legendaire": {
+"par_jour": 3
+},
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 14,
+"sorts": ["sorts-detection-du-mal-et-du-bien", "sorts-druidisme", "sorts-apaisement-des-emotions", "sorts-dissipation-du-mal-et-du-bien", "sorts-enchevetrement", "sorts-mot-de-retour", "sorts-passage-sans-trace"]
+},
+"capacites-toucher-guerisseur": {
+"note": "2024 : Faveur de la licorne, action bonus 3/jour : restauration partielle ou soins"
+}
+},
 "caracteristiques": {
 "charisme": 16,
 "constitution": 15,

@@ -22,6 +22,44 @@ fiche = {
 "portee": 1,
 "type_degats": "necrotique"
 }],
+"capacites": ["capacites-multiattaque", "capacites-regard-effroyable", "capacites-poison-a-la-touche", "capacites-malediction-au-contact", "capacites-resistance-a-la-magie", "capacites-resistance-legendaire", "capacites-actions-legendaires", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"nombre": 3,
+"options": ["attaque", "Injonction effroyable", "Regard de biais"]
+},
+"capacites-malediction-au-contact": {
+"attaque": "poing",
+"effets": ["pas_de_soins", "pas_de_repos_long", "pv_max_-3d6_par_24h"]
+},
+"capacites-multiattaque": {
+"attaques": "Poing putréfié ou Conduit d'énergie négative, + Regard effroyable",
+"nombre": 1
+},
+"capacites-poison-a-la-touche": {
+"attaque": "poing",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 3
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "necrotique"
+},
+"capacites-resistance-legendaire": {
+"par_jour": 3
+},
+"capacites-sorts-innes": {
+"carac": "sagesse",
+"dd": 17,
+"sorts": ["sorts-dissipation-de-la-magie", "sorts-thaumaturgie", "sorts-animation-des-morts", "sorts-contamination", "sorts-fleau-d-insectes"]
+}
+},
 "caracteristiques": {
 "charisme": 16,
 "constitution": 17,

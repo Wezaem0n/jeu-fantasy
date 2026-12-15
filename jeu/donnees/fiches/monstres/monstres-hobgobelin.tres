@@ -28,7 +28,24 @@ fiche = {
 "portee": 20,
 "type_degats": "perforant"
 }],
-"capacites": ["capacites-avantage-martial"],
+"capacites": ["capacites-tactique-de-meute", "capacites-poison-a-la-touche"],
+"capacites_parametres": {
+"capacites-poison-a-la-touche": {
+"attaque": "arc_long",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 4,
+"nombre": 3
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "poison"
+}
+},
 "caracteristiques": {
 "charisme": 9,
 "constitution": 12,

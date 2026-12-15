@@ -22,6 +22,7 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-faux-semblant"],
 "caracteristiques": {
 "charisme": 3,
 "constitution": 12,

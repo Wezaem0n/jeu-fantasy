@@ -28,6 +28,16 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-tactique-de-meute", "capacites-multiattaque", "capacites-lycanthropie"],
+"capacites_parametres": {
+"capacites-lycanthropie": {
+"dd": 12
+},
+"capacites-multiattaque": {
+"attaques": "Éraflure ou Arc long (une peut être Morsure)",
+"nombre": 2
+}
+},
 "caracteristiques": {
 "charisme": 10,
 "constitution": 14,

@@ -28,6 +28,38 @@ fiche = {
 "portee": 6,
 "type_degats": "acide"
 }],
+"capacites": ["capacites-agrippe-a-la-touche", "capacites-poison-a-la-touche", "capacites-jet-d-acide"],
+"capacites_parametres": {
+"capacites-agrippe-a-la-touche": {
+"attaque": "morsure",
+"dd": 13,
+"entrave": false
+},
+"capacites-jet-d-acide": {
+"dd": 12,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 4
+},
+"taille": 6
+},
+"capacites-poison-a-la-touche": {
+"attaque": "morsure",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 1
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "acide"
+}
+},
 "caracteristiques": {
 "charisme": 6,
 "constitution": 13,

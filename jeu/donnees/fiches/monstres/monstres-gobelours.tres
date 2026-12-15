@@ -28,6 +28,14 @@ fiche = {
 "portee": 6,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-agrippe-a-la-touche"],
+"capacites_parametres": {
+"capacites-agrippe-a-la-touche": {
+"attaque": "empoignade",
+"dd": 12,
+"entrave": false
+}
+},
 "caracteristiques": {
 "charisme": 9,
 "constitution": 13,

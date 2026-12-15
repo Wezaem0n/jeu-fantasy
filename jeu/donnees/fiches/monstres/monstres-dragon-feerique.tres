@@ -22,6 +22,14 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-souffle-euphorisant", "capacites-resistance-a-la-magie", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 13,
+"sorts": ["sorts-lumieres-dansantes", "sorts-illusion-mineure", "sorts-image-silencieuse"]
+}
+},
 "caracteristiques": {
 "charisme": 16,
 "constitution": 13,

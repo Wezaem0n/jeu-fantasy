@@ -22,6 +22,12 @@ fiche = {
 "portee": 1,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-parade"],
+"capacites_parametres": {
+"capacites-parade": {
+"bonus": 2
+}
+},
 "caracteristiques": {
 "charisme": 10,
 "constitution": 10,

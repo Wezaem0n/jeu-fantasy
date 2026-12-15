@@ -28,6 +28,17 @@ fiche = {
 "portee": 1,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-renverse-a-la-touche"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "Hache d'armes + Morgenstern",
+"nombre": 2
+},
+"capacites-renverse-a-la-touche": {
+"attaque": "hache_d_armes",
+"taille_max": "grande"
+}
+},
 "caracteristiques": {
 "charisme": 8,
 "constitution": 17,

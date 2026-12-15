@@ -28,6 +28,13 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-repli-aerien"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "2 Griffes",
+"nombre": 2
+}
+},
 "caracteristiques": {
 "charisme": 7,
 "constitution": 16,

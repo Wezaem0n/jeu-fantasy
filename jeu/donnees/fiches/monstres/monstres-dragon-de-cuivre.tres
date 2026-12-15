@@ -40,6 +40,49 @@ fiche = {
 "portee": 12,
 "type_degats": "acide"
 }],
+"capacites": ["capacites-multiattaque", "capacites-souffle", "capacites-resistance-legendaire", "capacites-actions-legendaires", "capacites-souffle~2", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"antre": 4,
+"nombre": 3,
+"options": ["Assaut incisif", "Décharge mentale (épine mentale)", "Gloussement magique (7d6 psychiques, -1d6 aux tests, Cha DD 17)"]
+},
+"capacites-multiattaque": {
+"attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+"nombre": 3
+},
+"capacites-resistance-legendaire": {
+"antre": 4,
+"par_jour": 3
+},
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 17,
+"sorts": ["sorts-changement-de-forme", "sorts-detection-de-la-magie", "sorts-epine-mentale", "sorts-illusion-mineure", "sorts-image-majeure", "sorts-restauration-supreme"]
+},
+"capacites-souffle": {
+"dd": 18,
+"des": {
+"bonus": 0,
+"faces": 8,
+"nombre": 12
+},
+"forme": "ligne",
+"stat": "dexterite",
+"taille": 12,
+"type": "acide",
+"variante": null
+},
+"capacites-souffle~2": {
+"dd": 18,
+"des": null,
+"forme": "cone",
+"stat": "constitution",
+"taille": 12,
+"type": null,
+"variante": "Souffle ralentissant : demi-vitesse, pas de réaction, action ou action bonus, sans recharge"
+}
+},
 "caracteristiques": {
 "charisme": 17,
 "constitution": 21,

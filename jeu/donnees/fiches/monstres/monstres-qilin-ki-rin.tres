@@ -28,6 +28,18 @@ fiche = {
 "portee": 1,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-resistance-a-la-magie", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "2 sabots + corne",
+"nombre": 3
+},
+"capacites-sorts-innes": {
+"carac": "sagesse",
+"dd": 20,
+"sorts": ["sorts-lumieres-dansantes", "sorts-soins", "sorts-vol", "sorts-invisibilite-superieure", "sorts-bouclier", "sorts-eclair"]
+}
+},
 "caracteristiques": {
 "charisme": 20,
 "constitution": 21,

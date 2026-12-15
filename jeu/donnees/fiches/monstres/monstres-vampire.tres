@@ -28,6 +28,47 @@ fiche = {
 "portee": 1,
 "type_degats": "necrotique"
 }],
+"capacites": ["capacites-multiattaque", "capacites-poison-a-la-touche", "capacites-agrippe-a-la-touche", "capacites-morsure-du-vampire", "capacites-charme-du-vampire", "capacites-pattes-d-araignee", "capacites-resistance-legendaire", "capacites-actions-legendaires"],
+"capacites_parametres": {
+"capacites-actions-legendaires": {
+"nombre": 3,
+"options": ["déplacement + Frappe funéraire", "Subjugation (injonction)"]
+},
+"capacites-agrippe-a-la-touche": {
+"attaque": "frappe",
+"dd": 14,
+"entrave": false
+},
+"capacites-charme-du-vampire": {
+"dd": 17,
+"note": "2024 : recharge 5-6, charme-personne 24 h"
+},
+"capacites-morsure-du-vampire": {
+"note": "2024 : JS Con DD 17, 1d4+4 perforants + 3d8 nécrotiques"
+},
+"capacites-multiattaque": {
+"attaques": "2 Frappes funéraires +2d6 nécrotiques + Morsure",
+"nombre": 2
+},
+"capacites-poison-a-la-touche": {
+"attaque": "frappe",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 6,
+"nombre": 2
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "aucun",
+"type": "necrotique"
+},
+"capacites-resistance-legendaire": {
+"par_jour": 3
+}
+},
 "caracteristiques": {
 "charisme": 18,
 "constitution": 18,

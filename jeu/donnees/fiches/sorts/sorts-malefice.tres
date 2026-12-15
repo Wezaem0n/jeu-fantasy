@@ -8,12 +8,12 @@ identifiant = &"sorts-malefice"
 categorie = &"sorts"
 nom = "Maléfice"
 sous_categorie = "Niveau 1"
-licence = "srd"
+licence = "srd 5.2"
 tri = "v1"
 catalogue = {
 "Durée en jeu": "fin de l'action en cours (Proposé, fil [01])",
 "Niveau": "1",
-"Origine": "SRD 5.2.1 (sort « Maléfice »)",
+"Origine": "Hors SRD (sort officiel de D&D)",
 "École": "à préciser"
 }
 fiche = {
@@ -32,7 +32,7 @@ fiche = {
 "ecole": "enchantement",
 "etat_inflige": "etats-marque-du-chasseur-malefice",
 "id": "malefice",
-"licence": "renomme",
+"licence": "srd",
 "moitie_si_reussite": false,
 "niveau": 1,
 "nom": "Maléfice",

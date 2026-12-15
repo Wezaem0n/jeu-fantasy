@@ -732,15 +732,15 @@
    "jauge": 0.5,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.745,
-    "defaite": 0.255,
+    "victoire": 0.829,
+    "defaite": 0.171,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.7,
-    "rounds_moyens": 7.536
+    "pv_restants_si_victoire": 0.698,
+    "rounds_moyens": 7.712
    },
    "tolerance": {
-    "victoire": 0.041,
+    "victoire": 0.04,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
@@ -897,7 +897,7 @@
    "en_attente_de": "Boule de feu (Magicien D&D 5)",
    "graine_sim": 1012,
    "tirages": 1000,
-   "jauge": 0.83,
+   "jauge": 0.64,
    "bande_jauge": "défavorable",
    "attendu": {
     "victoire": 0.466,
@@ -1378,7 +1378,7 @@
    "en_attente_de": "Esprits gardiens, Attaque supplémentaire (D&D 6)",
    "graine_sim": 1019,
    "tirages": 1000,
-   "jauge": 0.91,
+   "jauge": 0.7,
    "bande_jauge": "défavorable",
    "attendu": {
     "victoire": 0.052,
@@ -1518,7 +1518,7 @@
    "en_attente_de": "Boule de feu (D&D 8)",
    "graine_sim": 1021,
    "tirages": 1000,
-   "jauge": 0.94,
+   "jauge": 0.73,
    "bande_jauge": "défavorable",
    "attendu": {
     "victoire": 0.473,
@@ -2164,12 +2164,12 @@
    "jauge": 0.43,
    "bande_jauge": "défavorable",
    "attendu": {
-    "victoire": 0.071,
-    "defaite": 0.929,
+    "victoire": 0.022,
+    "defaite": 0.978,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.491,
-    "rounds_moyens": 7.393
+    "pv_restants_si_victoire": 0.535,
+    "rounds_moyens": 6.297
    },
    "tolerance": {
     "victoire": 0.04,

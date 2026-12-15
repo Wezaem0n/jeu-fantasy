@@ -28,6 +28,31 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-toile-ettercap", "capacites-poison-a-la-touche", "capacites-pattes-d-araignee"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "Griffe + Morsure",
+"nombre": 2
+},
+"capacites-poison-a-la-touche": {
+"attaque": "morsure",
+"dd": null,
+"des": {
+"bonus": 0,
+"faces": 4,
+"nombre": 1
+},
+"duree": {
+"type": "rounds",
+"valeur": 1
+},
+"etat": "si_touche",
+"type": "poison"
+},
+"capacites-toile-ettercap": {
+"note": "2024 : Filandre, JS Dex DD 12 ; Traction en action bonus (5 cases)"
+}
+},
 "caracteristiques": {
 "charisme": 8,
 "constitution": 13,

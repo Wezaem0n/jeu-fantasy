@@ -34,6 +34,13 @@ fiche = {
 "portee": 20,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-multiattaque"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "Saignée ou Piquant caudal, au choix",
+"nombre": 3
+}
+},
 "caracteristiques": {
 "charisme": 8,
 "constitution": 17,

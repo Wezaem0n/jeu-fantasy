@@ -22,6 +22,18 @@ fiche = {
 "portee": 1,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-resistance-a-la-magie", "capacites-multiattaque", "capacites-sorts-innes"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "Vrille cinglante ou Décharge d'épines, + charme-monstre",
+"nombre": 1
+},
+"capacites-sorts-innes": {
+"carac": "charisme",
+"dd": 14,
+"sorts": ["sorts-amitie-avec-les-animaux", "sorts-charme-monstre", "sorts-druidisme", "sorts-enchevetrement", "sorts-passage-sans-trace"]
+}
+},
 "caracteristiques": {
 "charisme": 18,
 "constitution": 11,

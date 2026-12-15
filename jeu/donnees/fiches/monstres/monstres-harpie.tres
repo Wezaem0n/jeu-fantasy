@@ -28,6 +28,12 @@ fiche = {
 "portee": 1,
 "type_degats": "contondant"
 }],
+"capacites": ["capacites-chant-envoutant"],
+"capacites_parametres": {
+"capacites-chant-envoutant": {
+"dd": 11
+}
+},
 "caracteristiques": {
 "charisme": 13,
 "constitution": 12,

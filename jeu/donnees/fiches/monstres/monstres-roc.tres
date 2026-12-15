@@ -28,6 +28,18 @@ fiche = {
 "portee": 1,
 "type_degats": "tranchant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-agrippe-a-la-touche"],
+"capacites_parametres": {
+"capacites-agrippe-a-la-touche": {
+"attaque": "serres",
+"dd": 19,
+"entrave": true
+},
+"capacites-multiattaque": {
+"attaques": "2 Becs (un peut être Serres)",
+"nombre": 2
+}
+},
 "caracteristiques": {
 "charisme": 9,
 "constitution": 20,

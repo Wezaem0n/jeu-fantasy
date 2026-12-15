@@ -34,6 +34,16 @@ fiche = {
 "portee": 20,
 "type_degats": "perforant"
 }],
+"capacites": ["capacites-multiattaque", "capacites-parade"],
+"capacites_parametres": {
+"capacites-multiattaque": {
+"attaques": "2 attaques (chef de bande, chevalier, vétéran)",
+"nombre": 2
+},
+"capacites-parade": {
+"bonus": 2
+}
+},
 "caracteristiques": {
 "charisme": 10,
 "constitution": 14,

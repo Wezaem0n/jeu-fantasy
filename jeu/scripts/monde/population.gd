@@ -122,6 +122,7 @@ static func especes_des_biomes(catalogue: Catalogue) -> Dictionary:
 					"id": StringName(id), "base": fiche.identifiant, "variante": forme["nom"],
 					"fp": fp, "f": DifficulteRencontre.fp_en_nombre(fp), "xp": DifficulteRencontre.xp_du_fp(fp),
 					"gmin": clampi(gmin, 1, gmax), "gmax": gmax, "rang": str(forme["rang"]), "type": fiche.sous_categorie,
+					"mouvement": fiche.valeur("mouvement", {}),
 				}
 		par_biome[String(biome.identifiant)] = connues
 	_cache_especes[cle] = par_biome
@@ -272,6 +273,7 @@ func _peupler_zone(carte: CarteMonde, zone: Dictionary, nombre: int, possibles: 
 	sites[numero] = sites_zone
 	var petits := 0
 	var vus_pres := 0
+	var premier := groupes.size()
 	for i in nombre:
 		var case_groupe: Vector2i = sites_zone[i % sites_zone.size()] if repaires[i] and not sites_zone.is_empty() \
 			else cases_zone[flux.entier(0, cases_zone.size() - 1)]
@@ -299,6 +301,7 @@ func _peupler_zone(carte: CarteMonde, zone: Dictionary, nombre: int, possibles: 
 			"chef": tiree["chef"],
 			"membres": (tiree["membres"] as Dictionary).duplicate(),
 		})
+	_placer_selon_le_terrain(carte, numero, cases_zone, premier, habitats, reglages)
 	var part_plafond := float(reglages.valeur("population.part_du_plafond_au_depart", 0.8))
 	var comptes: Dictionary = {}
 	for groupe in groupes:
@@ -319,6 +322,125 @@ func _peupler_zone(carte: CarteMonde, zone: Dictionary, nombre: int, possibles: 
 
 
 ## Près de la ville, à 2 ou 3 cases : une seule créature de FP ¼ ou moins.
+## Les types de case qui conviennent à un repaire (fil [06], Proposé (provisoire)).
+const CASES_EAU: Array[String] = ["Ruisseau", "Eau stagnante", "Marécage", "Berge", "Gué", "Rivière boueuse", "Oasis", "Récif", "Plage"]
+const CASES_HAUTES: Array[String] = ["Pic infranchissable", "Falaise", "Col", "Pente rocheuse", "Affleurement rocheux"]
+const CASES_TERRIERS: Array[String] = ["Galerie", "Caverne de champignons", "Gouffre", "Dunes", "Colline", "Vallon", "Affleurement rocheux"]
+const CASES_MORTS: Array[String] = ["Cimetière", "Tertre funéraire", "Ruines", "Ruines envahies"]
+const CASES_ABRIS: Array[String] = ["Forêt dense", "Forêt ancienne", "Jungle dense", "Bosquet", "Vallon", "Affleurement rocheux",
+	"Îlot boisé", "Caverne de champignons", "Galerie", "Ruines", "Ruines envahies", "Cercle de champignons", "Faille"]
+
+
+## La bande de distance à la ville du joueur (les règles « autour de la ville » en dépendent).
+static func _bande(c: Vector2i) -> int:
+	var d := CarteMonde.distance(c, Vector2i.ZERO)
+	return 0 if d <= 3 else (1 if d <= 6 else 2)
+
+
+## Note d'une case comme repaire d'une espèce : l'eau pour qui nage, les hauteurs pour
+## qui vole, les galeries pour qui creuse, les tombes pour les morts-vivants, sinon un abri ;
+## loin des routes.
+static func note_de_repaire(carte: CarteMonde, c: Vector2i, espece: Dictionary) -> int:
+	var info: Dictionary = carte.cases[c]
+	var type_case := str(info.get("type", ""))
+	var mouvement: Dictionary = espece.get("mouvement", {}) if espece.get("mouvement", {}) is Dictionary else {}
+	var note := 0
+	if int(mouvement.get("nage", 0)) > 0:
+		if carte.riviere(c) >= 0 or CarteMonde.voisines(c).any(func(v: Vector2i) -> bool: return carte.riviere(v) >= 0):
+			note += 3
+		if CASES_EAU.has(type_case):
+			note += 2
+	if int(mouvement.get("vol", 0)) > 0:
+		if CASES_HAUTES.has(type_case):
+			note += 2
+		if float(info.get("altitude", 0.0)) >= 0.7:
+			note += 1
+	if int(mouvement.get("fouissement", 0)) > 0 and CASES_TERRIERS.has(type_case):
+		note += 2
+	if str(espece.get("type", "")).to_lower().contains("mort") and CASES_MORTS.has(type_case):
+		note += 3
+	if CASES_ABRIS.has(type_case):
+		note += 1
+	if bool(info.get("route", false)):
+		note -= 3
+	return note
+
+
+## Après le tirage des groupes d'une zone : chaque site de repaire va sur la case de la
+## zone qui convient le mieux à l'espèce la plus forte qui y vit, et les errants rôdent à
+## « population.errance_max » cases ou moins d'un repaire de leur zone. Ni l'un ni l'autre à
+## 3 cases ou moins d'une ville ou d'un village (zone tampon de [05]) ; si la zone n'a pas
+## d'autre case, à 2 ou 3 cases, jamais à 1. Le déplacement garde
+## la bande de distance à la ville du joueur (2–3, 4–6, plus loin). Flux à part : les
+## groupes tirés ne changent pas.
+func _placer_selon_le_terrain(carte: CarteMonde, numero: int, cases_zone: Array, premier: int,
+		habitats: Dictionary, reglages: Reglages) -> void:
+	var flux := Hasard.flux(carte.seed_partie, DOMAINE, [numero, "terrain"])
+	var tampon := int(reglages.valeur("population.tampon_lieux", 3))
+	var interdites: Dictionary = {}
+	var collees: Dictionary = {}
+	if carte.etablissements:
+		for lieu: Dictionary in carte.etablissements.lieux:
+			for c in carte.cases_autour(lieu["case"], tampon):
+				interdites[c] = true
+			for c in carte.cases_autour(lieu["case"], 1):
+				collees[c] = true
+	var libres: Array = cases_zone.filter(func(c: Vector2i) -> bool: return not interdites.has(c))
+	flux.melanger(libres)
+	# Une zone presque toute dans la zone tampon : à défaut, à 2 cases au moins d'un lieu.
+	var a_defaut: Array = cases_zone.filter(func(c: Vector2i) -> bool: return interdites.has(c) and not collees.has(c))
+	flux.melanger(a_defaut)
+	var anciens: Array = sites.get(numero, [])
+	var nouveaux: Array[Vector2i] = []
+	var pris: Dictionary = {}
+	for site: Vector2i in anciens:
+		var forte: Dictionary = {}
+		for i in range(premier, groupes.size()):
+			var g: Dictionary = groupes[i]
+			if not bool(g["repaire"]) or g["case"] != site:
+				continue
+			for id: StringName in g["membres"]:
+				var e: Dictionary = habitats.get(String(id), {})
+				if not e.is_empty() and (forte.is_empty() or float(e["f"]) > float(forte["f"])):
+					forte = e
+		var meilleure := site
+		var meilleure_note := -999
+		for liste: Array in [libres, a_defaut]:
+			for c: Vector2i in liste:
+				if pris.has(c) or _bande(c) != _bande(site):
+					continue
+				var note := note_de_repaire(carte, c, forte)
+				if note > meilleure_note:
+					meilleure_note = note
+					meilleure = c
+			if meilleure_note > -999:
+				break
+		pris[meilleure] = true
+		nouveaux.append(meilleure)
+		for i in range(premier, groupes.size()):
+			if bool(groupes[i]["repaire"]) and groupes[i]["case"] == site:
+				groupes[i]["case"] = meilleure
+	sites[numero] = nouveaux
+	var errance := int(reglages.valeur("population.errance_max", 4))
+	var par_bande: Dictionary = {}
+	for i in range(premier, groupes.size()):
+		var g: Dictionary = groupes[i]
+		if bool(g["repaire"]):
+			continue
+		var bande := _bande(g["case"])
+		if not par_bande.has(bande):
+			var pres := libres.filter(func(c: Vector2i) -> bool:
+				return _bande(c) == bande and nouveaux.any(func(s_: Vector2i) -> bool: return CarteMonde.distance(c, s_) <= errance))
+			if pres.is_empty():
+				pres = libres.filter(func(c: Vector2i) -> bool: return _bande(c) == bande)
+			if pres.is_empty():
+				pres = a_defaut.filter(func(c: Vector2i) -> bool: return _bande(c) == bande)
+			par_bande[bande] = pres
+		var choix: Array = par_bande[bande]
+		if not choix.is_empty():
+			g["case"] = choix[flux.entier(0, choix.size() - 1)]
+
+
 static func _creature_seule(liste_especes: Array[StringName], habitats: Dictionary, flux: FluxHasard) -> Dictionary:
 	var faibles := _faibles(liste_especes, habitats)
 	if faibles.is_empty():

@@ -228,3 +228,40 @@ func test_la_fin_du_mois_met_la_population_a_jour() -> void:
 	assert_eq(bilans.size(), 1)
 	assert_eq(partie.population().dernier_mois, 1)
 	assert_eq(bilans[0]["mois"], 1)
+
+
+func test_ni_repaire_ni_errant_pres_des_villes_et_villages() -> void:
+	var dans_le_tampon := 0
+	for g: Dictionary in population.groupes:
+		for lieu: Dictionary in carte.etablissements.lieux:
+			var d := CarteMonde.distance(g["case"], lieu["case"])
+			assert_gt(d, 1, "jamais à côté de %s" % lieu["id"])
+			if d <= 3:
+				dans_le_tampon += 1
+	assert_lt(float(dans_le_tampon) / population.groupes.size(), 0.02, "à 2 ou 3 cases seulement faute de place")
+
+
+func test_les_errants_rodent_pres_d_un_repaire_de_leur_zone() -> void:
+	var pres := 0
+	var errants := 0
+	for g: Dictionary in population.groupes:
+		if bool(g["repaire"]) or (population.sites.get(g["zone"], []) as Array).is_empty():
+			continue
+		errants += 1
+		if (population.sites[g["zone"]] as Array).any(func(s: Vector2i) -> bool: return CarteMonde.distance(s, g["case"]) <= 4):
+			pres += 1
+	assert_gt(errants, 50)
+	assert_gt(float(pres) / errants, 0.9, "presque tous à 4 cases ou moins d'un repaire")
+
+
+func test_le_repaire_suit_le_terrain_de_l_espece() -> void:
+	var riviere: Vector2i = carte.rivieres[0][2]
+	var nageur := {"mouvement": {"nage": 8}, "type": "Bêtes"}
+	var marcheur := {"mouvement": {"marche": 6}, "type": "Bêtes"}
+	assert_gt(Population.note_de_repaire(carte, riviere, nageur), Population.note_de_repaire(carte, riviere, marcheur),
+		"une rivière attire qui nage")
+	var mort := {"mouvement": {"marche": 6}, "type": "Morts-vivants"}
+	for c: Vector2i in carte.cases:
+		if carte.cases[c]["type"] == "Cimetière" and not carte.cases[c].has("route"):
+			assert_gt(Population.note_de_repaire(carte, c, mort), Population.note_de_repaire(carte, c, marcheur))
+			break

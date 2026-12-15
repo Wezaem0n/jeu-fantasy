@@ -18,3 +18,10 @@ func test_bandes() -> void:
 	assert_eq(DifficulteRencontre.bande(110, seul, 1, 1), "defavorable", "mortelle pour un héros seul")
 	assert_eq(DifficulteRencontre.bande(30, seul, 1, 1, true), "incertaine", "lanceur seul au contact : un cran de plus")
 	assert_eq(DifficulteRencontre.bande(80, seul, 1, 1, true), "defavorable")
+
+
+func test_facteur_xp_des_monstres_sous_estimes() -> void:
+	var reglages := Reglages.charger()
+	assert_eq(DifficulteRencontre.xp_pour_la_jauge("monstres-ombre", "1/2", reglages), 150.0, "ombre ×1,5")
+	assert_eq(DifficulteRencontre.xp_pour_la_jauge("monstres-troll", "5", reglages), 1800.0 * 1.3, "troll ×1,3")
+	assert_eq(DifficulteRencontre.xp_pour_la_jauge("monstres-gobelin", "1/4", reglages), 50.0, "les autres : ×1")

@@ -2470,6 +2470,8 @@ func _ia_sort(c: Combattant, cibles: Array) -> bool:
 		var zone := not str(fiche.valeur("forme_zone", "")).is_empty() and int(fiche.valeur("zone", 0)) > 0
 		var des: Dictionary = fiche.valeur("des", {})
 		var moyenne := int(des.get("nombre", 0)) * (int(des.get("faces", 1)) + 1) / 2 + int(des.get("bonus", 0))
+		# Sommeil : seules comptent les cibles qui peuvent s'endormir ([02], 15 déc.).
+		var endormant := not _etat_en_deux_temps(fiche).is_empty()
 		for e: Combattant in cibles:
 			if not raison_sort(c, id, e.case).is_empty():
 				continue
@@ -2484,7 +2486,7 @@ func _ia_sort(c: Combattant, cibles: Array) -> bool:
 					if Combat.empreinte(autre.case, autre.taille).any(func(x: Vector2i) -> bool: return cases.has(x)):
 						if autre.camp == c.camp:
 							allies += 1
-						elif autre.est_debout():
+						elif autre.est_debout() and not (endormant and _ne_dort_pas(autre)):
 							ennemis += 1
 				score = ennemis * 10 if ennemis >= 2 and allies == 0 else 0
 			elif e.est_debout() and e.pv <= moyenne:

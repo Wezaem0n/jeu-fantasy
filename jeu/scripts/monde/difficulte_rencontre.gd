@@ -38,6 +38,14 @@ static func xp_du_fp(fp: String) -> int:
 	return int(XP_PAR_FP.get(fp, 0))
 
 
+## L'XP d'un monstre pour la jauge : l'XP de son FP, multipliée par le facteur des monstres
+## que la jauge sous-estime (regles.json « jauge.facteur_xp », [02], Proposé (provisoire)).
+static func xp_pour_la_jauge(id_fiche: String, fp: String, reglages: Reglages) -> float:
+	var facteurs: Variant = reglages.valeur("jauge.facteur_xp", {}) if reglages else {}
+	var facteur := float((facteurs as Dictionary).get(id_fiche, 1.0)) if facteurs is Dictionary else 1.0
+	return xp_du_fp(fp) * facteur
+
+
 ## Multiplicateur de D&D pour « nombre » monstres face à « groupe » personnages.
 static func multiplicateur(nombre: int, groupe: int) -> float:
 	var i := 1 if nombre == 1 else 2 if nombre == 2 else 3 if nombre <= 6 else 4 if nombre <= 10 else 5 if nombre <= 14 else 6

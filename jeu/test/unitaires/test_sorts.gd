@@ -234,6 +234,23 @@ func test_sommeil_en_deux_temps() -> void:
 	assert_true(combat._ne_dort_pas(squelette))
 
 
+func test_pas_de_sommeil_contre_des_cibles_qui_ne_dorment_pas() -> void:
+	var cases := [Vector2i(5, 9), Vector2i(6, 9), Vector2i(5, 10)]
+	var combat := _magicien_contre(cases, 5, ["sorts-sommeil"] as Array[String])
+	var mage := combat.combattants[0]
+	var cibles: Array = combat.combattants.slice(1)
+	for g: Combattant in cibles:
+		g.type_creature = "mort_vivant"
+	combat._ia_sort(mage, cibles)
+	assert_false(combat.journal.any(func(l: String) -> bool: return l.contains("lance Sommeil")),
+		"morts-vivants : Sommeil n'est pas lancé")
+	for g: Combattant in cibles:
+		g.type_creature = "humanoide"
+	combat._ia_sort(mage, cibles)
+	assert_true(combat.journal.any(func(l: String) -> bool: return l.contains("lance Sommeil")),
+		"des cibles qui dorment : Sommeil est lancé")
+
+
 func test_grimoire_et_sorts_prepares() -> void:
 	var partie := _partie()
 	var p := partie.heros_principal()

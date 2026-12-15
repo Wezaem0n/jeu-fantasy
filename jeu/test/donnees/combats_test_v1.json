@@ -2097,15 +2097,15 @@
    "jauge": 1.0,
    "bande_jauge": "incertain",
    "attendu": {
-    "victoire": 0.554,
-    "defaite": 0.446,
+    "victoire": 0.303,
+    "defaite": 0.697,
     "nul": 0.0,
     "rencontres_avec_mort_pour_1000": 0.0,
-    "pv_restants_si_victoire": 0.692,
-    "rounds_moyens": 11.704
+    "pv_restants_si_victoire": 0.652,
+    "rounds_moyens": 13.594
    },
    "tolerance": {
-    "victoire": 0.047,
+    "victoire": 0.044,
     "rounds_moyens": "±15 %",
     "pv_restants_si_victoire": "±0,05",
     "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"

@@ -2297,6 +2297,8 @@ func _choisir_cible(c: Combattant, cibles: Array, attaque: Dictionary) -> Combat
 				_:
 					cle.append(distance_entre(c, e)) # plus_proche, entre_dans_la_zone, bloque_la_fuite
 		cle.append(distance_entre(c, e))
+		# À distance égale, la proie qui a le moins de PV ([02], 15 déc., sim_combat.py).
+		cle.append(e.pv)
 		cles[e] = cle
 	candidates.sort_custom(func(a: Combattant, b: Combattant) -> bool:
 		var ka: Array = cles[a]

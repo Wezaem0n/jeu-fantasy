@@ -17,7 +17,11 @@ Ouvre `jeu/project.godot` dans Godot, puis appuie sur **F5**.
 
 ## Où sont les choses
 
-- `jeu/donnees/biomes/` : un fichier par biome, rangé comme la fiche Environnement. Ouvre-le dans Godot pour changer couleurs, coûts de déplacement, proportions…
-- `jeu/scripts/carte/` : la grille hexagonale, la génération de la carte, le héros et la caméra.
-- `jeu/scenes/prototype_carte.tscn` : la scène qui assemble tout.
-- `jeu/test/` : tests automatiques (panneau GUT dans Godot).
+État réel, feuille de route et consignes : **`docs/ETAT_DE_REFERENCE.md`** et **`CLAUDE.md`**.
+
+- `jeu/scripts/noyau/` : la partie (seed + ordres), l'horloge, le hasard, la sauvegarde.
+- `jeu/scripts/monde/`, `combat/`, `personnages/`, `ville/`, `quetes/` : la logique du jeu.
+- `jeu/scripts/carte/` et `jeu/scripts/ecrans/` : l'affichage.
+- `jeu/donnees/` : fiches importées de l'app de suivi, correctifs et réglages. Les terrains viennent des fiches Biome ; `donnees/biomes/*.tres` est l'ancien prototype et n'a pas d'effet sur une partie.
+- `jeu/scenes/prototype_carte.tscn` : la scène lancée par F5 (affichage de la carte d'une partie, pas encore la partie jouable).
+- `jeu/test/` : tests automatiques GUT.

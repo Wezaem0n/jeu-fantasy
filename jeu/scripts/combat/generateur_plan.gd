@@ -57,6 +57,7 @@ static func pour_case(seed_partie: int, case_carte: Vector2i, type_case: String,
 		ecart: int = 12) -> GrilleCarree:
 	var cote := int(reglages.valeur("plan.taille", 30))
 	var grille := GrilleCarree.new(cote, cote)
+	grille.type_case = type_decrit(type_case, reglages)
 	var flux := Hasard.flux(seed_partie, DOMAINE, [case_carte.x, case_carte.y])
 	var elements: Dictionary = reglages.valeur("plan.elements", {})
 	var amas_min := int(reglages.valeur("plan.amas_min", 2))
@@ -105,6 +106,7 @@ static func salle_de_donjon(seed_partie: int, case_site: Vector2i, salle: int, r
 	var regle: Dictionary = reglages.valeur("plan.salle_de_donjon", {})
 	var cote := int(reglages.valeur("plan.taille", 30))
 	var grille := GrilleCarree.new(cote, cote)
+	grille.type_case = GrilleCarree.SALLE_DE_DONJON
 	var flux := Hasard.flux(seed_partie, DOMAINE, ["salle", case_site.x, case_site.y, salle])
 	var largeur := flux.entier(int(regle.get("cote_min", 8)), int(regle.get("cote_max", 14)))
 	var hauteur := flux.entier(int(regle.get("cote_min", 8)), int(regle.get("cote_max", 14)))

@@ -59,6 +59,7 @@ var _vie: Label
 var _defense: Label
 var _mini_caracs: Dictionary = {}
 var _replique: Label
+var _aubergiste: TextureRect
 var _bouton_retour: Button
 var _bouton_suite: Button
 var _raison: Label
@@ -185,7 +186,8 @@ func _bas_de_page() -> Control:
 	place.custom_minimum_size = Vector2(230, 168)
 	place.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var buste := TextureRect.new()
-	buste.texture = ThemeJeu.texture_buste(str(TextesPriseEnMain.aubergiste().get("portrait", "marchand")))
+	_aubergiste = buste
+	buste.texture = ThemeJeu.texture_aubergiste()
 	buste.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	buste.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	buste.position = Vector2(-10, -40)
@@ -243,6 +245,7 @@ func _rafraichir() -> void:
 		for v in modele.series()[modele.serie]:
 			somme += int(v)
 	_replique.text = TextesPriseEnMain.replique_creation(modele.etape, modele.classe, modele.espece, somme, modele.nomade)
+	_aubergiste.texture = ThemeJeu.texture_aubergiste(TextesPriseEnMain.humeur_creation(modele.etape, somme))
 
 
 ## Ce qui empêche de passer à l'étape suivante ("" : rien).

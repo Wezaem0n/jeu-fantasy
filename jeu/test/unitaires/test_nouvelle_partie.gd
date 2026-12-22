@@ -120,3 +120,13 @@ func test_le_style_taverne_trouve_ses_images_et_ses_polices() -> void:
 		assert_true(ResourceLoader.exists(chemin), chemin)
 	for buste in EcranNouvellePartie.BUSTES.values() + ["nain", "marchand"]:
 		assert_not_null(ThemeJeu.texture_buste(buste), buste)
+	# Les images d'Alexandre (22 déc.) : accueil, aubergiste selon son humeur, héros en pied, objets.
+	assert_true(ResourceLoader.exists(ThemeJeu.IMAGE_ACCUEIL))
+	for humeur in ["moqueur", "hilare", "inquiet", "accueillant"]:
+		assert_eq(ThemeJeu.texture_aubergiste(humeur).resource_path, ThemeJeu.DOSSIER_AUBERGISTE + humeur + ".png")
+	for classe in ["classes-guerrier", "classes-magicien", "classes-roublard", "classes-clerc", "classes-rodeur",
+			"classes-occultiste-warlock"]:
+		assert_not_null(ThemeJeu.texture_classe(classe), classe)
+	assert_not_null(ThemeJeu.texture_objet("epee_longue"))
+	assert_eq(TextesPriseEnMain.humeur_creation(2, 80), "accueillant")
+	assert_eq(TextesPriseEnMain.humeur_creation(2, 50), "hilare")

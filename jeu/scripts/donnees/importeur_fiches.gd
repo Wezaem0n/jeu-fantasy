@@ -161,7 +161,10 @@ static func _fichiers_tres(dossier: String) -> PackedStringArray:
 	if acces == null:
 		return resultat
 	for fichier in acces.get_files():
-		if fichier.ends_with(".tres"):
+		# Dans le jeu exporté, les .tres sont convertis et listés en « .tres.remap ».
+		if fichier.ends_with(".tres.remap"):
+			fichier = fichier.trim_suffix(".remap")
+		if fichier.ends_with(".tres") and not resultat.has(dossier.path_join(fichier)):
 			resultat.append(dossier.path_join(fichier))
 	for sous_dossier in acces.get_directories():
 		resultat.append_array(_fichiers_tres(dossier.path_join(sous_dossier)))

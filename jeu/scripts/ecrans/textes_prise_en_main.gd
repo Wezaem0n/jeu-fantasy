@@ -85,3 +85,23 @@ static func replique_creation(etape: int, classe: StringName, espece: StringName
 		3:
 			return str((creation.get("depart", {}) as Dictionary).get("nomade" if nomade else "ville", ""))
 	return ""
+
+
+## L'humeur de l'aubergiste pendant la création (le buste qu'on montre à côté de sa réplique).
+static func humeur_creation(etape: int, somme_des: int) -> String:
+	var creation: Dictionary = aubergiste().get("creation", {})
+	var humeurs: Dictionary = creation.get("humeurs", {})
+	match etape:
+		0:
+			return str(humeurs.get("classe", "accueillant"))
+		1:
+			return str(humeurs.get("peuple", "moqueur"))
+		2:
+			if somme_des < 0:
+				return str(humeurs.get("des_avant", "moqueur"))
+			for palier: Array in (creation.get("des", {}) as Dictionary).get("paliers", []):
+				if somme_des >= int(palier[0]):
+					return str(palier[2]) if palier.size() > 2 else "moqueur"
+		3:
+			return str(humeurs.get("depart", "accueillant"))
+	return str(aubergiste().get("portrait", "moqueur"))

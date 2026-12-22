@@ -276,7 +276,7 @@ func _bulle_d_aide() -> Control:
 	c.add_child(compris)
 	l.add_child(c)
 	var buste := TextureRect.new()
-	buste.texture = ThemeJeu.texture_buste(str(TextesPriseEnMain.aubergiste().get("portrait", "marchand")))
+	buste.texture = ThemeJeu.texture_aubergiste(str(textes.get("humeur", "moqueur")))
 	buste.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	buste.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	buste.custom_minimum_size = Vector2(90, 90)

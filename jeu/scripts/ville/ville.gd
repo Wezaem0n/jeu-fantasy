@@ -118,6 +118,11 @@ static func multiplicateur(case_axiale: Vector2i, cle_valeur: String, carte: Car
 	return 0.5 + 0.25 * valeur
 
 
+## La meilleure case libre du territoire pour ce bâtiment (celle que l'écran propose).
+func meilleure_case_libre(id: StringName, reglages: Reglages, carte: CarteMonde, population: Population) -> Vector2i:
+	return _meilleure_case_libre(id, reglages, carte, population)
+
+
 func _meilleure_case_libre(id: StringName, reglages: Reglages, carte: CarteMonde, population: Population) -> Vector2i:
 	var meilleure := SANS_CASE
 	var meilleur_mult := -1.0

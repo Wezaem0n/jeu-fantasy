@@ -1,9 +1,9 @@
 class_name OrdreFonderVille
 extends Ordre
 ## Fonder sa ville en allumant un feu de camp (nomade, N1, Alexandre, 15 déc., Validé : à
-## tout moment ; la partie devient normale). Proposé (provisoire) (fil [06]) : sur la case du
-## groupe, à plus de « nomade.distance_lieu_min » cases de tout lieu de la carte ; la ville
-## reçoit ce qu'a la ville de départ d'une partie avec ville ; 1 action.
+## tout moment ; la partie devient normale). La ville reçoit le kit de la ville de départ
+## (Validé le 22 déc.). Proposé (provisoire) (fil [06]) : sur la case du groupe, à au moins
+## « nomade.distance_lieu_min » cases de tout lieu de la carte ; 1 action.
 
 
 func type() -> StringName:

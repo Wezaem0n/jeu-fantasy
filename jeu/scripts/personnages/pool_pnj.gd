@@ -1,7 +1,7 @@
 class_name PoolPnj
 extends RefCounted
 ## Le pool des PNJ aventuriers (Alexandre, 15 déc., Validé : une seule règle avec ou sans
-## ville, remplace R2 et les candidats tirés de l'auberge ; chiffres Proposés de [03] et
+## ville, remplace R2 et les candidats tirés de l'auberge ; chiffres Validés le 22 déc., de [03] et
 ## [05], progression-groupe/pnj_aventuriers.json et ville-territoire/v1/nomade_v1.json).
 ##
 ## - Départ : 1 PNJ par village non hostile avec auberge (champ « auberge » de [05]), 2 à la

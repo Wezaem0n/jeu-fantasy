@@ -116,3 +116,63 @@ func appliquer(partie: Partie) -> void:
 	if partie.rencontre_en_attente >= 0:
 		partie.bus.annoncer(&"rencontre", {"groupe": partie.rencontre_en_attente, "case": [partie.position.x, partie.position.y]})
 	partie.horloge.terminer_actions(1)
+
+
+## Vrai si le groupe peut entrer sur cette case à pied (même règle que verifier()).
+static func case_franchissable(partie: Partie, c: Vector2i) -> bool:
+	if not partie.monde().contient(c):
+		return false
+	var type_case := str(partie.monde().cases[c].get("type", ""))
+	return not (partie.reglages.valeur("marche.types_infranchissables", []) as Array).has(type_case)
+
+
+## Les cases que le groupe peut atteindre en dépensant au plus « budget » points
+## (Dijkstra, coûts de CarteMonde.cout) : case -> {cout, depuis}. La case du groupe en fait partie.
+## C'est la seule règle de déplacement : l'écran de la carte l'utilise pour sa surbrillance (B2).
+## Avec une cible, la recherche s'arrête dès qu'elle est sûre de son chemin.
+static func cases_atteignables(partie: Partie, budget: int, cible: Variant = null) -> Dictionary:
+	var depart := partie.position
+	var resultat := {depart: {"cout": 0, "depuis": depart}}
+	var tas := TasMin.new()
+	var ordre := 0
+	tas.pousser(0, ordre, depart)
+	while not tas.vide():
+		var ici := tas.retirer()
+		if cible != null and ici == cible:
+			break
+		var cout_ici := int(resultat[ici]["cout"])
+		for v in CarteMonde.voisines(ici):
+			if not case_franchissable(partie, v):
+				continue
+			var cout := cout_ici + partie.monde().cout(v)
+			if cout > budget or (resultat.has(v) and int(resultat[v]["cout"]) <= cout):
+				continue
+			resultat[v] = {"cout": cout, "depuis": ici}
+			ordre += 1
+			tas.pousser(cout, ordre, v)
+	return resultat
+
+
+## Le chemin (sans la case de départ) qui suit « depuis » jusqu'à la cible, ou [].
+static func chemin_dans(atteignables: Dictionary, cible: Vector2i) -> Array[Vector2i]:
+	var chemin: Array[Vector2i] = []
+	if not atteignables.has(cible):
+		return chemin
+	var ici := cible
+	while atteignables[ici]["depuis"] != ici:
+		chemin.push_front(ici)
+		ici = atteignables[ici]["depuis"]
+	return chemin
+
+
+## Le chemin le moins cher jusqu'à une case lointaine (plusieurs actions), ou [] si elle
+## est hors d'atteinte dans « budget_max » points.
+static func chemin_vers(partie: Partie, cible: Vector2i, budget_max: int = 240) -> Array[Vector2i]:
+	if cible == partie.position or not case_franchissable(partie, cible):
+		return []
+	return chemin_dans(cases_atteignables(partie, budget_max, cible), cible)
+
+
+## Les points de marche de la prochaine action : ceux qui restent plus ceux d'une action.
+static func budget_de_l_action(partie: Partie) -> int:
+	return partie.points_de_marche + points_par_action(partie)

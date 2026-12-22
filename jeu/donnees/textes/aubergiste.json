@@ -1,6 +1,6 @@
 {
  "_source": "Fil « Refondre l'interface et l'accueil du joueur », /mnt/project-files/interface/sources/creation_a.py (22 déc.).",
- "_statut": "Provisoire : l'aubergiste, son portrait et ses répliques attendent la relecture de [04].",
+ "_statut": "Provisoire, relu par [04] le 22 déc. (corrections 2 à 5 appliquées ; « roublarde » et « clerc » gardés car le portrait de chaque classe est fixe et féminin).",
  "portrait": "moqueur",
  "creation": {
   "classe": {
@@ -63,14 +63,14 @@
    },
    {
     "lieu": "auberge",
-    "titre": "Ne pars pas seul",
-    "texte": "À deux, on revient plus souvent. Passe à mon auberge !",
+    "titre": "Jamais sans compagnon",
+    "texte": "À deux, on revient plus souvent vivant. Passe à mon auberge !",
     "humeur": "inquiet"
    },
    {
     "lieu": "route",
-    "titre": "Te voilà prêt",
-    "texte": "Prends la route du nord. Et reviens payer ta note !",
+    "titre": "En route !",
+    "texte": "Prends la route. Et reviens payer ta note !",
     "humeur": "moqueur"
    }
   ]
@@ -78,7 +78,7 @@
  "combat": {
   "_source": "Maquette Combat du fil de l'interface (sources/Combat.dc.html), 22 déc. Provisoire.",
   "titre": "Ton tour, en deux gestes",
-  "texte": "1. Déplace-toi dans la zone claire.\n2. Choisis une action en bas, puis une cible.\nDans l'ordre que tu veux. Tape fort !",
+  "texte": "1. Déplace-toi dans la zone claire.\n2. Choisis une action en bas, puis une cible.\nDans l'ordre que tu veux. Regarde la jauge, et tape fort !",
   "humeur": "moqueur"
  },
  "_humeurs": "Bustes de l'aubergiste (images/interface/taverne/aubergiste/) : moqueur par défaut ; hilare : mauvais jet, blague ; inquiet : mise en garde ; accueillant : bienvenue, bon jet (fil de l'interface, 22 déc.)."

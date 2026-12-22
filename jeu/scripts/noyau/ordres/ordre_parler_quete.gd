@@ -1,7 +1,8 @@
 class_name OrdreParlerQuete
 extends Ordre
 ## Parler au donneur d'une quête (dialogue de [04] 4.2) : parler ne coûte aucune action.
-## Le donneur est en ville : le héros principal doit y être, sauf pour abandonner.
+## Le donneur est en ville (pour un nomade : au village PNJ le plus proche du départ) : le
+## héros principal doit y être, sauf pour abandonner.
 ##   accepter   : l'échéance part du jour d'acceptation (jour + délai) ;
 ##   details    : Perspicacité DD 10, révèle le nombre de salles et le chef ;
 ##   negocier   : Persuasion DD 12, avantage si le donneur est amical : prime × 1,25 ;
@@ -41,8 +42,9 @@ func verifier(partie: Partie) -> String:
 		return "Quête inconnue."
 	if partie.heros_principal() == null:
 		return "Il faut un héros principal pour parler au donneur."
-	if action != "abandonner" and (partie.ville == null or partie.position != partie.ville.case_ville):
-		return "Le donneur est en ville."
+	var ici: Variant = QueteJ1.case_du_donneur(q, partie.ville)
+	if action != "abandonner" and (ici == null or partie.position != ici):
+		return "Le donneur est à %s." % str(q.get("lieu_donneur", "la ville")) if q.has("lieu_donneur") else "Le donneur est en ville."
 	match action:
 		"accepter":
 			if q["statut"] != "offerte":

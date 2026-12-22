@@ -25,6 +25,7 @@ func test_depart_sans_ville() -> void:
 	assert_null(partie.marchand)
 	assert_true(partie.villes.is_empty())
 	assert_true(partie.candidats_auberge.is_empty())
+	assert_eq(partie.quetes.size(), 1)
 	assert_false(partie.pnj_pool.is_empty(), "les PNJ de la carte existent aussi")
 	assert_ne(partie.peut_gouverner(), "", "rien à gouverner")
 	var avec := Partie.lancer(_lancement(false), catalogue)
@@ -33,6 +34,20 @@ func test_depart_sans_ville() -> void:
 	for i in 10:
 		partie.executer(OrdreFinirJournee.new())
 	assert_false(partie.est_terminee())
+
+
+func test_le_nomade_a_la_quete_du_jour_1() -> void:
+	var partie := Partie.lancer(_lancement(true), catalogue)
+	assert_eq(partie.quetes.size(), 1, "donnée au village PNJ le plus proche")
+	var q := partie.quetes[0]
+	var village := QueteJ1.village_le_plus_proche(partie.monde(), Vector2i.ZERO)
+	assert_eq(QueteJ1.case_du_donneur(q, null), village["case"])
+	assert_between(CarteMonde.distance(QueteJ1.case_du_site(q), village["case"]), 4, 6)
+	assert_string_contains(partie.executer(OrdreParlerQuete.new("accepter")), str(village["nom"]))
+	partie.position = village["case"]
+	assert_eq(partie.executer(OrdreParlerQuete.new("accepter")), "")
+	var relue := Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue)
+	assert_eq(relue.empreinte(), partie.empreinte())
 
 
 func test_le_lancement_garde_le_choix() -> void:

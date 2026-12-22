@@ -170,7 +170,9 @@ Religions et règle « sans religion » ; épuisement et écarts moyens de [01] 
 ### E. Améliorations facultatives
 Fusionner les deux jeux de fonctions hexagonales en un seul fichier ; corriger les objets non libérés des tests ; utiliser `TasMin` dans `Carte.cases_atteignables` ; renommer `prototype_carte` une fois remplacé.
 
-**Ordre conseillé :** A1 et A2 (courts) → **B1** (+ B2) → B3 → C1 → C3 → reste. Pas de nouvelle règle ni de nouveau contenu avant B1, sauf décision bloquante.
+**Ordre conseillé :** A1 et A2 (courts) → **B1** (+ B2) → B3 → C1 → C3 → reste.
+
+**Gel décidé par Alexandre le 22 déc. (Validé) :** pas de nouvelle règle ni de nouveau contenu avant l'écran de partie (B1). Les fils ne traitent que les cartes déjà ouvertes.
 
 ---
 
@@ -224,7 +226,7 @@ Une tâche suspendue est consignée au § 5 avant de changer de direction. Pas d
 
 ## 10. Questions qui attendent un arbitrage
 
-1. Priorité : geler les nouvelles règles et le nouveau contenu jusqu'à l'écran de partie (B1) ?
+1. ~~Priorité : geler les nouvelles règles et le nouveau contenu jusqu'à l'écran de partie (B1) ?~~ Tranché le 22 déc. : oui, écran de partie d'abord.
 2. Source qui fait foi pour les chiffres déjà codés (correctifs) : le dépôt ou l'app ?
 3. Versionner le travail de conception du dossier partagé dans Git ?
 4. Les 5 cartes ouvertes de [00] (voir § 5).

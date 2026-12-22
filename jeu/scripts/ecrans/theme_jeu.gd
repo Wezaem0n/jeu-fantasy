@@ -414,10 +414,27 @@ static func _soulever(c: Control, haut: float) -> void:
 	t.tween_property(c, "offset_bottom", haut, 0.25)
 
 
+static func texture_jeton(choisi: bool = false) -> Texture2D:
+	return _charger(DOSSIER_CADRES + ("jeton_choisi" if choisi else "jeton") + ".png")
+
+
+## Une jauge de vie (vert sur brun).
+static func jauge(valeur: int, maximum: int, taille: Vector2 = Vector2(130, 12)) -> ProgressBar:
+	var j := ProgressBar.new()
+	j.show_percentage = false
+	j.custom_minimum_size = taille
+	j.max_value = maxi(1, maximum)
+	j.value = clampi(valeur, 0, maxi(1, maximum))
+	j.add_theme_stylebox_override("background", cadre(JAUGE_FOND, CONTOUR, 4, 1, 0.0))
+	j.add_theme_stylebox_override("fill", cadre(JAUGE_VIE, Color.TRANSPARENT, 4, 0, 0.0))
+	j.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return j
+
+
 ## Un jeton rond en bois (icône d'atout, d'objet, numéro d'étape) ; doré s'il est choisi.
 static func jeton(taille: float, choisi: bool = false) -> TextureRect:
 	var r := TextureRect.new()
-	r.texture = _charger(DOSSIER_CADRES + ("jeton_choisi" if choisi else "jeton") + ".png")
+	r.texture = texture_jeton(choisi)
 	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	r.custom_minimum_size = Vector2(taille, taille)
@@ -516,6 +533,11 @@ static func buste(nom: String, couleurs: Array, taille: Vector2, portrait_secour
 
 ## Un portrait rond (images/combat/pions/<nom>.png), avec un anneau.
 static func portrait(nom_image: String, diametre: float, anneau: Color = CHOISI) -> Control:
+	return medaillon(_charger("res://images/combat/pions/%s.png" % nom_image), diametre, anneau)
+
+
+## Un médaillon : une image dans un rond, avec un anneau (portrait d'un héros).
+static func medaillon(texture: Texture2D, diametre: float, anneau: Color = CHOISI) -> Control:
 	var boite_portrait := Control.new()
 	boite_portrait.custom_minimum_size = Vector2(diametre, diametre)
 	boite_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -526,7 +548,6 @@ static func portrait(nom_image: String, diametre: float, anneau: Color = CHOISI)
 	rond.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 	rond.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	boite_portrait.add_child(rond)
-	var texture: Texture2D = _charger("res://images/combat/pions/%s.png" % nom_image)
 	if texture:
 		var image := TextureRect.new()
 		image.texture = texture

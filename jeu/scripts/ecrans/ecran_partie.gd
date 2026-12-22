@@ -1,14 +1,34 @@
 class_name EcranPartie
 extends Node
-## L'écran de partie (B1) : la carte du monde, le groupe, ce qu'on peut faire là où il
-## est, et le journal. Il affiche ModelePartie et lui transmet les clics ; les écrans de
-## combat, d'inventaire, de repos long, de dons et le bilan s'ouvrent par-dessus.
+## L'écran de partie, d'après les maquettes du 22 déc. (style « la table de la taverne ») :
+## la carte du monde en plein écran, ou la ville quand le groupe y est ; le bandeau du
+## jour en haut, la quête en haut à gauche, les actions de tous les jours en haut à droite,
+## le groupe en bas à gauche, les onglets (Ville, Carte, Groupe, Sac, Journal) en bas au
+## centre et « Finir la journée » en bas à droite. Ce qu'on sait d'une case s'affiche près
+## de la souris. Les lieux de la ville ouvrent un dialogue avec leurs actions.
+##
+## Il affiche ModelePartie et lui transmet les clics ; les écrans de combat, d'inventaire,
+## de repos long, de dons et le bilan s'ouvrent par-dessus. Tout l'habillage vient de ThemeJeu.
 ##
 ## Souris : clic gauche sur une case pour y marcher (une action ; recliquer pour
 ## continuer), clic droit glissé ou flèches pour bouger la carte, molette pour zoomer.
-## Construit en code, sans thème : l'habillage viendra plus tard.
 
 signal retour_au_menu
+
+const ONGLETS := [
+	["ville", "Ville", "onglet_ville"], ["carte", "Carte", "onglet_carte"], ["groupe", "Groupe", "onglet_groupe"],
+	["sac", "Sac", "onglet_sac"], ["journal", "Journal", "onglet_journal"],
+]
+## Les lieux de la ville, posés sur le décor (coin haut gauche de l'étiquette, en 1600 x 900),
+## et les sections du modèle qu'ils ouvrent.
+const LIEUX_DE_LA_VILLE := [
+	{"id": "route", "nom": "Partir sur la carte", "icone": "onglet_carte", "position": Vector2(728, 112)},
+	{"id": "auberge", "nom": "Auberge", "icone": "lieu_auberge", "position": Vector2(466, 300), "sections": ["auberge"]},
+	{"id": "feu", "nom": "Feu de camp", "icone": "lieu_feu", "position": Vector2(692, 496), "sections": ["gouverner"]},
+	{"id": "marchand", "nom": "Marchand", "icone": "lieu_marchand", "position": Vector2(306, 640),
+		"sections": ["quetes", "marchand", "vendre"]},
+]
+const DECOR_VILLE := "res://images/interface/taverne/decors/ville.jpg"
 
 var modele: ModelePartie
 
@@ -17,19 +37,39 @@ var _calque: CalquePartie
 var _surbrillance: Surbrillance
 var _pion: Heros
 var _camera: CameraCarte
-var _etat: Label
-var _lieu: Label
-var _groupe: Label
-var _quetes: Label
-var _actions: VBoxContainer
-var _message: Label
-var _survol: Label
-var _journal: RichTextLabel
 var _calque_ecrans: CanvasLayer
 ## L'écran ouvert par-dessus (combat, inventaire…), ou null.
 var _ecran_ouvert: Control
 ## Les cases atteignables de la prochaine action (coordonnées axiales).
 var _atteignables: Dictionary = {}
+
+var _interface: CanvasLayer
+var _vue_ville: Control
+var _etiquettes_ville: Dictionary = {}
+var _jour: Label
+var _jour_numero: Label
+var _soleils: HBoxContainer
+var _reste: Label
+var _or: Label
+var _vivres: Label
+var _quete: PanelContainer
+var _quete_contenu: VBoxContainer
+var _rapides: VBoxContainer
+var _groupe: HBoxContainer
+var _onglets: Dictionary = {}
+var _bouton_finir: Button
+var _message: PanelContainer
+var _texte_message: Label
+var _info: PanelContainer
+var _bulle: Control
+var _dialogue: Control
+## Ce que montre le dialogue ouvert : {genre: "lieu"|"groupe"|"journal"|"attaquer"|"chef", lieu}.
+var _dialogue_ouvert: Dictionary = {}
+## « carte » ou « ville ».
+var _vue: String = "carte"
+## Les bulles d'aide déjà lues (« Compris » ou action faite).
+var _bulles_lues: Dictionary = {}
+var _depart: Vector2i
 
 
 func ouvrir(modele_de_partie: ModelePartie) -> void:
@@ -42,6 +82,9 @@ func ouvrir(modele_de_partie: ModelePartie) -> void:
 	_calque.peinte = _carte.peinte
 	_camera.definir_limites(_carte.limites_en_pixels())
 	_pion.nom_affiche = modele.partie.heros_principal().nom if modele.partie.heros_principal() else "Groupe"
+	_depart = modele.partie.position
+	# On arrive dans sa ville : on la voit d'abord.
+	_vue = "ville" if modele.partie.en_ville() else "carte"
 	_rafraichir()
 	_centrer()
 
@@ -60,90 +103,199 @@ func _construire() -> void:
 	_camera = CameraCarte.new()
 	monde.add_child(_camera)
 	_camera.make_current()
-	_camera.zoom = Vector2(0.75, 0.75)
+	_camera.zoom = Vector2(1.0, 1.0)
 
-	var interface := CanvasLayer.new()
-	add_child(interface)
-	var haut := PanelContainer.new()
-	haut.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	haut.add_theme_stylebox_override("panel", _fond())
-	interface.add_child(haut)
-	var ligne_haut := HBoxContainer.new()
-	haut.add_child(ligne_haut)
-	_etat = Label.new()
-	_etat.add_theme_font_size_override("font_size", 16)
-	_etat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ligne_haut.add_child(_etat)
-	var menu := Button.new()
-	menu.text = "Menu"
-	menu.focus_mode = Control.FOCUS_NONE
-	menu.pressed.connect(func() -> void: retour_au_menu.emit())
-	ligne_haut.add_child(menu)
-
-	var cote := PanelContainer.new()
-	cote.anchor_left = 1.0
-	cote.anchor_right = 1.0
-	cote.anchor_top = 0.0
-	cote.anchor_bottom = 1.0
-	cote.offset_left = -420
-	cote.offset_top = 44
-	cote.offset_bottom = -150
-	cote.add_theme_stylebox_override("panel", _fond())
-	interface.add_child(cote)
-	var defilement := ScrollContainer.new()
-	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	cote.add_child(defilement)
-	var colonne := VBoxContainer.new()
-	colonne.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	colonne.add_theme_constant_override("separation", 6)
-	defilement.add_child(colonne)
-	_lieu = _label(colonne, 16)
-	_groupe = _label(colonne, 14)
-	_quetes = _label(colonne, 13)
-	_message = _label(colonne, 14)
-	_message.add_theme_color_override("font_color", Color(1, 0.6, 0.4))
-	_actions = VBoxContainer.new()
-	_actions.add_theme_constant_override("separation", 4)
-	colonne.add_child(_actions)
-
-	var bas := PanelContainer.new()
-	bas.anchor_left = 0.0
-	bas.anchor_right = 1.0
-	bas.anchor_top = 1.0
-	bas.anchor_bottom = 1.0
-	bas.offset_top = -144
-	bas.add_theme_stylebox_override("panel", _fond())
-	interface.add_child(bas)
-	var lignes_bas := VBoxContainer.new()
-	bas.add_child(lignes_bas)
-	_survol = _label(lignes_bas, 13)
-	_survol.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_journal = RichTextLabel.new()
-	_journal.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_journal.scroll_following = true
-	_journal.mouse_filter = Control.MOUSE_FILTER_PASS
-	lignes_bas.add_child(_journal)
+	_interface = CanvasLayer.new()
+	add_child(_interface)
+	_vue_ville = _construire_ville()
+	_interface.add_child(_vue_ville)
+	_interface.add_child(_construire_bandeau())
+	_quete = ThemeJeu.boite()
+	_quete.position = Vector2(24, 92)
+	_quete.custom_minimum_size.x = 372
+	_quete.rotation_degrees = -0.6
+	_quete_contenu = ThemeJeu.colonne(6)
+	_quete.add_child(_quete_contenu)
+	_interface.add_child(_quete)
+	_rapides = ThemeJeu.colonne(12)
+	_rapides.anchor_left = 1.0
+	_rapides.anchor_right = 1.0
+	_rapides.offset_left = -380
+	_rapides.offset_right = -24
+	_rapides.offset_top = 96
+	_interface.add_child(_rapides)
+	_groupe = ThemeJeu.ligne(16)
+	_groupe.anchor_top = 1.0
+	_groupe.anchor_bottom = 1.0
+	_groupe.offset_left = 24
+	_groupe.offset_top = -104
+	_groupe.offset_bottom = -20
+	_interface.add_child(_groupe)
+	_interface.add_child(_construire_onglets())
+	_bouton_finir = ThemeJeu.bouton_principal("Finir la journée", 28)
+	_bouton_finir.icon = ThemeJeu.texture_icone("action_finir_journee")
+	_bouton_finir.add_theme_constant_override("icon_max_width", 34)
+	_bouton_finir.anchor_left = 1.0
+	_bouton_finir.anchor_right = 1.0
+	_bouton_finir.anchor_top = 1.0
+	_bouton_finir.anchor_bottom = 1.0
+	_bouton_finir.offset_left = -330
+	_bouton_finir.offset_right = -24
+	_bouton_finir.offset_top = -100
+	_bouton_finir.offset_bottom = -28
+	_bouton_finir.pressed.connect(func() -> void: _jouer_action(modele.action_finir_journee()))
+	_interface.add_child(_bouton_finir)
+	_message = ThemeJeu.etiquette()
+	_message.anchor_left = 0.5
+	_message.anchor_right = 0.5
+	_message.offset_left = -360
+	_message.offset_right = 360
+	_message.offset_top = 92
+	_message.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_texte_message = ThemeJeu.paragraphe("", 19, ThemeJeu.MAL)
+	_texte_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_message.add_child(_texte_message)
+	_interface.add_child(_message)
+	_info = ThemeJeu.boite()
+	_info.custom_minimum_size.x = 320
+	_info.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_info.z_index = 10
+	_info.visible = false
+	_interface.add_child(_info)
 
 	_calque_ecrans = CanvasLayer.new()
 	_calque_ecrans.layer = 2
 	add_child(_calque_ecrans)
 
 
-static func _fond() -> StyleBoxFlat:
-	var fond := StyleBoxFlat.new()
-	fond.bg_color = Color(0.08, 0.08, 0.12, 0.9)
-	for c in ["left", "right", "top", "bottom"]:
-		fond.set("content_margin_" + c, 8.0)
-	return fond
+## Le bandeau en bois du haut : jour et moment, soleils des actions, or, vivres, menu.
+func _construire_bandeau() -> Control:
+	var bandeau := PanelContainer.new()
+	bandeau.add_theme_stylebox_override("panel", ThemeJeu.cadre_image("bandeau_bois"))
+	bandeau.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	bandeau.custom_minimum_size.y = 74
+	var ligne := ThemeJeu.ligne(18)
+	bandeau.add_child(ligne)
+	# « Jour 1, matin » : le chiffre en Bree Serif (le 1 d'Almendra ressemble à un I).
+	var jour := ThemeJeu.ligne(0)
+	jour.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	jour.add_child(ThemeJeu.titre("Jour ", 36))
+	_jour_numero = ThemeJeu.chiffre("", 34, ThemeJeu.TITRE_SUR_BOIS)
+	jour.add_child(_jour_numero)
+	_jour = ThemeJeu.titre("", 36)
+	jour.add_child(_jour)
+	ligne.add_child(jour)
+	_soleils = ThemeJeu.ligne(4)
+	_soleils.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ligne.add_child(_soleils)
+	_reste = ThemeJeu.texte("", 19, ThemeJeu.SUR_BOIS)
+	_reste.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ligne.add_child(_reste)
+	var espace := Control.new()
+	espace.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ligne.add_child(espace)
+	_or = _ressource(ligne, "res_or", "Le trésor de ta ville")
+	_vivres = _ressource(ligne, "res_vivres", "Les rations que porte le groupe : une par héros et par soir hors de la ville")
+	var menu := ThemeJeu.bouton("Menu", 20)
+	menu.custom_minimum_size.x = 100
+	menu.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	menu.pressed.connect(func() -> void: retour_au_menu.emit())
+	ligne.add_child(menu)
+	return bandeau
 
 
-func _label(parent: Node, taille: int) -> Label:
-	var l := Label.new()
-	l.add_theme_font_size_override("font_size", taille)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = 380
+func _ressource(parent: Control, icone: String, aide: String) -> Label:
+	var l := ThemeJeu.ligne(6)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.tooltip_text = aide
+	l.mouse_filter = Control.MOUSE_FILTER_PASS
+	var ic := ThemeJeu.icone(icone, 28, ThemeJeu.CHOISI)
+	if ic:
+		l.add_child(ic)
+	var t := ThemeJeu.texte("", 21, ThemeJeu.SUR_BOIS, true)
+	l.add_child(t)
 	parent.add_child(l)
-	return l
+	return t
+
+
+## Les onglets en bas au centre : jetons ronds avec leur nom en dessous.
+func _construire_onglets() -> Control:
+	var ligne := ThemeJeu.ligne(14)
+	ligne.anchor_left = 0.5
+	ligne.anchor_right = 0.5
+	ligne.anchor_top = 1.0
+	ligne.anchor_bottom = 1.0
+	ligne.offset_left = -230
+	ligne.offset_right = 230
+	ligne.offset_top = -116
+	ligne.offset_bottom = -12
+	ligne.alignment = BoxContainer.ALIGNMENT_CENTER
+	for o: Array in ONGLETS:
+		var b := Button.new()
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.custom_minimum_size = Vector2(80, 104)
+		b.tooltip_text = o[1]
+		b.pressed.connect(_choisir_onglet.bind(o[0]))
+		var c := ThemeJeu.colonne(0)
+		c.set_anchors_preset(Control.PRESET_FULL_RECT)
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var centre := CenterContainer.new()
+		centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		centre.add_child(ThemeJeu.jeton_icone(o[2], 72))
+		c.add_child(centre)
+		var nom := ThemeJeu.etiquette()
+		nom.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		nom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var l := ThemeJeu.texte(o[1], 17, ThemeJeu.TEXTE, true)
+		nom.add_child(l)
+		c.add_child(nom)
+		b.add_child(c)
+		ligne.add_child(b)
+		_onglets[o[0]] = b
+	return ligne
+
+
+## La ville : le décor plein écran et une étiquette par lieu.
+func _construire_ville() -> Control:
+	var vue := Control.new()
+	vue.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vue.mouse_filter = Control.MOUSE_FILTER_STOP
+	var decor := TextureRect.new()
+	decor.texture = load(DECOR_VILLE) if ResourceLoader.exists(DECOR_VILLE) else null
+	decor.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	decor.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	decor.set_anchors_preset(Control.PRESET_FULL_RECT)
+	decor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vue.add_child(decor)
+	for lieu: Dictionary in LIEUX_DE_LA_VILLE:
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.position = lieu["position"]
+		b.custom_minimum_size = Vector2(250, 64)
+		ThemeJeu.styler_carte(b, false)
+		b.pressed.connect(_ouvrir_lieu_de_la_ville.bind(str(lieu["id"])))
+		var l := ThemeJeu.ligne(10)
+		l.set_anchors_preset(Control.PRESET_FULL_RECT)
+		l.offset_left = 6
+		l.offset_right = -14
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var j := ThemeJeu.jeton_icone(str(lieu["icone"]), 56)
+		j.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		l.add_child(j)
+		var c := ThemeJeu.colonne(0)
+		c.alignment = BoxContainer.ALIGNMENT_CENTER
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		c.add_child(ThemeJeu.titre(str(lieu["nom"]), 26, ThemeJeu.TEXTE))
+		var sous := ThemeJeu.texte("", 16, ThemeJeu.TEXTE)
+		c.add_child(sous)
+		l.add_child(c)
+		b.add_child(l)
+		vue.add_child(b)
+		_etiquettes_ville[lieu["id"]] = {"bouton": b, "sous": sous}
+	return vue
 
 
 # --- Affichage -------------------------------------------------------------------------
@@ -153,36 +305,19 @@ func _rafraichir() -> void:
 	var chef := partie.heros_principal()
 	_pion.portrait = ImagesCombat.portrait_de(chef) if chef else null
 	_pion.dans_un_lieu = _calque.lieu_dessine(partie.position)
-	_etat.text = modele.ligne_d_etat()
-	_lieu.text = modele.lieu_ici_texte()
-	_groupe.text = "\n".join(modele.lignes_du_groupe())
-	var quetes := modele.lignes_des_quetes()
-	_quetes.text = "Quêtes :\n" + "\n".join(quetes) if not quetes.is_empty() else ""
-	_message.text = modele.message
+	if _vue == "ville" and not partie.en_ville():
+		_vue = "carte"
+	_rafraichir_bandeau()
+	_rafraichir_quete()
+	_rafraichir_rapides()
+	_rafraichir_groupe()
+	_rafraichir_onglets()
+	_rafraichir_ville()
+	_texte_message.text = modele.message
 	_message.visible = not modele.message.is_empty()
-	for enfant in _actions.get_children():
-		enfant.queue_free()
-	for section: Dictionary in modele.sections():
-		if (section["actions"] as Array).is_empty():
-			continue
-		var titre := Label.new()
-		titre.text = str(section["titre"])
-		titre.add_theme_font_size_override("font_size", 15)
-		titre.add_theme_color_override("font_color", Color(0.95, 0.85, 0.55))
-		_actions.add_child(titre)
-		for action: Dictionary in section["actions"]:
-			var b := Button.new()
-			b.text = str(action["texte"])
-			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.focus_mode = Control.FOCUS_NONE
-			b.clip_text = true
-			b.custom_minimum_size.x = 380
-			if not str(action["raison"]).is_empty():
-				b.disabled = true
-				b.tooltip_text = str(action["raison"])
-			b.pressed.connect(_jouer_action.bind(action))
-			_actions.add_child(b)
-	_journal.text = "\n".join(modele.journal)
+	var finir := modele.action_finir_journee()
+	_bouton_finir.disabled = not str(finir["raison"]).is_empty()
+	_bouton_finir.tooltip_text = str(finir["raison"])
 	var case_pion := GrilleHex.axial_vers_case(partie.position)
 	if case_pion != _pion.case_actuelle or _pion.position == Vector2.ZERO:
 		_pion.placer(case_pion)
@@ -196,29 +331,531 @@ func _rafraichir() -> void:
 	_surbrillance.atteignables = en_offset
 	_surbrillance.chemin = []
 	_surbrillance.queue_redraw()
-	_survol.text = ""
+	_info.visible = false
 	_calque.rafraichir()
-	# Une rencontre s'ouvre d'elle-même sur le plan de combat.
+	if partie.position != _depart:
+		_bulles_lues["marcher"] = true
+	# Le dialogue ouvert suit la partie (un achat retire l'objet de la liste…).
+	if not _dialogue_ouvert.is_empty():
+		_ouvrir_dialogue(_dialogue_ouvert)
+	_rafraichir_bulle()
+	# Une rencontre s'ouvre d'elle-même sur le plan de combat ; la succession et la fin aussi.
 	if _ecran_ouvert == null and modele.combat_a_jouer() != null:
 		_ouvrir_combat(modele.combat_a_jouer())
 	elif _ecran_ouvert == null and partie.est_terminee():
 		_ouvrir("bilan")
+	elif partie.chef_a_choisir and _dialogue_ouvert.get("genre", "") != "chef":
+		_ouvrir_dialogue({"genre": "chef"})
 
+
+func _rafraichir_bandeau() -> void:
+	var etat := modele.etat_du_jour()
+	_jour_numero.text = str(int(etat["jour"]))
+	_jour.text = ", " + str(etat["moment"])
+	for enfant in _soleils.get_children():
+		enfant.queue_free()
+	for i in int(etat["actions_max"]):
+		var reste := i < int(etat["actions"])
+		var s := ThemeJeu.icone("res_soleil", 28, ThemeJeu.CHOISI if reste else Color(ThemeJeu.SUR_BOIS_DOUX, 0.35))
+		if s:
+			_soleils.add_child(s)
+	var n := int(etat["actions"])
+	_reste.text = "la nuit tombe" if n == 0 else "1 action avant la nuit" if n == 1 else "%d actions avant la nuit" % n
+	if int(etat["marche"]) > 0:
+		_reste.text += "  ·  %d case%s de marche en réserve" % [int(etat["marche"]), "s" if int(etat["marche"]) > 1 else ""]
+	_or.text = str(etat["or"])
+	_vivres.text = "%d vivres" % int(etat["vivres"])
+
+
+## En haut à gauche : « Pour commencer » en ville au début, sinon la quête en cours.
+func _rafraichir_quete() -> void:
+	for enfant in _quete_contenu.get_children():
+		enfant.queue_free()
+	var partie := modele.partie
+	var pas := modele.premiers_pas()
+	var debut := partie.en_ville() and int(pas["etape"]) < 2 and partie.horloge.jour <= 3
+	if debut:
+		_quete_contenu.add_child(ThemeJeu.titre("Pour commencer", 30, ThemeJeu.TITRE))
+		var objectifs: Array = (TextesPriseEnMain.aubergiste().get("ville", {}) as Dictionary).get("pour_commencer", [])
+		for i in objectifs.size():
+			var fait: bool = (pas["faits"] as Array)[i]
+			var actuel := i == int(pas["etape"])
+			var l := ThemeJeu.ligne(10)
+			var numero := ThemeJeu.chiffre("✓" if fait else str(i + 1), 18, ThemeJeu.BIEN if fait else ThemeJeu.TEXTE)
+			numero.custom_minimum_size.x = 22
+			numero.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l.add_child(numero)
+			l.add_child(ThemeJeu.texte(str(objectifs[i]), 19, ThemeJeu.TEXTE if actuel else ThemeJeu.TEXTE_DOUX, actuel))
+			_quete_contenu.add_child(l)
+		_quete.visible = true
+		return
+	var q := modele.quete_en_cours()
+	if q.is_empty():
+		var objectif := TextesPriseEnMain.objectif_de_depart(true) if partie.est_nomade() else {}
+		_quete.visible = not objectif.is_empty()
+		if _quete.visible:
+			_quete_contenu.add_child(ThemeJeu.titre(str(objectif.get("titre", "")), 28, ThemeJeu.TITRE))
+			_quete_contenu.add_child(ThemeJeu.paragraphe(str(objectif.get("texte", "")), 18))
+		return
+	_quete.visible = true
+	_quete_contenu.add_child(ThemeJeu.titre("Quête en cours", 30, ThemeJeu.TITRE))
+	_quete_contenu.add_child(ThemeJeu.paragraphe(str(q["titre"]), 19, ThemeJeu.TEXTE))
+	_quete_contenu.add_child(ThemeJeu.paragraphe(str(q["etape"]), 18, ThemeJeu.TEXTE))
+	if not str(q.get("echeance", "")).is_empty():
+		_quete_contenu.add_child(ThemeJeu.texte(str(q["echeance"]), 18, ThemeJeu.MAL, true))
+	_quete_contenu.add_child(ThemeJeu.texte("Récompense : " + str(q["recompense"]), 18, ThemeJeu.TITRE))
+	if q["cible"] != null:
+		var montrer := ThemeJeu.bouton("Montrer sur la carte", 18)
+		montrer.icon = ThemeJeu.texture_icone("action_montrer")
+		montrer.add_theme_constant_override("icon_max_width", 24)
+		montrer.pressed.connect(_montrer.bind(q["cible"]))
+		_quete_contenu.add_child(montrer)
+
+
+func _rafraichir_rapides() -> void:
+	for enfant in _rapides.get_children():
+		enfant.queue_free()
+	_rapides.visible = _vue == "carte"
+	for action in modele.actions_rapides():
+		var b := Button.new()
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.custom_minimum_size = Vector2(356, 66)
+		b.flat = true
+		var raison := str(action["raison"])
+		b.disabled = not raison.is_empty()
+		b.tooltip_text = raison
+		b.pressed.connect(_jouer_action.bind(action))
+		var l := ThemeJeu.ligne(10)
+		l.set_anchors_preset(Control.PRESET_FULL_RECT)
+		l.alignment = BoxContainer.ALIGNMENT_END
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var etiquette := ThemeJeu.etiquette()
+		etiquette.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		etiquette.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		etiquette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var c := ThemeJeu.colonne(0)
+		var t := ThemeJeu.titre(str(action["texte"]), 22, ThemeJeu.TEXTE)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		c.add_child(t)
+		var d := ThemeJeu.texte(raison if not raison.is_empty() else str(action.get("detail", "")), 16,
+			ThemeJeu.MAL if not raison.is_empty() else ThemeJeu.TEXTE_DOUX)
+		d.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		c.add_child(d)
+		etiquette.add_child(c)
+		l.add_child(etiquette)
+		var j := ThemeJeu.jeton_icone(str(action.get("icone", "")), 60)
+		j.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		l.add_child(j)
+		b.add_child(l)
+		b.modulate.a = 0.6 if b.disabled else 1.0
+		_rapides.add_child(b)
+
+
+## En bas à gauche : une fiche par héros (portrait, nom, vie, niveau).
+func _rafraichir_groupe() -> void:
+	for enfant in _groupe.get_children():
+		enfant.queue_free()
+	for p in modele.partie.groupe:
+		var fiche := ThemeJeu.etiquette()
+		fiche.custom_minimum_size = Vector2(230, 80)
+		var l := ThemeJeu.ligne(10)
+		var anneau := ThemeJeu.MAL if p.mort or p.pv <= 0 else ThemeJeu.CHOISI
+		l.add_child(ThemeJeu.medaillon(ImagesCombat.portrait_de(p), 64, anneau))
+		var c := ThemeJeu.colonne(2)
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		c.alignment = BoxContainer.ALIGNMENT_CENTER
+		c.add_child(ThemeJeu.manuscrit(p.nom, 26, ThemeJeu.TEXTE))
+		c.add_child(ThemeJeu.jauge(p.pv, p.pv_max, Vector2(130, 12)))
+		var etat := "mort" if p.mort else "à terre" if p.pv <= 0 else "%d / %d PV, niv. %d" % [p.pv, p.pv_max, p.niveau]
+		c.add_child(ThemeJeu.texte(etat, 16, ThemeJeu.MAL if p.mort or p.pv <= 0 else ThemeJeu.TEXTE))
+		l.add_child(c)
+		fiche.add_child(l)
+		fiche.tooltip_text = _ligne_du_heros(p)
+		_groupe.add_child(fiche)
+
+
+func _ligne_du_heros(p: Personnage) -> String:
+	var i := modele.partie.groupe.find(p)
+	var lignes := modele.lignes_du_groupe()
+	return lignes[i] if i >= 0 and i < lignes.size() else p.nom
+
+
+func _rafraichir_onglets() -> void:
+	var partie := modele.partie
+	var actuel := "ville" if _vue == "ville" else "carte"
+	if _dialogue_ouvert.get("genre", "") in ["groupe", "journal"]:
+		actuel = str(_dialogue_ouvert["genre"])
+	for nom: String in _onglets:
+		var b: Button = _onglets[nom]
+		var centre := b.get_child(0).get_child(0) as CenterContainer
+		(centre.get_child(0) as TextureRect).texture = ThemeJeu.texture_jeton(nom == actuel)
+	var ville: Button = _onglets["ville"]
+	var lieu := modele.lieu_ici()
+	ville.disabled = not partie.en_ville() and lieu.is_empty()
+	ville.tooltip_text = "Ville" if partie.en_ville() else str(lieu.get("nom", "Ville")) if not lieu.is_empty() \
+		else "Ta ville est loin : marche jusqu'à elle."
+	ville.modulate.a = 0.55 if ville.disabled else 1.0
+
+
+func _rafraichir_ville() -> void:
+	_vue_ville.visible = _vue == "ville"
+	if not _vue_ville.visible:
+		return
+	var partie := modele.partie
+	var candidats := partie.candidats_auberge.size()
+	var offerte := partie.quetes.any(func(q: Dictionary) -> bool: return str(q["statut"]) == "offerte")
+	var a_rendre := partie.quetes.any(func(q: Dictionary) -> bool: return str(q["statut"]) == "objectif_rempli")
+	var sous := {
+		"route": "Retour à la carte du monde",
+		"auberge": "Personne à recruter" if candidats == 0 else "1 compagnon à recruter" if candidats == 1
+			else "%d compagnons à recruter" % candidats,
+		"feu": "Construire, impôts",
+		"marchand": "Une quête à te proposer" if offerte else "Ta prime t'attend" if a_rendre else "Acheter et vendre",
+	}
+	var guide := _lieu_guide_en_ville()
+	for id: String in _etiquettes_ville:
+		(_etiquettes_ville[id]["sous"] as Label).text = sous.get(id, "")
+		var b: Button = _etiquettes_ville[id]["bouton"]
+		ThemeJeu.styler_carte(b, id == guide)
+		b.custom_minimum_size.x = maxf(250.0, (b.get_child(0) as Control).get_combined_minimum_size().x + 26.0)
+
+
+## Le lieu de la ville que l'aubergiste montre (premiers pas), ou "".
+func _lieu_guide_en_ville() -> String:
+	var bulles: Array = (TextesPriseEnMain.aubergiste().get("ville", {}) as Dictionary).get("bulles", [])
+	var etape := int(modele.premiers_pas()["etape"])
+	if modele.partie.horloge.jour > 3 or etape >= bulles.size():
+		return ""
+	return str((bulles[etape] as Dictionary).get("lieu", ""))
+
+
+# --- Bulles d'aide ------------------------------------------------------------------------
+
+## Une bulle à la fois : en ville, l'aubergiste montre le prochain lieu ; sur la carte,
+## les conseils de [04] (marcher, se reposer, rendre la quête) tant qu'ils ne sont pas lus.
+func _rafraichir_bulle() -> void:
+	if _bulle:
+		_bulle.queue_free()
+		_bulle = null
+	if _ecran_ouvert != null or not _dialogue_ouvert.is_empty():
+		return
+	if _vue == "ville":
+		var lieu := _lieu_guide_en_ville()
+		var bulles: Array = (TextesPriseEnMain.aubergiste().get("ville", {}) as Dictionary).get("bulles", [])
+		for b: Dictionary in bulles:
+			if str(b.get("lieu", "")) == lieu and not lieu.is_empty():
+				var etiquette: Button = _etiquettes_ville.get(lieu, {}).get("bouton")
+				_bulle = _bulle_aubergiste(str(b["titre"]), str(b["texte"]))
+				_bulle.position = etiquette.position + Vector2(etiquette.custom_minimum_size.x + 36, -10)
+				if _bulle.position.x + 400 > 1580:
+					_bulle.position = etiquette.position + Vector2(-20, etiquette.custom_minimum_size.y + 24)
+				_interface.add_child(_bulle)
+				return
+		return
+	var id := _bulle_de_la_carte()
+	if id.is_empty():
+		return
+	var texte := ""
+	for b: Dictionary in TextesPriseEnMain.bulles():
+		if str(b.get("id", "")) == id:
+			texte = str(b.get("texte", ""))
+	if texte.is_empty():
+		return
+	_bulle = _bulle_conseil(id, texte)
+	_interface.add_child(_bulle)
+
+
+func _bulle_de_la_carte() -> String:
+	var partie := modele.partie
+	var candidates: Array[String] = []
+	if partie.quetes.any(func(q: Dictionary) -> bool: return str(q["statut"]) == "objectif_rempli"):
+		candidates.append("retour")
+	if partie.groupe.any(func(p: Personnage) -> bool: return not p.mort and p.pv < p.pv_max):
+		candidates.append("repos")
+	if partie.position == _depart:
+		candidates.append("marcher")
+	for id in candidates:
+		if not _bulles_lues.has(id):
+			return id
+	return ""
+
+
+func _bulle_aubergiste(titre: String, texte: String) -> Control:
+	var feuille := ThemeJeu.boite()
+	feuille.custom_minimum_size.x = 390
+	feuille.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := ThemeJeu.ligne(8)
+	var c := ThemeJeu.colonne(4)
+	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	c.add_child(ThemeJeu.titre(titre, 26, ThemeJeu.TEXTE))
+	c.add_child(ThemeJeu.paragraphe(texte, 22, ThemeJeu.TEXTE))
+	(c.get_child(1) as Label).add_theme_font_override("font", ThemeJeu.police_manuscrite())
+	l.add_child(c)
+	var buste := TextureRect.new()
+	buste.texture = ThemeJeu.texture_buste(str(TextesPriseEnMain.aubergiste().get("portrait", "marchand")))
+	buste.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	buste.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	buste.custom_minimum_size = Vector2(96, 96)
+	buste.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	l.add_child(buste)
+	feuille.add_child(l)
+	return feuille
+
+
+func _bulle_conseil(id: String, texte: String) -> Control:
+	var feuille := ThemeJeu.boite()
+	feuille.anchor_left = 0.5
+	feuille.anchor_right = 0.5
+	feuille.anchor_top = 1.0
+	feuille.anchor_bottom = 1.0
+	feuille.offset_left = -300
+	feuille.offset_right = 300
+	feuille.offset_top = -290
+	feuille.offset_bottom = -140
+	var c := ThemeJeu.colonne(6)
+	var p := ThemeJeu.paragraphe(texte, 22, ThemeJeu.TEXTE)
+	p.add_theme_font_override("font", ThemeJeu.police_manuscrite())
+	c.add_child(p)
+	var compris := ThemeJeu.bouton("Compris", 18)
+	compris.size_flags_horizontal = Control.SIZE_SHRINK_END
+	compris.pressed.connect(func() -> void:
+		_bulles_lues[id] = true
+		_rafraichir_bulle())
+	c.add_child(compris)
+	feuille.add_child(c)
+	return feuille
+
+
+# --- Actions -------------------------------------------------------------------------------
 
 func _jouer_action(action: Dictionary) -> void:
 	if action.has("ordre"):
+		if action["ordre"] is OrdreSeReposer:
+			_bulles_lues["repos"] = true
 		modele.donner(action["ordre"])
+	elif str(action["ecran"]) == "attaquer":
+		_ouvrir_dialogue({"genre": "attaquer"})
 	else:
 		_ouvrir(str(action["ecran"]))
+
+
+func _choisir_onglet(nom: String) -> void:
+	match nom:
+		"ville":
+			_fermer_dialogue()
+			if modele.partie.en_ville():
+				_vue = "ville"
+				_rafraichir()
+			elif not modele.lieu_ici().is_empty():
+				_ouvrir_dialogue({"genre": "lieu_du_monde"})
+		"carte":
+			_fermer_dialogue()
+			_vue = "carte"
+			_rafraichir()
+		"groupe", "journal":
+			if _dialogue_ouvert.get("genre", "") == nom:
+				_fermer_dialogue()
+			else:
+				_ouvrir_dialogue({"genre": nom})
+		"sac":
+			_fermer_dialogue()
+			_ouvrir("inventaire")
+
+
+func _ouvrir_lieu_de_la_ville(id: String) -> void:
+	if id == "route":
+		_vue = "carte"
+		_rafraichir()
+		_centrer()
+		return
+	_ouvrir_dialogue({"genre": "lieu", "lieu": id})
+
+
+## Centre la carte sur une case (bouton « Montrer sur la carte »).
+func _montrer(c: Vector2i) -> void:
+	_fermer_dialogue()
+	_vue = "carte"
+	_rafraichir()
+	_camera.centrer_sur(GrilleHex.case_vers_pixel(GrilleHex.axial_vers_case(c)))
+
+
+# --- Dialogues ------------------------------------------------------------------------------
+
+## Ouvre (ou refait) le dialogue : un lieu de la ville, un lieu du monde, le groupe, le
+## journal, l'attaque ou la succession. Une feuille de papier au centre, sur un voile.
+func _ouvrir_dialogue(quoi: Dictionary) -> void:
+	_fermer_dialogue(false)
+	_dialogue_ouvert = quoi
+	var genre := str(quoi.get("genre", ""))
+	var titre := ""
+	var icone := ""
+	var sections: Array[Dictionary] = []
+	var par_id := {}
+	for s: Dictionary in modele.sections():
+		par_id[str(s.get("id", ""))] = s
+	match genre:
+		"lieu":
+			for lieu: Dictionary in LIEUX_DE_LA_VILLE:
+				if lieu["id"] == quoi.get("lieu", ""):
+					titre = str(lieu["nom"])
+					icone = str(lieu["icone"])
+					for id: String in lieu.get("sections", []):
+						if par_id.has(id):
+							sections.append(par_id[id])
+		"lieu_du_monde":
+			titre = str(modele.lieu_ici().get("nom", "Lieu"))
+			icone = "lieu_village"
+			for id in ["lieu", "quetes"]:
+				if par_id.has(id):
+					sections.append(par_id[id])
+		"attaquer":
+			titre = "Des monstres ici"
+			icone = "action_combat"
+			sections.append(modele.section_attaquer())
+		"chef":
+			titre = "Qui prend la tête ?"
+			icone = "onglet_groupe"
+			if par_id.has("chef"):
+				sections.append(par_id["chef"])
+		"groupe":
+			titre = "Ton groupe"
+			icone = "onglet_groupe"
+		"journal":
+			titre = "Journal"
+			icone = "onglet_journal"
+	var voile := ColorRect.new()
+	voile.color = ThemeJeu.VOILE
+	voile.set_anchors_preset(Control.PRESET_FULL_RECT)
+	voile.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and genre != "chef":
+			_fermer_dialogue())
+	var feuille := ThemeJeu.boite()
+	feuille.position = Vector2(200, 150)
+	feuille.custom_minimum_size = Vector2(1200, 0)
+	voile.add_child(feuille)
+	var col := ThemeJeu.colonne(10)
+	feuille.add_child(col)
+	var tete := ThemeJeu.ligne(14)
+	if not icone.is_empty():
+		tete.add_child(ThemeJeu.jeton_icone(icone, 60))
+	var t := ThemeJeu.titre(titre, 38, ThemeJeu.TITRE)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tete.add_child(t)
+	if genre != "chef":
+		var fermer := ThemeJeu.bouton("Fermer", 18)
+		fermer.custom_minimum_size.x = 110
+		fermer.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		fermer.pressed.connect(_fermer_dialogue)
+		tete.add_child(fermer)
+	col.add_child(tete)
+	var defilement := ScrollContainer.new()
+	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	defilement.custom_minimum_size.y = 420
+	var corps := ThemeJeu.colonne(8)
+	corps.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	defilement.add_child(corps)
+	col.add_child(defilement)
+	match genre:
+		"groupe":
+			_contenu_groupe(corps)
+		"journal":
+			_contenu_journal(corps, defilement)
+		_:
+			var rien := true
+			for s in sections:
+				if (s["actions"] as Array).is_empty():
+					continue
+				rien = false
+				corps.add_child(ThemeJeu.titre(_titre_de_section(s), 26, ThemeJeu.TITRE))
+				for action: Dictionary in s["actions"]:
+					corps.add_child(_ligne_d_action(action))
+			if rien:
+				corps.add_child(ThemeJeu.paragraphe("Rien à faire ici pour l'instant.", 19, ThemeJeu.TEXTE_DOUX))
+	_dialogue = voile
+	_interface.add_child(voile)
+	if _bulle:
+		_bulle.queue_free()
+		_bulle = null
+	_rafraichir_onglets()
+
+
+func _titre_de_section(s: Dictionary) -> String:
+	match str(s.get("id", "")):
+		"marchand": return str(s["titre"]).replace("Marchand", "Acheter")
+		"auberge": return "Recruter"
+	return str(s["titre"])
+
+
+## Une action du dialogue : un bouton en bois, et la raison quand elle est impossible.
+func _ligne_d_action(action: Dictionary) -> Control:
+	var l := ThemeJeu.ligne(14)
+	var b := ThemeJeu.bouton(str(action["texte"]), 19)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.clip_text = true
+	var raison := str(action["raison"])
+	b.disabled = not raison.is_empty()
+	b.tooltip_text = raison
+	b.pressed.connect(_jouer_action.bind(action))
+	l.add_child(b)
+	if not raison.is_empty():
+		var r := ThemeJeu.paragraphe(raison, 17, ThemeJeu.MAL)
+		r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		r.custom_minimum_size.x = 380
+		r.size_flags_horizontal = Control.SIZE_FILL
+		l.add_child(r)
+	return l
+
+
+func _contenu_groupe(corps: VBoxContainer) -> void:
+	var lignes := modele.lignes_du_groupe()
+	for i in modele.partie.groupe.size():
+		var p: Personnage = modele.partie.groupe[i]
+		var l := ThemeJeu.ligne(14)
+		l.add_child(ThemeJeu.medaillon(ImagesCombat.portrait_de(p), 64, ThemeJeu.CHOISI))
+		var t := ThemeJeu.paragraphe(lignes[i] if i < lignes.size() else p.nom, 20, ThemeJeu.TEXTE)
+		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		l.add_child(t)
+		corps.add_child(l)
+	for s: Dictionary in modele.sections():
+		if str(s.get("id", "")) != "journee":
+			continue
+		for action: Dictionary in s["actions"]:
+			if str(action.get("ecran", "")) == "dons":
+				corps.add_child(_ligne_d_action(action))
+
+
+func _contenu_journal(corps: VBoxContainer, defilement: ScrollContainer) -> void:
+	if modele.journal.is_empty():
+		corps.add_child(ThemeJeu.paragraphe("Rien encore : ton histoire commence.", 19, ThemeJeu.TEXTE_DOUX))
+	for ligne in modele.journal:
+		corps.add_child(ThemeJeu.paragraphe(ligne, 19, ThemeJeu.TEXTE))
+	# Les dernières lignes en bas, visibles d'abord.
+	defilement.ready.connect(func() -> void:
+		await get_tree().process_frame
+		defilement.scroll_vertical = int(defilement.get_v_scroll_bar().max_value))
+
+
+func _fermer_dialogue(rafraichir: bool = true) -> void:
+	if _dialogue:
+		_dialogue.queue_free()
+		_dialogue = null
+	var etait_ouvert := not _dialogue_ouvert.is_empty()
+	_dialogue_ouvert = {}
+	if rafraichir and etait_ouvert:
+		_rafraichir_onglets()
+		_rafraichir_bulle()
 
 
 # --- Carte -----------------------------------------------------------------------------
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _ecran_ouvert != null or modele == null:
+	if _ecran_ouvert != null or modele == null or _vue != "carte" or _dialogue != null:
 		return
 	if event is InputEventMouseMotion:
-		_survoler(_case_sous_la_souris())
+		_survoler(_case_sous_la_souris(), (event as InputEventMouseMotion).position)
 	elif event is InputEventMouseButton:
 		var bouton := event as InputEventMouseButton
 		if bouton.button_index == MOUSE_BUTTON_LEFT and bouton.pressed:
@@ -227,32 +864,70 @@ func _unhandled_input(event: InputEvent) -> void:
 				modele.marcher_vers(cible)
 
 
-## Centre la carte sur le groupe, dans la partie de l'écran que les panneaux laissent libre.
+## Centre la carte sur le groupe.
 func _centrer() -> void:
-	_camera.centrer_sur(_pion.position + Vector2(210, 50) / _camera.zoom.x)
+	_camera.centrer_sur(_pion.position)
 
 
 func _case_sous_la_souris() -> Vector2i:
 	return GrilleHex.case_vers_axial(GrilleHex.pixel_vers_case(_carte.get_global_mouse_position()))
 
 
-func _survoler(c: Vector2i) -> void:
+## La souris passe sur une case : le chemin s'allume et l'info de la case la suit.
+func _survoler(c: Vector2i, souris: Vector2 = Vector2.ZERO) -> void:
 	var offset := GrilleHex.axial_vers_case(c)
-	if offset == _surbrillance.case_survolee and not _survol.text.is_empty():
+	if offset != _surbrillance.case_survolee or not _info.visible:
+		# Seulement quand la souris change de case : la description parcourt les groupes.
+		_remplir_info(modele.infos_case(c))
+		_surbrillance.case_survolee = offset if modele.partie.monde().contient(c) else Vector2i(-1, -1)
+		var chemin: Array[Vector2i] = []
+		for pas in OrdreMarcher.chemin_dans(_atteignables, c):
+			chemin.append(GrilleHex.axial_vers_case(pas))
+		_surbrillance.chemin = chemin
+		_surbrillance.queue_redraw()
+	if _info.visible:
+		var taille := _info.get_combined_minimum_size()
+		var ecran := _info.get_viewport_rect().size
+		var p := souris + Vector2(28, 28)
+		if p.x + taille.x > ecran.x - 12:
+			p.x = souris.x - taille.x - 20
+		if p.y + taille.y > ecran.y - 130:
+			p.y = souris.y - taille.y - 20
+		_info.position = p
+
+
+func _remplir_info(infos: Dictionary) -> void:
+	for enfant in _info.get_children():
+		enfant.queue_free()
+	_info.visible = not infos.is_empty()
+	if infos.is_empty():
 		return
-	# Seulement quand la souris change de case : la description parcourt les groupes.
-	_survol.text = modele.description_case(c)
-	_surbrillance.case_survolee = offset if modele.partie.monde().contient(c) else Vector2i(-1, -1)
-	var chemin: Array[Vector2i] = []
-	for pas in OrdreMarcher.chemin_dans(_atteignables, c):
-		chemin.append(GrilleHex.axial_vers_case(pas))
-	_surbrillance.chemin = chemin
-	_surbrillance.queue_redraw()
+	var c := ThemeJeu.colonne(4)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(ThemeJeu.titre(str(infos["titre"]), 26, ThemeJeu.BIEN))
+	if not str(infos.get("note", "")).is_empty():
+		var note := ThemeJeu.paragraphe(str(infos["note"]), 18, ThemeJeu.TEXTE)
+		note.custom_minimum_size.x = 300
+		c.add_child(note)
+	for ligne: Array in infos.get("lignes", []):
+		var l := ThemeJeu.ligne(12)
+		var cle := ThemeJeu.texte(str(ligne[0]), 18, ThemeJeu.TEXTE)
+		cle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.add_child(cle)
+		var valeur := ThemeJeu.texte(str(ligne[1]), 18, ThemeJeu.MAL if ligne[2] else ThemeJeu.TEXTE, true)
+		valeur.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		valeur.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		valeur.custom_minimum_size.x = 160
+		l.add_child(valeur)
+		c.add_child(l)
+	_info.add_child(c)
+	_info.reset_size()
 
 
 # --- Écrans par-dessus -----------------------------------------------------------------
 
 func _ouvrir(nom: String) -> void:
+	_fermer_dialogue(false)
 	match nom:
 		"combat":
 			var ordre := modele.combat_a_jouer()
@@ -272,6 +947,7 @@ func _ouvrir(nom: String) -> void:
 			_poser(e, true)
 			e.ouvrir(modele.partie)
 			e.repos_termine.connect(_fermer)
+			_bulles_lues["repos"] = true
 		"dons":
 			var e := EcranDons.new()
 			_poser(e)
@@ -282,6 +958,7 @@ func _ouvrir(nom: String) -> void:
 
 
 func _ouvrir_combat(ordre: OrdreCombattre) -> void:
+	_fermer_dialogue(false)
 	var e := EcranCombat.new()
 	_poser(e)
 	var raison := e.ouvrir(modele.partie, ordre)
@@ -297,19 +974,22 @@ func _ouvrir_combat(ordre: OrdreCombattre) -> void:
 
 func _poser(ecran: Control, avec_annuler: bool = false) -> void:
 	_fermer_sans_rafraichir()
+	if _bulle:
+		_bulle.queue_free()
+		_bulle = null
+	_info.visible = false
 	var fond := Control.new()
 	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_calque_ecrans.add_child(fond)
 	ecran.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fond.add_child(ecran)
 	if avec_annuler:
-		var annuler := Button.new()
-		annuler.text = "Annuler"
+		var annuler := ThemeJeu.bouton("Annuler")
 		annuler.anchor_left = 1.0
 		annuler.anchor_right = 1.0
-		annuler.offset_left = -110
-		annuler.offset_top = 8
-		annuler.offset_right = -10
+		annuler.offset_left = -130
+		annuler.offset_top = 10
+		annuler.offset_right = -12
 		annuler.pressed.connect(_fermer)
 		fond.add_child(annuler)
 	_ecran_ouvert = fond
@@ -326,32 +1006,28 @@ func _fermer() -> void:
 	_rafraichir()
 
 
+## Le bilan de fin : une feuille au centre de la table.
 func _ecran_bilan() -> Control:
 	var bilan := BilanDeFin.ecran(modele.partie)
-	var panneau := PanelContainer.new()
-	panneau.add_theme_stylebox_override("panel", _fond())
-	var marges := MarginContainer.new()
-	for c in ["left", "right", "top", "bottom"]:
-		marges.add_theme_constant_override("margin_" + c, 48)
-	panneau.add_child(marges)
-	var colonne := VBoxContainer.new()
-	colonne.add_theme_constant_override("separation", 12)
-	marges.add_child(colonne)
+	var fond := Control.new()
+	fond.add_child(ThemeJeu.fond())
+	var centre := CenterContainer.new()
+	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fond.add_child(centre)
+	var feuille := ThemeJeu.boite()
+	feuille.custom_minimum_size.x = 1000
+	centre.add_child(feuille)
+	var colonne := ThemeJeu.colonne(12)
+	feuille.add_child(colonne)
+	colonne.add_child(ThemeJeu.titre(str(bilan.get("titre", "Fin de la partie")), 44, ThemeJeu.TITRE))
 	var lignes: Array[String] = [str(bilan.get("annonce", "La partie est finie.")), str(bilan.get("ville", ""))]
 	lignes.append_array(bilan.get("resume", []))
 	lignes.append(str(bilan.get("epitaphe", "")))
-	var titre := Label.new()
-	titre.text = str(bilan.get("titre", "Fin de la partie"))
-	titre.add_theme_font_size_override("font_size", 28)
-	colonne.add_child(titre)
 	for l in lignes:
 		if not l.is_empty():
-			var texte := Label.new()
-			texte.text = l
-			texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			colonne.add_child(texte)
-	var menu := Button.new()
-	menu.text = "Retour au menu"
+			colonne.add_child(ThemeJeu.paragraphe(l, 20, ThemeJeu.TEXTE))
+	var menu := ThemeJeu.bouton_principal("Retour au menu")
+	menu.size_flags_horizontal = Control.SIZE_SHRINK_END
 	menu.pressed.connect(func() -> void: retour_au_menu.emit())
 	colonne.add_child(menu)
-	return panneau
+	return fond

@@ -62,5 +62,10 @@
     "texte": "Prends la route du nord. Et reviens payer ta note !"
    }
   ]
+ },
+ "combat": {
+  "_source": "Maquette Combat du fil de l'interface (sources/Combat.dc.html), 22 déc. Provisoire.",
+  "titre": "Ton tour, en deux gestes",
+  "texte": "1. Déplace-toi dans la zone claire.\n2. Choisis une action en bas, puis une cible.\nDans l'ordre que tu veux. Tape fort !"
  }
 }

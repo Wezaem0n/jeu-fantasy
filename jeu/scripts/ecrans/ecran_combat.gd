@@ -1,15 +1,32 @@
 class_name EcranCombat
 extends Control
-## L'écran de combat (D2 : dès qu'un héros est là, le combat se joue sur le plan).
-## Version minimale : plan en carrés, tour par tour, déplacement, attaque, fin de combat.
+## L'écran de combat, d'après la maquette du 22 déc. (style « la table de la taverne ») :
+## le plan en plein écran ; en haut à gauche le tour et qui joue, en haut au centre l'ordre
+## de passage, en haut à droite l'ordinateur et le journal ; en bas la barre du héros
+## actif (portrait, vie, actions en jetons, « Finir le tour ») ; au-dessus à gauche ce que
+## fait l'action choisie ; près de l'ennemi survolé, ses PV et la chance de le toucher.
+##
 ## Il joue un aperçu (CombatJoue) sans toucher la partie, puis rend l'ordre « joué » par
 ## le signal combat_termine : c'est à l'appelant de le donner à Partie.executer().
-## Construit en code, sans thème : l'habillage viendra avec les autres écrans.
 
 signal combat_termine(ordre: OrdreCombattre)
 
 const ISSUES := {"victoire": "Victoire", "defaite": "Défaite", "monstres_fuient": "Les monstres fuient",
 	"heros_fuient": "Les héros fuient", "interrompu": "Combat interrompu"}
+## Les actions communes : leur icône et ce qu'elles font, en une phrase (D&D 2024).
+const ACTIONS_COMMUNES := {
+	"capacites-se-cacher": ["combat_cacher", "Personne ne te voit plus : ta prochaine attaque a l'avantage."],
+	"capacites-esquiver": ["combat_esquiver", "Jusqu'à ton prochain tour, les attaques contre toi ont le désavantage."],
+	"capacites-foncer": ["combat_foncer", "Tu gagnes autant de déplacement en plus pour ce tour."],
+	"capacites-se-desengager": ["combat_degager", "Tu t'éloignes sans attaque d'opportunité pour ce tour."],
+	"capacites-aider": ["combat_aider", "Un allié aura l'avantage à sa prochaine attaque contre l'ennemi choisi."],
+	"capacites-agripper": ["combat_agripper", "L'ennemi choisi ne peut plus bouger s'il rate sa sauvegarde."],
+	"capacites-bousculer": ["combat_bousculer", "Tu repousses l'ennemi choisi d'une case, ou tu le fais tomber."],
+}
+const ALLIES := Color("#4a7fb5")
+
+## L'aide du premier combat n'est montrée qu'une fois par lancement du jeu.
+static var aide_lue := false
 
 var joue: CombatJoue
 ## Index de l'attaque choisie pour le héros actif (-1 : la meilleure qui porte).
@@ -20,18 +37,30 @@ var manoeuvre_choisie: Dictionary = {}
 var sort_choisi: String = ""
 
 var plan: PlanDeCombat
-var _titre: Label
-var _etat: Label
-var _attaques: VBoxContainer
-var _capacites: HFlowContainer
-var _survol: Label
-var _journal: RichTextLabel
-var _message: Label
+var _tour: Label
+var _qui: Label
+var _ordre: HBoxContainer
+var _portrait: CenterContainer
+var _nom: Label
+var _vie: CenterContainer
+var _pv: Label
+var _details: Label
+var _disponibles: Label
+var _actions: HBoxContainer
+var _description: PanelContainer
+var _cible: PanelContainer
+var _message: PanelContainer
+var _texte_message: Label
+var _journal: PanelContainer
+var _texte_journal: RichTextLabel
+var _aide: Control
 var _bouton_finir: Button
 var _bouton_ia_tour: Button
 var _bouton_ia_tout: Button
 var _fin: VBoxContainer
+var _voile_fin: Control
 var _bilan: Label
+var _titre_fin: Label
 
 
 ## Ouvre l'écran sur un combat de la partie. Renvoie la raison si l'ordre est refusé.
@@ -60,71 +89,233 @@ func _ready() -> void:
 
 func _construire() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var fond := ColorRect.new()
-	fond.color = Color(0.12, 0.12, 0.14)
-	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(fond)
-	var lignes := HBoxContainer.new()
-	lignes.set_anchors_preset(Control.PRESET_FULL_RECT)
-	lignes.add_theme_constant_override("separation", 12)
-	add_child(lignes)
+	add_child(ThemeJeu.fond())
 	plan = PlanDeCombat.new()
-	plan.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	plan.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	plan.size_flags_stretch_ratio = 2.0
+	# Le plan prend tout l'écran au-dessus de la barre (taille posée à chaque redimension :
+	# pas d'ancres, pour qu'on puisse aussi lui donner une taille à la main).
+	resized.connect(func() -> void: plan.size = Vector2(size.x, maxf(0.0, size.y - 160.0)))
 	plan.mouse_filter = Control.MOUSE_FILTER_STOP
 	plan.case_cliquee.connect(_cliquer)
 	plan.case_survolee.connect(_survoler)
-	lignes.add_child(plan)
-	var marges := MarginContainer.new()
-	marges.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for cote in ["left", "right", "top", "bottom"]:
-		marges.add_theme_constant_override("margin_" + cote, 12)
-	lignes.add_child(marges)
-	var colonne := VBoxContainer.new()
-	colonne.add_theme_constant_override("separation", 8)
-	marges.add_child(colonne)
-	_titre = _label(colonne, 20)
-	_etat = _label(colonne, 14)
-	_attaques = VBoxContainer.new()
-	colonne.add_child(_attaques)
-	_capacites = HFlowContainer.new()
-	colonne.add_child(_capacites)
-	_bouton_finir = _bouton(colonne, "Finir le tour", func() -> void: _jouer(joue.finir_tour()))
-	_bouton_ia_tour = _bouton(colonne, "L'IA joue ce tour", func() -> void: _jouer(joue.laisser_l_ia()))
-	_bouton_ia_tout = _bouton(colonne, "L'IA finit le combat", func() -> void:
+	add_child(plan)
+
+	# En haut à gauche : le tour et qui joue.
+	var feuille := ThemeJeu.boite()
+	feuille.position = Vector2(24, 16)
+	feuille.rotation_degrees = -1.0
+	feuille.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var c := ThemeJeu.colonne(0)
+	# « Tour 1 » : le chiffre en Bree Serif (le 1 d'Almendra ressemble à un I).
+	var ligne_tour := ThemeJeu.ligne(0)
+	ligne_tour.add_child(ThemeJeu.titre("Tour ", 36, ThemeJeu.TITRE))
+	_tour = ThemeJeu.chiffre("", 34, ThemeJeu.TITRE)
+	ligne_tour.add_child(_tour)
+	c.add_child(ligne_tour)
+	_qui = ThemeJeu.texte("", 19, ThemeJeu.TEXTE)
+	c.add_child(_qui)
+	feuille.add_child(c)
+	add_child(feuille)
+
+	# En haut au centre : l'ordre de passage.
+	_ordre = ThemeJeu.ligne(8)
+	_ordre.anchor_left = 0.5
+	_ordre.anchor_right = 0.5
+	_ordre.offset_left = -380
+	_ordre.offset_right = 380
+	_ordre.offset_top = 10
+	_ordre.alignment = BoxContainer.ALIGNMENT_CENTER
+	_ordre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_ordre)
+
+	# En haut à droite : l'ordinateur et le journal.
+	var droite := ThemeJeu.ligne(10)
+	droite.anchor_left = 1.0
+	droite.anchor_right = 1.0
+	droite.offset_left = -640
+	droite.offset_right = -20
+	droite.offset_top = 16
+	droite.alignment = BoxContainer.ALIGNMENT_END
+	_bouton_ia_tour = _bouton_haut(droite, "L'ordinateur joue ce tour", "combat_ordinateur",
+		func() -> void: _jouer(joue.laisser_l_ia()))
+	_bouton_ia_tout = _bouton_haut(droite, "Finir avec l'ordinateur", "combat_ordinateur", func() -> void:
 		joue.finir_avec_l_ia()
 		_rafraichir())
-	_message = _label(colonne, 13)
-	_message.add_theme_color_override("font_color", Color(1, 0.6, 0.4))
-	_survol = _label(colonne, 13)
-	_journal = RichTextLabel.new()
-	_journal.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_journal.scroll_following = true
-	_journal.custom_minimum_size = Vector2(0, 160)
-	colonne.add_child(_journal)
-	_fin = VBoxContainer.new()
-	_fin.visible = false
-	colonne.add_child(_fin)
-	_bilan = _label(_fin, 16)
-	_bouton(_fin, "Valider", func() -> void: combat_termine.emit(joue.ordre_final()))
+	_bouton_haut(droite, "Journal", "onglet_journal", func() -> void: _journal.visible = not _journal.visible)
+	add_child(droite)
+
+	_journal = ThemeJeu.boite()
+	_journal.anchor_left = 1.0
+	_journal.anchor_right = 1.0
+	_journal.offset_left = -560
+	_journal.offset_right = -20
+	_journal.offset_top = 80
+	_journal.offset_bottom = 560
+	_journal.visible = false
+	_texte_journal = RichTextLabel.new()
+	_texte_journal.scroll_following = true
+	_texte_journal.add_theme_color_override("default_color", ThemeJeu.TEXTE)
+	_texte_journal.add_theme_font_size_override("normal_font_size", 17)
+	_journal.add_child(_texte_journal)
+	add_child(_journal)
+
+	# Au-dessus de la barre, à gauche : ce que fait l'action choisie.
+	_description = ThemeJeu.boite()
+	_description.anchor_top = 1.0
+	_description.anchor_bottom = 1.0
+	_description.offset_left = 24
+	_description.offset_right = 520
+	_description.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_description.offset_top = -180
+	_description.offset_bottom = -180
+	_description.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_description)
+
+	_cible = ThemeJeu.boite()
+	_cible.custom_minimum_size.x = 330
+	_cible.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cible.visible = false
+	_cible.z_index = 5
+	add_child(_cible)
+
+	_message = ThemeJeu.etiquette()
+	_message.anchor_left = 0.5
+	_message.anchor_right = 0.5
+	_message.anchor_top = 1.0
+	_message.anchor_bottom = 1.0
+	_message.offset_left = -330
+	_message.offset_right = 330
+	_message.offset_top = -236
+	_message.offset_bottom = -180
+	_message.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_texte_message = ThemeJeu.paragraphe("", 19, ThemeJeu.MAL)
+	_texte_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_message.add_child(_texte_message)
+	add_child(_message)
+
+	add_child(_construire_barre())
+	if not aide_lue:
+		_aide = _bulle_d_aide()
+		add_child(_aide)
+	_construire_fin()
 
 
-func _label(parent: Node, taille: int) -> Label:
-	var l := Label.new()
-	l.add_theme_font_size_override("font_size", taille)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	parent.add_child(l)
-	return l
-
-
-func _bouton(parent: Node, texte: String, action: Callable) -> Button:
-	var b := Button.new()
-	b.text = texte
+func _bouton_haut(parent: Control, texte: String, icone: String, action: Callable) -> Button:
+	var b := ThemeJeu.bouton(texte, 18)
+	b.icon = ThemeJeu.texture_icone(icone)
+	b.add_theme_constant_override("icon_max_width", 24)
 	b.pressed.connect(action)
 	parent.add_child(b)
 	return b
 
+
+## La barre du bas : portrait, nom, vie, déplacement et défense ; les actions ; Finir le tour.
+func _construire_barre() -> Control:
+	var barre := PanelContainer.new()
+	var style := ThemeJeu.cadre_image("bandeau_bois")
+	style.content_margin_top = 16
+	style.content_margin_bottom = 12
+	barre.add_theme_stylebox_override("panel", style)
+	barre.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	barre.offset_top = -172
+	var ligne := ThemeJeu.ligne(16)
+	barre.add_child(ligne)
+	_portrait = CenterContainer.new()
+	ligne.add_child(_portrait)
+	var heros := ThemeJeu.colonne(2)
+	heros.custom_minimum_size.x = 220
+	heros.alignment = BoxContainer.ALIGNMENT_CENTER
+	_nom = ThemeJeu.manuscrit("", 38, ThemeJeu.TITRE_SUR_BOIS)
+	heros.add_child(_nom)
+	_vie = CenterContainer.new()
+	_vie.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	heros.add_child(_vie)
+	_pv = ThemeJeu.texte("", 18, ThemeJeu.SUR_BOIS, true)
+	heros.add_child(_pv)
+	_details = ThemeJeu.texte("", 17, ThemeJeu.SUR_BOIS_DOUX)
+	heros.add_child(_details)
+	ligne.add_child(heros)
+	var milieu := ThemeJeu.colonne(4)
+	milieu.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_disponibles = ThemeJeu.texte("", 17, ThemeJeu.SUR_BOIS)
+	milieu.add_child(_disponibles)
+	var defilement := ScrollContainer.new()
+	defilement.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	defilement.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_actions = ThemeJeu.ligne(6)
+	defilement.add_child(_actions)
+	milieu.add_child(defilement)
+	ligne.add_child(milieu)
+	_bouton_finir = ThemeJeu.bouton_principal("Finir le tour", 30)
+	_bouton_finir.icon = ThemeJeu.texture_icone("combat_finir_tour")
+	_bouton_finir.add_theme_constant_override("icon_max_width", 34)
+	_bouton_finir.custom_minimum_size = Vector2(290, 76)
+	_bouton_finir.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_bouton_finir.pressed.connect(func() -> void: _jouer(joue.finir_tour()))
+	ligne.add_child(_bouton_finir)
+	return barre
+
+
+func _bulle_d_aide() -> Control:
+	var textes: Dictionary = TextesPriseEnMain.aubergiste().get("combat", {})
+	var feuille := ThemeJeu.boite()
+	feuille.position = Vector2(24, 130)
+	feuille.custom_minimum_size.x = 430
+	var l := ThemeJeu.ligne(8)
+	var c := ThemeJeu.colonne(6)
+	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	c.add_child(ThemeJeu.titre(str(textes.get("titre", "")), 28, ThemeJeu.TEXTE))
+	var t := ThemeJeu.paragraphe(str(textes.get("texte", "")), 22, ThemeJeu.TEXTE)
+	t.add_theme_font_override("font", ThemeJeu.police_manuscrite())
+	c.add_child(t)
+	var compris := ThemeJeu.bouton("Compris", 18)
+	compris.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	compris.pressed.connect(func() -> void:
+		aide_lue = true
+		feuille.queue_free())
+	c.add_child(compris)
+	l.add_child(c)
+	var buste := TextureRect.new()
+	buste.texture = ThemeJeu.texture_buste(str(TextesPriseEnMain.aubergiste().get("portrait", "marchand")))
+	buste.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	buste.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	buste.custom_minimum_size = Vector2(90, 90)
+	buste.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	l.add_child(buste)
+	feuille.add_child(l)
+	return feuille
+
+
+## La fin du combat : une feuille au centre, le bilan et « Valider ».
+func _construire_fin() -> void:
+	_voile_fin = ColorRect.new()
+	(_voile_fin as ColorRect).color = ThemeJeu.VOILE
+	_voile_fin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_voile_fin.visible = false
+	var centre := CenterContainer.new()
+	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_voile_fin.add_child(centre)
+	var feuille := ThemeJeu.boite()
+	feuille.custom_minimum_size.x = 560
+	centre.add_child(feuille)
+	var col := ThemeJeu.colonne(10)
+	_titre_fin = ThemeJeu.titre("", 48, ThemeJeu.TITRE)
+	_titre_fin.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(_titre_fin)
+	_fin = ThemeJeu.colonne(16)
+	_fin.visible = false
+	_bilan = ThemeJeu.paragraphe("", 22, ThemeJeu.TEXTE)
+	_bilan.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fin.add_child(_bilan)
+	var valider := ThemeJeu.bouton_principal("Valider", 28)
+	valider.pressed.connect(func() -> void: combat_termine.emit(joue.ordre_final()))
+	_fin.add_child(valider)
+	col.add_child(_fin)
+	feuille.add_child(col)
+	add_child(_voile_fin)
+
+
+# --- Clics -------------------------------------------------------------------------------
 
 ## Clic sur une case : attaquer l'ennemi qui l'occupe, sinon y aller.
 func _cliquer(case_plan: Vector2i) -> void:
@@ -147,109 +338,292 @@ func _cliquer(case_plan: Vector2i) -> void:
 		_jouer(joue.deplacer(case_plan))
 
 
+## La souris passe sur une case : la zone du sort, ou l'ennemi et la chance de le toucher.
 func _survoler(case_plan: Vector2i) -> void:
 	var c := joue.heros_actif()
 	plan.zone_apercu = []
+	_cible.visible = false
 	if c and not sort_choisi.is_empty() and joue.combat.grille.contient(case_plan):
 		var fiche := joue.combat.sort_de(c, StringName(sort_choisi))
 		if fiche:
 			plan.zone_apercu = joue.combat.cases_du_sort(c, fiche, case_plan)
 			var raison := joue.combat.raison_sort(c, StringName(sort_choisi), case_plan)
-			_survol.text = fiche.nom + (" : " + raison if not raison.is_empty() else "")
+			_montrer_cible(case_plan, fiche.nom, [], raison if not raison.is_empty() else "Clique pour lancer le sort ici.", "")
 			return
 	var occupant := joue.combat.occupant(case_plan) if joue.combat.grille.contient(case_plan) else null
 	if occupant == null:
-		_survol.text = ""
 		return
-	var texte := "%s : %d/%d PV, CA %d" % [occupant.nom, maxi(0, occupant.pv), occupant.pv_max, occupant.ca()]
+	var chance := ""
+	var note := ""
 	if c and occupant.camp != c.camp:
 		var index := attaque_choisie if attaque_choisie >= 0 else joue.meilleure_attaque_contre(c, occupant)
 		if index >= 0 and joue.combat._peut_viser(c, occupant, c.attaques[index]):
-			texte += "\n%s : %d %% de toucher" % [c.attaques[index].get("nom", "Attaque"), joue.combat.chance_de_toucher(c, occupant, c.attaques[index])]
+			var attaque: Dictionary = c.attaques[index]
+			chance = "%d %%" % joue.combat.chance_de_toucher(c, occupant, attaque)
+			note = "de toucher (%s)" % str(attaque.get("nom", "attaque")).to_lower()
+			var des: Vector3i = attaque.get("des", Vector3i.ZERO)
+			if des.x * des.y + des.z >= occupant.pv:
+				note += ", peut le tuer"
 		else:
-			texte += "\nHors de portée"
-	_survol.text = texte
+			note = "Hors de portée : approche-toi."
+	_montrer_cible(case_plan, occupant.nom, [occupant], note, chance)
+
+
+func _montrer_cible(case_plan: Vector2i, titre: String, qui: Array, note: String, chance: String) -> void:
+	for enfant in _cible.get_children():
+		enfant.queue_free()
+	var l := ThemeJeu.ligne(12)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not qui.is_empty():
+		var o: Combattant = qui[0]
+		l.add_child(ThemeJeu.medaillon(ImagesCombat.portrait(o), 72, ThemeJeu.MAL if o.camp == Combattant.MONSTRES else ALLIES))
+	var c := ThemeJeu.colonne(4)
+	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	c.add_child(ThemeJeu.texte(titre, 22, ThemeJeu.TEXTE, true))
+	if not qui.is_empty():
+		var o: Combattant = qui[0]
+		c.add_child(ThemeJeu.jauge(o.pv, o.pv_max, Vector2(190, 12)))
+		c.add_child(ThemeJeu.texte("%d / %d PV, défense %d" % [maxi(0, o.pv), o.pv_max, o.ca()], 17, ThemeJeu.TEXTE))
+	if not chance.is_empty():
+		var ligne := ThemeJeu.ligne(10)
+		ligne.add_child(ThemeJeu.chiffre(chance, 40, ThemeJeu.MAL))
+		var n := ThemeJeu.paragraphe(note, 18, ThemeJeu.TEXTE)
+		n.custom_minimum_size.x = 150
+		n.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ligne.add_child(n)
+		c.add_child(ligne)
+	elif not note.is_empty():
+		var n := ThemeJeu.paragraphe(note, 18, ThemeJeu.TEXTE)
+		n.custom_minimum_size.x = 200
+		c.add_child(n)
+	l.add_child(c)
+	_cible.add_child(l)
+	_cible.reset_size()
+	var point := plan.position + plan.centre_de(case_plan)
+	var taille := _cible.get_combined_minimum_size()
+	var p := point + Vector2(plan.taille_de_case() * 0.7, -taille.y / 2.0)
+	if p.x + taille.x > size.x - 16:
+		p.x = point.x - plan.taille_de_case() * 0.7 - taille.x
+	p.y = clampf(p.y, 90.0, size.y - 180.0 - taille.y)
+	_cible.position = p
+	_cible.visible = true
 
 
 func _jouer(raison: String) -> void:
-	_message.text = raison
+	_texte_message.text = raison
 	if joue.heros_actif() == null or raison.is_empty():
 		attaque_choisie = -1 if joue.heros_actif() == null else attaque_choisie
 	_rafraichir()
 
+
+# --- Affichage -------------------------------------------------------------------------
 
 func _rafraichir() -> void:
 	var combat := joue.combat
 	var c := joue.heros_actif()
 	plan.accessibles = combat.cases_accessibles(c) if c else {}
 	plan.rafraichir()
-	_titre.text = "Round %d" % combat.round + {"nuit": "  ·  Nuit", "donjon": "  ·  Donjon"}.get(combat.moment, "")
-	if c:
-		var mana_texte := ", %d mana" % c.mana if not c.sorts.is_empty() else ""
-		if c.cache > 0:
-			mana_texte += ", caché (%d)" % c.cache
-		if c.attaques_restantes > 0:
-			mana_texte += ", encore %d attaque(s)" % c.attaques_restantes
-		_etat.text = "%s : %d/%d PV%s\nDéplacement : %d case(s)  ·  Action : %s  ·  Action bonus : %s" % [c.nom,
-			c.pv, c.pv_max, mana_texte, c.deplacement, "oui" if c.actions > 0 else "non", "oui" if c.actions_bonus > 0 else "non"]
-	else:
-		_etat.text = ""
-	for enfant in _attaques.get_children():
-		enfant.queue_free()
-	if c:
-		for i in c.attaques.size():
-			var b := Button.new()
-			b.toggle_mode = true
-			b.text = str(c.attaques[i].get("nom", "Attaque"))
-			b.button_pressed = i == attaque_choisie
-			var index := i
-			b.pressed.connect(func() -> void:
-				attaque_choisie = index if attaque_choisie != index else -1
-				_rafraichir())
-			_attaques.add_child(b)
-	for enfant in _capacites.get_children():
-		enfant.queue_free()
-	for cap in joue.capacites_jouables():
-		var b := Button.new()
-		var cout := {"action": "action", "action_bonus": "action bonus", "gratuit": "gratuit"}
-		b.text = "%s (%s)" % [cap["nom"], cout.get(cap["cout"], cap["cout"])]
-		var id_cap: String = cap["id"]
-		b.pressed.connect(func() -> void: _jouer(joue.utiliser(id_cap)))
-		_capacites.add_child(b)
-	for s in joue.sorts_jouables():
-		var b := Button.new()
-		b.toggle_mode = true
-		b.text = "%s (%d mana) : viser" % [s["nom"], s["cout"]]
-		b.disabled = not s["possible"]
-		b.button_pressed = sort_choisi == s["id"]
-		var id_sort: String = s["id"]
-		b.pressed.connect(func() -> void:
-			sort_choisi = "" if sort_choisi == id_sort else id_sort
-			manoeuvre_choisie = {}
-			_rafraichir())
-		_capacites.add_child(b)
-	for allie in joue.allies_a_reveiller():
-		var b := Button.new()
-		b.text = "Réveiller %s (action)" % allie.nom
-		var qui: Combattant = allie
-		b.pressed.connect(func() -> void: _jouer(joue.reveiller(qui)))
-		_capacites.add_child(b)
-	for m in joue.manoeuvres_jouables():
-		var b := Button.new()
-		b.toggle_mode = true
-		b.text = "%s : viser" % m["nom"]
-		b.button_pressed = manoeuvre_choisie.get("id") == m["id"] and manoeuvre_choisie.get("option") == m["option"]
-		var choix: Dictionary = m
-		b.pressed.connect(func() -> void:
-			manoeuvre_choisie = {} if manoeuvre_choisie.get("id") == choix["id"] and manoeuvre_choisie.get("option") == choix["option"] \
-				else {"id": choix["id"], "option": choix["option"]}
-			_rafraichir())
-		_capacites.add_child(b)
+	_message.visible = not _texte_message.text.is_empty()
+	_tour.text = str(combat.round)
+	_qui.text = ("C'est à %s de jouer" % c.nom if c else "Les autres jouent…") \
+		+ {"nuit": ", de nuit", "donjon": ", sous terre"}.get(combat.moment, "")
+	_rafraichir_ordre()
+	_rafraichir_barre(c)
+	_rafraichir_description(c)
 	for b in [_bouton_finir, _bouton_ia_tour, _bouton_ia_tout]:
 		b.disabled = c == null
-	_journal.text = "\n".join(combat.journal.slice(maxi(0, combat.journal.size() - 40)))
+	_texte_journal.text = "\n".join(combat.journal.slice(maxi(0, combat.journal.size() - 60)))
 	_fin.visible = combat.est_fini()
+	_voile_fin.visible = combat.est_fini()
 	if combat.est_fini():
+		_cible.visible = false
+		if _aide:
+			_aide.visible = false
 		var bilan := combat.bilan()
-		_bilan.text = "%s\nXP : %d  ·  Morts : %d" % [ISSUES.get(str(bilan["issue"]), str(bilan["issue"])), int(bilan["xp"]),
-			(bilan["morts"] as Array).size()]
+		_titre_fin.text = ISSUES.get(str(bilan["issue"]), str(bilan["issue"]))
+		var morts := (bilan["morts"] as Array).size()
+		_bilan.text = "%d XP gagnée%s.\n%s" % [int(bilan["xp"]), "s" if int(bilan["xp"]) > 1 else "",
+			"Personne n'est tombé." if morts == 0 else "%d mort%s dans ce combat." % [morts, "s" if morts > 1 else ""]]
+
+
+## L'ordre de passage : un médaillon par combattant debout, celui qui joue en premier et en grand.
+func _rafraichir_ordre() -> void:
+	for enfant in _ordre.get_children():
+		enfant.queue_free()
+	var combat := joue.combat
+	var n := combat.ordre.size()
+	if n == 0:
+		return
+	var depart := maxi(0, combat.index_tour)
+	var montres := 0
+	for k in n:
+		var o: Combattant = combat.ordre[(depart + k) % n]
+		if not o.est_debout() and o.pv <= 0 and not o.est_personnage:
+			continue
+		var actif := k == 0 and combat.index_tour >= 0
+		var col := ThemeJeu.colonne(0)
+		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var centre := CenterContainer.new()
+		centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var anneau := ThemeJeu.CHOISI if actif else ThemeJeu.MAL if o.camp == Combattant.MONSTRES else ALLIES
+		centre.add_child(ThemeJeu.medaillon(ImagesCombat.portrait(o), 70 if actif else 54, anneau))
+		col.add_child(centre)
+		var nom := ThemeJeu.texte(o.nom.get_slice(" ", 0), 16, ThemeJeu.SUR_BOIS, true)
+		nom.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nom.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+		nom.add_theme_constant_override("shadow_offset_y", 2)
+		col.add_child(nom)
+		_ordre.add_child(col)
+		montres += 1
+		if montres >= 10:
+			break
+
+
+func _rafraichir_barre(c: Combattant) -> void:
+	for enfant in _portrait.get_children():
+		enfant.queue_free()
+	for enfant in _vie.get_children():
+		enfant.queue_free()
+	for enfant in _actions.get_children():
+		enfant.queue_free()
+	if c == null:
+		_nom.text = ""
+		_pv.text = ""
+		_details.text = ""
+		_disponibles.text = ""
+		return
+	_portrait.add_child(ThemeJeu.medaillon(ImagesCombat.portrait(c), 128, ThemeJeu.CHOISI))
+	_nom.text = c.nom
+	_vie.add_child(ThemeJeu.jauge(c.pv, c.pv_max, Vector2(200, 14)))
+	var etat := ""
+	if not c.sorts.is_empty():
+		etat += "  ·  %d mana" % c.mana
+	if c.cache > 0:
+		etat += "  ·  caché"
+	_pv.text = "%d / %d PV%s" % [c.pv, c.pv_max, etat]
+	_details.text = "%d case%s de déplacement  ·  défense %d" % [c.deplacement, "s" if c.deplacement > 1 else "", c.ca()]
+	var dispo: Array[String] = []
+	dispo.append("1 action disponible" if c.actions > 0 else "action jouée")
+	dispo.append("1 action bonus disponible" if c.actions_bonus > 0 else "action bonus jouée")
+	if c.attaques_restantes > 0:
+		dispo.append("encore %d attaque%s" % [c.attaques_restantes, "s" if c.attaques_restantes > 1 else ""])
+	_disponibles.text = "      ".join(dispo)
+
+	for i in c.attaques.size():
+		var attaque: Dictionary = c.attaques[i]
+		var index := i
+		_jeton_action(_icone_attaque(attaque), str(attaque.get("nom", "Attaque")), i == attaque_choisie, true,
+			func() -> void:
+				attaque_choisie = index if attaque_choisie != index else -1
+				sort_choisi = ""
+				manoeuvre_choisie = {}
+				_rafraichir())
+	for s in joue.sorts_jouables():
+		var id_sort: String = s["id"]
+		_jeton_action("combat_sort", "%s (%d mana)" % [s["nom"], s["cout"]], sort_choisi == id_sort, s["possible"],
+			func() -> void:
+				sort_choisi = "" if sort_choisi == id_sort else id_sort
+				manoeuvre_choisie = {}
+				_rafraichir())
+	for cap in joue.capacites_jouables():
+		var id_cap: String = cap["id"]
+		var icone: String = ACTIONS_COMMUNES.get(id_cap, ["combat_capacite"])[0]
+		_jeton_action(icone, str(cap["nom"]), false, true, func() -> void: _jouer(joue.utiliser(id_cap)),
+			{"action": "1 action", "action_bonus": "action bonus", "gratuit": "gratuit"}.get(cap["cout"], ""))
+	for allie in joue.allies_a_reveiller():
+		var qui: Combattant = allie
+		_jeton_action("combat_reveiller", "Réveiller %s" % allie.nom, false, true, func() -> void: _jouer(joue.reveiller(qui)))
+	for m in joue.manoeuvres_jouables():
+		var choix: Dictionary = m
+		var choisie: bool = manoeuvre_choisie.get("id") == m["id"] and manoeuvre_choisie.get("option") == m["option"]
+		var icone: String = ACTIONS_COMMUNES.get(str(m["id"]), ["combat_capacite"])[0]
+		_jeton_action(icone, str(m["nom"]), choisie, true, func() -> void:
+			manoeuvre_choisie = {} if choisie else {"id": choix["id"], "option": choix["option"]}
+			sort_choisi = ""
+			_rafraichir())
+
+
+func _jeton_action(icone: String, nom: String, choisi: bool, possible: bool, action: Callable, cout: String = "") -> void:
+	var b := Button.new()
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.custom_minimum_size = Vector2(92, 104)
+	b.disabled = not possible
+	b.tooltip_text = nom + (" (%s)" % cout if not cout.is_empty() else "")
+	b.pressed.connect(action)
+	var c := ThemeJeu.colonne(2)
+	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var centre := CenterContainer.new()
+	centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	centre.add_child(ThemeJeu.jeton_icone(icone, 70, choisi))
+	c.add_child(centre)
+	var l := ThemeJeu.texte(nom, 16, ThemeJeu.CHOISI if choisi else ThemeJeu.SUR_BOIS, choisi)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 92
+	c.add_child(l)
+	b.add_child(c)
+	b.modulate.a = 0.5 if b.disabled else 1.0
+	_actions.add_child(b)
+
+
+static func _icone_attaque(attaque: Dictionary) -> String:
+	var nom := str(attaque.get("nom", "")).to_lower()
+	if nom.contains("arbalète"):
+		return "combat_arbalete"
+	if nom.contains("arc"):
+		return "combat_arc"
+	if nom.contains("lancé") or nom.contains("lancer") or nom.contains("javeline"):
+		return "combat_lancer"
+	if nom.contains("poing") or nom.contains("mains nues"):
+		return "combat_poing"
+	return "combat_epee"
+
+
+## Au-dessus à gauche : ce que fait l'action choisie (ou l'attaque proposée).
+func _rafraichir_description(c: Combattant) -> void:
+	for enfant in _description.get_children():
+		enfant.queue_free()
+	_description.visible = c != null
+	if c == null:
+		return
+	var titre := ""
+	var texte := ""
+	var cout := "Coûte : 1 action"
+	if not sort_choisi.is_empty():
+		var fiche := joue.combat.sort_de(c, StringName(sort_choisi))
+		titre = fiche.nom if fiche else sort_choisi
+		texte = "Clique sur la case visée : la zone touchée s'allume."
+	elif not manoeuvre_choisie.is_empty():
+		var id := str(manoeuvre_choisie["id"])
+		titre = joue.combat.catalogue.fiche(StringName(id)).nom if joue.combat.catalogue.a(StringName(id)) else id
+		texte = str(ACTIONS_COMMUNES.get(id, ["", ""])[1]) + " Clique sur l'ennemi."
+	elif not c.attaques.is_empty():
+		var index := attaque_choisie if attaque_choisie >= 0 else 0
+		var attaque: Dictionary = c.attaques[index]
+		titre = str(attaque.get("nom", "Attaque"))
+		var des: Vector3i = attaque.get("des", Vector3i.ZERO)
+		var portee := int(attaque.get("portee", 1))
+		texte = ("Choisis un ennemi à %d cases ou moins. " % portee if portee > 1 else "Choisis un ennemi au contact. ") \
+			+ "%d à %d dégâts." % [des.x + des.z, des.x * des.y + des.z]
+		if attaque_choisie < 0:
+			texte += " Clique sur un ennemi : la meilleure attaque qui porte part."
+	else:
+		titre = "Ton tour"
+		texte = "Déplace-toi, puis choisis une action en bas."
+		cout = ""
+	var col := ThemeJeu.colonne(4)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tete := ThemeJeu.ligne(12)
+	var t := ThemeJeu.titre(titre, 30, ThemeJeu.TITRE)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tete.add_child(t)
+	if not cout.is_empty():
+		tete.add_child(ThemeJeu.texte(cout, 18, ThemeJeu.BIEN, true))
+	col.add_child(tete)
+	var p := ThemeJeu.paragraphe(texte, 19, ThemeJeu.TEXTE)
+	p.custom_minimum_size.x = 440
+	col.add_child(p)
+	_description.add_child(col)

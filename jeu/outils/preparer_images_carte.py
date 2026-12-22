@@ -2,20 +2,21 @@
 
 L'atlas est une grille de 4 x 4 dessins de 256 pixels, posés sur leur base (le bas du
 dessin touche le bas de sa case) ; l'ordre des dessins est celui de CartePeinte.DESSINS.
-Arbres, rochers et colonne viennent des planches d'Alexandre. Les bâtiments sont
-provisoires : dessinés ici avec les matières des planches, en attendant leur planche.
+Arbres, rochers, colonne et maisons viennent des planches d'Alexandre. Remparts, château,
+montagnes et repaires sont modélisés avec les matières de ces planches par modeles_carte.py
+(à lancer avant ; ses rendus sont dans <art>/carte/).
 Les sols sont ceux du combat (preparer_images_combat.py, à lancer avant), réduits et
 empilés dans l'ordre de CartePeinte.SOLS ; Godot les importe en « Texture2DArray ».
 Demande Python 3 et Pillow. Depuis la racine du dépôt :
     python3 jeu/outils/preparer_images_carte.py /mnt/project-files/art jeu/images
 """
-import math
 import sys
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 ART, IMAGES = sys.argv[1], sys.argv[2]
 DECORS = Image.open(f"{ART}/planches/j1-decors-2.png").convert("RGB")
 TERRAINS = Image.open(f"{ART}/planches/j1-terrains.png").convert("RGB")
+VILLAGE = Image.open(f"{ART}/planches/village.png").convert("RGB")
 N = 256
 
 
@@ -48,118 +49,91 @@ def poser(im, hauteur=236):
     return case
 
 
-def matiere(im, teinte, taille):
-    return ImageChops.multiply(im.resize((taille, taille), Image.LANCZOS), Image.new("RGB", (taille, taille), teinte))
+# Les bâtiments du village d'Alexandre : coin de la zone, puis contour (en tiers de pixel).
+CONTOURS = {
+    "auberge": ((120, 20), [(433, 180), (437, 162), (495, 148), (527, 154), (538, 118), (527, 92), (700, 145),
+        (850, 185), (1075, 232), (1080, 275), (1160, 345), (1200, 370), (1318, 490), (1300, 515), (1258, 500),
+        (1262, 690), (1222, 715), (1222, 865), (1220, 900), (1090, 960), (1092, 1000), (990, 1048), (960,
+        1060), (840, 1132), (800, 1090), (760, 1105), (740, 1120), (685, 1158), (622, 1130), (540, 1138),
+        (495, 1120), (480, 1090), (440, 1110), (400, 1080), (318, 1150), (300, 1140), (225, 1090), (225,
+        1035), (130, 1040), (118, 1000), (115, 1040), (90, 1045), (82, 865), (62, 835), (185, 735), (175,
+        740), (168, 550), (112, 548), (258, 395), (262, 365), (345, 355), (440, 232), (440, 200)]),
+    "chapelle": ((800, 80), [(525, 90), (550, 90), (550, 110), (565, 115), (563, 130), (550, 130), (553, 160),
+        (700, 115), (822, 73), (830, 90), (975, 290), (940, 310), (935, 505), (968, 550), (965, 580), (660,
+        738), (560, 705), (540, 715), (395, 655), (330, 625), (332, 600), (385, 565), (398, 365), (385, 350),
+        (384, 315), (360, 322), (355, 308), (515, 180), (515, 160), (527, 158), (527, 130), (513, 128), (515,
+        110)]),
+    "etal": ((160, 410), [(92, 285), (280, 215), (540, 102), (610, 102), (715, 62), (720, 45), (738, 45),
+        (740, 65), (830, 180), (943, 255), (940, 310), (925, 320), (922, 430), (965, 430), (1033, 460), (1033,
+        550), (1000, 575), (1005, 665), (940, 675), (900, 660), (890, 640), (840, 625), (740, 672), (690,
+        740), (650, 770), (600, 780), (590, 805), (510, 805), (480, 780), (390, 808), (315, 770), (310, 695),
+        (230, 660), (160, 630), (155, 580), (130, 580), (120, 325), (95, 320)]),
+    "chaumiere": ((800, 390), [(75, 505), (290, 290), (390, 250), (390, 205), (440, 210), (440, 225), (495,
+        205), (495, 170), (545, 175), (548, 190), (598, 165), (595, 135), (640, 135), (650, 148), (700, 130),
+        (690, 100), (745, 100), (765, 110), (762, 45), (820, 20), (885, 45), (885, 75), (950, 130), (1015,
+        245), (1120, 400), (1115, 440), (1090, 450), (1160, 550), (1140, 580), (1138, 740), (1100, 760), (940,
+        850), (905, 855), (890, 835), (860, 850), (700, 930), (650, 950), (590, 915), (545, 945), (515, 925),
+        (335, 850), (300, 865), (205, 820), (220, 790), (215, 770), (133, 700), (135, 510), (80, 525)])
+}
 
 
-E = 4  # les bâtiments sont dessinés 4 fois plus grands, puis réduits
-PIERRE = ImageEnhance.Brightness(TERRAINS.crop((330, 826, 446, 940))).enhance(1.5)
-BOIS = DECORS.crop((470, 770, 556, 830))
-TOIT = Image.new("RGB", (64, 64), (225, 225, 225))
-_d = ImageDraw.Draw(TOIT)
-for _y in range(0, 64, 11):
-    _d.line((0, _y, 64, _y), fill=(120, 110, 110), width=2)
-    for _x in range((_y // 11 % 2) * 6, 64, 12):
-        _d.line((_x, _y, _x, _y + 11), fill=(160, 150, 150), width=1)
-TRAIT = (34, 26, 24)
+def batiment(nom, k):
+    """Un bâtiment découpé dans la planche du village, à l'échelle k."""
+    (x0, y0), contour = CONTOURS[nom]
+    masque = Image.new("L", (VILLAGE.width * 4, VILLAGE.height * 4))
+    ImageDraw.Draw(masque).polygon([((x0 + x / 3) * 4, (y0 + y / 3) * 4) for x, y in contour], fill=255)
+    masque = masque.resize(VILLAGE.size, Image.BOX).filter(ImageFilter.GaussianBlur(0.5))
+    im = VILLAGE.convert("RGBA")
+    im.putalpha(masque)
+    im = im.crop(masque.getbbox())
+    return im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
 
 
-def pan(toile, points, texture, teinte):
-    """Un pan de mur ou de toit : une matière répétée, coupée au polygone, au contour sombre."""
-    points = [(x * E, y * E) for x, y in points]
-    masque = Image.new("L", toile.size)
-    ImageDraw.Draw(masque).polygon(points, fill=255)
-    t = matiere(texture, teinte, 40 * E)
-    fond = Image.new("RGB", toile.size)
-    x0, y0 = int(min(p[0] for p in points)), int(min(p[1] for p in points))
-    for x in range(x0, toile.width, t.width):
-        for y in range(y0, toile.height, t.height):
-            fond.paste(t, (x, y))
-    toile.paste(fond, (0, 0), masque)
-    ImageDraw.Draw(toile).line(points + [points[0], points[1]], fill=TRAIT, width=2 * E, joint="curve")
+def modele(nom):
+    """Un rendu de modeles_carte.py (remparts, château, montagnes, repaires)."""
+    return Image.open(f"{ART}/carte/{nom}.png").convert("RGBA")
 
 
-def maison(toile, x, y, l=46, h=26, toit=(176, 74, 52), mur=None, porte=True):
-    """Une maison vue de trois quarts, sa base en (x, y)."""
-    p = l * 0.42
-    mur = mur or (BOIS, (235, 215, 185))
-    pan(toile, [(x, y), (x, y - h), (x + p, y - h - p * 0.9), (x + 2 * p, y - h), (x + 2 * p, y)], *mur)
-    pan(toile, [(x + 2 * p, y), (x + 2 * p, y - h), (x + 2 * p + l, y - h - 8), (x + 2 * p + l, y - 8)], mur[0], tuple(int(c * 0.72) for c in mur[1]))
-    pan(toile, [(x + p, y - h - p * 0.9 - 4), (x + 2 * p + 4, y - h + 3), (x + 2 * p + l + 4, y - h - 6), (x + p + l, y - h - p * 0.9 - 12)], TOIT, toit)
-    d = ImageDraw.Draw(toile)
-    d.line([((x - 3) * E, (y - h + 3) * E), ((x + p) * E, (y - h - p * 0.9 - 4) * E)], fill=TRAIT, width=4 * E)
-    if porte:
-        d.rectangle(((x + p - 5) * E, (y - 15) * E, (x + p + 5) * E, y * E), fill=(74, 48, 32), outline=TRAIT, width=E)
-    for k in (0.3, 0.65):
-        a, b = x + 2 * p + l * k, y - h * 0.5 - 8 * k
-        d.rectangle(((a - 3) * E, (b - 5) * E, (a + 4) * E, (b + 3) * E), fill=(250, 206, 110), outline=TRAIT, width=E)
+def composer(fond, elements, devant=None, cour=None):
+    """Empile les bâtiments (nom, échelle, milieu, pied) du fond vers l'avant, entre deux rendus."""
+    toile = Image.new("RGBA", (900, 900))
+    if cour:
+        masque = Image.new("L", toile.size)
+        ImageDraw.Draw(masque).polygon(cour, fill=255)
+        terre = Image.open(f"{IMAGES}/combat/sols/terre.webp").convert("RGB").resize((900, 900))
+        toile.paste(terre, (0, 0), masque)
+    if fond:
+        toile.alpha_composite(modele(fond))
+    for nom, k, x, pied in sorted(elements, key=lambda e: e[3]):
+        im = batiment(nom, k) if nom in CONTOURS else modele(nom)
+        if nom not in CONTOURS:
+            im = im.crop(im.getbbox())
+            im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        toile.alpha_composite(im, (round(x - im.width / 2), round(pied - im.height)))
+    if devant:
+        toile.alpha_composite(modele(devant))
+    return poser(toile, 236)
 
 
-def tour(toile, x, y, l=26, h=80, toit=(72, 92, 140)):
-    pan(toile, [(x, y), (x, y - h), (x + l * 0.6, y - h), (x + l * 0.6, y)], PIERRE, (235, 228, 214))
-    pan(toile, [(x + l * 0.6, y), (x + l * 0.6, y - h), (x + l, y - h), (x + l, y)], PIERRE, (165, 158, 152))
-    pan(toile, [(x - 4, y - h), (x + l * 0.55, y - h - l * 1.2), (x + l + 4, y - h)], TOIT, toit)
-    ImageDraw.Draw(toile).rectangle(((x + l * 0.2) * E, (y - h * 0.7) * E, (x + l * 0.42) * E, (y - h * 0.5) * E), fill=(250, 206, 110), outline=TRAIT, width=E)
+def village():
+    return composer(None, [("chaumiere", 0.8, 290, 400), ("auberge", 0.9, 590, 440), ("chaumiere", 0.86, 390, 610)])
 
 
-def rempart(toile, x0, x1, y, h=22, porte=True):
-    pan(toile, [(x0, y), (x0, y - h), (x1, y - h), (x1, y)], PIERRE, (222, 214, 200))
-    for x in range(int(x0), int(x1) - 6, 14):
-        pan(toile, [(x, y - h), (x, y - h - 7), (x + 8, y - h - 7), (x + 8, y - h)], PIERRE, (222, 214, 200))
-    if porte:
-        m = (x0 + x1) / 2
-        d = ImageDraw.Draw(toile)
-        d.rounded_rectangle(((m - 11) * E, (y - 20) * E, (m + 11) * E, (y + 6) * E), 10 * E, fill=(66, 42, 28), outline=TRAIT, width=2 * E)
-        d.rectangle(((m - 13) * E, y * E + E, (m + 13) * E, (y + 8) * E), fill=(0, 0, 0, 0))
+def bourg():
+    return composer(None, [("chaumiere", 0.76, 250, 390), ("auberge", 0.92, 480, 420), ("chapelle", 1.05, 720, 440),
+        ("chaumiere", 0.8, 270, 580), ("etal", 0.78, 490, 560), ("auberge", 0.76, 700, 640)])
 
 
-def batir(dessin):
-    toile = Image.new("RGBA", (N * E, N * E))
-    dessin(toile)
-    return poser(toile.resize((N, N), Image.LANCZOS), 220)
+def ville():
+    return composer("ville_ar", [("tour", 0.6, 450, 430), ("chaumiere", 0.56, 285, 520), ("auberge", 0.6, 610, 530),
+        ("auberge", 0.62, 400, 620), ("chapelle", 0.7, 560, 640)],
+        "ville_av", [(450, 330), (790, 510), (450, 700), (110, 510)])
 
 
-def village(t):
-    maison(t, 92, 120, 40, 22, (150, 96, 52)); maison(t, 24, 168, 44, 26); maison(t, 128, 182, 46, 26, (166, 110, 58))
-
-
-def ville(t):
-    tour(t, 118, 130, 28, 74); maison(t, 34, 146, 42, 26); maison(t, 146, 148, 38, 26, (150, 60, 56))
-    maison(t, 84, 170, 46, 26, (180, 96, 54)); rempart(t, 16, 240, 200); tour(t, 4, 206, 26, 48); tour(t, 226, 206, 26, 48)
-
-
-def capitale(t):
-    tour(t, 104, 136, 44, 98, (150, 52, 56)); tour(t, 70, 142, 28, 70); tour(t, 156, 142, 28, 70)
-    maison(t, 26, 160, 36, 24); maison(t, 170, 160, 34, 24, (160, 70, 56)); maison(t, 88, 176, 44, 24)
-    rempart(t, 14, 242, 204, 26); tour(t, 0, 210, 30, 58); tour(t, 226, 210, 30, 58)
-
-
-def grotte(im):
-    """Un repaire : l'entrée sombre d'une grotte dans le gros rocher."""
-    d = ImageDraw.Draw(im)
-    d.ellipse((76, 150, 170, 262), fill=(26, 20, 20, 255))
-    d.ellipse((86, 164, 162, 262), fill=(8, 6, 8, 255))
-    d.rectangle((60, 247, 190, 256), fill=(0, 0, 0, 0))
-    return im
-
-
-def montagne(neige):
-    """Une montagne provisoire : le grand rocher étiré en pic, la cime éventuellement enneigée."""
-    im = detourer(TERRAINS.crop((780, 540, 1000, 745)))
-    im = im.crop(im.getchannel("A").point(lambda x: 255 * (x > 60)).getbbox()).resize((236, 236), Image.LANCZOS)
-    l, h = im.size
-    pic = Image.new("RGBA", (l, h))
-    for y in range(h):
-        k = 0.10 + 0.90 * (y / h) ** 0.85
-        ligne = im.crop((0, y, l, y + 1)).resize((max(2, int(l * k)), 1), Image.BILINEAR)
-        pic.paste(ligne, ((l - ligne.width) // 2 + round(9 * math.sin(y / 23) * (1 - y / h)), y))
-    if neige:
-        blanc = ImageEnhance.Brightness(ImageEnhance.Color(pic.convert("RGB")).enhance(0.2)).enhance(1.9)
-        m = Image.new("L", pic.size)
-        d = ImageDraw.Draw(m)
-        d.polygon([(0, 0), (l, 0), (l, 84), (150, 100), (134, 78), (118, 112), (100, 82), (84, 98), (0, 80)], fill=235)
-        pic.paste(blanc, (0, 0), ImageChops.multiply(m.filter(ImageFilter.GaussianBlur(2)), pic.getchannel("A")))
-    return pic
+def capitale():
+    return composer("cap_ar", [("chateau", 0.78, 450, 580), ("chaumiere", 0.48, 230, 560), ("auberge", 0.5, 680, 570),
+        ("auberge", 0.5, 330, 650), ("chapelle", 0.62, 560, 670)],
+        "cap_av", [(450, 380), (770, 550), (450, 730), (130, 550)])
 
 
 arbre = lambda boite: poser(detourer(DECORS.crop(boite), trous=True))
@@ -167,8 +141,8 @@ rocher = detourer(TERRAINS.crop((780, 540, 1000, 745)))
 DESSINS = [
     arbre((695, 30, 996, 318)), arbre((30, 365, 328, 650)), arbre((362, 365, 662, 650)),
     poser(detourer(DECORS.crop((695, 362, 997, 662)))), poser(rocher), poser(detourer(DECORS.crop((30, 695, 246, 990)), seuil=8, sombre=112)),
-    poser(detourer(TERRAINS.crop((530, 535, 745, 735)), trous=True)), poser(montagne(False)), poser(montagne(True)),
-    batir(village), batir(ville), batir(capitale), grotte(poser(rocher.copy())),
+    poser(modele("tertre")), poser(modele("mont1")), poser(modele("mont2")), poser(modele("pic")),
+    village(), bourg(), ville(), capitale(), poser(modele("grotte")), poser(modele("mine")),
 ]
 atlas = Image.new("RGBA", (4 * N, 4 * N))
 for i, dessin in enumerate(DESSINS):

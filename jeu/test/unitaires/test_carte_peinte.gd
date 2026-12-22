@@ -76,3 +76,11 @@ func test_la_carte_entiere_tient_en_peu_de_noeuds() -> void:
 	peinte.mettre_a_jour(connues, [] as Array[Vector2i])
 	assert_eq(peinte.get_child_count(), 4, "sol, tracés, décors et brouillard")
 	assert_gt(peinte._decors.multimesh.instance_count, 5000, "tous les décors dans un seul MultiMesh")
+
+
+func test_chaque_repaire_de_quete_a_son_dessin() -> void:
+	assert_eq(CartePeinte.genre_du_repaire("la vieille mine"), "mine")
+	assert_eq(CartePeinte.genre_du_repaire("le tertre aux ronces"), "tertre")
+	assert_eq(CartePeinte.genre_du_repaire("la grotte du Vallon"), "repaire")
+	for genre in CartePeinte.REPAIRES:
+		assert_true(CartePeinte.LIEUX.has(genre), genre)

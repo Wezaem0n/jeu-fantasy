@@ -42,12 +42,14 @@ func _draw() -> void:
 					"drapeau": CartePeinte.DRAPEAU_HOSTILE if lieu["hostile"] else CartePeinte.DRAPEAU_ALLIE})
 	if partie.ville:
 		lieux.append({"genre": "ma_ville", "case": partie.ville.case_ville, "drapeau": CartePeinte.DRAPEAU_JOUEUR})
-	for c in modele.sites_trouves():
-		lieux.append({"genre": "repaire", "case": c, "drapeau": CartePeinte.DRAPEAU_HOSTILE})
+	for q in partie.quetes:
+		if not partie.lieux_trouves.has(str(q["site"]["id"])):
+			continue
+		lieux.append({"genre": CartePeinte.genre_du_repaire(str(q["site"]["nom"])), "case": QueteJ1.case_du_site(q), "drapeau": CartePeinte.DRAPEAU_HOSTILE})
 	lieux.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["case"].y < b["case"].y)
 	for lieu in lieux:
 		if peinte:
-			CartePeinte.dessiner_lieu(self, lieu["genre"], lieu["case"], lieu["drapeau"])
+			CartePeinte.dessiner_lieu(self, lieu["genre"], lieu["case"], lieu["drapeau"], Vision.est_visible(partie, lieu["case"]))
 		else:
 			draw_circle(CartePeinte.centre(lieu["case"]), GrilleHex.TAILLE * 0.4, lieu["drapeau"])
 	for g in modele.groupes_visibles():

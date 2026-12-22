@@ -16,7 +16,7 @@ func _draw() -> void:
 
 	for case_carte: Vector2i in atteignables:
 		var centre := GrilleHex.case_vers_pixel(case_carte)
-		draw_colored_polygon(GrilleHex.coins(centre), Color(0.9, 0.96, 1.0, 0.16))
+		draw_colored_polygon(GrilleHex.coins(centre), Color(0.9, 0.96, 1.0, 0.1))
 		# Un trait seulement au bord de la zone.
 		var coins := GrilleHex.coins(centre)
 		for i in 6:

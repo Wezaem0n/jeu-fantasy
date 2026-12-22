@@ -12,7 +12,7 @@ const DOSSIER := "res://images/carte/"
 const SOLS: Array[String] = ["prairie", "foret", "colline", "roche", "terre", "hautes_herbes"]
 ## La place de chaque dessin dans atlas.png (4 × 4), voir outils/preparer_images_carte.py.
 const DESSINS: Array[String] = ["chene", "sapin", "arbre_clair", "rocher_mousse", "rocher", "colonne",
-	"herbes", "montagne", "pic", "village", "ville", "capitale", "repaire"]
+	"tertre", "montagne", "montagne_double", "pic", "village", "bourg", "ville", "capitale", "repaire", "mine"]
 const COTE_ATLAS := 4
 
 ## Type de case de la fiche Biome → [couche de sol, teinte, décors, nombre, taille en rayons
@@ -30,17 +30,22 @@ const TERRAINS := {
 	"Forêt ancienne": ["foret", Color(0.95, 1.35, 1.35), ["sapin", "sapin", "chene"], 7, 1.25],
 	"Clairière féerique": ["prairie", Color(0.72, 0.98, 0.98), ["arbre_clair", "chene"], 3, 0.8],
 	"Cercle de champignons": ["prairie", Color(0.86, 0.84, 1.05), ["rocher_mousse"], 4, 0.4],
-	"Pente rocheuse": ["roche", Color(1, 1, 1), ["montagne", "montagne", "rocher"], 3, 1.2],
+	"Pente rocheuse": ["roche", Color(1, 1, 1), ["montagne", "montagne_double"], 2, 1.65],
 	"Col": ["roche", Color(1.1, 1.08, 1.02), ["rocher", "rocher_mousse"], 2, 0.7],
-	"Pic infranchissable": ["roche", Color(1.12, 1.15, 1.22), ["pic"], 1, 2.1],
+	"Pic infranchissable": ["roche", Color(1.12, 1.15, 1.22), ["pic"], 1, 2.4],
 	"Ruines": ["terre", Color(1.1, 1.08, 1.05), ["colonne", "colonne", "rocher"], 4, 0.85],
 	"Cimetière": ["terre", Color(0.85, 0.95, 0.85), ["rocher", "arbre_clair", "rocher"], 4, 0.55],
 	"Tertre funéraire": ["hautes_herbes", Color(0.95, 0.95, 0.9), ["rocher_mousse"], 1, 1.1],
 }
 const PAR_DEFAUT := "Prairie"
 ## Genre de lieu → [dessin, taille en rayons d'hexagone].
-const LIEUX := {"capitale": ["capitale", 2.7], "ville": ["ville", 2.4], "plaque_tournante": ["village", 2.3],
-	"village": ["village", 2.0], "repaire": ["repaire", 1.4], "ma_ville": ["ville", 2.5]}
+const LIEUX := {"capitale": ["capitale", 3.1], "ville": ["ville", 2.8], "plaque_tournante": ["bourg", 2.7],
+	"village": ["village", 2.3], "repaire": ["repaire", 2.0], "mine": ["mine", 2.0],
+	"tertre": ["tertre", 2.0], "ma_ville": ["village", 2.6]}
+## La teinte d'un lieu connu mais hors de vue.
+const HORS_DE_VUE := Color(0.66, 0.66, 0.72)
+## Les genres de repaire : sans drapeau.
+const REPAIRES: Array[String] = ["repaire", "mine", "tertre"]
 const DRAPEAU_ALLIE := Color(0.93, 0.87, 0.7)
 const DRAPEAU_HOSTILE := Color(0.72, 0.16, 0.13)
 const DRAPEAU_JOUEUR := Color(0.26, 0.48, 0.86)
@@ -339,8 +344,17 @@ func _garnir(cases: Array[Vector2i]) -> void:
 	_decors.multimesh = multi
 
 
-## Dessine un lieu (ville, village, repaire) sur un calque, avec son drapeau.
-static func dessiner_lieu(calque: CanvasItem, genre: String, c: Vector2i, drapeau: Color) -> void:
+## Le genre de dessin d'un repaire, d'après le nom du site (« la vieille mine »…).
+static func genre_du_repaire(nom: String) -> String:
+	for genre in REPAIRES:
+		if nom.to_lower().contains(genre):
+			return genre
+	return "repaire"
+
+
+## Dessine un lieu (ville, village, repaire) sur un calque, avec son drapeau ; assombri comme
+## le reste de la carte quand la case n'est pas en vue.
+static func dessiner_lieu(calque: CanvasItem, genre: String, c: Vector2i, drapeau: Color, en_vue := true) -> void:
 	var t := GrilleHex.TAILLE
 	var aspect: Array = LIEUX.get(genre, LIEUX["village"])
 	var cote: float = aspect[1] * t
@@ -348,8 +362,9 @@ static func dessiner_lieu(calque: CanvasItem, genre: String, c: Vector2i, drapea
 	calque.draw_set_transform(pied - Vector2(0, t * 0.12), 0.0, Vector2(1.0, 0.36))
 	calque.draw_circle(Vector2.ZERO, cote * 0.46, Color(0.05, 0.04, 0.02, 0.3), true, -1.0, true)
 	calque.draw_set_transform(Vector2.ZERO)
-	calque.draw_texture_rect_region(atlas(), Rect2(pied - Vector2(cote / 2.0, cote * 0.96), Vector2(cote, cote)), region(str(aspect[0])))
-	if genre == "repaire":
+	calque.draw_texture_rect_region(atlas(), Rect2(pied - Vector2(cote / 2.0, cote * 0.96), Vector2(cote, cote)), region(str(aspect[0])),
+		Color.WHITE if en_vue else HORS_DE_VUE)
+	if REPAIRES.has(genre):
 		return
 	var mat := pied + Vector2(cote * 0.36, -cote * 0.3)
 	calque.draw_line(mat, mat - Vector2(0, t * 0.62), Color(0.2, 0.13, 0.08), 2.0, true)

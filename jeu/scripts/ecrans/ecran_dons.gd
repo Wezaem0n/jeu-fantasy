@@ -69,7 +69,9 @@ func choisir(id_personnage: String, id_don: String, caracteristique: String, opt
 func _ready() -> void:
 	if _liste == null:
 		_construire()
-	if partie == null:
+	# Seulement lancé seul (scène d'essai, posé à la racine) : sinon l'écran attend ouvrir(),
+	# et une partie d'essai coûterait une seconde à chaque ouverture.
+	if partie == null and get_parent() == get_tree().root:
 		var essai := Partie.lancer(Lancement.new(2024, {"nom": "Aldric", "espece": "especes-humain",
 			"classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), Catalogue.depuis_dossier())
 		essai.groupe[0].xp = Progression.xp_pour_niveau(10)

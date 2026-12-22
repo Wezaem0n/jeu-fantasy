@@ -42,19 +42,53 @@ func test_sans_nom_on_ne_peut_pas_commencer_mais_l_apercu_marche() -> void:
 	assert_eq(partie.lancement.seed_partie, SEED)
 
 
+func test_les_des_montres_redonnent_les_series_de_la_seed() -> void:
+	var series := CreationHeros.series(SEED)
+	var des := CreationHeros.des_des_series(SEED)
+	for s in CreationHeros.NOMBRE_DE_SERIES:
+		for v in CreationHeros.VALEURS_PAR_SERIE:
+			assert_eq(CreationHeros.total_des(des[s][v]), int(series[s][v]))
+
+
+func test_lancer_devoile_les_series_une_a_une_et_place_au_mieux() -> void:
+	var modele := ModeleNouvellePartie.new(catalogue, SEED)
+	modele.changer_classe(&"classes-magicien")
+	assert_eq(modele.lancers_faits, 0)
+	modele.lancer_les_des()
+	modele.lancer_les_des()
+	assert_eq(modele.lancers_faits, 2)
+	assert_eq(modele.serie, 1, "le dernier lancer est gardé")
+	var serie: Array = modele.series()[1]
+	assert_eq(modele.valeur_tiree("intelligence"), serie.max(), "la meilleure valeur va à l'Intelligence du magicien")
+	modele.lancer_les_des()
+	modele.lancer_les_des()
+	assert_eq(modele.lancers_faits, 3, "pas plus de 3 lancers")
+	modele.nouvelle_seed()
+	assert_eq(modele.lancers_faits, 0, "un autre monde : les dés sont à relancer")
+
+
 func test_l_ecran_se_construit_et_lance_la_partie() -> void:
 	var ecran: EcranNouvellePartie = load("res://scenes/ecrans/nouvelle_partie.tscn").instantiate()
 	ecran.modele = ModeleNouvellePartie.new(catalogue, SEED)
 	add_child_autofree(ecran)
 	var lancees: Array = []
 	ecran.partie_lancee.connect(func(p: Partie) -> void: lancees.append(p))
-	assert_true(ecran._bouton_commencer.disabled, "pas de nom : bouton grisé")
+	assert_eq(ecran.modele.etape, 0)
+	ecran._suite()
+	ecran._suite()
+	assert_eq(ecran.modele.etape, 2)
+	ecran._suite()
+	assert_eq(ecran.modele.etape, 2, "pas de départ sans avoir lancé les dés")
+	ecran._lancer()
+	await wait_for_signal(ecran.modele.modifie, 5)
+	assert_eq(ecran.modele.lancers_faits, 1)
+	ecran._suite()
+	assert_eq(ecran.modele.etape, 3)
 	assert_eq(ecran._champ_seed.text, "003N-QK8N")
-	ecran._boutons_series[2].pressed.emit()
-	assert_eq(ecran.modele.serie, 2)
+	assert_true(ecran._bouton_suite.disabled, "pas de nom : bouton grisé")
 	ecran._champ_nom.text_changed.emit("Aldric")
-	assert_false(ecran._bouton_commencer.disabled)
-	ecran._bouton_commencer.pressed.emit()
+	assert_false(ecran._bouton_suite.disabled)
+	ecran._bouton_suite.pressed.emit()
 	# Le monde se crée après l'écran « Création du monde… » (deux images plus tard).
 	await wait_for_signal(ecran.partie_lancee, 30)
 	assert_eq(lancees.size(), 1)

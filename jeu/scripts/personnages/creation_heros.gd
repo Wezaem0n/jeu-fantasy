@@ -36,6 +36,26 @@ static func series(seed_partie: int) -> Array:
 	return _tirer_series(Hasard.flux(seed_partie, DOMAINE, ["heros_principal"]))
 
 
+## Les dés des 3 séries, pour les montrer : [série][valeur] = les 4 d6 tirés, dans l'ordre.
+## Même flux et mêmes tirages que series() : la somme des 3 meilleurs redonne chaque valeur.
+static func des_des_series(seed_partie: int) -> Array:
+	var flux := Hasard.flux(seed_partie, DOMAINE, ["heros_principal"])
+	var resultat: Array = []
+	for s in NOMBRE_DE_SERIES:
+		var serie: Array = []
+		for v in VALEURS_PAR_SERIE:
+			serie.append([flux.de(6), flux.de(6), flux.de(6), flux.de(6)])
+		resultat.append(serie)
+	return resultat
+
+
+## La valeur gardée de 4 dés : les 3 meilleurs.
+static func total_des(des: Array) -> int:
+	var tries := des.duplicate()
+	tries.sort()
+	return int(tries[1]) + int(tries[2]) + int(tries[3])
+
+
 ## Tire les 3 séries d'un flux.
 static func _tirer_series(flux: FluxHasard) -> Array:
 	var resultat: Array = []

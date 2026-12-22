@@ -623,8 +623,8 @@
     },
     "finale": {
       "vagues": [[1.0], [0.29, 0.29, 0.42]],
-      "part_du_budget": [0.4, 0.68, 1.25, 1.55],
-      "exposant_de_la_force": 1.7,
+      "part_du_budget": [0.4, 0.6, 1.1, 1.25],
+      "exposant_de_la_force": 2.0,
       "pillage": {"part_or": 0.5, "part_reserves": 0.5, "part_batiments": 0.5, "jours_arret": 3},
       "chefs": ["monstres-chef-orc-leger", "monstres-chef-orc", "monstres-chef-orc-aguerri", "monstres-chef-orc-redoutable"]
     }

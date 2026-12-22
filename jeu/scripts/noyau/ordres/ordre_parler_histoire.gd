@@ -2,7 +2,8 @@ class_name OrdreParlerHistoire
 extends Ordre
 ## Parler pour une quête de l'histoire. Aucune action, comme OrdreParlerQuete ; le héros
 ## principal doit être sur place :
-##   convaincre : le clan rebelle, Persuasion. Raté, il reste à battre les envoyés du chef ;
+##   convaincre : rallier le clan rebelle (Persuasion) ou gâcher le festin (la meilleure de
+##                Tromperie et Discrétion). Raté, il reste à battre le groupe voisin ;
 ##   interroger : un témoin de l'espion (« donneur », « allie », « garde ») ;
 ##   accuser    : après tous les témoins, Perspicacité. Raté, l'espion s'enfuit.
 ## Un test ne se retente pas : son résultat vient du flux « histoire ». DD : « histoire.quetes ».
@@ -62,8 +63,10 @@ func verifier(partie: Partie) -> String:
 ## du héros principal, sans maîtrise de compétence).
 func chance(partie: Partie) -> int:
 	var test: Dictionary = partie.reglages.valeur("histoire.quetes.%s.test" % quete, {})
-	return RegleReussite.chance(partie.heros_principal().modificateur(str(test.get("caracteristique", "sagesse"))),
-		int(test.get("dd", 13)))
+	var meilleur := -99
+	for carac: String in test.get("caracteristiques", ["sagesse"]):
+		meilleur = maxi(meilleur, partie.heros_principal().modificateur(carac))
+	return RegleReussite.chance(meilleur, int(test.get("dd", 13)))
 
 
 func appliquer(partie: Partie) -> void:

@@ -593,7 +593,7 @@
     "_en_attente": "Avec effet en jeu : courbe, sources d'XP, XP selon la difficulté, arrivée des compagnons, résurrection, prime, gains entre rangs (C retire les dons de palier, B attend les dons D&D), murs (multiplicateur prêt pour les raids). Lus seulement, sans effet pour l'instant : niveaux B et C (refonte de l'échelle), jauge (écran à venir), histoires ([04])."
   },
   "histoire": {
-    "_regle": "Mode histoire, un grand méchant dans chaque partie, en commençant par « La horde en 30 jours » : Validé (Alexandre, 22 déc.). Tous les chiffres et détails sont Proposés (fil [04], donnees/histoires/horde_30j.json ; force à caler avec [02]). « des_nouvelles_parties » : l'histoire donnée aux nouvelles parties ; vide tant que les écrans de l'histoire n'existent pas, sinon la horde attaquerait sans que le joueur soit prévenu ; mettre « la_horde_30j » pour l'activer. Proposé (provisoire), lectures du moteur : une quête commence à l'annonce ; échéance = jour + délai, allongée au temps de marche + 1 jour, au plus tard la veille de la finale ; la traque n'arrive que si les héros peuvent rentrer à temps (« a_portee ») ; un choix sans réponse après « delai_choix_jours » vaut non ; Persuasion ratée au clan rebelle : il reste à battre les envoyés ; récompenses = « quetes.tailles ». Un groupe vise « part_difficile » × le seuil difficile du groupe du joueur ce jour-là. Finale : vagues sur la case de la ville, une action chacune, part × force de l'histoire, le chef dans la dernière ; fuir, perdre ou laisser une vague à l'aube suivante = la ville tombe.",
+    "_regle": "Mode histoire, un grand méchant dans chaque partie, en commençant par « La horde en 30 jours » : Validé (Alexandre, 22 déc.). Tous les chiffres et détails sont Proposés (fil [04], donnees/histoires/horde_30j.json ; force à caler avec [02]). « des_nouvelles_parties » : l'histoire donnée aux nouvelles parties ; vide tant que les écrans de l'histoire n'existent pas, sinon la horde attaquerait sans que le joueur soit prévenu ; mettre « la_horde_30j » pour l'activer. Proposé (provisoire), lectures du moteur : une quête commence à l'annonce ; échéance = jour + délai, allongée au temps de marche + 1 jour, au plus tard la veille de la finale ; la traque n'arrive que si les héros peuvent rentrer à temps (« a_portee ») ; un choix sans réponse après « delai_choix_jours » vaut non ; Persuasion ratée au clan rebelle : il reste à battre les envoyés, et de même la garde au festin ; la mine est un seul combat, pas encore un site à salles ; récompenses = « quetes.tailles ». Un groupe vise « part_difficile » × le seuil difficile du groupe du joueur ce jour-là. Finale : vagues sur la case de la ville, une action chacune, part × force de l'histoire, le chef dans la dernière ; fuir, perdre ou laisser une vague à l'aube suivante = la ville tombe.",
     "des_nouvelles_parties": "",
     "delai_choix_jours": 3,
     "lieux": {
@@ -612,10 +612,13 @@
     "taille_max_groupe": 8,
     "quetes": {
       "convoi": {"delai_jours": 3, "part_difficile": 0.7},
+      "mine": {"delai_jours": 4, "part_difficile": 0.7},
+      "festin": {"delai_jours": 6, "part_difficile": 1.0, "test": {"caracteristiques": ["charisme", "dexterite"], "dd": 13}},
+      "duel": {"delai_jours": 3, "part_difficile": 1.0},
       "emissaire": {"delai_jours": 3, "part_difficile": 1.0},
-      "clans": {"delai_jours": 6, "part_difficile": 1.0, "test": {"caracteristique": "charisme", "dd": 13}},
+      "clans": {"delai_jours": 6, "part_difficile": 1.0, "test": {"caracteristiques": ["charisme"], "dd": 13}},
       "traque": {"delai_jours": 2, "part_difficile": 1.0, "a_portee": true},
-      "espion": {"delai_jours": 5, "jour_max": 23, "test": {"caracteristique": "sagesse", "dd": 13}},
+      "espion": {"delai_jours": 5, "jour_max": 23, "test": {"caracteristiques": ["sagesse"], "dd": 13}},
       "faiblesse": {"delai_jours": 6, "part_difficile": 0.7}
     },
     "finale": {

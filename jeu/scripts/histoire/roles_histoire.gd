@@ -44,7 +44,7 @@ static func noms(seed_partie: int, contenu: Dictionary, cles: Array, donneur: St
 		return str(p[3]) != "allie" and str(p[1]) != str(FONCTION_DU_DONNEUR.get(donneur, ""))))
 	var camp := str(flux.choisir(roles["CAMP"]["noms"][terrain]))
 	var site := str(flux.choisir((roles["SITE"]["noms"] as Array).filter(func(n: String) -> bool: return n != site_pris)))
-	var textes := {"CHEF": str(chef[0]), "CAMP": camp, "A_CAMP": TexteHistoire.a(camp),
+	var textes := {"CHEF": str(chef[0]), "CAMP": camp, "A_CAMP": TexteHistoire.a(camp), "DE_CAMP": TexteHistoire.de(camp),
 		"SITE": site, "A_SITE": TexteHistoire.a(site), "DE_SITE": TexteHistoire.de(site),
 		"ALLIE": "%s, %s," % [allie[0], allie[1]], "ALLIE_NOM": str(allie[0]),
 		"TRAITRE": "%s, %s" % [traitre[0], traitre[1]], "TRAITRE_NOM": str(traitre[0])}
@@ -58,6 +58,7 @@ static func noms(seed_partie: int, contenu: Dictionary, cles: Array, donneur: St
 
 static func textes_des_lieux(ville: String, village: String) -> Dictionary:
 	return {"VILLE": ville, "VILLE_M": TexteHistoire.majuscule(ville), "VILLAGE": village,
+		"DE_VILLAGE": TexteHistoire.de(village),
 		"ROUTE": "la route " + TexteHistoire.de(village)}
 
 

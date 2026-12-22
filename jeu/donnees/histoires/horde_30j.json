@@ -10,6 +10,8 @@
   "issue": "« gagne » si la quête est réussie, « perd » si elle échoue ou expire ; pour un choix, l'issue du choix du joueur",
   "variantes": "chaque texte est une liste : une variante tirée par flux(seed, « histoire », id, champ)",
   "elision": "le code élide « de », « le », « que » devant un nom qui commence par une voyelle (« d'Uzgar », pas « de Uzgar »)",
+  "groupe": "variantes d'événement : parmi les événements d'un même « groupe », un seul existe dans la partie, tiré par flux(seed, « histoire », « horde_30j », « groupe », nom du groupe) ; les autres n'arrivent jamais",
+  "adresse": "narration (annonce, issues, causes, raisons, finale) au « tu » (Proposé, 22 déc.) ; offres et répliques des PNJ au « vous » (ils parlent au groupe de héros)",
   "cause": "texte affiché avant l'annonce quand l'événement découle d'un fait (« Parce que… ») ; le journal garde la cause",
   "finale": "force = base + somme des effets « force_finale » des issues ; elle est dite au joueur avec ses raisons 7 jours avant"
  },
@@ -130,7 +132,7 @@
     ],
     [
      "Gerda",
-     "l'aubergiste",
+     "la meunière",
      "f",
      ""
     ],
@@ -143,7 +145,7 @@
    ]
   }
  },
- "marqueurs": "{CHEF} {CHEF_IL} {CHEF_ILM} {CHEF_E} {CAMP} {A_CAMP} {TRAITRE_ILM} {ALLIE} {ALLIE_NOM} {ALLIE_IL} {ALLIE_E} {TRAITRE} {TRAITRE_NOM} {TRAITRE_IL} {TRAITRE_E} {VILLAGE} {ROUTE} {SITE} {A_SITE} {DE_SITE} {VILLE} {VILLE_M} {jours} ; les noms viennent avec leur article ; A_/DE_ = forme contractée",
+ "marqueurs": "{CHEF} {CHEF_IL} {CHEF_ILM} {CHEF_E} {CAMP} {A_CAMP} {TRAITRE_ILM} {ALLIE} {ALLIE_NOM} {ALLIE_IL} {ALLIE_E} {TRAITRE} {TRAITRE_NOM} {TRAITRE_IL} {TRAITRE_E} {VILLAGE} {ROUTE} {SITE} {A_SITE} {DE_SITE} {DE_CAMP} {DE_VILLAGE} {VILLE} {VILLE_M} {jours} ; les noms viennent avec leur article ; A_/DE_ = forme contractée",
  "plan_du_mechant": {
   "but": "prendre {VILLE}",
   "ressources": [
@@ -193,7 +195,7 @@
      },
      "textes": [
       "Le convoi est passé. Les orcs repartent les mains vides.",
-      "Vous avez sauvé le fer. Les orcs se battront avec des lames rouillées."
+      "Tu as sauvé le fer. Les orcs se battront avec des lames rouillées."
      ]
     },
     "perd": {
@@ -209,7 +211,66 @@
       "Le fer est perdu. Quelque part, une forge orque s'allume."
      ]
     }
-   }
+   },
+   "groupe": "armes"
+  },
+  {
+   "id": "mine",
+   "acte": 1,
+   "jours": [
+    3,
+    5
+   ],
+   "requiert": [],
+   "interdit": [],
+   "cause": null,
+   "quete": {
+    "type": "explorer",
+    "taille": "petite",
+    "mecanique": "combat contre le groupe orc posé à la mine, près de VILLAGE (un seul combat pour l'instant ; site à salles plus tard) ; échoue si elle n'est pas reprise au jour 7",
+    "titre": [
+     "La mine de fer",
+     "Les orcs creusent"
+    ],
+    "offre": [
+     "Des orcs ont pris la mine de fer près de {VILLAGE}. Ils y forgent jour et nuit. Chassez-les.",
+     "Nos mineurs ont fui. Les orcs tiennent la mine, et ils ne cherchent pas de l'or."
+    ]
+   },
+   "annonce": [
+    "Des orcs ont pris la mine de fer près de {VILLAGE}.",
+    "La nuit, on voit les feux d'une forge orque dans la mine {DE_VILLAGE}."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "armes_dejouees",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Tu reprends la mine. Les forges orques s'éteignent.",
+      "La mine est libre. Les orcs se battront avec des lames rouillées."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "armes_obtenues",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Les orcs tiennent la mine. Leurs haches sont neuves, maintenant.",
+      "Tu dois reculer. La forge orque tourne nuit et jour."
+     ]
+    }
+   },
+   "groupe": "armes"
   },
   {
    "id": "indice",
@@ -223,7 +284,7 @@
    "cause": "les orcs du chapitre précédent",
    "quete": null,
    "annonce": [
-    "Sur un orc tombé, vous trouvez un fétiche au nom de {CHEF}. {CHEF_ILM} unit les clans.",
+    "Un colporteur rescapé a vu passer les orcs. Il a entendu leur cri de guerre : {CHEF}. {CHEF_ILM} unit les clans.",
     "Un éclaireur blessé parle d'un chef nommé {CHEF}, qui rassemble les clans {A_CAMP}."
    ],
    "choix": null,
@@ -235,7 +296,7 @@
      ],
      "effets": {},
      "textes": [
-      "Vous savez maintenant qui est derrière ces attaques, et où se trouve son camp."
+      "Tu sais maintenant qui est derrière ces attaques, et où se trouve son camp."
      ]
     }
    }
@@ -251,11 +312,11 @@
     "chef_connu"
    ],
    "interdit": [],
-   "cause": "vous savez qui est {CHEF}",
+   "cause": "tu sais qui est {CHEF}",
    "quete": null,
    "annonce": [
-    "{ALLIE} veut arrêter {CHEF}. {ALLIE_IL} vous propose de travailler ensemble.",
-    "{ALLIE} a entendu parler de {CHEF}. « Seul, vous ne tiendrez pas. Moi non plus. »"
+    "{ALLIE} veut arrêter {CHEF}. {ALLIE_IL} te propose de travailler ensemble.",
+    "{ALLIE} a entendu parler de {CHEF}. « Seuls, vous ne tiendrez pas. Moi non plus. »"
    ],
    "choix": {
     "oui": "Accepter l'alliance",
@@ -271,8 +332,8 @@
       "force_finale": -0.05
      },
      "textes": [
-      "Vous faites alliance. {ALLIE_NOM} vous ouvrira ses portes.",
-      "Marché conclu. {ALLIE_NOM} sera à vos côtés."
+      "Vous faites alliance. {ALLIE_NOM} t'ouvrira ses portes.",
+      "Marché conclu. {ALLIE_NOM} sera à tes côtés."
      ]
     },
     "perd": {
@@ -282,7 +343,7 @@
      ],
      "effets": {},
      "textes": [
-      "Vous refusez. {ALLIE_NOM} s'en souviendra.",
+      "Tu refuses. {ALLIE_NOM} s'en souviendra.",
       "{ALLIE_NOM} hausse les épaules et s'en va."
      ]
     }
@@ -345,7 +406,69 @@
       "L'émissaire est arrivé. La horde compte maintenant des gobelours."
      ]
     }
-   }
+   },
+   "groupe": "allies"
+  },
+  {
+   "id": "festin",
+   "acte": 2,
+   "jours": [
+    10,
+    16
+   ],
+   "requiert": [
+    "chef_connu",
+    "camp_connu"
+   ],
+   "interdit": [],
+   "cause": "le plan de {CHEF} : il lui faut des alliés",
+   "quete": {
+    "type": "parler",
+    "taille": "moyenne",
+    "mecanique": "aller près de CAMP la nuit du festin ; test DD 13 avec la meilleure valeur entre Tromperie et Discrétion (semer la discorde), combat contre la garde si échec",
+    "titre": [
+     "Le festin",
+     "Semer la discorde"
+    ],
+    "offre": [
+     "{CHEF} invite les gobelours {DE_SITE} à un festin {A_CAMP}. Glissez-vous là-bas et faites tourner le festin à la bagarre.",
+     "Un festin pour sceller une alliance… Il suffit d'une insulte au bon moment."
+    ]
+   },
+   "annonce": [
+    "{CHEF} prépare un festin pour les gobelours {DE_SITE}.",
+    "On a vu des gobelours prendre la route {DE_CAMP}, les mains vides et le ventre creux."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "allies_dejoues",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Le festin finit en bagarre. Les gobelours repartent en jurant.",
+      "Une insulte, une chope renversée, et l'alliance est morte."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "allies_obtenus",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Le festin se passe bien. Trop bien. Les gobelours rejoignent la horde.",
+      "On te repère avant la fin du repas. Les gobelours trinquent avec {CHEF}."
+     ]
+    }
+   },
+   "groupe": "allies"
   },
   {
    "id": "clans",
@@ -404,7 +527,68 @@
       "Le clan rebelle a cédé. Tous les orcs suivent {CHEF}."
      ]
     }
-   }
+   },
+   "groupe": "unite"
+  },
+  {
+   "id": "duel",
+   "acte": 2,
+   "jours": [
+    12,
+    20
+   ],
+   "requiert": [
+    "chef_connu"
+   ],
+   "interdit": [],
+   "cause": "le plan de {CHEF} : {CHEF_IL} veut des clans unis",
+   "quete": {
+    "type": "chasser",
+    "taille": "moyenne",
+    "mecanique": "combat contre les champions de {CHEF}, posés sur la route du chef rival ; 3 jours avant le duel",
+    "titre": [
+     "Le duel",
+     "Le champion du clan"
+    ],
+    "offre": [
+     "Le chef d'un clan rival défie {CHEF} en duel. Ses champions veulent l'abattre avant. Protégez-le.",
+     "Si le rival arrive vivant au duel, la horde se divise. Les tueurs de {CHEF} l'attendent en chemin."
+    ]
+   },
+   "annonce": [
+    "Un chef orc défie {CHEF} en duel.",
+    "Les clans attendent le duel. Ils suivront le vainqueur."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "unite_dejouee",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Le rival arrive au duel et blesse {CHEF}. Son clan quitte la horde.",
+      "Le duel tourne mal pour {CHEF}. La moitié des clans doute."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "unite_obtenue",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Le rival meurt en chemin. Les clans suivent tous {CHEF}.",
+      "Le duel n'a jamais lieu. {CHEF} règne sur tous les clans."
+     ]
+    }
+   },
+   "groupe": "unite"
   },
   {
    "id": "refugies",
@@ -424,7 +608,7 @@
     "Des réfugiés de {VILLAGE} attendent aux portes de {VILLE}. Ils ont tout perdu."
    ],
    "choix": {
-    "oui": "Accueillir les réfugiés (20 de nourriture, 8 habitants)",
+    "oui": "Accueillir les réfugiés (20 vivres, 8 habitants)",
     "non": "Fermer les portes"
    },
    "issues": {
@@ -438,7 +622,7 @@
       "habitants": 8
      },
      "textes": [
-      "Vous les logez. Parmi eux, des bras pour les murs.",
+      "Tu les loges. Parmi eux, des bras pour les murs.",
       "{VILLE_M} ouvre ses portes. Les réfugiés jurent de la défendre."
      ]
     },
@@ -448,7 +632,7 @@
      ],
      "effets": {},
      "textes": [
-      "Ils repartent sur les routes. On murmure contre vous.",
+      "Ils repartent sur les routes. On murmure contre toi.",
       "Les portes restent fermées. Personne n'oubliera."
      ]
     }
@@ -466,7 +650,7 @@
     "ressource_dejouee"
    ],
    "interdit": [],
-   "cause": "vous avez déjoué un plan de {CHEF}",
+   "cause": "tu as déjoué un plan de {CHEF}",
    "quete": {
     "type": "sauver",
     "taille": "moyenne",
@@ -481,8 +665,8 @@
     ]
    },
    "annonce": [
-    "Parce que vous gênez ses plans, {CHEF} veut frapper vos amis.",
-    "{CHEF} sait qui vous aide. Ses tueurs sont en route."
+    "Parce que tu gênes ses plans, {CHEF} veut frapper tes amis.",
+    "{CHEF} sait qui t'aide. Ses tueurs sont en route."
    ],
    "choix": null,
    "issues": {
@@ -494,8 +678,8 @@
       "force_finale": -0.05
      },
      "textes": [
-      "Vous arrivez à temps. {ALLIE_NOM} vous doit la vie.",
-      "Les tueurs sont morts. {ALLIE_NOM} vous serre la main sans un mot."
+      "Tu arrives à temps. {ALLIE_NOM} te doit la vie.",
+      "Les tueurs sont morts. {ALLIE_NOM} te serre la main sans un mot."
      ]
     },
     "perd": {
@@ -506,7 +690,7 @@
       "force_finale": 0.05
      },
      "textes": [
-      "Vous arrivez trop tard. {ALLIE_NOM} est mort{ALLIE_E}.",
+      "Tu arrives trop tard. {ALLIE_NOM} est mort{ALLIE_E}.",
       "Il ne reste de {ALLIE_NOM} qu'un nom dans le journal."
      ]
     }
@@ -523,7 +707,7 @@
     "chef_connu"
    ],
    "interdit": [],
-   "cause": "{CHEF} a déjà frappé deux fois",
+   "cause": "{CHEF} en sait trop sur {VILLE}",
    "quete": {
     "type": "parler",
     "taille": "moyenne",
@@ -539,7 +723,7 @@
       "J'ai vu {TRAITRE_NOM} acheter du papier et de l'encre. Pour quoi faire ?"
      ],
      "allie": [
-      "Quelqu'un connaissait mes rondes. Peu de gens les savent.",
+      "Quelqu'un savait où je serais. Peu de gens le savaient.",
       "Le traître est proche du conseil. Cherchez parmi ceux qui ont vu les plans."
      ],
      "garde": [
@@ -567,7 +751,7 @@
      },
      "textes": [
       "C'était {TRAITRE}. Pris{TRAITRE_E}, {TRAITRE_IL} livre le chemin du camp.",
-      "Vous démasquez {TRAITRE}. Les plans de la ville resteront secrets."
+      "Tu démasques {TRAITRE}. Les plans de la ville resteront secrets."
      ]
     },
     "perd": {
@@ -595,10 +779,10 @@
     "traitre_pris"
    ],
    "interdit": [],
-   "cause": "vous avez démasqué le traître",
+   "cause": "tu as démasqué le traître",
    "quete": null,
    "annonce": [
-    "{TRAITRE_NOM} attend votre décision. La foule demande sa mort.",
+    "{TRAITRE_NOM} attend ta décision. La foule demande sa mort.",
     "Que faire de {TRAITRE} ? {TRAITRE_ILM} jure qu'on l'a menacé{TRAITRE_E}."
    ],
    "choix": {
@@ -614,8 +798,8 @@
       "force_finale": -0.05
      },
      "textes": [
-      "Vous épargnez {TRAITRE_NOM}, qui vous indique le point faible du camp.",
-      "Vous lui laissez la vie. En échange, {TRAITRE_IL} vous révèle l'heure de l'attaque."
+      "Tu épargnes {TRAITRE_NOM}, qui t'indique le point faible du camp.",
+      "Tu lui laisses la vie. En échange, {TRAITRE_IL} te révèle l'heure de l'attaque."
      ]
     },
     "perd": {
@@ -644,7 +828,7 @@
    "interdit": [
     "allie_mort"
    ],
-   "cause": "votre alliance avec {ALLIE_NOM}",
+   "cause": "ton alliance avec {ALLIE_NOM}",
    "quete": {
     "type": "explorer",
     "taille": "petite",
@@ -672,8 +856,8 @@
       "force_finale": -0.1
      },
      "textes": [
-      "C'est vrai : {CHEF} protège son flanc gauche. Vous savez où frapper.",
-      "Vous l'avez vu boiter. Le jour venu, vous saurez où frapper."
+      "C'est vrai : {CHEF} protège son flanc gauche. Tu sais où frapper.",
+      "Tu l'as vu{CHEF_E} boiter. Le jour venu, tu sauras où frapper."
      ]
     },
     "perd": {
@@ -682,8 +866,8 @@
      ],
      "effets": {},
      "textes": [
-      "La garde vous repousse. Le secret reste un secret.",
-      "Vous n'avez rien vu. {CHEF} est trop bien gardé{CHEF_E}."
+      "La garde te repousse. Le secret reste un secret.",
+      "Tu n'as rien vu. {CHEF} est trop bien gardé{CHEF_E}."
      ]
     }
    }
@@ -696,6 +880,31 @@
   "force_base": 1.0,
   "force_min": 0.6,
   "force_max": 1.6,
+  "mots_force": {
+   "_regle": "mot affiché pour la force (Proposé) : le premier seuil dont force < max",
+   "seuils": [
+    [
+     0.75,
+     "Brisée"
+    ],
+    [
+     0.95,
+     "Affaiblie"
+    ],
+    [
+     1.15,
+     "Redoutable"
+    ],
+    [
+     1.35,
+     "Puissante"
+    ],
+    [
+     9,
+     "Écrasante"
+    ]
+   ]
+  },
   "reference_force": "1,0 = rencontre « difficile » pour le groupe du joueur au jour 30 (DifficulteRencontre) ; Proposé, à caler avec [02]",
   "annonce": [
    "La horde de {CHEF} s'est mise en marche. Elle sera devant {VILLE} dans {jours} jours.",
@@ -709,13 +918,13 @@
    "unite_obtenue": "tous les clans suivent {CHEF}",
    "unite_dejouee": "un clan refuse de suivre {CHEF}",
    "traitre_enfui": "{TRAITRE_NOM} a livré les plans de la ville",
-   "traitre_pris": "vous connaissez le chemin du camp",
-   "traitre_epargne": "{TRAITRE_NOM} vous a dit l'heure de l'attaque",
-   "faiblesse_connue": "vous connaissez le point faible de {CHEF}",
+   "traitre_pris": "tu connais le chemin du camp",
+   "traitre_epargne": "{TRAITRE_NOM} t'a dit l'heure de l'attaque",
+   "faiblesse_connue": "tu connais le point faible de {CHEF}",
    "refugies_accueillis": "les réfugiés défendent les murs",
-   "allie_sauve": "{ALLIE_NOM} combat à vos côtés",
+   "allie_sauve": "{ALLIE_NOM} combat à tes côtés",
    "allie_mort": "{ALLIE_NOM} n'est plus là",
-   "allie_ami": "{ALLIE_NOM} combat à vos côtés"
+   "allie_ami": "{ALLIE_NOM} combat à tes côtés"
   },
   "veille": [
    "Demain, la horde attaque. Personne ne dort à {VILLE}.",
@@ -728,18 +937,19 @@
      "La horde est brisée. {CHEF} ne se relèvera pas."
     ],
     "epilogue": [
-     "{VILLE_M} est sauvée. On chantera longtemps cette bataille, et votre nom avec elle. Le premier chapitre est terminé.",
+     "{VILLE_M} est sauvée. On chantera longtemps cette bataille, et ton nom avec elle. Le premier chapitre est terminé.",
      "Les clans rentrent chez eux, chacun pour soi. {VILLE_M} fête ses défenseurs. Le premier chapitre est terminé."
     ]
    },
    "defaite": {
+    "_regle": "Validé (Alexandre, 22 déc.) : ville pillée, mais gardée ; la horde vole une partie de l'or et des réserves, abîme des bâtiments, puis repart",
     "journal": [
-     "{VILLE_M} est tombée.",
-     "La horde a franchi les murs de {VILLE}."
+     "La horde a franchi les murs de {VILLE}.",
+     "{VILLE_M} est pillée, mais elle tient encore debout."
     ],
     "epilogue": [
-     "{CHEF} s'installe dans les ruines de {VILLE}. Ce chapitre est perdu, mais tant qu'un héros vit, rien n'est fini.",
-     "La horde pille {VILLE} puis repart, plus forte que jamais. Ce chapitre est perdu."
+     "La horde emporte ton or et tes réserves, puis repart vers les collines. {VILLE_M} est meurtrie, mais elle est toujours à toi. Ce chapitre est perdu.",
+     "Au matin, la horde a disparu avec le butin. On répare les murs, on compte les morts, et on recommence. Ce chapitre est perdu, mais rien n'est fini."
     ]
    }
   }
@@ -822,7 +1032,7 @@
     ],
     [
      "Vous m'avez tourné le dos une fois. J'espère que vous avez changé d'avis.",
-     "Alors, toujours seul contre la horde ?"
+     "Alors, toujours seuls contre la horde ?"
     ]
    ],
    [

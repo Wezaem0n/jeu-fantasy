@@ -227,9 +227,8 @@ func test_30_jours_sans_rien_faire_puis_rejeu() -> void:
 
 func test_le_convoi() -> void:
 	var partie := _partie()
-	_aube(partie, 3)
+	var q := _ouvrir(partie, "convoi")
 	var h := partie.histoire
-	var q := QuetesHistoire.de(h, "convoi")
 	assert_eq(q["statut"], "en_cours")
 	assert_gte(int(q["echeance"]), 6)
 	var groupe: Dictionary = partie.population().groupes[q["groupe"]]
@@ -300,10 +299,50 @@ func test_le_clan_rebelle_par_les_mots_ou_par_les_armes() -> void:
 	assert_eq(issues.size(), 2, "on convainc parfois, pas toujours")
 
 
+func test_une_seule_variante_par_ressource() -> void:
+	var vus := {}
+	for s in range(60):
+		var h := _jouer(s, func(_id: String) -> bool: return true)
+		for paire: Array in [["convoi", "mine"], ["emissaire", "festin"], ["clans", "duel"]]:
+			assert_eq(paire.filter(func(id: String) -> bool: return h.evenements.has(id)).size(), 1, str(paire))
+		for id: String in h.evenements:
+			vus[id] = true
+	for id in ["convoi", "mine", "emissaire", "festin", "clans", "duel"]:
+		assert_true(vus.has(id), "%s sort parfois" % id)
+
+
+func test_la_mine_et_le_duel_se_gagnent_au_combat() -> void:
+	var partie := _partie()
+	for cas: Array in [["mine", "armes_dejouees"], ["duel", "unite_dejouee"]]:
+		var q := _ouvrir(partie, cas[0])
+		var c := QuetesHistoire.case_de(q)
+		assert_true(OrdreMarcher.case_franchissable(partie, c))
+		assert_eq(partie.population().groupes[q["groupe"]]["case"], c)
+		if cas[0] == "mine":
+			assert_between(CarteMonde.distance(c, partie.histoire.lieux["village"]), 1, 3)
+		_combat(partie, q["groupe"], "victoire")
+		assert_true(partie.histoire.faits.has(cas[1]))
+
+
+func test_le_festin_a_la_meilleure_des_deux_ruses() -> void:
+	var partie := _partie()
+	var q := _ouvrir(partie, "festin")
+	partie.position = partie.histoire.lieux["clan"]
+	var heros := partie.heros_principal()
+	heros.caracteristiques["charisme"] = 8
+	heros.caracteristiques["dexterite"] = 18
+	var ordre := OrdreParlerHistoire.new("convaincre", "festin")
+	assert_eq(ordre.chance(partie), RegleReussite.chance(4, 13))
+	assert_eq(partie.executer(ordre), "")
+	if q["statut"] == "en_cours":
+		_combat(partie, q["groupe"], "victoire")
+	assert_true(partie.histoire.faits.has("allies_dejoues"))
+
+
 func test_la_traque_attend_que_les_heros_soient_a_portee() -> void:
 	var partie := _partie()
 	var h := partie.histoire
-	for id in ["convoi", "indice", "alliance", "emissaire", "clans", "refugies"]:
+	for id in ["convoi", "mine", "indice", "alliance", "emissaire", "festin", "clans", "duel", "refugies"]:
 		h.evenements[id] = {"jour": 1, "issue": "gagne", "jour_issue": 1}
 	h.faits.assign(["chef_connu", "allie_connu", "allie_ami", "ressource_dejouee"])
 	partie.position = Vector2i(40, -10)

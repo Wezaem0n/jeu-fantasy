@@ -11,12 +11,13 @@ extends RefCounted
 ##   arriver    aller sur la case (le convoi, une fois l'embuscade battue) ;
 ##   observer   entrer sur la case du camp, gardée ;
 ##   revenir    rentrer à la base avec ce qu'on a vu ;
-##   convaincre parler au clan sur la case (OrdreParlerHistoire), ou battre les envoyés ;
+##   convaincre réussir un test sur la case (OrdreParlerHistoire : rallier le clan, gâcher
+##              le festin), ou battre le groupe voisin ;
 ##   enqueter   interroger les PNJ à la base, puis accuser (OrdreParlerHistoire).
 ## Statuts : en_cours, reussie, echouee.
 
 const ETAPES := {"convoi": "vaincre", "emissaire": "vaincre", "traque": "vaincre", "clans": "convaincre",
-	"faiblesse": "observer", "espion": "enqueter"}
+	"faiblesse": "observer", "espion": "enqueter", "mine": "vaincre", "festin": "convaincre", "duel": "vaincre"}
 
 
 static func _r(partie: Partie, id_ev: String) -> Dictionary:
@@ -64,7 +65,13 @@ static func creer(h: Histoire, partie: Partie, e: Dictionary, jour: int) -> Dict
 		"traque":
 			case_du_groupe = _case_libre_a_cote(partie, base)
 			etapes = [base]
-		"clans":
+		"mine":
+			case_du_groupe = _case_de_la_mine(h, partie)
+			etapes = [case_du_groupe]
+		"duel":
+			case_du_groupe = h.lieux["clan"]
+			etapes = [case_du_groupe]
+		"clans", "festin":
 			case_du_groupe = _case_libre_a_cote(partie, h.lieux["clan"])
 			etapes = [h.lieux["clan"]]
 		"faiblesse":
@@ -73,7 +80,7 @@ static func creer(h: Histoire, partie: Partie, e: Dictionary, jour: int) -> Dict
 		"espion":
 			etapes = [base]
 	var regle := _r(partie, id_ev)
-	q["case"] = _paire(h.lieux["clan"] if id_ev == "clans" else case_du_groupe)
+	q["case"] = _paire(h.lieux["clan"] if q["etape"] == "convaincre" else case_du_groupe)
 	# Jamais une échéance impossible : au moins le temps d'y marcher, plus un jour.
 	var delai := maxi(int(regle.get("delai_jours", 3)), jours_de_marche(partie, etapes) + 1)
 	q["echeance"] = mini(jour + delai, int(regle.get("jour_max", h.dernier_jour())))
@@ -205,6 +212,17 @@ static func _route(partie: Partie, base: Vector2i, village: Vector2i) -> Array[V
 			route.assign(r)
 			return route
 	return _chemin(partie, base, village)
+
+
+## La mine de fer : une case à 2 ou 3 cases du village, sans autre groupe si possible.
+static func _case_de_la_mine(h: Histoire, partie: Partie) -> Vector2i:
+	var village: Vector2i = h.lieux["village"]
+	var proches := OrdreMarcher.cases_atteignables(partie, 12, null, village).keys().filter(func(c: Vector2i) -> bool:
+		return CarteMonde.distance(c, village) in [2, 3] and c != h.lieux["base"])
+	var libres := proches.filter(func(c: Vector2i) -> bool: return partie.population().groupes_sur(c).is_empty())
+	if proches.is_empty():
+		return _case_libre_a_cote(partie, village)
+	return Hasard.flux(h.seed_partie, Histoire.DOMAINE, h.cles(["mine", "case"])).choisir(proches if libres.is_empty() else libres)
 
 
 static func _case_libre_a_cote(partie: Partie, centre: Vector2i) -> Vector2i:

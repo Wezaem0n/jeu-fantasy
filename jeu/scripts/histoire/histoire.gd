@@ -8,7 +8,8 @@ extends RefCounted
 ## règles, sans rien savoir d'une histoire précise :
 ## - les FAITS sont des mots posés par les issues ; un fait n'est jamais retiré ;
 ## - un ÉVÉNEMENT arrive à l'aube du premier jour de sa fenêtre où ses conditions sont
-##   vraies ; sinon il est sauté ;
+##   vraies ; sinon il est sauté ; parmi les variantes d'un même « groupe », la seed n'en
+##   garde qu'une ;
 ## - il ouvre une QUÊTE (QuetesHistoire), pose un CHOIX (OrdreChoixHistoire), ou se règle
 ##   aussitôt ; son ISSUE, « gagne » ou « perd », pose des faits et a des effets ;
 ## - un PNJ dit la première ligne de DIALOGUE dont les faits sont vrais : il se souvient ;
@@ -120,9 +121,17 @@ func _evenements_dans_l_ordre() -> Array:
 
 
 func est_declenchable(e: Dictionary, jour: int) -> bool:
-	return not evenements.has(str(e["id"])) and jour >= int(e["jours"][0]) and jour <= int(e["jours"][1]) \
+	return not evenements.has(str(e["id"])) and est_dans_la_partie(e) and jour >= int(e["jours"][0]) and jour <= int(e["jours"][1]) \
 		and (e["requiert"] as Array).all(func(f: String) -> bool: return faits.has(f)) \
 		and not (e["interdit"] as Array).any(func(f: String) -> bool: return faits.has(f))
+
+
+## Faux pour une variante que la seed n'a pas retenue (champ « groupe ») : elle n'arrive jamais.
+func est_dans_la_partie(e: Dictionary) -> bool:
+	if not e.has("groupe"):
+		return true
+	var variantes := (contenu["evenements"] as Array).filter(func(v: Dictionary) -> bool: return v.get("groupe") == e["groupe"])
+	return Hasard.flux(seed_partie, DOMAINE, cles(["groupe", str(e["groupe"])])).choisir(variantes)["id"] == e["id"]
 
 
 func evenement(id_ev: String) -> Dictionary:
@@ -193,6 +202,14 @@ func force() -> float:
 	return snappedf(clampf(total, float(regle["force_min"]), float(regle["force_max"])), 0.01)
 
 
+## Cette force en un mot (« Affaiblie », « Redoutable »…).
+func mot_de_la_force() -> String:
+	for seuil: Array in contenu["finale"]["mots_force"]["seuils"]:
+		if force() < float(seuil[0]):
+			return str(seuil[1])
+	return ""
+
+
 ## Pourquoi cette force, en phrases courtes.
 func raisons() -> Array[String]:
 	var liste: Array[String] = []
@@ -260,6 +277,7 @@ func intrigue(jour: int) -> Dictionary:
 		"finale": finale["etat"],
 		"jours_avant_la_finale": maxi(0, jour_de_la_finale() - jour) if annoncee else -1,
 		"force": force() if annoncee else -1.0,
+		"mot_force": mot_de_la_force() if annoncee else "",
 		"raisons": raisons() if annoncee else ([] as Array[String]),
 		"choix": choix_en_attente(),
 		"quetes": quetes.filter(func(q: Dictionary) -> bool: return q["statut"] == "en_cours"),

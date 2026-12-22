@@ -1,7 +1,7 @@
 class_name OrdreSoignerAuTemple
 extends Ordre
 ## Payer un sort de soin au temple d'un village PNJ ou d'une ville de faction non hostile
-## (Alexandre, 15 déc., Validé : les soins se paient ; prix du Petit temple, Proposé de [05] :
+## (Alexandre, 15 déc., Validé : les soins se paient ; prix du Petit temple, Validés le 22 déc. :
 ## niveau 1 10 po, niveau 2 50 po). Proposé (provisoire) (fil [06]) : Soins (2d8 + 3 PV à un
 ## héros) ou Prière de guérison (2d8 + 3 PV à chaque héros) ; aucune action.
 

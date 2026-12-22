@@ -1,0 +1,126 @@
+extends GutTest
+## L'écran de partie (B1) : le jour 1 se joue de bout en bout par le modèle de l'écran
+## (les mêmes appels que les clics), et la partie rechargée est identique.
+
+const SEED := 20261207
+const CHEMIN := "user://tests_b1/partie.sav"
+
+var catalogue: Catalogue
+
+
+func before_all() -> void:
+	catalogue = Catalogue.depuis_dossier()
+
+
+func after_each() -> void:
+	var dossier := DirAccess.open(CHEMIN.get_base_dir())
+	if dossier:
+		for nom in dossier.get_files():
+			DirAccess.remove_absolute(CHEMIN.get_base_dir().path_join(nom))
+
+
+func _modele() -> ModelePartie:
+	var partie := Partie.lancer(Lancement.new(SEED, {"nom": "Aldric", "espece": "especes-nain",
+		"classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), catalogue)
+	return ModelePartie.depuis_partie(partie, CHEMIN)
+
+
+## Clique la première action dont le texte contient « debut » ; "" ou la raison.
+func _cliquer(m: ModelePartie, debut: String) -> String:
+	for section: Dictionary in m.sections():
+		for action: Dictionary in section["actions"]:
+			if str(action["texte"]).contains(debut) and action.has("ordre"):
+				return m.donner(action["ordre"])
+	return "pas d'action « %s »" % debut
+
+
+## Joue les combats en attente (calculés, comme « L'IA finit le combat ») et choisit
+## un nouveau chef si le héros principal est mort.
+func _combats(m: ModelePartie) -> void:
+	for essai in 10:
+		if m.partie.chef_a_choisir:
+			assert_eq(_cliquer(m, "prend la tête"), "")
+		elif m.combat_a_jouer() != null:
+			assert_eq(m.combat_termine(m.combat_a_jouer()), "")
+		else:
+			return
+
+
+## Vrai si un héros vivant a moins de la moitié de ses PV.
+func _blesse(m: ModelePartie) -> bool:
+	return m.partie.groupe.any(func(p: Personnage) -> bool: return not p.mort and p.pv * 2 < p.pv_max)
+
+
+## Marche jusqu'à la case, en finissant les journées quand il le faut.
+func _aller(m: ModelePartie, cible: Vector2i) -> void:
+	for essai in 60:
+		_combats(m)
+		if m.partie.position == cible or m.partie.est_terminee():
+			return
+		if m.partie.horloge.actions_restantes() == 0 or _blesse(m):
+			assert_eq(m.finir_journee(), "")
+			continue
+		assert_eq(m.marcher_vers(cible), "")
+
+
+func test_la_surbrillance_est_ce_que_la_marche_accepte() -> void:
+	var m := _modele()
+	var cases := m.atteignables()
+	assert_gt(cases.size(), 1)
+	for c: Vector2i in cases:
+		if c == m.partie.position:
+			continue
+		var ordre := OrdreMarcher.new(OrdreMarcher.chemin_dans(cases, c))
+		assert_eq(ordre.verifier(m.partie), "")
+		assert_eq(ordre.pas_faits(m.partie).back(), c, "on y arrive en une action")
+
+
+func test_le_jour_1_se_joue_au_clic() -> void:
+	var m := _modele()
+	var partie := m.partie
+	assert_true(partie.en_ville())
+	# À l'auberge : deux compagnons ; puis la quête du tertre.
+	assert_eq(_cliquer(m, "Recruter"), "")
+	assert_eq(_cliquer(m, "Recruter"), "")
+	assert_eq(partie.groupe.size(), 3)
+	assert_eq(_cliquer(m, ": accepter"), "")
+	assert_eq(partie.quetes[0]["statut"], "acceptee")
+	assert_eq(_cliquer(m, "Construire Maison"), "", "gouverner depuis l'écran")
+	var site := QueteJ1.case_du_site(partie.quetes[0])
+	_aller(m, site)
+	assert_eq(partie.position, site)
+	# Le tertre se trouve en explorant si la Perception passive ne l'a pas vu.
+	for essai in 4:
+		if partie.lieux_trouves.has(str(partie.quetes[0]["site"]["id"])):
+			break
+		if partie.horloge.actions_restantes() == 0:
+			m.finir_journee()
+		_cliquer(m, "Explorer")
+	assert_true(partie.lieux_trouves.has(str(partie.quetes[0]["site"]["id"])), "site trouvé")
+	# Les salles, dans l'ordre, au calcul.
+	for essai in 12:
+		_combats(m)
+		if str(partie.quetes[0]["statut"]) != "acceptee" or partie.est_terminee():
+			break
+		if partie.horloge.actions_restantes() == 0 or _blesse(m):
+			# Une journée sans action repose le groupe (repos long).
+			m.finir_journee()
+			continue
+		var ordre := m.combat_possible_ici()
+		assert_not_null(ordre, "une salle à combattre")
+		if ordre == null:
+			break
+		assert_eq(m.donner(ordre), "")
+	assert_eq(partie.quetes[0]["statut"], "objectif_rempli", "le tertre est nettoyé")
+	if partie.quetes[0]["statut"] != "objectif_rempli":
+		print("\n".join(m.journal))
+		return
+	_aller(m, partie.ville.case_ville)
+	assert_eq(_cliquer(m, "rendre la quête"), "")
+	assert_eq(partie.quetes[0]["statut"], "reussie")
+	assert_false(m.journal.is_empty())
+	# La sauvegarde continue redonne la partie à l'identique.
+	var relu := ModelePartie.charger(CHEMIN, catalogue)
+	assert_not_null(relu)
+	assert_eq(relu.partie.empreinte(), partie.empreinte())
+	assert_eq(ModelePartie.derniere_partie(), CHEMIN)

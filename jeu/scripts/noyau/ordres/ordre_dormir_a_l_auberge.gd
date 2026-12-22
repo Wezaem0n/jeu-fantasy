@@ -1,7 +1,7 @@
 class_name OrdreDormirALAuberge
 extends Ordre
 ## Dormir à l'auberge d'un village PNJ ou d'une ville de faction non hostile (Alexandre,
-## 15 déc., Validé : payant ; 0,5 po par héros et par nuit, Proposé de [05]) : pas de
+## 15 déc., Validé : payant ; 0,5 po par héros et par nuit, Validé le 22 déc.) : pas de
 ## rencontre de nuit ce soir. Ne coûte aucune action ; le repos vient toujours des actions
 ## non jouées. Ailleurs, le camp reste gratuit et risqué.
 

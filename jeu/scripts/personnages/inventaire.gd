@@ -13,7 +13,7 @@ extends RefCounted
 ##
 ## Pas de poids d'équipement (Alexandre, 15 déc., Validé) : le sac a une capacité en places
 ## (une pile ou un objet unique = 1 place ; un seul sac sert, le meilleur) ; certains objets
-## ne se portent pas (« non_portable »). L'or n'a pas de limite. Capacités de [05], Proposé :
+## ne se portent pas (« non_portable »). L'or n'a pas de limite. Capacités de [05], Validé le 22 déc. :
 ## sans sac 6, besace 12, sac à dos 20, grand sac de voyage 28, sac sans fond 40, havresac 60.
 
 const EMPLACEMENTS: Array[String] = ["armure", "bouclier", "main_principale", "seconde_main", "munitions",

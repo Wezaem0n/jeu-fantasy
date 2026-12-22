@@ -1,7 +1,7 @@
 class_name ServicesDesLieux
 extends RefCounted
 ## Les services payants des villages PNJ et des villes de faction non hostiles (Alexandre,
-## 15 déc., Validé : le repos à l'auberge et les soins se paient ; prix Proposés de [05],
+## 15 déc., Validé : le repos à l'auberge et les soins se paient ; prix de [05] Validés le 22 déc.,
 ## regles.json « services_des_lieux »).
 ## - Auberge : 0,5 po par héros vivant et par nuit ; cette nuit-là, pas de rencontre.
 ## - Temple : Soins (niveau 1, 10 po) ou Prière de guérison (niveau 2, 50 po).

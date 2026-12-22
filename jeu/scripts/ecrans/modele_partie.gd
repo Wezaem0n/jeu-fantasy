@@ -1,0 +1,492 @@
+class_name ModelePartie
+extends RefCounted
+## Ce que montre l'écran de partie (B1), sans fenêtre : la partie en cours, ce que le
+## joueur peut faire là où il est, et le journal de ce qui arrive. L'écran ne fait
+## qu'afficher ce modèle et lui transmettre les clics ; chaque clic devient un ordre
+## donné à Partie.executer(), jamais une modification directe de la partie.
+##
+## Les actions sont rangées par sections : [{titre, actions: [{texte, ordre | ecran, raison}]}].
+## « ordre » est un Ordre à donner ; « ecran » le nom d'un écran à ouvrir (combat,
+## inventaire, repos_long, dons, bilan). « raison » non vide : l'action est montrée grisée.
+
+signal modifie
+
+const LIGNES_DE_JOURNAL: int = 60
+## Le fichier qui retient la dernière partie jouée, pour « Continuer ».
+const CHEMIN_DERNIERE: String = "user://parties/derniere.txt"
+
+var partie: Partie
+var catalogue: Catalogue
+## Le chemin de la sauvegarde continue ("" : pas de sauvegarde, parties d'essai).
+var chemin_sauvegarde: String = ""
+## Ce qui vient d'arriver, du plus ancien au plus récent.
+var journal: Array[String] = []
+## Le dernier refus (raison d'un ordre refusé), effacé au clic suivant.
+var message: String = ""
+
+
+static func depuis_partie(partie_en_cours: Partie, chemin: String = "") -> ModelePartie:
+	var m := ModelePartie.new()
+	m.partie = partie_en_cours
+	m.catalogue = partie_en_cours.catalogue
+	m.chemin_sauvegarde = chemin
+	if not chemin.is_empty():
+		if partie_en_cours.sauvegarde_continue == null:
+			SauvegardeContinue.brancher(partie_en_cours, chemin)
+		(partie_en_cours.sauvegarde_continue as SauvegardeContinue).sauvegarder_maintenant()
+		ModelePartie.retenir_derniere(chemin)
+	partie_en_cours.bus.evenement.connect(m._sur_evenement)
+	m.journal.append("Jour %d. %s" % [partie_en_cours.horloge.jour, m.lieu_ici_texte()])
+	return m
+
+
+## Une nouvelle partie, sauvegardée en continu à l'endroit de sa seed.
+static func nouvelle(partie_lancee: Partie) -> ModelePartie:
+	return depuis_partie(partie_lancee, Sauvegarde.chemin_pour(partie_lancee))
+
+
+## Recharge une partie sauvegardée, ou null.
+static func charger(chemin: String, catalogue_du_jeu: Catalogue) -> ModelePartie:
+	var lue := Sauvegarde.lire(chemin, catalogue_du_jeu)
+	if lue == null:
+		return null
+	return depuis_partie(lue, chemin)
+
+
+static func retenir_derniere(chemin: String) -> void:
+	DirAccess.make_dir_recursive_absolute(CHEMIN_DERNIERE.get_base_dir())
+	var f := FileAccess.open(CHEMIN_DERNIERE, FileAccess.WRITE)
+	if f:
+		f.store_string(chemin)
+
+
+## Le chemin de la dernière partie jouée si elle existe encore, sinon "".
+static func derniere_partie() -> String:
+	if not FileAccess.file_exists(CHEMIN_DERNIERE):
+		return ""
+	var chemin := FileAccess.get_file_as_string(CHEMIN_DERNIERE).strip_edges()
+	return chemin if Sauvegarde.existe(chemin) else ""
+
+
+# --- Donner des ordres ---------------------------------------------------------------
+
+## Donne un ordre à la partie ; "" ou la raison du refus (gardée dans « message »).
+func donner(ordre: Ordre) -> String:
+	message = partie.executer(ordre)
+	modifie.emit()
+	return message
+
+
+## Marche vers une case (coordonnées axiales) : le groupe avance d'une action le long du
+## chemin le moins cher ; il faut recliquer pour continuer.
+func marcher_vers(cible: Vector2i) -> String:
+	if cible == partie.position:
+		return ""
+	var chemin := OrdreMarcher.chemin_vers(partie, cible)
+	if chemin.is_empty():
+		message = "On ne peut pas aller là à pied."
+		modifie.emit()
+		return message
+	return donner(OrdreMarcher.new(chemin))
+
+
+func finir_journee() -> String:
+	return donner(OrdreFinirJournee.new())
+
+
+## Les cases atteignables pendant la prochaine action (surbrillance de la carte).
+func atteignables() -> Dictionary:
+	if partie.horloge.actions_restantes() < 1 or combat_a_jouer() != null or partie.est_terminee():
+		return {}
+	return OrdreMarcher.cases_atteignables(partie, OrdreMarcher.budget_de_l_action(partie))
+
+
+## Le combat à jouer maintenant (rencontre en attente), ou null.
+func combat_a_jouer() -> OrdreCombattre:
+	if partie.rencontre_en_attente < 0 or partie.est_terminee():
+		return null
+	return OrdreCombattre.contre_groupe(partie.rencontre_en_attente)
+
+
+## Le combat que le joueur peut engager sur sa case (salle d'un site trouvé, groupe
+## visible), ou null.
+func combat_possible_ici() -> OrdreCombattre:
+	if partie.lancement == null or partie.est_terminee():
+		return null
+	for g in OrdreMarcher.groupes_visibles_sur(partie, partie.position):
+		var ordre := OrdreCombattre.contre_groupe(int(g["id"]))
+		if ordre.verifier(partie).is_empty():
+			return ordre
+	return null
+
+
+## Rend le combat joué à l'écran de combat à la partie.
+func combat_termine(ordre: OrdreCombattre) -> String:
+	return donner(ordre)
+
+
+# --- Ce qu'on voit ---------------------------------------------------------------------
+
+func lieu_ici() -> Dictionary:
+	return ServicesDesLieux.lieu_ici(partie)
+
+
+func lieu_ici_texte() -> String:
+	if partie.en_ville():
+		return "Le groupe est dans sa ville."
+	var lieu := lieu_ici()
+	if not lieu.is_empty():
+		return "Le groupe est à %s." % str(lieu.get("nom", "un lieu"))
+	for q in partie.quetes:
+		if QueteJ1.case_du_site(q) == partie.position and partie.lieux_trouves.has(str(q["site"]["id"])):
+			return "Le groupe est devant %s." % str(q["site"].get("nom", "le site"))
+	return "Le groupe est en pleine nature."
+
+
+## La ligne du haut : jour, moment, actions, marche, trésor.
+func ligne_d_etat() -> String:
+	var h := partie.horloge
+	var moments := ["matin", "midi", "après-midi", "soir"]
+	var moment: String = moments[mini(h.actions_jouees, moments.size() - 1)] if h.actions_restantes() > 0 else "nuit"
+	return "Jour %d (%s)  ·  Actions : %d / %d  ·  Marche en réserve : %d  ·  Trésor : %s  ·  Camp : %s" % [
+		h.jour, moment, h.actions_restantes(), Horloge.ACTIONS_PAR_JOUR, partie.points_de_marche,
+		Marchand.en_pieces(partie.tresor_pc), "avec feu" if partie.camp == &"feu" else "caché"]
+
+
+## Une ligne par membre du groupe : nom, classe, niveau, PV, état.
+func lignes_du_groupe() -> Array[String]:
+	var lignes: Array[String] = []
+	for p in partie.groupe:
+		var etat := ""
+		if p.mort:
+			etat = " (mort)"
+		elif p.pv <= 0:
+			etat = " (à terre)"
+		elif p.epuisement > 0:
+			etat = " (épuisement %d)" % p.epuisement
+		var classe := catalogue.fiche(p.classe).nom if catalogue and catalogue.a(p.classe) else String(p.classe)
+		lignes.append("%s, %s niv. %d : %d / %d PV%s" % [p.nom, classe, p.niveau, p.pv, p.pv_max, etat])
+	return lignes
+
+
+## Ce qu'on sait d'une case (survol de la carte).
+func description_case(c: Vector2i) -> String:
+	var monde := partie.monde()
+	if not monde.contient(c):
+		return ""
+	if not partie.cases_connues.has(c):
+		return "Case inconnue  ·  à %d cases" % CarteMonde.distance(c, partie.position)
+	var infos: Dictionary = monde.cases[c]
+	var biome := catalogue.fiche(infos["biome"]).nom if catalogue.a(infos["biome"]) else str(infos["biome"])
+	var texte := "%s, %s  ·  coût %d  ·  à %d cases" % [biome, str(infos.get("type", "")), monde.cout(c),
+		CarteMonde.distance(c, partie.position)]
+	if not OrdreMarcher.case_franchissable(partie, c):
+		texte += "  ·  infranchissable"
+	for lieu: Dictionary in monde.etablissements.lieux:
+		if lieu["case"] == c:
+			texte += "  ·  %s%s" % [str(lieu["nom"]), " (hostile)" if lieu["hostile"] else ""]
+	if partie.ville and c == partie.ville.case_ville:
+		texte += "  ·  votre ville"
+	for g in groupes_visibles():
+		if g["case"] == c:
+			texte += "  ·  " + nom_du_groupe(g)
+	return texte
+
+
+## Les groupes de monstres que le groupe voit en ce moment.
+func groupes_visibles() -> Array[Dictionary]:
+	var liste: Array[Dictionary] = []
+	if partie.lancement == null:
+		return liste
+	var visibles := {}
+	for c in Vision.cases_visibles(partie):
+		visibles[c] = true
+	for g in partie.population().groupes:
+		if Population.effectif(g) > 0 and visibles.has(g["case"]) and not Vision.groupe_cache(partie, g):
+			liste.append(g)
+	return liste
+
+
+func nom_du_groupe(g: Dictionary) -> String:
+	var morceaux: Array[String] = []
+	var ids: Array = g["membres"].keys()
+	ids.sort()
+	for id: StringName in ids:
+		var fiche := Population.fiche_de(id)
+		var nom := catalogue.fiche(fiche).nom if catalogue.a(fiche) else String(fiche)
+		morceaux.append("%d %s" % [int(g["membres"][id]), nom])
+	return ", ".join(morceaux)
+
+
+## Les cases des sites trouvés (pour la carte).
+func sites_trouves() -> Array[Vector2i]:
+	var liste: Array[Vector2i] = []
+	for q in partie.quetes:
+		if partie.lieux_trouves.has(str(q["site"]["id"])):
+			liste.append(QueteJ1.case_du_site(q))
+	return liste
+
+
+# --- Ce qu'on peut faire ici ------------------------------------------------------------
+
+func _action(texte: String, ordre: Ordre) -> Dictionary:
+	var raison := ""
+	if partie.chef_a_choisir and not ordre.possible_pendant_la_succession():
+		raison = "Choisis d'abord qui prend la tête."
+	else:
+		raison = ordre.verifier(partie)
+	return {"texte": texte, "ordre": ordre, "raison": raison}
+
+
+func _ecran(texte: String, ecran: String, raison: String = "") -> Dictionary:
+	return {"texte": texte, "ecran": ecran, "raison": raison}
+
+
+## Les sections d'actions possibles là où est le groupe.
+func sections() -> Array[Dictionary]:
+	var liste: Array[Dictionary] = []
+	if partie.est_terminee():
+		liste.append({"titre": "Fin de la partie", "actions": [_ecran("Voir le bilan", "bilan")]})
+		return liste
+	if partie.chef_a_choisir:
+		var chefs: Array = []
+		for p in partie.groupe:
+			if not p.mort:
+				chefs.append(_action("%s prend la tête" % p.nom, OrdreChoisirChef.new(p.identifiant)))
+		liste.append({"titre": "Le héros principal est mort", "actions": chefs})
+		return liste
+	var combat := combat_a_jouer()
+	if combat:
+		var g := _groupe(partie.rencontre_en_attente)
+		liste.append({"titre": "Rencontre : " + (nom_du_groupe(g) if not g.is_empty() else "des monstres"),
+			"actions": [_ecran("Combattre sur le plan", "combat"),
+				_action("Laisser l'IA résoudre le combat", combat)]})
+		return liste
+	var journee: Array = [_action("Finir la journée", OrdreFinirJournee.new()),
+		_action("Explorer la case (1 action)", OrdreExplorer.new()),
+		_action("Repos court (1 action)", OrdreSeReposer.new(&"court")),
+		_ecran("Repos long…", "repos_long"),
+		_ecran("Inventaire…", "inventaire"),
+		_action("Camp caché" if partie.camp == &"feu" else "Camp avec feu",
+			OrdreChoisirCamp.new(&"cache" if partie.camp == &"feu" else &"feu"))]
+	var ici := combat_possible_ici()
+	if ici:
+		var g := _groupe(ici.groupe)
+		journee.push_front(_action("Attaquer : %s (calculé)" % nom_du_groupe(g), ici))
+		journee.push_front({"texte": "Attaquer : %s (sur le plan)" % nom_du_groupe(g), "ecran": "combat_ici", "raison": ""})
+	if partie.groupe.any(func(p: Personnage) -> bool: return not DonsPalier.paliers_a_choisir(p, partie.reglages).is_empty()):
+		journee.append(_ecran("Choisir un don…", "dons"))
+	liste.append({"titre": "Journée", "actions": journee})
+	if partie.en_ville():
+		liste.append_array(_sections_de_la_ville())
+	else:
+		var lieu := lieu_ici()
+		if not lieu.is_empty():
+			liste.append(_section_du_lieu(lieu))
+		if partie.est_nomade():
+			liste.append({"titre": "Sans ville", "actions": [_action("Fonder sa ville ici (feu de camp)", OrdreFonderVille.new())]})
+	var quetes := _section_des_quetes()
+	if not (quetes["actions"] as Array).is_empty():
+		liste.append(quetes)
+	return liste
+
+
+func _groupe(id: int) -> Dictionary:
+	for g in partie.population().groupes:
+		if int(g["id"]) == id:
+			return g
+	return {}
+
+
+func _sections_de_la_ville() -> Array[Dictionary]:
+	var liste: Array[Dictionary] = []
+	var achats: Array = []
+	if partie.marchand:
+		for ligne: Dictionary in partie.marchand.stock:
+			if int(ligne["nombre"]) <= 0:
+				continue
+			var objet := str(ligne["objet"])
+			var prix := partie.marchand.prix_de_vente_pc(objet, str(ligne["etat"]), partie.reglages)
+			achats.append(_action("Acheter %s (%s, %s) · reste %d" % [nom_objet(objet), str(ligne["etat"]),
+				Marchand.en_pieces(prix), int(ligne["nombre"])], OrdreAcheter.new(objet, str(ligne["etat"]), 1)))
+	liste.append({"titre": "Marchand (bourse : %s)" % Marchand.en_pieces(partie.marchand.bourse_pc if partie.marchand else 0),
+		"actions": achats})
+	# On vend ce qui est au coffre de la ville (l'inventaire y range les objets du sac).
+	var ventes: Array = []
+	for o: Dictionary in partie.coffre:
+		if o.has("uid"):
+			ventes.append(_action("Vendre %s" % nom_objet(str(o.get("objet", ""))), OrdreVendre.unique(str(o["uid"]))))
+		else:
+			ventes.append(_action("Vendre %s (%s) · %d au coffre" % [nom_objet(str(o.get("objet", ""))), str(o.get("etat", "neuf")),
+				int(o.get("nombre", 1))], OrdreVendre.new(str(o.get("objet", "")), str(o.get("etat", "neuf")), 1)))
+	if not ventes.is_empty():
+		liste.append({"titre": "Vendre", "actions": ventes})
+	var ville: Array = []
+	var batiments: Dictionary = partie.reglages.valeur("ville.batiments", {})
+	var ids := batiments.keys()
+	ids.sort()
+	for id: String in ids:
+		var spec: Dictionary = batiments[id]
+		if int(spec.get("prix_po", 0)) <= 0:
+			continue
+		var case_visee := Ville.SANS_CASE
+		if spec.has("biomes"):
+			case_visee = partie.ville.meilleure_case_libre(StringName(id), partie.reglages, partie.monde(), partie.population())
+		ville.append(_action("Construire %s (%d po, 1 action)" % [nom_objet(id), int(spec.get("prix_po", 0))],
+			OrdreConstruire.new(StringName(id), case_visee)))
+	for taux: StringName in [&"bas", &"moyen", &"haut"]:
+		if partie.ville.taux_impots != taux:
+			ville.append(_action("Impôts %s (1 action)" % taux, OrdreChangerImpots.new(taux)))
+	liste.append({"titre": "Gouverner (%d habitants)" % partie.ville.habitants, "actions": ville})
+	var auberge: Array = []
+	for i in partie.candidats_auberge.size():
+		var c: Dictionary = partie.candidats_auberge[i]
+		auberge.append(_action("Recruter %s (niv. %d, prime %d po)" % [str(c["personnage"].get("nom", "?")),
+			int(c["personnage"].get("niveau", 1)), int(c.get("prime_po", 0))], OrdreRecruterCompagnon.new(i)))
+	if not auberge.is_empty():
+		liste.append({"titre": "Auberge de la ville", "actions": auberge})
+	return liste
+
+
+func _section_du_lieu(lieu: Dictionary) -> Dictionary:
+	var actions: Array = []
+	var ici := PoolPnj.presents(partie.pnj_pool, partie.monde(), partie.position)
+	for i in ici.size():
+		var c: Dictionary = ici[i]
+		actions.append(_action("Recruter %s (niv. %d, prime %d po)" % [str(c["personnage"].get("nom", "?")),
+			int(c["personnage"].get("niveau", 1)), int(c.get("prime_po", 0))], OrdreRecruterCompagnon.new(i, true)))
+	if ServicesDesLieux.a_une_auberge(lieu):
+		actions.append(_action("Dormir à l'auberge (%s)" % Marchand.en_pieces(ServicesDesLieux.prix_nuit_pc(partie)),
+			OrdreDormirALAuberge.new()))
+	if ServicesDesLieux.a_un_temple(lieu):
+		var sorts := ServicesDesLieux.sorts_du_temple(partie.reglages)
+		for id: String in sorts:
+			actions.append(_action("Temple : %s (%d po)" % [id.replace("_", " ").capitalize(), int(sorts[id]["prix_po"])],
+				OrdreSoignerAuTemple.new(id)))
+	return {"titre": str(lieu.get("nom", "Lieu")), "actions": actions}
+
+
+func _section_des_quetes() -> Dictionary:
+	var actions: Array = []
+	for q in partie.quetes:
+		var id := str(q["id"])
+		match str(q["statut"]):
+			"offerte":
+				actions.append(_action("« %s » : demander des détails" % q["titre"], OrdreParlerQuete.new("details", id)))
+				actions.append(_action("« %s » : négocier la prime" % q["titre"], OrdreParlerQuete.new("negocier", id)))
+				actions.append(_action("« %s » : accepter" % q["titre"], OrdreParlerQuete.new("accepter", id)))
+			"acceptee":
+				actions.append(_action("« %s » : abandonner" % q["titre"], OrdreParlerQuete.new("abandonner", id)))
+			"objectif_rempli":
+				actions.append(_action("« %s » : rendre la quête" % q["titre"], OrdreParlerQuete.new("rendre", id)))
+	return {"titre": "Quêtes", "actions": actions}
+
+
+## Ce que dit la quête (pour le panneau) : une ligne par quête.
+func lignes_des_quetes() -> Array[String]:
+	var lignes: Array[String] = []
+	var statuts := {"offerte": "offerte", "acceptee": "acceptée", "objectif_rempli": "objectif rempli",
+		"reussie": "réussie", "echouee": "échouée"}
+	for q in partie.quetes:
+		var texte := "%s : %s, prime %d po" % [q["titre"], statuts.get(str(q["statut"]), str(q["statut"])), int(q["or_po"])]
+		if str(q["statut"]) == "acceptee":
+			texte += ", avant le jour %d. %s : à %d cases de la ville." % [int(q["echeance"]),
+				_majuscule(str(q["site"].get("nom", "le site"))), int(q["site"].get("distance", 0))]
+		if str(q["statut"]) == "offerte":
+			texte += " (à accepter avant le jour %d)" % int(q["accepter_avant"])
+		lignes.append(texte)
+	return lignes
+
+
+func nom_objet(id: String) -> String:
+	return catalogue.fiche(StringName(id)).nom if catalogue and catalogue.a(StringName(id)) else id
+
+
+# --- Journal ----------------------------------------------------------------------------
+
+func _sur_evenement(nom: StringName, d: Dictionary) -> void:
+	var texte := texte_evenement(nom, d)
+	if texte.is_empty():
+		return
+	journal.append(texte)
+	if journal.size() > LIGNES_DE_JOURNAL:
+		journal = journal.slice(journal.size() - LIGNES_DE_JOURNAL)
+
+
+func _nom_de(identifiant: Variant) -> String:
+	for p in partie.groupe + partie.morts:
+		if p.identifiant == str(identifiant):
+			return p.nom
+	return "un héros"
+
+
+## Le texte du journal pour une annonce du bus, ou "" si elle ne se montre pas.
+func texte_evenement(nom: StringName, d: Dictionary) -> String:
+	match nom:
+		&"aube":
+			return "— Jour %d —" % int(d.get("jour", 0))
+		&"rencontre":
+			var g := _groupe(int(d.get("groupe", -1)))
+			return "Rencontre : %s." % (nom_du_groupe(g) if not g.is_empty() else "des monstres")
+		&"approche":
+			return "Des monstres s'approchent du groupe."
+		&"rencontre_de_nuit":
+			return "La nuit, des monstres trouvent le camp." if bool(d.get("repere", false)) else "La nuit, des monstres rôdent sans trouver le camp."
+		&"combat_fini":
+			var issues := {"victoire": "Victoire", "defaite": "Défaite", "fuite": "Les monstres fuient"}
+			return "%s (XP %d)." % [issues.get(str(d.get("issue", "")), str(d.get("issue", ""))), int(d.get("xp", 0))]
+		&"butin":
+			return "Butin : %s et %d objet(s)." % [Marchand.en_pieces(int(d.get("or_pc", 0))), (d.get("objets", []) as Array).size()]
+		&"niveau_gagne":
+			return "%s passe niveau %d." % [_nom_de(d.get("identifiant")), int(d.get("niveau", 0))]
+		&"mort":
+			return "%s est mort (%s)." % [_nom_de(d.get("identifiant")), str(d.get("cause", ""))]
+		&"exploration":
+			return str(d.get("message", "Exploration."))
+		&"lieu_decouvert":
+			return "Lieu découvert (XP %d)." % int(d.get("xp", 0))
+		&"quete_acceptee":
+			return "Quête acceptée."
+		&"test_de_dialogue":
+			return "%s : %s." % [str(d.get("sujet", "")).capitalize(), "réussi" if bool(d.get("reussi", false)) else "raté"]
+		&"site_nettoye":
+			return "Le site est nettoyé : il reste à rendre la quête en ville."
+		&"quete_reussie":
+			return "Quête réussie : %d po, %d XP." % [int(d.get("or_po", 0)), int(d.get("xp", 0))]
+		&"quete_echouee":
+			return "Quête échouée."
+		&"captif_libere":
+			return "Un captif est libéré : il rejoint l'auberge."
+		&"achat":
+			return "Achat : %s × %d (%s)." % [nom_objet(str(d.get("objet", ""))), int(d.get("nombre", 1)), Marchand.en_pieces(int(d.get("prix_pc", 0)))]
+		&"vente":
+			return "Vente : %s (%s)." % [nom_objet(str(d.get("objet", ""))), Marchand.en_pieces(int(d.get("gain_pc", 0)))]
+		&"chantier_lance":
+			return "Chantier lancé."
+		&"repos":
+			return "Repos %s." % str(d.get("duree", ""))
+		&"faim":
+			return "%s a faim." % _nom_de(d.get("identifiant"))
+		&"compagnon_arrive":
+			return "Un compagnon rejoint le groupe."
+		&"compagnon_parti":
+			return "Un compagnon quitte le groupe."
+		&"chef_a_choisir":
+			return "Le héros principal est mort : choisis qui prend la tête."
+		&"nouveau_chef":
+			return "Un nouveau chef prend la tête du groupe."
+		&"nuit_a_l_auberge":
+			return "Chambre payée à l'auberge : la nuit sera sûre."
+		&"soins_au_temple":
+			return "Soins au temple."
+		&"ville_fondee":
+			return "La ville est fondée."
+		&"dernier_heros":
+			return "Il ne reste qu'un héros."
+		&"fin_de_partie":
+			return "La partie est finie : %s" % str(d.get("cause", ""))
+	return ""
+
+
+static func _majuscule(texte: String) -> String:
+	return texte.substr(0, 1).to_upper() + texte.substr(1)

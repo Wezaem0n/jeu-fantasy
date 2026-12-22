@@ -1,0 +1,168 @@
+{
+ "statut": "Propose ([05], 10 dec.) : 10 cas de test des tributs, primes de faction, pillage, paix et tribut des villages",
+ "regles": {
+  "richesse": "Tresor de la faction, en po. Ce n'est pas un butin : il ne tombe jamais en entier. Il sert a : (1) rien pour la bourse : le marchand d'une ville de faction a la bourse de son type de lieu (5.8 : bourg 2 000, ville 10 000, cite 50 000), remise chaque semaine sans toucher la richesse ; (2) payer les primes et les recompenses de mission de la faction, 5 % de sa richesse au plus par mission ; (3) le pillage d'une ville de la faction, qui donne 25 % de richesse / villes_depart ; (4) la paix apres une guerre perdue, ou le perdant verse 10 % de sa richesse. Elle gagne 1 % par mois (plafond : 2 x la valeur de depart) et perd ce qu'elle paie.",
+  "tribut": "accepte : la faction accepte un tribut pour renoncer a un raid (5.5). mult : multiplie le tribut de la regle existante, max(2 po par point ; 5 % du tresor). 0,75 = se contente de peu (bandits, kobolds), 1,5 a 2 = avide (geants, dragons). Une faction qui refuse (accepte faux) attaque toujours.",
+  "tribut_village": "Pour un village, verse_pct_mois en plus : un village non hostile, d'attitude amical ou mieux, avec une garnison du joueur a 6 cases ou moins (fort ou zone tenue, 5.2), verse chaque mois ce pourcentage de sa richesse au tresor du joueur. 10 % pour un hameau, un village ou une tribu ; 5 % pour un bourg, une forteresse ou un comptoir (plus independants). Un village hostile ne verse rien."
+ },
+ "tests": [
+  {
+   "id": "F01",
+   "quoi": "tribut, regle de base",
+   "entree": {
+    "raid_points": 900,
+    "tresor": 20000,
+    "faction": "horde_orque"
+   },
+   "calcul": "max(2 x 900 ; 5 % x 20 000) x 1",
+   "attendu": 1800,
+   "obtenu": 1800
+  },
+  {
+   "id": "F02",
+   "quoi": "tribut, tresor riche",
+   "entree": {
+    "raid_points": 900,
+    "tresor": 100000,
+    "faction": "horde_orque"
+   },
+   "calcul": "max(1 800 ; 5 000) x 1",
+   "attendu": 5000,
+   "obtenu": 5000
+  },
+  {
+   "id": "F03",
+   "quoi": "tribut, faction qui se contente de peu",
+   "entree": {
+    "raid_points": 400,
+    "tresor": 10000,
+    "faction": "bandits"
+   },
+   "calcul": "max(800 ; 500) x 0,75",
+   "attendu": 600,
+   "obtenu": 600
+  },
+  {
+   "id": "F04",
+   "quoi": "tribut, dragons avides",
+   "entree": {
+    "raid_points": 6000,
+    "tresor": 200000,
+    "faction": "vol_chromatique"
+   },
+   "calcul": "max(12 000 ; 10 000) x 2",
+   "attendu": 24000,
+   "obtenu": 24000
+  },
+  {
+   "id": "F05",
+   "quoi": "tribut refuse",
+   "entree": {
+    "raid_points": 2000,
+    "tresor": 50000,
+    "faction": "legion_des_morts"
+   },
+   "calcul": "accepte = faux : bouton grise « La Legion des morts refuse tout tribut. »",
+   "attendu": null,
+   "obtenu": null
+  },
+  {
+   "id": "F06",
+   "quoi": "prime de faction offerte",
+   "entree": {
+    "monstre": "dragon rouge adulte nomme",
+    "xp": 18000,
+    "faction": "royaume_des_hommes"
+   },
+   "calcul": "18 000 / 10 x 2 = 3 600 po ; plafond 5 % x 100 000 = 5 000 : offerte ; richesse ensuite 96 400",
+   "attendu": [
+    3600,
+    true,
+    5000
+   ],
+   "obtenu": [
+    3600,
+    true,
+    5000
+   ]
+  },
+  {
+   "id": "F07",
+   "quoi": "prime trop chere pour la faction",
+   "entree": {
+    "monstre": "dragon rouge adulte nomme",
+    "xp": 18000,
+    "faction": "cercle_druidique"
+   },
+   "calcul": "3 600 po > plafond 5 % x 2 000 = 100 : le Cercle druidique n'offre pas cette prime",
+   "attendu": [
+    3600,
+    false,
+    100
+   ],
+   "obtenu": [
+    3600,
+    false,
+    100
+   ]
+  },
+  {
+   "id": "F08",
+   "quoi": "pillage d'une ville de faction",
+   "entree": {
+    "faction": "horde_orque",
+    "richesse": 15000,
+    "villes": 3
+   },
+   "calcul": "25 % x 15 000 / 3 ; richesse de la Horde ensuite 13 750",
+   "attendu": 1250,
+   "obtenu": 1250
+  },
+  {
+   "id": "F09",
+   "quoi": "paix apres une guerre perdue",
+   "entree": {
+    "faction": "legions_gobelinoides",
+    "richesse": 12500
+   },
+   "calcul": "10 % x 12 500, verse au vainqueur",
+   "attendu": 1250,
+   "obtenu": 1250
+  },
+  {
+   "id": "F10",
+   "quoi": "tribut verse par des villages proteges",
+   "entree": [
+    {
+     "village": "bourg_carrefour",
+     "richesse": 1500,
+     "attitude": "amical",
+     "garnison_cases": 5
+    },
+    {
+     "village": "village_humain",
+     "richesse": 150,
+     "attitude": "indifferent",
+     "garnison_cases": 3
+    },
+    {
+     "village": "comptoir_marchand",
+     "richesse": 2000,
+     "attitude": "amical",
+     "garnison_cases": 9
+    }
+   ],
+   "calcul": "bourg : 5 % x 1 500 = 75 po par mois ; village indifferent : 0 ; comptoir sans garnison a 6 cases : 0",
+   "attendu": [
+    75,
+    0,
+    0
+   ],
+   "obtenu": [
+    75,
+    0,
+    0
+   ]
+  }
+ ]
+}

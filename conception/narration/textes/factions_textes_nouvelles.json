@@ -1,0 +1,962 @@
+{
+ "_regle": "Textes des 24 factions V1 qui viennent de recevoir une fiche (fil [04], Proposé). Même format que factions_textes.json ; null = sans objet (faction non rejoignable, ou agressivité < 3 pour les chasseurs de primes).",
+ "marqueurs": {
+  "{faction}": "le nom de la faction",
+  "{chef}": "le chef de la faction (fiche : champ chef)",
+  "{heros}": "le nom du héros principal du joueur",
+  "{pnj}": "le PNJ qui parle (marchand, prêtre, garde…)",
+  "{lieu}": "le lieu où se passe la scène",
+  "{ennemi}": "la faction ennemie que le joueur a servie",
+  "{palier}": "le nouveau palier d'attitude (Hostile, Indifférent, Amical, Allié)"
+ },
+ "factions": [
+  {
+   "id": "cites_drows",
+   "nom": "Cités drows de l'Outreterre",
+   "accueil": {
+    "Hostile": [
+     "Un pas de plus, surfacien, et tu nourris les araignées.",
+     "La Mère matrone a entendu ton nom. Ce n'est pas une bonne nouvelle."
+    ],
+    "Indifférent": [
+     "Un surfacien. Amusant. Que viens-tu vendre, ou qui ?",
+     "Parle vite. La lumière de ton monde me fatigue les yeux."
+    ],
+    "Amical": [
+     "La maison se souvient de tes services, {heros}. Pour l'instant.",
+     "Entre. Personne ne te poignardera aujourd'hui."
+    ],
+    "Allié": [
+     "{heros}, la maison t'honore. Méfie-toi de ceux qui t'envient.",
+     "La Mère matrone te reçoit. Peu de surfaciens ont vu son visage."
+    ]
+   },
+   "quete_reussie": "La maison est satisfaite. Prends ceci, et oublie ce que tu as vu.",
+   "quete_echouee": "Tu as échoué. Dans l'Outreterre, on ne pardonne pas deux fois.",
+   "trahison": "Tu as trahi une maison drow. Tu ne dormiras plus jamais tranquille.",
+   "groupe_detruit": "Tu as versé le sang d'une maison. Elle versera le tien.",
+   "servi_ennemi": "Tu sers {ennemi}. La maison a noté ton nom.",
+   "refus_vente": "Rien pour toi. Remonte vers ton soleil.",
+   "chasseurs_de_primes": "Des drows surgissent de l'ombre, envoyés par la Mère matrone pour vous ramener, mort ou enchaîné.",
+   "renforts_allies": "Une patrouille drow sort des ténèbres. La maison paie sa dette.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Cités drows de l'Outreterre : on vous regarde d'un œil moins hostile.",
+     "Amical": "Cités drows de l'Outreterre vous compte parmi ses amis.",
+     "Allié": "Cités drows de l'Outreterre fait de vous un allié. La Mère matrone de la maison régnante a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Cités drows de l'Outreterre se méfie de vous désormais.",
+     "Hostile": "Cités drows de l'Outreterre vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "duergars",
+   "nom": "Duergars des profondeurs",
+   "accueil": {
+    "Hostile": [
+     "Un pas de plus et tu finis à la mine, enchaîné.",
+     "Le roi gris a mis ta tête à prix."
+    ],
+    "Indifférent": [
+     "Qu'est-ce que tu veux ? Fais vite, la forge attend.",
+     "On commerce, si tu paies en fer."
+    ],
+    "Amical": [
+     "Bon client, toi. On t'a gardé une lame.",
+     "Entre. La forge est chaude."
+    ],
+    "Allié": [
+     "Frère de forge ! Le roi gris boira à ta santé.",
+     "Pour toi, {heros}, le meilleur métal des profondeurs."
+    ]
+   },
+   "quete_reussie": "Travail fait, paie due. Prends.",
+   "quete_echouee": "Tu as fait perdre du temps à la forge. Le temps, c'est du fer.",
+   "trahison": "Traître. Le fer se souvient, et nous aussi.",
+   "groupe_detruit": "Tu as tué des nôtres. On viendra réclamer le prix du sang.",
+   "servi_ennemi": "Tu sers {ennemi}. Les nains de la surface ne te protégeront pas.",
+   "refus_vente": "Pas de fer pour toi.",
+   "chasseurs_de_primes": "Des guerriers duergars, envoyés par le roi gris, sortent de terre pour vous prendre.",
+   "renforts_allies": "Une escouade duergar remonte des profondeurs. Le roi gris honore la parole donnée.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Duergars des profondeurs : on vous regarde d'un œil moins hostile.",
+     "Amical": "Duergars des profondeurs vous compte parmi ses amis.",
+     "Allié": "Duergars des profondeurs fait de vous un allié. Le roi gris de la forge profonde a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Duergars des profondeurs se méfie de vous désormais.",
+     "Hostile": "Duergars des profondeurs vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "clans_de_geants",
+   "nom": "Clans de géants",
+   "accueil": {
+    "Hostile": [
+     "Petit homme écrasé. Petit homme pas embêtant.",
+     "Le jarl dit : tu es une puce. On écrase les puces."
+    ],
+    "Indifférent": [
+     "Petit homme parle. Géant écoute. Un peu.",
+     "Qu'est-ce que tu apportes, petit homme ? Du bétail ?"
+    ],
+    "Amical": [
+     "Petit homme ami. Petit homme pas écrasé.",
+     "Le clan te connaît. Assieds-toi, si tu trouves un tabouret à ta taille."
+    ],
+    "Allié": [
+     "Petit frère des géants ! Le clan marche avec toi.",
+     "Le jarl te nomme ami. Personne ne te touche dans nos collines."
+    ]
+   },
+   "quete_reussie": "Bon travail, petit homme. Prends ce bœuf. Et cet or.",
+   "quete_echouee": "Petit homme pas fort. Petit homme déçoit le jarl.",
+   "trahison": "Petit homme menteur. Le clan va te chercher.",
+   "groupe_detruit": "Tu as tué un géant. Le clan descend des collines.",
+   "servi_ennemi": "Tu sers {ennemi}. Les nains sont tes amis ? Alors tu es notre ennemi.",
+   "refus_vente": "Rien pour toi. Va-t'en avant qu'on marche dessus.",
+   "chasseurs_de_primes": "Le sol tremble : des géants descendent des collines pour vous écraser.",
+   "renforts_allies": "Des géants descendent des collines. Le jarl tient parole.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Clans de géants : on vous regarde d'un œil moins hostile.",
+     "Amical": "Clans de géants vous compte parmi ses amis.",
+     "Allié": "Clans de géants fait de vous un allié. Le plus puissant géant du clan, par rang a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Clans de géants se méfie de vous désormais.",
+     "Hostile": "Clans de géants vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "tribus_kobolds",
+   "nom": "Tribus kobolds",
+   "accueil": {
+    "Hostile": [
+     "Intrus ! Les pièges vont te manger !",
+     "Le dragon veut ta tête. Et ton or. Surtout ton or."
+    ],
+    "Indifférent": [
+     "Toi pas toucher aux pièges. Toi parler, vite.",
+     "Tu as de l'or ? Le dragon aime l'or."
+    ],
+    "Amical": [
+     "Ami ! Ami des kobolds ! Pas de piège pour toi.",
+     "Entre, entre. On a nettoyé le chemin pour toi."
+    ],
+    "Allié": [
+     "Presque dragon ! La tribu t'obéit !",
+     "Grand ami {heros} ! Les kobolds chantent ton nom."
+    ]
+   },
+   "quete_reussie": "Bien, bien ! Voilà des brillants pour toi.",
+   "quete_echouee": "Raté ! Le dragon est fâché. Très fâché.",
+   "trahison": "Traître ! La tribu pose des pièges partout pour toi.",
+   "groupe_detruit": "Tu as tué des kobolds. Beaucoup de pièges, maintenant.",
+   "servi_ennemi": "Tu sers {ennemi}. Les gnomes ? Beurk.",
+   "refus_vente": "Rien pour toi. Va-t'en.",
+   "chasseurs_de_primes": "Une nuée de kobolds, envoyée par le chef de tribu, a semé des pièges sur votre route.",
+   "renforts_allies": "Une nuée de kobolds accourt, pièges et frondes à la main.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Tribus kobolds : on vous regarde d'un œil moins hostile.",
+     "Amical": "Tribus kobolds vous compte parmi ses amis.",
+     "Allié": "Tribus kobolds fait de vous un allié. Le chef de tribu, au service d'un dragon a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Tribus kobolds se méfie de vous désormais.",
+     "Hostile": "Tribus kobolds vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "hommes_lezards",
+   "nom": "Tribus d'hommes-lézards",
+   "accueil": {
+    "Hostile": [
+     "Tu es une proie. Les proies ne parlent pas.",
+     "Le chaman a goûté ton odeur. Elle est mauvaise."
+    ],
+    "Indifférent": [
+     "Tu es utile ou tu es de la viande. Parle.",
+     "Troc ? Peaux contre métal."
+    ],
+    "Amical": [
+     "Ami du marais. Tu peux passer.",
+     "La tribu te connaît. Mange avec nous."
+    ],
+    "Allié": [
+     "Héros du marais. La tribu chasse pour toi.",
+     "Tu es des nôtres, sang-chaud. C'est rare."
+    ]
+   },
+   "quete_reussie": "Utile. Voilà ta part.",
+   "quete_echouee": "Inutile. La tribu se souvient.",
+   "trahison": "Tu as menti. Les menteurs finissent au fond du marais.",
+   "groupe_detruit": "Tu as tué des chasseurs. La tribu te chasse.",
+   "servi_ennemi": "Tu sers {ennemi}. Ils brûlent nos marais.",
+   "refus_vente": "Rien à troquer.",
+   "chasseurs_de_primes": "Des chasseurs hommes-lézards sortent des roseaux, lances levées : la tribu veut votre peau.",
+   "renforts_allies": "Des chasseurs hommes-lézards surgissent des roseaux. Le marais paie ses dettes.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Tribus d'hommes-lézards : on vous regarde d'un œil moins hostile.",
+     "Amical": "Tribus d'hommes-lézards vous compte parmi ses amis.",
+     "Allié": "Tribus d'hommes-lézards fait de vous un allié. Le chef de tribu ou le chaman a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Tribus d'hommes-lézards se méfie de vous désormais.",
+     "Hostile": "Tribus d'hommes-lézards vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "cites_gnomes",
+   "nom": "Cités gnomes",
+   "accueil": {
+    "Hostile": [
+     "Désolé, les ateliers sont fermés. Pour vous. Pour toujours.",
+     "Nous avons une illusion très convaincante de porte fermée. Pour vous."
+    ],
+    "Indifférent": [
+     "Oh, un visiteur ! Ne touchez à rien, ça peut exploser.",
+     "Bonjour ! Vous venez pour une invention ? Ou une explication ?"
+    ],
+    "Amical": [
+     "{heros} ! Venez voir ma dernière trouvaille !",
+     "Ah, notre ami ! Le thé est chaud et l'automate presque réparé."
+    ],
+    "Allié": [
+     "Maître honoraire {heros} ! Les terriers sont à vous !",
+     "Toute la cité vous attend. Nous avons inventé un toast en votre honneur."
+    ]
+   },
+   "quete_reussie": "Formidable ! Prenez ceci. Non, l'autre. Oui, celui qui ne fume pas.",
+   "quete_echouee": "Hum. Ce n'était pas le résultat prévu.",
+   "trahison": "Vous nous avez trahis. Même les gnomes savent être rancuniers.",
+   "groupe_detruit": "Vous avez blessé des gnomes ? Nous ne l'oublierons pas.",
+   "servi_ennemi": "Vous travaillez pour {ennemi}. Les kobolds ? Vraiment ?",
+   "refus_vente": "Nos inventions ne sont pas pour vous.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "Des gnomes arrivent avec des machines bizarres. Elles marchent. La plupart du temps.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Cités gnomes : on vous regarde d'un œil moins hostile.",
+     "Amical": "Cités gnomes vous compte parmi ses amis.",
+     "Allié": "Cités gnomes fait de vous un allié. Le conseil des maîtres inventeurs a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Cités gnomes se méfie de vous désormais.",
+     "Hostile": "Cités gnomes vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "meutes_de_gnolls",
+   "nom": "Meutes de gnolls",
+   "accueil": {
+    "Hostile": [
+     "Viande ! Viande qui parle !",
+     "La meute a faim. Tu es là. C'est simple."
+    ],
+    "Indifférent": [
+     "Pas encore mangé. Pas encore.",
+     "La meute te regarde. Elle compte tes os."
+    ],
+    "Amical": null,
+    "Allié": null
+   },
+   "quete_reussie": null,
+   "quete_echouee": null,
+   "trahison": null,
+   "groupe_detruit": "La meute a senti ton odeur. Elle te suivra.",
+   "servi_ennemi": "Tu sers {ennemi}. Plus de viande pour la meute.",
+   "refus_vente": "La meute ne vend rien. Elle prend.",
+   "chasseurs_de_primes": "La meute de gnolls a flairé votre piste. Elle chasse cette nuit.",
+   "renforts_allies": null,
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Meutes de gnolls : on vous regarde d'un œil moins hostile.",
+     "Amical": null,
+     "Allié": null
+    },
+    "descend": {
+     "Indifférent": "Meutes de gnolls se méfie de vous désormais.",
+     "Hostile": "Meutes de gnolls vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "peuple_de_la_mer",
+   "nom": "Peuple de la mer",
+   "accueil": {
+    "Hostile": [
+     "Les marées ne vous porteront plus. Partez.",
+     "Le roi des tritons a fermé les eaux à votre nom."
+    ],
+    "Indifférent": [
+     "Voyageur des terres. Que cherchez-vous près des vagues ?",
+     "Parlez. La mer écoute."
+    ],
+    "Amical": [
+     "Ami des côtes, soyez le bienvenu.",
+     "Les tritons vous saluent, {heros}."
+    ],
+    "Allié": [
+     "Héros des abysses ! Le roi vous attend.",
+     "Les marées vous obéissent, {heros}. Le roi l'a voulu."
+    ]
+   },
+   "quete_reussie": "La mer vous remercie. Prenez ces perles.",
+   "quete_echouee": "Vous avez échoué. La mer est patiente, mais elle n'oublie pas.",
+   "trahison": "Vous avez trahi le peuple de la mer. Ne naviguez plus jamais.",
+   "groupe_detruit": "Vous avez versé le sang des tritons.",
+   "servi_ennemi": "Vous servez {ennemi}. Leurs filets ravagent nos récifs.",
+   "refus_vente": "Rien de la mer pour vous.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "Des gardes tritons sortent des vagues, tridents levés. Le roi tient parole.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Peuple de la mer : on vous regarde d'un œil moins hostile.",
+     "Amical": "Peuple de la mer vous compte parmi ses amis.",
+     "Allié": "Peuple de la mer fait de vous un allié. Le roi des tritons a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Peuple de la mer se méfie de vous désormais.",
+     "Hostile": "Peuple de la mer vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "guilde_des_assassins",
+   "nom": "Guilde des assassins",
+   "accueil": {
+    "Hostile": [
+     "Ton nom est sur un contrat. Le contrat sera honoré.",
+     "On nous a payés pour toi. Bien payés."
+    ],
+    "Indifférent": [
+     "Tu cherches un service ? Tout a un prix.",
+     "Parle bas. Ici, les murs vendent ce qu'ils entendent."
+    ],
+    "Amical": [
+     "Bon client. Le maître de la nuit t'a remarqué.",
+     "Assieds-toi dos au mur. Par habitude."
+    ],
+    "Allié": [
+     "Main de la nuit. Personne ne touchera à {heros}.",
+     "Le maître de la nuit te salue. C'est un honneur rare."
+    ]
+   },
+   "quete_reussie": "Contrat honoré. Voici ton dû.",
+   "quete_echouee": "Un contrat raté est une tache. Ne recommence pas.",
+   "trahison": "Tu as trahi un contrat. Un autre contrat porte maintenant ton nom.",
+   "groupe_detruit": "Tu as tué une lame. La guilde n'aime pas les gaspillages.",
+   "servi_ennemi": "Tu sers {ennemi}. Le maître de la nuit le sait déjà.",
+   "refus_vente": "Rien pour toi. Pas même un conseil.",
+   "chasseurs_de_primes": "Une ombre vous suit depuis la ville. La Guilde des assassins honore un contrat sur votre tête.",
+   "renforts_allies": "Des lames de la guilde rejoignent le combat. Le maître de la nuit paie ses dettes.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Guilde des assassins : on vous regarde d'un œil moins hostile.",
+     "Amical": "Guilde des assassins vous compte parmi ses amis.",
+     "Allié": "Guilde des assassins fait de vous un allié. Le maître de la nuit, dont personne ne connaît le visage a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Guilde des assassins se méfie de vous désormais.",
+     "Hostile": "Guilde des assassins vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "guilde_des_artisans",
+   "nom": "Guilde des artisans",
+   "accueil": {
+    "Hostile": [
+     "La guilde ne travaille pas pour vous. Allez voir ailleurs.",
+     "Les ateliers vous sont fermés. Ordre du conseil."
+    ],
+    "Indifférent": [
+     "Une réparation ? Une commande ? Faites la queue.",
+     "Bon travail, bon prix. C'est la règle de la guilde."
+    ],
+    "Amical": [
+     "Ah, {heros} ! Votre commande est prête.",
+     "Pour un ami de la guilde, on fait passer devant."
+    ],
+    "Allié": [
+     "Doyen {heros} ! Votre atelier vous attend.",
+     "La guilde travaille pour vous en priorité."
+    ]
+   },
+   "quete_reussie": "Travail bien fait. La guilde paie toujours ses dettes.",
+   "quete_echouee": "Le travail n'est pas fait. La guilde est déçue.",
+   "trahison": "Vous avez trahi la guilde. Aucun artisan ne travaillera plus pour vous.",
+   "groupe_detruit": "Vous avez blessé des artisans. Le conseil se réunit.",
+   "servi_ennemi": "Vous servez {ennemi}. Les voleurs ? La guilde s'en souviendra.",
+   "refus_vente": "Pas de commande pour vous.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "Des compagnons de la guilde arrivent avec des outils lourds et l'envie de s'en servir.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Guilde des artisans : on vous regarde d'un œil moins hostile.",
+     "Amical": "Guilde des artisans vous compte parmi ses amis.",
+     "Allié": "Guilde des artisans fait de vous un allié. Le conseil des maîtres artisans a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Guilde des artisans se méfie de vous désormais.",
+     "Hostile": "Guilde des artisans vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "guilde_des_aventuriers",
+   "nom": "Guilde des aventuriers",
+   "accueil": {
+    "Hostile": [
+     "Votre nom est rayé du registre. Les primes ne sont plus pour vous.",
+     "La guilde ne veut plus de vous."
+    ],
+    "Indifférent": [
+     "Nouveau ? Inscrivez-vous, les contrats sont au mur.",
+     "Bienvenue. On paie à la tête, et on ne pose pas de questions."
+    ],
+    "Amical": [
+     "{heros} ! Il y a un contrat qui a votre nom dessus.",
+     "Ah, du bon travail, celui-là. Une bière ?"
+    ],
+    "Allié": [
+     "Une légende parmi nous ! Tout le monde debout pour {heros} !",
+     "Votre portrait est au mur, {heros}. Et il vous flatte."
+    ]
+   },
+   "quete_reussie": "Prime payée, et une tournée pour la salle.",
+   "quete_echouee": "Contrat raté. Ça arrive. Pas trop souvent, j'espère.",
+   "trahison": "Vous avez trahi des compagnons. Plus personne ne partira avec vous.",
+   "groupe_detruit": "Vous avez tué des aventuriers. La guilde ne pardonne pas ça.",
+   "servi_ennemi": "Vous servez {ennemi}. Les bandits ? Sérieusement ?",
+   "refus_vente": "Le comptoir est fermé pour vous.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "Une compagnie d'aventuriers de la guilde arrive en renfort. Ils réclameront leur part, bien sûr.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Guilde des aventuriers : on vous regarde d'un œil moins hostile.",
+     "Amical": "Guilde des aventuriers vous compte parmi ses amis.",
+     "Allié": "Guilde des aventuriers fait de vous un allié. Le maître de la guilde, ancien aventurier a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Guilde des aventuriers se méfie de vous désormais.",
+     "Hostile": "Guilde des aventuriers vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "les_veilleurs",
+   "nom": "Les Veilleurs",
+   "accueil": {
+    "Hostile": [
+     "Nous savons ce que vous avez fait. Le réseau se ferme.",
+     "Vous êtes surveillé. Partout."
+    ],
+    "Indifférent": [
+     "Un inconnu vous glisse un mot : « On vous observe. Soyez juste. »",
+     "Un barde chante une chanson qui parle de vous. Coïncidence ?"
+    ],
+    "Amical": [
+     "Un ami vous attend dans la chambre du fond.",
+     "Le réseau vous salue, {heros}. Discrètement."
+    ],
+    "Allié": [
+     "Harpe d'argent. Le réseau tout entier veille sur vous.",
+     "Où que vous alliez, un Veilleur vous ouvrira sa porte."
+    ]
+   },
+   "quete_reussie": "Les faibles dorment mieux grâce à vous. Prenez ceci.",
+   "quete_echouee": "Le tyran court toujours. Nous recommencerons.",
+   "trahison": "Vous avez livré des nôtres. Le réseau vous a effacé.",
+   "groupe_detruit": "Vous avez tué des Veilleurs. Nous ne l'oublierons pas.",
+   "servi_ennemi": "Vous servez {ennemi}. Le réseau s'interroge.",
+   "refus_vente": "Rien pour vous. Pas même une rumeur.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "Des Veilleurs sortent de la foule, armes cachées sous la cape. Le réseau tient parole.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Les Veilleurs : on vous regarde d'un œil moins hostile.",
+     "Amical": "Les Veilleurs vous compte parmi ses amis.",
+     "Allié": "Les Veilleurs fait de vous un allié. Personne ne sait a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Les Veilleurs se méfie de vous désormais.",
+     "Hostile": "Les Veilleurs vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "culte_demoniaque",
+   "nom": "Culte démoniaque",
+   "accueil": {
+    "Hostile": [
+     "Tu seras le prochain sacrifice.",
+     "Le prince démon a soif de toi."
+    ],
+    "Indifférent": [
+     "Viens, rejoins-nous. Le chaos t'attend.",
+     "Tu sens l'appel ? Bientôt, tu l'entendras."
+    ],
+    "Amical": null,
+    "Allié": null
+   },
+   "quete_reussie": null,
+   "quete_echouee": null,
+   "trahison": null,
+   "groupe_detruit": "Tu as tué des fidèles. Le portail s'ouvrira pour toi.",
+   "servi_ennemi": "Tu sers {ennemi}. Leurs prières brûleront.",
+   "refus_vente": "Rien. Le culte ne vend pas, il prend.",
+   "chasseurs_de_primes": "Des cultistes en robe noire vous attendent, la dague déjà rouge.",
+   "renforts_allies": null,
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Culte démoniaque : on vous regarde d'un œil moins hostile.",
+     "Amical": null,
+     "Allié": null
+    },
+    "descend": {
+     "Indifférent": "Culte démoniaque se méfie de vous désormais.",
+     "Hostile": "Culte démoniaque vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "culte_des_quatre_elements",
+   "nom": "Culte des Quatre éléments",
+   "accueil": {
+    "Hostile": [
+     "Les éléments te réclament.",
+     "Le feu, l'eau, l'air et la terre te rejettent."
+    ],
+    "Indifférent": [
+     "Tu marches sur la terre. Bientôt, elle s'ouvrira.",
+     "Écoute le vent. Il parle de la fin."
+    ],
+    "Amical": null,
+    "Allié": null
+   },
+   "quete_reussie": null,
+   "quete_echouee": null,
+   "trahison": null,
+   "groupe_detruit": "Tu as tué des fidèles des éléments. La terre tremblera sous tes pas.",
+   "servi_ennemi": "Tu sers {ennemi}. Ils mourront dans la première vague.",
+   "refus_vente": "Rien pour toi.",
+   "chasseurs_de_primes": "Des cultistes des éléments surgissent dans un tourbillon de cendres.",
+   "renforts_allies": null,
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Culte des Quatre éléments : on vous regarde d'un œil moins hostile.",
+     "Amical": null,
+     "Allié": null
+    },
+    "descend": {
+     "Indifférent": "Culte des Quatre éléments se méfie de vous désormais.",
+     "Hostile": "Culte des Quatre éléments vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "colonie_des_flagelleurs",
+   "nom": "Colonie des flagelleurs",
+   "accueil": {
+    "Hostile": [
+     "Ton esprit nous appartiendra.",
+     "Nous entendons tes pensées. Elles sont bruyantes."
+    ],
+    "Indifférent": [
+     "Une voix dans ta tête : « Intéressant. »",
+     "Tu sens qu'on te regarde de l'intérieur."
+    ],
+    "Amical": null,
+    "Allié": null
+   },
+   "quete_reussie": null,
+   "quete_echouee": null,
+   "trahison": null,
+   "groupe_detruit": "Une voix dans ta tête : « Tu as détruit des nôtres. Nous viendrons. »",
+   "servi_ennemi": "Une voix dans ta tête : « {ennemi}. Noté. »",
+   "refus_vente": "Il n'y a rien à acheter ici. Seulement à donner.",
+   "chasseurs_de_primes": "Des esclaves aux yeux vides avancent vers vous, guidés par une volonté qui n'est pas la leur.",
+   "renforts_allies": null,
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Colonie des flagelleurs : on vous regarde d'un œil moins hostile.",
+     "Amical": null,
+     "Allié": null
+    },
+    "descend": {
+     "Indifférent": "Colonie des flagelleurs se méfie de vous désormais.",
+     "Hostile": "Colonie des flagelleurs vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "ruche_des_tyrans_oeils",
+   "nom": "Ruche des tyrans-œils",
+   "accueil": {
+    "Hostile": [
+     "Tu es indigne d'être regardé. Disparais.",
+     "Dix yeux te fixent. Aucun ne t'aime."
+    ],
+    "Indifférent": [
+     "Une forme flotte dans l'ombre : « Pourquoi es-tu là ? »",
+     "Tu es observé. Tu l'as toujours été."
+    ],
+    "Amical": null,
+    "Allié": null
+   },
+   "quete_reussie": null,
+   "quete_echouee": null,
+   "trahison": null,
+   "groupe_detruit": "Tu as détruit ce qui m'appartient. Je te détruirai.",
+   "servi_ennemi": "Tu sers {ennemi}. Une erreur.",
+   "refus_vente": "Rien n'est à vendre. Tout est à moi.",
+   "chasseurs_de_primes": "Des esclaves envoyés par le tyran-œil bloquent votre route.",
+   "renforts_allies": null,
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Ruche des tyrans-œils : on vous regarde d'un œil moins hostile.",
+     "Amical": null,
+     "Allié": null
+    },
+    "descend": {
+     "Indifférent": "Ruche des tyrans-œils se méfie de vous désormais.",
+     "Hostile": "Ruche des tyrans-œils vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "cour_d_ete",
+   "nom": "Cour d'Été",
+   "accueil": {
+    "Hostile": [
+     "Les fleurs se ferment à votre passage. La reine est fâchée.",
+     "La forêt vous égare, et elle en rit."
+    ],
+    "Indifférent": [
+     "Un mortel ! Dansez-vous ? Non ? Dommage.",
+     "Les fées vous observent en riant."
+    ],
+    "Amical": [
+     "Ami des fées ! Les chemins sont plus courts pour vous.",
+     "La reine sourit à votre nom."
+    ],
+    "Allié": [
+     "Héros de l'Été ! La forêt chante pour vous.",
+     "La reine de l'Été vous tend la main, {heros}."
+    ]
+   },
+   "quete_reussie": "Les fées vous couvrent de pétales. Et d'un peu d'or.",
+   "quete_echouee": "Les fées boudent. Elles reviendront, peut-être.",
+   "trahison": "Vous avez trahi l'Été. La forêt ne vous laissera plus passer.",
+   "groupe_detruit": "Vous avez blessé des fées. La reine pleure.",
+   "servi_ennemi": "Vous servez {ennemi}. L'Été se refroidit.",
+   "refus_vente": "Les fées ne marchandent pas avec vous.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "Les arbres s'écartent : satyres et dryades viennent se battre à vos côtés.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Cour d'Été : on vous regarde d'un œil moins hostile.",
+     "Amical": "Cour d'Été vous compte parmi ses amis.",
+     "Allié": "Cour d'Été fait de vous un allié. La reine de l'Été a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Cour d'Été se méfie de vous désormais.",
+     "Hostile": "Cour d'Été vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "cour_d_hiver",
+   "nom": "Cour d'Hiver",
+   "accueil": {
+    "Hostile": [
+     "Le froid vous trouvera, où que vous soyez.",
+     "La reine de l'Hiver a gelé votre nom."
+    ],
+    "Indifférent": [
+     "Un marché, mortel ? Tout a un prix.",
+     "Le givre se forme sur vos cils. On vous écoute."
+    ],
+    "Amical": [
+     "Vous payez vos dettes. C'est rare et apprécié.",
+     "La reine de l'Hiver vous accorde un regard."
+    ],
+    "Allié": [
+     "Chevalier de l'Hiver. Le froid vous obéit.",
+     "La reine vous reçoit, {heros}. Gardez votre cœur au chaud."
+    ]
+   },
+   "quete_reussie": "Dette réglée. Pour cette fois.",
+   "quete_echouee": "Une dette non payée grandit, mortel.",
+   "trahison": "Vous avez trahi l'Hiver. Vous aurez froid pour toujours.",
+   "groupe_detruit": "Vous avez blessé des nôtres. L'Hiver se venge lentement.",
+   "servi_ennemi": "Vous servez {ennemi}. L'Été ? Quelle erreur.",
+   "refus_vente": "Rien pour vous. Pas même un flocon.",
+   "chasseurs_de_primes": "Une guenaude et ses serviteurs sortent du brouillard glacé : l'Hiver réclame sa dette.",
+   "renforts_allies": "Le vent tourne au nord : les serviteurs de l'Hiver arrivent.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Cour d'Hiver : on vous regarde d'un œil moins hostile.",
+     "Amical": "Cour d'Hiver vous compte parmi ses amis.",
+     "Allié": "Cour d'Hiver fait de vous un allié. La reine de l'Hiver a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Cour d'Hiver se méfie de vous désormais.",
+     "Hostile": "Cour d'Hiver vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "les_enfers",
+   "nom": "Les Enfers",
+   "accueil": {
+    "Hostile": [
+     "Votre âme est déjà promise. Il ne reste qu'à la prendre.",
+     "Les Enfers ont un dossier à votre nom."
+    ],
+    "Indifférent": [
+     "Un contrat, peut-être ? Lisez bien les petites lignes.",
+     "Tout se négocie. Même vous."
+    ],
+    "Amical": [
+     "Un client fidèle. Les Enfers apprécient.",
+     "Signez ici, et ici. Comme d'habitude."
+    ],
+    "Allié": [
+     "Un agent de valeur. L'archidiable vous salue.",
+     "Tout vous est permis, {heros}. Tant que vous payez."
+    ]
+   },
+   "quete_reussie": "Contrat rempli. Les Enfers paient toujours ce qui est écrit.",
+   "quete_echouee": "Clause non remplie. Pénalités applicables.",
+   "trahison": "Rupture de contrat. Votre âme est saisie.",
+   "groupe_detruit": "Vous avez détruit des serviteurs. Ce sera ajouté à la note.",
+   "servi_ennemi": "Vous servez {ennemi}. Les Enfers prennent note.",
+   "refus_vente": "Pas de contrat pour vous.",
+   "chasseurs_de_primes": "Des diablotins ricanants surgissent d'un cercle de flammes : les Enfers réclament leur dû.",
+   "renforts_allies": "Un cercle de flammes s'ouvre : des diables viennent, comme le dit le contrat.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Les Enfers : on vous regarde d'un œil moins hostile.",
+     "Amical": "Les Enfers vous compte parmi ses amis.",
+     "Allié": "Les Enfers fait de vous un allié. Un archidiable a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Les Enfers se méfie de vous désormais.",
+     "Hostile": "Les Enfers vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "les_abysses",
+   "nom": "Les Abysses",
+   "accueil": {
+    "Hostile": [
+     "Hurlements. Rires. La fin approche.",
+     "Les Abysses te veulent. Pas pour longtemps."
+    ],
+    "Indifférent": [
+     "Quelque chose ricane dans l'ombre.",
+     "Le chaos t'observe."
+    ],
+    "Amical": null,
+    "Allié": null
+   },
+   "quete_reussie": null,
+   "quete_echouee": null,
+   "trahison": null,
+   "groupe_detruit": "Des hurlements montent des profondeurs.",
+   "servi_ennemi": "Tu sers {ennemi}. Tout brûlera pareil.",
+   "refus_vente": "Rien. Le chaos ne vend pas.",
+   "chasseurs_de_primes": "Des démons mineurs déchirent le voile et se jettent sur vous.",
+   "renforts_allies": null,
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Les Abysses : on vous regarde d'un œil moins hostile.",
+     "Amical": null,
+     "Allié": null
+    },
+    "descend": {
+     "Indifférent": "Les Abysses se méfie de vous désormais.",
+     "Hostile": "Les Abysses vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "armees_celestes",
+   "nom": "Armées célestes",
+   "accueil": {
+    "Hostile": [
+     "La lumière se détourne de vous.",
+     "Les anges ne viennent plus quand vous priez."
+    ],
+    "Indifférent": [
+     "Une lumière douce vous entoure un instant.",
+     "Vous sentez qu'on vous juge, sans colère."
+    ],
+    "Amical": [
+     "La lumière vous accompagne, {heros}.",
+     "Une plume blanche tombe à vos pieds."
+    ],
+    "Allié": [
+     "Les cieux s'ouvrent pour vous, {heros}.",
+     "Un deva se tient à vos côtés."
+    ]
+   },
+   "quete_reussie": "Le bien a triomphé. La lumière vous bénit.",
+   "quete_echouee": "Le mal a gagné une bataille. Pas la guerre.",
+   "trahison": "Vous avez trahi la lumière. Elle ne reviendra pas.",
+   "groupe_detruit": "Vous avez blessé des serviteurs du bien.",
+   "servi_ennemi": "Vous servez {ennemi}. Les cieux s'assombrissent.",
+   "refus_vente": "Les cieux ne vous accordent rien.",
+   "chasseurs_de_primes": "Une colonne de lumière frappe le sol : un ange en armure vient vous juger.",
+   "renforts_allies": "Une lumière éclatante descend du ciel : les armées célestes combattent à vos côtés.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Armées célestes : on vous regarde d'un œil moins hostile.",
+     "Amical": "Armées célestes vous compte parmi ses amis.",
+     "Allié": "Armées célestes fait de vous un allié. Un solar, au service des dieux du bien a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Armées célestes se méfie de vous désormais.",
+     "Hostile": "Armées célestes vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "vol_chromatique",
+   "nom": "Vol chromatique",
+   "accueil": {
+    "Hostile": [
+     "Je sens ton odeur depuis la montagne. Tu brûleras.",
+     "Ton or m'appartient. Ta vie aussi."
+    ],
+    "Indifférent": [
+     "Un mortel ose me parler. Tu as une minute.",
+     "Qu'apportes-tu ? Si ce n'est pas de l'or, va-t'en."
+    ],
+    "Amical": [
+     "Tributaire fidèle. Ta ville ne brûlera pas.",
+     "Tu me sers bien. Je m'en souviendrai."
+    ],
+    "Allié": [
+     "Bras du dragon. Les mortels tremblent devant toi.",
+     "Tu es presque digne de mon trésor, {heros}."
+    ]
+   },
+   "quete_reussie": "Prends cette pièce. Ne la perds pas, elle est à moi.",
+   "quete_echouee": "Tu m'as déçu. Ne recommence pas.",
+   "trahison": "Traître. Je te trouverai, même sous terre.",
+   "groupe_detruit": "Tu as tué mes serviteurs. Je viendrai moi-même.",
+   "servi_ennemi": "Tu sers {ennemi}. Les dragons de métal ne te sauveront pas.",
+   "refus_vente": "Rien pour toi. Pas une écaille.",
+   "chasseurs_de_primes": "Une ombre immense passe sur vous : le dragon a envoyé ses serviteurs, et il regarde.",
+   "renforts_allies": "Des kobolds et une vouivre arrivent. Le dragon tient sa parole, à sa façon.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Vol chromatique : on vous regarde d'un œil moins hostile.",
+     "Amical": "Vol chromatique vous compte parmi ses amis.",
+     "Allié": "Vol chromatique fait de vous un allié. Le plus vieux dragon chromatique de la région a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Vol chromatique se méfie de vous désormais.",
+     "Hostile": "Vol chromatique vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "vol_metallique",
+   "nom": "Vol métallique",
+   "accueil": {
+    "Hostile": [
+     "Un vieil homme vous regarde sévèrement, puis disparaît.",
+     "Les dragons de métal vous ont jugé. Ils ne vous aideront pas."
+    ],
+    "Indifférent": [
+     "Un vieil homme vous offre un conseil, sans rien demander.",
+     "Vous avez l'impression d'être observé, avec bienveillance."
+    ],
+    "Amical": [
+     "Un dragon veille sur vous, de loin.",
+     "Le vieil homme sourit : « Je savais que vous étiez quelqu'un de bien. »"
+    ],
+    "Allié": [
+     "Ami des dragons. Un dragon d'airain se pose près de vous.",
+     "Les dragons de métal vous saluent, {heros}."
+    ]
+   },
+   "quete_reussie": "Le vieil homme vous laisse un cadeau et disparaît.",
+   "quete_echouee": "Le vieil homme soupire : « Vous ferez mieux la prochaine fois. »",
+   "trahison": "Vous avez trahi notre confiance. Le vieil homme ne reviendra pas.",
+   "groupe_detruit": "Vous avez blessé des innocents que nous protégeons.",
+   "servi_ennemi": "Vous servez {ennemi}. Nous espérons que c'est une erreur.",
+   "refus_vente": "Le vieil homme secoue la tête et s'en va.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "Un rugissement dans le ciel : un dragon de métal plonge sur vos ennemis.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Vol métallique : on vous regarde d'un œil moins hostile.",
+     "Amical": "Vol métallique vous compte parmi ses amis.",
+     "Allié": "Vol métallique fait de vous un allié. Le plus sage dragon métallique de la région a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Vol métallique se méfie de vous désormais.",
+     "Hostile": "Vol métallique vous tient pour un ennemi."
+    }
+   }
+  },
+  {
+   "id": "cour_des_elements",
+   "nom": "Cour des Éléments",
+   "accueil": {
+    "Hostile": [
+     "Les éléments vous sont contraires.",
+     "Le génie croise les bras : « Pas de vœu pour vous. »"
+    ],
+    "Indifférent": [
+     "Un génie vous observe : « Un marché ? »",
+     "Le vent tourne autour de vous, curieux."
+    ],
+    "Amical": [
+     "Le génie s'incline : « Vous payez bien et vous tenez parole. »",
+     "Les éléments vous sont favorables."
+    ],
+    "Allié": [
+     "Héraut des éléments ! Un prince vous reçoit.",
+     "Le feu ne vous brûle plus, {heros}. Un cadeau."
+    ]
+   },
+   "quete_reussie": "Marché conclu. Les éléments paient leurs dettes.",
+   "quete_echouee": "Marché raté. Le génie est vexé.",
+   "trahison": "Vous avez rompu un marché. Les éléments s'en souviennent.",
+   "groupe_detruit": "Vous avez détruit des élémentaires liés. Un prince est fâché.",
+   "servi_ennemi": "Vous servez {ennemi}. Les cultistes ? Le génie fronce les sourcils.",
+   "refus_vente": "Le génie ne marchande pas avec vous.",
+   "chasseurs_de_primes": "Un élémentaire furieux jaillit du sol : la cour des Éléments réclame réparation.",
+   "renforts_allies": "Un élémentaire lié se lève à vos côtés, envoyé par un prince.",
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Cour des Éléments : on vous regarde d'un œil moins hostile.",
+     "Amical": "Cour des Éléments vous compte parmi ses amis.",
+     "Allié": "Cour des Éléments fait de vous un allié. Les princes élémentaires a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Cour des Éléments se méfie de vous désormais.",
+     "Hostile": "Cour des Éléments vous tient pour un ennemi."
+    }
+   }
+  }
+ ]
+}

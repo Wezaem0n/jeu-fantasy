@@ -1,0 +1,120 @@
+{
+ "site": {
+  "id": "site-j1-donjon",
+  "nom": "le tertre aux ronces",
+  "distance_cases": 4,
+  "terrain": 1.0,
+  "salles": [
+   {
+    "salle": 1,
+    "groupe": [
+     [
+      "Gobelin",
+      1
+     ]
+    ]
+   },
+   {
+    "salle": 2,
+    "contenu": "coffre",
+    "groupe": []
+   },
+   {
+    "salle": 3,
+    "contenu": "gobelins",
+    "groupe": [
+     [
+      "Gobelin",
+      2
+     ]
+    ]
+   },
+   {
+    "salle": 4,
+    "contenu": "loups",
+    "groupe": [
+     [
+      "Loup",
+      1
+     ]
+    ]
+   },
+   {
+    "salle": 5,
+    "groupe": [
+     [
+      "Chef de bande gobelin leger",
+      1
+     ]
+    ],
+    "captif": true
+   }
+  ]
+ },
+ "points_menace_du_site": 350.0,
+ "quete": {
+  "id": "quete-1-j1-1",
+  "type": "NETTOYER",
+  "taille": "moyenne",
+  "titre": "Les gobelins du tertre aux ronces",
+  "donneur": "pnj-marchand",
+  "faction": "guilde_des_marchands",
+  "cible": {
+   "site": "site-j1-donjon",
+   "condition": "tous les groupes du site tues, en fuite ou soumis"
+  },
+  "offerte_le": 1,
+  "accepter_avant": 8,
+  "delai_jours": 7,
+  "echeance": "fixee a l'acceptation : jour d'acceptation + delai, verifiee a l'aube",
+  "conditions": {
+   "niveau_min": 1,
+   "rang_min": null,
+   "exclusive_de": [],
+   "conseille": "2 personnages"
+  },
+  "recompenses": {
+   "xp_part": 0.25,
+   "xp": "calculee au retour chez le donneur : xp_part x XP du niveau du heros principal a ce moment (Provisoire [03])",
+   "xp_exemples": {
+    "seul (niveau 5 apres le site)": 45,
+    "duo (niveau 3 apres le site, par heros)": 24
+   },
+   "or_po": 192,
+   "renommee": {
+    "guilde_des_marchands": 2
+   },
+   "butin": "celui des monstres et du coffre du site (tables de tresor D&D)",
+   "bonus": "captif libere -> candidat compagnon gratuit (Provisoire [03])"
+  },
+  "echec": {
+   "causes": [
+    "echeance depassee",
+    "fuite du site (R17 : quete echouee)",
+    "donneur mort",
+    "abandon"
+   ],
+   "renommee": {
+    "guilde_des_marchands": -1
+   },
+   "consequence": "a l'aube suivante, la bande du chef pille la ferme de la ville (1 batiment hors murs : stock perdu, 7 jours d'arret, regle des raids de [05]) ; le site reste occupe et se repeuple a la fin du mois (reproduction 15 %)."
+  },
+  "partielle": "chef enfui : moitie de l'or, quete reussie ; le chef reste dans sa zone (regle de [02])",
+  "flux_hasard": [
+   "quete",
+   "j1-1"
+  ]
+ }
+}
+
+Deroulement :
+- Jour 1, aube [tableau de la ville] La quete apparait (gratuit a regarder, mention « conseille : 2 personnages »). Donneur : marchand de passage (guilde_des_marchands, amical).
+- Jour 1, action 1 [dialogue] « Ces gobelins ont pille ma derniere caravane. » Choix : accepter, demander des details (Perspicacite DD 10), negocier la prime (Persuasion DD 12, avantage car amical), refuser. Parler ne coute aucune action.
+- Jour 1 [bus : quete_acceptee] Echeance = jour 1 + 7 = jour 8. Le journal affiche l'objectif et les jours restants.
+- Jours 1-2 [carte] Marche vers le tertre aux ronces (4 cases, terrain x1).
+- Salle 1 ... [bus : groupe_detruit] Chaque groupe tue ou en fuite coche une ligne de l'objectif (salles restantes visibles).
+- Salle 5 [bus : site_nettoye] Le dernier groupe tombe : objectif rempli ; retour au donneur pour la recompense. Un captif est libere : il propose de rejoindre le groupe.
+- Retour en ville [bus : quete_reussie] +192 po, XP = 0.25 x XP du niveau du heros principal (seul : 45 XP ; duo : environ 24 XP par heros), renommee guilde_des_marchands +2.
+- Sinon, aube du jour 9 [bus : quete_echouee] Renommee -1 ; la bande pille la ferme ; le site reste occupe.
+
+1 000 seeds : delai 7 a 12 jours (moyenne 8.0), or 68 a 342 po (moyenne 137), captif 50 %, 8 combinaisons salles x donneur.

@@ -1,0 +1,89 @@
+{
+ "titre": "La tour du mage",
+ "intro": "Une tour est apparue en une nuit à {LIEU}.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "Les bergers disent qu'une tour a poussé en une nuit.",
+   "journal": "Une tour est apparue à {LIEU}.",
+   "quete": {
+    "offre": "Allez voir qui s'est installé là. Poliment.",
+    "accepter": "Soyez prudent.",
+    "refuser": "Alors nous attendrons de voir.",
+    "rappel": "Rencontrer {MAGE}.",
+    "reussite": "Le mage s'appelle {MAGE}. Il est étrange, mais poli.",
+    "echec": "Personne n'a ouvert la porte."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": null,
+   "rumeur_7j": "Les sorts tournent mal près de {LIEU}.",
+   "journal": "La magie devient folle autour de {LIEU}.",
+   "quete": {
+    "offre": "Les sorts tournent mal. Découvrez ce que prépare {MAGE}.",
+    "accepter": "Merci.",
+    "refuser": "Alors nous verrons bien.",
+    "rappel": "Découvrir ce que prépare {MAGE}.",
+    "reussite": "{MAGE} prépare un rituel pour ouvrir une faille.",
+    "echec": "Le mage garde son secret."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": "Les mages de la région ressentent une énergie étrange vers {LIEU}.",
+   "rumeur_7j": "Le ciel au-dessus de {LIEU} se déchire.",
+   "journal": "Une faille s'est ouverte à {LIEU}. Des {CREATURES} en sortent.",
+   "quete": [
+    {
+     "offre": "Il a ouvert quelque chose qu'il ne contrôle pas. Arrêtez-le.",
+     "accepter": "Vite.",
+     "refuser": "Alors la faille s'élargira.",
+     "rappel": "Arrêter {MAGE}.",
+     "reussite": "{MAGE} est vaincu. La faille se referme.",
+     "echec": "La faille est toujours ouverte."
+    },
+    {
+     "offre": "Il dit pouvoir la refermer, si on le protège pendant le rituel.",
+     "accepter": "Tenez trois tours.",
+     "refuser": "Alors il échouera.",
+     "rappel": "Protéger {MAGE} pendant le rituel.",
+     "reussite": "La faille est refermée. {MAGE} vous remercie.",
+     "echec": "Le rituel a échoué."
+    }
+   ],
+   "choix": [
+    {
+     "option": "Arrêter le mage",
+     "texte": "C'est lui le danger."
+    },
+    {
+     "option": "Aider le mage",
+     "texte": "Lui seul peut refermer la faille."
+    }
+   ],
+   "si_sautee": null
+  }
+ ],
+ "fins": {
+  "catastrophe": {
+   "journal": "La faille de {LIEU} reste ouverte.",
+   "epilogue": "Des {CREATURES} sortent sans cesse de la faille."
+  },
+  "apprenti": {
+   "journal": "{MAGE} vous prend comme apprenti.",
+   "epilogue": "La faille est refermée. {MAGE} enseigne des sorts à qui vient le voir."
+  },
+  "mage_vaincu": {
+   "journal": "{MAGE} est mort, la faille est refermée.",
+   "epilogue": "La tour est vide. L'Académie regrette son mage, mais la région est sauve."
+  }
+ },
+ "id": "la_tour_du_mage",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/la_tour_du_mage.json, plus {heros}."
+}

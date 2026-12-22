@@ -1,0 +1,8076 @@
+{
+ "fil": "[02] Combat",
+ "date": "2026-12-14",
+ "note": "resistances : 50 = résistance, 100 = immunité, -100 = vulnérabilité (convention de l'app). portee en cases de 1,5 m ; pour une attaque « corps à corps ou à distance », portee = allonge et portee_distance = portée normale. Les champs absents de l'ancienne fiche (jets_de_sauvegarde, bonus_maitrise, bonus, des, degats_plus, attaques_multiples, immunites_etats, sens détaillés) sont des ajouts.",
+ "monstres": [
+  {
+   "id": "monstres-loup",
+   "nom": "Loup",
+   "source": "SRD 5.2.1 FR, bloc « Loup »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "2d8+2",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 11
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 15,
+     "constitution": 12,
+     "intelligence": 3,
+     "sagesse": 12,
+     "charisme": 6
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 15
+    },
+    "taille": 1,
+    "competences": "Discrétion +4, Perception +5"
+   },
+   "ecarts_avec_2014": [
+    "ca 13 → 12",
+    "Morsure 4-10 → 3-8"
+   ]
+  },
+  {
+   "id": "monstres-ours-brun-noir-polaire",
+   "nom": "Ours (brun, noir, polaire)",
+   "source": "SRD 5.2.1 FR, bloc « Ours brun »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 11,
+     "des_de_vie": "3d10+6",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 12,
+     "constitution": 15,
+     "intelligence": 2,
+     "sagesse": 13,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 2,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 6
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 4,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "1d4+3"
+     },
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3"
+     }
+    ],
+    "attaques_multiples": "L’ours effectue une attaque de",
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 2,
+    "competences": "Perception +3"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 34 → 22",
+    "bonus_attaque 6 → 5",
+    "initiative 0 → 1",
+    "attaque nouvelle ou renommée : Griffe (1d4+3 tranchant)",
+    "Morsure 5-12 → 4-11",
+    "attaque disparue ou renommée : Griffes",
+    "nage 6 → 0 cases"
+   ],
+   "variantes": [
+    {
+     "nom_srd52": "Ours noir",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 4,
+       "ca": 11,
+       "des_de_vie": "3d8+6",
+       "energie_max": 0,
+       "initiative": 1,
+       "pv_max": 19
+      },
+      "caracteristiques": {
+       "force": 15,
+       "dexterite": 12,
+       "constitution": 14,
+       "intelligence": 2,
+       "sagesse": 12,
+       "charisme": 7
+      },
+      "jets_de_sauvegarde": {
+       "force": 2,
+       "dexterite": 1,
+       "constitution": 2,
+       "intelligence": -4,
+       "sagesse": 1,
+       "charisme": -2
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 6,
+       "vol": 0,
+       "fouissement": 0,
+       "escalade": 6
+      },
+      "attaques": [
+       {
+        "nom": "Saignée",
+        "min": 3,
+        "max": 8,
+        "portee": 1,
+        "type_degats": "tranchant",
+        "bonus": 4,
+        "des": "1d6+2"
+       }
+      ],
+      "attaques_multiples": "L’ours effectue deux attaques de Saignée.",
+      "fp": "1/2",
+      "xp_donnee": 100,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 12,
+       "vision": 12,
+       "vision_nuit": 12,
+       "perception_passive": 15
+      },
+      "taille": 1,
+      "competences": "Perception +5"
+     }
+    },
+    {
+     "nom_srd52": "Ours polaire",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 7,
+       "ca": 12,
+       "des_de_vie": "5d10+15",
+       "energie_max": 0,
+       "initiative": 2,
+       "pv_max": 42
+      },
+      "caracteristiques": {
+       "force": 20,
+       "dexterite": 14,
+       "constitution": 16,
+       "intelligence": 2,
+       "sagesse": 13,
+       "charisme": 7
+      },
+      "jets_de_sauvegarde": {
+       "force": 5,
+       "dexterite": 2,
+       "constitution": 3,
+       "intelligence": -4,
+       "sagesse": 1,
+       "charisme": -2
+      },
+      "mouvement": {
+       "marche": 8,
+       "nage": 8,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Saignée",
+        "min": 6,
+        "max": 13,
+        "portee": 1,
+        "type_degats": "tranchant",
+        "bonus": 7,
+        "des": "1d8+5"
+       }
+      ],
+      "attaques_multiples": "L’ours effectue deux attaques de Saignée.",
+      "fp": "2",
+      "xp_donnee": 450,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 50,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 12,
+       "vision": 12,
+       "vision_nuit": 12,
+       "perception_passive": 15
+      },
+      "taille": 2,
+      "competences": "Discrétion +4, Perception +5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "monstres-sanglier",
+   "nom": "Sanglier",
+   "source": "SRD 5.2.1 FR, bloc « Sanglier »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 11,
+     "des_de_vie": "2d8+4",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 13
+    },
+    "caracteristiques": {
+     "force": 13,
+     "dexterite": 11,
+     "constitution": 14,
+     "intelligence": 2,
+     "sagesse": 9,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 0,
+     "constitution": 2,
+     "intelligence": -4,
+     "sagesse": -1,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup de défense",
+      "min": 2,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 3,
+      "des": "1d6+1"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 9
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "pv_max 11 → 13",
+    "attaque nouvelle ou renommée : Coup de défense (1d6+1 perforant)",
+    "attaque disparue ou renommée : Défense"
+   ]
+  },
+  {
+   "id": "monstres-lion",
+   "nom": "Lion",
+   "source": "SRD 5.2.1 FR, bloc « Lion »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 12,
+     "des_de_vie": "4d10",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 15,
+     "constitution": 11,
+     "intelligence": 3,
+     "sagesse": 12,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "1d8+3"
+     }
+    ],
+    "attaques_multiples": "Le lion effectue deux attaques de",
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 2,
+    "competences": "Discrétion +4, Perception +3"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 26 → 22",
+    "attaque nouvelle ou renommée : Saignée (1d8+3 tranchant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Griffe"
+   ]
+  },
+  {
+   "id": "monstres-hyene",
+   "nom": "Hyène",
+   "source": "SRD 5.2.1 FR, bloc « Hyène »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 2,
+     "ca": 11,
+     "des_de_vie": "1d8+1",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 5
+    },
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 13,
+     "constitution": 12,
+     "intelligence": 2,
+     "sagesse": 12,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 1,
+      "max": 6,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 2,
+      "des": "1d6"
+     }
+    ],
+    "fp": "0",
+    "xp_donnee": 10,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 1,
+    "competences": "Perception +3"
+   },
+   "ecarts_avec_2014": []
+  },
+  {
+   "id": "monstres-cheval-de-selle-de-trait-de-guerre",
+   "nom": "Cheval (de selle, de trait, de guerre)",
+   "source": "SRD 5.2.1 FR, bloc « Cheval de selle »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 11,
+     "des_de_vie": "2d10+2",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 13
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 13,
+     "constitution": 12,
+     "intelligence": 2,
+     "sagesse": 11,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 0,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 12,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Sabots",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 5,
+      "des": "1d8+3"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "taille": 2
+   },
+   "ecarts_avec_2014": [
+    "ca 10 → 11",
+    "initiative 0 → 1",
+    "Sabots 5-11 → 4-11"
+   ],
+   "variantes": [
+    {
+     "nom_srd52": "Cheval de trait",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 6,
+       "ca": 10,
+       "des_de_vie": "2d10+4",
+       "energie_max": 0,
+       "initiative": 0,
+       "pv_max": 15
+      },
+      "caracteristiques": {
+       "force": 18,
+       "dexterite": 10,
+       "constitution": 15,
+       "intelligence": 2,
+       "sagesse": 11,
+       "charisme": 7
+      },
+      "jets_de_sauvegarde": {
+       "force": 4,
+       "dexterite": 0,
+       "constitution": 2,
+       "intelligence": -4,
+       "sagesse": 0,
+       "charisme": -2
+      },
+      "mouvement": {
+       "marche": 8,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Sabots",
+        "min": 5,
+        "max": 8,
+        "portee": 1,
+        "type_degats": "contondant",
+        "bonus": 6,
+        "des": "1d4+4"
+       }
+      ],
+      "fp": "1/4",
+      "xp_donnee": 50,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 10
+      },
+      "taille": 2
+     }
+    },
+    {
+     "nom_srd52": "Destrier",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 6,
+       "ca": 11,
+       "des_de_vie": "3d10+3",
+       "energie_max": 0,
+       "initiative": 1,
+       "pv_max": 19
+      },
+      "caracteristiques": {
+       "force": 18,
+       "dexterite": 12,
+       "constitution": 13,
+       "intelligence": 2,
+       "sagesse": 12,
+       "charisme": 7
+      },
+      "jets_de_sauvegarde": {
+       "force": 4,
+       "dexterite": 1,
+       "constitution": 1,
+       "intelligence": -4,
+       "sagesse": 3,
+       "charisme": -2
+      },
+      "mouvement": {
+       "marche": 12,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Sabots",
+        "min": 6,
+        "max": 12,
+        "portee": 1,
+        "type_degats": "contondant",
+        "bonus": 6,
+        "des": "2d4+4"
+       }
+      ],
+      "fp": "1/2",
+      "xp_donnee": 100,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 11
+      },
+      "taille": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "monstres-aigle-geant",
+   "nom": "Aigle géant",
+   "source": "SRD 5.2.1 FR, bloc « Aigle géant »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "4d10+4",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 26
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 17,
+     "constitution": 13,
+     "intelligence": 8,
+     "sagesse": 14,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 3,
+     "constitution": 1,
+     "intelligence": -1,
+     "sagesse": 2,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 2,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 4,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "1d4+3",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "radiant"
+      }
+     }
+    ],
+    "attaques_multiples": "L’aigle effectue deux attaques de Saignée.",
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 50,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 16
+    },
+    "taille": 2,
+    "competences": "Perception +6"
+   },
+   "ecarts_avec_2014": [
+    "attaque nouvelle ou renommée : Saignée (1d4+3 tranchant)",
+    "attaque disparue ou renommée : Bec",
+    "attaque disparue ou renommée : Serres",
+    "résistance radiant 0 → 50",
+    "résistance necrotique 0 → 50"
+   ]
+  },
+  {
+   "id": "monstres-araignee-geante",
+   "nom": "Araignée géante",
+   "source": "SRD 5.2.1 FR, bloc « Araignée géante »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 14,
+     "des_de_vie": "4d10+4",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 26
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 16,
+     "constitution": 12,
+     "intelligence": 2,
+     "sagesse": 11,
+     "charisme": 4
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 3,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 0,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 6
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 2,
+    "competences": "Discrétion +7, Perception +4"
+   },
+   "ecarts_avec_2014": []
+  },
+  {
+   "id": "monstres-licorne",
+   "nom": "Licorne",
+   "source": "SRD 5.2.1 FR, bloc « Licorne »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 12,
+     "des_de_vie": "13d10+26",
+     "energie_max": 0,
+     "initiative": 8,
+     "pv_max": 97
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 14,
+     "constitution": 15,
+     "intelligence": 11,
+     "sagesse": 17,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 2,
+     "constitution": 2,
+     "intelligence": 0,
+     "sagesse": 3,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Corne radiante",
+      "min": 5,
+      "max": 14,
+      "portee": 1,
+      "type_degats": "radiant",
+      "bonus": 7,
+      "des": "1d10+4"
+     },
+     {
+      "nom": "Sabots",
+      "min": 6,
+      "max": 16,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 7,
+      "des": "2d6+4"
+     }
+    ],
+    "attaques_multiples": "La licorne effectue une attaque de",
+    "fp": "5",
+    "xp_donnee": 1800,
+    "bonus_maitrise": 3,
+    "immunites_etats": [
+     "Charmé",
+     "Empoisonné",
+     "Paralysé"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 2
+   },
+   "ecarts_avec_2014": [
+    "pv_max 85 → 97",
+    "initiative 2 → 8",
+    "attaque nouvelle ou renommée : Corne radiante (1d10+4 radiant)",
+    "attaque disparue ou renommée : Corne",
+    "résistance poison 0 → 100"
+   ]
+  },
+  {
+   "id": "monstres-armure-animee",
+   "nom": "Armure animée",
+   "source": "SRD 5.2.1 FR, bloc « Armure animée »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 18,
+     "des_de_vie": "6d8+6",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 33
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 11,
+     "constitution": 13,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 1
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 0,
+     "constitution": 1,
+     "intelligence": -5,
+     "sagesse": -4,
+     "charisme": -5
+    },
+    "mouvement": {
+     "marche": 5,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 4,
+      "des": "1d6+2"
+     }
+    ],
+    "attaques_multiples": "L’armure effectue deux attaques de Coup.",
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "Assourdi",
+     "Charmé",
+     "Effrayé",
+     "Empoisonné",
+     "Épuisement",
+     "Paralysé",
+     "Pétrifié"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 100
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "vision_aveugle": 12,
+     "perception_passive": 6
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "initiative 0 → 2"
+   ]
+  },
+  {
+   "id": "monstres-dragon-rouge",
+   "nom": "Dragon rouge",
+   "source": "SRD 5.2.1 FR, bloc « Dragon rouge adulte »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 14,
+     "ca": 19,
+     "des_de_vie": "19d12+133",
+     "energie_max": 0,
+     "initiative": 12,
+     "pv_max": 256
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 10,
+     "constitution": 21,
+     "intelligence": 16,
+     "sagesse": 13,
+     "charisme": 19
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 6,
+     "constitution": 5,
+     "intelligence": 3,
+     "sagesse": 7,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0,
+     "escalade": 8
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 9,
+      "max": 18,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 14,
+      "des": "1d10+8",
+      "degats_plus": {
+       "des": "2d4",
+       "min": 2,
+       "max": 8,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "attaques_multiples": "Le dragon effectue trois attaques de Saignée. Il peut remplacer l’une de ces attaques par une utilisation d’Incantation pour lancer rayon ardent.",
+    "fp": "17",
+    "xp_donnee": 18000,
+    "bonus_maitrise": 0,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 100,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 23
+    },
+    "taille": 3,
+    "competences": "Discrétion +6, Perception +13"
+   },
+   "ecarts_avec_2014": [
+    "initiative 0 → 12",
+    "attaque nouvelle ou renommée : Saignée (1d10+8 tranchant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Griffe",
+    "attaque disparue ou renommée : Queue",
+    "attaque disparue ou renommée : Souffle"
+   ]
+  },
+  {
+   "id": "monstres-dragon-vert",
+   "nom": "Dragon vert",
+   "source": "SRD 5.2.1 FR, bloc « Dragon vert adulte »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 11,
+     "ca": 19,
+     "des_de_vie": "18d12+90",
+     "energie_max": 0,
+     "initiative": 11,
+     "pv_max": 207
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 12,
+     "constitution": 21,
+     "intelligence": 18,
+     "sagesse": 15,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 6,
+     "constitution": 5,
+     "intelligence": 4,
+     "sagesse": 7,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 8,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 8,
+      "max": 22,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 11,
+      "des": "2d8+6",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "attaques_multiples": "Le dragon effectue trois attaques de Saignée. Il peut remplacer l’une de ces attaques par une utilisation d’Incantation pour lancer épine mentale (au 3e niveau).",
+    "fp": "15",
+    "xp_donnee": 13000,
+    "bonus_maitrise": 0,
+    "immunites_etats": [
+     "Empoisonné"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 22
+    },
+    "taille": 3,
+    "competences": "Discrétion +6, Perception +12, Persuasion +9, Tromperie +9"
+   },
+   "ecarts_avec_2014": [
+    "initiative 1 → 11",
+    "attaque nouvelle ou renommée : Saignée (2d8+6 tranchant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Griffe",
+    "attaque disparue ou renommée : Queue",
+    "attaque disparue ou renommée : Souffle"
+   ]
+  },
+  {
+   "id": "monstres-dragon-d-or",
+   "nom": "Dragon d'or",
+   "source": "SRD 5.2.1 FR, bloc « Dragon d’or adulte »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 14,
+     "ca": 19,
+     "des_de_vie": "18d12+126",
+     "energie_max": 0,
+     "initiative": 14,
+     "pv_max": 243
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 14,
+     "constitution": 25,
+     "intelligence": 16,
+     "sagesse": 15,
+     "charisme": 24
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 8,
+     "constitution": 7,
+     "intelligence": 3,
+     "sagesse": 8,
+     "charisme": 7
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 8,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 10,
+      "max": 24,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 14,
+      "des": "2d8+8",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "attaques_multiples": "Le dragon effectue trois attaques de Saignée. Il peut remplacer l’une de ces attaques par une utilisation de (A) Incantation pour lancer rayon traçant (au 2e niveau) ou (B) Souffle affaiblissant.",
+    "fp": "17",
+    "xp_donnee": 18000,
+    "bonus_maitrise": 0,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 100,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 24
+    },
+    "taille": 3,
+    "competences": "Discrétion +8, Intuition +8, Perception +14, Persuasion +13"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 256 → 243",
+    "initiative 2 → 14",
+    "attaque nouvelle ou renommée : Saignée (2d8+8 tranchant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Griffe",
+    "attaque disparue ou renommée : Queue",
+    "attaque disparue ou renommée : Souffle"
+   ]
+  },
+  {
+   "id": "monstres-dragon-d-argent",
+   "nom": "Dragon d'argent",
+   "source": "SRD 5.2.1 FR, bloc « Dragon d’argent adulte »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 13,
+     "ca": 19,
+     "des_de_vie": "16d12+112",
+     "energie_max": 0,
+     "initiative": 10,
+     "pv_max": 216
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 10,
+     "constitution": 25,
+     "intelligence": 16,
+     "sagesse": 13,
+     "charisme": 22
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 5,
+     "constitution": 7,
+     "intelligence": 3,
+     "sagesse": 6,
+     "charisme": 6
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 10,
+      "max": 24,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 13,
+      "des": "2d8+8",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "froid"
+      }
+     }
+    ],
+    "attaques_multiples": "Le dragon effectue trois attaques de Saignée. Il peut remplacer l’une de ces attaques par une utilisation de (A) Incantation pour lancer couteau de glace ou (B) Souffle paralysant.",
+    "fp": "16",
+    "xp_donnee": 15000,
+    "bonus_maitrise": 0,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 100,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 21
+    },
+    "taille": 3,
+    "competences": "Discrétion +5, Histoire +8, Perception +11"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 243 → 216",
+    "initiative 0 → 10",
+    "attaque nouvelle ou renommée : Saignée (2d8+8 tranchant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Griffe",
+    "attaque disparue ou renommée : Queue",
+    "attaque disparue ou renommée : Souffle"
+   ]
+  },
+  {
+   "id": "monstres-dragon-de-cuivre",
+   "nom": "Dragon de cuivre",
+   "source": "SRD 5.2.1 FR, bloc « Dragon de cuivre adulte »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 11,
+     "ca": 18,
+     "des_de_vie": "16d12+80",
+     "energie_max": 0,
+     "initiative": 11,
+     "pv_max": 184
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 12,
+     "constitution": 21,
+     "intelligence": 18,
+     "sagesse": 15,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 6,
+     "constitution": 5,
+     "intelligence": 4,
+     "sagesse": 7,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0,
+     "escalade": 8
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 8,
+      "max": 26,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 11,
+      "des": "2d10+6",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "acide"
+      }
+     }
+    ],
+    "attaques_multiples": "Le dragon effectue trois attaques de Saignée. Il peut remplacer l’une de ces attaques par une utilisation de (A) Incantation pour lancer épine mentale (au 4e niveau) ou (B) Souffle ralentissant.",
+    "fp": "14",
+    "xp_donnee": 11500,
+    "bonus_maitrise": 5,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 100,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 22
+    },
+    "taille": 3,
+    "competences": "Discrétion +6, Perception +12, Tromperie +9"
+   },
+   "ecarts_avec_2014": [
+    "initiative 1 → 11",
+    "attaque nouvelle ou renommée : Saignée (2d10+6 tranchant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Griffe",
+    "attaque disparue ou renommée : Queue",
+    "attaque disparue ou renommée : Souffle"
+   ]
+  },
+  {
+   "id": "monstres-dragon-d-airain",
+   "nom": "Dragon d'airain",
+   "source": "SRD 5.2.1 FR, bloc « Dragon d’airain adulte »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 11,
+     "ca": 18,
+     "des_de_vie": "15d12+75",
+     "energie_max": 0,
+     "initiative": 10,
+     "pv_max": 172
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 10,
+     "constitution": 21,
+     "intelligence": 14,
+     "sagesse": 13,
+     "charisme": 17
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 5,
+     "constitution": 5,
+     "intelligence": 2,
+     "sagesse": 6,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 6
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 8,
+      "max": 26,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 11,
+      "des": "2d10+6",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "attaques_multiples": "Le dragon effectue trois attaques de Saignée. Il peut remplacer l’une de ces attaques par une utilisation de (A) Incantation pour lancer rayon ardent ou (B) Souffle soporifique.",
+    "fp": "13",
+    "xp_donnee": 10000,
+    "bonus_maitrise": 0,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 100,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_aveugle": 12,
+     "perception_passive": 21
+    },
+    "taille": 3,
+    "competences": "Discrétion +5, Histoire +7, Perception +11, Persuasion +8"
+   },
+   "ecarts_avec_2014": [
+    "initiative 0 → 10",
+    "attaque nouvelle ou renommée : Saignée (2d10+6 tranchant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Griffe",
+    "attaque disparue ou renommée : Queue",
+    "attaque disparue ou renommée : Souffle"
+   ]
+  },
+  {
+   "id": "monstres-vouivre",
+   "nom": "Vouivre",
+   "source": "SRD 5.2.1 FR, bloc « Vouivre »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 14,
+     "des_de_vie": "15d10+45",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 127
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 10,
+     "constitution": 16,
+     "intelligence": 5,
+     "sagesse": 12,
+     "charisme": 6
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 0,
+     "constitution": 3,
+     "intelligence": -3,
+     "sagesse": 1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Dard",
+      "min": 6,
+      "max": 16,
+      "portee": 2,
+      "type_degats": "perforant",
+      "bonus": 7,
+      "des": "2d6+4",
+      "degats_plus": {
+       "des": "7d6",
+       "min": 7,
+       "max": 42,
+       "type_degats": "poison"
+      }
+     },
+     {
+      "nom": "Morsure",
+      "min": 6,
+      "max": 20,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 7,
+      "des": "2d8+4"
+     }
+    ],
+    "attaques_multiples": "La vouivre effectue une attaque de Dard et une de Morsure.",
+    "fp": "6",
+    "xp_donnee": 2300,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 14
+    },
+    "taille": 2,
+    "competences": "Perception +4"
+   },
+   "ecarts_avec_2014": [
+    "ca 13 → 14",
+    "pv_max 110 → 127",
+    "Dard 9-58 → 6-16",
+    "Morsure 6-16 → 6-20",
+    "marche 4 → 6 cases"
+   ]
+  },
+  {
+   "id": "monstres-gargouille",
+   "nom": "Gargouille",
+   "source": "SRD 5.2.1 FR, bloc « Gargouille »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 15,
+     "des_de_vie": "9d8+27",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 67
+    },
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 11,
+     "constitution": 16,
+     "intelligence": 6,
+     "sagesse": 11,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 0,
+     "constitution": 3,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 4,
+      "max": 10,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 4,
+      "des": "2d4+2"
+     }
+    ],
+    "attaques_multiples": "La gargouille effectue deux attaques de Griffe.",
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "Empoisonné",
+     "Épuisement",
+     "Pétrifié"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1,
+    "competences": "Discrétion +4"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 52 → 67",
+    "initiative 0 → 2",
+    "attaque nouvelle ou renommée : Griffe (2d4+2 tranchant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Griffes",
+    "résistance perforant 50 → 0",
+    "résistance tranchant 50 → 0",
+    "résistance contondant 50 → 0"
+   ]
+  },
+  {
+   "id": "monstres-dryade",
+   "nom": "Dryade",
+   "source": "SRD 5.2.1 FR, bloc « Dryade »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 16,
+     "des_de_vie": "5d8",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 12,
+     "constitution": 11,
+     "intelligence": 14,
+     "sagesse": 15,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 1,
+     "constitution": 0,
+     "intelligence": 2,
+     "sagesse": 2,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Vrille cinglante",
+      "min": 5,
+      "max": 12,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 6,
+      "des": "1d8+4"
+     },
+     {
+      "nom": "Décharge d’épines",
+      "min": 5,
+      "max": 10,
+      "portee": 12,
+      "type_degats": "perforant",
+      "bonus": 6,
+      "des": "1d6+4",
+      "portee_longue": 12
+     }
+    ],
+    "attaques_multiples": "La dryade effectue une attaque de Vrille cinglante ou de Décharge d’épines, et peut recourir à Incantation pour lancer charme-monstre.",
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 1,
+    "competences": "Discrétion +5, Perception +4"
+   },
+   "ecarts_avec_2014": [
+    "ca 11 → 16",
+    "attaque nouvelle ou renommée : Vrille cinglante (1d8+4 tranchant)",
+    "attaque nouvelle ou renommée : Décharge d’épines (1d6+4 perforant)",
+    "attaque disparue ou renommée : Gourdin magique"
+   ]
+  },
+  {
+   "id": "monstres-esprit-follet-sprite",
+   "nom": "Esprit follet (sprite)",
+   "source": "SRD 5.2.1 FR, bloc « Esprit follet »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 15,
+     "des_de_vie": "4d4",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 10
+    },
+    "caracteristiques": {
+     "force": 3,
+     "dexterite": 18,
+     "constitution": 10,
+     "intelligence": 14,
+     "sagesse": 13,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": -4,
+     "dexterite": 4,
+     "constitution": 0,
+     "intelligence": 2,
+     "sagesse": 1,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 2,
+     "nage": 0,
+     "vol": 8,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée-ingle",
+      "min": 5,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 6,
+      "des": "1d4+4"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 13
+    },
+    "taille": 1,
+    "competences": "Discrétion +8, Perception +3"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 2 → 10",
+    "attaque nouvelle ou renommée : Épée-ingle (1d4+4 perforant)",
+    "attaque disparue ou renommée : Épée longue",
+    "attaque disparue ou renommée : Arc court"
+   ]
+  },
+  {
+   "id": "monstres-satyre",
+   "nom": "Satyre",
+   "source": "SRD 5.2.1 FR, bloc « Satyre »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "7d8",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 31
+    },
+    "caracteristiques": {
+     "force": 12,
+     "dexterite": 16,
+     "constitution": 11,
+     "intelligence": 12,
+     "sagesse": 10,
+     "charisme": 14
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 3,
+     "constitution": 0,
+     "intelligence": 1,
+     "sagesse": 0,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Sabots",
+      "min": 4,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 5,
+      "des": "1d4+3"
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "taille": 1,
+    "competences": "Discrétion +5, Perception +2, Représentation +6"
+   },
+   "ecarts_avec_2014": [
+    "ca 14 → 13",
+    "bonus_attaque 3 → 5",
+    "attaque nouvelle ou renommée : Sabots (1d4+3 contondant)",
+    "attaque disparue ou renommée : Cornes",
+    "attaque disparue ou renommée : Épée courte",
+    "attaque disparue ou renommée : Arc court"
+   ]
+  },
+  {
+   "id": "monstres-chien-esquiveur",
+   "nom": "Chien esquiveur",
+   "source": "SRD 5.2.1 FR, bloc « Chien esquiveur »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "4d8+4",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 12,
+     "dexterite": 17,
+     "constitution": 12,
+     "intelligence": 10,
+     "sagesse": 13,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 3,
+     "constitution": 1,
+     "intelligence": 0,
+     "sagesse": 1,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d4+3"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 15
+    },
+    "taille": 1,
+    "competences": "Discrétion +5, Perception +5"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 18 → 22",
+    "bonus_attaque 3 → 5",
+    "Morsure 2-7 → 4-7"
+   ]
+  },
+  {
+   "id": "monstres-guenaude-verte",
+   "nom": "Guenaude verte",
+   "source": "SRD 5.2.1 FR, bloc « Guenaude verte »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 17,
+     "des_de_vie": "11d8+33",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 82
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 12,
+     "constitution": 16,
+     "intelligence": 13,
+     "sagesse": 14,
+     "charisme": 14
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 1,
+     "constitution": 3,
+     "intelligence": 1,
+     "sagesse": 2,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 6,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 5,
+      "max": 12,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 6,
+      "des": "1d8+4",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "attaques_multiples": "La guenaude effectue deux attaques de Griffe.",
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 1,
+    "competences": "Arcanes +5, Discrétion +3, Perception +4, Tromperie +4"
+   },
+   "ecarts_avec_2014": [
+    "attaque nouvelle ou renommée : Griffe (1d8+4 tranchant)",
+    "attaque disparue ou renommée : Griffes",
+    "nage 0 → 6 cases"
+   ]
+  },
+  {
+   "id": "monstres-rakshasa",
+   "nom": "Rakshasa",
+   "source": "SRD 5.2.1 FR, bloc « Rakshasa »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 10,
+     "ca": 17,
+     "des_de_vie": "26d8+104",
+     "energie_max": 0,
+     "initiative": 8,
+     "pv_max": 221
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 17,
+     "constitution": 18,
+     "intelligence": 13,
+     "sagesse": 16,
+     "charisme": 20
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 3,
+     "constitution": 4,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 5
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Contact maudit",
+      "min": 7,
+      "max": 17,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 10,
+      "des": "2d6+5",
+      "degats_plus": {
+       "des": "3d12",
+       "min": 3,
+       "max": 36,
+       "type_degats": "necrotique"
+      }
+     }
+    ],
+    "attaques_multiples": "Le rakshasa effectue trois attaques de Contact maudit.",
+    "fp": "13",
+    "xp_donnee": 10000,
+    "bonus_maitrise": 5,
+    "vulnerabilite_speciale": "dégâts perforants infligés avec une arme maniée par une créature sous l’effet du sort bénédiction",
+    "immunites_etats": [
+     "Charmé",
+     "Effrayé"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "vision_lucide": 12,
+     "perception_passive": 18
+    },
+    "taille": 1,
+    "competences": "Intuition +8, Perception +8, Tromperie +10"
+   },
+   "ecarts_avec_2014": [
+    "ca 16 → 17",
+    "pv_max 110 → 221",
+    "bonus_attaque 7 → 10",
+    "initiative 3 → 8",
+    "attaque nouvelle ou renommée : Contact maudit (2d6+5 tranchant)",
+    "attaque disparue ou renommée : Griffe",
+    "résistance perforant -100 → 0",
+    "résistance tranchant 50 → 0",
+    "résistance contondant 50 → 0"
+   ]
+  },
+  {
+   "id": "monstres-geant-des-collines",
+   "nom": "Géant des collines",
+   "source": "SRD 5.2.1 FR, bloc « Géant des collines »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 8,
+     "ca": 13,
+     "des_de_vie": "10d12+40",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 105
+    },
+    "caracteristiques": {
+     "force": 21,
+     "dexterite": 8,
+     "constitution": 19,
+     "intelligence": 5,
+     "sagesse": 9,
+     "charisme": 6
+    },
+    "jets_de_sauvegarde": {
+     "force": 5,
+     "dexterite": -1,
+     "constitution": 4,
+     "intelligence": -3,
+     "sagesse": -1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Arbre-massue",
+      "min": 8,
+      "max": 29,
+      "portee": 2,
+      "type_degats": "contondant",
+      "bonus": 8,
+      "des": "3d8+5"
+     },
+     {
+      "nom": "Lancer de détritus",
+      "min": 7,
+      "max": 25,
+      "portee": 12,
+      "type_degats": "contondant",
+      "bonus": 8,
+      "des": "2d10+5",
+      "portee_longue": 48
+     }
+    ],
+    "attaques_multiples": "Le géant effectue deux attaques, réparties à sa guise entre Arbre-massue et Lancer de détritus.",
+    "fp": "5",
+    "xp_donnee": 1800,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "taille": 3,
+    "competences": "Perception +2"
+   },
+   "ecarts_avec_2014": [
+    "initiative -1 → 2",
+    "attaque nouvelle ou renommée : Arbre-massue (3d8+5 contondant)",
+    "attaque nouvelle ou renommée : Lancer de détritus (2d10+5 contondant)",
+    "attaque disparue ou renommée : Massue",
+    "attaque disparue ou renommée : Rocher"
+   ]
+  },
+  {
+   "id": "monstres-geant-de-pierre",
+   "nom": "Géant de pierre",
+   "source": "SRD 5.2.1 FR, bloc « Géant des pierres »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 9,
+     "ca": 17,
+     "des_de_vie": "11d12+55",
+     "energie_max": 0,
+     "initiative": 5,
+     "pv_max": 126
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 15,
+     "constitution": 20,
+     "intelligence": 10,
+     "sagesse": 12,
+     "charisme": 9
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 5,
+     "constitution": 8,
+     "intelligence": 0,
+     "sagesse": 4,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Gourdin de pierre",
+      "min": 9,
+      "max": 36,
+      "portee": 3,
+      "type_degats": "contondant",
+      "bonus": 9,
+      "des": "3d10+6"
+     },
+     {
+      "nom": "Rocher",
+      "min": 8,
+      "max": 22,
+      "portee": 12,
+      "type_degats": "contondant",
+      "bonus": 9,
+      "des": "2d8+6",
+      "portee_longue": 48
+     }
+    ],
+    "attaques_multiples": "Le géant effectue deux attaques, réparties à sa guise entre Gourdin de pierre et Rocher.",
+    "fp": "7",
+    "xp_donnee": 2900,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 3,
+    "competences": "Athlétisme +12, Discrétion +5, Perception +4"
+   },
+   "ecarts_avec_2014": [
+    "initiative 2 → 5",
+    "attaque nouvelle ou renommée : Gourdin de pierre (3d10+6 contondant)",
+    "Rocher 10-46 → 8-22",
+    "attaque disparue ou renommée : Massue"
+   ]
+  },
+  {
+   "id": "monstres-geant-des-nuages",
+   "nom": "Géant des nuages",
+   "source": "SRD 5.2.1 FR, bloc « Géant des nuages »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 12,
+     "ca": 14,
+     "des_de_vie": "16d12+96",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 200
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 10,
+     "constitution": 22,
+     "intelligence": 12,
+     "sagesse": 16,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 0,
+     "constitution": 10,
+     "intelligence": 1,
+     "sagesse": 7,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 4,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Masse d’armes tonitruante",
+      "min": 11,
+      "max": 32,
+      "portee": 2,
+      "type_degats": "contondant",
+      "bonus": 12,
+      "des": "3d8+8",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "tonnerre"
+      }
+     },
+     {
+      "nom": "Nuage de tonnerre",
+      "min": 11,
+      "max": 26,
+      "portee": 48,
+      "type_degats": "tonnerre",
+      "bonus": 12,
+      "des": "3d6+8",
+      "portee_longue": 48
+     }
+    ],
+    "attaques_multiples": "Le géant effectue deux attaques, réparties à sa guise entre Masse d’armes tonitruante et Nuage de tonnerre. Il peut remplacer l’une de ces attaques par une utilisation d’Incantation pour lancer nappe de brouillard.",
+    "fp": "9",
+    "xp_donnee": 5000,
+    "bonus_maitrise": 4,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 21
+    },
+    "taille": 3,
+    "competences": "Intuition +7, Perception +11"
+   },
+   "ecarts_avec_2014": [
+    "initiative 0 → 4",
+    "attaque nouvelle ou renommée : Masse d’armes tonitruante (3d8+8 contondant)",
+    "attaque nouvelle ou renommée : Nuage de tonnerre (3d6+8 tonnerre)",
+    "attaque disparue ou renommée : Morgenstern",
+    "attaque disparue ou renommée : Rocher",
+    "vol 0 → 4 cases"
+   ]
+  },
+  {
+   "id": "monstres-geant-des-tempetes",
+   "nom": "Géant des tempêtes",
+   "source": "SRD 5.2.1 FR, bloc « Géant des tempêtes »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 14,
+     "ca": 16,
+     "des_de_vie": "20d12+100",
+     "energie_max": 0,
+     "initiative": 7,
+     "pv_max": 230
+    },
+    "caracteristiques": {
+     "force": 29,
+     "dexterite": 14,
+     "constitution": 20,
+     "intelligence": 16,
+     "sagesse": 20,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 14,
+     "dexterite": 2,
+     "constitution": 10,
+     "intelligence": 3,
+     "sagesse": 10,
+     "charisme": 9
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 10,
+     "vol": 5,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée des orages",
+      "min": 13,
+      "max": 33,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 14,
+      "des": "4d6+9",
+      "degats_plus": {
+       "des": "3d8",
+       "min": 3,
+       "max": 24,
+       "type_degats": "foudre"
+      }
+     },
+     {
+      "nom": "Foudroiement",
+      "min": 11,
+      "max": 33,
+      "portee": 100,
+      "type_degats": "foudre",
+      "bonus": 14,
+      "des": "2d12+9",
+      "portee_longue": 100
+     }
+    ],
+    "attaques_multiples": "Le géant effectue deux attaques, réparties à sa guise entre Épée des orages et",
+    "fp": "13",
+    "xp_donnee": 10000,
+    "bonus_maitrise": 5,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 100,
+     "tonnerre": 100,
+     "froid": 50,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "vision_lucide": 6,
+     "perception_passive": 20
+    },
+    "taille": 3,
+    "competences": "Arcanes +8, Athlétisme +14, Histoire +8, Perception +10"
+   },
+   "ecarts_avec_2014": [
+    "initiative 2 → 7",
+    "attaque nouvelle ou renommée : Épée des orages (4d6+9 tranchant)",
+    "attaque nouvelle ou renommée : Foudroiement (2d12+9 foudre)",
+    "attaque disparue ou renommée : Épée à deux mains",
+    "attaque disparue ou renommée : Éclair",
+    "vol 0 → 5 cases"
+   ]
+  },
+  {
+   "id": "monstres-ettin",
+   "nom": "Ettin",
+   "source": "SRD 5.2.1 FR, bloc « Ettin »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 12,
+     "des_de_vie": "10d10+30",
+     "energie_max": 0,
+     "initiative": -1,
+     "pv_max": 85
+    },
+    "caracteristiques": {
+     "force": 21,
+     "dexterite": 8,
+     "constitution": 17,
+     "intelligence": 6,
+     "sagesse": 10,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 5,
+     "dexterite": -1,
+     "constitution": 3,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Hache d’armes",
+      "min": 7,
+      "max": 21,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 7,
+      "des": "2d8+5"
+     },
+     {
+      "nom": "Morgenstern",
+      "min": 7,
+      "max": 21,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 7,
+      "des": "2d8+5"
+     }
+    ],
+    "attaques_multiples": "L’ettin effectue une attaque de",
+    "fp": "4",
+    "xp_donnee": 1100,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "Assourdi",
+     "Aveuglé",
+     "Charmé",
+     "Effrayé",
+     "Étourdi",
+     "Inconscient"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 2,
+    "competences": "Perception +4"
+   },
+   "ecarts_avec_2014": [
+    "attaque nouvelle ou renommée : Hache d’armes (2d8+5 tranchant)",
+    "attaque disparue ou renommée : Hache d'armes"
+   ]
+  },
+  {
+   "id": "monstres-ogre",
+   "nom": "Ogre",
+   "source": "SRD 5.2.1 FR, bloc « Ogre »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 11,
+     "des_de_vie": "8d10+24",
+     "energie_max": 0,
+     "initiative": -1,
+     "pv_max": 68
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 8,
+     "constitution": 16,
+     "intelligence": 5,
+     "sagesse": 7,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": -1,
+     "constitution": 3,
+     "intelligence": -3,
+     "sagesse": -2,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Massue",
+      "min": 6,
+      "max": 20,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 6,
+      "des": "2d8+4"
+     },
+     {
+      "nom": "Javeline",
+      "min": 6,
+      "max": 16,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 6,
+      "des": "2d6+4",
+      "portee_longue": 24,
+      "portee_distance": 6
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 8
+    },
+    "taille": 2
+   },
+   "ecarts_avec_2014": [
+    "pv_max 59 → 68"
+   ]
+  },
+  {
+   "id": "monstres-troll",
+   "nom": "Troll",
+   "source": "SRD 5.2.1 FR, bloc « Troll »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 15,
+     "des_de_vie": "9d10+45",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 94
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 13,
+     "constitution": 20,
+     "intelligence": 7,
+     "sagesse": 9,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 1,
+     "constitution": 5,
+     "intelligence": -2,
+     "sagesse": -1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 6,
+      "max": 16,
+      "portee": 2,
+      "type_degats": "tranchant",
+      "bonus": 7,
+      "des": "2d6+4"
+     }
+    ],
+    "attaques_multiples": "Le troll effectue trois attaques de Saignée.",
+    "fp": "5",
+    "xp_donnee": 1800,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 15
+    },
+    "taille": 2,
+    "competences": "Perception +5"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 84 → 94",
+    "attaque nouvelle ou renommée : Saignée (2d6+4 tranchant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Griffe"
+   ]
+  },
+  {
+   "id": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "nom": "PNJ combattants (garde, bandit, chef bandit, chevalier, vétéran, gladiateur, berserker)",
+   "source": "SRD 5.2.1 FR, bloc « Vétéran »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 17,
+     "des_de_vie": "10d8+20",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 65
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 13,
+     "constitution": 14,
+     "intelligence": 10,
+     "sagesse": 11,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 2,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée à deux mains",
+      "min": 5,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "2d6+3"
+     },
+     {
+      "nom": "Arbalète lourde",
+      "min": 3,
+      "max": 21,
+      "portee": 20,
+      "type_degats": "perforant",
+      "bonus": 3,
+      "des": "2d10+1",
+      "portee_longue": 80
+     }
+    ],
+    "attaques_multiples": "Le soldat effectue deux attaques d’Épée à deux mains ou d’Arbalète lourde.",
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "taille": 1,
+    "competences": "Athlétisme +5, Perception +2"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 58 → 65",
+    "initiative 1 → 3",
+    "attaque nouvelle ou renommée : Épée à deux mains (2d6+3 tranchant)",
+    "Arbalète lourde 2-11 → 3-21",
+    "attaque disparue ou renommée : Épée longue",
+    "attaque disparue ou renommée : Épée courte"
+   ],
+   "variantes": [
+    {
+     "nom_srd52": "Garde",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 3,
+       "ca": 16,
+       "des_de_vie": "2d8+2",
+       "energie_max": 0,
+       "initiative": 1,
+       "pv_max": 11
+      },
+      "caracteristiques": {
+       "force": 13,
+       "dexterite": 12,
+       "constitution": 12,
+       "intelligence": 10,
+       "sagesse": 11,
+       "charisme": 10
+      },
+      "jets_de_sauvegarde": {
+       "force": 1,
+       "dexterite": 1,
+       "constitution": 1,
+       "intelligence": 0,
+       "sagesse": 0,
+       "charisme": 0
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Lance",
+        "min": 2,
+        "max": 7,
+        "portee": 1,
+        "type_degats": "perforant",
+        "bonus": 3,
+        "des": "1d6+1",
+        "portee_longue": 12,
+        "portee_distance": 4
+       }
+      ],
+      "fp": "1/8",
+      "xp_donnee": 25,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 12
+      },
+      "taille": 1,
+      "competences": "Perception +2"
+     }
+    },
+    {
+     "nom_srd52": "Bandit",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 3,
+       "ca": 12,
+       "des_de_vie": "2d8+2",
+       "energie_max": 0,
+       "initiative": 1,
+       "pv_max": 11
+      },
+      "caracteristiques": {
+       "force": 11,
+       "dexterite": 12,
+       "constitution": 12,
+       "intelligence": 10,
+       "sagesse": 10,
+       "charisme": 10
+      },
+      "jets_de_sauvegarde": {
+       "force": 0,
+       "dexterite": 1,
+       "constitution": 1,
+       "intelligence": 0,
+       "sagesse": 0,
+       "charisme": 0
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Cimeterre",
+        "min": 2,
+        "max": 7,
+        "portee": 1,
+        "type_degats": "tranchant",
+        "bonus": 3,
+        "des": "1d6+1"
+       },
+       {
+        "nom": "Arbalète légère",
+        "min": 2,
+        "max": 9,
+        "portee": 16,
+        "type_degats": "perforant",
+        "bonus": 3,
+        "des": "1d8+1",
+        "portee_longue": 64
+       }
+      ],
+      "fp": "1/8",
+      "xp_donnee": 25,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 10
+      },
+      "taille": 1
+     }
+    },
+    {
+     "nom_srd52": "Chef de bande",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 5,
+       "ca": 15,
+       "des_de_vie": "8d8+16",
+       "energie_max": 0,
+       "initiative": 3,
+       "pv_max": 52
+      },
+      "caracteristiques": {
+       "force": 15,
+       "dexterite": 16,
+       "constitution": 14,
+       "intelligence": 14,
+       "sagesse": 11,
+       "charisme": 14
+      },
+      "jets_de_sauvegarde": {
+       "force": 4,
+       "dexterite": 5,
+       "constitution": 2,
+       "intelligence": 2,
+       "sagesse": 2,
+       "charisme": 2
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Cimeterre",
+        "min": 4,
+        "max": 9,
+        "portee": 1,
+        "type_degats": "tranchant",
+        "bonus": 5,
+        "des": "1d6+3"
+       },
+       {
+        "nom": "Pistolet",
+        "min": 4,
+        "max": 13,
+        "portee": 6,
+        "type_degats": "perforant",
+        "bonus": 5,
+        "des": "1d10+3",
+        "portee_longue": 18
+       }
+      ],
+      "attaques_multiples": "Le bandit effectue deux attaques, réparties à sa guise entre Cimeterre et Pistolet.",
+      "fp": "2",
+      "xp_donnee": 450,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 10
+      },
+      "taille": 1,
+      "competences": "Athlétisme +4, Tromperie +4"
+     }
+    },
+    {
+     "nom_srd52": "Chevalier",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 5,
+       "ca": 18,
+       "des_de_vie": "8d8+16",
+       "energie_max": 0,
+       "initiative": 0,
+       "pv_max": 52
+      },
+      "caracteristiques": {
+       "force": 16,
+       "dexterite": 11,
+       "constitution": 14,
+       "intelligence": 11,
+       "sagesse": 11,
+       "charisme": 15
+      },
+      "jets_de_sauvegarde": {
+       "force": 3,
+       "dexterite": 0,
+       "constitution": 4,
+       "intelligence": 0,
+       "sagesse": 2,
+       "charisme": 2
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Épée à deux mains",
+        "min": 5,
+        "max": 15,
+        "portee": 1,
+        "type_degats": "tranchant",
+        "bonus": 5,
+        "des": "2d6+3",
+        "degats_plus": {
+         "des": "1d8",
+         "min": 1,
+         "max": 8,
+         "type_degats": "radiant"
+        }
+       },
+       {
+        "nom": "Arbalète lourde",
+        "min": 2,
+        "max": 20,
+        "portee": 20,
+        "type_degats": "perforant",
+        "bonus": 2,
+        "des": "2d10",
+        "portee_longue": 80,
+        "degats_plus": {
+         "des": "1d8",
+         "min": 1,
+         "max": 8,
+         "type_degats": "radiant"
+        }
+       }
+      ],
+      "attaques_multiples": "Le chevalier effectue deux attaques, réparties à sa guise entre Épée à deux mains et Arbalète lourde.",
+      "fp": "3",
+      "xp_donnee": 700,
+      "bonus_maitrise": 2,
+      "immunites_etats": [
+       "Effrayé"
+      ],
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 10
+      },
+      "taille": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "monstres-pnj-discrets-eclaireur-espion-assassin",
+   "nom": "PNJ discrets (éclaireur, espion, assassin)",
+   "source": "SRD 5.2.1 FR, bloc « Espion »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "6d8",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 27
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 15,
+     "constitution": 10,
+     "intelligence": 12,
+     "sagesse": 14,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": 1,
+     "sagesse": 2,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 6
+    },
+    "attaques": [
+     {
+      "nom": "Épée courte",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     },
+     {
+      "nom": "Arbalète de poing",
+      "min": 3,
+      "max": 8,
+      "portee": 6,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2",
+      "portee_longue": 24,
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 16
+    },
+    "taille": 1,
+    "competences": "Discrétion +6, Escamotage +4, Intuition +4, Investigation +5, Perception +6, Tromperie +5"
+   },
+   "ecarts_avec_2014": [
+    "initiative 2 → 4"
+   ],
+   "variantes": [
+    {
+     "nom_srd52": "Éclaireur",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 4,
+       "ca": 13,
+       "des_de_vie": "3d8+3",
+       "energie_max": 0,
+       "initiative": 2,
+       "pv_max": 16
+      },
+      "caracteristiques": {
+       "force": 11,
+       "dexterite": 14,
+       "constitution": 12,
+       "intelligence": 11,
+       "sagesse": 13,
+       "charisme": 11
+      },
+      "jets_de_sauvegarde": {
+       "force": 0,
+       "dexterite": 2,
+       "constitution": 1,
+       "intelligence": 0,
+       "sagesse": 1,
+       "charisme": 0
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Épée courte",
+        "min": 3,
+        "max": 8,
+        "portee": 1,
+        "type_degats": "perforant",
+        "bonus": 4,
+        "des": "1d6+2"
+       },
+       {
+        "nom": "Arc long",
+        "min": 3,
+        "max": 10,
+        "portee": 30,
+        "type_degats": "perforant",
+        "bonus": 4,
+        "des": "1d8+2",
+        "portee_longue": 120
+       }
+      ],
+      "attaques_multiples": "L’éclaireur effectue deux attaques, réparties à sa guise entre Épée courte et Arc long.",
+      "fp": "1/2",
+      "xp_donnee": 100,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 15
+      },
+      "taille": 1,
+      "competences": "Discrétion +6, Nature +4, Perception +5, Survie +5"
+     }
+    },
+    {
+     "nom_srd52": "Assassin",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 7,
+       "ca": 16,
+       "des_de_vie": "15d8+30",
+       "energie_max": 0,
+       "initiative": 10,
+       "pv_max": 97
+      },
+      "caracteristiques": {
+       "force": 11,
+       "dexterite": 18,
+       "constitution": 14,
+       "intelligence": 16,
+       "sagesse": 11,
+       "charisme": 10
+      },
+      "jets_de_sauvegarde": {
+       "force": 0,
+       "dexterite": 7,
+       "constitution": 2,
+       "intelligence": 6,
+       "sagesse": 0,
+       "charisme": 0
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Épée courte",
+        "min": 5,
+        "max": 10,
+        "portee": 1,
+        "type_degats": "perforant",
+        "bonus": 7,
+        "des": "1d6+4",
+        "degats_plus": {
+         "des": "5d6",
+         "min": 5,
+         "max": 30,
+         "type_degats": "poison"
+        }
+       },
+       {
+        "nom": "Arbalète légère",
+        "min": 5,
+        "max": 12,
+        "portee": 16,
+        "type_degats": "perforant",
+        "bonus": 7,
+        "des": "1d8+4",
+        "portee_longue": 64,
+        "degats_plus": {
+         "des": "6d6",
+         "min": 6,
+         "max": 36,
+         "type_degats": "poison"
+        }
+       }
+      ],
+      "attaques_multiples": "L’assassin effectue trois attaques, réparties à sa guise entre Épée courte et Arbalète légère.",
+      "fp": "8",
+      "xp_donnee": 3900,
+      "bonus_maitrise": 3,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 50,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 16
+      },
+      "taille": 1,
+      "competences": "Acrobaties +7, Discrétion +10, Perception +6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "monstres-pnj-civils-noble-roturier",
+   "nom": "PNJ civils (noble, roturier)",
+   "source": "SRD 5.2.1 FR, bloc « Roturier »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 2,
+     "ca": 10,
+     "des_de_vie": "1d8",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 4
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 10,
+     "constitution": 10,
+     "intelligence": 10,
+     "sagesse": 10,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 0,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Gourdin",
+      "min": 1,
+      "max": 4,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 2,
+      "des": "1d4"
+     }
+    ],
+    "fp": "0",
+    "xp_donnee": 10,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [],
+   "variantes": [
+    {
+     "nom_srd52": "Noble",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 3,
+       "ca": 15,
+       "des_de_vie": "2d8",
+       "energie_max": 0,
+       "initiative": 1,
+       "pv_max": 9
+      },
+      "caracteristiques": {
+       "force": 11,
+       "dexterite": 12,
+       "constitution": 11,
+       "intelligence": 12,
+       "sagesse": 14,
+       "charisme": 16
+      },
+      "jets_de_sauvegarde": {
+       "force": 0,
+       "dexterite": 1,
+       "constitution": 0,
+       "intelligence": 1,
+       "sagesse": 2,
+       "charisme": 3
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Rapière",
+        "min": 2,
+        "max": 9,
+        "portee": 1,
+        "type_degats": "perforant",
+        "bonus": 3,
+        "des": "1d8+1"
+       }
+      ],
+      "fp": "1/8",
+      "xp_donnee": 25,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 12
+      },
+      "taille": 1,
+      "competences": "Intuition +4, Persuasion +5, Tromperie +5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+   "nom": "PNJ religieux (cultiste, fanatique, acolyte, prêtre, druide)",
+   "source": "SRD 5.2.1 FR, bloc « Prêtre »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "7d8+7",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 38
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 10,
+     "constitution": 12,
+     "intelligence": 13,
+     "sagesse": 16,
+     "charisme": 13
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 0,
+     "constitution": 1,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Masse d’armes",
+      "min": 4,
+      "max": 9,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 5,
+      "des": "1d6+3",
+      "degats_plus": {
+       "des": "2d4",
+       "min": 2,
+       "max": 8,
+       "type_degats": "radiant"
+      }
+     },
+     {
+      "nom": "Flamme radiante",
+      "min": 2,
+      "max": 20,
+      "portee": 12,
+      "type_degats": "radiant",
+      "bonus": 5,
+      "des": "2d10",
+      "portee_longue": 12
+     }
+    ],
+    "attaques_multiples": "Le prêtre effectue deux attaques, réparties à sa guise entre Masse d’armes et Flamme radiante.",
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 15
+    },
+    "taille": 1,
+    "competences": "Médecine +7, Perception +5, Religion +5"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 27 → 38",
+    "bonus_attaque 2 → 5",
+    "attaque nouvelle ou renommée : Masse d’armes (1d6+3 contondant)",
+    "attaque nouvelle ou renommée : Flamme radiante (2d10 radiant)",
+    "attaque disparue ou renommée : Masse",
+    "attaque disparue ou renommée : Flamme sacrée",
+    "marche 5 → 6 cases"
+   ],
+   "variantes": [
+    {
+     "nom_srd52": "Sectateur",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 3,
+       "ca": 12,
+       "des_de_vie": "2d8",
+       "energie_max": 0,
+       "initiative": 1,
+       "pv_max": 9
+      },
+      "caracteristiques": {
+       "force": 11,
+       "dexterite": 12,
+       "constitution": 10,
+       "intelligence": 10,
+       "sagesse": 11,
+       "charisme": 10
+      },
+      "jets_de_sauvegarde": {
+       "force": 0,
+       "dexterite": 1,
+       "constitution": 0,
+       "intelligence": 0,
+       "sagesse": 2,
+       "charisme": 0
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Serpe rituelle",
+        "min": 2,
+        "max": 5,
+        "portee": 1,
+        "type_degats": "tranchant",
+        "bonus": 3,
+        "des": "1d4+1"
+       }
+      ],
+      "fp": "1/8",
+      "xp_donnee": 25,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 10
+      },
+      "taille": 1,
+      "competences": "Religion +2, Tromperie +2"
+     }
+    },
+    {
+     "nom_srd52": "Fanatique de secte",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 4,
+       "ca": 13,
+       "des_de_vie": "8d8+8",
+       "energie_max": 0,
+       "initiative": 2,
+       "pv_max": 44
+      },
+      "caracteristiques": {
+       "force": 11,
+       "dexterite": 14,
+       "constitution": 12,
+       "intelligence": 10,
+       "sagesse": 14,
+       "charisme": 13
+      },
+      "jets_de_sauvegarde": {
+       "force": 0,
+       "dexterite": 2,
+       "constitution": 1,
+       "intelligence": 0,
+       "sagesse": 4,
+       "charisme": 1
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Lame de pacte",
+        "min": 3,
+        "max": 10,
+        "portee": 1,
+        "type_degats": "tranchant",
+        "bonus": 4,
+        "des": "1d8+2",
+        "degats_plus": {
+         "des": "2d6",
+         "min": 2,
+         "max": 12,
+         "type_degats": "necrotique"
+        }
+       }
+      ],
+      "fp": "2",
+      "xp_donnee": 450,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 12
+      },
+      "taille": 1,
+      "competences": "Persuasion +3, Religion +2, Tromperie +3"
+     }
+    },
+    {
+     "nom_srd52": "Acolyte",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 4,
+       "ca": 13,
+       "des_de_vie": "2d8+2",
+       "energie_max": 0,
+       "initiative": 0,
+       "pv_max": 11
+      },
+      "caracteristiques": {
+       "force": 14,
+       "dexterite": 10,
+       "constitution": 12,
+       "intelligence": 10,
+       "sagesse": 14,
+       "charisme": 11
+      },
+      "jets_de_sauvegarde": {
+       "force": 2,
+       "dexterite": 0,
+       "constitution": 1,
+       "intelligence": 0,
+       "sagesse": 2,
+       "charisme": 0
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Masse d’armes",
+        "min": 3,
+        "max": 8,
+        "portee": 1,
+        "type_degats": "contondant",
+        "bonus": 4,
+        "des": "1d6+2",
+        "degats_plus": {
+         "des": "1d4",
+         "min": 1,
+         "max": 4,
+         "type_degats": "radiant"
+        }
+       },
+       {
+        "nom": "Flamme radiante",
+        "min": 2,
+        "max": 12,
+        "portee": 12,
+        "type_degats": "radiant",
+        "bonus": 4,
+        "des": "2d6",
+        "portee_longue": 12
+       }
+      ],
+      "fp": "1/4",
+      "xp_donnee": 50,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 12
+      },
+      "taille": 1,
+      "competences": "Médecine +4, Religion +2"
+     }
+    },
+    {
+     "nom_srd52": "Druide",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 5,
+       "ca": 13,
+       "des_de_vie": "8d8+8",
+       "energie_max": 0,
+       "initiative": 1,
+       "pv_max": 44
+      },
+      "caracteristiques": {
+       "force": 10,
+       "dexterite": 12,
+       "constitution": 13,
+       "intelligence": 12,
+       "sagesse": 16,
+       "charisme": 11
+      },
+      "jets_de_sauvegarde": {
+       "force": 0,
+       "dexterite": 1,
+       "constitution": 1,
+       "intelligence": 1,
+       "sagesse": 3,
+       "charisme": 0
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Bâton-lierre",
+        "min": 4,
+        "max": 11,
+        "portee": 1,
+        "type_degats": "contondant",
+        "bonus": 5,
+        "des": "1d8+3",
+        "degats_plus": {
+         "des": "1d4",
+         "min": 1,
+         "max": 4,
+         "type_degats": "poison"
+        }
+       },
+       {
+        "nom": "Éclat verdoyant",
+        "min": 3,
+        "max": 18,
+        "portee": 18,
+        "type_degats": "radiant",
+        "bonus": 5,
+        "des": "3d6",
+        "portee_longue": 18
+       }
+      ],
+      "attaques_multiples": "Le druide effectue deux attaques, réparties à sa guise entre Bâton-lierre et Éclat verdoyant.",
+      "fp": "2",
+      "xp_donnee": 450,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 15
+      },
+      "taille": 1,
+      "competences": "Médecine +5, Nature +3, Perception +5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "monstres-pnj-mages-mage-archimage",
+   "nom": "PNJ mages (mage, archimage)",
+   "source": "SRD 5.2.1 FR, bloc « Mage »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 15,
+     "des_de_vie": "18d8",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 81
+    },
+    "caracteristiques": {
+     "force": 9,
+     "dexterite": 14,
+     "constitution": 11,
+     "intelligence": 17,
+     "sagesse": 12,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": -1,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": 6,
+     "sagesse": 4,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Jaillissement arcanique",
+      "min": 6,
+      "max": 27,
+      "portee": 1,
+      "type_degats": "force",
+      "bonus": 6,
+      "des": "3d8+3",
+      "portee_longue": 24,
+      "portee_distance": 24
+     }
+    ],
+    "attaques_multiples": "Le mage effectue trois attaques de",
+    "fp": "6",
+    "xp_donnee": 2300,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 14
+    },
+    "taille": 1,
+    "competences": "Arcanes +6, Histoire +6, Perception +4"
+   },
+   "ecarts_avec_2014": [
+    "ca 12 → 15",
+    "pv_max 40 → 81",
+    "bonus_attaque 5 → 6",
+    "attaque nouvelle ou renommée : Jaillissement arcanique (3d8+3 force)",
+    "attaque disparue ou renommée : Dague",
+    "attaque disparue ou renommée : Boule de feu"
+   ],
+   "variantes": [
+    {
+     "nom_srd52": "Archimage",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 9,
+       "ca": 17,
+       "des_de_vie": "31d8+31",
+       "energie_max": 0,
+       "initiative": 7,
+       "pv_max": 170
+      },
+      "caracteristiques": {
+       "force": 10,
+       "dexterite": 14,
+       "constitution": 12,
+       "intelligence": 20,
+       "sagesse": 15,
+       "charisme": 16
+      },
+      "jets_de_sauvegarde": {
+       "force": 0,
+       "dexterite": 2,
+       "constitution": 1,
+       "intelligence": 9,
+       "sagesse": 6,
+       "charisme": 3
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Jaillissement arcanique",
+        "min": 9,
+        "max": 45,
+        "portee": 1,
+        "type_degats": "force",
+        "bonus": 9,
+        "des": "4d10+5",
+        "portee_longue": 30,
+        "portee_distance": 30
+       }
+      ],
+      "attaques_multiples": "L’archimage effectue quatre attaques de Jaillissement arcanique.",
+      "fp": "12",
+      "xp_donnee": 8000,
+      "bonus_maitrise": 4,
+      "immunites_etats": [
+       "Charmé (avec esprit impénétrable)"
+      ],
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 100
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 0,
+       "perception_passive": 16
+      },
+      "taille": 1,
+      "competences": "Arcanes +13, Histoire +9, Perception +6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "monstres-gobelin",
+   "nom": "Gobelin",
+   "source": "SRD 5.2.1 FR, bloc « Combattant gobelin »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 15,
+     "des_de_vie": "3d6",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 10
+    },
+    "caracteristiques": {
+     "force": 8,
+     "dexterite": 15,
+     "constitution": 10,
+     "intelligence": 10,
+     "sagesse": 8,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": -1,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": -1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Cimeterre",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 4,
+      "des": "1d6+2"
+     },
+     {
+      "nom": "Arc court",
+      "min": 3,
+      "max": 8,
+      "portee": 16,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2",
+      "portee_longue": 64
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 9
+    },
+    "taille": 1,
+    "competences": "Discrétion +6"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 7 → 10"
+   ],
+   "variantes": [
+    {
+     "nom_srd52": "Sbire gobelin",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 4,
+       "ca": 12,
+       "des_de_vie": "2d6",
+       "energie_max": 0,
+       "initiative": 2,
+       "pv_max": 7
+      },
+      "caracteristiques": {
+       "force": 8,
+       "dexterite": 15,
+       "constitution": 10,
+       "intelligence": 10,
+       "sagesse": 8,
+       "charisme": 8
+      },
+      "jets_de_sauvegarde": {
+       "force": -1,
+       "dexterite": 2,
+       "constitution": 0,
+       "intelligence": 0,
+       "sagesse": -1,
+       "charisme": -1
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Dague",
+        "min": 3,
+        "max": 6,
+        "portee": 1,
+        "type_degats": "perforant",
+        "bonus": 4,
+        "des": "1d4+2",
+        "portee_longue": 12,
+        "portee_distance": 4
+       }
+      ],
+      "fp": "1/8",
+      "xp_donnee": 25,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 12,
+       "perception_passive": 9
+      },
+      "taille": 1,
+      "competences": "Discrétion +6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "monstres-hobgobelin",
+   "nom": "Hobgobelin",
+   "source": "SRD 5.2.1 FR, bloc « Combattant hobgobelin »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 18,
+     "des_de_vie": "2d8+2",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 11
+    },
+    "caracteristiques": {
+     "force": 13,
+     "dexterite": 12,
+     "constitution": 12,
+     "intelligence": 10,
+     "sagesse": 10,
+     "charisme": 9
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée longue",
+      "min": 3,
+      "max": 21,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 3,
+      "des": "2d10+1"
+     },
+     {
+      "nom": "Arc long",
+      "min": 2,
+      "max": 9,
+      "portee": 30,
+      "type_degats": "perforant",
+      "bonus": 3,
+      "des": "1d8+1",
+      "portee_longue": 120,
+      "degats_plus": {
+       "des": "3d4",
+       "min": 3,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "initiative 1 → 3",
+    "Épée longue 2-9 → 3-21"
+   ],
+   "variantes": [
+    {
+     "nom_srd52": "Capitaine hobgobelin",
+     "fiche": {
+      "stats_combat": {
+       "bonus_attaque": 4,
+       "ca": 17,
+       "des_de_vie": "9d8+18",
+       "energie_max": 0,
+       "initiative": 4,
+       "pv_max": 58
+      },
+      "caracteristiques": {
+       "force": 15,
+       "dexterite": 14,
+       "constitution": 14,
+       "intelligence": 12,
+       "sagesse": 10,
+       "charisme": 13
+      },
+      "jets_de_sauvegarde": {
+       "force": 2,
+       "dexterite": 2,
+       "constitution": 2,
+       "intelligence": 1,
+       "sagesse": 0,
+       "charisme": 1
+      },
+      "mouvement": {
+       "marche": 6,
+       "nage": 0,
+       "vol": 0,
+       "fouissement": 0
+      },
+      "attaques": [
+       {
+        "nom": "Épée à deux mains",
+        "min": 4,
+        "max": 14,
+        "portee": 1,
+        "type_degats": "tranchant",
+        "bonus": 4,
+        "des": "2d6+2",
+        "degats_plus": {
+         "des": "1d6",
+         "min": 1,
+         "max": 6,
+         "type_degats": "poison"
+        }
+       },
+       {
+        "nom": "Arc long",
+        "min": 3,
+        "max": 10,
+        "portee": 30,
+        "type_degats": "perforant",
+        "bonus": 4,
+        "des": "1d8+2",
+        "portee_longue": 120,
+        "degats_plus": {
+         "des": "2d4",
+         "min": 2,
+         "max": 8,
+         "type_degats": "poison"
+        }
+       }
+      ],
+      "attaques_multiples": "Le hobgobelin effectue deux attaques, réparties à sa guise entre Épée à deux mains et Arc long.",
+      "fp": "3",
+      "xp_donnee": 700,
+      "bonus_maitrise": 2,
+      "resistances": {
+       "perforant": 0,
+       "tranchant": 0,
+       "contondant": 0,
+       "radiant": 0,
+       "necrotique": 0,
+       "force": 0,
+       "foudre": 0,
+       "tonnerre": 0,
+       "froid": 0,
+       "feu": 0,
+       "acide": 0,
+       "poison": 0,
+       "psychique": 0
+      },
+      "sens": {
+       "odorat": 0,
+       "vision": 12,
+       "vision_nuit": 12,
+       "perception_passive": 10
+      },
+      "taille": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "monstres-gobelours",
+   "nom": "Gobelours",
+   "source": "SRD 5.2.1 FR, bloc « Combattant gobelours »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 14,
+     "des_de_vie": "6d8+6",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 33
+    },
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 14,
+     "constitution": 13,
+     "intelligence": 8,
+     "sagesse": 11,
+     "charisme": 9
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": -1,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Empoignade",
+      "min": 4,
+      "max": 14,
+      "portee": 2,
+      "type_degats": "contondant",
+      "bonus": 4,
+      "des": "2d6+2"
+     },
+     {
+      "nom": "Marteau léger",
+      "min": 5,
+      "max": 14,
+      "portee": 2,
+      "type_degats": "contondant",
+      "bonus": 4,
+      "des": "3d4+2",
+      "portee_longue": 12,
+      "portee_distance": 4
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1,
+    "competences": "Discrétion +6, Survie +2"
+   },
+   "ecarts_avec_2014": [
+    "ca 16 → 14",
+    "pv_max 27 → 33",
+    "attaque nouvelle ou renommée : Empoignade (2d6+2 contondant)",
+    "attaque nouvelle ou renommée : Marteau léger (3d4+2 contondant)",
+    "attaque disparue ou renommée : Morgenstern",
+    "attaque disparue ou renommée : Javeline"
+   ]
+  },
+  {
+   "id": "monstres-kobold",
+   "nom": "Kobold",
+   "source": "SRD 5.2.1 FR, bloc « Combattant kobold »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 14,
+     "des_de_vie": "3d6-3",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 7
+    },
+    "caracteristiques": {
+     "force": 7,
+     "dexterite": 15,
+     "constitution": 9,
+     "intelligence": 8,
+     "sagesse": 7,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": -2,
+     "dexterite": 2,
+     "constitution": -1,
+     "intelligence": -1,
+     "sagesse": -2,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Dague",
+      "min": 3,
+      "max": 6,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d4+2",
+      "portee_longue": 12,
+      "portee_distance": 4
+     }
+    ],
+    "fp": "1/8",
+    "xp_donnee": 25,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 8
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "ca 12 → 14",
+    "pv_max 5 → 7",
+    "attaque disparue ou renommée : Fronde"
+   ]
+  },
+  {
+   "id": "monstres-gnoll",
+   "nom": "Gnoll",
+   "source": "SRD 5.2.1 FR, bloc « Combattant gnoll »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 15,
+     "des_de_vie": "6d8",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 27
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 12,
+     "constitution": 11,
+     "intelligence": 6,
+     "sagesse": 10,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 1,
+     "constitution": 0,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2"
+     },
+     {
+      "nom": "Arc en os",
+      "min": 2,
+      "max": 11,
+      "portee": 30,
+      "type_degats": "perforant",
+      "bonus": 3,
+      "des": "1d10+1",
+      "portee_longue": 120
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "pv_max 22 → 27",
+    "attaque nouvelle ou renommée : Saignée (1d6+2 perforant)",
+    "attaque nouvelle ou renommée : Arc en os (1d10+1 perforant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Lance",
+    "attaque disparue ou renommée : Arc long"
+   ]
+  },
+  {
+   "id": "monstres-loup-garou",
+   "nom": "Loup-garou",
+   "source": "SRD 5.2.1 FR, bloc « Loup-garou »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 15,
+     "des_de_vie": "11d8+22",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 71
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 14,
+     "constitution": 14,
+     "intelligence": 10,
+     "sagesse": 11,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 2,
+     "constitution": 2,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Éraflure",
+      "min": 5,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "2d6+3"
+     },
+     {
+      "nom": "Morsure",
+      "min": 5,
+      "max": 19,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "2d8+3",
+      "note": "forme de loup ou hybride uniquement"
+     },
+     {
+      "nom": "Arc long",
+      "min": 4,
+      "max": 18,
+      "portee": 30,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "2d8+2",
+      "portee_longue": 120,
+      "note": "forme humanoïde ou hybride uniquement"
+     }
+    ],
+    "attaques_multiples": "Le loup-garou effectue deux attaques, réparties à sa guise entre Éraflure et Arc long. Il peut en remplacer une par une attaque de Morsure.",
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 1,
+    "competences": "Discrétion +4, Perception +4"
+   },
+   "ecarts_avec_2014": [
+    "ca 12 → 15",
+    "pv_max 58 → 71",
+    "bonus_attaque 4 → 5",
+    "initiative 1 → 4",
+    "attaque nouvelle ou renommée : Éraflure (2d6+3 tranchant)",
+    "Morsure 3-10 → 5-19",
+    "attaque nouvelle ou renommée : Arc long (2d8+2 perforant)",
+    "attaque disparue ou renommée : Griffes",
+    "marche 6 → 8 cases",
+    "résistance perforant 50 → 0",
+    "résistance tranchant 50 → 0",
+    "résistance contondant 50 → 0"
+   ]
+  },
+  {
+   "id": "monstres-ankheg",
+   "nom": "Ankheg",
+   "source": "SRD 5.2.1 FR, bloc « Ankheg »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 14,
+     "des_de_vie": "6d10+12",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 45
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 11,
+     "constitution": 14,
+     "intelligence": 1,
+     "sagesse": 13,
+     "charisme": 6
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 0,
+     "constitution": 2,
+     "intelligence": -5,
+     "sagesse": 1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 2
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 5,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "2d6+3",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "acide"
+      }
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_des_vibrations": 12,
+     "perception_passive": 11
+    },
+    "taille": 2
+   },
+   "ecarts_avec_2014": [
+    "pv_max 39 → 45",
+    "Morsure 6-21 → 5-15",
+    "attaque disparue ou renommée : Jet d'acide"
+   ]
+  },
+  {
+   "id": "monstres-bulette",
+   "nom": "Bulette",
+   "source": "SRD 5.2.1 FR, bloc « Bulette »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 17,
+     "des_de_vie": "9d10+45",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 94
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 11,
+     "constitution": 21,
+     "intelligence": 2,
+     "sagesse": 10,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 0,
+     "constitution": 5,
+     "intelligence": -4,
+     "sagesse": 0,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 8
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 6,
+      "max": 28,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 7,
+      "des": "2d12+4"
+     }
+    ],
+    "attaques_multiples": "La bulette effectue deux attaques de Morsure.",
+    "fp": "5",
+    "xp_donnee": 1800,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_des_vibrations": 24,
+     "perception_passive": 16
+    },
+    "taille": 2,
+    "competences": "Perception +6"
+   },
+   "ecarts_avec_2014": [
+    "Morsure 8-52 → 6-28"
+   ]
+  },
+  {
+   "id": "monstres-centaure",
+   "nom": "Centaure",
+   "source": "SRD 5.2.1 FR, bloc « Soldat centaure »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 16,
+     "des_de_vie": "6d10+12",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 45
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 14,
+     "constitution": 14,
+     "intelligence": 9,
+     "sagesse": 13,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 2,
+     "constitution": 2,
+     "intelligence": -1,
+     "sagesse": 1,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Pique",
+      "min": 5,
+      "max": 14,
+      "portee": 2,
+      "type_degats": "perforant",
+      "bonus": 6,
+      "des": "1d10+4"
+     },
+     {
+      "nom": "Arc long",
+      "min": 3,
+      "max": 10,
+      "portee": 30,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d8+2",
+      "portee_longue": 120
+     }
+    ],
+    "attaques_multiples": "Le centaure effectue deux attaques, réparties à sa guise entre Pique et Arc long.",
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 13
+    },
+    "taille": 2,
+    "competences": "Athlétisme +6, Perception +3"
+   },
+   "ecarts_avec_2014": [
+    "ca 12 → 16",
+    "Arc long 4-18 → 3-10",
+    "attaque disparue ou renommée : Sabots"
+   ]
+  },
+  {
+   "id": "monstres-chimere",
+   "nom": "Chimère",
+   "source": "SRD 5.2.1 FR, bloc « Chimère »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 14,
+     "des_de_vie": "12d10+48",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 114
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 11,
+     "constitution": 19,
+     "intelligence": 3,
+     "sagesse": 14,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 0,
+     "constitution": 4,
+     "intelligence": -4,
+     "sagesse": 2,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup de bélier",
+      "min": 5,
+      "max": 16,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 7,
+      "des": "1d12+4"
+     },
+     {
+      "nom": "Griffe",
+      "min": 5,
+      "max": 10,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 7,
+      "des": "1d6+4"
+     },
+     {
+      "nom": "Morsure",
+      "min": 6,
+      "max": 16,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 7,
+      "des": "2d6+4"
+     }
+    ],
+    "attaques_multiples": "La chimère effectue trois attaques : une de Coup de bélier, une de Griffe et une de",
+    "fp": "6",
+    "xp_donnee": 2300,
+    "bonus_maitrise": 3,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 18
+    },
+    "taille": 2,
+    "competences": "Perception +8"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 102 → 114",
+    "attaque nouvelle ou renommée : Coup de bélier (1d12+4 contondant)",
+    "attaque nouvelle ou renommée : Griffe (1d6+4 tranchant)",
+    "attaque disparue ou renommée : Cornes",
+    "attaque disparue ou renommée : Griffes",
+    "attaque disparue ou renommée : Souffle"
+   ]
+  },
+  {
+   "id": "monstres-cocatrix",
+   "nom": "Cocatrix",
+   "source": "SRD 5.2.1 FR, bloc « Cockatrice »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 11,
+     "des_de_vie": "5d6+5",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 6,
+     "dexterite": 12,
+     "constitution": 12,
+     "intelligence": 2,
+     "sagesse": 13,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": -2,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 8,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure pétrifiante",
+      "min": 2,
+      "max": 5,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 3,
+      "des": "1d4+1"
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "Pétrifié"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 11
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "pv_max 21 → 22",
+    "attaque nouvelle ou renommée : Morsure pétrifiante (1d4+1 perforant)",
+    "attaque disparue ou renommée : Bec"
+   ]
+  },
+  {
+   "id": "monstres-ettercap",
+   "nom": "Ettercap",
+   "source": "SRD 5.2.1 FR, bloc « Ettercap »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 13,
+     "des_de_vie": "8d8+8",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 44
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 15,
+     "constitution": 13,
+     "intelligence": 7,
+     "sagesse": 12,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": -2,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 6
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 4,
+      "max": 10,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 4,
+      "des": "2d4+2"
+     },
+     {
+      "nom": "Morsure",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2",
+      "degats_plus": {
+       "des": "1d4",
+       "min": 1,
+       "max": 4,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "attaques_multiples": "L’ettercap effectue une attaque de",
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 1,
+    "competences": "Discrétion +4, Perception +3, Survie +3"
+   },
+   "ecarts_avec_2014": [
+    "attaque nouvelle ou renommée : Griffe (2d4+2 tranchant)",
+    "Morsure 4-18 → 3-8",
+    "attaque disparue ou renommée : Griffes"
+   ]
+  },
+  {
+   "id": "monstres-griffon",
+   "nom": "Griffon",
+   "source": "SRD 5.2.1 FR, bloc « Griffon »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 12,
+     "des_de_vie": "7d10+21",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 59
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 15,
+     "constitution": 16,
+     "intelligence": 2,
+     "sagesse": 13,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 2,
+     "constitution": 3,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 5,
+      "max": 12,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 6,
+      "des": "1d8+4"
+     }
+    ],
+    "attaques_multiples": "Le griffon effectue deux attaques de Saignée.",
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 15
+    },
+    "taille": 2,
+    "competences": "Perception +5"
+   },
+   "ecarts_avec_2014": [
+    "attaque nouvelle ou renommée : Saignée (1d8+4 perforant)",
+    "attaque disparue ou renommée : Bec",
+    "attaque disparue ou renommée : Griffes"
+   ]
+  },
+  {
+   "id": "monstres-harpie",
+   "nom": "Harpie",
+   "source": "SRD 5.2.1 FR, bloc « Harpie »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 11,
+     "des_de_vie": "7d8+7",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 38
+    },
+    "caracteristiques": {
+     "force": 12,
+     "dexterite": 13,
+     "constitution": 12,
+     "intelligence": 7,
+     "sagesse": 10,
+     "charisme": 13
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 8,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 3,
+      "max": 9,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 3,
+      "des": "2d4+1"
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "pv_max 31 → 38",
+    "attaque nouvelle ou renommée : Griffe (2d4+1 tranchant)",
+    "attaque disparue ou renommée : Griffes",
+    "attaque disparue ou renommée : Gourdin"
+   ]
+  },
+  {
+   "id": "monstres-hippogriffe",
+   "nom": "Hippogriffe",
+   "source": "SRD 5.2.1 FR, bloc « Hippogriffe »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 11,
+     "des_de_vie": "4d10+4",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 26
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 13,
+     "constitution": 13,
+     "intelligence": 2,
+     "sagesse": 12,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "1d8+3"
+     }
+    ],
+    "attaques_multiples": "L’hippogriffe effectue deux attaques de Saignée.",
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 15
+    },
+    "taille": 2,
+    "competences": "Perception +5"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 19 → 26",
+    "attaque nouvelle ou renommée : Saignée (1d8+3 tranchant)",
+    "attaque disparue ou renommée : Bec",
+    "attaque disparue ou renommée : Griffes"
+   ]
+  },
+  {
+   "id": "monstres-hibours-owlbear",
+   "nom": "Hibours (owlbear)",
+   "source": "SRD 5.2.1 FR, bloc « Hibours »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 13,
+     "des_de_vie": "7d10+21",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 59
+    },
+    "caracteristiques": {
+     "force": 20,
+     "dexterite": 12,
+     "constitution": 17,
+     "intelligence": 3,
+     "sagesse": 12,
+     "charisme": 7
+    },
+    "jets_de_sauvegarde": {
+     "force": 5,
+     "dexterite": 1,
+     "constitution": 3,
+     "intelligence": -4,
+     "sagesse": 1,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 8
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 7,
+      "max": 21,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 7,
+      "des": "2d8+5"
+     }
+    ],
+    "attaques_multiples": "Le hibours effectue deux attaques de Saignée.",
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 15
+    },
+    "taille": 2,
+    "competences": "Perception +5"
+   },
+   "ecarts_avec_2014": [
+    "attaque nouvelle ou renommée : Saignée (2d8+5 tranchant)",
+    "attaque disparue ou renommée : Bec",
+    "attaque disparue ou renommée : Griffes"
+   ]
+  },
+  {
+   "id": "monstres-manticore",
+   "nom": "Manticore",
+   "source": "SRD 5.2.1 FR, bloc « Manticore »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 14,
+     "des_de_vie": "8d10+24",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 68
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 16,
+     "constitution": 17,
+     "intelligence": 7,
+     "sagesse": 12,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 3,
+     "constitution": 3,
+     "intelligence": -2,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 10,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "1d8+3"
+     },
+     {
+      "nom": "Piquant caudal",
+      "min": 4,
+      "max": 11,
+      "portee": 20,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3",
+      "portee_longue": 40
+     }
+    ],
+    "attaques_multiples": "La manticore effectue trois attaques, réparties à sa guise entre Saignée et Piquant caudal.",
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 11
+    },
+    "taille": 2
+   },
+   "ecarts_avec_2014": [
+    "attaque nouvelle ou renommée : Saignée (1d8+3 tranchant)",
+    "attaque nouvelle ou renommée : Piquant caudal (1d8+3 perforant)",
+    "attaque disparue ou renommée : Morsure",
+    "attaque disparue ou renommée : Griffes",
+    "attaque disparue ou renommée : Pointes de queue"
+   ]
+  },
+  {
+   "id": "monstres-mimique",
+   "nom": "Mimique",
+   "source": "SRD 5.2.1 FR, bloc « Mimique »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 12,
+     "des_de_vie": "9d8+18",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 58
+    },
+    "caracteristiques": {
+     "force": 17,
+     "dexterite": 12,
+     "constitution": 15,
+     "intelligence": 5,
+     "sagesse": 13,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 2,
+     "intelligence": -3,
+     "sagesse": 1,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3"
+     },
+     {
+      "nom": "Pseudopode",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 5,
+      "des": "1d8+3",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "acide"
+      }
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "À terre"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 100,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 11
+    },
+    "taille": 1,
+    "competences": "Discrétion +5"
+   },
+   "ecarts_avec_2014": [
+    "initiative 1 → 3",
+    "Morsure 5-19 → 4-11",
+    "marche 3 → 4 cases"
+   ]
+  },
+  {
+   "id": "monstres-roc",
+   "nom": "Roc",
+   "source": "SRD 5.2.1 FR, bloc « Rukh »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 13,
+     "ca": 15,
+     "des_de_vie": "16d20+80",
+     "energie_max": 0,
+     "initiative": 8,
+     "pv_max": 248
+    },
+    "caracteristiques": {
+     "force": 28,
+     "dexterite": 10,
+     "constitution": 20,
+     "intelligence": 3,
+     "sagesse": 10,
+     "charisme": 9
+    },
+    "jets_de_sauvegarde": {
+     "force": 9,
+     "dexterite": 4,
+     "constitution": 5,
+     "intelligence": -4,
+     "sagesse": 4,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 24,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Bec",
+      "min": 12,
+      "max": 45,
+      "portee": 2,
+      "type_degats": "perforant",
+      "bonus": 13,
+      "des": "3d12+9"
+     },
+     {
+      "nom": "Serres",
+      "min": 13,
+      "max": 33,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 13,
+      "des": "4d6+9"
+     }
+    ],
+    "attaques_multiples": "Le rukh effectue deux attaques de",
+    "fp": "11",
+    "xp_donnee": 7200,
+    "bonus_maitrise": 4,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 18
+    },
+    "taille": 3,
+    "competences": "Perception +8"
+   },
+   "ecarts_avec_2014": [
+    "initiative 0 → 8",
+    "Bec 13-41 → 12-45",
+    "vol 20 → 24 cases"
+   ]
+  },
+  {
+   "id": "monstres-androsphinx",
+   "nom": "Androsphinx",
+   "source": "SRD 5.2.1 FR, bloc « Sphinx valeureux »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 12,
+     "ca": 17,
+     "des_de_vie": "19d10+95",
+     "energie_max": 0,
+     "initiative": 12,
+     "pv_max": 199
+    },
+    "caracteristiques": {
+     "force": 22,
+     "dexterite": 10,
+     "constitution": 20,
+     "intelligence": 16,
+     "sagesse": 23,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 6,
+     "constitution": 11,
+     "intelligence": 9,
+     "sagesse": 12,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 10,
+      "max": 30,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 12,
+      "des": "4d6+6"
+     }
+    ],
+    "attaques_multiples": "Le sphinx effectue deux attaques de Griffe et recourt à Rugissement.",
+    "fp": "17",
+    "xp_donnee": 18000,
+    "bonus_maitrise": 0,
+    "immunites_etats": [
+     "Charmé",
+     "Effrayé"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 50,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 100
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 20,
+     "vision_lucide": 24,
+     "perception_passive": 22
+    },
+    "taille": 2,
+    "competences": "Arcanes +9, Perception +12, Religion +15"
+   },
+   "ecarts_avec_2014": [
+    "initiative 0 → 12",
+    "Griffe 8-26 → 10-30",
+    "attaque disparue ou renommée : Rugissement",
+    "résistance perforant 50 → 0",
+    "résistance tranchant 50 → 0",
+    "résistance contondant 50 → 0",
+    "résistance radiant 0 → 50",
+    "résistance necrotique 0 → 50"
+   ]
+  },
+  {
+   "id": "monstres-ver-pourpre",
+   "nom": "Ver pourpre",
+   "source": "SRD 5.2.1 FR, bloc « Ver pourpre »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 14,
+     "ca": 18,
+     "des_de_vie": "15d20+90",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 247
+    },
+    "caracteristiques": {
+     "force": 28,
+     "dexterite": 7,
+     "constitution": 22,
+     "intelligence": 1,
+     "sagesse": 8,
+     "charisme": 4
+    },
+    "jets_de_sauvegarde": {
+     "force": 9,
+     "dexterite": -2,
+     "constitution": 11,
+     "intelligence": -5,
+     "sagesse": 4,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 10
+    },
+    "attaques": [
+     {
+      "nom": "Dard caudal",
+      "min": 11,
+      "max": 21,
+      "portee": 2,
+      "type_degats": "perforant",
+      "bonus": 14,
+      "des": "2d6+9",
+      "degats_plus": {
+       "des": "10d6",
+       "min": 10,
+       "max": 60,
+       "type_degats": "poison"
+      }
+     },
+     {
+      "nom": "Morsure",
+      "min": 12,
+      "max": 33,
+      "portee": 2,
+      "type_degats": "perforant",
+      "bonus": 14,
+      "des": "3d8+9"
+     }
+    ],
+    "attaques_multiples": "Le ver effectue une attaque de",
+    "fp": "15",
+    "xp_donnee": 13000,
+    "bonus_maitrise": 5,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "vision_aveugle": 6,
+     "perception_des_vibrations": 12,
+     "perception_passive": 9
+    },
+    "taille": 3
+   },
+   "ecarts_avec_2014": [
+    "initiative -2 → 3",
+    "attaque nouvelle ou renommée : Dard caudal (2d6+9 perforant)",
+    "attaque disparue ou renommée : Dard",
+    "fouissement 6 → 10 cases"
+   ]
+  },
+  {
+   "id": "monstres-worg",
+   "nom": "Worg",
+   "source": "SRD 5.2.1 FR, bloc « Worg »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "4d10+4",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 26
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 13,
+     "constitution": 13,
+     "intelligence": 7,
+     "sagesse": 11,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 10,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3"
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 12,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14
+    },
+    "taille": 2,
+    "competences": "Perception +4"
+   },
+   "ecarts_avec_2014": [
+    "Morsure 5-15 → 4-11"
+   ]
+  },
+  {
+   "id": "monstres-sylvanien-treant",
+   "nom": "Sylvanien (treant)",
+   "source": "SRD 5.2.1 FR, bloc « Sylvanien »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 10,
+     "ca": 16,
+     "des_de_vie": "12d12+60",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 138
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 8,
+     "constitution": 21,
+     "intelligence": 12,
+     "sagesse": 16,
+     "charisme": 12
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": -1,
+     "constitution": 5,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup",
+      "min": 9,
+      "max": 24,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 10,
+      "des": "3d6+6"
+     },
+     {
+      "nom": "Pluie d’écorce",
+      "min": 10,
+      "max": 46,
+      "portee": 36,
+      "type_degats": "perforant",
+      "bonus": 10,
+      "des": "4d10+6",
+      "portee_longue": 36
+     }
+    ],
+    "attaques_multiples": "Le sylvanien effectue deux attaques de Coup.",
+    "fp": "9",
+    "xp_donnee": 5000,
+    "bonus_maitrise": 4,
+    "resistances": {
+     "perforant": 50,
+     "tranchant": 0,
+     "contondant": 50,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": -100,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 13
+    },
+    "taille": 3
+   },
+   "ecarts_avec_2014": [
+    "initiative -1 → 3",
+    "attaque nouvelle ou renommée : Pluie d’écorce (4d10+6 perforant)",
+    "attaque disparue ou renommée : Rocher"
+   ]
+  },
+  {
+   "id": "monstres-arbre-eveille",
+   "nom": "Arbre éveillé",
+   "source": "SRD 5.2.1 FR, bloc « Arbre éveillé »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 13,
+     "des_de_vie": "7d12+14",
+     "energie_max": 0,
+     "initiative": -2,
+     "pv_max": 59
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 6,
+     "intelligence": 10,
+     "sagesse": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": -2,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup",
+      "min": 7,
+      "max": 22,
+      "portee": 2,
+      "type_degats": "contondant",
+      "bonus": 6,
+      "des": "3d6+4"
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "resistances": {
+     "perforant": 50,
+     "tranchant": 0,
+     "contondant": 50,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": -100,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "taille": 3
+   },
+   "ecarts_avec_2014": []
+  },
+  {
+   "id": "monstres-squelette",
+   "nom": "Squelette",
+   "source": "SRD 5.2.1 FR, bloc « Squelette »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 14,
+     "des_de_vie": "2d8+4",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 13
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 16,
+     "constitution": 15,
+     "intelligence": 6,
+     "sagesse": 8,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 3,
+     "constitution": 2,
+     "intelligence": -2,
+     "sagesse": -1,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée courte",
+      "min": 4,
+      "max": 9,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d6+3"
+     },
+     {
+      "nom": "Arc court",
+      "min": 4,
+      "max": 9,
+      "portee": 16,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d6+3",
+      "portee_longue": 64
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "Empoisonné",
+     "Épuisement"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": -100,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 9
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "ca 13 → 14",
+    "bonus_attaque 4 → 5",
+    "initiative 2 → 3",
+    "Épée courte 3-8 → 4-9",
+    "Arc court 3-8 → 4-9"
+   ]
+  },
+  {
+   "id": "monstres-zombie",
+   "nom": "Zombie",
+   "source": "SRD 5.2.1 FR, bloc « Zombi »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 8,
+     "des_de_vie": "2d8+6",
+     "energie_max": 0,
+     "initiative": -2,
+     "pv_max": 15
+    },
+    "caracteristiques": {
+     "force": 13,
+     "dexterite": 6,
+     "constitution": 16,
+     "intelligence": 3,
+     "sagesse": 6,
+     "charisme": 5
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": -2,
+     "constitution": 3,
+     "intelligence": -4,
+     "sagesse": 0,
+     "charisme": -3
+    },
+    "mouvement": {
+     "marche": 4,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Coup",
+      "min": 2,
+      "max": 9,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 3,
+      "des": "1d8+1"
+     }
+    ],
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "Empoisonné",
+     "Épuisement"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 8
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "pv_max 22 → 15",
+    "Coup 2-7 → 2-9"
+   ]
+  },
+  {
+   "id": "monstres-goule",
+   "nom": "Goule",
+   "source": "SRD 5.2.1 FR, bloc « Goule »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "5d8",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 13,
+     "dexterite": 15,
+     "constitution": 10,
+     "intelligence": 7,
+     "sagesse": 10,
+     "charisme": 6
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 3,
+      "max": 6,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 4,
+      "des": "1d4+2"
+     },
+     {
+      "nom": "Morsure",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d6+2",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "necrotique"
+      }
+     }
+    ],
+    "attaques_multiples": "La goule effectue deux attaques de Morsure.",
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "Charmé",
+     "Empoisonné",
+     "Épuisement"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 0,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "attaque nouvelle ou renommée : Griffe (1d4+2 tranchant)",
+    "Morsure 4-14 → 3-8",
+    "attaque disparue ou renommée : Griffes"
+   ]
+  },
+  {
+   "id": "monstres-bleme-ghast",
+   "nom": "Blême (ghast)",
+   "source": "SRD 5.2.1 FR, bloc « Blême »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "8d8",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 36
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 17,
+     "constitution": 10,
+     "intelligence": 11,
+     "sagesse": 10,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 3,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": 2,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Griffe",
+      "min": 5,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 5,
+      "des": "2d6+3"
+     },
+     {
+      "nom": "Morsure",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "perforant",
+      "bonus": 5,
+      "des": "1d8+3",
+      "degats_plus": {
+       "des": "2d8",
+       "min": 2,
+       "max": 16,
+       "type_degats": "necrotique"
+      }
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "Charmé",
+     "Empoisonné",
+     "Épuisement"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "attaque nouvelle ou renommée : Griffe (2d6+3 tranchant)",
+    "Morsure 5-19 → 4-11",
+    "attaque disparue ou renommée : Griffes"
+   ]
+  },
+  {
+   "id": "monstres-ombre",
+   "nom": "Ombre",
+   "source": "SRD 5.2.1 FR, bloc « Ombre »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "5d8+5",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 27
+    },
+    "caracteristiques": {
+     "force": 6,
+     "dexterite": 14,
+     "constitution": 13,
+     "intelligence": 6,
+     "sagesse": 10,
+     "charisme": 8
+    },
+    "jets_de_sauvegarde": {
+     "force": -2,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": -2,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Caresse dévitalisante",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "necrotique",
+      "bonus": 4,
+      "des": "1d6+2"
+     }
+    ],
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "À terre",
+     "Agrippé",
+     "Effrayé",
+     "Empoisonné",
+     "Entravé",
+     "Épuisement",
+     "Inconscient",
+     "Paralysé",
+     "Pétrifié"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": -100,
+     "necrotique": 100,
+     "force": 0,
+     "foudre": 50,
+     "tonnerre": 50,
+     "froid": 50,
+     "feu": 50,
+     "acide": 50,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1,
+    "competences": "Discrétion +6"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 16 → 27",
+    "attaque nouvelle ou renommée : Caresse dévitalisante (1d6+2 necrotique)",
+    "attaque disparue ou renommée : Toucher",
+    "résistance perforant 50 → 0",
+    "résistance tranchant 50 → 0",
+    "résistance contondant 50 → 0"
+   ]
+  },
+  {
+   "id": "monstres-spectre",
+   "nom": "Spectre",
+   "source": "SRD 5.2.1 FR, bloc « Spectre »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "5d8",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 1,
+     "dexterite": 14,
+     "constitution": 11,
+     "intelligence": 10,
+     "sagesse": 10,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": -5,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 10,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Absorption de vie",
+      "min": 2,
+      "max": 12,
+      "portee": 1,
+      "type_degats": "necrotique",
+      "bonus": 4,
+      "des": "2d6"
+     }
+    ],
+    "fp": "1",
+    "xp_donnee": 200,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "À terre",
+     "Agrippé",
+     "Charmé",
+     "Empoisonné",
+     "Entravé",
+     "Épuisement",
+     "Inconscient",
+     "Paralysé",
+     "Pétrifié"
+    ],
+    "resistances": {
+     "perforant": 50,
+     "tranchant": 50,
+     "contondant": 50,
+     "radiant": 0,
+     "necrotique": 100,
+     "force": 0,
+     "foudre": 50,
+     "tonnerre": 50,
+     "froid": 50,
+     "feu": 50,
+     "acide": 50,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 10
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "Absorption de vie 3-18 → 2-12",
+    "marche 0 → 6 cases"
+   ]
+  },
+  {
+   "id": "monstres-necrophage-wight",
+   "nom": "Nécrophage (wight)",
+   "source": "SRD 5.2.1 FR, bloc « Nécronte »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 14,
+     "des_de_vie": "11d8+33",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 82
+    },
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 14,
+     "constitution": 16,
+     "intelligence": 10,
+     "sagesse": 13,
+     "charisme": 15
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 2,
+     "constitution": 3,
+     "intelligence": 0,
+     "sagesse": 1,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée nécrotique",
+      "min": 3,
+      "max": 10,
+      "portee": 1,
+      "type_degats": "tranchant",
+      "bonus": 4,
+      "des": "1d8+2",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "necrotique"
+      }
+     },
+     {
+      "nom": "Arc nécrotique",
+      "min": 3,
+      "max": 10,
+      "portee": 30,
+      "type_degats": "perforant",
+      "bonus": 4,
+      "des": "1d8+2",
+      "portee_longue": 120,
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "necrotique"
+      }
+     }
+    ],
+    "attaques_multiples": "Le nécronte effectue deux attaques, réparties à sa guise entre Épée nécrotique et",
+    "fp": "3",
+    "xp_donnee": 700,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "Empoisonné",
+     "Épuisement"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 13
+    },
+    "taille": 1,
+    "competences": "Discrétion +4, Perception +3"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 45 → 82",
+    "initiative 2 → 4",
+    "attaque nouvelle ou renommée : Épée nécrotique (1d8+2 tranchant)",
+    "attaque nouvelle ou renommée : Arc nécrotique (1d8+2 perforant)",
+    "attaque disparue ou renommée : Épée longue",
+    "attaque disparue ou renommée : Absorption de vie",
+    "attaque disparue ou renommée : Arc long",
+    "résistance perforant 50 → 0",
+    "résistance tranchant 50 → 0",
+    "résistance contondant 50 → 0"
+   ]
+  },
+  {
+   "id": "monstres-fantome",
+   "nom": "Fantôme",
+   "source": "SRD 5.2.1 FR, bloc « Fantôme »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 11,
+     "des_de_vie": "10d8",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 45
+    },
+    "caracteristiques": {
+     "force": 7,
+     "dexterite": 13,
+     "constitution": 10,
+     "intelligence": 10,
+     "sagesse": 12,
+     "charisme": 17
+    },
+    "jets_de_sauvegarde": {
+     "force": -2,
+     "dexterite": 1,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": 1,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 1,
+     "nage": 0,
+     "vol": 8,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Contact flétrissant",
+      "min": 6,
+      "max": 33,
+      "portee": 1,
+      "type_degats": "necrotique",
+      "bonus": 5,
+      "des": "3d10+3"
+     }
+    ],
+    "attaques_multiples": "Le fantôme effectue deux attaques de Contact flétrissant.",
+    "fp": "4",
+    "xp_donnee": 1100,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "À terre",
+     "Agrippé",
+     "Charmé",
+     "Effrayé",
+     "Empoisonné",
+     "Entravé",
+     "Épuisement",
+     "Paralysé",
+     "Pétrifié"
+    ],
+    "resistances": {
+     "perforant": 50,
+     "tranchant": 50,
+     "contondant": 50,
+     "radiant": 0,
+     "necrotique": 100,
+     "force": 0,
+     "foudre": 50,
+     "tonnerre": 50,
+     "froid": 50,
+     "feu": 50,
+     "acide": 50,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 11
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "attaque nouvelle ou renommée : Contact flétrissant (3d10+3 necrotique)",
+    "attaque disparue ou renommée : Toucher flétrissant",
+    "marche 0 → 1 cases",
+    "résistance froid 100 → 50"
+   ]
+  },
+  {
+   "id": "monstres-seigneur-momie",
+   "nom": "Seigneur momie",
+   "source": "SRD 5.2.1 FR, bloc « Momie auguste »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 9,
+     "ca": 17,
+     "des_de_vie": "25d8+75",
+     "energie_max": 0,
+     "initiative": 10,
+     "pv_max": 187
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 10,
+     "constitution": 17,
+     "intelligence": 11,
+     "sagesse": 19,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 0,
+     "constitution": 3,
+     "intelligence": 5,
+     "sagesse": 9,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Poing putréfié",
+      "min": 6,
+      "max": 24,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 9,
+      "des": "2d10+4",
+      "degats_plus": {
+       "des": "3d6",
+       "min": 3,
+       "max": 18,
+       "type_degats": "necrotique"
+      }
+     },
+     {
+      "nom": "Conduit d’énergie négative",
+      "min": 10,
+      "max": 40,
+      "portee": 12,
+      "type_degats": "necrotique",
+      "bonus": 9,
+      "des": "6d6+4",
+      "portee_longue": 12
+     }
+    ],
+    "attaques_multiples": "La momie effectue une attaque de Poing putréfié ou de Conduit d’énergie négative, et recourt à Regard effroyable.",
+    "fp": "15",
+    "xp_donnee": 13000,
+    "bonus_maitrise": 0,
+    "immunites_etats": [
+     "Charmé",
+     "Effrayé",
+     "Empoisonné",
+     "Épuisement",
+     "Paralysé"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 100,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": -100,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "vision_lucide": 12,
+     "perception_passive": 19
+    },
+    "taille": 1,
+    "competences": "Histoire +5, Perception +9, Religion +5"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 97 → 187",
+    "initiative 0 → 10",
+    "attaque nouvelle ou renommée : Poing putréfié (2d10+4 contondant)",
+    "attaque nouvelle ou renommée : Conduit d’énergie négative (6d6+4 necrotique)",
+    "attaque disparue ou renommée : Poing pourrissant",
+    "marche 4 → 6 cases",
+    "résistance perforant 100 → 0",
+    "résistance tranchant 100 → 0",
+    "résistance contondant 100 → 0"
+   ]
+  },
+  {
+   "id": "monstres-liche",
+   "nom": "Liche",
+   "source": "SRD 5.2.1 FR, bloc « Liche »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 12,
+     "ca": 20,
+     "des_de_vie": "42d8+126",
+     "energie_max": 0,
+     "initiative": 17,
+     "pv_max": 315
+    },
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 16,
+     "constitution": 16,
+     "intelligence": 21,
+     "sagesse": 14,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 10,
+     "constitution": 10,
+     "intelligence": 12,
+     "sagesse": 9,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Explosion occulte",
+      "min": 9,
+      "max": 53,
+      "portee": 1,
+      "type_degats": "force",
+      "bonus": 12,
+      "des": "4d12+5",
+      "portee_longue": 24,
+      "portee_distance": 24
+     },
+     {
+      "nom": "Contact paralysant",
+      "min": 8,
+      "max": 23,
+      "portee": 1,
+      "type_degats": "froid",
+      "bonus": 12,
+      "des": "3d6+5"
+     }
+    ],
+    "attaques_multiples": "La liche effectue trois attaques, réparties à sa guise entre Contact paralysant et",
+    "fp": "21",
+    "xp_donnee": 33000,
+    "bonus_maitrise": 0,
+    "immunites_etats": [
+     "Charmé",
+     "Effrayé",
+     "Empoisonné",
+     "Épuisement",
+     "Paralysé"
+    ],
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 100,
+     "force": 0,
+     "foudre": 50,
+     "tonnerre": 0,
+     "froid": 50,
+     "feu": 0,
+     "acide": 0,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 20,
+     "vision_lucide": 24,
+     "perception_passive": 19
+    },
+    "taille": 1,
+    "competences": "Arcanes +19, Histoire +12, Intuition +9, Perception +9"
+   },
+   "ecarts_avec_2014": [
+    "ca 17 → 20",
+    "pv_max 135 → 315",
+    "initiative 3 → 17",
+    "attaque nouvelle ou renommée : Explosion occulte (4d12+5 force)",
+    "attaque nouvelle ou renommée : Contact paralysant (3d6+5 froid)",
+    "attaque disparue ou renommée : Toucher paralysant",
+    "attaque disparue ou renommée : Doigt de mort",
+    "résistance perforant 100 → 0",
+    "résistance tranchant 100 → 0",
+    "résistance contondant 100 → 0",
+    "résistance necrotique 50 → 100"
+   ]
+  },
+  {
+   "id": "monstres-vampire",
+   "nom": "Vampire",
+   "source": "SRD 5.2.1 FR, bloc « Vampire »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 9,
+     "ca": 16,
+     "des_de_vie": "23d8+92",
+     "energie_max": 0,
+     "initiative": 14,
+     "pv_max": 195
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 18,
+     "constitution": 18,
+     "intelligence": 17,
+     "sagesse": 15,
+     "charisme": 18
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 9,
+     "constitution": 9,
+     "intelligence": 3,
+     "sagesse": 7,
+     "charisme": 9
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0,
+     "escalade": 8
+    },
+    "attaques": [
+     {
+      "nom": "Frappe funéraire",
+      "min": 5,
+      "max": 12,
+      "portee": 1,
+      "type_degats": "contondant",
+      "bonus": 9,
+      "des": "1d8+4",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "necrotique"
+      },
+      "note": "forme de vampire uniquement"
+     }
+    ],
+    "fp": "13",
+    "xp_donnee": 10000,
+    "bonus_maitrise": 0,
+    "resistances": {
+     "perforant": 0,
+     "tranchant": 0,
+     "contondant": 0,
+     "radiant": 0,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 0,
+     "tonnerre": 0,
+     "froid": 0,
+     "feu": 0,
+     "acide": 0,
+     "poison": 0,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 17
+    },
+    "taille": 1,
+    "competences": "Discrétion +9, Perception +7"
+   },
+   "ecarts_avec_2014": [
+    "pv_max 144 → 195",
+    "initiative 4 → 14",
+    "attaque nouvelle ou renommée : Frappe funéraire (1d8+4 contondant)",
+    "attaque disparue ou renommée : Coup",
+    "attaque disparue ou renommée : Morsure",
+    "marche 6 → 8 cases",
+    "résistance perforant 50 → 0",
+    "résistance tranchant 50 → 0",
+    "résistance contondant 50 → 0"
+   ]
+  },
+  {
+   "id": "monstres-feu-follet",
+   "nom": "Feu follet",
+   "source": "SRD 5.2.1 FR, bloc « Feu follet »",
+   "statut": "Validé (tout en 2024, 14 déc.) ; chiffres du SRD tels quels",
+   "fiche": {
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 19,
+     "des_de_vie": "11d4",
+     "energie_max": 0,
+     "initiative": 9,
+     "pv_max": 27
+    },
+    "caracteristiques": {
+     "force": 1,
+     "dexterite": 28,
+     "constitution": 10,
+     "intelligence": 13,
+     "sagesse": 14,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": -5,
+     "dexterite": 9,
+     "constitution": 0,
+     "intelligence": 1,
+     "sagesse": 2,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 1,
+     "nage": 0,
+     "vol": 10,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Décharge",
+      "min": 4,
+      "max": 18,
+      "portee": 1,
+      "type_degats": "foudre",
+      "bonus": 4,
+      "des": "2d8+2"
+     }
+    ],
+    "fp": "2",
+    "xp_donnee": 450,
+    "bonus_maitrise": 2,
+    "immunites_etats": [
+     "À terre",
+     "Agrippé",
+     "Empoisonné",
+     "Entravé",
+     "Épuisement",
+     "Inconscient",
+     "Paralysé",
+     "Pétrifié"
+    ],
+    "resistances": {
+     "perforant": 50,
+     "tranchant": 50,
+     "contondant": 50,
+     "radiant": 0,
+     "necrotique": 50,
+     "force": 0,
+     "foudre": 100,
+     "tonnerre": 0,
+     "froid": 50,
+     "feu": 50,
+     "acide": 50,
+     "poison": 100,
+     "psychique": 0
+    },
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 12
+    },
+    "taille": 1
+   },
+   "ecarts_avec_2014": [
+    "pv_max 22 → 27",
+    "attaque nouvelle ou renommée : Décharge (2d8+2 foudre)",
+    "attaque disparue ou renommée : Choc",
+    "marche 0 → 1 cases",
+    "résistance tonnerre 50 → 0"
+   ]
+  },
+  {
+   "id": "monstres-chef-de-bande-gobelin-leger",
+   "nom": "Chef de bande gobelin léger",
+   "fiche_propre_au_jeu": true,
+   "statut": "Proposé : fiche propre au jeu (chef allégé du donjon J1), gardée. Le Chef gobelin 2024 (FP 1, CA 17, 21 PV, 2 attaques) ferait tomber le guerrier seul de J1 de 83 % à 47 % de victoires. Seul ajout 2024 : +1d4 avec Avantage.",
+   "reference_srd52": "Chef gobelin"
+  },
+  {
+   "id": "monstres-qilin-ki-rin",
+   "nom": "Qilin (ki-rin)",
+   "absent_srd52": true,
+   "plus_proche": null,
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  },
+  {
+   "id": "monstres-dragon-feerique",
+   "nom": "Dragon féerique",
+   "absent_srd52": true,
+   "plus_proche": "Pseudodragon (le plus proche)",
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  },
+  {
+   "id": "monstres-lutin-pixie",
+   "nom": "Lutin (pixie)",
+   "absent_srd52": true,
+   "plus_proche": null,
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  },
+  {
+   "id": "monstres-dracoliche",
+   "nom": "Dracoliche",
+   "absent_srd52": true,
+   "plus_proche": null,
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  },
+  {
+   "id": "monstres-titan",
+   "nom": "Titan",
+   "absent_srd52": true,
+   "plus_proche": null,
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  },
+  {
+   "id": "monstres-jotun",
+   "nom": "Jotun",
+   "absent_srd52": true,
+   "plus_proche": null,
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  },
+  {
+   "id": "monstres-orc",
+   "nom": "Orc",
+   "absent_srd52": true,
+   "plus_proche": null,
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  },
+  {
+   "id": "monstres-brindilles-malfaisantes-blights",
+   "nom": "Brindilles malfaisantes (blights)",
+   "absent_srd52": true,
+   "plus_proche": "Arbuste éveillé (le plus proche)",
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  },
+  {
+   "id": "monstres-banshee",
+   "nom": "Banshee",
+   "absent_srd52": true,
+   "plus_proche": null,
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  },
+  {
+   "id": "monstres-demi-liche",
+   "nom": "Demi-liche",
+   "absent_srd52": true,
+   "plus_proche": null,
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  },
+  {
+   "id": "monstres-chevalier-de-la-mort",
+   "nom": "Chevalier de la mort",
+   "absent_srd52": true,
+   "plus_proche": null,
+   "statut": "À décider : pas de bloc dans le SRD 5.2, fiche 2014 de l'app gardée en attendant"
+  }
+ ]
+}

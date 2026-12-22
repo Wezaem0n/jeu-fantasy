@@ -1,0 +1,90 @@
+{
+ "statut": "Caravane de luxe (option A) Validee par Alexandre le 14 dec. : regle actuelle, plaque tournante a 8 a 12 cases, m = min(1 ; 0,30 + 0,02 x d) ; drapeau caravane_luxe_capital active. Cible Validee : environ 800 po par jour vers le jour 150.",
+ "caravane": {
+  "chariot_prix_po": 100,
+  "chariot_capacite_po": 2500,
+  "chariots_max": 4,
+  "equipage_po_jour_par_chariot": 1,
+  "vitesse_cases_jour": 6,
+  "jours_chargement": 2,
+  "marge_base": 0.3,
+  "marge_par_case": 0.02,
+  "marge_max": 1.0,
+  "plafond_ventes_x_richesse": {
+   "plaque_tournante": 5,
+   "village": 1
+  },
+  "attaque_pct_par_case_dangereuse": 1,
+  "attaque_force_x_P": 0.25,
+  "caravanes_max": {
+   "Marché": 1,
+   "Comptoir commercial": 2,
+   "Port": 1
+  }
+ },
+ "regles": [
+  "Une caravane part de la ville du joueur vers une destination avec commerce et attitude indifferente ou mieux : un village PNJ, ou une plaque tournante (fiches Comptoir marchand et Bourg-carrefour).",
+  "Le joueur y met un capital C (marchandises de luxe), au plus chariots x 2 500 po, et au plus 5 x la richesse d'une plaque tournante (1 x pour un village). Les caravanes vers une meme destination partagent ce plafond.",
+  "Aller-retour : T = 2 x arrondi_haut(d / 6) + 2 jours, d = distance en cases. Au retour, la caravane rapporte C x (1 + m), m = min(1 ; 0,30 + 0,02 x d). L'equipage coute 1 po par chariot et par jour.",
+  "Danger : 1 % de chance d'attaque par case traversee dans une zone avec des groupes agressifs ou territoriaux (aller et retour). L'attaque est une etape menacante de 0,25 x P (regle existante), calculee avec l'escorte (5.5). Perdue : la charge est perdue.",
+  "Nombre de caravanes : 1 avec le marche, +2 avec le comptoir commercial, +1 avec le port (patch).",
+  "Envoyer ou rappeler une caravane : 1 ordre (Gouverner). Le capital se reinvestit automatiquement tant que le joueur ne le retire pas.",
+  "Generation du monde : une plaque tournante a 8 a 12 cases de la ville de depart (anneau 2, accord [01]-[05] du 10 dec.), a 6 cases au moins de tout autre village ; la seconde peut etre plus loin."
+ ],
+ "villes_pnj": [
+  "Richesse : +0,3 po par habitant et par mois (5.9), +20 % si le village a le commerce et une plaque tournante a 12 cases ou moins.",
+  "Prix chez un PNJ : prix D&D x variation +-10 % x type de lieu x espece x faction, plus le transport (regles Validees du fil Economie). Bourse = richesse, remise a chaque aube de semaine.",
+  "Stock du marchand PNJ : equipement de base (5.8) ; en plus selon l'espece majoritaire : nains armes et armures de metal (stock x2), fer ; elfes arcs et herbes ; halfelins nourriture et tabac ; plaques tournantes : tout x2, marchandises de luxe, 1d4 objets magiques communs.",
+  "Les villages hostiles ne commercent pas ; un village pille (5.9) n'a plus de marchand pendant 30 jours."
+ ],
+ "verification": [
+  {
+   "route": "comptoir marchand a 8 cases",
+   "marge": 0.46,
+   "duree_aller_retour_j": 6,
+   "plafond_charge_po": 10000,
+   "jour_800": 149,
+   "po_par_jour_regime": 763
+  },
+  {
+   "route": "comptoir marchand a 12 cases",
+   "marge": 0.54,
+   "duree_aller_retour_j": 6,
+   "plafond_charge_po": 10000,
+   "jour_800": 143,
+   "po_par_jour_regime": 896
+  },
+  {
+   "route": "bourg-carrefour a 10 cases",
+   "marge": 0.5,
+   "duree_aller_retour_j": 6,
+   "plafond_charge_po": 7500,
+   "jour_800": null,
+   "po_par_jour_regime": 622
+  },
+  {
+   "route": "seconde plaque a 24 cases",
+   "marge": 0.78,
+   "duree_aller_retour_j": 10,
+   "plafond_charge_po": 7500,
+   "jour_800": null,
+   "po_par_jour_regime": 582
+  },
+  {
+   "route": "village ordinaire a 12 cases",
+   "marge": 0.54,
+   "duree_aller_retour_j": 6,
+   "plafond_charge_po": 250,
+   "jour_800": null,
+   "po_par_jour_regime": 22
+  },
+  {
+   "route": "comptoir a 12 cases, 6 cases dangereuses, escorte 90 %",
+   "marge": 0.54,
+   "duree_aller_retour_j": 6,
+   "plafond_charge_po": 10000,
+   "jour_800": 143,
+   "po_par_jour_regime": 896
+  }
+ ]
+}

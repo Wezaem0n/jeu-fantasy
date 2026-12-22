@@ -1,0 +1,236 @@
+{
+ "id": "l_artefact_convoite",
+ "nom": "L'artefact convoité",
+ "tri": "V1",
+ "chance_pct": 25,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": false,
+  "finale": false
+ },
+ "role_joueur": null,
+ "roles": {
+  "OBJET": {
+   "type": "objet",
+   "choix": "un objet magique rare tiré des tables D&D (flux « histoires », id, « objet »)"
+  },
+  "LIEU": {
+   "type": "case",
+   "filtre": "ruine",
+   "choix": "une ruine à 10-30 cases de la capitale"
+  },
+  "FACTION_A": {
+   "type": "faction",
+   "choix": "une faction de peuple ou de guilde présente à 30 cases ou moins"
+  },
+  "FACTION_B": {
+   "type": "faction",
+   "choix": "une autre faction, rivale de FACTION_A"
+  },
+  "CHOISIE": {
+   "type": "faction",
+   "choix": "la faction à qui le joueur remet OBJET (FACTION_A ou FACTION_B)"
+  },
+  "AUTRE": {
+   "type": "faction",
+   "choix": "l'autre"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "artefact_decouvert",
+   "type": "fond",
+   "texte": "{OBJET} est trouvé près de {LIEU}.",
+   "effets": [
+    {
+     "op": "objet",
+     "role": "OBJET",
+     "rarete": "rare",
+     "a": "site {LIEU}, gardé par le groupe de la ruine (Population) ou, sans groupe, par un groupe posé à la force 0,25 × P"
+    }
+   ],
+   "quete": {
+    "type": "recuperer",
+    "taille": "moyenne",
+    "titre": "{OBJET}",
+    "cible": {
+     "objet": "{OBJET}",
+     "site": "{LIEU}"
+    },
+    "texte": "On dit qu'un trésor dort dans {LIEU}. Ramenez-le avant les autres."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 1,
+   "evenement": "aventuriers_rivaux",
+   "type": "menace",
+   "si": {
+    "non": {
+     "quete": {
+      "etape": 1,
+      "issue": "reussie"
+     }
+    }
+   },
+   "sinon": "les rivaux arrivent trop tard : ils exigent l'objet (étape 3 directe)",
+   "texte": "Des aventuriers rivaux courent après {OBJET}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "RIVAUX",
+     "espece": "PNJ combattants, discrets et mages",
+     "force": "etape",
+     "ou": "en route vers {LIEU}",
+     "repaire": false
+    }
+   ],
+   "quete": {
+    "type": "recuperer|parler",
+    "taille": "moyenne",
+    "titre": "Les devancer | Les rejoindre",
+    "cible": [
+     {
+      "objet": "{OBJET}",
+      "site": "{LIEU}",
+      "avant": "RIVAUX"
+     },
+     {
+      "pnj": "chef des RIVAUX",
+      "test": {
+       "competence": "persuasion",
+       "dd": 13
+      },
+      "condition": "partage : le joueur garde l'objet, les rivaux prennent l'or"
+     }
+    ],
+    "texte": "Ils ont deux jours d'avance | Ils proposent un partage."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 4,
+   "evenement": "guerre_entre_villes",
+   "type": "fort",
+   "texte": "{FACTION_A} et {FACTION_B} se battent pour {OBJET}.",
+   "effets": [
+    {
+     "op": "guerre",
+     "attaquant": "{FACTION_A}",
+     "defenseur": "{FACTION_B}",
+     "jour": "jour de l'étape + 14",
+     "force": "etape"
+    }
+   ],
+   "quete": {
+    "type": "parler",
+    "taille": "majeure",
+    "titre": "À qui le donner ?",
+    "cible": {
+     "choix": [
+      "le garder",
+      "le remettre à {FACTION_A}",
+      "le remettre à {FACTION_B}"
+     ],
+     "condition": "seulement si le joueur a l'objet"
+    },
+    "texte": "Deux émissaires attendent votre réponse."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 3 + 14 jours",
+ "fins": [
+  {
+   "id": "a_une_faction",
+   "nom": "À une faction",
+   "defaut": true,
+   "condition": {
+    "non": {
+     "un_de": [
+      {
+       "quete": {
+        "etape": 1,
+        "issue": "reussie"
+       }
+      },
+      {
+       "quete": {
+        "etape": 2,
+        "issue": "reussie"
+       }
+      }
+     ]
+    }
+   },
+   "consequences": [
+    {
+     "op": "puissance",
+     "faction": "gagnant de la guerre de l'étape 3",
+     "delta": 2
+    }
+   ],
+   "reputation": {},
+   "texte": "Elle gagne 2 de puissance."
+  },
+  {
+   "id": "au_joueur",
+   "nom": "Au joueur",
+   "defaut": false,
+   "condition": {
+    "choix": {
+     "etape": 3,
+     "option": 1
+    }
+   },
+   "consequences": [
+    {
+     "op": "objet",
+     "role": "OBJET",
+     "rarete": "rare",
+     "a": "joueur"
+    }
+   ],
+   "reputation": {
+    "{FACTION_A}": -3,
+    "{FACTION_B}": -3
+   },
+   "texte": "Objet magique rare ; les deux factions −3."
+  },
+  {
+   "id": "donne",
+   "nom": "Donné",
+   "defaut": false,
+   "condition": {
+    "un_de": [
+     {
+      "choix": {
+       "etape": 3,
+       "option": 2
+      }
+     },
+     {
+      "choix": {
+       "etape": 3,
+       "option": 3
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "puissance",
+     "faction": "{CHOISIE}",
+     "delta": 2
+    }
+   ],
+   "reputation": {
+    "{CHOISIE}": 5,
+    "{AUTRE}": -3
+   },
+   "texte": "La faction choisie gagne 2 de puissance."
+  }
+ ]
+}

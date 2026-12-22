@@ -1,0 +1,239 @@
+{
+ "statut": "Propose ([05] et [04], 10 dec.) ; textes de [04] (rumeurs_auberge_textes.json)",
+ "regles": {
+  "auberge_ville": "La ville du joueur qui a une Auberge recoit 1 rumeur par semaine, a l'aube du 1er jour de la semaine, gratuite, meme sans heros present. Elle va au journal (onglet Rumeurs) et marque la carte.",
+  "tournee": "Un heros present a l'auberge peut payer une tournee de 5 po : 1 rumeur de plus, une fois par semaine.",
+  "village_pnj": "Un village PNJ qui a une auberge ou une taverne donne 1 rumeur au heros qui y entre, une fois par semaine et par village ; les distances se comptent alors depuis ce village.",
+  "pas_de_repetition": "Une cible (repaire, nomme, etape d'histoire, evenement, amas) ne sort qu'une fois en rumeur. Une rumeur reste au journal avec sa date ; elle passe a « verifiee » quand un heros voit la case ou la cible.",
+  "vrai_ou_faux": "Toutes les lignes disent vrai, sauf « fausse piste ». Le joueur ne voit pas la difference avant d'aller voir.",
+  "fausse_piste_max": "Au plus 1 fausse piste non verifiee a la fois ; sinon la ligne passe a la suivante.",
+  "peu_sur": "Accord [04]-[05] (modifie 4.3 de [04], Propose) : une fausse piste est toujours dite peu sure (« un ivrogne affirme… ») et ne ment jamais sur la force ni sur la date d'une menace. Pour que la marque ne trahisse pas le faux, un vrai repaire, un vrai nomme ou un vrai amas sort 1 fois sur 4 avec un texte peu sur (textes « fausse_piste »).",
+  "flux": "Tirage dans le flux aleatoire « rumeurs » de la seed (independant des combats et de la carte).",
+  "distances": "Comme les rumeurs de [04] (4.3) : proche = 12 cases ou moins (2 anneaux), zone = 12 a 40 cases, loin = plus de 40.",
+  "bibliotheque": "Sans lien : la Bibliotheque revele en plus 1 repaire ou nomme par mois, case exacte (fiche batiment)."
+ },
+ "table_d100": [
+  {
+   "de": "01-20",
+   "id": "repaire",
+   "cible": "le repaire non decouvert le plus proche a 12 cases ou moins de la ville (ex aequo : au hasard)",
+   "revele": "l'espece, la taille en mots (quelques-uns : moins de 5 ; une bande : 5 a 12 ; une horde : 13 et plus) et la case a 1 case pres (la carte marque les 7 cases)",
+   "vrai": true
+  },
+  {
+   "de": "21-32",
+   "id": "nomme",
+   "cible": "un individu nomme (rang rare ou boss) a 40 cases ou moins, jamais rencontre, le plus proche d'abord",
+   "revele": "son nom, son espece, la zone et la direction ; a 12 cases ou moins, la case a 2 cases pres ; et un trait de sa fiche (une resistance, une immunite ou une faiblesse, au hasard)",
+   "vrai": true
+  },
+  {
+   "de": "33-55",
+   "id": "histoire",
+   "cible": "[04] : la prochaine etape ou le prochain temps fort d'une histoire en cours, a 40 cases ou moins, dans les 60 jours, dont la rumeur n'est pas encore sortie. Sinon une accroche ([04]) : une histoire dont l'etape 1 tombe dans les 30 jours, a 40 cases ou moins ; texte « intro » de narration/textes/histoires/<id>.json ; la rumeur ne la fait pas demarrer, la date vient de la seed (« regarder ne fait pas avancer le monde »). Sinon un evenement du monde a 40 cases ou moins (evenements_textes.json).",
+   "revele": "le texte rumeur_30j de l'etape (rumeur_7j si l'etape est a 7 jours ou moins), ou rumeur_zone / rumeur_proche de l'evenement, sorti en avance",
+   "vrai": true
+  },
+  {
+   "de": "56-67",
+   "id": "commerce",
+   "cible": "un village PNJ ou une plaque tournante a 24 cases ou moins, au hasard",
+   "revele": "un besoin (une ressource achetee x1,5) ou un surplus (vendue x0,6) dans ce village pendant 14 jours. L'effet est cree au tirage, il est reel ; 1 seul a la fois par village (textes commerce_besoin ou commerce_surplus)",
+   "vrai": true
+  },
+  {
+   "de": "68-80",
+   "id": "menace",
+   "cible": "la source que le prochain raid prendrait (5.5, etape 2) ; sinon une faction hostile a 40 cases ou moins ; sinon une zone a 12 cases ou moins dont la population depasse 80 % de sa capacite",
+   "revele": "la source, sa direction et la chance de raid du mois en mots (faible : moins de 20 % ; reelle : 20 a 35 % ; forte : plus de 35 %) ; ou les intentions de la faction (son attitude en mots) ; ou « les {espece} sont nombreux »",
+   "vrai": true
+  },
+  {
+   "de": "81-90",
+   "id": "fausse_piste",
+   "cible": "un repaire ou un nomme invente, avec le texte de la ligne repaire ou nomme, sur une case a 12 cases ou moins ou il n'y a rien",
+   "revele": "rien de vrai ; la case est vide quand on y va",
+   "vrai": false
+  },
+  {
+   "de": "91-00",
+   "id": "tresor",
+   "cible": "l'amas d'un repaire a 12 cases ou moins (tresor_v1.json), pas encore pille",
+   "revele": "la case exacte et l'espece qui le garde (pas la valeur)",
+   "vrai": true
+  }
+ ],
+ "repli": "Si la ligne tiree n'a pas de cible, prendre la suivante dans l'ordre de la table ; apres « tresor », reprendre a « commerce ». Si aucune ligne n'a de cible (cas d'ecole), texte « rien_de_neuf ».",
+ "marqueurs": "ceux de narration/textes/evenements_textes.json ({lieu}, {zone}, {direction}, {espece}, {faction}, {chef}, {ressource}, {jours}) plus :",
+ "marqueurs_nouveaux": {
+  "{case}": "la case, a la precision de la ligne (« pres du gue de {lieu} », « a deux heures au nord du moulin »)",
+  "{taille}": "« quelques », « une bande de », « une horde de »",
+  "{trait}": "un trait de la fiche du nomme, en mots (« le feu ne le brule pas », « il craint l'argent »)",
+  "{besoin}": "« manque de » (besoin) ou « croule sous » (surplus)",
+  "{chance}": "« on en parle a peine », « on ferme les volets le soir », « tout le monde en parle »"
+ },
+ "textes_source": "narration/textes/rumeurs_auberge_textes.json",
+ "textes_modeles": {
+  "repaire": [
+   "Un chasseur jure avoir vu {taille} {espece} {case}. Il n'y retournera pas.",
+   "Les bergers ne mènent plus leurs bêtes {case} : {taille} {espece} y ont fait leur repaire.",
+   "On a retrouvé des traces fraîches {case}. Des {espece}, d'après le forgeron, et pas qu'un peu.",
+   "Le fils du meunier est rentré blanc comme un linge. Il a vu {taille} {espece}, {case}."
+  ],
+  "nomme": [
+   "On parle de {chef}, {direction}. Un vieux soldat dit que {trait}.",
+   "{chef} a encore frappé {direction}. Ceux qui en sont revenus disent que {trait}.",
+   "Le nom de {chef} revient dans toutes les conversations. Il hante {zone}, et {trait}.",
+   "Un marchand a fait un grand détour pour éviter {chef}. Il paraît que {trait}."
+  ],
+  "histoire": [
+   "(texte de [04] : rumeur_30j ou rumeur_7j de l'étape dans textes/histoires/<id>.json ; pour une accroche, le champ « intro » ; pour un événement, rumeur_zone ou rumeur_proche de textes/evenements_textes.json)"
+  ],
+  "commerce_besoin": [
+   "À {lieu}, on paie {ressource} à prix d'or.",
+   "Un colporteur raconte que {lieu} manque de {ressource} depuis la dernière lune.",
+   "Les gens de {lieu} cherchent du {ressource} et paieront bien, mais pas longtemps."
+  ],
+  "commerce_surplus": [
+   "À {lieu}, on brade {ressource}. Les greniers débordent.",
+   "Un charretier dit qu'à {lieu}, le {ressource} ne vaut presque plus rien.",
+   "{lieu} a trop de {ressource} et cherche des acheteurs."
+  ],
+  "menace": [
+   "Des {espece} rôdent {direction}, et {chance}.",
+   "Les gens de {faction} ne cachent plus leur hostilité. On dit qu'ils regardent vers la ville.",
+   "Les {espece} sont nombreux cette année {direction}. Les fermiers comptent leurs bêtes chaque matin.",
+   "Les gardes ont doublé les rondes {direction}. Personne ne dit pourquoi, mais tout le monde le sait : {espece}."
+  ],
+  "fausse_piste": [
+   "Un ivrogne affirme avoir vu {taille} {espece} {case}. Personne ne le croit vraiment.",
+   "On raconte, sans trop y croire, que {chef} rôde {direction}.",
+   "Un voyageur pressé jure qu'il y a un trésor {case}. Il n'a pas voulu en dire plus."
+  ],
+  "tresor": [
+   "Un mourant a parlé d'un trésor caché {case}. Il a juste eu le temps de dire que des {espece} le gardent.",
+   "Une vieille carte vendue pour une pièce de cuivre montre une croix {case}. On dit que des {espece} y vivent.",
+   "Les {espece} {case} dorment sur un tas d'or, d'après un nain qui y a laissé un doigt."
+  ],
+  "rien_de_neuf": [
+   "L'aubergiste hausse les épaules : rien de neuf cette semaine.",
+   "Rien qu'on ne sache déjà, dit l'aubergiste en essuyant un verre.",
+   "La salle est calme. On parle du temps et du prix de la bière."
+  ]
+ },
+ "tests": [
+  {
+   "id": "R01",
+   "d100": 7,
+   "disponibles": [
+    "repaire",
+    "nomme",
+    "histoire",
+    "commerce",
+    "menace",
+    "tresor"
+   ],
+   "attendu": "repaire",
+   "chemin": [
+    "repaire"
+   ]
+  },
+  {
+   "id": "R02",
+   "d100": 20,
+   "disponibles": [
+    "commerce"
+   ],
+   "attendu": "commerce",
+   "note": "repaire vide, nomme vide, histoire vide -> commerce",
+   "chemin": [
+    "repaire",
+    "nomme",
+    "histoire",
+    "commerce"
+   ]
+  },
+  {
+   "id": "R03",
+   "d100": 33,
+   "disponibles": [
+    "nomme",
+    "commerce"
+   ],
+   "attendu": "commerce",
+   "note": "histoire vide -> ligne suivante",
+   "chemin": [
+    "histoire",
+    "commerce"
+   ]
+  },
+  {
+   "id": "R04",
+   "d100": 55,
+   "disponibles": [
+    "histoire",
+    "commerce"
+   ],
+   "attendu": "histoire",
+   "chemin": [
+    "histoire"
+   ]
+  },
+  {
+   "id": "R05",
+   "d100": 85,
+   "disponibles": [
+    "repaire",
+    "commerce"
+   ],
+   "fausse_piste_active": true,
+   "attendu": "tresor->commerce",
+   "note": "1 fausse piste deja active : fausse piste -> tresor (vide) -> commerce",
+   "chemin": [
+    "fausse_piste",
+    "tresor",
+    "commerce"
+   ]
+  },
+  {
+   "id": "R06",
+   "d100": 95,
+   "disponibles": [
+    "repaire",
+    "commerce"
+   ],
+   "attendu": "commerce",
+   "note": "tresor vide : repli sur commerce",
+   "chemin": [
+    "tresor",
+    "commerce"
+   ]
+  },
+  {
+   "id": "R07",
+   "d100": 100,
+   "disponibles": [],
+   "attendu": "rien_de_neuf",
+   "chemin": [
+    "tresor",
+    "commerce",
+    "menace",
+    "fausse_piste",
+    "rien_de_neuf"
+   ]
+  },
+  {
+   "id": "R08",
+   "d100": 70,
+   "disponibles": [
+    "menace"
+   ],
+   "chance_raid": 0.27,
+   "attendu": "menace",
+   "texte_chance": "on ferme les volets le soir",
+   "chemin": [
+    "menace"
+   ]
+  }
+ ]
+}

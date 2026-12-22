@@ -1,0 +1,93 @@
+{
+ "_regle": "Règles communes des histoires (fil [04], Proposé). Chaque fiche histoires/<id>.json s'y réfère.",
+ "calendrier": {
+  "jour_etape": "début + délai_mois × 30 ; étapes compressées si le début tombe avant le jour 1, 7 jours au moins entre deux étapes (4.4)",
+  "temps_forts_contre_le_joueur": "30 jours au moins entre deux temps forts qui visent un lieu du joueur",
+  "fin": "évaluée à l'aube du jour indiqué par « fin_evaluee » ; une fin atteinte plus tôt (condition remplie) clôt l'histoire ce jour-là"
+ },
+ "force": {
+  "fond": "pas de combat",
+  "menace": "0,25 × P(jour)",
+  "fort": "0,5 × P(jour), ou la force de la fenêtre où l'histoire est placée (0,8 à 1,2 × P), ou 1,25 × P(1200) en finale",
+  "gel": "P est gelé à P(1200) après la finale",
+  "remplir": "une force en points se remplit avec le bestiaire V1 : la créature la plus proche à ±15 %, sinon la plus forte en dessous plus des groupes de 8 au plus (narration.remplir_points)"
+ },
+ "placement": {
+  "_statut": "Validé par Alexandre le 14 décembre",
+  "fenetres_2_5": "règle élargie : une histoire dont « occupe.fenetres_2_5 » vaut « stricte » ou « elargie » peut occuper les fenêtres 2 à 5 ; false = jamais",
+  "finale": "tirage à chances égales (1 sur 3) entre la_horde, le_reveil_du_dragon et la_montee_du_necromancien, flux « histoires », « finale » ; temps fort au jour 1 200 ; La faille reste en Patch et n'est pas une finale",
+  "textes": "en finale, les textes de « finale » (textes/histoires/<id>.json) remplacent ceux de l'étape « fort » et des fins"
+ },
+ "rumeurs": {
+  "etape": "7 jours avant",
+  "temps_fort": "30 jours puis 7 jours avant",
+  "fin": "le jour même",
+  "regle": "4.3 : à l'aube, si l'événement est à 40 cases ou moins d'un lieu du joueur ; sinon en entrant dans une ville à 40 cases ou moins, ou par « Des nouvelles ? »"
+ },
+ "quetes": {
+  "format": "celui du tableau de la ville (tableau_exemples.json), avec en plus histoire et etape",
+  "donneur": "le PNJ indiqué, sinon le chef du lieu de l'étape ; un donneur hostile ne propose rien (4.5)",
+  "delai": "jusqu'au jour de l'étape suivante (30 jours pour la dernière), au moins 7 jours",
+  "recompenses": "tailles de 4.1 sur la force de l'étape (points de référence de tableau.py pour une étape de fond)",
+  "exclusives": "deux quêtes séparées par | : en accepter une retire l'autre"
+ },
+ "reputation_des_fins": {
+  "gain": "un delta positif ne s'applique que si le joueur a réussi au moins une quête de l'histoire",
+  "perte": "un delta négatif s'applique si le joueur a agi contre ce camp (quête réussie pour l'autre camp, groupe de ce camp détruit pendant l'histoire)",
+  "fin_par_defaut": "−1 chez la faction du lieu si le joueur a laissé passer une quête de l'histoire (4.4)"
+ },
+ "vocabulaire": {
+  "_regle": "Opérations que le code sait jouer. Un rôle s'écrit {ROLE} ; « zone(X) » = zone de la case de X.",
+  "poser_groupe": "{role, force, ou, repaire, comportement?} : pose un groupe de la Population, réservé à l'histoire ; seul cas où une créature naît hors de la Population de départ (individus d'histoire, prévu par [06])",
+  "renforcer": "{espece, zone, facteur} : multiplie l'effectif des groupes existants de l'espèce dans la zone (dans la limite du plafond)",
+  "plafond": "{espece, zone, facteur, jusqu_a} : multiplie le plafond de l'espèce dans la zone",
+  "rencontres": "{espece, zone, facteur, jusqu_a} : multiplie la chance de rencontre de l'espèce dans la zone",
+  "reproduction": "{espece, zone, etat: normale|lente|arretee}",
+  "prime": "{espece, zone, po_par_tete, payeur, jusqu_a} : or versé par le payeur à chaque monstre tué",
+  "prix": "{lieux | rayon_autour, facteur, ressources?, jours | permanent} : multiplie les prix du marchand",
+  "route": "{entre: [A, B], etat: ouverte|coupee, cout_case?} : route commerciale (déplacement, caravanes)",
+  "habitants": "{lieu, delta | pct, par_mois?}",
+  "production": "{lieu, ressource, facteur, jusqu_a}",
+  "or_mensuel": "{lieu, facteur | po}",
+  "convoi": "{pnj, nombre, de, vers, jours} : un convoi PNJ qui se déplace sur la carte et peut être attaqué",
+  "attaque": "{attaquant, cible, jour, force} : un raid (règle des raids de [05]) ou un combat contre un convoi",
+  "nouveau_site": "{type, case, groupes?}",
+  "nouveau_lieu": "{type, case, faction, habitants, attitude?, au_joueur?}",
+  "lieu_devient": "{lieu, type}",
+  "detruire_lieu": "{lieu}",
+  "reputation": "{faction: delta}",
+  "puissance": "{faction, delta}",
+  "journal": "{texte} : une ligne de journal sans autre effet",
+  "guerre": "{attaquant, defenseur, jour, force} : guerre entre lieux PNJ réglée par le calcul de [05] ; combat joué si un lieu du joueur est visé ou si un héros y prend part",
+  "tribut": "{beneficiaire, lieux, pct_or_mensuel | po_par_point, jusqu_a}",
+  "source": "{lieu, espece, lot_pct_par_mois, jusqu_a} : une source de créatures sans reproduction (Population de [06])",
+  "maladie": "{lieu, sauvegarde, dd, effet, jusqu_a} : un héros qui entre fait la sauvegarde ou tombe malade",
+  "magie_sauvage": "{zone, pct, jusqu_a} : part des sorts lancés dans la zone qui tirent un effet de magie sauvage",
+  "attitude": "{lieu | faction, valeur: Hostile|Indifférent|Amical|Allié}",
+  "prosperite": "{lieu, facteur | delta, jours | permanent}",
+  "impots": "{lieu, cran: bas, mois}",
+  "faction_lieu": "{lieu, faction} : le lieu passe à une autre faction",
+  "changer_chef": "{lieu}",
+  "recrutable": "{pnj, ou} : le PNJ devient un candidat compagnon (auberge de [03])",
+  "enseigne_sorts": "{pnj, regle}",
+  "recompenses_quetes": "{facteur, jusqu_a} : multiplie l'or des quêtes du tableau",
+  "objet": "{role, rarete, a: joueur|faction} : un objet magique d'histoire",
+  "retirer_groupes": "{site} : un PNJ d'histoire vide un site (ses groupes meurent, son trésor part)",
+  "nourriture": "{lieu, facteur, jusqu_a}"
+ },
+ "conditions": {
+  "quete": "{etape, issue: reussie|partielle|echouee|non_prise, option?} : option = n° de la quête retenue parmi des quêtes exclusives (1 ou 2)",
+  "groupe_vivant": "{role} : le groupe posé pour ce rôle a encore des membres",
+  "compteur": "{espece, zone, op: <=|>=, valeur}",
+  "convoi_arrive": "{etape}",
+  "attaque_repoussee": "{etape}",
+  "tous": "[conditions]",
+  "un_de": "[conditions]",
+  "non": "condition",
+  "pnj_mort": "{role}",
+  "choix": "{etape, option} : l'option retenue dans une quête Parler à choix",
+  "guerre_gagnee": "{etape, par}",
+  "duree": "{depuis_etape, jours_min} : l'état dure depuis au moins ce nombre de jours",
+  "tirage": "{role, valeur} : la valeur tirée pour un rôle de type tirage"
+ }
+}

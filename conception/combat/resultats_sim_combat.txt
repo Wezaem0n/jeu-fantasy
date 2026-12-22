@@ -1,0 +1,61 @@
+== A. Tranche J1 : un heros seul (niveau de jeu 1 = D&D 1 ; niveau 6 a 10 = D&D 2) ==
+Heros      Rencontre               jauge bande        victoire mort/heros PV restants rounds
+G D&D1     2 loup                   0.50 défavorable       60%        17%         85%    4.2
+G D&D1     3 gobelin                0.25 défavorable       51%        20%         77%    4.0
+G D&D1     1 orc                    0.75 incertain         64%        15%         88%    2.9
+G D&D1     2 squelette              0.50 défavorable       65%        14%         73%    5.2
+G D&D1     2 zombie                 0.50 défavorable       85%         5%         75%    8.1
+G D&D1     1 araignee               0.38 défavorable       31%        32%         92%    3.7
+G D&D1     2 hobgobelin             0.25 défavorable       49%        21%         82%    4.5
+G D&D1     4 loup                   0.19 défavorable       24%        35%         88%    2.9
+M D&D1     2 loup                   0.50 défavorable       35%        30%         75%    4.0
+M D&D1     3 gobelin                0.25 défavorable       34%        27%         76%    2.6
+M D&D1     2 zombie                 0.50 défavorable        5%        36%         37%    5.1
+G D&D2     4 gobelin + 1 hobgobelin   0.25 défavorable       36%        29%         66%    4.5
+G D&D2     1 ogre                   0.33 défavorable       32%        25%         56%    5.4
+M D&D2     4 gobelin                0.38 défavorable       44%        23%         73%    3.0
+G D&D2     4 loup                   0.38 défavorable       47%        22%         80%    4.1
+
+== B. Groupe de 4 (Guerrier, Magicien, Clerc, Roublard), D&D 1 puis 2 ==
+Niv  Rencontre                     jauge bande        victoire mort/heros PV restants tours joueur
+1    4 loup                         0.75 incertain         97%         2%         88%         14.1
+1    6 gobelin                      0.50 défavorable       80%        14%         68%         19.1
+1    3 orc                          0.50 défavorable       94%         7%         76%         15.7
+1    4 hobgobelin                   0.38 défavorable       92%         8%         79%         20.4
+1    5 zombie                       0.60 défavorable       95%         5%         72%         31.2
+1    1 ogre                         0.67 défavorable       89%         7%         73%         15.6
+1    4 gobelin + 1 hobgobelin       0.50 défavorable       87%        10%         72%         19.5
+2    1 ogre + 2 orc                 0.46 défavorable       98%         3%         80%         18.1
+2    8 gobelin + 2 hobgobelin       0.50 défavorable       54%        22%         73%         19.2
+2    3 araignee                     0.50 défavorable       98%         3%         81%         22.0
+
+== C. La jauge est-elle un verdict ? Meme jauge, issues differentes (4 heros D&D 1) ==
+jauge 0.50 (défavorable) 6 squelette              victoire  28%  mort/heros  32%
+jauge 0.50 (défavorable) 6 zombie                 victoire  80%  mort/heros  12%
+jauge 0.50 (défavorable) 6 gobelin                victoire  83%  mort/heros  12%
+jauge 0.50 (défavorable) 2 orc + 2 gobelin        victoire  92%  mort/heros   8%
+jauge 0.50 (défavorable) 3 orc                    victoire  92%  mort/heros   5%
+jauge 0.50 (défavorable) 6 loup                   victoire  94%  mort/heros   4%
+jauge 0.50 (défavorable) 3 hobgobelin             victoire  96%  mort/heros   4%
+jauge 0.50 (défavorable) 2 araignee               victoire  98%  mort/heros   4%
+jauge 0.67 (défavorable) 1 ogre                   victoire  88%  mort/heros   8%
+jauge 0.75 (incertain  ) 4 loup                   victoire  98%  mort/heros   2%
+
+== D. Heros seul face a de petits groupes, et duo Guerrier + Magicien ==
+G D&D1     1 loup                 jauge 1.50 victoire  92% mort/heros   2% rounds  2.9
+G D&D1     1 gobelin              jauge 1.50 victoire  97% mort/heros   1% rounds  2.9
+G D&D1     2 gobelin              jauge 0.50 victoire  78% mort/heros   9% rounds  4.4
+G D&D1     1 zombie               jauge 1.50 victoire  99% mort/heros   0% rounds  4.8
+M D&D1     1 gobelin              jauge 1.50 victoire  84% mort/heros   8% rounds  1.9
+G D&D2     2 loup                 jauge 1.00 victoire  85% mort/heros   6% rounds  4.6
+G D&D2     3 gobelin              jauge 0.50 victoire  89% mort/heros   4% rounds  5.1
+M D&D2     2 loup                 jauge 1.00 victoire  57% mort/heros  15% rounds  4.7
+GM D&D1    2 loup                 jauge 1.00 victoire  94% mort/heros   4% rounds  3.4
+GM D&D1    3 gobelin              jauge 0.50 victoire  89% mort/heros   9% rounds  4.3
+GM D&D2    4 loup                 jauge 0.75 victoire  96% mort/heros   2% rounds  4.8
+
+== E. Poids du moral : memes combats sans test de moral ==
+GMCR  D&D1 6 loup       sans moral : victoire  80% mort/heros  12%
+GMCR  D&D1 6 gobelin    sans moral : victoire  52% mort/heros  24%
+GMCR  D&D1 3 orc        sans moral : victoire  92% mort/heros   7%
+G     D&D1 2 loup       sans moral : victoire  54% mort/heros  18%

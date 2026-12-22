@@ -1,0 +1,226 @@
+{
+ "id": "le_fleau",
+ "nom": "Le fléau",
+ "tri": "V1",
+ "chance_pct": 50,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": false,
+  "finale": false
+ },
+ "role_joueur": "VILLE",
+ "roles": {
+  "VILLE": {
+   "type": "ville",
+   "choix": "une ville PNJ à 40 cases ou moins, ou la capitale du joueur"
+  },
+  "GUERISSEUR": {
+   "type": "pnj",
+   "filtre": "guérisseur",
+   "choix": "prêtre ou herboriste de VILLE"
+  },
+  "PROPHETE": {
+   "type": "pnj",
+   "filtre": "prophète",
+   "choix": "prêcheur de malheur posé à VILLE à l'étape 3"
+  },
+  "SITE": {
+   "type": "case",
+   "choix": "un site à 10-20 cases de VILLE avec un groupe gardien (Population) : là poussent les herbes"
+  },
+  "EGLISE": {
+   "type": "faction",
+   "valeur": "eglise_de_la_lumiere"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "famine",
+   "type": "fond",
+   "texte": "Les greniers de {VILLE} sont vides.",
+   "effets": [
+    {
+     "op": "nourriture",
+     "lieu": "{VILLE}",
+     "facteur": 0.7,
+     "jusqu_a": "jour de l'étape + 30"
+    }
+   ],
+   "quete": {
+    "type": "livrer",
+    "taille": "petite",
+    "titre": "Du grain pour {VILLE}",
+    "cible": {
+     "ressource": "nourriture",
+     "quantite": 50,
+     "vers": "{VILLE}"
+    },
+    "texte": "Les rats ont tout mangé. Il faut du grain."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 2,
+   "evenement": "epidemie",
+   "type": "fort",
+   "texte": "L'épidémie frappe {VILLE}.",
+   "effets": [
+    {
+     "op": "habitants",
+     "lieu": "{VILLE}",
+     "pct": -2,
+     "par_mois": true
+    },
+    {
+     "op": "maladie",
+     "lieu": "{VILLE}",
+     "sauvegarde": "constitution",
+     "dd": 12,
+     "effet": "malade : 1 niveau d'épuisement jusqu'à un repos long au temple",
+     "jusqu_a": "fin"
+    }
+   ],
+   "quete": {
+    "type": "recuperer",
+    "taille": "majeure",
+    "titre": "Les herbes du remède",
+    "donneur": "GUERISSEUR",
+    "cible": {
+     "objet": "herbes du remède",
+     "site": "{SITE}",
+     "groupe": "le gardien du site (Population)"
+    },
+    "texte": "Je connais un remède, mais les herbes poussent loin, et pas seules."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 3,
+   "evenement": "prophete",
+   "type": "fond",
+   "texte": "{PROPHETE} annonce la fin des temps.",
+   "effets": [
+    {
+     "op": "prosperite",
+     "lieu": "{VILLE}",
+     "facteur": 0.75,
+     "jusqu_a": "fin"
+    }
+   ],
+   "quete": {
+    "type": "parler",
+    "taille": "petite",
+    "titre": "Le prêcheur",
+    "cible": {
+     "pnj": "{PROPHETE}",
+     "choix": [
+      "le faire taire : Persuasion ou Intimidation DD 12, la prospérité revient",
+      "le suivre : rien ne change"
+     ]
+    },
+    "texte": "Il effraie la foule. Faites-le taire, ou écoutez-le."
+   }
+  },
+  {
+   "n": 4,
+   "delai_mois": 5,
+   "evenement": "revolte_paysanne",
+   "type": "menace",
+   "si": {
+    "non": {
+     "quete": {
+      "etape": 2,
+      "issue": "reussie"
+     }
+    }
+   },
+   "sinon": "pas d'émeute",
+   "texte": "L'émeute gronde à {VILLE}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "EMEUTIERS",
+     "espece": "PNJ civils et PNJ combattants",
+     "force": "etape",
+     "ou": "{VILLE}",
+     "repaire": false
+    }
+   ],
+   "quete": {
+    "type": "parler",
+    "taille": "moyenne",
+    "titre": "Calmer la foule",
+    "cible": {
+     "groupe": "EMEUTIERS",
+     "test": {
+      "competence": "persuasion",
+      "dd": 14
+     }
+    },
+    "texte": "La foule veut un coupable. Calmez-la avant qu'elle ne brûle le temple."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 4 + 30 jours, ou quand les herbes sont rendues",
+ "fins": [
+  {
+   "id": "ville_brisee",
+   "nom": "La ville brisée",
+   "defaut": true,
+   "condition": {
+    "non": {
+     "quete": {
+      "etape": 2,
+      "issue": "reussie"
+     }
+    }
+   },
+   "consequences": [
+    {
+     "op": "habitants",
+     "lieu": "{VILLE}",
+     "pct": -40
+    },
+    {
+     "op": "changer_chef",
+     "lieu": "{VILLE}",
+     "si": "lieu PNJ"
+    },
+    {
+     "op": "prosperite",
+     "lieu": "{VILLE}",
+     "facteur": 0.5,
+     "jours": 90,
+     "si": "capitale du joueur"
+    }
+   ],
+   "reputation": {},
+   "texte": "{VILLE} perd 40 % d'habitants et change de chef."
+  },
+  {
+   "id": "le_remede",
+   "nom": "Le remède",
+   "defaut": false,
+   "condition": {
+    "quete": {
+     "etape": 2,
+     "issue": "reussie"
+    }
+   },
+   "consequences": [
+    {
+     "op": "journal",
+     "texte": "La maladie s'arrête."
+    }
+   ],
+   "reputation": {
+    "{VILLE}": 3,
+    "{EGLISE}": 1
+   },
+   "texte": "La maladie s'arrête ; {VILLE} remercie le joueur."
+  }
+ ]
+}

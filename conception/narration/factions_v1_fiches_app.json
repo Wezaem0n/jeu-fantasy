@@ -1,0 +1,6060 @@
+{
+ "_regle": "Fil [04], Proposé. Même format que export/fiches-app.json (categories.factions) : remplacer chaque ligne par son id ; fiche.economie est celle de [05], inchangée. « relations_a_ajouter » : à ajouter à fiche.relations des 14 fiches existantes.",
+ "factions": [
+  {
+   "id": "factions-cites-drows-de-l-outreterre",
+   "nom": "Cités drows de l'Outreterre",
+   "sous_categorie": "Peuples et royaumes",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Cités souterraines d'elfes noirs dirigées par des prêtresses, cruelles et rusées.",
+    "Membres": "Drows, araignées géantes, esclaves",
+    "Inspiré de (D&D)": "Drows de D&D, culte de la Reine Araignée (Lolth, nom WotC)"
+   },
+   "fiche": {
+    "id": "cites_drows",
+    "nom": "Cités drows de l'Outreterre",
+    "type": "royaume",
+    "agressivite": 7,
+    "alignement": "neutre_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "souterrains, Outreterre",
+    "base": "",
+    "chef": "La Mère matrone de la maison régnante",
+    "classes": "Prêtresse, roublard, magicien, guerrier",
+    "especes": "Drows, araignées géantes, esclaves",
+    "objectifs": "Étendre leurs cités sous la surface, capturer des esclaves, abattre les maisons rivales.",
+    "ideaux": "Ruse, cruauté, pouvoir de la maison.",
+    "diplomatie": 3,
+    "expansion": 4,
+    "puissance": 7,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Toléré",
+      "avantage": "On ne vous tue pas à vue"
+     },
+     {
+      "seuil": 3,
+      "nom": "Serviteur d'une maison",
+      "avantage": "Accès aux marchés de l'ombre"
+     },
+     {
+      "seuil": 10,
+      "nom": "Allié de la maison",
+      "avantage": "Poisons et armes drows à la vente"
+     },
+     {
+      "seuil": 25,
+      "nom": "Consort",
+      "avantage": "Une escorte drow"
+     },
+     {
+      "seuil": 50,
+      "nom": "Champion de la Mère matrone",
+      "avantage": "Une maison vous doit une faveur"
+     }
+    ],
+    "recrutables": "Guerriers drows, éclaireurs, araignées géantes",
+    "liens_monstres": "Araignées géantes, lézards de selle",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "guerre"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "paix"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "guerre"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "mefiance"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 12000,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Esclaves, poisons, soie d'araignee (rumeurs seulement en V1)",
+     "richesse": 60000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-duergars-des-profondeurs",
+   "nom": "Duergars des profondeurs",
+   "sous_categorie": "Peuples et royaumes",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Nains gris des profondeurs, esclavagistes et rivaux des clans nains.",
+    "Membres": "Duergars",
+    "Inspiré de (D&D)": "Duergars du SRD"
+   },
+   "fiche": {
+    "id": "duergars",
+    "nom": "Duergars des profondeurs",
+    "type": "royaume",
+    "agressivite": 6,
+    "alignement": "loyal_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "souterrains, montagnes",
+    "base": "",
+    "chef": "Le roi gris de la forge profonde",
+    "classes": "Guerrier, prêtre",
+    "especes": "Duergars",
+    "objectifs": "Prendre les mines des clans nains, forger des armes, réduire en esclavage.",
+    "ideaux": "Labeur, rancune, possession.",
+    "diplomatie": 2,
+    "expansion": 3,
+    "puissance": 6,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Toléré",
+      "avantage": "Passage dans leurs tunnels"
+     },
+     {
+      "seuil": 3,
+      "nom": "Client",
+      "avantage": "Armes de fer gris à la vente"
+     },
+     {
+      "seuil": 10,
+      "nom": "Ami de la forge",
+      "avantage": "Réparations au meilleur prix"
+     },
+     {
+      "seuil": 25,
+      "nom": "Frère de forge",
+      "avantage": "Une arme de maître"
+     },
+     {
+      "seuil": 50,
+      "nom": "Héros du roi gris",
+      "avantage": "Une escouade duergar"
+     }
+    ],
+    "recrutables": "Guerriers duergars, forgerons",
+    "liens_monstres": "Rothés de trait",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "guerre"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "mefiance"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "mefiance"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 8000,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Armes de fer gris, esclaves (rumeurs seulement en V1)",
+     "richesse": 32000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-clans-de-geants",
+   "nom": "Clans de géants",
+   "sous_categorie": "Peuples et royaumes",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Géants des collines, de pierre, de givre, de feu, des nuages et des tempêtes, rangés par rang de puissance.",
+    "Membres": "Géants, ogres, ettins",
+    "Inspiré de (D&D)": "Ordre des géants de D&D (ordning, nom WotC)"
+   },
+   "fiche": {
+    "id": "clans_de_geants",
+    "nom": "Clans de géants",
+    "type": "tribu",
+    "agressivite": 6,
+    "alignement": "chaotique_neutre",
+    "attitude_depart": "hostile",
+    "biomes": "collines, montagnes, toundra",
+    "base": "",
+    "chef": "Le plus puissant géant du clan, par rang",
+    "classes": "Guerrier, barbare",
+    "especes": "Géants des collines, de pierre, des nuages ; ogres, ettins",
+    "objectifs": "Garder leurs terres, prendre le bétail des plaines, monter dans l'ordre des géants.",
+    "ideaux": "Force et rang : chaque géant sait où est sa place.",
+    "diplomatie": 2,
+    "expansion": 3,
+    "puissance": 8,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Petit homme toléré",
+      "avantage": "Les géants ne vous écrasent pas"
+     },
+     {
+      "seuil": 3,
+      "nom": "Porteur de présents",
+      "avantage": "Droit de passage"
+     },
+     {
+      "seuil": 10,
+      "nom": "Ami du clan",
+      "avantage": "Un géant guide"
+     },
+     {
+      "seuil": 25,
+      "nom": "Allié du jarl",
+      "avantage": "Un géant combat à vos côtés"
+     },
+     {
+      "seuil": 50,
+      "nom": "Petit frère des géants",
+      "avantage": "Le clan répond à votre appel"
+     }
+    ],
+    "recrutables": "Ogres, géants des collines",
+    "liens_monstres": "Ours, loups géants",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "guerre"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "mefiance"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 600,
+     "villes_depart": 1,
+     "remise_max_pct": 0,
+     "services": "Rancons, pillage, ogres de main",
+     "richesse": 12000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-tribus-kobolds",
+   "nom": "Tribus kobolds",
+   "sous_categorie": "Peuples et royaumes",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Petits reptiliens rusés qui servent et vénèrent les dragons.",
+    "Membres": "Kobolds",
+    "Inspiré de (D&D)": "Kobolds de D&D, serviteurs des dragons"
+   },
+   "fiche": {
+    "id": "tribus_kobolds",
+    "nom": "Tribus kobolds",
+    "type": "tribu",
+    "agressivite": 5,
+    "alignement": "loyal_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "montagnes, collines, souterrains",
+    "base": "",
+    "chef": "Le chef de tribu, au service d'un dragon",
+    "classes": "Roublard, ensorceleur",
+    "especes": "Kobolds",
+    "objectifs": "Servir et nourrir leur dragon, poser des pièges, voler l'or.",
+    "ideaux": "Le dragon est grand, la tribu est petite mais nombreuse.",
+    "diplomatie": 3,
+    "expansion": 6,
+    "puissance": 3,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Pas mangé",
+      "avantage": "Les kobolds n'attaquent pas à vue"
+     },
+     {
+      "seuil": 3,
+      "nom": "Ami des pièges",
+      "avantage": "On vous montre les pièges"
+     },
+     {
+      "seuil": 10,
+      "nom": "Grand ami",
+      "avantage": "Des kobolds porteurs"
+     },
+     {
+      "seuil": 25,
+      "nom": "Protecteur de la tribu",
+      "avantage": "Des pièges posés pour vous"
+     },
+     {
+      "seuil": 50,
+      "nom": "Presque dragon",
+      "avantage": "La tribu vous sert"
+     }
+    ],
+    "recrutables": "Kobolds, kobolds ailés",
+    "liens_monstres": "Vouivres, dragons",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "guerre"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "alliance"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 6000,
+     "villes_depart": 2,
+     "remise_max_pct": 0,
+     "services": "Pieges, galeries, service des dragons",
+     "richesse": 3000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 0.75
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-tribus-d-hommes-lezards",
+   "nom": "Tribus d'hommes-lézards",
+   "sous_categorie": "Peuples et royaumes",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Chasseurs pragmatiques des marais, ni bons ni mauvais.",
+    "Membres": "Hommes-lézards",
+    "Inspiré de (D&D)": "Hommes-lézards du SRD"
+   },
+   "fiche": {
+    "id": "hommes_lezards",
+    "nom": "Tribus d'hommes-lézards",
+    "type": "tribu",
+    "agressivite": 4,
+    "alignement": "neutre",
+    "attitude_depart": "indifferent",
+    "biomes": "marais, rivières",
+    "base": "",
+    "chef": "Le chef de tribu ou le chaman",
+    "classes": "Chasseur, druide",
+    "especes": "Hommes-lézards",
+    "objectifs": "Chasser, garder leurs marais, survivre.",
+    "ideaux": "Ce qui est utile est bon.",
+    "diplomatie": 4,
+    "expansion": 2,
+    "puissance": 4,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Pas une proie",
+      "avantage": "On ne vous chasse pas"
+     },
+     {
+      "seuil": 3,
+      "nom": "Partenaire",
+      "avantage": "Troc de peaux et de poissons"
+     },
+     {
+      "seuil": 10,
+      "nom": "Ami de la tribu",
+      "avantage": "Guides dans les marais"
+     },
+     {
+      "seuil": 25,
+      "nom": "Chasseur de la tribu",
+      "avantage": "Des chasseurs vous suivent"
+     },
+     {
+      "seuil": 50,
+      "nom": "Héros du marais",
+      "avantage": "La tribu combat pour vous"
+     }
+    ],
+    "recrutables": "Chasseurs hommes-lézards",
+    "liens_monstres": "Crocodiles, lézards géants",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "mefiance"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "paix"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 3000,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Chasse, guides des marais (patch : villages)",
+     "richesse": 1500,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-cites-gnomes",
+   "nom": "Cités gnomes",
+   "sous_categorie": "Peuples et royaumes",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Petites cités d'inventeurs et d'illusionnistes, amies des nains.",
+    "Membres": "Gnomes",
+    "Inspiré de (D&D)": "Gnomes de D&D, ennemis des kobolds"
+   },
+   "fiche": {
+    "id": "cites_gnomes",
+    "nom": "Cités gnomes",
+    "type": "royaume",
+    "agressivite": 1,
+    "alignement": "neutre_bon",
+    "attitude_depart": "amical",
+    "biomes": "collines, forêts",
+    "base": "",
+    "chef": "Le conseil des maîtres inventeurs",
+    "classes": "Magicien (illusion), artificier, roublard",
+    "especes": "Gnomes",
+    "objectifs": "Inventer, protéger leurs terriers, commercer avec les nains.",
+    "ideaux": "Curiosité, malice, amitié.",
+    "diplomatie": 8,
+    "expansion": 2,
+    "puissance": 3,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Visiteur",
+      "avantage": "Accès aux ateliers"
+     },
+     {
+      "seuil": 3,
+      "nom": "Ami",
+      "avantage": "−5 % sur les inventions"
+     },
+     {
+      "seuil": 10,
+      "nom": "Collaborateur",
+      "avantage": "Une invention prêtée"
+     },
+     {
+      "seuil": 25,
+      "nom": "Maître honoraire",
+      "avantage": "Un objet d'illusion"
+     },
+     {
+      "seuil": 50,
+      "nom": "Héros des terriers",
+      "avantage": "Un automate compagnon"
+     }
+    ],
+    "recrutables": "Illusionnistes, artificiers",
+    "liens_monstres": "Blaireaux, taupes géantes",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "paix"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "alliance"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "guerre"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "alliance"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 4000,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Inventions, illusions, gemmes (patch : village gnome)",
+     "richesse": 20000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-meutes-de-gnolls",
+   "nom": "Meutes de gnolls",
+   "sous_categorie": "Peuples et royaumes",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Meutes affamées qui ravagent tout sur leur passage.",
+    "Membres": "Gnolls, hyènes",
+    "Inspiré de (D&D)": "Gnolls de D&D (seigneur démon Yeenoghu, nom WotC)"
+   },
+   "fiche": {
+    "id": "meutes_de_gnolls",
+    "nom": "Meutes de gnolls",
+    "type": "tribu",
+    "agressivite": 9,
+    "alignement": "chaotique_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "plaines, déserts, collines",
+    "base": "",
+    "chef": "Le chef de meute",
+    "classes": "Barbare, chasseur",
+    "especes": "Gnolls, hyènes",
+    "objectifs": "Dévorer, piller, ne rien laisser.",
+    "ideaux": "La faim n'a pas de fin.",
+    "diplomatie": 0,
+    "expansion": 7,
+    "puissance": 5,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Proie épargnée",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 3,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 10,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 25,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 50,
+      "nom": "—",
+      "avantage": "Rien"
+     }
+    ],
+    "recrutables": "Aucun",
+    "liens_monstres": "Hyènes",
+    "rejoignable": false,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "guerre"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "guerre"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "guerre"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 2500,
+     "villes_depart": 1,
+     "remise_max_pct": 0,
+     "services": "Aucun",
+     "richesse": 1250,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": false,
+      "mult": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-peuple-de-la-mer",
+   "nom": "Peuple de la mer",
+   "sous_categorie": "Peuples et royaumes",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Royaumes sous-marins de tritons et d'elfes marins, gardiens des abysses.",
+    "Membres": "Tritons, elfes marins",
+    "Inspiré de (D&D)": "Tritons et elfes marins de D&D"
+   },
+   "fiche": {
+    "id": "peuple_de_la_mer",
+    "nom": "Peuple de la mer",
+    "type": "royaume",
+    "agressivite": 2,
+    "alignement": "loyal_bon",
+    "attitude_depart": "indifferent",
+    "biomes": "côtes, mer",
+    "base": "",
+    "chef": "Le roi des tritons",
+    "classes": "Guerrier, clerc, druide",
+    "especes": "Tritons, elfes marins",
+    "objectifs": "Garder les abysses, surveiller les côtes, commercer avec les ports.",
+    "ideaux": "Devoir, mémoire, patience.",
+    "diplomatie": 6,
+    "expansion": 1,
+    "puissance": 6,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Ami des côtes",
+      "avantage": "Les tritons vous saluent"
+     },
+     {
+      "seuil": 3,
+      "nom": "Allié des marées",
+      "avantage": "Perles et coraux à la vente"
+     },
+     {
+      "seuil": 10,
+      "nom": "Gardien des côtes",
+      "avantage": "Respiration sous l'eau pour un voyage"
+     },
+     {
+      "seuil": 25,
+      "nom": "Chevalier des vagues",
+      "avantage": "Une escorte sous-marine"
+     },
+     {
+      "seuil": 50,
+      "nom": "Héros des abysses",
+      "avantage": "Un trident du roi"
+     }
+    ],
+    "recrutables": "Gardes tritons",
+    "liens_monstres": "Dauphins, hippocampes",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "paix"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "paix"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 10000,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Perles, corail, passage en mer (patch : port)",
+     "richesse": 30000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-guilde-des-assassins",
+   "nom": "Guilde des assassins",
+   "sous_categorie": "Guildes et compagnies",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Tueurs à gages organisés, qui ne trahissent jamais un contrat payé.",
+    "Membres": "Toutes espèces, roublards",
+    "Inspiré de (D&D)": "Guilde des assassins du Guide du maître"
+   },
+   "fiche": {
+    "id": "guilde_des_assassins",
+    "nom": "Guilde des assassins",
+    "type": "guilde",
+    "agressivite": 5,
+    "alignement": "loyal_mauvais",
+    "attitude_depart": "indifferent",
+    "biomes": "villes",
+    "base": "",
+    "chef": "Le maître de la nuit, dont personne ne connaît le visage",
+    "classes": "Roublard (assassin), moine",
+    "especes": "Toutes espèces",
+    "objectifs": "Honorer chaque contrat payé, éliminer les concurrents, rester invisible.",
+    "ideaux": "Un contrat est sacré.",
+    "diplomatie": 4,
+    "expansion": 3,
+    "puissance": 4,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Client",
+      "avantage": "Peut commander un contrat"
+     },
+     {
+      "seuil": 3,
+      "nom": "Apprenti",
+      "avantage": "Poisons à la vente"
+     },
+     {
+      "seuil": 10,
+      "nom": "Lame",
+      "avantage": "Contrats rémunérés"
+     },
+     {
+      "seuil": 25,
+      "nom": "Maître lame",
+      "avantage": "Un assassin à votre service"
+     },
+     {
+      "seuil": 50,
+      "nom": "Main de la nuit",
+      "avantage": "Un contrat offert par an"
+     }
+    ],
+    "recrutables": "Assassins, espions",
+    "liens_monstres": "Corbeaux messagers",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "paix"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "guerre"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 300,
+     "villes_depart": 0,
+     "remise_max_pct": 5,
+     "services": "Contrats, poisons, gardes du corps",
+     "richesse": 15000,
+     "commerce": true,
+     "marchandises": [
+      "poisons"
+     ],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-guilde-des-artisans",
+   "nom": "Guilde des artisans",
+   "sous_categorie": "Guildes et compagnies",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Forgerons, menuisiers et alchimistes qui fixent la qualité et les prix des objets.",
+    "Membres": "Nains, gnomes, humains",
+    "Inspiré de (D&D)": "Guildes d'artisans du Guide du maître"
+   },
+   "fiche": {
+    "id": "guilde_des_artisans",
+    "nom": "Guilde des artisans",
+    "type": "guilde",
+    "agressivite": 0,
+    "alignement": "loyal_neutre",
+    "attitude_depart": "amical",
+    "biomes": "villes",
+    "base": "",
+    "chef": "Le conseil des maîtres artisans",
+    "classes": "Artisan, artificier",
+    "especes": "Nains, gnomes, humains",
+    "objectifs": "Fixer la qualité et les prix, former les apprentis, protéger les ateliers.",
+    "ideaux": "Le travail bien fait.",
+    "diplomatie": 8,
+    "expansion": 3,
+    "puissance": 4,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Client",
+      "avantage": "Réparations"
+     },
+     {
+      "seuil": 3,
+      "nom": "Compagnon",
+      "avantage": "−5 % chez les artisans"
+     },
+     {
+      "seuil": 10,
+      "nom": "Maître",
+      "avantage": "Objets de maître à la commande"
+     },
+     {
+      "seuil": 25,
+      "nom": "Grand maître",
+      "avantage": "−10 %, commandes prioritaires"
+     },
+     {
+      "seuil": 50,
+      "nom": "Doyen de la guilde",
+      "avantage": "Un atelier à votre nom"
+     }
+    ],
+    "recrutables": "Forgerons, charpentiers, maçons",
+    "liens_monstres": "Chevaux de trait",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "alliance"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "alliance"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "alliance"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 2000,
+     "villes_depart": 0,
+     "remise_max_pct": 20,
+     "services": "Qualite superieure, reparation, apprentis, prix des objets",
+     "richesse": 40000,
+     "commerce": true,
+     "marchandises": [
+      "outils",
+      "armes de metal",
+      "armures de metal"
+     ],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-guilde-des-aventuriers",
+   "nom": "Guilde des aventuriers",
+   "sous_categorie": "Guildes et compagnies",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Maison des aventuriers : contrats, primes sur les monstres et partage des trésors.",
+    "Membres": "Toutes espèces",
+    "Inspiré de (D&D)": "Concept courant de la fantasy, proche des guildes du Guide du maître"
+   },
+   "fiche": {
+    "id": "guilde_des_aventuriers",
+    "nom": "Guilde des aventuriers",
+    "type": "guilde",
+    "agressivite": 2,
+    "alignement": "neutre",
+    "attitude_depart": "amical",
+    "biomes": "villes",
+    "base": "",
+    "chef": "Le maître de la guilde, ancien aventurier",
+    "classes": "Toutes",
+    "especes": "Toutes espèces",
+    "objectifs": "Afficher les contrats, payer les primes, partager les trésors selon les règles.",
+    "ideaux": "Gloire, or, camaraderie.",
+    "diplomatie": 7,
+    "expansion": 4,
+    "puissance": 4,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Inscrit",
+      "avantage": "Accès aux contrats de la guilde"
+     },
+     {
+      "seuil": 3,
+      "nom": "Bronze",
+      "avantage": "Primes +5 %"
+     },
+     {
+      "seuil": 10,
+      "nom": "Argent",
+      "avantage": "Renseignements sur les monstres"
+     },
+     {
+      "seuil": 25,
+      "nom": "Or",
+      "avantage": "Primes +10 %, recrutement d'aventuriers"
+     },
+     {
+      "seuil": 50,
+      "nom": "Légende",
+      "avantage": "Votre portrait au mur, contrats rares"
+     }
+    ],
+    "recrutables": "Aventuriers de tous niveaux",
+    "liens_monstres": "Aucun",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "paix"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "paix"
+     },
+     {
+      "faction": "bandits",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 1000,
+     "villes_depart": 0,
+     "remise_max_pct": 10,
+     "services": "Contrats, primes sur les monstres, compagnons, identification",
+     "richesse": 20000,
+     "commerce": true,
+     "marchandises": [
+      "materiel d'aventurier"
+     ],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-les-veilleurs",
+   "nom": "Les Veilleurs",
+   "sous_categorie": "Ordres et temples",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Réseau secret d'espions bienveillants qui protègent les faibles des tyrans.",
+    "Membres": "Toutes espèces, bardes, roublards",
+    "Inspiré de (D&D)": "Ménestrels (Harpers, nom WotC)"
+   },
+   "fiche": {
+    "id": "les_veilleurs",
+    "nom": "Les Veilleurs",
+    "type": "ordre",
+    "agressivite": 1,
+    "alignement": "chaotique_bon",
+    "attitude_depart": "indifferent",
+    "biomes": "partout, en secret",
+    "base": "",
+    "chef": "Personne ne sait",
+    "classes": "Barde, roublard, rôdeur",
+    "especes": "Toutes espèces",
+    "objectifs": "Protéger les faibles des tyrans, déjouer les complots, rester cachés.",
+    "ideaux": "Liberté, discrétion, entraide.",
+    "diplomatie": 6,
+    "expansion": 2,
+    "puissance": 3,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Contact",
+      "avantage": "Un Veilleur vous parle"
+     },
+     {
+      "seuil": 3,
+      "nom": "Ami",
+      "avantage": "Des rumeurs plus précises"
+     },
+     {
+      "seuil": 10,
+      "nom": "Veilleur",
+      "avantage": "Planques dans les villes"
+     },
+     {
+      "seuil": 25,
+      "nom": "Main cachée",
+      "avantage": "Un espion à votre service"
+     },
+     {
+      "seuil": 50,
+      "nom": "Harpe d'argent",
+      "avantage": "Le réseau vous couvre"
+     }
+    ],
+    "recrutables": "Espions, bardes",
+    "liens_monstres": "Chouettes messagères",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "paix"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "mefiance"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "guerre"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "guerre"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "guerre"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 400,
+     "villes_depart": 0,
+     "remise_max_pct": 10,
+     "services": "Renseignements, rumeurs sures, refuges",
+     "richesse": 4000,
+     "commerce": true,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-culte-demoniaque",
+   "nom": "Culte démoniaque",
+   "sous_categorie": "Cultes et forces du mal",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Fous qui ouvrent des portails vers les Abysses pour servir les princes démons.",
+    "Membres": "Cultistes, démons",
+    "Inspiré de (D&D)": "Cultes des princes démons de D&D"
+   },
+   "fiche": {
+    "id": "culte_demoniaque",
+    "nom": "Culte démoniaque",
+    "type": "culte",
+    "agressivite": 8,
+    "alignement": "chaotique_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "ruines, souterrains",
+    "base": "",
+    "chef": "Le grand prêtre d'un prince démon",
+    "classes": "Prêtre, ensorceleur, occultiste",
+    "especes": "Cultistes, démons",
+    "objectifs": "Ouvrir des portails vers les Abysses, semer le chaos.",
+    "ideaux": "Tout doit brûler.",
+    "diplomatie": 0,
+    "expansion": 5,
+    "puissance": 4,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Initié",
+      "avantage": "Rien de bon"
+     },
+     {
+      "seuil": 3,
+      "nom": "Fanatique",
+      "avantage": "Rien de bon"
+     },
+     {
+      "seuil": 10,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 25,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 50,
+      "nom": "—",
+      "avantage": "Rien"
+     }
+    ],
+    "recrutables": "Cultistes",
+    "liens_monstres": "Démons mineurs",
+    "rejoignable": false,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "guerre"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "guerre"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "guerre"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "guerre"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "guerre"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 500,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Aucun",
+     "richesse": 2500,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": false,
+      "mult": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-culte-des-quatre-elements",
+   "nom": "Culte des Quatre éléments",
+   "sous_categorie": "Cultes et forces du mal",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Quatre sectes de l'air, de la terre, du feu et de l'eau qui veulent détruire le monde.",
+    "Membres": "Cultistes, élémentaires",
+    "Inspiré de (D&D)": "Culte de l'Œil élémentaire (Elemental Evil, nom WotC)"
+   },
+   "fiche": {
+    "id": "culte_des_quatre_elements",
+    "nom": "Culte des Quatre éléments",
+    "type": "culte",
+    "agressivite": 8,
+    "alignement": "neutre_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "montagnes, volcans, marais, côtes",
+    "base": "",
+    "chef": "Les quatre prophètes élémentaires",
+    "classes": "Prêtre, moine, ensorceleur",
+    "especes": "Cultistes, élémentaires",
+    "objectifs": "Libérer les éléments et détruire le monde.",
+    "ideaux": "La fin purifiera tout.",
+    "diplomatie": 0,
+    "expansion": 4,
+    "puissance": 4,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Initié",
+      "avantage": "Rien de bon"
+     },
+     {
+      "seuil": 3,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 10,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 25,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 50,
+      "nom": "—",
+      "avantage": "Rien"
+     }
+    ],
+    "recrutables": "Cultistes",
+    "liens_monstres": "Élémentaires, méphites",
+    "rejoignable": false,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "guerre"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "guerre"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "mefiance"
+     }
+    ],
+    "economie": {
+     "taille": 800,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Aucun",
+     "richesse": 8000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": false,
+      "mult": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-colonie-des-flagelleurs",
+   "nom": "Colonie des flagelleurs",
+   "sous_categorie": "Cultes et forces du mal",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Monstres tentaculaires qui dévorent les cerveaux et asservissent les esprits.",
+    "Membres": "Flagelleurs mentaux, esclaves",
+    "Inspiré de (D&D)": "Illithids (flagelleurs mentaux, nom WotC)"
+   },
+   "fiche": {
+    "id": "colonie_des_flagelleurs",
+    "nom": "Colonie des flagelleurs",
+    "type": "puissance",
+    "agressivite": 9,
+    "alignement": "loyal_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "souterrains",
+    "base": "",
+    "chef": "Le cerveau aîné",
+    "classes": "Aucune",
+    "especes": "Flagelleurs mentaux, esclaves",
+    "objectifs": "Asservir les esprits, dévorer les cerveaux.",
+    "ideaux": "Tout esprit est une ressource.",
+    "diplomatie": 0,
+    "expansion": 2,
+    "puissance": 8,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 3,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 10,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 25,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 50,
+      "nom": "—",
+      "avantage": "Rien"
+     }
+    ],
+    "recrutables": "Aucun",
+    "liens_monstres": "Esclaves contrôlés",
+    "rejoignable": false,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "guerre"
+     },
+     {
+      "faction": "duergars",
+      "relation": "guerre"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "guerre"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 200,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Aucun",
+     "richesse": 10000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": false,
+      "mult": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-ruche-des-tyrans-ils",
+   "nom": "Ruche des tyrans-œils",
+   "sous_categorie": "Cultes et forces du mal",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Tyrans flottants à dix yeux, paranoïaques, qui règnent sur des esclaves.",
+    "Membres": "Tyrans-œils, esclaves",
+    "Inspiré de (D&D)": "Beholders (nom WotC)"
+   },
+   "fiche": {
+    "id": "ruche_des_tyrans_oeils",
+    "nom": "Ruche des tyrans-œils",
+    "type": "puissance",
+    "agressivite": 8,
+    "alignement": "loyal_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "souterrains, ruines",
+    "base": "",
+    "chef": "Le tyran-œil le plus ancien",
+    "classes": "Aucune",
+    "especes": "Tyrans-œils, esclaves",
+    "objectifs": "Régner, tout surveiller, écraser les rivaux, même entre eux.",
+    "ideaux": "Il n'y a qu'une forme parfaite : la mienne.",
+    "diplomatie": 1,
+    "expansion": 2,
+    "puissance": 8,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 3,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 10,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 25,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 50,
+      "nom": "—",
+      "avantage": "Rien"
+     }
+    ],
+    "recrutables": "Aucun",
+    "liens_monstres": "Esclaves",
+    "rejoignable": false,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "mefiance"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "guerre"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 50,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Aucun",
+     "richesse": 25000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-cour-d-ete",
+   "nom": "Cour d'Été",
+   "sous_categorie": "Puissances monstrueuses et planaires",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Fées lumineuses et capricieuses, alliées de la nature et des elfes.",
+    "Membres": "Fées, dryades, licornes, satyres",
+    "Inspiré de (D&D)": "Cour Seelie du folklore, reprise par D&D"
+   },
+   "fiche": {
+    "id": "cour_d_ete",
+    "nom": "Cour d'Été",
+    "type": "puissance",
+    "agressivite": 2,
+    "alignement": "chaotique_bon",
+    "attitude_depart": "indifferent",
+    "biomes": "forêts anciennes et féeriques",
+    "base": "",
+    "chef": "La reine de l'Été",
+    "classes": "Druide, barde, ensorceleur",
+    "especes": "Fées, dryades, licornes, satyres",
+    "objectifs": "Garder les forêts, s'amuser, punir ceux qui blessent la nature.",
+    "ideaux": "Beauté, joie, caprice.",
+    "diplomatie": 5,
+    "expansion": 1,
+    "puissance": 6,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Invité",
+      "avantage": "On vous laisse entrer dans le bois"
+     },
+     {
+      "seuil": 3,
+      "nom": "Ami des fées",
+      "avantage": "Chemins féeriques plus courts"
+     },
+     {
+      "seuil": 10,
+      "nom": "Chevalier de l'Été",
+      "avantage": "Une bénédiction par visite"
+     },
+     {
+      "seuil": 25,
+      "nom": "Favori de la reine",
+      "avantage": "Un compagnon féerique"
+     },
+     {
+      "seuil": 50,
+      "nom": "Héros de l'Été",
+      "avantage": "La forêt combat pour vous"
+     }
+    ],
+    "recrutables": "Satyres, dryades, esprits follets",
+    "liens_monstres": "Licornes, chiens esquiveurs",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "alliance"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "alliance"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "guerre"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "guerre"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 1500,
+     "villes_depart": 1,
+     "remise_max_pct": 10,
+     "services": "Benedictions, herbes, guides des bois",
+     "richesse": 7500,
+     "commerce": true,
+     "marchandises": [
+      "herbes"
+     ],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-cour-d-hiver",
+   "nom": "Cour d'Hiver",
+   "sous_categorie": "Puissances monstrueuses et planaires",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Fées cruelles de la nuit, qui piègent les mortels par leurs marchés.",
+    "Membres": "Fées, guenaudes, esprits follets",
+    "Inspiré de (D&D)": "Cour Unseelie du folklore, reprise par D&D"
+   },
+   "fiche": {
+    "id": "cour_d_hiver",
+    "nom": "Cour d'Hiver",
+    "type": "puissance",
+    "agressivite": 6,
+    "alignement": "chaotique_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "forêts anciennes, toundra, marais",
+    "base": "",
+    "chef": "La reine de l'Hiver",
+    "classes": "Ensorceleur, occultiste",
+    "especes": "Fées, guenaudes, esprits follets",
+    "objectifs": "Piéger les mortels par des marchés, refroidir le monde.",
+    "ideaux": "Tout a un prix, et le prix est toujours plus haut.",
+    "diplomatie": 4,
+    "expansion": 2,
+    "puissance": 6,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Débiteur",
+      "avantage": "On marchande avec vous"
+     },
+     {
+      "seuil": 3,
+      "nom": "Client",
+      "avantage": "Marchés féeriques"
+     },
+     {
+      "seuil": 10,
+      "nom": "Obligé",
+      "avantage": "Un sort offert, une dette contractée"
+     },
+     {
+      "seuil": 25,
+      "nom": "Courtisan",
+      "avantage": "Une guenaude vous conseille"
+     },
+     {
+      "seuil": 50,
+      "nom": "Chevalier de l'Hiver",
+      "avantage": "L'hiver vous obéit"
+     }
+    ],
+    "recrutables": "Guenaudes, esprits follets",
+    "liens_monstres": "Loups d'hiver, chiens esquiveurs",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "guerre"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 1200,
+     "villes_depart": 1,
+     "remise_max_pct": 0,
+     "services": "Marches feeriques : un voeu contre un prix",
+     "richesse": 6000,
+     "commerce": true,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     },
+     "commerce_note": "commerce vrai mais attitude de depart hostile : pas de marchand tant qu'elle le reste"
+    }
+   }
+  },
+  {
+   "id": "factions-les-enfers",
+   "nom": "Les Enfers",
+   "sous_categorie": "Puissances monstrueuses et planaires",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Diables ordonnés qui achètent les âmes par contrat.",
+    "Membres": "Diables, diablotins, tieffelins",
+    "Inspiré de (D&D)": "Neuf Enfers de D&D (Baator, nom WotC)"
+   },
+   "fiche": {
+    "id": "les_enfers",
+    "nom": "Les Enfers",
+    "type": "puissance",
+    "agressivite": 6,
+    "alignement": "loyal_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "plans, portails",
+    "base": "",
+    "chef": "Un archidiable",
+    "classes": "Occultiste",
+    "especes": "Diables, diablotins, tieffelins",
+    "objectifs": "Acheter des âmes par contrat, étendre leur ordre.",
+    "ideaux": "Un contrat signé est une chaîne.",
+    "diplomatie": 5,
+    "expansion": 2,
+    "puissance": 9,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Signataire",
+      "avantage": "Un marché proposé"
+     },
+     {
+      "seuil": 3,
+      "nom": "Débiteur",
+      "avantage": "Un pouvoir prêté"
+     },
+     {
+      "seuil": 10,
+      "nom": "Serviteur",
+      "avantage": "Un diablotin familier"
+     },
+     {
+      "seuil": 25,
+      "nom": "Agent",
+      "avantage": "Un diable à votre service"
+     },
+     {
+      "seuil": 50,
+      "nom": "Âme vendue",
+      "avantage": "Grande puissance, fin certaine"
+     }
+    ],
+    "recrutables": "Diablotins",
+    "liens_monstres": "Chiens infernaux",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "guerre"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "guerre"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "guerre"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "guerre"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 300,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Contrats (rumeurs seulement en V1)",
+     "richesse": 90000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-les-abysses",
+   "nom": "Les Abysses",
+   "sous_categorie": "Puissances monstrueuses et planaires",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Démons sans fin et sans loi, qui ne cherchent que la destruction.",
+    "Membres": "Démons, quasits",
+    "Inspiré de (D&D)": "Abysses de D&D, en guerre éternelle contre les Enfers"
+   },
+   "fiche": {
+    "id": "les_abysses",
+    "nom": "Les Abysses",
+    "type": "puissance",
+    "agressivite": 10,
+    "alignement": "chaotique_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "plans, portails",
+    "base": "",
+    "chef": "Aucun : le plus fort du moment",
+    "classes": "Aucune",
+    "especes": "Démons, quasits",
+    "objectifs": "Tout détruire.",
+    "ideaux": "Aucun.",
+    "diplomatie": 0,
+    "expansion": 6,
+    "puissance": 9,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 3,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 10,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 25,
+      "nom": "—",
+      "avantage": "Rien"
+     },
+     {
+      "seuil": 50,
+      "nom": "—",
+      "avantage": "Rien"
+     }
+    ],
+    "recrutables": "Aucun",
+    "liens_monstres": "Démons mineurs",
+    "rejoignable": false,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "guerre"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "guerre"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "guerre"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 400,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Aucun",
+     "richesse": 2000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": false,
+      "mult": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-armees-celestes",
+   "nom": "Armées célestes",
+   "sous_categorie": "Puissances monstrueuses et planaires",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Anges et célestes qui servent les dieux du bien.",
+    "Membres": "Devas, planétars, solars, pégases",
+    "Inspiré de (D&D)": "Célestes du SRD"
+   },
+   "fiche": {
+    "id": "armees_celestes",
+    "nom": "Armées célestes",
+    "type": "puissance",
+    "agressivite": 3,
+    "alignement": "loyal_bon",
+    "attitude_depart": "indifferent",
+    "biomes": "plans, lieux sacrés",
+    "base": "",
+    "chef": "Un solar, au service des dieux du bien",
+    "classes": "Paladin, clerc",
+    "especes": "Devas, planétars, solars, pégases",
+    "objectifs": "Combattre le mal des plans, protéger les âmes.",
+    "ideaux": "Justice, lumière, sacrifice.",
+    "diplomatie": 4,
+    "expansion": 1,
+    "puissance": 10,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Juste",
+      "avantage": "Une prière exaucée par mois"
+     },
+     {
+      "seuil": 3,
+      "nom": "Champion",
+      "avantage": "Bénédiction avant un temps fort"
+     },
+     {
+      "seuil": 10,
+      "nom": "Élu",
+      "avantage": "Un pégase"
+     },
+     {
+      "seuil": 25,
+      "nom": "Saint",
+      "avantage": "Résurrection gratuite une fois"
+     },
+     {
+      "seuil": 50,
+      "nom": "Ange mortel",
+      "avantage": "Un deva vous accompagne"
+     }
+    ],
+    "recrutables": "Aucun (ils viennent quand ils le décident)",
+    "liens_monstres": "Pégases, licornes",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "lointaine",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "alliance"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "alliance"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "guerre"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "guerre"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "guerre"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 100,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Aucun (ils viennent quand ils le decident)",
+     "richesse": 10000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": false,
+      "mult": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-vol-chromatique",
+   "nom": "Vol chromatique",
+   "sous_categorie": "Puissances monstrueuses et planaires",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Dragons rouges, bleus, verts, noirs et blancs, avides de trésors et de domination.",
+    "Membres": "Dragons chromatiques, kobolds",
+    "Inspiré de (D&D)": "Dragons chromatiques de D&D, enfants de Tiamat"
+   },
+   "fiche": {
+    "id": "vol_chromatique",
+    "nom": "Vol chromatique",
+    "type": "puissance",
+    "agressivite": 8,
+    "alignement": "chaotique_mauvais",
+    "attitude_depart": "hostile",
+    "biomes": "montagnes, forêts, marais, déserts, toundra",
+    "base": "",
+    "chef": "Le plus vieux dragon chromatique de la région",
+    "classes": "Aucune",
+    "especes": "Dragons chromatiques, kobolds",
+    "objectifs": "Amasser des trésors, dominer, recevoir des tributs.",
+    "ideaux": "Tout ce qui brille m'appartient.",
+    "diplomatie": 2,
+    "expansion": 3,
+    "puissance": 10,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Pas encore mangé",
+      "avantage": "Le dragon vous écoute"
+     },
+     {
+      "seuil": 3,
+      "nom": "Tributaire",
+      "avantage": "Votre ville n'est pas brûlée"
+     },
+     {
+      "seuil": 10,
+      "nom": "Serviteur",
+      "avantage": "Le dragon vous confie une tâche"
+     },
+     {
+      "seuil": 25,
+      "nom": "Favori",
+      "avantage": "Un objet du trésor"
+     },
+     {
+      "seuil": 50,
+      "nom": "Bras du dragon",
+      "avantage": "Le dragon vole pour vous une fois"
+     }
+    ],
+    "recrutables": "Kobolds",
+    "liens_monstres": "Kobolds, vouivres",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "alliance"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "guerre"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 30,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Aucun",
+     "richesse": 300000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-vol-metallique",
+   "nom": "Vol métallique",
+   "sous_categorie": "Puissances monstrueuses et planaires",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Dragons d'or, d'argent, de bronze, de cuivre et d'airain, protecteurs discrets.",
+    "Membres": "Dragons métalliques",
+    "Inspiré de (D&D)": "Dragons métalliques de D&D, enfants de Bahamut"
+   },
+   "fiche": {
+    "id": "vol_metallique",
+    "nom": "Vol métallique",
+    "type": "puissance",
+    "agressivite": 2,
+    "alignement": "loyal_bon",
+    "attitude_depart": "indifferent",
+    "biomes": "montagnes, côtes, déserts",
+    "base": "",
+    "chef": "Le plus sage dragon métallique de la région",
+    "classes": "Aucune",
+    "especes": "Dragons métalliques",
+    "objectifs": "Protéger discrètement les mortels, chasser les dragons chromatiques.",
+    "ideaux": "Sagesse, protection, mesure.",
+    "diplomatie": 5,
+    "expansion": 1,
+    "puissance": 10,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Remarqué",
+      "avantage": "Un vieil homme vous donne un conseil"
+     },
+     {
+      "seuil": 3,
+      "nom": "Ami",
+      "avantage": "Un indice sur les dragons"
+     },
+     {
+      "seuil": 10,
+      "nom": "Protégé",
+      "avantage": "Un dragon veille sur vous de loin"
+     },
+     {
+      "seuil": 25,
+      "nom": "Allié",
+      "avantage": "Un dragon vient au temps fort"
+     },
+     {
+      "seuil": 50,
+      "nom": "Ami des dragons",
+      "avantage": "Un dragon d'airain vous porte"
+     }
+    ],
+    "recrutables": "Aucun",
+    "liens_monstres": "Aucun",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "paix"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "paix"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "paix"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "guerre"
+     },
+     {
+      "faction": "cour_des_elements",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 25,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Conseil, a un prix",
+     "richesse": 200000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": false,
+      "mult": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "factions-cour-des-elements",
+   "nom": "Cour des Éléments",
+   "sous_categorie": "Puissances monstrueuses et planaires",
+   "licence": "generique",
+   "tri": "v1",
+   "catalogue": {
+    "Concept": "Princes des plans élémentaires et leurs serviteurs génies.",
+    "Membres": "Élémentaires, génies, méphites",
+    "Inspiré de (D&D)": "Plans élémentaires de D&D"
+   },
+   "fiche": {
+    "id": "cour_des_elements",
+    "nom": "Cour des Éléments",
+    "type": "puissance",
+    "agressivite": 4,
+    "alignement": "neutre",
+    "attitude_depart": "indifferent",
+    "biomes": "plans élémentaires, volcans, côtes, montagnes",
+    "base": "",
+    "chef": "Les princes élémentaires",
+    "classes": "Ensorceleur, magicien",
+    "especes": "Élémentaires, génies, méphites",
+    "objectifs": "Garder l'équilibre des plans, marchander avec les mortels.",
+    "ideaux": "Chaque élément à sa place.",
+    "diplomatie": 4,
+    "expansion": 1,
+    "puissance": 9,
+    "rangs": [
+     {
+      "seuil": 1,
+      "nom": "Connu",
+      "avantage": "Un génie vous écoute"
+     },
+     {
+      "seuil": 3,
+      "nom": "Client",
+      "avantage": "Un vœu mineur contre de l'or"
+     },
+     {
+      "seuil": 10,
+      "nom": "Ami des génies",
+      "avantage": "Un élémentaire lié"
+     },
+     {
+      "seuil": 25,
+      "nom": "Allié d'un prince",
+      "avantage": "Résistance à un élément"
+     },
+     {
+      "seuil": 50,
+      "nom": "Héraut des éléments",
+      "avantage": "Un vœu"
+     }
+    ],
+    "recrutables": "Élémentaires liés",
+    "liens_monstres": "Méphites, gargouilles",
+    "rejoignable": true,
+    "jouable_1v1": false,
+    "gain_mission": 1,
+    "perte_trahison": 10,
+    "reputation_depart": 0,
+    "licence": "generique",
+    "version": "v1",
+    "presence_v1": "active",
+    "relations": [
+     {
+      "faction": "royaume_des_hommes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_nains",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "royaume_elfique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "communes_halfelines",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "horde_orque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legions_gobelinoides",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_marchands",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_voleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "compagnie_de_mercenaires",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "bandits",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "eglise_de_la_lumiere",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ordre_des_paladins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cercle_druidique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "academie_des_mages",
+      "relation": "paix"
+     },
+     {
+      "faction": "culte_du_ver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "legion_des_morts",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_drows",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "duergars",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "clans_de_geants",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "tribus_kobolds",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "hommes_lezards",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cites_gnomes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "meutes_de_gnolls",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "peuple_de_la_mer",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_assassins",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_artisans",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "guilde_des_aventuriers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_veilleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_demoniaque",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "culte_des_quatre_elements",
+      "relation": "hostilite"
+     },
+     {
+      "faction": "colonie_des_flagelleurs",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "ruche_des_tyrans_oeils",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_ete",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "cour_d_hiver",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_enfers",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "les_abysses",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "armees_celestes",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_chromatique",
+      "relation": "neutralite"
+     },
+     {
+      "faction": "vol_metallique",
+      "relation": "neutralite"
+     }
+    ],
+    "economie": {
+     "taille": 200,
+     "villes_depart": 0,
+     "remise_max_pct": 0,
+     "services": "Voeux de genies contre un service",
+     "richesse": 50000,
+     "commerce": false,
+     "marchandises": [],
+     "tribut": {
+      "accepte": true,
+      "mult": 1.5
+     }
+    }
+   }
+  }
+ ],
+ "relations_a_ajouter": [
+  {
+   "id_app": "factions-clans-nains-des-montagnes",
+   "fiche": "clans_nains",
+   "ajouter": [
+    {
+     "faction": "cites_drows",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "duergars",
+     "relation": "guerre"
+    },
+    {
+     "faction": "clans_de_geants",
+     "relation": "guerre"
+    },
+    {
+     "faction": "tribus_kobolds",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "cites_gnomes",
+     "relation": "alliance"
+    },
+    {
+     "faction": "guilde_des_artisans",
+     "relation": "alliance"
+    },
+    {
+     "faction": "vol_chromatique",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "vol_metallique",
+     "relation": "paix"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-royaume-elfique",
+   "fiche": "royaume_elfique",
+   "ajouter": [
+    {
+     "faction": "cites_drows",
+     "relation": "guerre"
+    },
+    {
+     "faction": "cour_d_ete",
+     "relation": "alliance"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-guilde-des-voleurs",
+   "fiche": "guilde_des_voleurs",
+   "ajouter": [
+    {
+     "faction": "cites_drows",
+     "relation": "paix"
+    },
+    {
+     "faction": "guilde_des_assassins",
+     "relation": "paix"
+    },
+    {
+     "faction": "guilde_des_artisans",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "les_veilleurs",
+     "relation": "mefiance"
+    },
+    {
+     "faction": "ruche_des_tyrans_oeils",
+     "relation": "mefiance"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-eglise-de-la-lumiere",
+   "fiche": "eglise_de_la_lumiere",
+   "ajouter": [
+    {
+     "faction": "cites_drows",
+     "relation": "guerre"
+    },
+    {
+     "faction": "guilde_des_assassins",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "culte_demoniaque",
+     "relation": "guerre"
+    },
+    {
+     "faction": "cour_d_hiver",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "les_enfers",
+     "relation": "guerre"
+    },
+    {
+     "faction": "les_abysses",
+     "relation": "guerre"
+    },
+    {
+     "faction": "armees_celestes",
+     "relation": "alliance"
+    },
+    {
+     "faction": "vol_metallique",
+     "relation": "paix"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-guilde-des-marchands",
+   "fiche": "guilde_des_marchands",
+   "ajouter": [
+    {
+     "faction": "duergars",
+     "relation": "mefiance"
+    },
+    {
+     "faction": "peuple_de_la_mer",
+     "relation": "paix"
+    },
+    {
+     "faction": "guilde_des_artisans",
+     "relation": "alliance"
+    },
+    {
+     "faction": "guilde_des_aventuriers",
+     "relation": "paix"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-royaume-des-hommes",
+   "fiche": "royaume_des_hommes",
+   "ajouter": [
+    {
+     "faction": "clans_de_geants",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "tribus_kobolds",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "hommes_lezards",
+     "relation": "mefiance"
+    },
+    {
+     "faction": "cites_gnomes",
+     "relation": "paix"
+    },
+    {
+     "faction": "meutes_de_gnolls",
+     "relation": "guerre"
+    },
+    {
+     "faction": "peuple_de_la_mer",
+     "relation": "paix"
+    },
+    {
+     "faction": "guilde_des_assassins",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "les_veilleurs",
+     "relation": "paix"
+    },
+    {
+     "faction": "culte_demoniaque",
+     "relation": "guerre"
+    },
+    {
+     "faction": "culte_des_quatre_elements",
+     "relation": "guerre"
+    },
+    {
+     "faction": "vol_chromatique",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "vol_metallique",
+     "relation": "paix"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-communes-halfelines",
+   "fiche": "communes_halfelines",
+   "ajouter": [
+    {
+     "faction": "clans_de_geants",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "meutes_de_gnolls",
+     "relation": "guerre"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-horde-orque",
+   "fiche": "horde_orque",
+   "ajouter": [
+    {
+     "faction": "clans_de_geants",
+     "relation": "mefiance"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-cercle-druidique",
+   "fiche": "cercle_druidique",
+   "ajouter": [
+    {
+     "faction": "hommes_lezards",
+     "relation": "paix"
+    },
+    {
+     "faction": "meutes_de_gnolls",
+     "relation": "guerre"
+    },
+    {
+     "faction": "culte_des_quatre_elements",
+     "relation": "guerre"
+    },
+    {
+     "faction": "cour_d_ete",
+     "relation": "alliance"
+    },
+    {
+     "faction": "cour_d_hiver",
+     "relation": "hostilite"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-bandits-et-brigands",
+   "fiche": "bandits",
+   "ajouter": [
+    {
+     "faction": "meutes_de_gnolls",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "peuple_de_la_mer",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "guilde_des_artisans",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "guilde_des_aventuriers",
+     "relation": "hostilite"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-compagnie-de-mercenaires",
+   "fiche": "compagnie_de_mercenaires",
+   "ajouter": [
+    {
+     "faction": "guilde_des_aventuriers",
+     "relation": "paix"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-culte-du-ver",
+   "fiche": "culte_du_ver",
+   "ajouter": [
+    {
+     "faction": "les_veilleurs",
+     "relation": "guerre"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-legion-des-morts",
+   "fiche": "legion_des_morts",
+   "ajouter": [
+    {
+     "faction": "les_veilleurs",
+     "relation": "guerre"
+    },
+    {
+     "faction": "cour_d_ete",
+     "relation": "guerre"
+    },
+    {
+     "faction": "armees_celestes",
+     "relation": "guerre"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-ordre-des-paladins",
+   "fiche": "ordre_des_paladins",
+   "ajouter": [
+    {
+     "faction": "culte_demoniaque",
+     "relation": "guerre"
+    },
+    {
+     "faction": "armees_celestes",
+     "relation": "alliance"
+    }
+   ]
+  },
+  {
+   "id_app": "factions-academie-des-mages",
+   "fiche": "academie_des_mages",
+   "ajouter": [
+    {
+     "faction": "culte_des_quatre_elements",
+     "relation": "hostilite"
+    },
+    {
+     "faction": "cour_des_elements",
+     "relation": "paix"
+    }
+   ]
+  }
+ ]
+}

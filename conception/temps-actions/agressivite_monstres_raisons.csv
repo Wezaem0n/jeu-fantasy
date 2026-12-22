@@ -1,0 +1,84 @@
+id,nom,type,comportement_app,fp,valeur_par_type,agressivite_proposee,raison
+monstres-aigle-geant,Aigle géant,bete,territorial,1,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-androsphinx,Androsphinx,monstruosite,territorial,17,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-ankheg,Ankheg,monstruosite,embuscade,2,50,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-araignee-geante,Araignée géante,bete,embuscade,1,50,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-arbre-eveille,Arbre éveillé,plante,passif,2,0,0,plante : ne chasse pas sur la carte (valeur par type)
+monstres-armure-animee,Armure animée,artificiel,territorial,1,0,0,artificiel : ne chasse pas sur la carte (valeur par type)
+monstres-banshee,Banshee,mort_vivant,territorial,4,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-bleme-ghast,Blême (ghast),mort_vivant,meute,2,50,50,chasse en meute (loup de la journée type : 50)
+monstres-brindilles-malfaisantes-blights,Brindilles malfaisantes (blights),plante,embuscade,1/8,0,0,plante : ne chasse pas sur la carte (valeur par type)
+monstres-bulette,Bulette,monstruosite,agressif,5,50,100,"comportement agressif, monstruosite : vient toujours"
+monstres-centaure,Centaure,monstruosite,territorial,2,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-cheval-de-selle-de-trait-de-guerre,"Cheval (de selle, de trait, de guerre)",bete,fuyard,1/4,50,0,comportement fuyard : ne vient jamais
+monstres-chevalier-de-la-mort,Chevalier de la mort,mort_vivant,territorial,17,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-chien-esquiveur,Chien esquiveur,fee,meute,1/4,0,50,chasse en meute (loup de la journée type : 50)
+monstres-chimere,Chimère,monstruosite,agressif,6,50,100,"comportement agressif, monstruosite : vient toujours"
+monstres-cocatrix,Cocatrix,monstruosite,agressif,1/2,50,100,"comportement agressif, monstruosite : vient toujours"
+monstres-demi-liche,Demi-liche,mort_vivant,territorial,18,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-dracoliche,Dracoliche,dragon,territorial,17,25,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-dragon-d-airain,Dragon d'airain,dragon,passif,13,25,0,comportement passif : ne vient jamais
+monstres-dragon-d-argent,Dragon d'argent,dragon,passif,16,25,0,comportement passif : ne vient jamais
+monstres-dragon-d-or,Dragon d'or,dragon,passif,17,25,0,comportement passif : ne vient jamais
+monstres-dragon-de-cuivre,Dragon de cuivre,dragon,passif,14,25,0,comportement passif : ne vient jamais
+monstres-dragon-feerique,Dragon féerique,dragon,passif,1,25,0,comportement passif : ne vient jamais
+monstres-dragon-rouge,Dragon rouge,dragon,territorial,17,25,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-dragon-vert,Dragon vert,dragon,embuscade,15,25,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-dryade,Dryade,fee,passif,1,0,0,comportement passif : ne vient jamais
+monstres-esprit-follet-sprite,Esprit follet (sprite),fee,fuyard,1/4,0,0,comportement fuyard : ne vient jamais
+monstres-ettercap,Ettercap,monstruosite,embuscade,2,50,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-ettin,Ettin,geant,agressif,4,25,50,"comportement agressif, geant : pillard ou chasseur réfléchi"
+monstres-fantome,Fantôme,mort_vivant,territorial,4,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-feu-follet,Feu follet,mort_vivant,embuscade,2,50,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-gargouille,Gargouille,elementaire,embuscade,2,25,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-geant-de-pierre,Géant de pierre,geant,territorial,7,25,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-geant-des-collines,Géant des collines,geant,agressif,5,25,50,"comportement agressif, geant : pillard ou chasseur réfléchi"
+monstres-geant-des-nuages,Géant des nuages,geant,passif,9,25,0,comportement passif : ne vient jamais
+monstres-geant-des-tempetes,Géant des tempêtes,geant,passif,13,25,0,comportement passif : ne vient jamais
+monstres-gnoll,Gnoll,humanoide,meute,1/2,25,50,chasse en meute (loup de la journée type : 50)
+monstres-gobelin,Gobelin,humanoide,meute,1/4,25,50,chasse en meute (loup de la journée type : 50)
+monstres-gobelours,Gobelours,humanoide,embuscade,1,25,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-goule,Goule,mort_vivant,meute,1,50,50,chasse en meute (loup de la journée type : 50)
+monstres-griffon,Griffon,monstruosite,territorial,2,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-guenaude-verte,Guenaude verte,fee,embuscade,3,0,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-harpie,Harpie,monstruosite,embuscade,1,50,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-hibours-owlbear,Hibours (owlbear),monstruosite,agressif,3,50,100,"comportement agressif, monstruosite : vient toujours"
+monstres-hippogriffe,Hippogriffe,monstruosite,fuyard,1,50,0,comportement fuyard : ne vient jamais
+monstres-hobgobelin,Hobgobelin,humanoide,agressif,1/2,25,50,"comportement agressif, humanoide : pillard ou chasseur réfléchi"
+monstres-hyene,Hyène,bete,meute,0,50,50,chasse en meute (loup de la journée type : 50)
+monstres-jotun,Jotun,geant,agressif,12,25,50,"comportement agressif, geant : pillard ou chasseur réfléchi"
+monstres-kobold,Kobold,humanoide,meute,1/8,25,50,chasse en meute (loup de la journée type : 50)
+monstres-liche,Liche,mort_vivant,territorial,21,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-licorne,Licorne,celeste,territorial,5,0,0,celeste : ne chasse pas sur la carte (valeur par type)
+monstres-lion,Lion,bete,meute,1,50,50,chasse en meute (loup de la journée type : 50)
+monstres-loup,Loup,bete,meute,1/4,50,50,chasse en meute (loup de la journée type : 50)
+monstres-loup-garou,Loup-garou,humanoide,meute,3,25,50,chasse en meute (loup de la journée type : 50)
+monstres-lutin-pixie,Lutin (pixie),fee,fuyard,1/4,0,0,comportement fuyard : ne vient jamais
+monstres-manticore,Manticore,monstruosite,agressif,3,50,100,"comportement agressif, monstruosite : vient toujours"
+monstres-mimique,Mimique,monstruosite,embuscade,2,50,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-necrophage-wight,Nécrophage (wight),mort_vivant,agressif,3,50,100,"comportement agressif, mort_vivant : vient toujours"
+monstres-ogre,Ogre,geant,agressif,2,25,50,"comportement agressif, geant : pillard ou chasseur réfléchi"
+monstres-ombre,Ombre,mort_vivant,embuscade,1/2,50,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-orc,Orc,humanoide,agressif,1/2,25,50,"comportement agressif, humanoide : pillard ou chasseur réfléchi"
+monstres-ours-brun-noir-polaire,"Ours (brun, noir, polaire)",bete,territorial,1,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-pnj-civils-noble-roturier,"PNJ civils (noble, roturier)",humanoide,fuyard,0,25,0,comportement fuyard : ne vient jamais
+monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-,"PNJ combattants (garde, bandit, chef bandit, chevalier, vétéran, gladiateur, berserker)",humanoide,agressif,3,25,50,"comportement agressif, humanoide : pillard ou chasseur réfléchi"
+monstres-pnj-discrets-eclaireur-espion-assassin,"PNJ discrets (éclaireur, espion, assassin)",humanoide,embuscade,1,25,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-pnj-mages-mage-archimage,"PNJ mages (mage, archimage)",humanoide,prudent,6,25,25,"comportement prudent : défend son repaire ou attend sa proie, vient rarement"
+monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru,"PNJ religieux (cultiste, fanatique, acolyte, prêtre, druide)",humanoide,agressif,2,25,50,"comportement agressif, humanoide : pillard ou chasseur réfléchi"
+monstres-qilin-ki-rin,Qilin (ki-rin),celeste,passif,12,0,0,celeste : ne chasse pas sur la carte (valeur par type)
+monstres-rakshasa,Rakshasa,fielon,embuscade,13,50,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-roc,Roc,monstruosite,territorial,11,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-sanglier,Sanglier,bete,territorial,1/4,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-satyre,Satyre,fee,passif,1/2,0,0,comportement passif : ne vient jamais
+monstres-seigneur-momie,Seigneur momie,mort_vivant,territorial,15,50,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-spectre,Spectre,mort_vivant,agressif,1,50,100,"comportement agressif, mort_vivant : vient toujours"
+monstres-squelette,Squelette,mort_vivant,agressif,1/4,50,100,"comportement agressif, mort_vivant : vient toujours"
+monstres-sylvanien-treant,Sylvanien (treant),plante,passif,9,0,0,plante : ne chasse pas sur la carte (valeur par type)
+monstres-titan,Titan,geant,territorial,16,25,25,"comportement territorial : défend son repaire ou attend sa proie, vient rarement"
+monstres-troll,Troll,geant,agressif,5,25,50,"comportement agressif, geant : pillard ou chasseur réfléchi"
+monstres-vampire,Vampire,mort_vivant,embuscade,13,50,25,"comportement embuscade : défend son repaire ou attend sa proie, vient rarement"
+monstres-ver-pourpre,Ver pourpre,monstruosite,agressif,15,50,100,"comportement agressif, monstruosite : vient toujours"
+monstres-vouivre,Vouivre,dragon,agressif,6,25,50,"comportement agressif, dragon : pillard ou chasseur réfléchi"
+monstres-worg,Worg,monstruosite,meute,1/2,50,50,chasse en meute (loup de la journée type : 50)
+monstres-zombie,Zombie,mort_vivant,agressif,1/4,50,100,"comportement agressif, mort_vivant : vient toujours"

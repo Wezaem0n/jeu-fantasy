@@ -1,0 +1,577 @@
+{
+ "_statut": "Proposé (fil [03], 14 décembre) : champs des 6 fiches de classes V1 à remplacer dans l'app pour passer en D&D 2024 (SRD 5.2, choix d'Alexandre du 10 décembre). Seuls les champs listés changent ; à publier par [00]. Mis à jour le 14 décembre au soir : plafond V1 (sorts limités au niveau 5).",
+ "fiches": [
+  {
+   "app_id": "classes-clerc",
+   "nom": "Clerc",
+   "remplacer": {
+    "version": "2024",
+    "licence": "srd (SRD 5.2, CC-BY-4.0)",
+    "sous_classe": "Domaine de la Vie (niveau 3)",
+    "incantation": {
+     "carac": "sagesse",
+     "sorts": "prepares",
+     "type": "complete"
+    },
+    "progression": [
+     {
+      "niveau": 1,
+      "capacites": "Incantation, Ordre divin (Protecteur ou Thaumaturge)"
+     },
+     {
+      "niveau": 2,
+      "capacites": "Conduit divin (2) : Étincelle divine, Renvoi des morts-vivants"
+     },
+     {
+      "niveau": 3,
+      "capacites": "Domaine de la Vie : Disciple de la vie, Sorts du domaine, Préservation de la vie"
+     },
+     {
+      "niveau": 4,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 5,
+      "capacites": "Renvoi brûlant"
+     },
+     {
+      "niveau": 6,
+      "capacites": "Vie : Guérisseur béni ; Conduit divin (3)"
+     },
+     {
+      "niveau": 7,
+      "capacites": "Frappes bénies (Frappe divine ou Incantation puissante)"
+     },
+     {
+      "niveau": 8,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 10,
+      "capacites": "Intervention divine"
+     },
+     {
+      "niveau": 12,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 14,
+      "capacites": "Frappes bénies améliorées"
+     },
+     {
+      "niveau": 16,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 17,
+      "capacites": "Vie : Guérison suprême"
+     },
+     {
+      "niveau": 18,
+      "capacites": "Conduit divin (4)"
+     },
+     {
+      "niveau": 19,
+      "capacites": "Faveur épique"
+     },
+     {
+      "niveau": 20,
+      "capacites": "Intervention divine sans délai de 7 jours (remplace l'Intervention divine supérieure, plafond V1 : sort de niveau 5 au plus)"
+     }
+    ],
+    "ressource": {
+     "nom": "Conduit divin",
+     "max": "2 dès le niveau 2 (3 au 6, 4 au 18)",
+     "recharge": "1 au repos court, toutes au repos long"
+    },
+    "description": "Prêtre au service d'un dieu. Ordre divin (Protecteur ou Thaumaturge), Conduit divin (Étincelle divine, Renvoi des morts-vivants), Renvoi brûlant, Frappes bénies. Lanceur complet à la Sagesse, sorts préparés. D&D 2024. Plafond V1 : sorts de niveau 5 au plus."
+   }
+  },
+  {
+   "app_id": "classes-guerrier",
+   "nom": "Guerrier",
+   "remplacer": {
+    "version": "2024",
+    "licence": "srd (SRD 5.2, CC-BY-4.0)",
+    "sous_classe": "Champion (niveau 3)",
+    "incantation": {
+     "carac": "",
+     "sorts": "",
+     "type": "aucune"
+    },
+    "progression": [
+     {
+      "niveau": 1,
+      "capacites": "Style de combat (don), Second souffle, Maîtrise d'armes (3 armes)"
+     },
+     {
+      "niveau": 2,
+      "capacites": "Fougue (1 fois), Esprit tactique"
+     },
+     {
+      "niveau": 3,
+      "capacites": "Champion : Critique amélioré (19-20), Athlète remarquable"
+     },
+     {
+      "niveau": 4,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 5,
+      "capacites": "Attaque supplémentaire, Changement tactique"
+     },
+     {
+      "niveau": 6,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 7,
+      "capacites": "Champion : Style de combat supplémentaire"
+     },
+     {
+      "niveau": 8,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 9,
+      "capacites": "Indomptable (1 fois), Maître tacticien"
+     },
+     {
+      "niveau": 10,
+      "capacites": "Champion : Guerrier héroïque"
+     },
+     {
+      "niveau": 11,
+      "capacites": "Attaque supplémentaire (3 attaques)"
+     },
+     {
+      "niveau": 12,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 13,
+      "capacites": "Indomptable (2 fois), Attaques étudiées"
+     },
+     {
+      "niveau": 14,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 15,
+      "capacites": "Champion : Critique supérieur (18-20)"
+     },
+     {
+      "niveau": 16,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 17,
+      "capacites": "Fougue (2 fois), Indomptable (3 fois)"
+     },
+     {
+      "niveau": 18,
+      "capacites": "Champion : Survivant"
+     },
+     {
+      "niveau": 19,
+      "capacites": "Faveur épique"
+     },
+     {
+      "niveau": 20,
+      "capacites": "Attaque supplémentaire (4 attaques)"
+     }
+    ],
+    "ressource": {
+     "nom": "Second souffle",
+     "max": "2 (3 au niveau 4, 4 au 10)",
+     "recharge": "1 au repos court, toutes au repos long"
+    },
+    "description": "Maître des armes. Second souffle, Fougue, maîtrise d'armes (bottes de 3 à 6 armes), Esprit tactique, Attaque supplémentaire (jusqu'à 4 attaques au niveau 20), Indomptable. D&D 2024. Plafond V1 : sorts de niveau 5 au plus."
+   }
+  },
+  {
+   "app_id": "classes-rodeur",
+   "nom": "Rôdeur",
+   "remplacer": {
+    "version": "2024",
+    "licence": "srd (SRD 5.2, CC-BY-4.0)",
+    "sous_classe": "Chasseur (niveau 3)",
+    "incantation": {
+     "carac": "sagesse",
+     "sorts": "prepares",
+     "type": "demi"
+    },
+    "progression": [
+     {
+      "niveau": 1,
+      "capacites": "Incantation, Ennemi juré (Marque du chasseur toujours préparée, lancers gratuits), Maîtrise d'armes (2 armes)"
+     },
+     {
+      "niveau": 2,
+      "capacites": "Explorateur habile (Expertise dans 1 compétence, 2 langues), Style de combat (don)"
+     },
+     {
+      "niveau": 3,
+      "capacites": "Chasseur : Savoir du chasseur, Proie du chasseur"
+     },
+     {
+      "niveau": 4,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 5,
+      "capacites": "Attaque supplémentaire"
+     },
+     {
+      "niveau": 6,
+      "capacites": "Itinérance (+2 cases de déplacement, escalade et nage)"
+     },
+     {
+      "niveau": 7,
+      "capacites": "Chasseur : Tactiques défensives"
+     },
+     {
+      "niveau": 8,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 9,
+      "capacites": "Expertise (2 compétences)"
+     },
+     {
+      "niveau": 10,
+      "capacites": "Infatigable"
+     },
+     {
+      "niveau": 11,
+      "capacites": "Chasseur : Proie supérieure"
+     },
+     {
+      "niveau": 12,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 13,
+      "capacites": "Chasseur implacable"
+     },
+     {
+      "niveau": 14,
+      "capacites": "Voile de la nature"
+     },
+     {
+      "niveau": 15,
+      "capacites": "Chasseur : Défense supérieure"
+     },
+     {
+      "niveau": 16,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 17,
+      "capacites": "Chasseur précis"
+     },
+     {
+      "niveau": 18,
+      "capacites": "Sens sauvages"
+     },
+     {
+      "niveau": 19,
+      "capacites": "Faveur épique"
+     },
+     {
+      "niveau": 20,
+      "capacites": "Tueur d'ennemis"
+     }
+    ],
+    "ressource": {
+     "nom": "Marque du chasseur gratuite",
+     "max": "2 (3 au 5, 4 au 9, 5 au 13, 6 au 17)",
+     "recharge": "repos_long"
+    },
+    "description": "Chasseur des terres sauvages. Ennemi juré : Marque du chasseur toujours préparée et lancée gratuitement. Maîtrise d'armes, Explorateur habile, Attaque supplémentaire. Demi-lanceur à la Sagesse dès le niveau 1, sorts préparés. D&D 2024. Plafond V1 : sorts de niveau 5 au plus."
+   }
+  },
+  {
+   "app_id": "classes-roublard",
+   "nom": "Roublard",
+   "remplacer": {
+    "version": "2024",
+    "licence": "srd (SRD 5.2, CC-BY-4.0)",
+    "sous_classe": "Voleur (niveau 3)",
+    "incantation": {
+     "carac": "",
+     "sorts": "",
+     "type": "aucune"
+    },
+    "progression": [
+     {
+      "niveau": 1,
+      "capacites": "Expertise (2), Attaque sournoise, Argot des voleurs, Maîtrise d'armes (2 armes)"
+     },
+     {
+      "niveau": 2,
+      "capacites": "Ruse"
+     },
+     {
+      "niveau": 3,
+      "capacites": "Voleur : Mains lestes, Monte-en-l'air ; Visée assurée"
+     },
+     {
+      "niveau": 4,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 5,
+      "capacites": "Frappe astucieuse, Esquive instinctive"
+     },
+     {
+      "niveau": 6,
+      "capacites": "Expertise (2 de plus)"
+     },
+     {
+      "niveau": 7,
+      "capacites": "Évasion, Talent fiable"
+     },
+     {
+      "niveau": 8,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 9,
+      "capacites": "Voleur : Discrétion suprême"
+     },
+     {
+      "niveau": 10,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 11,
+      "capacites": "Frappe astucieuse améliorée"
+     },
+     {
+      "niveau": 12,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 13,
+      "capacites": "Voleur : Utilisation d'objets magiques"
+     },
+     {
+      "niveau": 14,
+      "capacites": "Frappes sournoises"
+     },
+     {
+      "niveau": 15,
+      "capacites": "Esprit fuyant"
+     },
+     {
+      "niveau": 16,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 17,
+      "capacites": "Voleur : Réflexes de voleur"
+     },
+     {
+      "niveau": 18,
+      "capacites": "Insaisissable"
+     },
+     {
+      "niveau": 19,
+      "capacites": "Faveur épique"
+     },
+     {
+      "niveau": 20,
+      "capacites": "Coup de chance"
+     }
+    ],
+    "ressource": {
+     "nom": "",
+     "max": "",
+     "recharge": ""
+    },
+    "description": "Spécialiste de la ruse. Expertise, Attaque sournoise (1d6 par 2 niveaux), Ruse, Visée assurée, Frappe astucieuse, Esquive instinctive, Évasion, Talent fiable. D&D 2024. Plafond V1 : sorts de niveau 5 au plus."
+   }
+  },
+  {
+   "app_id": "classes-occultiste-warlock",
+   "nom": "Occultiste (Warlock)",
+   "remplacer": {
+    "version": "2024",
+    "licence": "srd (SRD 5.2, CC-BY-4.0)",
+    "sous_classe": "Patron Fiélon (niveau 3)",
+    "incantation": {
+     "carac": "charisme",
+     "sorts": "prepares",
+     "type": "pacte"
+    },
+    "progression": [
+     {
+      "niveau": 1,
+      "capacites": "Manifestations occultes (1), Magie de pacte"
+     },
+     {
+      "niveau": 2,
+      "capacites": "Astuce magique ; manifestations (3)"
+     },
+     {
+      "niveau": 3,
+      "capacites": "Patron Fiélon : Bénédiction du ténébreux, Sorts du Fiélon"
+     },
+     {
+      "niveau": 4,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 5,
+      "capacites": "manifestations (5)"
+     },
+     {
+      "niveau": 6,
+      "capacites": "Fiélon : Chance du ténébreux"
+     },
+     {
+      "niveau": 7,
+      "capacites": "manifestations (6)"
+     },
+     {
+      "niveau": 8,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 9,
+      "capacites": "Contacter le patron ; manifestations (7)"
+     },
+     {
+      "niveau": 10,
+      "capacites": "Fiélon : Résistance fiélonne"
+     },
+     {
+      "niveau": 11,
+      "capacites": "manifestations (8) (remplace l'Arcanum mystique, plafond V1)"
+     },
+     {
+      "niveau": 12,
+      "capacites": "Amélioration de caractéristiques (ou un don) ; manifestations (9)"
+     },
+     {
+      "niveau": 13,
+      "capacites": "manifestations (10) (remplace l'Arcanum, plafond V1)"
+     },
+     {
+      "niveau": 14,
+      "capacites": "Fiélon : Traversée de l'enfer"
+     },
+     {
+      "niveau": 15,
+      "capacites": "manifestations (12) (dont 1 qui remplace l'Arcanum, plafond V1)"
+     },
+     {
+      "niveau": 16,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 17,
+      "capacites": "manifestations (13) (remplace l'Arcanum, plafond V1)"
+     },
+     {
+      "niveau": 18,
+      "capacites": "manifestations (14)"
+     },
+     {
+      "niveau": 19,
+      "capacites": "Faveur épique"
+     },
+     {
+      "niveau": 20,
+      "capacites": "Maître de l'occulte"
+     }
+    ],
+    "ressource": {
+     "nom": "Magie de pacte",
+     "max": "emplacements de pacte convertis en mana",
+     "recharge": "repos_court"
+    },
+    "description": "Lanceur lié à un patron. Manifestations occultes (dont les pactes de la lame, de la chaîne et du grimoire), magie de pacte rendue au repos court, Astuce magique. Sorts préparés au Charisme. D&D 2024. Plafond V1 : sorts de niveau 5 au plus."
+   }
+  },
+  {
+   "app_id": "classes-magicien",
+   "nom": "Magicien",
+   "remplacer": {
+    "version": "2024",
+    "licence": "srd (SRD 5.2, CC-BY-4.0)",
+    "sous_classe": "Évocateur (niveau 3)",
+    "incantation": {
+     "carac": "intelligence",
+     "sorts": "prepares",
+     "type": "complete"
+    },
+    "progression": [
+     {
+      "niveau": 1,
+      "capacites": "Incantation, Adepte des rituels, Restauration arcanique"
+     },
+     {
+      "niveau": 2,
+      "capacites": "Érudit (Expertise dans 1 compétence de savoir)"
+     },
+     {
+      "niveau": 3,
+      "capacites": "Évocateur : Savant en évocation, Tour de magie puissant"
+     },
+     {
+      "niveau": 4,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 5,
+      "capacites": "Mémoriser un sort"
+     },
+     {
+      "niveau": 6,
+      "capacites": "Évocateur : Sculpter les sorts"
+     },
+     {
+      "niveau": 8,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 10,
+      "capacites": "Évocateur : Évocation renforcée"
+     },
+     {
+      "niveau": 12,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 14,
+      "capacites": "Évocateur : Surcharge"
+     },
+     {
+      "niveau": 16,
+      "capacites": "Amélioration de caractéristiques (ou un don)"
+     },
+     {
+      "niveau": 18,
+      "capacites": "Maîtrise des sorts"
+     },
+     {
+      "niveau": 19,
+      "capacites": "Faveur épique"
+     },
+     {
+      "niveau": 20,
+      "capacites": "Sorts de prédilection"
+     }
+    ],
+    "ressource": {
+     "nom": "Restauration arcanique",
+     "max": "1 fois",
+     "recharge": "repos_long"
+    },
+    "description": "Érudit de la magie arcanique. Grimoire, Adepte des rituels, Restauration arcanique, Érudit, Mémoriser un sort. Lanceur complet à l'Intelligence, sorts préparés depuis le grimoire. D&D 2024. Plafond V1 : sorts de niveau 5 au plus."
+   }
+  }
+ ]
+}

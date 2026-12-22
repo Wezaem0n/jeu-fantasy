@@ -1,0 +1,35 @@
+33 combats de test (1000 tirages chacun, Mort rare). Tolérance victoire = 3 écarts-types, au moins 4 points.
+id   titre                                                   jauge  vict.  tol.  déf. morts/1000 PV rest. rounds
+T01  J1 : guerrier seul contre un loup                        1.50  92.8%  4.0%  7.2%        0.0      90%   3.33
+T02  J1 : guerrier seul contre un gobelin                     1.50  95.0%  4.0%  5.0%        0.0      86%   4.01
+T03  J1 : magicien seul contre un zombie                      1.50  81.0%  4.0% 19.0%        0.0      81%   4.05
+T04  Donjon J1 : guerrier contre le chef de bande             0.75  83.2%  4.0% 16.8%        0.0      83%   4.59
+T05  Roublard seul contre deux loups                          0.75  32.6%  4.4% 67.4%        0.0      80%   3.28
+T06  Rôdeur seul contre deux gobelins                         0.75  57.2%  4.7% 42.8%        0.0      65%   3.11
+T07  Occultiste seul contre deux squelettes                   1.50  27.1%  4.2% 72.9%        0.0      46%   2.81
+T08  Groupe de 4 contre six gobelins                          1.00  69.4%  4.4% 30.6%        0.0      72%   5.23
+T09  Groupe mixte contre une araignée géante et deux loups    1.00  98.1%  4.0%  1.9%        0.0      89%   3.63
+T10  Entrée de l'anneau 2 : duo D&D 2 contre trois orcs       1.00  69.6%  4.4% 30.4%        0.0      63%   5.82
+T11  Duo contre trois goules                                  0.50  82.9%  4.0% 17.1%        0.0      70%   7.71
+T12  Groupe de 4 contre deux ogres et deux hobgobelins        0.55  68.5%  4.4% 31.5%        1.0      69%   6.07
+T13  Guerrier et magicien contre un troll                     0.64  46.6%  4.7% 53.4%        0.0      60%   5.75
+T14  Entrée de l'anneau 6 : duo D&D 10 contre deux géants de pierre  0.79  44.4%  4.7% 55.6%        0.0      49%   4.68
+T15  Guerrier et clerc contre un jeune dragon vert            1.18  70.2%  4.3% 29.8%        0.0      38%   5.39
+T16  Entrée de l'anneau 2 : duo D&D 2 contre trois worgs      1.00  74.9%  4.1% 25.1%        0.0      80%   6.32
+T17  Entrée de l'anneau 2 : trio D&D 2 contre six loups       1.50  83.6%  4.0% 16.4%        0.0      77%   5.25
+T18  Entrée de l'anneau 3 : duo D&D 4 contre trois ogres      0.56  38.9%  4.6% 61.1%        0.0      55%   9.27
+T19  Entrée de l'anneau 3 : trio D&D 4 contre deux hibours    0.80  30.7%  4.4% 69.3%        0.0      47%   6.99
+T20  Entrée de l'anneau 4 : duo D&D 6 contre deux ettins      0.70   5.2%  4.0% 94.8%        0.0      36%   4.34
+T21  Entrée de l'anneau 4 : trio D&D 6 contre un géant de pierre  1.03  45.4%  4.7% 54.6%        0.0      44%   5.77
+T22  Entrée de l'anneau 5 : duo D&D 8 contre deux géants des collines  0.73  48.1%  4.7% 51.9%        0.0      53%   4.15
+T23  Entrée de l'anneau 5 : trio D&D 8 contre un jeune dragon vert et un ogre  1.17  73.3%  4.2% 26.7%        0.0      48%   5.75
+T24  Guerrier D&D 1 contre deux sangliers                     0.75  84.3%  4.0% 15.7%        0.0      81%   5.39
+T25  Duo D&D 2 contre deux lions                              0.75  45.3%  4.7% 54.7%        0.0      58%   4.22
+T26  Duo D&D 2 contre trois gnolls déchaînés                  1.00  87.3%  4.0% 12.7%        0.0      75%   9.59
+T27  Duo D&D 2 contre deux gobelours                          0.75  78.7%  4.0% 21.3%        0.0      61%   8.26
+T28  Groupe de 4 D&D 2 contre un loup-garou                   0.86  95.3%  4.0%  4.7%        0.0      71%   5.85
+T29  Trio D&D 2 contre deux harpies                           1.12  99.9%  4.0%  0.1%        0.0      83%   6.40
+T30  Duo D&D 2 contre trois ombres                            0.67  35.5%  4.5% 64.5%        0.0      65%  13.34
+T31  Duo D&D 2 contre un nécrophage                           0.43   2.2%  4.0% 97.8%        0.0      54%   6.30
+T32  Trio D&D 2 contre un ankheg                              1.00  83.9%  4.0% 16.1%        0.0      58%   5.29
+T33  Duo D&D 1 contre deux cocatrix                           0.75  91.8%  4.0%  8.2%        0.0      78%   6.20

@@ -1,0 +1,49 @@
+Seul J1 G D&D1                                       vict.  93.2% ->  98.0%   morts/1000   0.0 ->   0.0
+Seul J1 G D&D1                                       vict.  93.7% ->  98.8%   morts/1000   0.0 ->   0.0
+Seul J1 G D&D1                                       vict.  97.2% ->  99.8%   morts/1000   0.0 ->   0.0
+Donjon J1 G D&D1                                     vict.  88.0% ->  97.9%   morts/1000   0.0 ->   0.0
+Seul D&D2 G D&D2                                     vict.  94.6% ->  96.3%   morts/1000   0.0 ->   0.0
+Seul D&D2 G D&D2                                     vict.  82.8% ->  90.5%   morts/1000   0.0 ->   0.0
+Donjon D&D2 G D&D2                                   vict.  91.5% ->  95.9%   morts/1000   0.0 ->   0.0
+Seul J1 M D&D1                                       vict.  71.8% ->  87.5%   morts/1000   0.0 ->   0.0
+Duo J1 GM D&D1                                       vict.  97.0% ->  99.6%   morts/1000   0.0 ->   0.0
+Duo J1 GM D&D1                                       vict.  76.5% ->  94.7%   morts/1000   0.0 ->   0.0
+Groupe moyen GMCR D&D1                               vict. 100.0% -> 100.0%   morts/1000   0.0 ->   0.0
+Groupe moyen GMCR D&D1                               vict.  99.3% -> 100.0%   morts/1000   0.0 ->   2.0
+Groupe difficile GMCR D&D1                           vict.  98.9% -> 100.0%   morts/1000   0.0 ->   0.0
+Groupe difficile GMCR D&D1                           vict.  99.0% -> 100.0%   morts/1000   2.5 ->   2.0
+Groupe difficile GMCR D&D2                           vict.  99.1% -> 100.0%   morts/1000   0.0 ->   0.0
+T01 J1 : guerrier seul contre un loup                vict.  94.2% ->  98.7%   morts/1000   0.0 ->   0.0
+T02 J1 : guerrier seul contre un gobelin             vict.  95.7% ->  99.6%   morts/1000   0.0 ->   0.0
+T03 J1 : magicien seul contre un zombie              vict.  76.6% ->  92.7%   morts/1000   0.5 ->   0.0
+T04 Donjon J1 : guerrier contre le chef de b         vict.  86.6% ->  96.9%   morts/1000   0.0 ->   0.0
+T05 Roublard seul contre deux loups                  vict.  42.6% ->  61.3%   morts/1000   0.0 ->   0.0
+T06 Rôdeur seul contre deux gobelins                 vict.  53.9% ->  69.2%   morts/1000   0.0 ->   0.0
+T07 Occultiste seul contre deux squelettes           vict.  32.6% ->  47.6%   morts/1000   0.0 ->   0.0
+T08 Groupe de 4 contre six gobelins                  vict.  67.8% ->  88.7%   morts/1000   0.0 ->   0.0
+T09 Groupe mixte contre une araignée géante          vict.  99.2% -> 100.0%   morts/1000   0.0 ->   0.5
+T10 Entrée de l'anneau 2 : duo D&D 2 contre          vict.  74.5% ->  90.8%   morts/1000   0.0 ->   0.0
+T11 Duo contre trois goules                          vict.  80.9% ->  83.4%   morts/1000   0.0 ->   0.0
+T12 Groupe de 4 contre deux ogres et deux ho         vict.  76.2% ->  94.3%   morts/1000   0.0 ->   0.5
+T13 Guerrier et magicien contre un troll             vict.  58.4% ->  73.3%   morts/1000   0.0 ->   0.0
+T14 Entrée de l'anneau 6 : duo D&D 10 contre         vict.  46.8% ->  61.8%   morts/1000   0.0 ->   0.0
+T15 Guerrier et clerc contre un jeune dragon         vict.  71.3% ->  86.8%   morts/1000   0.0 ->   0.0
+T16 Entrée de l'anneau 2 : duo D&D 2 contre          vict.  88.4% ->  96.0%   morts/1000   0.0 ->   0.0
+T17 Entrée de l'anneau 2 : trio D&D 2 contre         vict.  87.9% ->  95.0%   morts/1000   0.0 ->   0.0
+T18 Entrée de l'anneau 3 : duo D&D 4 contre          vict.  46.2% ->  66.8%   morts/1000   0.0 ->   0.0
+T19 Entrée de l'anneau 3 : trio D&D 4 contre         vict.  49.5% ->  69.4%   morts/1000   0.0 ->   0.0
+T20 Entrée de l'anneau 4 : duo D&D 6 contre          vict.  12.2% ->  28.2%   morts/1000   0.0 ->   0.0
+T21 Entrée de l'anneau 4 : trio D&D 6 contre         vict.  58.1% ->  88.3%   morts/1000   0.0 ->   0.0
+T22 Entrée de l'anneau 5 : duo D&D 8 contre          vict.  49.0% ->  67.2%   morts/1000   0.0 ->   0.0
+T23 Entrée de l'anneau 5 : trio D&D 8 contre         vict.  72.8% ->  90.0%   morts/1000   0.0 ->   0.0
+T24 Guerrier D&D 1 contre deux sangliers             vict.  86.4% ->  95.4%   morts/1000   0.0 ->   0.0
+T25 Duo D&D 2 contre deux lions                      vict.  56.5% ->  74.8%   morts/1000   0.0 ->   0.0
+T26 Duo D&D 2 contre trois gnolls déchaînés          vict.  91.5% ->  97.2%   morts/1000   0.0 ->   0.0
+T27 Duo D&D 2 contre deux gobelours                  vict.  76.3% ->  91.9%   morts/1000   0.0 ->   0.0
+T28 Groupe de 4 D&D 2 contre un loup-garou           vict.  89.4% ->  99.4%   morts/1000   0.0 ->   0.0
+T29 Trio D&D 2 contre deux harpies                   vict.  85.7% ->  85.8%   morts/1000   0.0 ->   0.0
+T30 Duo D&D 2 contre trois ombres                    vict.  63.6% ->  71.8%   morts/1000   0.0 ->   0.0
+T31 Duo D&D 2 contre un nécrophage                   vict.  16.0% ->  26.0%   morts/1000   0.0 ->   0.0
+T32 Trio D&D 2 contre un ankheg                      vict.  89.8% ->  97.4%   morts/1000   0.0 ->   0.0
+T33 Duo D&D 1 contre deux cocatrix                   vict.  93.1% ->  95.2%   morts/1000   0.0 ->   0.0
+Moyenne sur 48 rencontres : victoires +10.2 points ; morts/1000 0.06 -> 0.10

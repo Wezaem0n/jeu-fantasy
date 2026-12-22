@@ -1,0 +1,89 @@
+{
+ "titre": "La révolte",
+ "intro": "La récolte a pourri sur pied à {VILLAGE}. On a faim, et on commence à le dire tout haut.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "Les champs de {VILLAGE} ont souffert de la pluie.",
+   "journal": "La récolte est perdue à {VILLAGE}.",
+   "quete": {
+    "offre": "La récolte est perdue. Sans grain, les gens vont se soulever. Apportez-en.",
+    "accepter": "Merci. Ça calmera les esprits.",
+    "refuser": "Alors je ne réponds plus de rien.",
+    "rappel": "Livrer du grain à {VILLAGE}.",
+    "reussite": "Le grain est distribué. La colère retombe.",
+    "echec": "Le grain n'est pas venu. {MENEUR} parle à la foule."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": "On dit que {MENEUR} rassemble des hommes armés à {VILLAGE}.",
+   "rumeur_7j": "À {VILLAGE}, {MENEUR} harangue la foule chaque soir.",
+   "journal": "{MENEUR} soulève {VILLAGE} contre {SEIGNEUR}.",
+   "quete": [
+    {
+     "offre": "Nous réclamons du pain et moins d'impôts. Si on nous écoute, on posera les fourches.",
+     "accepter": "Parlons, alors.",
+     "refuser": "Alors ce sera les fourches.",
+     "rappel": "Négocier avec {MENEUR}.",
+     "reussite": "Un accord est trouvé. Les fourches retournent aux granges.",
+     "echec": "Les négociations ont échoué."
+    },
+    {
+     "offre": "{SEIGNEUR} veut l'ordre rétabli. Matez la révolte.",
+     "accepter": "Faites vite et faites bien.",
+     "refuser": "D'autres le feront.",
+     "rappel": "Mater la révolte de {VILLAGE}.",
+     "reussite": "La révolte est écrasée.",
+     "echec": "Les révoltés tiennent toujours le village."
+    }
+   ],
+   "choix": [
+    {
+     "option": "Négocier",
+     "texte": "Écoutons ce qu'ils ont à dire."
+    },
+    {
+     "option": "Mater la révolte",
+     "texte": "L'ordre d'abord."
+    }
+   ],
+   "si_sautee": "Le grain est arrivé à temps : {MENEUR} n'a plus de raison de soulever le village."
+  },
+  {
+   "n": 3,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {VILLAGE}, on parle d'indépendance.",
+   "journal": "{VILLAGE} se déclare libre.",
+   "quete": {
+    "offre": "Nous sommes libres, mais seuls. Offrez-nous votre protection et nous serons vos amis.",
+    "accepter": "Merci. Nous ne l'oublierons pas.",
+    "refuser": "Alors nous resterons seuls.",
+    "rappel": "Offrir votre protection à {VILLAGE}.",
+    "reussite": "{VILLAGE} vous compte parmi ses amis.",
+    "echec": "{VILLAGE} se méfie de vous."
+   },
+   "choix": null,
+   "si_sautee": "La révolte est finie : il n'y a pas de sécession."
+  }
+ ],
+ "fins": {
+  "village_libre": {
+   "journal": "{VILLAGE} est libre.",
+   "epilogue": "{VILLAGE} ne répond plus à personne. Ses habitants se souviennent de qui les a aidés."
+  },
+  "revolte_ecrasee": {
+   "journal": "La révolte de {VILLAGE} est écrasée.",
+   "epilogue": "L'ordre est revenu à {VILLAGE}, mais beaucoup sont partis ou morts. Le village vous regarde de travers."
+  },
+  "accord": {
+   "journal": "Un accord est trouvé à {VILLAGE}.",
+   "epilogue": "{VILLAGE} reste fidèle. Les impôts sont bas pendant trois mois, et le village vous en est reconnaissant."
+  }
+ },
+ "id": "la_revolte",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/la_revolte.json, plus {heros}."
+}

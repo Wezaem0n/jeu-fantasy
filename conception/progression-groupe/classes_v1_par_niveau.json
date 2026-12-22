@@ -1,0 +1,7044 @@
+{
+ "_statut": "Provisoire (fil [03], 14 décembre) : D&D 2024 (SRD 5.2), choix d'Alexandre du 10 décembre (Validé). Remplace la version 2014 du 9 décembre.",
+ "Clerc": {
+  "id_fiche": "classes-clerc",
+  "edition": "D&D 2024 (SRD 5.2)",
+  "sous_classe": "Domaine de la Vie (niveau D&D 3, soit le niveau 11)",
+  "incantation": "complete",
+  "niveaux": [
+   {
+    "niveau": 1,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 1 : Incantation, Ordre divin (Protecteur ou Thaumaturge)",
+    "pv": "8 + Constitution (niveau D&D 1 complet)",
+    "compteurs": {
+     "conduit_divin": 0,
+     "etincelle_divine_des": null
+    },
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 2,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 3,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 4,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 5,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 6,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 2 : Conduit divin (2) : Étincelle divine, Renvoi des morts-vivants",
+    "pv": "dé de vie du niveau D&D 2 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 2,
+     "etincelle_divine_des": "1d8"
+    },
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 7,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 8,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 5,
+    "sort_max": 1,
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 9,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 5,
+    "sort_max": 1,
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 10,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Novice »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 1,
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 11,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 3 : Domaine de la Vie : Disciple de la vie, Sorts du domaine, Préservation de la vie",
+    "pv": "dé de vie du niveau D&D 3 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 2,
+     "etincelle_divine_des": "1d8"
+    },
+    "mana": 7,
+    "sort_max": 2,
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 12,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 9,
+    "sort_max": 2,
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 13,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 10,
+    "sort_max": 2,
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 14,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 12,
+    "sort_max": 2,
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 15,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 16,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 4 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 4 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 2,
+     "etincelle_divine_des": "1d8"
+    },
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 7,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 17,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 15,
+    "sort_max": 2,
+    "sorts_prepares": 7,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 18,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 15,
+    "sort_max": 2,
+    "sorts_prepares": 7,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 19,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 16,
+    "sort_max": 2,
+    "sorts_prepares": 7,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 20,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Aguerri »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 17,
+    "sort_max": 2,
+    "sorts_prepares": 7,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 21,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 5 : Renvoi brûlant",
+    "pv": "dé de vie du niveau D&D 5 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 2,
+     "etincelle_divine_des": "1d8"
+    },
+    "mana": 19,
+    "sort_max": 3,
+    "sorts_prepares": 9,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 22,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 3,
+    "sorts_prepares": 9,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 23,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 23,
+    "sort_max": 3,
+    "sorts_prepares": 9,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 24,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 25,
+    "sort_max": 3,
+    "sorts_prepares": 9,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 25,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 27,
+    "sort_max": 3,
+    "sorts_prepares": 9,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 26,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 6 : Vie : Guérisseur béni ; Conduit divin (3)",
+    "pv": "dé de vie du niveau D&D 6 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "1d8"
+    },
+    "mana": 28,
+    "sort_max": 3,
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 27,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 29,
+    "sort_max": 3,
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 28,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 30,
+    "sort_max": 3,
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 29,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 31,
+    "sort_max": 3,
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 30,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros local »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 32,
+    "sort_max": 3,
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 31,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 7 : Frappes bénies (Frappe divine ou Incantation puissante)",
+    "pv": "dé de vie du niveau D&D 7 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "2d8"
+    },
+    "mana": 33,
+    "sort_max": 4,
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 32,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 34,
+    "sort_max": 4,
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 33,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 35,
+    "sort_max": 4,
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 34,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 36,
+    "sort_max": 4,
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 35,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 38,
+    "sort_max": 4,
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 36,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 8 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 8 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "2d8"
+    },
+    "mana": 39,
+    "sort_max": 4,
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 37,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 40,
+    "sort_max": 4,
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 38,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 41,
+    "sort_max": 4,
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 39,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 42,
+    "sort_max": 4,
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 40,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Champion »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 44,
+    "sort_max": 4,
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 41,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 9 : —",
+    "pv": "dé de vie du niveau D&D 9 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "2d8"
+    },
+    "mana": 46,
+    "sort_max": 5,
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 42,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 49,
+    "sort_max": 5,
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 43,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 51,
+    "sort_max": 5,
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 44,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 54,
+    "sort_max": 5,
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 45,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 57,
+    "sort_max": 5,
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 46,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 10 : Intervention divine",
+    "pv": "dé de vie du niveau D&D 10 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "2d8"
+    },
+    "mana": 58,
+    "sort_max": 5,
+    "sorts_prepares": 15,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 47,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 59,
+    "sort_max": 5,
+    "sorts_prepares": 15,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 48,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 61,
+    "sort_max": 5,
+    "sorts_prepares": 15,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 49,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 62,
+    "sort_max": 5,
+    "sorts_prepares": 15,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 50,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros du royaume »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 15,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 51,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 11 : —",
+    "pv": "dé de vie du niveau D&D 11 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "2d8"
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 52,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 53,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 54,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 55,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 56,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 12 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 12 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "2d8"
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 57,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 58,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 59,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 60,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Maître »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 61,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 13 : —",
+    "pv": "dé de vie du niveau D&D 13 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "3d8"
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 62,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 63,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 64,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 65,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 66,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 14 : Frappes bénies améliorées",
+    "pv": "dé de vie du niveau D&D 14 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "3d8"
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 67,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 68,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 69,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 70,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Grand maître »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 71,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 15 : —",
+    "pv": "dé de vie du niveau D&D 15 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "3d8"
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 72,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 73,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 74,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 75,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 76,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 16 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 16 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "3d8"
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 77,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 78,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 79,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 80,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Légende »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 81,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 17 : Vie : Guérison suprême",
+    "pv": "dé de vie du niveau D&D 17 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 3,
+     "etincelle_divine_des": "3d8"
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 19,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 82,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 19,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 83,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 19,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 84,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 19,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 85,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 19,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 86,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 18 : Conduit divin (4)",
+    "pv": "dé de vie du niveau D&D 18 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 4,
+     "etincelle_divine_des": "4d8"
+    },
+    "mana": 65,
+    "sort_max": 5,
+    "sorts_prepares": 20,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 87,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 66,
+    "sort_max": 5,
+    "sorts_prepares": 20,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 88,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 68,
+    "sort_max": 5,
+    "sorts_prepares": 20,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 89,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 69,
+    "sort_max": 5,
+    "sorts_prepares": 20,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 90,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Mythe »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 20,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 91,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 19 : Faveur épique",
+    "amelioration": "Faveur épique (don épique du SRD 5.2, +1 à une caractéristique jusqu'à 30)",
+    "pv": "dé de vie du niveau D&D 19 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 4,
+     "etincelle_divine_des": "4d8"
+    },
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 21,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 92,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 21,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 93,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 21,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 94,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 21,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 95,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 21,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 96,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 20 : Intervention divine sans délai de 7 jours (remplace l'Intervention divine supérieure, plafond V1 : sort de niveau 5 au plus)",
+    "pv": "dé de vie du niveau D&D 20 tiré, 1/5 versé",
+    "compteurs": {
+     "conduit_divin": 4,
+     "etincelle_divine_des": "4d8"
+    },
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 22,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 97,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 22,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 98,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 22,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 99,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 22,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 100,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Immortel »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 22,
+    "tours_de_magie": 5
+   }
+  ]
+ },
+ "Guerrier": {
+  "id_fiche": "classes-guerrier",
+  "edition": "D&D 2024 (SRD 5.2)",
+  "sous_classe": "Champion (niveau D&D 3, soit le niveau 11)",
+  "incantation": "aucune",
+  "niveaux": [
+   {
+    "niveau": 1,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 1 : Style de combat (don), Second souffle, Maîtrise d'armes (3 armes)",
+    "pv": "10 + Constitution (niveau D&D 1 complet)",
+    "compteurs": {
+     "second_souffle": 2,
+     "maitrise_armes": 3,
+     "fougue": 0,
+     "indomptable": 0,
+     "attaques": 1
+    }
+   },
+   {
+    "niveau": 2,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)"
+   },
+   {
+    "niveau": 3,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)"
+   },
+   {
+    "niveau": 4,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)"
+   },
+   {
+    "niveau": 5,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)"
+   },
+   {
+    "niveau": 6,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 2 : Fougue (1 fois), Esprit tactique",
+    "pv": "dé de vie du niveau D&D 2 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 2,
+     "maitrise_armes": 3,
+     "fougue": 1,
+     "indomptable": 0,
+     "attaques": 1
+    }
+   },
+   {
+    "niveau": 7,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 8,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 9,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 10,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Novice »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 11,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 3 : Champion : Critique amélioré (19-20), Athlète remarquable",
+    "pv": "dé de vie du niveau D&D 3 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 2,
+     "maitrise_armes": 3,
+     "fougue": 1,
+     "indomptable": 0,
+     "attaques": 1
+    }
+   },
+   {
+    "niveau": 12,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 13,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 14,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 15,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 16,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 4 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 4 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 3,
+     "maitrise_armes": 4,
+     "fougue": 1,
+     "indomptable": 0,
+     "attaques": 1
+    }
+   },
+   {
+    "niveau": 17,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 18,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 19,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 20,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Aguerri »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 21,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 5 : Attaque supplémentaire, Changement tactique",
+    "pv": "dé de vie du niveau D&D 5 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 3,
+     "maitrise_armes": 4,
+     "fougue": 1,
+     "indomptable": 0,
+     "attaques": 2
+    }
+   },
+   {
+    "niveau": 22,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 23,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 24,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 25,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 26,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 6 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 6 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 3,
+     "maitrise_armes": 4,
+     "fougue": 1,
+     "indomptable": 0,
+     "attaques": 2
+    }
+   },
+   {
+    "niveau": 27,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 28,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 29,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 30,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros local »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 31,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 7 : Champion : Style de combat supplémentaire",
+    "pv": "dé de vie du niveau D&D 7 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 3,
+     "maitrise_armes": 4,
+     "fougue": 1,
+     "indomptable": 0,
+     "attaques": 2
+    }
+   },
+   {
+    "niveau": 32,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 33,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 34,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 35,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 36,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 8 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 8 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 3,
+     "maitrise_armes": 4,
+     "fougue": 1,
+     "indomptable": 0,
+     "attaques": 2
+    }
+   },
+   {
+    "niveau": 37,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 38,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 39,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 40,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Champion »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 41,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 9 : Indomptable (1 fois), Maître tacticien",
+    "pv": "dé de vie du niveau D&D 9 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 3,
+     "maitrise_armes": 4,
+     "fougue": 1,
+     "indomptable": 1,
+     "attaques": 2
+    }
+   },
+   {
+    "niveau": 42,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 43,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 44,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 45,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 46,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 10 : Champion : Guerrier héroïque",
+    "pv": "dé de vie du niveau D&D 10 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 5,
+     "fougue": 1,
+     "indomptable": 1,
+     "attaques": 2
+    }
+   },
+   {
+    "niveau": 47,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 48,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 49,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 50,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros du royaume »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 51,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 11 : Attaque supplémentaire (3 attaques)",
+    "pv": "dé de vie du niveau D&D 11 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 5,
+     "fougue": 1,
+     "indomptable": 1,
+     "attaques": 3
+    }
+   },
+   {
+    "niveau": 52,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 53,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 54,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 55,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 56,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 12 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 12 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 5,
+     "fougue": 1,
+     "indomptable": 1,
+     "attaques": 3
+    }
+   },
+   {
+    "niveau": 57,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 58,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 59,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 60,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Maître »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 61,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 13 : Indomptable (2 fois), Attaques étudiées",
+    "pv": "dé de vie du niveau D&D 13 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 5,
+     "fougue": 1,
+     "indomptable": 2,
+     "attaques": 3
+    }
+   },
+   {
+    "niveau": 62,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 63,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 64,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 65,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 66,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 14 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 14 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 5,
+     "fougue": 1,
+     "indomptable": 2,
+     "attaques": 3
+    }
+   },
+   {
+    "niveau": 67,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 68,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 69,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 70,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Grand maître »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 71,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 15 : Champion : Critique supérieur (18-20)",
+    "pv": "dé de vie du niveau D&D 15 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 5,
+     "fougue": 1,
+     "indomptable": 2,
+     "attaques": 3
+    }
+   },
+   {
+    "niveau": 72,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 73,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 74,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 75,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 76,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 16 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 16 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 6,
+     "fougue": 1,
+     "indomptable": 2,
+     "attaques": 3
+    }
+   },
+   {
+    "niveau": 77,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 78,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 79,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 80,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Légende »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 81,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 17 : Fougue (2 fois), Indomptable (3 fois)",
+    "pv": "dé de vie du niveau D&D 17 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 6,
+     "fougue": 2,
+     "indomptable": 3,
+     "attaques": 3
+    }
+   },
+   {
+    "niveau": 82,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 83,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 84,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 85,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 86,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 18 : Champion : Survivant",
+    "pv": "dé de vie du niveau D&D 18 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 6,
+     "fougue": 2,
+     "indomptable": 3,
+     "attaques": 3
+    }
+   },
+   {
+    "niveau": 87,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 88,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 89,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 90,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Mythe »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 91,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 19 : Faveur épique",
+    "amelioration": "Faveur épique (don épique du SRD 5.2, +1 à une caractéristique jusqu'à 30)",
+    "pv": "dé de vie du niveau D&D 19 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 6,
+     "fougue": 2,
+     "indomptable": 3,
+     "attaques": 3
+    }
+   },
+   {
+    "niveau": 92,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 93,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 94,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 95,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 96,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 20 : Attaque supplémentaire (4 attaques)",
+    "pv": "dé de vie du niveau D&D 20 tiré, 1/5 versé",
+    "compteurs": {
+     "second_souffle": 4,
+     "maitrise_armes": 6,
+     "fougue": 2,
+     "indomptable": 3,
+     "attaques": 4
+    }
+   },
+   {
+    "niveau": 97,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 98,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 99,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 100,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Immortel »",
+    "pv": "1/5 du dé de vie du rang"
+   }
+  ]
+ },
+ "Rôdeur": {
+  "id_fiche": "classes-rodeur",
+  "edition": "D&D 2024 (SRD 5.2)",
+  "sous_classe": "Chasseur (niveau D&D 3, soit le niveau 11)",
+  "incantation": "demi",
+  "niveaux": [
+   {
+    "niveau": 1,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 1 : Incantation, Ennemi juré (Marque du chasseur toujours préparée, lancers gratuits), Maîtrise d'armes (2 armes)",
+    "pv": "10 + Constitution (niveau D&D 1 complet)",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 2,
+     "maitrise_armes": 2,
+     "attaques": 1,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 2
+   },
+   {
+    "niveau": 2,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 2
+   },
+   {
+    "niveau": 3,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 2
+   },
+   {
+    "niveau": 4,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 2
+   },
+   {
+    "niveau": 5,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 2
+   },
+   {
+    "niveau": 6,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 2 : Explorateur habile (Expertise dans 1 compétence, 2 langues), Style de combat (don)",
+    "pv": "dé de vie du niveau D&D 2 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 2,
+     "maitrise_armes": 2,
+     "attaques": 1,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 3
+   },
+   {
+    "niveau": 7,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 3
+   },
+   {
+    "niveau": 8,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 3
+   },
+   {
+    "niveau": 9,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 3
+   },
+   {
+    "niveau": 10,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Novice »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 3
+   },
+   {
+    "niveau": 11,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 3 : Chasseur : Savoir du chasseur, Proie du chasseur",
+    "pv": "dé de vie du niveau D&D 3 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 2,
+     "maitrise_armes": 2,
+     "attaques": 1,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4
+   },
+   {
+    "niveau": 12,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4
+   },
+   {
+    "niveau": 13,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 5,
+    "sort_max": 1,
+    "sorts_prepares": 4
+   },
+   {
+    "niveau": 14,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 5,
+    "sort_max": 1,
+    "sorts_prepares": 4
+   },
+   {
+    "niveau": 15,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 1,
+    "sorts_prepares": 4
+   },
+   {
+    "niveau": 16,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 4 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 4 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 2,
+     "maitrise_armes": 2,
+     "attaques": 1,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 6,
+    "sort_max": 1,
+    "sorts_prepares": 5
+   },
+   {
+    "niveau": 17,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 1,
+    "sorts_prepares": 5
+   },
+   {
+    "niveau": 18,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 1,
+    "sorts_prepares": 5
+   },
+   {
+    "niveau": 19,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 1,
+    "sorts_prepares": 5
+   },
+   {
+    "niveau": 20,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Aguerri »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 1,
+    "sorts_prepares": 5
+   },
+   {
+    "niveau": 21,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 5 : Attaque supplémentaire",
+    "pv": "dé de vie du niveau D&D 5 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 3,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 7,
+    "sort_max": 2,
+    "sorts_prepares": 6
+   },
+   {
+    "niveau": 22,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 9,
+    "sort_max": 2,
+    "sorts_prepares": 6
+   },
+   {
+    "niveau": 23,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 10,
+    "sort_max": 2,
+    "sorts_prepares": 6
+   },
+   {
+    "niveau": 24,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 12,
+    "sort_max": 2,
+    "sorts_prepares": 6
+   },
+   {
+    "niveau": 25,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 6
+   },
+   {
+    "niveau": 26,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 6 : Itinérance (+2 cases de déplacement, escalade et nage)",
+    "pv": "dé de vie du niveau D&D 6 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 3,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 6
+   },
+   {
+    "niveau": 27,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 6
+   },
+   {
+    "niveau": 28,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 6
+   },
+   {
+    "niveau": 29,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 6
+   },
+   {
+    "niveau": 30,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros local »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 6
+   },
+   {
+    "niveau": 31,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 7 : Chasseur : Tactiques défensives",
+    "pv": "dé de vie du niveau D&D 7 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 3,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 7
+   },
+   {
+    "niveau": 32,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 15,
+    "sort_max": 2,
+    "sorts_prepares": 7
+   },
+   {
+    "niveau": 33,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 15,
+    "sort_max": 2,
+    "sorts_prepares": 7
+   },
+   {
+    "niveau": 34,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 16,
+    "sort_max": 2,
+    "sorts_prepares": 7
+   },
+   {
+    "niveau": 35,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 17,
+    "sort_max": 2,
+    "sorts_prepares": 7
+   },
+   {
+    "niveau": 36,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 8 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 8 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 3,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 17,
+    "sort_max": 2,
+    "sorts_prepares": 7
+   },
+   {
+    "niveau": 37,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 17,
+    "sort_max": 2,
+    "sorts_prepares": 7
+   },
+   {
+    "niveau": 38,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 17,
+    "sort_max": 2,
+    "sorts_prepares": 7
+   },
+   {
+    "niveau": 39,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 17,
+    "sort_max": 2,
+    "sorts_prepares": 7
+   },
+   {
+    "niveau": 40,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Champion »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 17,
+    "sort_max": 2,
+    "sorts_prepares": 7
+   },
+   {
+    "niveau": 41,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 9 : Expertise (2 compétences)",
+    "pv": "dé de vie du niveau D&D 9 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 4,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 19,
+    "sort_max": 3,
+    "sorts_prepares": 9
+   },
+   {
+    "niveau": 42,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 3,
+    "sorts_prepares": 9
+   },
+   {
+    "niveau": 43,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 23,
+    "sort_max": 3,
+    "sorts_prepares": 9
+   },
+   {
+    "niveau": 44,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 25,
+    "sort_max": 3,
+    "sorts_prepares": 9
+   },
+   {
+    "niveau": 45,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 27,
+    "sort_max": 3,
+    "sorts_prepares": 9
+   },
+   {
+    "niveau": 46,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 10 : Infatigable",
+    "pv": "dé de vie du niveau D&D 10 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 4,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 27,
+    "sort_max": 3,
+    "sorts_prepares": 9
+   },
+   {
+    "niveau": 47,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 27,
+    "sort_max": 3,
+    "sorts_prepares": 9
+   },
+   {
+    "niveau": 48,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 27,
+    "sort_max": 3,
+    "sorts_prepares": 9
+   },
+   {
+    "niveau": 49,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 27,
+    "sort_max": 3,
+    "sorts_prepares": 9
+   },
+   {
+    "niveau": 50,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros du royaume »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 27,
+    "sort_max": 3,
+    "sorts_prepares": 9
+   },
+   {
+    "niveau": 51,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 11 : Chasseur : Proie supérieure",
+    "pv": "dé de vie du niveau D&D 11 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 4,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 28,
+    "sort_max": 3,
+    "sorts_prepares": 10
+   },
+   {
+    "niveau": 52,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 29,
+    "sort_max": 3,
+    "sorts_prepares": 10
+   },
+   {
+    "niveau": 53,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 30,
+    "sort_max": 3,
+    "sorts_prepares": 10
+   },
+   {
+    "niveau": 54,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 31,
+    "sort_max": 3,
+    "sorts_prepares": 10
+   },
+   {
+    "niveau": 55,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 32,
+    "sort_max": 3,
+    "sorts_prepares": 10
+   },
+   {
+    "niveau": 56,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 12 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 12 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 4,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 32,
+    "sort_max": 3,
+    "sorts_prepares": 10
+   },
+   {
+    "niveau": 57,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 32,
+    "sort_max": 3,
+    "sorts_prepares": 10
+   },
+   {
+    "niveau": 58,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 32,
+    "sort_max": 3,
+    "sorts_prepares": 10
+   },
+   {
+    "niveau": 59,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 32,
+    "sort_max": 3,
+    "sorts_prepares": 10
+   },
+   {
+    "niveau": 60,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Maître »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 32,
+    "sort_max": 3,
+    "sorts_prepares": 10
+   },
+   {
+    "niveau": 61,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 13 : Chasseur implacable",
+    "pv": "dé de vie du niveau D&D 13 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 5,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 33,
+    "sort_max": 4,
+    "sorts_prepares": 11
+   },
+   {
+    "niveau": 62,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 34,
+    "sort_max": 4,
+    "sorts_prepares": 11
+   },
+   {
+    "niveau": 63,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 35,
+    "sort_max": 4,
+    "sorts_prepares": 11
+   },
+   {
+    "niveau": 64,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 36,
+    "sort_max": 4,
+    "sorts_prepares": 11
+   },
+   {
+    "niveau": 65,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 38,
+    "sort_max": 4,
+    "sorts_prepares": 11
+   },
+   {
+    "niveau": 66,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 14 : Voile de la nature",
+    "pv": "dé de vie du niveau D&D 14 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 5,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 38,
+    "sort_max": 4,
+    "sorts_prepares": 11
+   },
+   {
+    "niveau": 67,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 38,
+    "sort_max": 4,
+    "sorts_prepares": 11
+   },
+   {
+    "niveau": 68,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 38,
+    "sort_max": 4,
+    "sorts_prepares": 11
+   },
+   {
+    "niveau": 69,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 38,
+    "sort_max": 4,
+    "sorts_prepares": 11
+   },
+   {
+    "niveau": 70,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Grand maître »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 38,
+    "sort_max": 4,
+    "sorts_prepares": 11
+   },
+   {
+    "niveau": 71,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 15 : Chasseur : Défense supérieure",
+    "pv": "dé de vie du niveau D&D 15 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 5,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 39,
+    "sort_max": 4,
+    "sorts_prepares": 12
+   },
+   {
+    "niveau": 72,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 40,
+    "sort_max": 4,
+    "sorts_prepares": 12
+   },
+   {
+    "niveau": 73,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 41,
+    "sort_max": 4,
+    "sorts_prepares": 12
+   },
+   {
+    "niveau": 74,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 42,
+    "sort_max": 4,
+    "sorts_prepares": 12
+   },
+   {
+    "niveau": 75,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 44,
+    "sort_max": 4,
+    "sorts_prepares": 12
+   },
+   {
+    "niveau": 76,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 16 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 16 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 5,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 44,
+    "sort_max": 4,
+    "sorts_prepares": 12
+   },
+   {
+    "niveau": 77,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 44,
+    "sort_max": 4,
+    "sorts_prepares": 12
+   },
+   {
+    "niveau": 78,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 44,
+    "sort_max": 4,
+    "sorts_prepares": 12
+   },
+   {
+    "niveau": 79,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 44,
+    "sort_max": 4,
+    "sorts_prepares": 12
+   },
+   {
+    "niveau": 80,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Légende »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 44,
+    "sort_max": 4,
+    "sorts_prepares": 12
+   },
+   {
+    "niveau": 81,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 17 : Chasseur précis",
+    "pv": "dé de vie du niveau D&D 17 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 6,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 46,
+    "sort_max": 5,
+    "sorts_prepares": 14
+   },
+   {
+    "niveau": 82,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 49,
+    "sort_max": 5,
+    "sorts_prepares": 14
+   },
+   {
+    "niveau": 83,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 51,
+    "sort_max": 5,
+    "sorts_prepares": 14
+   },
+   {
+    "niveau": 84,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 54,
+    "sort_max": 5,
+    "sorts_prepares": 14
+   },
+   {
+    "niveau": 85,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 57,
+    "sort_max": 5,
+    "sorts_prepares": 14
+   },
+   {
+    "niveau": 86,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 18 : Sens sauvages",
+    "pv": "dé de vie du niveau D&D 18 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 6,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 57,
+    "sort_max": 5,
+    "sorts_prepares": 14
+   },
+   {
+    "niveau": 87,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 57,
+    "sort_max": 5,
+    "sorts_prepares": 14
+   },
+   {
+    "niveau": 88,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 57,
+    "sort_max": 5,
+    "sorts_prepares": 14
+   },
+   {
+    "niveau": 89,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 57,
+    "sort_max": 5,
+    "sorts_prepares": 14
+   },
+   {
+    "niveau": 90,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Mythe »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 57,
+    "sort_max": 5,
+    "sorts_prepares": 14
+   },
+   {
+    "niveau": 91,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 19 : Faveur épique",
+    "amelioration": "Faveur épique (don épique du SRD 5.2, +1 à une caractéristique jusqu'à 30)",
+    "pv": "dé de vie du niveau D&D 19 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 6,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d6"
+    },
+    "mana": 58,
+    "sort_max": 5,
+    "sorts_prepares": 15
+   },
+   {
+    "niveau": 92,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 59,
+    "sort_max": 5,
+    "sorts_prepares": 15
+   },
+   {
+    "niveau": 93,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 61,
+    "sort_max": 5,
+    "sorts_prepares": 15
+   },
+   {
+    "niveau": 94,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 62,
+    "sort_max": 5,
+    "sorts_prepares": 15
+   },
+   {
+    "niveau": 95,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 15
+   },
+   {
+    "niveau": 96,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 20 : Tueur d'ennemis",
+    "pv": "dé de vie du niveau D&D 20 tiré, 1/5 versé",
+    "compteurs": {
+     "ennemi_jure_lancers_gratuits": 6,
+     "maitrise_armes": 2,
+     "attaques": 2,
+     "marque_du_chasseur_de": "d10"
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 15
+   },
+   {
+    "niveau": 97,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 15
+   },
+   {
+    "niveau": 98,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 15
+   },
+   {
+    "niveau": 99,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 15
+   },
+   {
+    "niveau": 100,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Immortel »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 15
+   }
+  ]
+ },
+ "Roublard": {
+  "id_fiche": "classes-roublard",
+  "edition": "D&D 2024 (SRD 5.2)",
+  "sous_classe": "Voleur (niveau D&D 3, soit le niveau 11)",
+  "incantation": "aucune",
+  "niveaux": [
+   {
+    "niveau": 1,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 1 : Expertise (2), Attaque sournoise, Argot des voleurs, Maîtrise d'armes (2 armes)",
+    "pv": "8 + Constitution (niveau D&D 1 complet)",
+    "compteurs": {
+     "attaque_sournoise_des": "1d6",
+     "maitrise_armes": 2,
+     "expertises": 2
+    }
+   },
+   {
+    "niveau": 2,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)"
+   },
+   {
+    "niveau": 3,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)"
+   },
+   {
+    "niveau": 4,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)"
+   },
+   {
+    "niveau": 5,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)"
+   },
+   {
+    "niveau": 6,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 2 : Ruse",
+    "pv": "dé de vie du niveau D&D 2 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "1d6",
+     "maitrise_armes": 2,
+     "expertises": 2
+    }
+   },
+   {
+    "niveau": 7,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 8,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 9,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 10,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Novice »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 11,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 3 : Voleur : Mains lestes, Monte-en-l'air ; Visée assurée",
+    "pv": "dé de vie du niveau D&D 3 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "2d6",
+     "maitrise_armes": 2,
+     "expertises": 2
+    }
+   },
+   {
+    "niveau": 12,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 13,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 14,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 15,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 16,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 4 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 4 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "2d6",
+     "maitrise_armes": 2,
+     "expertises": 2
+    }
+   },
+   {
+    "niveau": 17,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 18,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 19,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 20,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Aguerri »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 21,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 5 : Frappe astucieuse, Esquive instinctive",
+    "pv": "dé de vie du niveau D&D 5 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "3d6",
+     "maitrise_armes": 2,
+     "expertises": 2
+    }
+   },
+   {
+    "niveau": 22,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 23,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 24,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 25,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 26,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 6 : Expertise (2 de plus)",
+    "pv": "dé de vie du niveau D&D 6 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "3d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 27,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 28,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 29,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 30,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros local »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 31,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 7 : Évasion, Talent fiable",
+    "pv": "dé de vie du niveau D&D 7 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "4d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 32,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 33,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 34,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 35,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 36,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 8 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 8 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "4d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 37,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 38,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 39,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 40,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Champion »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 41,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 9 : Voleur : Discrétion suprême",
+    "pv": "dé de vie du niveau D&D 9 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "5d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 42,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 43,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 44,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 45,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 46,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 10 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 10 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "5d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 47,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 48,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 49,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 50,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros du royaume »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 51,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 11 : Frappe astucieuse améliorée",
+    "pv": "dé de vie du niveau D&D 11 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "6d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 52,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 53,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 54,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 55,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 56,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 12 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 12 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "6d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 57,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 58,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 59,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 60,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Maître »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 61,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 13 : Voleur : Utilisation d'objets magiques",
+    "pv": "dé de vie du niveau D&D 13 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "7d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 62,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 63,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 64,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 65,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 66,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 14 : Frappes sournoises",
+    "pv": "dé de vie du niveau D&D 14 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "7d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 67,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 68,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 69,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 70,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Grand maître »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 71,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 15 : Esprit fuyant",
+    "pv": "dé de vie du niveau D&D 15 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "8d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 72,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 73,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 74,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 75,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 76,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 16 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 16 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "8d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 77,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 78,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 79,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 80,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Légende »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 81,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 17 : Voleur : Réflexes de voleur",
+    "pv": "dé de vie du niveau D&D 17 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "9d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 82,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 83,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 84,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 85,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 86,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 18 : Insaisissable",
+    "pv": "dé de vie du niveau D&D 18 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "9d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 87,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 88,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 89,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 90,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Mythe »",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 91,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 19 : Faveur épique",
+    "amelioration": "Faveur épique (don épique du SRD 5.2, +1 à une caractéristique jusqu'à 30)",
+    "pv": "dé de vie du niveau D&D 19 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "10d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 92,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 93,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 94,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 95,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 96,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 20 : Coup de chance",
+    "pv": "dé de vie du niveau D&D 20 tiré, 1/5 versé",
+    "compteurs": {
+     "attaque_sournoise_des": "10d6",
+     "maitrise_armes": 2,
+     "expertises": 4
+    }
+   },
+   {
+    "niveau": 97,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 98,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 99,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang"
+   },
+   {
+    "niveau": 100,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Immortel »",
+    "pv": "1/5 du dé de vie du rang"
+   }
+  ]
+ },
+ "Occultiste (Warlock)": {
+  "id_fiche": "classes-occultiste-warlock",
+  "edition": "D&D 2024 (SRD 5.2)",
+  "sous_classe": "Patron Fiélon (niveau D&D 3, soit le niveau 11)",
+  "incantation": "pacte",
+  "niveaux": [
+   {
+    "niveau": 1,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 1 : Manifestations occultes (1), Magie de pacte",
+    "pv": "8 + Constitution (niveau D&D 1 complet)",
+    "compteurs": {
+     "manifestations": 1
+    },
+    "mana": 2,
+    "sort_max": 1,
+    "pacte": "chaque sort se lance au niveau 1 et coûte 2 mana ; réserve de fin de rang = 1 x 2, rendue au repos court",
+    "sorts_prepares": 2,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 2,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 2,
+    "sort_max": 1,
+    "pacte": "chaque sort se lance au niveau 1 et coûte 2 mana ; réserve de fin de rang = 1 x 2, rendue au repos court",
+    "sorts_prepares": 2,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 3,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 2,
+    "sort_max": 1,
+    "pacte": "chaque sort se lance au niveau 1 et coûte 2 mana ; réserve de fin de rang = 1 x 2, rendue au repos court",
+    "sorts_prepares": 2,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 4,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 2,
+    "sort_max": 1,
+    "pacte": "chaque sort se lance au niveau 1 et coûte 2 mana ; réserve de fin de rang = 1 x 2, rendue au repos court",
+    "sorts_prepares": 2,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 5,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 2,
+    "sort_max": 1,
+    "pacte": "chaque sort se lance au niveau 1 et coûte 2 mana ; réserve de fin de rang = 1 x 2, rendue au repos court",
+    "sorts_prepares": 2,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 6,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 2 : Astuce magique ; manifestations (3)",
+    "pv": "dé de vie du niveau D&D 2 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 3
+    },
+    "mana": 2,
+    "sort_max": 1,
+    "pacte": "chaque sort se lance au niveau 1 et coûte 2 mana ; réserve de fin de rang = 2 x 2, rendue au repos court",
+    "sorts_prepares": 3,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 7,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 2,
+    "sort_max": 1,
+    "pacte": "chaque sort se lance au niveau 1 et coûte 2 mana ; réserve de fin de rang = 2 x 2, rendue au repos court",
+    "sorts_prepares": 3,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 8,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 3,
+    "sort_max": 1,
+    "pacte": "chaque sort se lance au niveau 1 et coûte 2 mana ; réserve de fin de rang = 2 x 2, rendue au repos court",
+    "sorts_prepares": 3,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 9,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 3,
+    "sort_max": 1,
+    "pacte": "chaque sort se lance au niveau 1 et coûte 2 mana ; réserve de fin de rang = 2 x 2, rendue au repos court",
+    "sorts_prepares": 3,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 10,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Novice »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 4,
+    "sort_max": 1,
+    "pacte": "chaque sort se lance au niveau 1 et coûte 2 mana ; réserve de fin de rang = 2 x 2, rendue au repos court",
+    "sorts_prepares": 3,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 11,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 3 : Patron Fiélon : Bénédiction du ténébreux, Sorts du Fiélon",
+    "pv": "dé de vie du niveau D&D 3 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 3
+    },
+    "mana": 4,
+    "sort_max": 2,
+    "pacte": "chaque sort se lance au niveau 2 et coûte 3 mana ; réserve de fin de rang = 2 x 3, rendue au repos court",
+    "sorts_prepares": 4,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 12,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 4,
+    "sort_max": 2,
+    "pacte": "chaque sort se lance au niveau 2 et coûte 3 mana ; réserve de fin de rang = 2 x 3, rendue au repos court",
+    "sorts_prepares": 4,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 13,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 5,
+    "sort_max": 2,
+    "pacte": "chaque sort se lance au niveau 2 et coûte 3 mana ; réserve de fin de rang = 2 x 3, rendue au repos court",
+    "sorts_prepares": 4,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 14,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 5,
+    "sort_max": 2,
+    "pacte": "chaque sort se lance au niveau 2 et coûte 3 mana ; réserve de fin de rang = 2 x 3, rendue au repos court",
+    "sorts_prepares": 4,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 15,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 2,
+    "pacte": "chaque sort se lance au niveau 2 et coûte 3 mana ; réserve de fin de rang = 2 x 3, rendue au repos court",
+    "sorts_prepares": 4,
+    "tours_de_magie": 2
+   },
+   {
+    "niveau": 16,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 4 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 4 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 3
+    },
+    "mana": 6,
+    "sort_max": 2,
+    "pacte": "chaque sort se lance au niveau 2 et coûte 3 mana ; réserve de fin de rang = 2 x 3, rendue au repos court",
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 17,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 2,
+    "pacte": "chaque sort se lance au niveau 2 et coûte 3 mana ; réserve de fin de rang = 2 x 3, rendue au repos court",
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 18,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 2,
+    "pacte": "chaque sort se lance au niveau 2 et coûte 3 mana ; réserve de fin de rang = 2 x 3, rendue au repos court",
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 19,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 2,
+    "pacte": "chaque sort se lance au niveau 2 et coûte 3 mana ; réserve de fin de rang = 2 x 3, rendue au repos court",
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 20,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Aguerri »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 2,
+    "pacte": "chaque sort se lance au niveau 2 et coûte 3 mana ; réserve de fin de rang = 2 x 3, rendue au repos court",
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 21,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 5 : manifestations (5)",
+    "pv": "dé de vie du niveau D&D 5 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 5
+    },
+    "mana": 6,
+    "sort_max": 3,
+    "pacte": "chaque sort se lance au niveau 3 et coûte 5 mana ; réserve de fin de rang = 2 x 5, rendue au repos court",
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 22,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 7,
+    "sort_max": 3,
+    "pacte": "chaque sort se lance au niveau 3 et coûte 5 mana ; réserve de fin de rang = 2 x 5, rendue au repos court",
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 23,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 8,
+    "sort_max": 3,
+    "pacte": "chaque sort se lance au niveau 3 et coûte 5 mana ; réserve de fin de rang = 2 x 5, rendue au repos court",
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 24,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 9,
+    "sort_max": 3,
+    "pacte": "chaque sort se lance au niveau 3 et coûte 5 mana ; réserve de fin de rang = 2 x 5, rendue au repos court",
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 25,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 10,
+    "sort_max": 3,
+    "pacte": "chaque sort se lance au niveau 3 et coûte 5 mana ; réserve de fin de rang = 2 x 5, rendue au repos court",
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 26,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 6 : Fiélon : Chance du ténébreux",
+    "pv": "dé de vie du niveau D&D 6 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 5
+    },
+    "mana": 10,
+    "sort_max": 3,
+    "pacte": "chaque sort se lance au niveau 3 et coûte 5 mana ; réserve de fin de rang = 2 x 5, rendue au repos court",
+    "sorts_prepares": 7,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 27,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 10,
+    "sort_max": 3,
+    "pacte": "chaque sort se lance au niveau 3 et coûte 5 mana ; réserve de fin de rang = 2 x 5, rendue au repos court",
+    "sorts_prepares": 7,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 28,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 10,
+    "sort_max": 3,
+    "pacte": "chaque sort se lance au niveau 3 et coûte 5 mana ; réserve de fin de rang = 2 x 5, rendue au repos court",
+    "sorts_prepares": 7,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 29,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 10,
+    "sort_max": 3,
+    "pacte": "chaque sort se lance au niveau 3 et coûte 5 mana ; réserve de fin de rang = 2 x 5, rendue au repos court",
+    "sorts_prepares": 7,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 30,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros local »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 10,
+    "sort_max": 3,
+    "pacte": "chaque sort se lance au niveau 3 et coûte 5 mana ; réserve de fin de rang = 2 x 5, rendue au repos court",
+    "sorts_prepares": 7,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 31,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 7 : manifestations (6)",
+    "pv": "dé de vie du niveau D&D 7 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 6
+    },
+    "mana": 10,
+    "sort_max": 4,
+    "pacte": "chaque sort se lance au niveau 4 et coûte 6 mana ; réserve de fin de rang = 2 x 6, rendue au repos court",
+    "sorts_prepares": 8,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 32,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 10,
+    "sort_max": 4,
+    "pacte": "chaque sort se lance au niveau 4 et coûte 6 mana ; réserve de fin de rang = 2 x 6, rendue au repos court",
+    "sorts_prepares": 8,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 33,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 11,
+    "sort_max": 4,
+    "pacte": "chaque sort se lance au niveau 4 et coûte 6 mana ; réserve de fin de rang = 2 x 6, rendue au repos court",
+    "sorts_prepares": 8,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 34,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 11,
+    "sort_max": 4,
+    "pacte": "chaque sort se lance au niveau 4 et coûte 6 mana ; réserve de fin de rang = 2 x 6, rendue au repos court",
+    "sorts_prepares": 8,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 35,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 12,
+    "sort_max": 4,
+    "pacte": "chaque sort se lance au niveau 4 et coûte 6 mana ; réserve de fin de rang = 2 x 6, rendue au repos court",
+    "sorts_prepares": 8,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 36,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 8 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 8 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 6
+    },
+    "mana": 12,
+    "sort_max": 4,
+    "pacte": "chaque sort se lance au niveau 4 et coûte 6 mana ; réserve de fin de rang = 2 x 6, rendue au repos court",
+    "sorts_prepares": 9,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 37,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 12,
+    "sort_max": 4,
+    "pacte": "chaque sort se lance au niveau 4 et coûte 6 mana ; réserve de fin de rang = 2 x 6, rendue au repos court",
+    "sorts_prepares": 9,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 38,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 12,
+    "sort_max": 4,
+    "pacte": "chaque sort se lance au niveau 4 et coûte 6 mana ; réserve de fin de rang = 2 x 6, rendue au repos court",
+    "sorts_prepares": 9,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 39,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 12,
+    "sort_max": 4,
+    "pacte": "chaque sort se lance au niveau 4 et coûte 6 mana ; réserve de fin de rang = 2 x 6, rendue au repos court",
+    "sorts_prepares": 9,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 40,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Champion »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 12,
+    "sort_max": 4,
+    "pacte": "chaque sort se lance au niveau 4 et coûte 6 mana ; réserve de fin de rang = 2 x 6, rendue au repos court",
+    "sorts_prepares": 9,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 41,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 9 : Contacter le patron ; manifestations (7)",
+    "pv": "dé de vie du niveau D&D 9 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 7
+    },
+    "mana": 12,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 2 x 7, rendue au repos court",
+    "sorts_prepares": 10,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 42,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 12,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 2 x 7, rendue au repos court",
+    "sorts_prepares": 10,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 43,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 13,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 2 x 7, rendue au repos court",
+    "sorts_prepares": 10,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 44,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 13,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 2 x 7, rendue au repos court",
+    "sorts_prepares": 10,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 45,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 2 x 7, rendue au repos court",
+    "sorts_prepares": 10,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 46,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 10 : Fiélon : Résistance fiélonne",
+    "pv": "dé de vie du niveau D&D 10 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 7
+    },
+    "mana": 14,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 2 x 7, rendue au repos court",
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 47,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 2 x 7, rendue au repos court",
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 48,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 2 x 7, rendue au repos court",
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 49,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 2 x 7, rendue au repos court",
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 50,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros du royaume »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 2 x 7, rendue au repos court",
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 51,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 11 : manifestations (8) (remplace l'Arcanum mystique, plafond V1)",
+    "pv": "dé de vie du niveau D&D 11 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 8
+    },
+    "mana": 15,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 52,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 16,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 53,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 18,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 54,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 19,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 55,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 56,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 12 : Amélioration de caractéristiques (ou un don) ; manifestations (9)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 12 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 9
+    },
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 57,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 58,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 59,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 60,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Maître »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 61,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 13 : manifestations (10) (remplace l'Arcanum, plafond V1)",
+    "pv": "dé de vie du niveau D&D 13 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 10
+    },
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 62,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 63,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 64,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 65,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 66,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 14 : Fiélon : Traversée de l'enfer",
+    "pv": "dé de vie du niveau D&D 14 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 10
+    },
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 67,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 68,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 69,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 70,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Grand maître »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 71,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 15 : manifestations (12) (dont 1 qui remplace l'Arcanum, plafond V1)",
+    "pv": "dé de vie du niveau D&D 15 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 12
+    },
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 13,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 72,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 13,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 73,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 13,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 74,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 13,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 75,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 13,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 76,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 16 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 16 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 12
+    },
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 13,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 77,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 13,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 78,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 13,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 79,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 13,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 80,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Légende »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 3 x 7, rendue au repos court",
+    "sorts_prepares": 13,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 81,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 17 : manifestations (13) (remplace l'Arcanum, plafond V1)",
+    "pv": "dé de vie du niveau D&D 17 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 13
+    },
+    "mana": 22,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 82,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 23,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 83,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 25,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 84,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 26,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 85,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 86,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 18 : manifestations (14)",
+    "pv": "dé de vie du niveau D&D 18 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 14
+    },
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 87,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 88,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 89,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 90,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Mythe »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 91,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 19 : Faveur épique",
+    "amelioration": "Faveur épique (don épique du SRD 5.2, +1 à une caractéristique jusqu'à 30)",
+    "pv": "dé de vie du niveau D&D 19 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 14
+    },
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 15,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 92,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 15,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 93,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 15,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 94,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 15,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 95,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 15,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 96,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 20 : Maître de l'occulte",
+    "pv": "dé de vie du niveau D&D 20 tiré, 1/5 versé",
+    "compteurs": {
+     "manifestations": 14
+    },
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 15,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 97,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 15,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 98,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 15,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 99,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 15,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 100,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Immortel »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 28,
+    "sort_max": 5,
+    "pacte": "chaque sort se lance au niveau 5 et coûte 7 mana ; réserve de fin de rang = 4 x 7, rendue au repos court",
+    "sorts_prepares": 15,
+    "tours_de_magie": 4
+   }
+  ]
+ },
+ "Magicien": {
+  "id_fiche": "classes-magicien",
+  "edition": "D&D 2024 (SRD 5.2)",
+  "sous_classe": "Évocateur (niveau D&D 3, soit le niveau 11)",
+  "incantation": "complete",
+  "niveaux": [
+   {
+    "niveau": 1,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 1 : Incantation, Adepte des rituels, Restauration arcanique",
+    "pv": "6 + Constitution (niveau D&D 1 complet)",
+    "compteurs": {
+     "grimoire_min": 6
+    },
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 2,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 3,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 4,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 5,
+    "rang": 1,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "rien (rang 1 déjà complet au niveau 1)",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 4,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 6,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 2 : Érudit (Expertise dans 1 compétence de savoir)",
+    "pv": "dé de vie du niveau D&D 2 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 8
+    },
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 7,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 4,
+    "sort_max": 1,
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 8,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 5,
+    "sort_max": 1,
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 9,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 5,
+    "sort_max": 1,
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 10,
+    "rang": 2,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Novice »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 6,
+    "sort_max": 1,
+    "sorts_prepares": 5,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 11,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 3 : Évocateur : Savant en évocation, Tour de magie puissant",
+    "pv": "dé de vie du niveau D&D 3 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 10
+    },
+    "mana": 7,
+    "sort_max": 2,
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 12,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 9,
+    "sort_max": 2,
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 13,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 10,
+    "sort_max": 2,
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 14,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 12,
+    "sort_max": 2,
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 15,
+    "rang": 3,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 6,
+    "tours_de_magie": 3
+   },
+   {
+    "niveau": 16,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 4 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 4 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 12
+    },
+    "mana": 14,
+    "sort_max": 2,
+    "sorts_prepares": 7,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 17,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 15,
+    "sort_max": 2,
+    "sorts_prepares": 7,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 18,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 15,
+    "sort_max": 2,
+    "sorts_prepares": 7,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 19,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 16,
+    "sort_max": 2,
+    "sorts_prepares": 7,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 20,
+    "rang": 4,
+    "maitrise": 2,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Aguerri »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 17,
+    "sort_max": 2,
+    "sorts_prepares": 7,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 21,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 5 : Mémoriser un sort",
+    "pv": "dé de vie du niveau D&D 5 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 14
+    },
+    "mana": 19,
+    "sort_max": 3,
+    "sorts_prepares": 9,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 22,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 21,
+    "sort_max": 3,
+    "sorts_prepares": 9,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 23,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 23,
+    "sort_max": 3,
+    "sorts_prepares": 9,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 24,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 25,
+    "sort_max": 3,
+    "sorts_prepares": 9,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 25,
+    "rang": 5,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 27,
+    "sort_max": 3,
+    "sorts_prepares": 9,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 26,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 6 : Évocateur : Sculpter les sorts",
+    "pv": "dé de vie du niveau D&D 6 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 16
+    },
+    "mana": 28,
+    "sort_max": 3,
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 27,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 29,
+    "sort_max": 3,
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 28,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 30,
+    "sort_max": 3,
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 29,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 31,
+    "sort_max": 3,
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 30,
+    "rang": 6,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros local »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 32,
+    "sort_max": 3,
+    "sorts_prepares": 10,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 31,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 7 : —",
+    "pv": "dé de vie du niveau D&D 7 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 18
+    },
+    "mana": 33,
+    "sort_max": 4,
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 32,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 34,
+    "sort_max": 4,
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 33,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 35,
+    "sort_max": 4,
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 34,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 36,
+    "sort_max": 4,
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 35,
+    "rang": 7,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 38,
+    "sort_max": 4,
+    "sorts_prepares": 11,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 36,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 8 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 8 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 20
+    },
+    "mana": 39,
+    "sort_max": 4,
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 37,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 40,
+    "sort_max": 4,
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 38,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 41,
+    "sort_max": 4,
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 39,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 42,
+    "sort_max": 4,
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 40,
+    "rang": 8,
+    "maitrise": 3,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Champion »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 44,
+    "sort_max": 4,
+    "sorts_prepares": 12,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 41,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 9 : —",
+    "pv": "dé de vie du niveau D&D 9 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 22
+    },
+    "mana": 46,
+    "sort_max": 5,
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 42,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 49,
+    "sort_max": 5,
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 43,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 51,
+    "sort_max": 5,
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 44,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 54,
+    "sort_max": 5,
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 45,
+    "rang": 9,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 57,
+    "sort_max": 5,
+    "sorts_prepares": 14,
+    "tours_de_magie": 4
+   },
+   {
+    "niveau": 46,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 10 : Évocateur : Évocation renforcée",
+    "pv": "dé de vie du niveau D&D 10 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 24
+    },
+    "mana": 58,
+    "sort_max": 5,
+    "sorts_prepares": 15,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 47,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 59,
+    "sort_max": 5,
+    "sorts_prepares": 15,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 48,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 61,
+    "sort_max": 5,
+    "sorts_prepares": 15,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 49,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 62,
+    "sort_max": 5,
+    "sorts_prepares": 15,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 50,
+    "rang": 10,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Héros du royaume »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 15,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 51,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 11 : —",
+    "pv": "dé de vie du niveau D&D 11 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 26
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 52,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 53,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 54,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 55,
+    "rang": 11,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 56,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 12 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 12 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 28
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 57,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 58,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 59,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 60,
+    "rang": 12,
+    "maitrise": 4,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Maître »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 16,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 61,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 13 : —",
+    "pv": "dé de vie du niveau D&D 13 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 30
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 62,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 63,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 64,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 65,
+    "rang": 13,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 17,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 66,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 14 : Évocateur : Surcharge",
+    "pv": "dé de vie du niveau D&D 14 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 32
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 67,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 68,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 69,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 70,
+    "rang": 14,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Grand maître »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 18,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 71,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 15 : —",
+    "pv": "dé de vie du niveau D&D 15 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 34
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 19,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 72,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 19,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 73,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 19,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 74,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 19,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 75,
+    "rang": 15,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 19,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 76,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 16 : Amélioration de caractéristiques (ou un don)",
+    "amelioration": "+2 à une caractéristique, +1 à deux, ou un don général V1 du SRD 5.2",
+    "pv": "dé de vie du niveau D&D 16 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 36
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 21,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 77,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 21,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 78,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 21,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 79,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 21,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 80,
+    "rang": 16,
+    "maitrise": 5,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Légende »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 21,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 81,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 17 : —",
+    "pv": "dé de vie du niveau D&D 17 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 38
+    },
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 22,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 82,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 22,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 83,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 22,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 84,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 22,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 85,
+    "rang": 17,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 64,
+    "sort_max": 5,
+    "sorts_prepares": 22,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 86,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 18 : Maîtrise des sorts",
+    "pv": "dé de vie du niveau D&D 18 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 40
+    },
+    "mana": 65,
+    "sort_max": 5,
+    "sorts_prepares": 23,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 87,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 66,
+    "sort_max": 5,
+    "sorts_prepares": 23,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 88,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 68,
+    "sort_max": 5,
+    "sorts_prepares": 23,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 89,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 69,
+    "sort_max": 5,
+    "sorts_prepares": 23,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 90,
+    "rang": 18,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Mythe »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 23,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 91,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 19 : Faveur épique",
+    "amelioration": "Faveur épique (don épique du SRD 5.2, +1 à une caractéristique jusqu'à 30)",
+    "pv": "dé de vie du niveau D&D 19 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 42
+    },
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 24,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 92,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 24,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 93,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 24,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 94,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 24,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 95,
+    "rang": 19,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 24,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 96,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "rang",
+    "contenu_dnd": "Niveau D&D 20 : Sorts de prédilection",
+    "pv": "dé de vie du niveau D&D 20 tiré, 1/5 versé",
+    "compteurs": {
+     "grimoire_min": 44
+    },
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 25,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 97,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 25,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 98,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 25,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 99,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "etape",
+    "etape": "1 point d'étape",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 25,
+    "tours_de_magie": 5
+   },
+   {
+    "niveau": 100,
+    "rang": 20,
+    "maitrise": 6,
+    "type": "palier",
+    "palier": "don de palier au choix (dons_palier.json) et titre « Immortel »",
+    "pv": "1/5 du dé de vie du rang",
+    "mana": 71,
+    "sort_max": 5,
+    "sorts_prepares": 25,
+    "tours_de_magie": 5
+   }
+  ]
+ }
+}

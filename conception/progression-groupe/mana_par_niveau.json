@@ -1,0 +1,1202 @@
+[
+ {
+  "niveau": 1,
+  "rang": 1,
+  "complet": {
+   "mana": 4,
+   "sort_max": 1
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 2,
+  "rang": 1,
+  "complet": {
+   "mana": 4,
+   "sort_max": 1
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 3,
+  "rang": 1,
+  "complet": {
+   "mana": 4,
+   "sort_max": 1
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 4,
+  "rang": 1,
+  "complet": {
+   "mana": 4,
+   "sort_max": 1
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 5,
+  "rang": 1,
+  "complet": {
+   "mana": 4,
+   "sort_max": 1
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 6,
+  "rang": 2,
+  "complet": {
+   "mana": 4,
+   "sort_max": 1
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 7,
+  "rang": 2,
+  "complet": {
+   "mana": 4,
+   "sort_max": 1
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 8,
+  "rang": 2,
+  "complet": {
+   "mana": 5,
+   "sort_max": 1
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 9,
+  "rang": 2,
+  "complet": {
+   "mana": 5,
+   "sort_max": 1
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 10,
+  "rang": 2,
+  "complet": {
+   "mana": 6,
+   "sort_max": 1
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 11,
+  "rang": 3,
+  "complet": {
+   "mana": 7,
+   "sort_max": 2
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 12,
+  "rang": 3,
+  "complet": {
+   "mana": 9,
+   "sort_max": 2
+  },
+  "demi": {
+   "mana": 4,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 13,
+  "rang": 3,
+  "complet": {
+   "mana": 10,
+   "sort_max": 2
+  },
+  "demi": {
+   "mana": 5,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 14,
+  "rang": 3,
+  "complet": {
+   "mana": 12,
+   "sort_max": 2
+  },
+  "demi": {
+   "mana": 5,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 15,
+  "rang": 3,
+  "complet": {
+   "mana": 14,
+   "sort_max": 2
+  },
+  "demi": {
+   "mana": 6,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 16,
+  "rang": 4,
+  "complet": {
+   "mana": 14,
+   "sort_max": 2
+  },
+  "demi": {
+   "mana": 6,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 17,
+  "rang": 4,
+  "complet": {
+   "mana": 15,
+   "sort_max": 2
+  },
+  "demi": {
+   "mana": 6,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 18,
+  "rang": 4,
+  "complet": {
+   "mana": 15,
+   "sort_max": 2
+  },
+  "demi": {
+   "mana": 6,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 19,
+  "rang": 4,
+  "complet": {
+   "mana": 16,
+   "sort_max": 2
+  },
+  "demi": {
+   "mana": 6,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 20,
+  "rang": 4,
+  "complet": {
+   "mana": 17,
+   "sort_max": 2
+  },
+  "demi": {
+   "mana": 6,
+   "sort_max": 1
+  }
+ },
+ {
+  "niveau": 21,
+  "rang": 5,
+  "complet": {
+   "mana": 19,
+   "sort_max": 3
+  },
+  "demi": {
+   "mana": 7,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 22,
+  "rang": 5,
+  "complet": {
+   "mana": 21,
+   "sort_max": 3
+  },
+  "demi": {
+   "mana": 9,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 23,
+  "rang": 5,
+  "complet": {
+   "mana": 23,
+   "sort_max": 3
+  },
+  "demi": {
+   "mana": 10,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 24,
+  "rang": 5,
+  "complet": {
+   "mana": 25,
+   "sort_max": 3
+  },
+  "demi": {
+   "mana": 12,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 25,
+  "rang": 5,
+  "complet": {
+   "mana": 27,
+   "sort_max": 3
+  },
+  "demi": {
+   "mana": 14,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 26,
+  "rang": 6,
+  "complet": {
+   "mana": 28,
+   "sort_max": 3
+  },
+  "demi": {
+   "mana": 14,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 27,
+  "rang": 6,
+  "complet": {
+   "mana": 29,
+   "sort_max": 3
+  },
+  "demi": {
+   "mana": 14,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 28,
+  "rang": 6,
+  "complet": {
+   "mana": 30,
+   "sort_max": 3
+  },
+  "demi": {
+   "mana": 14,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 29,
+  "rang": 6,
+  "complet": {
+   "mana": 31,
+   "sort_max": 3
+  },
+  "demi": {
+   "mana": 14,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 30,
+  "rang": 6,
+  "complet": {
+   "mana": 32,
+   "sort_max": 3
+  },
+  "demi": {
+   "mana": 14,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 31,
+  "rang": 7,
+  "complet": {
+   "mana": 33,
+   "sort_max": 4
+  },
+  "demi": {
+   "mana": 14,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 32,
+  "rang": 7,
+  "complet": {
+   "mana": 34,
+   "sort_max": 4
+  },
+  "demi": {
+   "mana": 15,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 33,
+  "rang": 7,
+  "complet": {
+   "mana": 35,
+   "sort_max": 4
+  },
+  "demi": {
+   "mana": 15,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 34,
+  "rang": 7,
+  "complet": {
+   "mana": 36,
+   "sort_max": 4
+  },
+  "demi": {
+   "mana": 16,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 35,
+  "rang": 7,
+  "complet": {
+   "mana": 38,
+   "sort_max": 4
+  },
+  "demi": {
+   "mana": 17,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 36,
+  "rang": 8,
+  "complet": {
+   "mana": 39,
+   "sort_max": 4
+  },
+  "demi": {
+   "mana": 17,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 37,
+  "rang": 8,
+  "complet": {
+   "mana": 40,
+   "sort_max": 4
+  },
+  "demi": {
+   "mana": 17,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 38,
+  "rang": 8,
+  "complet": {
+   "mana": 41,
+   "sort_max": 4
+  },
+  "demi": {
+   "mana": 17,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 39,
+  "rang": 8,
+  "complet": {
+   "mana": 42,
+   "sort_max": 4
+  },
+  "demi": {
+   "mana": 17,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 40,
+  "rang": 8,
+  "complet": {
+   "mana": 44,
+   "sort_max": 4
+  },
+  "demi": {
+   "mana": 17,
+   "sort_max": 2
+  }
+ },
+ {
+  "niveau": 41,
+  "rang": 9,
+  "complet": {
+   "mana": 46,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 19,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 42,
+  "rang": 9,
+  "complet": {
+   "mana": 49,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 21,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 43,
+  "rang": 9,
+  "complet": {
+   "mana": 51,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 23,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 44,
+  "rang": 9,
+  "complet": {
+   "mana": 54,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 25,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 45,
+  "rang": 9,
+  "complet": {
+   "mana": 57,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 27,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 46,
+  "rang": 10,
+  "complet": {
+   "mana": 58,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 27,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 47,
+  "rang": 10,
+  "complet": {
+   "mana": 59,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 27,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 48,
+  "rang": 10,
+  "complet": {
+   "mana": 61,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 27,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 49,
+  "rang": 10,
+  "complet": {
+   "mana": 62,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 27,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 50,
+  "rang": 10,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 27,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 51,
+  "rang": 11,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 28,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 52,
+  "rang": 11,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 29,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 53,
+  "rang": 11,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 30,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 54,
+  "rang": 11,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 31,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 55,
+  "rang": 11,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 32,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 56,
+  "rang": 12,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 32,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 57,
+  "rang": 12,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 32,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 58,
+  "rang": 12,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 32,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 59,
+  "rang": 12,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 32,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 60,
+  "rang": 12,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 32,
+   "sort_max": 3
+  }
+ },
+ {
+  "niveau": 61,
+  "rang": 13,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 33,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 62,
+  "rang": 13,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 34,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 63,
+  "rang": 13,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 35,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 64,
+  "rang": 13,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 36,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 65,
+  "rang": 13,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 38,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 66,
+  "rang": 14,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 38,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 67,
+  "rang": 14,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 38,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 68,
+  "rang": 14,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 38,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 69,
+  "rang": 14,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 38,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 70,
+  "rang": 14,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 38,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 71,
+  "rang": 15,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 39,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 72,
+  "rang": 15,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 40,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 73,
+  "rang": 15,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 41,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 74,
+  "rang": 15,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 42,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 75,
+  "rang": 15,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 44,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 76,
+  "rang": 16,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 44,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 77,
+  "rang": 16,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 44,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 78,
+  "rang": 16,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 44,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 79,
+  "rang": 16,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 44,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 80,
+  "rang": 16,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 44,
+   "sort_max": 4
+  }
+ },
+ {
+  "niveau": 81,
+  "rang": 17,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 46,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 82,
+  "rang": 17,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 49,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 83,
+  "rang": 17,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 51,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 84,
+  "rang": 17,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 54,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 85,
+  "rang": 17,
+  "complet": {
+   "mana": 64,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 57,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 86,
+  "rang": 18,
+  "complet": {
+   "mana": 65,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 57,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 87,
+  "rang": 18,
+  "complet": {
+   "mana": 66,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 57,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 88,
+  "rang": 18,
+  "complet": {
+   "mana": 68,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 57,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 89,
+  "rang": 18,
+  "complet": {
+   "mana": 69,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 57,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 90,
+  "rang": 18,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 57,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 91,
+  "rang": 19,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 58,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 92,
+  "rang": 19,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 59,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 93,
+  "rang": 19,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 61,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 94,
+  "rang": 19,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 62,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 95,
+  "rang": 19,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 64,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 96,
+  "rang": 20,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 64,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 97,
+  "rang": 20,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 64,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 98,
+  "rang": 20,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 64,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 99,
+  "rang": 20,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 64,
+   "sort_max": 5
+  }
+ },
+ {
+  "niveau": 100,
+  "rang": 20,
+  "complet": {
+   "mana": 71,
+   "sort_max": 5
+  },
+  "demi": {
+   "mana": 64,
+   "sort_max": 5
+  }
+ }
+]

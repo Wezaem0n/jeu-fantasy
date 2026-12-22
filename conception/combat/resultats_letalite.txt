@@ -1,0 +1,62 @@
+Rencontres avec au moins un mort, en pour mille (4000 combats par case). Cible : 1 pour mille.
+Seul J1            G D&D1  loup 1                      93%    29.0    17.2     0.2     0.0  {}
+Seul J1            G D&D1  gobelin 1                   97%    14.2     8.8     0.0     0.0  {}
+Seul J1            G D&D1  zombie 1                    98%     5.5     3.5     0.0     0.0  {}
+Donjon J1          G D&D1  chef_leger 1                87%    52.8    28.2     0.0     0.0  {}
+Seul D&D2          G D&D2  loup 2                      88%    46.2    28.8     0.0     0.0  {}
+Seul D&D2          G D&D2  gobelin 3                   89%    52.8    28.8     0.0     0.0  {}
+Donjon D&D2        G D&D2  chef_leger 1 + gobelin 1    92%    32.2    18.2     0.0     0.0  {}
+Seul J1            M D&D1  gobelin 1                   83%    76.0    43.5     2.0     0.0  {}
+Duo J1             GM D&D1 loup 2                      94%    42.2    31.8     9.8     6.5  {'jets_en_combat': 26}
+Duo J1             GM D&D1 gobelin 3                   88%   170.5   119.2    76.5    68.8  {'jets_en_combat': 275}
+Groupe moyen       GMCR D&D1 loup 2                     100%     3.0     3.0     2.8     1.0  {'jets_en_combat': 4}
+Groupe moyen       GMCR D&D1 orc 1 + gobelin 1          100%    30.0    27.8    26.0    11.0  {'jets_en_combat': 45}
+Groupe difficile   GMCR D&D1 gobelin 3                  100%    39.2    40.8    38.5    33.0  {'jets_en_combat': 141}
+Groupe difficile   GMCR D&D1 orc 2                       99%    47.0    40.0    40.0    17.0  {'jets_en_combat': 75}
+Groupe difficile   GMCR D&D2 orc 2 + gobelin 2           99%    51.5    38.8    37.8    37.5  {'jets_en_combat': 156}
+Trop dur (repere)  G D&D1  gobelin 3                   56%   178.5   108.8     0.2     0.0  {}
+Trop dur (repere)  GMCR D&D1 gobelin 6                   82%   310.5   253.5   170.0   160.8  {'jets_en_combat': 723}
+Trop dur (repere)  GMCR D&D1 ogre 1                      90%   202.8   187.2   155.5    61.0  {'jets_en_combat': 260}
+Moyenne des rencontres conformes : R0 46.1  R1 31.9  R2 15.6  R3 11.7
+
+Rencontres avec au moins un mort, en pour mille (4000 combats par case). Cible : 1 pour mille.
+Seul J1            G D&D1  loup 1                      93%     0.2  {'massif': 1}
+Seul J1            G D&D1  gobelin 1                   97%     0.0  {}
+Seul J1            G D&D1  zombie 1                    98%     0.0  {}
+Donjon J1          G D&D1  chef_leger 1                87%     0.0  {}
+Seul D&D2          G D&D2  loup 2                      88%     0.0  {}
+Seul D&D2          G D&D2  gobelin 3                   89%     0.0  {}
+Donjon D&D2        G D&D2  chef_leger 1 + gobelin 1    92%     0.0  {}
+Seul J1            M D&D1  gobelin 1                   83%     2.0  {'massif': 8}
+Duo J1             GM D&D1 loup 2                      94%     4.0  {'massif': 16}
+Duo J1             GM D&D1 gobelin 3                   87%     6.0  {'massif': 24}
+Groupe moyen       GMCR D&D1 loup 2                     100%     0.5  {'massif': 2}
+Groupe moyen       GMCR D&D1 orc 1 + gobelin 1          100%    20.5  {'massif': 82}
+Groupe difficile   GMCR D&D1 gobelin 3                  100%     2.0  {'massif': 8}
+Groupe difficile   GMCR D&D1 orc 2                       99%    20.8  {'massif': 86}
+Groupe difficile   GMCR D&D2 orc 2 + gobelin 2          100%     1.8  {'massif': 7}
+Trop dur (repere)  G D&D1  gobelin 3                   56%     0.2  {'massif': 1}
+Trop dur (repere)  GMCR D&D1 gobelin 6                   81%    13.8  {'massif': 56}
+Trop dur (repere)  GMCR D&D1 ogre 1                      88%   120.5  {'massif': 529}
+Moyenne des rencontres conformes : R4 3.9
+
+Rencontres avec au moins un mort, en pour mille (4000 combats par case). Cible : 1 pour mille.
+Seul J1            G D&D1  loup 1                      93%     0.0  {}
+Seul J1            G D&D1  gobelin 1                   97%     0.0  {}
+Seul J1            G D&D1  zombie 1                    98%     0.0  {}
+Donjon J1          G D&D1  chef_leger 1                87%     0.0  {}
+Seul D&D2          G D&D2  loup 2                      88%     0.0  {}
+Seul D&D2          G D&D2  gobelin 3                   89%     0.0  {}
+Donjon D&D2        G D&D2  chef_leger 1 + gobelin 1    92%     0.0  {}
+Seul J1            M D&D1  gobelin 1                   83%     0.0  {}
+Duo J1             GM D&D1 loup 2                      94%     0.0  {}
+Duo J1             GM D&D1 gobelin 3                   87%     0.0  {}
+Groupe moyen       GMCR D&D1 loup 2                     100%     0.0  {}
+Groupe moyen       GMCR D&D1 orc 1 + gobelin 1          100%     1.2  {'massif': 5}
+Groupe difficile   GMCR D&D1 gobelin 3                  100%     0.0  {}
+Groupe difficile   GMCR D&D1 orc 2                       99%     0.2  {'massif': 1}
+Groupe difficile   GMCR D&D2 orc 2 + gobelin 2          100%     0.0  {}
+Trop dur (repere)  G D&D1  gobelin 3                   56%     0.0  {}
+Trop dur (repere)  GMCR D&D1 gobelin 6                   81%     0.0  {}
+Trop dur (repere)  GMCR D&D1 ogre 1                      88%     3.5  {'massif': 14}
+Moyenne des rencontres conformes : R5 0.1

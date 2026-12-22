@@ -1,0 +1,588 @@
+{
+ "_regle": "Réactions des factions aux actions du joueur (fil [04], Proposé ; règles de 4.5). accueil = première réplique d'un PNJ de la faction selon l'attitude (2 variantes) ; passage_attitude = journal quand la valeur franchit un palier (bus attitude_changee) ; quete_reussie, quete_echouee, trahison, groupe_detruit, servi_ennemi = journal ou réplique au moment où la réputation change (bus reputation_changee) ; refus_vente = PNJ Hostile ; chasseurs_de_primes = à −10 ou moins, seulement pour les factions d'agressivité 3 ou plus (Provisoire), null sinon ; renforts_allies = à +10 ou plus, quand 20 % des troupes rejoignent un événement de fin.",
+ "marqueurs": {
+  "{faction}": "le nom de la faction",
+  "{chef}": "le chef de la faction (fiche : champ chef)",
+  "{heros}": "le nom du héros principal du joueur",
+  "{pnj}": "le PNJ qui parle (marchand, prêtre, garde…)",
+  "{lieu}": "le lieu où se passe la scène",
+  "{ennemi}": "la faction ennemie que le joueur a servie",
+  "{palier}": "le nouveau palier d'attitude (Hostile, Indifférent, Amical, Allié)"
+ },
+ "factions": [
+  {
+   "id": "royaume_des_hommes",
+   "nom": "Royaume des Hommes",
+   "accueil": {
+    "Hostile": [
+     "Vous n'êtes pas le bienvenu sur les terres du royaume. Passez votre chemin.",
+     "Au nom de la loi, je vous conseille de ne pas traîner ici."
+    ],
+    "Indifférent": [
+     "Voyageur. Vos papiers sont en règle ? Bien. Que voulez-vous ?",
+     "Le royaume accueille ceux qui respectent ses lois. Parlez."
+    ],
+    "Amical": [
+     "{heros} ! Le royaume n'oublie pas ceux qui le servent.",
+     "Entrez, ami du royaume. On vous attendait."
+    ],
+    "Allié": [
+     "Place à {heros}, champion du royaume ! Le roi vous salue.",
+     "Le royaume vous doit beaucoup, {heros}. Demandez, et nous verrons."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Le Royaume des Hommes vous regarde d'un œil moins sévère.",
+     "Amical": "Le Royaume des Hommes vous compte parmi ses amis.",
+     "Allié": "Le Royaume des Hommes fait de vous un allié. {chef} a entendu votre nom."
+    },
+    "descend": {
+     "Indifférent": "Le Royaume des Hommes se méfie désormais de vous.",
+     "Hostile": "Le Royaume des Hommes vous déclare indésirable. Les gardes ont votre signalement."
+    }
+   },
+   "quete_reussie": "Le royaume tient parole : voici votre dû, et notre gratitude.",
+   "quete_echouee": "Le royaume comptait sur vous. Il s'en souviendra.",
+   "trahison": "Trahir le royaume, c'est trahir la loi. Votre tête est mise à prix.",
+   "groupe_detruit": "Vous avez versé le sang de soldats du royaume. Ce crime ne restera pas impuni.",
+   "servi_ennemi": "Vous servez {ennemi}, les ennemis du royaume. Ne vous étonnez pas qu'on vous ferme les portes.",
+   "refus_vente": "Par ordre du bailli, on ne vend rien aux ennemis du royaume.",
+   "chasseurs_de_primes": "Des sergents du royaume, armés d'un mandat d'arrêt à votre nom, vous ont retrouvé.",
+   "renforts_allies": "Le royaume honore l'alliance : un détachement de soldats arrive pour combattre à vos côtés."
+  },
+  {
+   "id": "clans_nains",
+   "nom": "Clans nains des montagnes",
+   "accueil": {
+    "Hostile": [
+     "Un nain n'oublie pas une offense. Toi, tu es dans le livre des rancunes.",
+     "Recule, ou tu goûteras de ma hache."
+    ],
+    "Indifférent": [
+     "Hm. Un étranger. Parle vite, la forge refroidit.",
+     "Les clans commercent avec qui paie en bon or. Qu'est-ce qu'il te faut ?"
+    ],
+    "Amical": [
+     "Ah, {heros} ! Assieds-toi, la bière est fraîche.",
+     "Le clan se souvient de ton aide. C'est rare, chez nous, qu'on se souvienne du bien."
+    ],
+    "Allié": [
+     "{heros}, ami des clans ! Ton nom est gravé dans la pierre du hall.",
+     "Pour toi, la meilleure lame de la forge, et la bière à volonté."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Les Clans nains rayent votre nom du livre des rancunes.",
+     "Amical": "Les Clans nains vous appellent ami. C'est un mot qu'ils n'emploient pas à la légère.",
+     "Allié": "Les Clans nains gravent votre nom dans la pierre : vous êtes l'allié des montagnes."
+    },
+    "descend": {
+     "Indifférent": "Les Clans nains vous regardent avec froideur.",
+     "Hostile": "Les Clans nains inscrivent votre nom dans le livre des rancunes."
+    }
+   },
+   "quete_reussie": "Travail bien fait. Les clans paient leurs dettes, jusqu'à la dernière pièce.",
+   "quete_echouee": "Tu as échoué. Le clan est déçu, et un nain déçu a la mémoire longue.",
+   "trahison": "Tu as trahi les clans. Cette rancune se transmettra de père en fils.",
+   "groupe_detruit": "Tu as tué des nôtres. Le sang appelle le sang.",
+   "servi_ennemi": "Tu te bats aux côtés de {ennemi}. Pour les clans, c'est tout comme si tu avais levé la hache contre nous.",
+   "refus_vente": "Rien à vendre. Pas à toi.",
+   "chasseurs_de_primes": "Une escouade de nains vengeurs, envoyée par le conseil des clans, a retrouvé votre trace.",
+   "renforts_allies": "Les clans honorent le serment : des guerriers nains descendent des montagnes pour vous rejoindre."
+  },
+  {
+   "id": "royaume_elfique",
+   "nom": "Royaume elfique",
+   "accueil": {
+    "Hostile": [
+     "Les arbres murmurent votre nom, et ce n'est pas pour vous louer. Partez.",
+     "Vous n'avez rien à faire sous nos branches."
+    ],
+    "Indifférent": [
+     "Un voyageur de passage. La forêt vous tolère, pour l'instant.",
+     "Parlez, étranger. Nous avons tout notre temps, vous moins."
+    ],
+    "Amical": [
+     "Soyez le bienvenu, {heros}. La forêt se souvient de vos actes.",
+     "Les étoiles brillent sur notre rencontre, ami."
+    ],
+    "Allié": [
+     "{heros}, ami des elfes. Nos chants porteront votre nom pendant des siècles.",
+     "Le souverain vous ouvre les portes de la forêt ancienne."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Le Royaume elfique vous accorde son indifférence, ce qui est déjà beaucoup.",
+     "Amical": "Le Royaume elfique vous tient pour un ami.",
+     "Allié": "Le Royaume elfique vous nomme ami de la forêt. Vos actes entrent dans sa mémoire."
+    },
+    "descend": {
+     "Indifférent": "Le Royaume elfique se détourne de vous.",
+     "Hostile": "Le Royaume elfique vous juge indigne : ses rôdeurs vous surveillent."
+    }
+   },
+   "quete_reussie": "Vous avez bien agi. La forêt s'en souviendra longtemps.",
+   "quete_echouee": "Vous avez échoué. Les elfes sont patients, mais leur mémoire est longue.",
+   "trahison": "La trahison d'un ami est la pire des blessures. La forêt vous est fermée.",
+   "groupe_detruit": "Vous avez fait couler le sang elfique. Les arbres ne l'oublieront pas.",
+   "servi_ennemi": "Vous servez {ennemi}. Vous ne pouvez marcher dans les deux forêts à la fois.",
+   "refus_vente": "Nos marchandises ne sont pas pour vous.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "Le souverain tient sa promesse : des archers elfes sortent de la forêt pour vous soutenir."
+  },
+  {
+   "id": "communes_halfelines",
+   "nom": "Communes halfelines",
+   "accueil": {
+    "Hostile": [
+     "Je préférerais que vous partiez. Les anciens ne veulent pas d'ennuis.",
+     "Désolé, la porte reste fermée pour vous."
+    ],
+    "Indifférent": [
+     "Bonjour, bonjour ! Vous restez pour le repas ?",
+     "Un voyageur ! Asseyez-vous, mais essuyez vos bottes."
+    ],
+    "Amical": [
+     "{heros} ! Il reste de la tourte, je vous en garde une part.",
+     "Toute la commune parle de vous. En bien, bien sûr !"
+    ],
+    "Allié": [
+     "{heros}, notre héros ! On a donné votre nom à un poney.",
+     "Pour vous, la meilleure table et le meilleur fromage de la commune."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Les Communes halfelines ont pardonné. Presque.",
+     "Amical": "Les Communes halfelines vous considèrent comme un voisin.",
+     "Allié": "Les Communes halfelines vous considèrent comme de la famille."
+    },
+    "descend": {
+     "Indifférent": "Les Communes halfelines baissent la voix quand vous passez.",
+     "Hostile": "Les Communes halfelines ferment leurs volets à votre approche."
+    }
+   },
+   "quete_reussie": "Merci, merci mille fois ! Prenez ça, et revenez dîner.",
+   "quete_echouee": "Ce n'est pas grave... enfin, si, un peu. On espérait mieux.",
+   "trahison": "On vous faisait confiance. On ne vous ouvrira plus nos portes.",
+   "groupe_detruit": "Vous avez fait du mal aux nôtres. Les halfelins ne se battent pas, mais ils n'oublient pas.",
+   "servi_ennemi": "Vous servez {ennemi}. Les anciens ne veulent pas être mêlés à ça.",
+   "refus_vente": "Désolé, il n'y a plus rien en réserve. Pas pour vous.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "Les communes ne sont pas guerrières, mais quelques frondeurs et éclaireurs halfelins viennent vous prêter main-forte."
+  },
+  {
+   "id": "horde_orque",
+   "nom": "Horde orque",
+   "accueil": {
+    "Hostile": [
+     "Viande fraîche. Tu tombes bien.",
+     "Un faible qui ose se montrer ? La horde va rire."
+    ],
+    "Indifférent": [
+     "Tu n'es ni proie ni frère. Parle, avant que je change d'avis.",
+     "La horde écoute ceux qui ont de l'or ou du courage. Toi ?"
+    ],
+    "Amical": [
+     "Toi, tu sais te battre. La horde respecte ça.",
+     "{heros}. Le chef de guerre a entendu parler de toi."
+    ],
+    "Allié": [
+     "{heros}, frère de sang ! Tu boiras dans le crâne de nos ennemis.",
+     "La horde marche avec toi. Qui veux-tu voir mourir ?"
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "La Horde orque ne vous voit plus comme une proie.",
+     "Amical": "La Horde orque vous respecte : vous avez montré votre force.",
+     "Allié": "La Horde orque vous appelle frère de sang."
+    },
+    "descend": {
+     "Indifférent": "La Horde orque vous regarde de nouveau comme un étranger.",
+     "Hostile": "La Horde orque a juré votre mort."
+    }
+   },
+   "quete_reussie": "Bon combat. Prends ton butin, et que les faibles tremblent.",
+   "quete_echouee": "Tu as échoué. Les faibles ne méritent pas de parler à la horde.",
+   "trahison": "Tu as trahi la horde. Tes os orneront la tente du chef.",
+   "groupe_detruit": "Tu as tué des guerriers de la horde. Leur sang réclame le tien.",
+   "servi_ennemi": "Tu te bats pour {ennemi}. La horde n'oublie pas ses ennemis, ni leurs chiens.",
+   "refus_vente": "La horde ne fait pas commerce avec ses proies.",
+   "chasseurs_de_primes": "Une meute de guerriers orques sur des worgs, lancée par le chef de guerre, a flairé votre piste.",
+   "renforts_allies": "Le chef de guerre a donné sa parole : une bande d'orcs hurlants vient se battre à vos côtés."
+  },
+  {
+   "id": "legions_gobelinoides",
+   "nom": "Légions gobelinoïdes",
+   "accueil": {
+    "Hostile": [
+     "Ennemi identifié. Rapport au seigneur de guerre.",
+     "Tu es sur le territoire des légions. C'est une erreur."
+    ],
+    "Indifférent": [
+     "Halte. Déclinez votre identité et vos intentions.",
+     "Les légions traitent avec ceux qui sont utiles. Êtes-vous utile ?"
+    ],
+    "Amical": [
+     "Vous avez prouvé votre valeur. Les légions s'en souviennent.",
+     "{heros}. Le seigneur de guerre vous accorde audience."
+    ],
+    "Allié": [
+     "{heros}, allié des légions. Nos rangs s'ouvrent devant vous.",
+     "Les légions honorent leurs alliés. Ordonnez, nous évaluerons."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Les Légions gobelinoïdes vous rayent de leur liste d'ennemis.",
+     "Amical": "Les Légions gobelinoïdes vous jugent utile.",
+     "Allié": "Les Légions gobelinoïdes vous inscrivent sur la liste de leurs alliés."
+    },
+    "descend": {
+     "Indifférent": "Les Légions gobelinoïdes vous retirent leur confiance.",
+     "Hostile": "Les Légions gobelinoïdes vous classent parmi les ennemis à abattre."
+    }
+   },
+   "quete_reussie": "Mission accomplie. Paiement conforme au contrat.",
+   "quete_echouee": "Échec. Les légions ne tolèrent pas l'échec deux fois.",
+   "trahison": "Trahison constatée. Sentence : la mort.",
+   "groupe_detruit": "Vous avez détruit une unité des légions. Elle sera vengée, méthodiquement.",
+   "servi_ennemi": "Vous servez {ennemi}. Les légions vous comptent désormais dans leurs rangs ennemis.",
+   "refus_vente": "Le quartier-maître a ordre de ne rien vous céder.",
+   "chasseurs_de_primes": "Une escouade de traqueurs hobgobelins, envoyée par le seigneur de guerre, vous a pris en chasse.",
+   "renforts_allies": "Le seigneur de guerre respecte le pacte : une cohorte en ordre de bataille rejoint vos lignes."
+  },
+  {
+   "id": "guilde_des_marchands",
+   "nom": "Guilde des marchands",
+   "accueil": {
+    "Hostile": [
+     "Désolé, la guilde ne traite plus avec vous. Rien de personnel, ce sont les affaires.",
+     "Vos dettes de réputation sont trop lourdes. Revenez quand elles seront payées."
+    ],
+    "Indifférent": [
+     "Bienvenue ! Tout se vend, tout s'achète. Que puis-je pour vous ?",
+     "Un nouveau client. Voyons ce que vous valez."
+    ],
+    "Amical": [
+     "{heros}, notre meilleur client ! Un petit rabais pour vous.",
+     "La guilde sait reconnaître un bon partenaire."
+    ],
+    "Allié": [
+     "{heros} ! Le conseil des maîtres marchands vous salue. Nos meilleurs prix, toujours.",
+     "Pour un allié de la guilde, nos entrepôts sont ouverts."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "La Guilde des marchands accepte de nouveau de traiter avec vous.",
+     "Amical": "La Guilde des marchands vous fait crédit : vos prix baissent de 10 %.",
+     "Allié": "La Guilde des marchands vous traite en partenaire : vos prix baissent de 20 %."
+    },
+    "descend": {
+     "Indifférent": "La Guilde des marchands raye votre nom de la liste des bons clients.",
+     "Hostile": "La Guilde des marchands vous ferme ses comptoirs."
+    }
+   },
+   "quete_reussie": "Contrat rempli. Voici votre paiement, et la guilde s'en souviendra.",
+   "quete_echouee": "Contrat non rempli. Cela figurera dans nos registres.",
+   "trahison": "Rompre un contrat avec la guilde ? Votre réputation ne s'en remettra pas.",
+   "groupe_detruit": "Vous avez tué des gens de la guilde. Il y aura un prix à payer.",
+   "servi_ennemi": "Vous travaillez pour {ennemi}. La guilde n'aime pas qu'on mange à deux tables.",
+   "refus_vente": "Je ne peux rien vous vendre. Ordre du conseil des maîtres marchands.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "La guilde paie ses dettes : elle vous envoie des gardes de caravane armés jusqu'aux dents."
+  },
+  {
+   "id": "guilde_des_voleurs",
+   "nom": "Guilde des voleurs",
+   "accueil": {
+    "Hostile": [
+     "Tu as fait une erreur, l'ami. La guilde n'aime pas les erreurs.",
+     "Garde la main sur ta bourse. Et surveille ton dos."
+    ],
+    "Indifférent": [
+     "Tu cherches quelque chose ? Ici, tout a un prix.",
+     "On ne pose pas de questions. Toi non plus."
+    ],
+    "Amical": [
+     "Tiens, {heros}. Tu es des nôtres, ou presque.",
+     "La guilde a des yeux partout. Ils voient du bien de toi."
+    ],
+    "Allié": [
+     "{heros}. Le maître te fait dire que les ombres t'appartiennent.",
+     "Pour toi, la guilde ouvre ses caches."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "La Guilde des voleurs oublie votre nom. C'est une bonne nouvelle.",
+     "Amical": "La Guilde des voleurs vous fait confiance. Un peu.",
+     "Allié": "La Guilde des voleurs vous reconnaît comme l'un des siens."
+    },
+    "descend": {
+     "Indifférent": "La Guilde des voleurs a remarqué vos agissements.",
+     "Hostile": "La Guilde des voleurs a mis votre nom sur une liste. Ce n'est pas la bonne."
+    }
+   },
+   "quete_reussie": "Propre et sans bruit. La guilde paie bien ceux qui savent se taire.",
+   "quete_echouee": "Tu as raté. Dans notre métier, on ne rate qu'une fois.",
+   "trahison": "Tu as parlé. Ceux qui parlent finissent dans le fleuve.",
+   "groupe_detruit": "Tu as tué des frères de la guilde. Dors avec un œil ouvert.",
+   "servi_ennemi": "Tu rends service à {ennemi}. La guilde sait tout, et elle n'aime pas ça.",
+   "refus_vente": "Le receleur fait semblant de ne pas vous voir.",
+   "chasseurs_de_primes": "Des assassins de la guilde des voleurs se sont glissés sur votre route.",
+   "renforts_allies": "Le maître de la guilde tient parole : des tire-laine et des espions travaillent pour vous."
+  },
+  {
+   "id": "compagnie_de_mercenaires",
+   "nom": "Compagnie de mercenaires",
+   "accueil": {
+    "Hostile": [
+     "Notre contrat contre toi n'est pas encore signé. Ne nous donne pas de raison.",
+     "Tu as mauvaise réputation chez nous. Dégage."
+    ],
+    "Indifférent": [
+     "Tu as de l'or ? On a des épées. Parlons.",
+     "La compagnie se bat pour qui paie. Tu paies ?"
+    ],
+    "Amical": [
+     "{heros} ! On boit un coup, camarade ?",
+     "La compagnie te respecte. Tu sais tenir un contrat."
+    ],
+    "Allié": [
+     "{heros}, frère d'armes ! Pour toi, on se bat même à crédit.",
+     "Le capitaine dit que tu es des nôtres. Ça vaut plus que de l'or."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "La Compagnie de mercenaires accepte de nouveau vos contrats.",
+     "Amical": "La Compagnie de mercenaires vous appelle camarade.",
+     "Allié": "La Compagnie de mercenaires vous considère comme un frère d'armes."
+    },
+    "descend": {
+     "Indifférent": "La Compagnie de mercenaires ne vous fait plus confiance.",
+     "Hostile": "La Compagnie de mercenaires accepterait volontiers un contrat sur votre tête."
+    }
+   },
+   "quete_reussie": "Contrat rempli. La paie, et le respect de la compagnie.",
+   "quete_echouee": "Contrat raté. Ça arrive, mais pas trop souvent.",
+   "trahison": "Tu as trahi un contrat. Pour la compagnie, c'est le pire des crimes.",
+   "groupe_detruit": "Tu as tué des gars de la compagnie. La paie, ça se pardonne ; ça, non.",
+   "servi_ennemi": "Tu te bats pour {ennemi}. Sur le champ de bataille, on ne fera pas de quartier.",
+   "refus_vente": "La compagnie ne vend pas son matériel à ses ennemis.",
+   "chasseurs_de_primes": "Des mercenaires de la compagnie ont accepté un contrat sur votre tête.",
+   "renforts_allies": "Le capitaine honore le contrat d'alliance : une escouade de vétérans rejoint vos rangs."
+  },
+  {
+   "id": "bandits",
+   "nom": "Bandits et brigands",
+   "accueil": {
+    "Hostile": [
+     "La bourse ou la vie. Et pour toi, ce sera les deux.",
+     "On a un compte à régler, toi et nous."
+    ],
+    "Indifférent": [
+     "Tiens, un voyageur. Tu paies le passage, et tout se passera bien.",
+     "On ne te connaît pas. C'est peut-être une chance pour toi."
+    ],
+    "Amical": [
+     "Pas toi, les gars. Celui-là, il est réglo.",
+     "{heros} ! Tu es sur nos terres, mais tu es le bienvenu."
+    ],
+    "Allié": [
+     "{heros}, roi des routes ! La moitié du butin est à toi.",
+     "Le capitaine dit qu'on ne touche pas à {heros}. Jamais."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Les Bandits et brigands ne vous guettent plus sur les routes.",
+     "Amical": "Les Bandits et brigands vous laissent passer sans payer.",
+     "Allié": "Les Bandits et brigands vous considèrent comme l'un des leurs."
+    },
+    "descend": {
+     "Indifférent": "Les Bandits et brigands vous ont à l'œil.",
+     "Hostile": "Les Bandits et brigands ont juré de vous dépouiller."
+    }
+   },
+   "quete_reussie": "Beau travail. Voilà ta part du butin.",
+   "quete_echouee": "Tu nous as fait perdre du butin. Ça va se payer.",
+   "trahison": "Tu as balancé la bande. Tu es un homme mort.",
+   "groupe_detruit": "Tu as tué des gars de la bande. On va venir te voir.",
+   "servi_ennemi": "Tu travailles pour {ennemi}. On ne l'oubliera pas.",
+   "refus_vente": "Rien pour toi, ici. Même pas un couteau rouillé.",
+   "chasseurs_de_primes": "Une bande de brigands, payée par le capitaine bandit, vous tend une embuscade.",
+   "renforts_allies": "Le capitaine bandit tient sa parole : une bande de coupe-jarrets vient se battre avec vous."
+  },
+  {
+   "id": "eglise_de_la_lumiere",
+   "nom": "Église de la Lumière",
+   "accueil": {
+    "Hostile": [
+     "Que la Lumière vous pardonne, car nous ne le pouvons pas. Sortez du temple.",
+     "Vos actes vous ont rendu indigne de la Lumière."
+    ],
+    "Indifférent": [
+     "Que la Lumière vous garde, voyageur. Que cherchez-vous ?",
+     "Le temple est ouvert à tous ceux qui viennent en paix."
+    ],
+    "Amical": [
+     "{heros}, la Lumière brille sur vous. Nos prières vous accompagnent.",
+     "Soyez béni, ami du temple."
+    ],
+    "Allié": [
+     "{heros}, champion de la Lumière ! Le grand prêtre prie pour vous chaque matin.",
+     "Le temple vous ouvre ses salles de soin et ses reliquaires."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "L'Église de la Lumière prie pour votre rédemption.",
+     "Amical": "L'Église de la Lumière vous bénit.",
+     "Allié": "L'Église de la Lumière vous nomme champion de la Lumière."
+    },
+    "descend": {
+     "Indifférent": "L'Église de la Lumière doute de vous.",
+     "Hostile": "L'Église de la Lumière vous déclare indigne. Ses temples vous sont fermés."
+    }
+   },
+   "quete_reussie": "La Lumière vous récompense par nos mains. Allez en paix.",
+   "quete_echouee": "Vous avez échoué, mais la Lumière pardonne à qui se repent.",
+   "trahison": "Vous avez trahi la Lumière. Que les ténèbres vous accueillent.",
+   "groupe_detruit": "Vous avez levé la main sur des serviteurs de la Lumière. Il faudra expier.",
+   "servi_ennemi": "Vous servez {ennemi}. La Lumière ne peut bénir ceux qui marchent avec l'ombre.",
+   "refus_vente": "Le temple ne vend ni ses potions ni ses soins aux indignes.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "Le grand prêtre exauce votre appel : des paladins et des clercs viennent combattre à vos côtés."
+  },
+  {
+   "id": "cercle_druidique",
+   "nom": "Cercle druidique",
+   "accueil": {
+    "Hostile": [
+     "Vous avez blessé la terre. La terre vous rejette.",
+     "Les bêtes fuient votre odeur. Nous aussi."
+    ],
+    "Indifférent": [
+     "La nature n'a pas d'avis sur vous. Pas encore.",
+     "Marchez doucement dans nos bois, et nous vous laisserons passer."
+    ],
+    "Amical": [
+     "{heros}. Les bêtes vous reconnaissent. C'est bon signe.",
+     "Le cercle vous accueille, ami de l'équilibre."
+    ],
+    "Allié": [
+     "{heros}, gardien de l'équilibre. L'archidruide vous salue.",
+     "Les forêts elles-mêmes s'écartent pour vous laisser passer."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "Le Cercle druidique ne vous voit plus comme une menace.",
+     "Amical": "Le Cercle druidique vous considère comme un ami de l'équilibre.",
+     "Allié": "Le Cercle druidique vous nomme gardien de l'équilibre."
+    },
+    "descend": {
+     "Indifférent": "Le Cercle druidique vous observe avec méfiance.",
+     "Hostile": "Le Cercle druidique vous tient pour un ennemi de la nature."
+    }
+   },
+   "quete_reussie": "L'équilibre est rétabli. Le cercle vous en remercie.",
+   "quete_echouee": "Vous avez échoué. La nature, elle, ne pardonne pas.",
+   "trahison": "Vous avez trahi le cercle. Même les bêtes vous fuiront.",
+   "groupe_detruit": "Vous avez tué des gardiens de la forêt. La forêt se souviendra.",
+   "servi_ennemi": "Vous servez {ennemi}, qui brûlent et abattent. Le cercle ne peut l'accepter.",
+   "refus_vente": "Le cercle ne partage pas ses herbes avec vous.",
+   "chasseurs_de_primes": "Des rôdeurs du cercle druidique, accompagnés de bêtes, traquent celui qui a blessé la terre.",
+   "renforts_allies": "L'archidruide répond à l'appel : des druides et des bêtes sauvages accourent à vos côtés."
+  },
+  {
+   "id": "academie_des_mages",
+   "nom": "Académie des mages",
+   "accueil": {
+    "Hostile": [
+     "L'Académie vous a interdit l'accès. Inutile d'insister.",
+     "Vos actes ont été jugés. Le verdict ne vous plaira pas."
+    ],
+    "Indifférent": [
+     "Vous souhaitez consulter l'Académie ? Prenez rendez-vous. Et payez.",
+     "Le savoir a un prix. Avez-vous de quoi le payer ?"
+    ],
+    "Amical": [
+     "{heros}, toujours un plaisir. Nos archives vous sont ouvertes.",
+     "L'Académie reconnaît votre contribution au savoir."
+    ],
+    "Allié": [
+     "{heros}, ami de l'Académie. L'archimage lui-même souhaite vous parler.",
+     "Nos savoirs les plus rares sont à votre disposition."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "L'Académie des mages lève votre interdiction.",
+     "Amical": "L'Académie des mages vous ouvre ses archives.",
+     "Allié": "L'Académie des mages vous inscrit parmi ses amis. L'archimage connaît votre nom."
+    },
+    "descend": {
+     "Indifférent": "L'Académie des mages vous retire ses faveurs.",
+     "Hostile": "L'Académie des mages vous interdit ses tours et ses archives."
+    }
+   },
+   "quete_reussie": "Excellent travail. L'Académie vous remercie, et vous rémunère.",
+   "quete_echouee": "Échec regrettable. Nous en prenons note.",
+   "trahison": "Trahir l'Académie, c'est s'exposer à des savoirs que vous préféreriez ignorer.",
+   "groupe_detruit": "Vous avez tué des membres de l'Académie. Le conseil des mages délibère sur votre sort.",
+   "servi_ennemi": "Vous servez {ennemi}. L'Académie ne peut cautionner une telle alliance.",
+   "refus_vente": "Les parchemins et les composants ne sont pas à vendre. Pas pour vous.",
+   "chasseurs_de_primes": null,
+   "renforts_allies": "L'archimage tient parole : des mages de guerre se téléportent à vos côtés."
+  },
+  {
+   "id": "legion_des_morts",
+   "nom": "Légion des morts",
+   "accueil": {
+    "Hostile": [
+     "Les vivants n'ont rien à faire ici. Tu vas nous rejoindre.",
+     "Ta chair sera un bon soldat."
+    ],
+    "Indifférent": [
+     "Un vivant qui parle au lieu de fuir. Curieux. Que veux-tu ?",
+     "La Légion écoute. Elle a l'éternité devant elle."
+    ],
+    "Amical": [
+     "Tu nous es utile, vivant. Pour l'instant.",
+     "{heros}. La liche a remarqué tes services."
+    ],
+    "Allié": [
+     "{heros}. La Légion t'offrira l'immortalité, le moment venu.",
+     "Les morts marchent pour toi. Ordonne."
+    ]
+   },
+   "passage_attitude": {
+    "monte": {
+     "Indifférent": "La Légion des morts ne vous compte plus parmi ses proies.",
+     "Amical": "La Légion des morts vous juge utile. Cela devrait vous inquiéter.",
+     "Allié": "La Légion des morts vous promet l'immortalité."
+    },
+    "descend": {
+     "Indifférent": "La Légion des morts vous regarde de nouveau comme un vivant parmi d'autres.",
+     "Hostile": "La Légion des morts vous destine à ses rangs."
+    }
+   },
+   "quete_reussie": "Bien. Les morts récompensent ceux qui les servent.",
+   "quete_echouee": "Tu as échoué. Les morts ne sont pas patients, contrairement à ce qu'on croit.",
+   "trahison": "Tu as trahi la Légion. Ta mort ne sera que le début.",
+   "groupe_detruit": "Tu as détruit nos serviteurs. Nous en lèverons d'autres, et tu seras parmi eux.",
+   "servi_ennemi": "Tu sers {ennemi}. Les vivants qui se mêlent de nos affaires finissent dans nos rangs.",
+   "refus_vente": "La Légion ne vend rien aux vivants qui lui résistent.",
+   "chasseurs_de_primes": "Des morts-vivants envoyés par la liche marchent sans relâche sur vos traces.",
+   "renforts_allies": "La liche honore le pacte : une cohorte de squelettes et de spectres se lève pour vous."
+  }
+ ]
+}

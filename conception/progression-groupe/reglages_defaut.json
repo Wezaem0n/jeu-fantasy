@@ -1,0 +1,417 @@
+{
+ "_statut": "Provisoire — réglages par défaut du fil [03] pour les 11 points ouverts de la V1 (10 décembre). Chaque point a un drapeau ; la valeur 'A' est celle recommandée et codable tout de suite. Rien n'est Validé : quand Alexandre tranche, on change seulement la valeur du drapeau (ou les paramètres) sans toucher au code.",
+ "_convention": {
+  "drapeau": "clé dans reglages.json côté Godot, valeur 'A', 'B' ou 'C'",
+  "parametres": "les valeurs que le code lit selon l'option ; toutes les options sont données pour que les 3 soient codables",
+  "tour": "1 tour ≈ 1 jour pour l'aventurier ; le jour 1 200 est un repère, pas une fin"
+ },
+ "points": {
+  "1_niveaux": {
+   "drapeau": "prog.niveaux",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "niveau_max": 100,
+     "niveaux_par_rang": 5,
+     "niveau_rang": "1 + 5k (1, 6, 11, … 96)",
+     "palier_tous_les": 10,
+     "points_etape_total": 70,
+     "pv_mana_par_niveau": "1/5 du rang, arrondi vers le bas, reste au niveau de rang"
+    },
+    "B": {
+     "niveau_max": 20,
+     "niveaux_par_rang": 1,
+     "palier_tous_les": null,
+     "points_etape_total": 0,
+     "note": "seuils = XP cumulée de A aux niveaux 1, 6, … 96 ; titres aux niveaux pairs ; détail dans options_niveaux_bc.json",
+     "etirement": "seuils × 1,2 pour finir au jour 1 200 (drapeau prog.niveaux_etires, oui par défaut)"
+    },
+    "C": {
+     "niveau_max": 40,
+     "niveaux_par_rang": 2,
+     "palier_tous_les": 4,
+     "points_etape_total": 20,
+     "note": "seuils = XP cumulée de A au niveau 1 + 2,5 (m − 1), interpolée ; 2 points par niveau d'étape ; détail dans options_niveaux_bc.json",
+     "etirement": "seuils × 1,0719 pour finir au jour 1 200 (drapeau prog.niveaux_etires, oui par défaut)"
+    }
+   },
+   "depend": [
+    "table d'XP",
+    "classes_v1_par_niveau.json",
+    "dons_palier.json"
+   ]
+  },
+  "2_courbe": {
+   "drapeau": "prog.courbe",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "tours_pour_niveau": "0.12 * (L*L - 1)",
+     "coef": 0.12
+    },
+    "B": {
+     "tours_pour_niveau": "0.08 * (L*L - 1)",
+     "coef": 0.08,
+     "note": "niveau 100 vers le jour 800"
+    },
+    "C": {
+     "tours_pour_niveau": "0.16 * (L*L - 1)",
+     "coef": 0.16,
+     "note": "niveau 100 vers le jour 1 600"
+    }
+   },
+   "efficacites": {
+    "aventurier": 1.0,
+    "equilibre": 0.72,
+    "normal": 0.67,
+    "batisseur": 0.36,
+    "marchand": 0.25
+   },
+   "rencontres_par_tour": 1.3,
+   "facteur_table": 2.6,
+   "xp_total_niveau_100": 7678611,
+   "note_code": "la table d'XP est la source ; le coefficient ne sert qu'à recalculer la table (×coef/0,12 sur les tours, XP par niveau inchangée) et la courbe de menace des histoires",
+   "depend": [
+    "table d'XP",
+    "menace des histoires [04]",
+    "stock des anneaux [05]"
+   ]
+  },
+  "3b_sources_xp": {
+   "drapeau": "prog.sources_xp",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "monstres": 0.5,
+     "quetes": 0.25,
+     "exploration": 0.1,
+     "evenements": 0.1,
+     "ville": 0.05
+    },
+    "B": {
+     "monstres": 0.4,
+     "quetes": 0.35,
+     "exploration": 0.1,
+     "evenements": 0.1,
+     "ville": 0.05
+    },
+    "C": {
+     "monstres": 0.6,
+     "quetes": 0.2,
+     "exploration": 0.08,
+     "evenements": 0.08,
+     "ville": 0.04
+    }
+   },
+   "quete_moyenne": "25 % de l'XP du niveau du héros, calculée au retour chez le donneur de quête",
+   "note_code": "les parts règlent l'XP des monstres (multiplicateur global = part/0,50) et des quêtes ; la table d'XP ne bouge pas",
+   "depend": [
+    "quêtes [04]",
+    "stock [05]"
+   ]
+  },
+  "4_xp_difficulte": {
+   "drapeau": "prog.xp_selon",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "regle": "R5",
+     "mult_par_difficulte": {
+      "triviale": 0.1,
+      "facile": 0.5,
+      "moyenne": 1.0,
+      "difficile": 1.0,
+      "mortelle": 1.25
+     },
+     "difficulte": "même calcul que la jauge (seuils D&D du groupe à l'instant du combat)"
+    },
+    "B": {
+     "regle": "dégressive Progression",
+     "niveau_monstre": "5 * FP",
+     "paliers": [
+      {
+       "ecart_min": -40,
+       "mult": 0.1
+      },
+      {
+       "ecart_min": -20,
+       "mult": 0.5
+      },
+      {
+       "ecart_min": 10,
+       "mult": 1.25,
+       "sens": "monstre au-dessus"
+      }
+     ]
+    },
+    "C": {
+     "regle": "dégressive D&D",
+     "niveau_monstre": "5 * FP",
+     "paliers": [
+      {
+       "ecart_min": -20,
+       "mult": 0.1
+      },
+      {
+       "ecart_min": -10,
+       "mult": 0.5
+      }
+     ]
+    }
+   },
+   "depend": [
+    "calcul d'XP [06]",
+    "quêtes [04]"
+   ]
+  },
+  "5_jauge": {
+   "drapeau": "prog.jauge",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "barres": [
+      "combattre",
+      "defendre",
+      "payer",
+      "negocier"
+     ],
+     "cible": "prochain événement connu",
+     "bandes_carte": "R15"
+    },
+    "B": {
+     "barres": [
+      "puissance"
+     ],
+     "bandes_carte": "R15"
+    },
+    "C": {
+     "barres": [],
+     "bandes_carte": null,
+     "note": "seulement l'estimation avant combat (2.10)"
+    }
+   },
+   "r15": {
+    "favorable": [
+     "triviale",
+     "facile"
+    ],
+    "incertaine": [
+     "moyenne",
+     "difficile"
+    ],
+    "mortelle_incertaine_jusqua": {
+     "groupe_3_4_rangs_1_4": 1.5,
+     "groupe_2plus_rang_5plus": 2.0,
+     "unite": "× seuil difficile du groupe"
+    },
+    "defavorable": "le reste (mortelle en duo aux rangs 1 à 4, héros seul)",
+    "lanceur_seul_contre_melee_unique": "un cran vers défavorable",
+    "etat": "état réel du groupe (PV, mana)"
+   },
+   "calage_victoire": {
+    "forme": "p = 1 / (1 + (r50/r)^k)",
+    "groupe_4": {
+     "r50": 0.19,
+     "k": 1.6
+    },
+    "duo": {
+     "r50": 0.21,
+     "k": 2.2
+    },
+    "solo": {
+     "r50": 0.4,
+     "k": 1.6
+    }
+   },
+   "depend": [
+    "écran [06]",
+    "raids [05]"
+   ]
+  },
+  "6_histoires": {
+   "drapeau": "monde.histoires",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "placement": "seed sur la courbe de menace",
+     "nb_histoires": 23,
+     "fenetres_tension": 5,
+     "finale": true
+    },
+    "B": {
+     "placement": "calendrier fixe",
+     "jours": "table fixe, même pour toutes les parties"
+    },
+    "C": {
+     "placement": "tirage pur",
+     "fenetres_tension": 0
+    }
+   },
+   "depend": [
+    "[04] (carte des fenêtres en attente)"
+   ]
+  },
+  "7_arrivee_compagnons": {
+   "drapeau": "groupe.arrivee",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "niveau": "max(sqrt(max(Lmoy*Lmoy - 670, 1)), niveau_marche)",
+     "marche": {
+      "min": 0.5,
+      "max": 1.0,
+      "unite": "× niveau du joueur normal du jour",
+      "grand_candidat": {
+       "mult": 1.2,
+       "chance": 0.1,
+       "lieu": "grande ville"
+      }
+     },
+     "xp_rattrapage": {
+      "mult": 3,
+      "jusqua": "niveau moyen du groupe"
+     }
+    },
+    "B": {
+     "niveau": "max(sqrt(max(Lmoy*Lmoy - 670, 1)), 1)",
+     "xp_rattrapage": {
+      "mult": 3
+     }
+    },
+    "C": {
+     "niveau": "niveau_marche",
+     "xp_rattrapage": {
+      "mult": 3
+     }
+    }
+   },
+   "regles_liees": "R13 caduque (15 déc.) ; arrivée des compagnons par le pool de PNJ (pnj_aventuriers.json, Proposé)",
+   "depend": [
+    "R13",
+    "compagnon du jour 1",
+    "code [06]"
+   ],
+   "tranche": "Alexandre, 15 décembre : pool de PNJ (pnj_aventuriers.json) à la place de R2 ; le drapeau groupe.arrivee n'a plus d'objet"
+  },
+  "8b_resurrection": {
+   "drapeau": "groupe.resurrection",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "prix_po": "500 + 5 * N*N",
+     "perte": "niveau × 0,975 (XP ramenée à celle de ce niveau)",
+     "quete": false
+    },
+    "B": {
+     "prix_po": "500",
+     "perte": "niveau × 0,975",
+     "quete": false
+    },
+    "C": {
+     "prix_po": "500 + 5 * N*N",
+     "perte": "niveau × 0,975",
+     "quete": "quête du temple si N > 50"
+    }
+   },
+   "exemples_A": {
+    "N10": 1000,
+    "N50": 13000,
+    "N100": 50500
+   },
+   "depend": [
+    "code [06] (déjà en Provisoire)",
+    "économie [05]"
+   ]
+  },
+  "9b_prime": {
+   "drapeau": "groupe.prime",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "salaire": "max(50 * N, 5 * N*N)",
+     "a_la_part": "max(25 * N, 2.5 * N*N)"
+    },
+    "B": {
+     "salaire": "50 * N",
+     "a_la_part": "25 * N"
+    },
+    "C": {
+     "salaire": "100 * N",
+     "a_la_part": "50 * N"
+    }
+   },
+   "compagnon_jour_1": "50 × N jusqu'au niveau 10 quelle que soit l'option",
+   "salaire_jour_valide": "3 * 1.06^N po",
+   "depend": [
+    "or des 4 styles [05]"
+   ]
+  },
+  "10_gains_entre_rangs": {
+   "drapeau": "prog.gains_etapes",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "etapes": "catalogue hors combat, 22 lignes, 70 points",
+     "dons_palier": "dons_palier.json (30 dons, 3 par palier)",
+     "titres": true,
+     "changer_don_po": "20 * palier*palier"
+    },
+    "B": {
+     "etapes": "catalogue hors combat, 22 lignes, 70 points",
+     "dons_palier": "dons SRD complets",
+     "titres": true
+    },
+    "C": {
+     "etapes": null,
+     "dons_palier": null,
+     "titres": true,
+     "note": "seuls les niveaux de rang donnent quelque chose (hors PV et mana au 1/5)"
+    }
+   },
+   "depend": [
+    "classes_v1_par_niveau.json",
+    "ecran_montee_niveau.json"
+   ]
+  },
+  "11_murs": {
+   "drapeau": "ville.murs",
+   "defaut": "A",
+   "options": {
+    "A": {
+     "s_applique_a": [
+      "soldats",
+      "monstres_lies"
+     ],
+     "mult": {
+      "palissade": 2.0,
+      "muraille": 3.5,
+      "chateau": 4.0,
+      "fort": "comme muraille"
+     },
+     "moral_avantage": true
+    },
+    "B": {
+     "s_applique_a": [
+      "tous"
+     ],
+     "mult": {
+      "palissade": 1.25,
+      "muraille": 1.5,
+      "chateau": 2.0
+     },
+     "moral_avantage": true
+    }
+   },
+   "note_code": "valeurs pour la forme en points bruts ; avec le nombre d'unités connu (exposant 1,5) la palissade vaut ×1,75 ; en jeu le moteur [02] fait foi",
+   "depend": [
+    "raids [05]",
+    "garnison Validée"
+   ]
+  }
+ },
+ "hors_v1": {
+  "13_k7_1contre1": "A par défaut (k = 7 seulement sur les actions des héros), après la V1",
+  "18_allies_survie": "A par défaut (addition D&D, menaces ×N), après la V1"
+ },
+ "question_bloquante": null
+}

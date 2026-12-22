@@ -1,0 +1,84 @@
+Défaites mesurées avec les monstres D&D 2024 (1000 combats par case, Mort rare, simulateur de [02]). Écart = rang D&D du héros - (2p - 1). Équipes : solo G ; duo G+C et G+M ; trio G+M+C et G+C+R ; quatuor G+M+C+R.
+A1 off+0 D&D1 solo    def 0.630 min 0.42 max 0.76
+A1 off+0 D&D1 duo     def 0.277 min 0.04 max 0.55
+A1 off+0 D&D1 trio    def 0.080 min 0.00 max 0.25
+A1 off+0 D&D1 quatuor def 0.012 min 0.00 max 0.06
+A1 off+1 D&D2 solo    def 0.268 min 0.07 max 0.44
+A1 off+1 D&D2 duo     def 0.053 min 0.00 max 0.17
+A1 off+1 D&D2 trio    def 0.007 min 0.00 max 0.04
+A1 off+1 D&D2 quatuor def 0.001 min 0.00 max 0.01
+A2 off-1 D&D2 solo    def 0.738 min 0.60 max 0.89
+A2 off-1 D&D2 duo     def 0.380 min 0.11 max 0.78
+A2 off-1 D&D2 trio    def 0.133 min 0.04 max 0.49
+A2 off-1 D&D2 quatuor def 0.024 min 0.00 max 0.13
+A2 off+0 D&D3 solo    def 0.626 min 0.43 max 0.85
+A2 off+0 D&D3 duo     def 0.212 min 0.02 max 0.68
+A2 off+0 D&D3 trio    def 0.027 min 0.00 max 0.19
+A2 off+0 D&D3 quatuor def 0.002 min 0.00 max 0.01
+A2 off+1 D&D4 solo    def 0.429 min 0.22 max 0.69
+A2 off+1 D&D4 duo     def 0.087 min 0.00 max 0.46
+A2 off+1 D&D4 trio    def 0.007 min 0.00 max 0.06
+A2 off+1 D&D4 quatuor def 0.000 min 0.00 max 0.00
+A3 off-1 D&D4 solo    def 0.968 min 0.80 max 1.00
+A3 off-1 D&D4 duo     def 0.833 min 0.33 max 1.00
+A3 off-1 D&D4 trio    def 0.533 min 0.21 max 1.00
+A3 off-1 D&D4 quatuor def 0.201 min 0.01 max 0.89
+A3 off+0 D&D5 solo    def 0.824 min 0.57 max 1.00
+A3 off+0 D&D5 duo     def 0.300 min 0.00 max 0.97
+A3 off+0 D&D5 trio    def 0.066 min 0.00 max 0.47
+A3 off+0 D&D5 quatuor def 0.002 min 0.00 max 0.01
+A3 off+1 D&D6 solo    def 0.762 min 0.54 max 1.00
+A3 off+1 D&D6 duo     def 0.238 min 0.00 max 0.93
+A3 off+1 D&D6 trio    def 0.034 min 0.00 max 0.31
+A3 off+1 D&D6 quatuor def 0.000 min 0.00 max 0.00
+A4 off-1 D&D6 solo    def 0.942 min 0.84 max 1.00
+A4 off-1 D&D6 duo     def 0.525 min 0.01 max 1.00
+A4 off-1 D&D6 trio    def 0.191 min 0.00 max 0.64
+A4 off-1 D&D6 quatuor def 0.011 min 0.00 max 0.06
+A4 off+1 D&D8 solo    def 0.739 min 0.39 max 1.00
+A4 off+1 D&D8 duo     def 0.196 min 0.00 max 0.68
+A4 off+1 D&D8 trio    def 0.015 min 0.00 max 0.08
+A4 off+1 D&D8 quatuor def 0.000 min 0.00 max 0.00
+
+Détail par groupe (défaite duo G+C / G+M, trio G+M+C / G+C+R) :
+A2 D&D3 3 orc          duo 0.12/0.04 trio 0.01/0.01
+A2 D&D3 6 loup         duo 0.35/0.02 trio 0.00/0.01
+A2 D&D3 3 worg         duo 0.28/0.05 trio 0.00/0.01
+A2 D&D3 2 araignee     duo 0.26/0.11 trio 0.02/0.00
+A2 D&D3 1 ogre+1 orc   duo 0.24/0.17 trio 0.02/0.01
+A2 D&D3 4 hobgobelin   duo 0.68/0.21 trio 0.10/0.19
+A2 D&D3 4 gnoll        duo 0.36/0.07 trio 0.01/0.01
+A2 D&D3 4 orc          duo 0.30/0.12 trio 0.01/0.03
+A3 D&D5 3 ogre         duo 0.16/0.03 trio 0.00/0.02
+A3 D&D5 2 hibours      duo 0.36/0.12 trio 0.01/0.04
+A3 D&D5 2 manticore    duo 0.14/0.01 trio 0.00/0.00
+A3 D&D5 2 veteran      duo 0.22/0.02 trio 0.00/0.00
+A3 D&D5 1 troll        duo 0.89/0.52 trio 0.08/0.15
+A3 D&D5 2 ettin        duo 0.97/0.63 trio 0.14/0.47
+A3 D&D5 5 ours         duo 0.14/0.00 trio 0.00/0.01
+A3 D&D6 3 ogre         duo 0.08/0.01 trio 0.00/0.00
+A3 D&D6 2 hibours      duo 0.24/0.06 trio 0.00/0.02
+A3 D&D6 2 manticore    duo 0.06/0.01 trio 0.00/0.00
+A3 D&D6 2 veteran      duo 0.13/0.01 trio 0.00/0.00
+A3 D&D6 1 troll        duo 0.84/0.39 trio 0.03/0.07
+A3 D&D6 2 ettin        duo 0.93/0.50 trio 0.05/0.31
+A3 D&D6 5 ours         duo 0.07/0.00 trio 0.00/0.00
+A4 D&D8 2 ettin        duo 0.32/0.11 trio 0.00/0.01
+A4 D&D8 3 manticore    duo 0.01/0.00 trio 0.00/0.00
+A4 D&D8 3 hibours      duo 0.11/0.01 trio 0.00/0.01
+A4 D&D8 3 veteran      duo 0.04/0.00 trio 0.00/0.00
+A4 D&D8 1 geant_pierre duo 0.34/0.56 trio 0.08/0.01
+A4 D&D8 1 geant_coll.+2 ogre duo 0.36/0.15 trio 0.01/0.05
+A4 D&D8 2 troll        duo 0.68/0.05 trio 0.00/0.05
+
+Solo et duo plus haut (1000 combats par case) :
+A2 off+2 D&D5 solo def 0.059 max 0.30
+A2 off+2 D&D5 duo def 0.002 max 0.03
+A2 off+3 D&D6 solo def 0.032 max 0.20
+A2 off+3 D&D6 duo def 0.001 max 0.01
+A3 off+3 D&D8 solo def 0.371 max 0.97
+A3 off+3 D&D8 duo def 0.045 max 0.33
+A3 off+5 D&D10 solo def 0.248 max 0.84
+A3 off+5 D&D10 duo def 0.005 max 0.05
+A4 off+3 D&D10 solo def 0.573 max 0.98
+A4 off+3 D&D10 duo def 0.067 max 0.31

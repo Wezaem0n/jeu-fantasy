@@ -1,0 +1,89 @@
+{
+ "titre": "Le prophète",
+ "intro": "Un prêcheur nommé {PROPHETE} attire les foules à {VILLAGE}.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "On vient de loin pour entendre {PROPHETE}.",
+   "journal": "{PROPHETE} prêche à {VILLAGE}.",
+   "quete": {
+    "offre": "Tout le monde parle de lui. Allez l'entendre.",
+    "accepter": "Revenez me dire ce que vous en pensez.",
+    "refuser": "Tant pis.",
+    "rappel": "Écouter {PROPHETE}.",
+    "reussite": "Ses paroles sont belles. Trop belles ?",
+    "echec": "Vous n'avez rien appris."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {VILLAGE}, on ne paie plus l'impôt.",
+   "journal": "{VILLAGE} quitte sa faction pour suivre {PROPHETE}.",
+   "quete": {
+    "offre": "Ses miracles sont-ils vrais ? Trouvez qui le paie.",
+    "accepter": "Merci.",
+    "refuser": "Alors nous ne saurons jamais.",
+    "rappel": "Découvrir qui sert {PROPHETE}.",
+    "reussite": "La vérité est connue.",
+    "echec": "Le secret reste entier."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": "L'Église prêche contre {PROPHETE}.",
+   "rumeur_7j": "L'Église rassemble des croisés contre l'hérétique.",
+   "journal": "{EGLISE} marche sur {VILLAGE}.",
+   "quete": [
+    {
+     "offre": "Ils viennent brûler l'hérétique et ceux qui l'écoutent. Protégez les fidèles.",
+     "accepter": "Merci.",
+     "refuser": "Alors ils brûleront.",
+     "rappel": "Protéger les fidèles de {VILLAGE}.",
+     "reussite": "La croisade a reculé.",
+     "echec": "{VILLAGE} a brûlé."
+    },
+    {
+     "offre": "L'Église demande votre épée contre l'hérétique.",
+     "accepter": "La Lumière vous guide.",
+     "refuser": "Nous irons sans vous.",
+     "rappel": "Aider la croisade.",
+     "reussite": "L'hérétique est vaincu.",
+     "echec": "La croisade a échoué."
+    }
+   ],
+   "choix": [
+    {
+     "option": "Protéger les fidèles",
+     "texte": "On ne brûle pas des gens pour leurs prières."
+    },
+    {
+     "option": "Aider la croisade",
+     "texte": "L'hérésie doit cesser."
+    }
+   ],
+   "si_sautee": null
+  }
+ ],
+ "fins": {
+  "faux_prophete": {
+   "journal": "{PROPHETE} servait {CULTE}.",
+   "epilogue": "{CULTE} a gagné {VILLAGE}. Le prophète n'était qu'un masque."
+  },
+  "vrai_prophete": {
+   "journal": "{PROPHETE} était sincère.",
+   "epilogue": "Une petite religion est née à {VILLAGE}. Elle vous est amicale."
+  },
+  "culte_demasque": {
+   "journal": "{PROPHETE} est démasqué.",
+   "epilogue": "Le prophète est chassé. {VILLAGE} revient à sa faction."
+  }
+ },
+ "id": "le_prophete",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/le_prophete.json, plus {heros}."
+}

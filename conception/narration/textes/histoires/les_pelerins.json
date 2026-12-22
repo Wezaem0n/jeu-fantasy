@@ -1,0 +1,66 @@
+{
+ "titre": "Les pèlerins",
+ "intro": "Des pèlerins de {FACTION} se rassemblent à {DEPART} pour marcher jusqu'à {LIEU}.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {DEPART}, des fidèles préparent un long voyage.",
+   "journal": "Douze pèlerins partent de {DEPART} vers {LIEU}.",
+   "quete": {
+    "offre": "Douze fidèles partent pour {LIEU}. Ils ont la foi, mais pas d'épées. Marchez avec eux.",
+    "accepter": "Que la Lumière guide vos pas.",
+    "refuser": "Alors nous prierons pour qu'ils arrivent.",
+    "rappel": "Escorter les pèlerins de {DEPART} à {LIEU}.",
+    "reussite": "Ils sont arrivés. Leurs chants montent jusqu'au ciel.",
+    "echec": "Les pèlerins ne sont jamais arrivés."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": "Les auberges de la route parlent d'une bande qui guette les voyageurs.",
+   "rumeur_7j": "On a vu des brigands rôder sur la route de {LIEU}.",
+   "journal": "Des {BANDITS} guettent les pèlerins sur la route de {LIEU}.",
+   "quete": {
+    "offre": "Des brigands attendent les pèlerins à mi-chemin. Les offrandes les attirent. Soyez là quand ils frapperont.",
+    "accepter": "La Lumière vous voit.",
+    "refuser": "Alors seuls les dieux les protégeront.",
+    "rappel": "Défendre les pèlerins contre les brigands.",
+    "reussite": "Les brigands ont fui. Pas un pèlerin n'a été touché.",
+    "echec": "Les brigands ont frappé. Il n'y a pas eu de survivant."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": null,
+   "rumeur_7j": "{FACTION} prêche la croisade à {DEPART}.",
+   "journal": "{FACTION} lève des croisés contre {BANDITS}.",
+   "quete": {
+    "offre": "Le sang des pèlerins appelle justice. Les croisés marchent sur le camp des brigands. Joignez-vous à eux.",
+    "accepter": "Votre épée servira la Lumière.",
+    "refuser": "La justice se fera sans vous.",
+    "rappel": "Nettoyer le camp des brigands avec les croisés.",
+    "reussite": "Le camp est détruit. Justice est faite.",
+    "echec": "Les brigands ont repoussé les croisés."
+   },
+   "choix": null,
+   "si_sautee": "Les pèlerins sont arrivés : il n'y a pas de croisade."
+  }
+ ],
+ "fins": {
+  "massacre": {
+   "journal": "Les pèlerins ont été massacrés.",
+   "epilogue": "Le massacre des pèlerins a mis {FACTION} en colère. Les croisés battent la campagne à la recherche des coupables."
+  },
+  "pelerinage_reussi": {
+   "journal": "Les pèlerins sont arrivés à {LIEU}.",
+   "epilogue": "Le pèlerinage a réussi. À {DEPART}, on dit votre nom dans les prières."
+  }
+ },
+ "id": "les_pelerins",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/les_pelerins.json, plus {heros}."
+}

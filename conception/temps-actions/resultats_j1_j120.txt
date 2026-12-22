@@ -1,0 +1,83 @@
+
+== Sorties depuis la ville : 2000 parties, 2 héros, XP de combat x 2 ==
+jour  30 : niveau médian  12.8 (10 % : 11.5, 90 % : 13.8) ; défaites  3.1 ; jours perdus  3.5 (12%) ; rencontres/jour 0.86
+jour  60 : niveau médian  16.2 (10 % : 15.1, 90 % : 17.4) ; défaites  6.2 ; jours perdus  7.3 (12%) ; rencontres/jour 0.76
+jour  90 : niveau médian  19.0 (10 % : 17.8, 90 % : 20.0) ; défaites  8.0 ; jours perdus  9.5 (11%) ; rencontres/jour 0.74
+jour 120 : niveau médian  21.0 (10 % : 20.1, 90 % : 22.1) ; défaites  9.7 ; jours perdus 11.4 (10%) ; rencontres/jour 0.72
+jour 150 : niveau médian  23.1 (10 % : 22.0, 90 % : 24.3) ; défaites 12.8 ; jours perdus 15.0 (10%) ; rencontres/jour 0.70
+jour 180 : niveau médian  24.8 (10 % : 23.8, 90 % : 25.9) ; défaites 16.4 ; jours perdus 19.2 (11%) ; rencontres/jour 0.68
+niveau  5 : jour médian 3.0 (100% des parties avant le jour 180)
+niveau 10 : jour médian 15.0 (100% des parties avant le jour 180)
+niveau 13 : jour médian 33.0 (100% des parties avant le jour 180)
+niveau 20 : jour médian 104.0 (100% des parties avant le jour 180)
+niveau 23 : jour médian 148.0 (98% des parties avant le jour 180)
+niveau 25 : jour médian 170.0 (42% des parties avant le jour 180)
+stock de l'anneau 1 au jour 180 : médiane 5.0 sur 22
+stock de l'anneau 2 au jour 180 : médiane 30.0 sur 60
+stock de l'anneau 3 au jour 180 : médiane 85.0 sur 100
+niveau à la 1re journée d'aventure dans l'anneau 2 : médiane 11.9
+niveau au 1er jour dans l'anneau 3 : médiane 21.5
+entrée dans l'anneau 3 : jour médian 127 (100% des parties)
+
+== Plaque tournante comme base avancée : 2000 parties, 2 héros, XP de combat x 2 ==
+jour  30 : niveau médian  12.8 (10 % : 11.6, 90 % : 13.7) ; défaites  3.1 ; jours perdus  3.5 (12%) ; rencontres/jour 0.86
+jour  60 : niveau médian  16.5 (10 % : 15.3, 90 % : 17.6) ; défaites  6.6 ; jours perdus  7.7 (13%) ; rencontres/jour 0.77
+jour  90 : niveau médian  19.3 (10 % : 18.2, 90 % : 20.3) ; défaites  8.4 ; jours perdus  9.8 (11%) ; rencontres/jour 0.75
+jour 120 : niveau médian  21.3 (10 % : 20.4, 90 % : 22.5) ; défaites 10.4 ; jours perdus 12.1 (10%) ; rencontres/jour 0.73
+jour 150 : niveau médian  23.6 (10 % : 22.4, 90 % : 24.8) ; défaites 14.0 ; jours perdus 16.3 (11%) ; rencontres/jour 0.71
+jour 180 : niveau médian  25.2 (10 % : 24.2, 90 % : 26.3) ; défaites 17.6 ; jours perdus 20.5 (11%) ; rencontres/jour 0.69
+niveau  5 : jour médian 3.0 (100% des parties avant le jour 180)
+niveau 10 : jour médian 15.0 (100% des parties avant le jour 180)
+niveau 13 : jour médian 33.0 (100% des parties avant le jour 180)
+niveau 20 : jour médian 99.0 (100% des parties avant le jour 180)
+niveau 23 : jour médian 142.0 (100% des parties avant le jour 180)
+niveau 25 : jour médian 167.0 (62% des parties avant le jour 180)
+stock de l'anneau 1 au jour 180 : médiane 12.0 sur 22
+stock de l'anneau 2 au jour 180 : médiane 26.0 sur 60
+stock de l'anneau 3 au jour 180 : médiane 83.0 sur 100
+niveau à la 1re journée d'aventure dans l'anneau 2 : médiane 11.9
+niveau au 1er jour dans l'anneau 3 : médiane 21.5
+entrée dans l'anneau 3 : jour médian 121.0 (100% des parties)
+
+== Sorties depuis la ville : 2000 parties, 3 héros, XP de combat x 2 ==
+jour  30 : niveau médian  12.0 (10 % : 10.9, 90 % : 12.5) ; défaites  0.9 ; jours perdus  1.1 (4%) ; rencontres/jour 0.90
+jour  60 : niveau médian  15.5 (10 % : 14.8, 90 % : 16.1) ; défaites  1.5 ; jours perdus  1.7 (3%) ; rencontres/jour 0.82
+jour  90 : niveau médian  18.0 (10 % : 17.3, 90 % : 18.5) ; défaites  1.7 ; jours perdus  2.0 (2%) ; rencontres/jour 0.80
+jour 120 : niveau médian  19.8 (10 % : 19.2, 90 % : 20.2) ; défaites  1.8 ; jours perdus  2.2 (2%) ; rencontres/jour 0.78
+jour 150 : niveau médian  21.2 (10 % : 20.7, 90 % : 22.1) ; défaites  2.1 ; jours perdus  2.4 (2%) ; rencontres/jour 0.78
+jour 180 : niveau médian  23.5 (10 % : 22.7, 90 % : 24.3) ; défaites  2.9 ; jours perdus  3.5 (2%) ; rencontres/jour 0.76
+niveau  5 : jour médian 3.0 (100% des parties avant le jour 180)
+niveau 10 : jour médian 19.0 (100% des parties avant le jour 180)
+niveau 13 : jour médian 38.0 (100% des parties avant le jour 180)
+niveau 20 : jour médian 123.0 (100% des parties avant le jour 180)
+niveau 23 : jour médian 170 (79% des parties avant le jour 180)
+niveau 25 : jour médian 178.0 (0% des parties avant le jour 180)
+stock de l'anneau 1 au jour 180 : médiane 1.0 sur 22
+stock de l'anneau 2 au jour 180 : médiane 7.0 sur 60
+stock de l'anneau 3 au jour 180 : médiane 86.0 sur 100
+entrée forcée dans l'anneau 2 (anneau précédent vide) : 99% des parties, jour médian 25.0, niveau médian 10.4
+niveau à la 1re journée d'aventure dans l'anneau 2 : médiane 10.9
+niveau au 1er jour dans l'anneau 3 : médiane 21.4
+entrée dans l'anneau 3 : jour médian 152.0 (100% des parties)
+
+== Plaque tournante comme base avancée : 2000 parties, 3 héros, XP de combat x 2 ==
+jour  30 : niveau médian  12.0 (10 % : 11.0, 90 % : 12.6) ; défaites  0.9 ; jours perdus  1.0 (3%) ; rencontres/jour 0.90
+jour  60 : niveau médian  15.9 (10 % : 15.2, 90 % : 16.4) ; défaites  1.5 ; jours perdus  1.7 (3%) ; rencontres/jour 0.84
+jour  90 : niveau médian  18.3 (10 % : 17.7, 90 % : 18.8) ; défaites  1.7 ; jours perdus  2.0 (2%) ; rencontres/jour 0.81
+jour 120 : niveau médian  20.1 (10 % : 19.6, 90 % : 20.6) ; défaites  1.8 ; jours perdus  2.1 (2%) ; rencontres/jour 0.80
+jour 150 : niveau médian  21.9 (10 % : 21.1, 90 % : 22.8) ; défaites  2.2 ; jours perdus  2.6 (2%) ; rencontres/jour 0.79
+jour 180 : niveau médian  24.2 (10 % : 23.4, 90 % : 24.9) ; défaites  3.3 ; jours perdus  3.8 (2%) ; rencontres/jour 0.77
+niveau  5 : jour médian 3.0 (100% des parties avant le jour 180)
+niveau 10 : jour médian 19.0 (100% des parties avant le jour 180)
+niveau 13 : jour médian 38.0 (100% des parties avant le jour 180)
+niveau 20 : jour médian 118.0 (100% des parties avant le jour 180)
+niveau 23 : jour médian 162.0 (96% des parties avant le jour 180)
+niveau 25 : jour médian 178.0 (6% des parties avant le jour 180)
+stock de l'anneau 1 au jour 180 : médiane 10.0 sur 22
+stock de l'anneau 2 au jour 180 : médiane 1.0 sur 60
+stock de l'anneau 3 au jour 180 : médiane 82.0 sur 100
+entrée forcée dans l'anneau 2 (anneau précédent vide) : 100% des parties, jour médian 25, niveau médian 10.4
+entrée forcée dans l'anneau 3 (anneau précédent vide) : 0% des parties, jour médian 146, niveau médian 20.9
+niveau à la 1re journée d'aventure dans l'anneau 2 : médiane 10.9
+niveau au 1er jour dans l'anneau 3 : médiane 21.4
+entrée dans l'anneau 3 : jour médian 147.0 (100% des parties)

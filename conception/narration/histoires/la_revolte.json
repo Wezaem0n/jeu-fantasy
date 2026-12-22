@@ -1,0 +1,234 @@
+{
+ "id": "la_revolte",
+ "nom": "La révolte",
+ "tri": "V1",
+ "chance_pct": 80,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": "elargie",
+  "finale": false
+ },
+ "role_joueur": "VILLAGE",
+ "roles": {
+  "VILLAGE": {
+   "type": "village",
+   "choix": "un village PNJ à 40 cases ou moins, ou un village du joueur"
+  },
+  "MENEUR": {
+   "type": "pnj",
+   "filtre": "meneur paysan",
+   "choix": "PNJ nommé de VILLAGE"
+  },
+  "SEIGNEUR": {
+   "type": "faction",
+   "choix": "la faction qui possède VILLAGE (le joueur si c'est son village)"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "famine",
+   "type": "fond",
+   "texte": "La récolte est perdue à {VILLAGE}.",
+   "effets": [
+    {
+     "op": "nourriture",
+     "lieu": "{VILLAGE}",
+     "facteur": 0.5,
+     "jusqu_a": "jour de l'étape + 60"
+    }
+   ],
+   "quete": {
+    "type": "livrer",
+    "taille": "petite",
+    "titre": "Du grain pour {VILLAGE}",
+    "cible": {
+     "ressource": "nourriture",
+     "quantite": 50,
+     "vers": "{VILLAGE}"
+    },
+    "texte": "Sans grain, ils vont se soulever."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 2,
+   "evenement": "revolte_paysanne",
+   "type": "fort",
+   "si": {
+    "non": {
+     "quete": {
+      "etape": 1,
+      "issue": "reussie"
+     }
+    }
+   },
+   "sinon": "la révolte est désamorcée : fin « Accord »",
+   "texte": "{MENEUR} soulève {VILLAGE} contre {SEIGNEUR}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "MILICE",
+     "espece": "PNJ civils et PNJ combattants",
+     "force": "0,5 × P(jour) (ou la fenêtre)",
+     "ou": "{VILLAGE}",
+     "repaire": true
+    }
+   ],
+   "quete": {
+    "type": "parler|defendre",
+    "taille": "moyenne",
+    "titre": "Négocier avec {MENEUR} | Mater la révolte",
+    "cible": [
+     {
+      "pnj": "{MENEUR}",
+      "test": {
+       "competence": "persuasion",
+       "dd": 13,
+       "avantage": "si le joueur a livré du grain (même en partie)"
+      }
+     },
+     {
+      "groupe": "MILICE"
+     }
+    ],
+    "texte": "Ils réclament du pain et moins d'impôts | Le seigneur veut l'ordre rétabli."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 4,
+   "evenement": "secession_village",
+   "type": "fond",
+   "si": {
+    "groupe_vivant": {
+     "role": "MILICE"
+    }
+   },
+   "sinon": "pas de sécession",
+   "texte": "{VILLAGE} se déclare libre.",
+   "effets": [
+    {
+     "op": "faction_lieu",
+     "lieu": "{VILLAGE}",
+     "faction": "aucune"
+    }
+   ],
+   "quete": {
+    "type": "parler",
+    "taille": "petite",
+    "titre": "La protection de {VILLAGE}",
+    "cible": {
+     "pnj": "{MENEUR}",
+     "test": {
+      "competence": "persuasion",
+      "dd": 12
+     },
+     "condition": "VILLAGE devient Amical envers le joueur"
+    },
+    "texte": "Libres, mais seuls. Offrez-leur votre protection."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 3",
+ "fins": [
+  {
+   "id": "village_libre",
+   "nom": "Village libre",
+   "defaut": true,
+   "condition": {
+    "groupe_vivant": {
+     "role": "MILICE"
+    }
+   },
+   "consequences": [
+    {
+     "op": "faction_lieu",
+     "lieu": "{VILLAGE}",
+     "faction": "aucune"
+    },
+    {
+     "op": "attitude",
+     "lieu": "{VILLAGE}",
+     "valeur": "Amical",
+     "si": "le joueur a réussi une quête pour le village"
+    }
+   ],
+   "reputation": {
+    "{SEIGNEUR}": -2
+   },
+   "texte": "{VILLAGE} devient neutre ; si c'était le village du joueur, il le perd."
+  },
+  {
+   "id": "revolte_ecrasee",
+   "nom": "Révolte écrasée",
+   "defaut": false,
+   "condition": {
+    "tous": [
+     {
+      "non": {
+       "groupe_vivant": {
+        "role": "MILICE"
+       }
+      }
+     },
+     {
+      "quete": {
+       "etape": 2,
+       "issue": "reussie",
+       "option": 2
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "habitants",
+     "lieu": "{VILLAGE}",
+     "pct": -30
+    }
+   ],
+   "reputation": {
+    "{SEIGNEUR}": 2,
+    "{VILLAGE}": -3
+   },
+   "texte": "{VILLAGE} perd 30 % d'habitants."
+  },
+  {
+   "id": "accord",
+   "nom": "Accord",
+   "defaut": false,
+   "condition": {
+    "un_de": [
+     {
+      "quete": {
+       "etape": 1,
+       "issue": "reussie"
+      }
+     },
+     {
+      "quete": {
+       "etape": 2,
+       "issue": "reussie",
+       "option": 1
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "impots",
+     "lieu": "{VILLAGE}",
+     "cran": "bas",
+     "mois": 3
+    }
+   ],
+   "reputation": {
+    "{VILLAGE}": 3
+   },
+   "texte": "{VILLAGE} reste fidèle ; impôts bas 3 mois."
+  }
+ ]
+}

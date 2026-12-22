@@ -1,0 +1,241 @@
+{
+ "id": "le_prophete",
+ "nom": "Le prophète",
+ "tri": "V1",
+ "chance_pct": 50,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": "elargie",
+  "finale": false
+ },
+ "role_joueur": "VILLAGE",
+ "roles": {
+  "PROPHETE": {
+   "type": "pnj",
+   "filtre": "prophète",
+   "choix": "PNJ nommé"
+  },
+  "NATURE": {
+   "type": "tirage",
+   "valeurs": [
+    "sincère",
+    "au service de CULTE"
+   ],
+   "choix": "tiré au début, 50 % chacun (flux « histoires », id, « nature ») ; caché jusqu'à l'enquête de l'étape 2"
+  },
+  "VILLAGE": {
+   "type": "village",
+   "choix": "un village PNJ ou du joueur"
+  },
+  "EGLISE": {
+   "type": "faction",
+   "valeur": "eglise_de_la_lumiere"
+  },
+  "CULTE": {
+   "type": "faction",
+   "choix": "en V1, la Légion des morts (Provisoire : pas de fiche culte_du_ver)"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "prophete",
+   "type": "fond",
+   "texte": "{PROPHETE} attire les foules à {VILLAGE}.",
+   "effets": [
+    {
+     "op": "prosperite",
+     "lieu": "{VILLAGE}",
+     "delta": 0.1,
+     "jusqu_a": "fin"
+    }
+   ],
+   "quete": {
+    "type": "parler",
+    "taille": "petite",
+    "titre": "Le prêche",
+    "cible": {
+     "pnj": "{PROPHETE}",
+     "condition": "un héros l'écoute (Perspicacité DD 15 : un indice gratuit pour l'étape 2)"
+    },
+    "texte": "Tout le monde parle de lui. Allez l'entendre."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 3,
+   "evenement": "secession_village",
+   "type": "fond",
+   "texte": "{VILLAGE} quitte sa faction pour suivre {PROPHETE}.",
+   "effets": [
+    {
+     "op": "faction_lieu",
+     "lieu": "{VILLAGE}",
+     "faction": "aucune"
+    }
+   ],
+   "quete": {
+    "type": "enqueter",
+    "taille": "moyenne",
+    "titre": "Qui sert {PROPHETE} ?",
+    "cible": {
+     "indices": 3,
+     "revele": "sincère ou au service de {CULTE}"
+    },
+    "texte": "Ses miracles sont-ils vrais ? Trouvez qui le paie."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 6,
+   "evenement": "croisade",
+   "type": "fort",
+   "texte": "{EGLISE} marche sur {VILLAGE}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "CROISADE",
+     "faction": "{EGLISE}",
+     "espece": "PNJ combattants et religieux",
+     "force": "etape",
+     "ou": "ville de {EGLISE} la plus proche",
+     "repaire": false,
+     "comportement": "marche sur {VILLAGE} ; crise sans combat (calcul de [05]) si le joueur n'est pas visé"
+    },
+    {
+     "op": "attaque",
+     "attaquant": "CROISADE",
+     "cible": "{VILLAGE}",
+     "jour": "arrivée de la croisade"
+    }
+   ],
+   "quete": {
+    "type": "defendre|escorter",
+    "taille": "majeure",
+    "titre": "Protéger les fidèles | Aider la croisade",
+    "cible": [
+     {
+      "attaque": "etape 3"
+     },
+     {
+      "groupe_allie": "CROISADE",
+      "vers": "{VILLAGE}"
+     }
+    ],
+    "texte": "Ils viennent brûler l'hérétique | L'Église demande votre épée."
+   }
+  }
+ ],
+ "fin_evaluee": "après l'attaque de l'étape 3",
+ "fins": [
+  {
+   "id": "faux_prophete",
+   "nom": "Faux prophète",
+   "defaut": true,
+   "condition": {
+    "tous": [
+     {
+      "tirage": {
+       "role": "NATURE",
+       "valeur": "au service de CULTE"
+      }
+     },
+     {
+      "non": {
+       "quete": {
+        "etape": 2,
+        "issue": "reussie"
+       }
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "faction_lieu",
+     "lieu": "{VILLAGE}",
+     "faction": "{CULTE}"
+    },
+    {
+     "op": "puissance",
+     "faction": "{CULTE}",
+     "delta": 1
+    }
+   ],
+   "reputation": {
+    "{EGLISE}": -1
+   },
+   "texte": "{CULTE} gagne un village et 1 de puissance."
+  },
+  {
+   "id": "vrai_prophete",
+   "nom": "Vrai prophète",
+   "defaut": false,
+   "condition": {
+    "tous": [
+     {
+      "tirage": {
+       "role": "NATURE",
+       "valeur": "sincère"
+      }
+     },
+     {
+      "attaque_repoussee": {
+       "etape": 3
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "attitude",
+     "lieu": "{VILLAGE}",
+     "valeur": "Amical"
+    },
+    {
+     "op": "journal",
+     "texte": "Une petite religion naît à {VILLAGE}, amicale envers le joueur."
+    }
+   ],
+   "reputation": {
+    "{EGLISE}": -2,
+    "{PROPHETE}": 3
+   },
+   "texte": "Nouvelle petite religion, amicale."
+  },
+  {
+   "id": "culte_demasque",
+   "nom": "Le culte démasqué",
+   "defaut": false,
+   "condition": {
+    "tous": [
+     {
+      "tirage": {
+       "role": "NATURE",
+       "valeur": "au service de CULTE"
+      }
+     },
+     {
+      "quete": {
+       "etape": 2,
+       "issue": "reussie"
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "journal",
+     "texte": "{PROPHETE} est chassé ; {VILLAGE} revient à sa faction (nouveau, [04], Provisoire)."
+    }
+   ],
+   "reputation": {
+    "{EGLISE}": 2,
+    "{CULTE}": -2
+   },
+   "texte": "{PROPHETE} est démasqué."
+  }
+ ]
+}

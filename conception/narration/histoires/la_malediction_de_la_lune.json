@@ -1,0 +1,159 @@
+{
+ "id": "la_malediction_de_la_lune",
+ "nom": "La malédiction de la lune",
+ "tri": "V1",
+ "chance_pct": 50,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": "stricte",
+  "finale": false
+ },
+ "role_joueur": "VILLAGE",
+ "roles": {
+  "VILLAGE": {
+   "type": "village",
+   "choix": "un village PNJ ou du joueur près d'une forêt"
+  },
+  "SUSPECT": {
+   "type": "pnj",
+   "filtre": "villageois",
+   "choix": "un habitant nommé, le loup-garou caché"
+  },
+  "LOUP": {
+   "type": "monstre",
+   "filtre": "loup-garou",
+   "choix": "Loup-garou du bestiaire V1, nombre rempli par points"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "lune_de_sang",
+   "type": "fond",
+   "texte": "Une lune de sang se lève sur {VILLAGE}.",
+   "effets": [
+    {
+     "op": "journal",
+     "texte": "Les lycanthropes ont l'avantage pendant 3 jours dans la zone de {VILLAGE}."
+    }
+   ],
+   "quete": null
+  },
+  {
+   "n": 2,
+   "delai_mois": 1,
+   "evenement": "lycanthropie",
+   "type": "fort",
+   "texte": "Un habitant disparaît ; la meute de {LOUP} attaque la nuit.",
+   "effets": [
+    {
+     "op": "habitants",
+     "lieu": "{VILLAGE}",
+     "delta": -1,
+     "par_mois": true
+    },
+    {
+     "op": "poser_groupe",
+     "role": "MEUTE",
+     "espece": "{LOUP} (le SUSPECT en chef) + loups",
+     "force": "etape",
+     "ou": "forêt à 3-6 cases de {VILLAGE}",
+     "repaire": true,
+     "comportement": "attaque {VILLAGE} une nuit par mois"
+    }
+   ],
+   "quete": {
+    "type": "enqueter",
+    "taille": "majeure",
+    "titre": "Qui est le loup-garou ?",
+    "cible": {
+     "indices": 3,
+     "revele": "{SUSPECT} et la case de MEUTE",
+     "puis": "combat de nuit contre MEUTE"
+    },
+    "texte": "Il vit parmi nous. Trouvez-le avant la prochaine pleine lune."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 4,
+   "evenement": "village_maudit",
+   "type": "fond",
+   "si": {
+    "groupe_vivant": {
+     "role": "MEUTE"
+    }
+   },
+   "sinon": "pas d'étape",
+   "texte": "La méfiance ronge {VILLAGE}.",
+   "effets": [
+    {
+     "op": "prosperite",
+     "lieu": "{VILLAGE}",
+     "facteur": 0.5,
+     "jusqu_a": "fin"
+    }
+   ],
+   "quete": {
+    "type": "enqueter",
+    "taille": "moyenne",
+    "titre": "Démasquer {SUSPECT}",
+    "cible": {
+     "indices": 2,
+     "revele": "{SUSPECT}"
+    },
+    "texte": "On s'accuse entre voisins. Il faut un nom."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 3 + 30 jours",
+ "fins": [
+  {
+   "id": "la_meute",
+   "nom": "La meute",
+   "defaut": true,
+   "condition": {
+    "groupe_vivant": {
+     "role": "MEUTE"
+    }
+   },
+   "consequences": [
+    {
+     "op": "lieu_devient",
+     "lieu": "{VILLAGE}",
+     "type": "repaire de lycanthropes"
+    },
+    {
+     "op": "journal",
+     "texte": "Un héros mordu par {LOUP} fait une sauvegarde de Constitution DD 12 ou attrape la lycanthropie."
+    }
+   ],
+   "reputation": {},
+   "texte": "{VILLAGE} devient un repaire de lycanthropes."
+  },
+  {
+   "id": "loup_demasque",
+   "nom": "Le loup est démasqué",
+   "defaut": false,
+   "condition": {
+    "non": {
+     "groupe_vivant": {
+      "role": "MEUTE"
+     }
+    }
+   },
+   "consequences": [
+    {
+     "op": "journal",
+     "texte": "{SUSPECT} peut être soigné au temple (sort de délivrance) ou tué."
+    }
+   ],
+   "reputation": {
+    "{VILLAGE}": 3
+   },
+   "texte": "{VILLAGE} est sauvé."
+  }
+ ]
+}

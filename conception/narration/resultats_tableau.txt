@@ -1,0 +1,22 @@
+
+== Seed 1, jour 1 (niveau 2.6, 1 héros) ==
+- [explorer, moyenne] Explorer la combe noire — Personne n'est revenu de la combe noire. Allez voir et rapportez ce que vous trouvez. | 150 pts, 79 po, délai 14 j, conseillé None
+- [recuperer, moyenne] Le sceau du bailli — Le sceau du bailli est aux mains d'un worg, à la colline aux corbeaux. Rapportez-le. | 100 pts, 49 po, délai 7 j, conseillé 2 personnage(s)
+
+== Seed 1, jour 64 (niveau 18.9, 3 héros) ==
+- [chasser, petite] La chasse de la mare aux fées — On a vu 3 worgs du côté de la mare aux fées. Éliminez la menace. | 600 pts, 144 po, délai 7 j, conseillé 3 personnage(s)
+- [escorter, petite] Escorte jusqu'à Bourg-carrefour — Un collecteur d'impôts doit rejoindre Bourg-carrefour. La route n'est pas sûre. | 675 pts, 160 po, délai 7 j, conseillé 2 personnage(s)
+- [livrer, petite] Du bois pour Village gobelin — Village gobelin manque de bois. Apportez-en 20 unités. | 686 pts, 169 po, délai 7 j, conseillé None
+
+== Seed 1, jour 302 (niveau 41.1, 4 héros) ==
+- [escorter, moyenne] Escorte jusqu'à Bourg halfelin — Une famille de colons doit rejoindre Bourg halfelin. La route n'est pas sûre. | 5400 pts, 2559 po, délai 16 j, conseillé 3 personnage(s)
+- [sauver, moyenne] Sauver : une pèlerine — Une pèlerine est retenue par 5 cultistes à la carrière abandonnée. Ramenez-la vivante. | 4500 pts, 2306 po, délai 18 j, conseillé 4 personnage(s)
+- [livrer, petite] Des vivres pour Village gobelin — Village gobelin manque de nourriture. Apportez-en 20 unités. | 3772 pts, 1016 po, délai 7 j, conseillé None
+(1000 seeds)
+
+== 1 000 seeds, jours 1 à 1 200 ==
+offres par mois : 12.7 ; équivalent en quêtes moyennes offertes par mois : 14.1
+types : nettoyer 36 %, escorter 15 %, chasser 13 %, explorer 8 %, livrer 7 %, sauver 6 %, recuperer 5 %, enqueter 4 %, construire 3 %, parler 2 %, defendre 1 %
+tailles : moyenne 46 %, majeure 28 %, petite 27 %
+offres manquées faute de cible : 0 (0.0 %)
+offres de combat faisables par le groupe du joueur (conseillé <= ses héros) : 80 %

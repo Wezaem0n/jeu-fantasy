@@ -1,0 +1,217 @@
+{
+ "id": "le_reveil_du_dragon",
+ "nom": "Le réveil du dragon",
+ "tri": "V1",
+ "chance_pct": 25,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": "stricte",
+  "finale": true
+ },
+ "role_joueur": "VILLAGE",
+ "roles": {
+  "DRAGON": {
+   "type": "monstre",
+   "filtre": "dragon (rouge ou vert en V1)",
+   "choix": "l'âge dont le FP est le plus proche de la force du temps fort (âges de narration.AGES_DRAGONS, Provisoire : âges rouge et vert à fixer)"
+  },
+  "MONTAGNE": {
+   "type": "case",
+   "filtre": "repaire de dragon (montagne ou collines, sans structure)",
+   "choix": "à 10-25 cases de VILLAGE"
+  },
+  "VILLAGE": {
+   "type": "village",
+   "choix": "le village le plus proche de MONTAGNE ; un village du joueur si c'est lui"
+  },
+  "VILLES_VOISINES": {
+   "type": "factions",
+   "choix": "les factions des villes à 12 cases ou moins de MONTAGNE"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "raid_pillards",
+   "type": "menace",
+   "texte": "Des kobolds pillent {VILLAGE}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "KOBOLDS",
+     "espece": "Kobold (serviteurs du dragon)",
+     "force": "etape",
+     "ou": "entre {VILLAGE} et {MONTAGNE}",
+     "repaire": false
+    },
+    {
+     "op": "attaque",
+     "attaquant": "KOBOLDS",
+     "cible": "{VILLAGE}",
+     "jour": "jour de l'étape + 5"
+    }
+   ],
+   "quete": {
+    "type": "enqueter",
+    "taille": "moyenne",
+    "titre": "D'où viennent les kobolds ?",
+    "cible": {
+     "indices": 3,
+     "revele": "la case de {MONTAGNE}",
+     "tests": [
+      "Survie",
+      "Investigation",
+      "Perspicacité"
+     ]
+    },
+    "texte": "Ces petites bêtes ne volent pas pour elles. Suivez-les."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 3,
+   "evenement": "reveil_dragon",
+   "type": "fort",
+   "texte": "{DRAGON} sort de {MONTAGNE} et exige un tribut.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "DRAGON_G",
+     "espece": "{DRAGON} + serviteurs (le plus fort serviteur de FP ≤ FP du dragon − 3)",
+     "force": "etape",
+     "ou": "{MONTAGNE}",
+     "repaire": true
+    },
+    {
+     "op": "tribut",
+     "beneficiaire": "{DRAGON}",
+     "lieux": [
+      "{VILLAGE}"
+     ],
+     "po_par_point": 2,
+     "jusqu_a": "jour de l'étape + 30",
+     "note": "non payé : le dragon brûle un bâtiment du village"
+    }
+   ],
+   "quete": {
+    "type": "chasser",
+    "taille": "majeure",
+    "titre": "Le tribut de {DRAGON}",
+    "cible": {
+     "groupe": "DRAGON_G",
+     "alternatives": {
+      "payer_po": "2 po par point de menace",
+      "fuir": "évacuer le village (−20 % d'habitants, pas de tribut)"
+     }
+    },
+    "texte": "Payer, fuir ou combattre. Il attend la réponse avant la prochaine lune."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 4,
+   "evenement": "prime_monstre",
+   "type": "fond",
+   "si": {
+    "groupe_vivant": {
+     "role": "DRAGON_G"
+    }
+   },
+   "sinon": "pas de prime : le dragon est mort",
+   "texte": "Les villes promettent une prime pour la tête de {DRAGON}.",
+   "effets": [
+    {
+     "op": "prime",
+     "espece": "{DRAGON}",
+     "zone": "zone(MONTAGNE)",
+     "po_par_tete": "1 po par point de menace du dragon",
+     "payeur": "{VILLES_VOISINES}",
+     "jusqu_a": "fin"
+    }
+   ],
+   "quete": {
+    "type": "chasser",
+    "taille": "majeure",
+    "titre": "La tête de {DRAGON}",
+    "cible": {
+     "groupe": "DRAGON_G"
+    },
+    "texte": "Tuez-le, et le trésor du repaire est à vous en plus de la prime."
+   }
+  },
+  {
+   "n": 4,
+   "delai_mois": 8,
+   "evenement": "refugies",
+   "type": "fond",
+   "texte": "Les réfugiés des villages brûlés arrivent.",
+   "effets": [
+    {
+     "op": "habitants",
+     "lieu": "ville la plus proche de {VILLAGE}",
+     "delta": "10 % des habitants de {VILLAGE}"
+    }
+   ],
+   "quete": {
+    "type": "construire",
+    "taille": "petite",
+    "titre": "Les réfugiés",
+    "cible": {
+     "batiment": "batiments-maison",
+     "nombre": "assez pour les loger"
+    },
+    "texte": "Ils ont fui les flammes. Logez-les."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 3 + 30 jours, ou à la mort de {DRAGON}",
+ "fins": [
+  {
+   "id": "le_tribut",
+   "nom": "Le tribut",
+   "defaut": true,
+   "condition": {
+    "groupe_vivant": {
+     "role": "DRAGON_G"
+    }
+   },
+   "consequences": [
+    {
+     "op": "tribut",
+     "beneficiaire": "{DRAGON}",
+     "lieux": [
+      "villes et villages à 12 cases ou moins de {MONTAGNE}, capitale du joueur comprise"
+     ],
+     "pct_or_mensuel": 10,
+     "jusqu_a": "mort du dragon"
+    }
+   ],
+   "reputation": {},
+   "texte": "Chaque mois, 10 % de l'or des villes à 12 cases ou moins part à {DRAGON}."
+  },
+  {
+   "id": "dragon_mort",
+   "nom": "Le dragon est mort",
+   "defaut": false,
+   "condition": {
+    "non": {
+     "groupe_vivant": {
+      "role": "DRAGON_G"
+     }
+    }
+   },
+   "consequences": [
+    {
+     "op": "journal",
+     "texte": "Le trésor du repaire est libre (table de trésor D&D du FP du dragon) ; les kobolds n'ont plus de maître."
+    }
+   ],
+   "reputation": {
+    "{VILLES_VOISINES}": 3
+   },
+   "texte": "Trésor du repaire libre."
+  }
+ ]
+}

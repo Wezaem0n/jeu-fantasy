@@ -1,0 +1,1018 @@
+{
+ "statut": "Propose ([05], 10 dec.) : 21 villages V1 de l'app, regle mensuelle de 5.9",
+ "garnison": {
+  "regle": "soldats = soldats_fiche x population / population moyenne de la fiche ; chaque soldat a le FP de l'anneau du village (le plancher des monstres), plus 1 officier par 10 soldats ; murs selon la defense de la fiche (valeurs de [02])",
+  "par_anneau": [
+   {
+    "anneau": 1,
+    "soldat_fp": 0.125,
+    "soldat_points": 25,
+    "profil_proche": "garde",
+    "officier_fp": 2,
+    "officier_points": 450,
+    "officiers": "1 par tranche de 10 soldats"
+   },
+   {
+    "anneau": 2,
+    "soldat_fp": 1.0,
+    "soldat_points": 200,
+    "profil_proche": "milicien aguerri",
+    "officier_fp": 3,
+    "officier_points": 700,
+    "officiers": "1 par tranche de 10 soldats"
+   },
+   {
+    "anneau": 3,
+    "soldat_fp": 2.0,
+    "soldat_points": 450,
+    "profil_proche": "berserker",
+    "officier_fp": 4,
+    "officier_points": 1100,
+    "officiers": "1 par tranche de 10 soldats"
+   },
+   {
+    "anneau": 4,
+    "soldat_fp": 3.0,
+    "soldat_points": 700,
+    "profil_proche": "veteran",
+    "officier_fp": 5,
+    "officier_points": 1800,
+    "officiers": "1 par tranche de 10 soldats"
+   },
+   {
+    "anneau": 5,
+    "soldat_fp": 4.0,
+    "soldat_points": 1100,
+    "profil_proche": "veteran",
+    "officier_fp": 6,
+    "officier_points": 2300,
+    "officiers": "1 par tranche de 10 soldats"
+   },
+   {
+    "anneau": 6,
+    "soldat_fp": 5.0,
+    "soldat_points": 1800,
+    "profil_proche": "gladiateur",
+    "officier_fp": 7,
+    "officier_points": 2900,
+    "officiers": "1 par tranche de 10 soldats"
+   },
+   {
+    "anneau": 7,
+    "soldat_fp": 6.0,
+    "soldat_points": 2300,
+    "profil_proche": "chevalier",
+    "officier_fp": 8,
+    "officier_points": 3900,
+    "officiers": "1 par tranche de 10 soldats"
+   },
+   {
+    "anneau": 8,
+    "soldat_fp": 7.0,
+    "soldat_points": 2900,
+    "profil_proche": "gladiateur",
+    "officier_fp": 9,
+    "officier_points": 5000,
+    "officiers": "1 par tranche de 10 soldats"
+   },
+   {
+    "anneau": 9,
+    "soldat_fp": 8.0,
+    "soldat_points": 3900,
+    "profil_proche": "assassin",
+    "officier_fp": 10,
+    "officier_points": 5900,
+    "officiers": "1 par tranche de 10 soldats"
+   },
+   {
+    "anneau": 10,
+    "soldat_fp": 9.0,
+    "soldat_points": 5000,
+    "profil_proche": "chevalier d'elite",
+    "officier_fp": 11,
+    "officier_points": 7200,
+    "officiers": "1 par tranche de 10 soldats"
+   }
+  ]
+ },
+ "villages": [
+  {
+   "id": "village_humain",
+   "app_id": "villages-village-humain-de-fermiers",
+   "nom": "Village humain de fermiers",
+   "type": "village",
+   "attitude_depart": "indifferent",
+   "hostile": false,
+   "faction": "royaume_des_hommes",
+   "especes": [
+    "Humain"
+   ],
+   "biomes": "plaines, collines, rivières",
+   "population": [
+    80,
+    300
+   ],
+   "croissance_pct_mois": 3.0,
+   "soldats_fiche": 10,
+   "murs": 1.0,
+   "richesse_depart": 150,
+   "commerce": true,
+   "plaque_tournante": false,
+   "auberge": true,
+   "temple": true,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + nourriture, cuir",
+    "prix_moins_20_pct": [
+     "nourriture",
+     "cuir"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 6,
+   "agressivite": 2,
+   "par_carte_max": 8,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    1,
+    4
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "bourg_halfelin",
+   "app_id": "villages-bourg-halfelin",
+   "nom": "Bourg halfelin",
+   "type": "village",
+   "attitude_depart": "amical",
+   "hostile": false,
+   "faction": "communes_halfelines",
+   "especes": [
+    "Halfelin"
+   ],
+   "biomes": "plaines, collines, rivières",
+   "population": [
+    60,
+    250
+   ],
+   "croissance_pct_mois": 2.5,
+   "soldats_fiche": 8,
+   "murs": 1.0,
+   "richesse_depart": 200,
+   "commerce": true,
+   "plaque_tournante": false,
+   "auberge": true,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + nourriture, tabac",
+    "prix_moins_20_pct": [
+     "nourriture",
+     "tabac"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 4,
+   "agressivite": 0,
+   "par_carte_max": 4,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    1,
+    4
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "forteresse_naine",
+   "app_id": "villages-forteresse-village-naine",
+   "nom": "Forteresse-village naine",
+   "type": "forteresse",
+   "attitude_depart": "indifferent",
+   "hostile": false,
+   "faction": "clans_nains",
+   "especes": [
+    "Nain"
+   ],
+   "biomes": "montagnes, collines",
+   "population": [
+    150,
+    600
+   ],
+   "croissance_pct_mois": 1.5,
+   "soldats_fiche": 60,
+   "murs": 3.5,
+   "richesse_depart": 800,
+   "commerce": true,
+   "plaque_tournante": false,
+   "auberge": true,
+   "temple": true,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + fer, pierre, armes, armures",
+    "prix_moins_20_pct": [
+     "fer",
+     "pierre",
+     "armes",
+     "armures"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 3,
+   "agressivite": 3,
+   "par_carte_max": 3,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    3,
+    7
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "village_elfe",
+   "app_id": "villages-village-elfe-sylvestre",
+   "nom": "Village elfe sylvestre",
+   "type": "village",
+   "attitude_depart": "indifferent",
+   "hostile": false,
+   "faction": "royaume_elfique",
+   "especes": [
+    "Elfe"
+   ],
+   "biomes": "forêt ancienne et féerique, forêt tempérée",
+   "population": [
+    50,
+    200
+   ],
+   "croissance_pct_mois": 1.0,
+   "soldats_fiche": 25,
+   "murs": 2.0,
+   "richesse_depart": 300,
+   "commerce": false,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + bois, arcs, herbes",
+    "prix_moins_20_pct": [
+     "bois",
+     "arcs",
+     "herbes"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 2,
+   "agressivite": 2,
+   "par_carte_max": 3,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    2,
+    6
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "camp_orc",
+   "app_id": "villages-camp-orc",
+   "nom": "Camp orc",
+   "type": "camp",
+   "attitude_depart": "hostile",
+   "hostile": true,
+   "faction": "horde_orque",
+   "especes": [
+    "Orc"
+   ],
+   "biomes": "collines, montagnes, plaines",
+   "population": [
+    40,
+    150
+   ],
+   "croissance_pct_mois": 3.0,
+   "soldats_fiche": 30,
+   "murs": 1.0,
+   "richesse_depart": 100,
+   "commerce": false,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8)",
+    "prix_moins_20_pct": []
+   },
+   "recrutement": false,
+   "expansion": 5,
+   "agressivite": 9,
+   "par_carte_max": 4,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    2,
+    5
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "village_gobelin",
+   "app_id": "villages-village-gobelin",
+   "nom": "Village gobelin",
+   "type": "camp",
+   "attitude_depart": "hostile",
+   "hostile": true,
+   "faction": "legions_gobelinoides",
+   "especes": [
+    "Gobelin"
+   ],
+   "biomes": "forêt tempérée, collines, souterrains",
+   "population": [
+    30,
+    120
+   ],
+   "croissance_pct_mois": 4.0,
+   "soldats_fiche": 20,
+   "murs": 1.0,
+   "richesse_depart": 50,
+   "commerce": false,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8)",
+    "prix_moins_20_pct": []
+   },
+   "recrutement": false,
+   "expansion": 6,
+   "agressivite": 7,
+   "par_carte_max": 5,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    1,
+    3
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "terrier_kobold",
+   "app_id": "villages-terrier-kobold",
+   "nom": "Terrier kobold",
+   "type": "repaire",
+   "attitude_depart": "hostile",
+   "hostile": true,
+   "faction": "culte_du_ver",
+   "especes": [
+    "Kobold"
+   ],
+   "biomes": "montagnes, souterrains, collines",
+   "population": [
+    30,
+    150
+   ],
+   "croissance_pct_mois": 4.0,
+   "soldats_fiche": 25,
+   "murs": 2.0,
+   "richesse_depart": 120,
+   "commerce": false,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + fer",
+    "prix_moins_20_pct": [
+     "fer"
+    ]
+   },
+   "recrutement": false,
+   "expansion": 4,
+   "agressivite": 5,
+   "par_carte_max": 4,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    1,
+    3
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "campement_centaures",
+   "app_id": "villages-campement-de-centaures",
+   "nom": "Campement de centaures",
+   "type": "camp",
+   "attitude_depart": "indifferent",
+   "hostile": false,
+   "faction": "cercle_druidique",
+   "especes": [
+    "Centaure"
+   ],
+   "biomes": "plaines et prairies, forêt ancienne",
+   "population": [
+    20,
+    80
+   ],
+   "croissance_pct_mois": 1.0,
+   "soldats_fiche": 20,
+   "murs": 1.0,
+   "richesse_depart": 80,
+   "commerce": true,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + cuir, montures",
+    "prix_moins_20_pct": [
+     "cuir",
+     "montures"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 1,
+   "agressivite": 3,
+   "par_carte_max": 2,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    2,
+    5
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "camp_gnolls",
+   "app_id": "villages-camp-de-gnolls",
+   "nom": "Camp de gnolls",
+   "type": "camp",
+   "attitude_depart": "hostile",
+   "hostile": true,
+   "faction": "",
+   "especes": [
+    "Gnoll"
+   ],
+   "biomes": "plaines, désert",
+   "population": [
+    20,
+    100
+   ],
+   "croissance_pct_mois": 3.5,
+   "soldats_fiche": 25,
+   "murs": 1.0,
+   "richesse_depart": 40,
+   "commerce": false,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8)",
+    "prix_moins_20_pct": []
+   },
+   "recrutement": false,
+   "expansion": 6,
+   "agressivite": 10,
+   "par_carte_max": 3,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    2,
+    5
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "village_drakeide",
+   "app_id": "villages-village-drakeide",
+   "nom": "Village drakéide",
+   "type": "village",
+   "attitude_depart": "indifferent",
+   "hostile": false,
+   "faction": "vol_metallique",
+   "especes": [
+    "Drakéide (Dragonborn)"
+   ],
+   "biomes": "collines, montagnes, désert",
+   "population": [
+    40,
+    160
+   ],
+   "croissance_pct_mois": 1.5,
+   "soldats_fiche": 30,
+   "murs": 2.0,
+   "richesse_depart": 200,
+   "commerce": true,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": true,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + armes",
+    "prix_moins_20_pct": [
+     "armes"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 2,
+   "agressivite": 3,
+   "par_carte_max": 2,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    4,
+    8
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "bourg_carrefour",
+   "app_id": "villages-bourg-carrefour",
+   "nom": "Bourg-carrefour",
+   "type": "bourg",
+   "attitude_depart": "indifferent",
+   "hostile": false,
+   "faction": "royaume_des_hommes",
+   "especes": [
+    "Humain",
+    "Halfelin",
+    "Nain",
+    "Gnome"
+   ],
+   "biomes": "plaines, collines, rivières",
+   "population": [
+    300,
+    1200
+   ],
+   "croissance_pct_mois": 3.0,
+   "soldats_fiche": 60,
+   "murs": 2.0,
+   "richesse_depart": 1500,
+   "commerce": true,
+   "plaque_tournante": true,
+   "auberge": true,
+   "temple": true,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + tout",
+    "prix_moins_20_pct": [
+     "tout"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 6,
+   "agressivite": 2,
+   "par_carte_max": 3,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    2,
+    5
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "comptoir_marchand",
+   "app_id": "villages-comptoir-marchand",
+   "nom": "Comptoir marchand",
+   "type": "comptoir",
+   "attitude_depart": "amical",
+   "hostile": false,
+   "faction": "guilde_des_marchands",
+   "especes": [
+    "Humain",
+    "Halfelin",
+    "Nain"
+   ],
+   "biomes": "côtes, rivières, plaines",
+   "population": [
+    60,
+    200
+   ],
+   "croissance_pct_mois": 2.0,
+   "soldats_fiche": 15,
+   "murs": 1.0,
+   "richesse_depart": 2000,
+   "commerce": true,
+   "plaque_tournante": true,
+   "auberge": true,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + luxe",
+    "prix_moins_20_pct": [
+     "luxe"
+    ]
+   },
+   "recrutement": false,
+   "expansion": 3,
+   "agressivite": 1,
+   "par_carte_max": 3,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    2,
+    4
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "village_collines",
+   "app_id": "villages-village-des-collines",
+   "nom": "Village des collines",
+   "type": "village",
+   "attitude_depart": "amical",
+   "hostile": false,
+   "faction": "communes_halfelines",
+   "especes": [
+    "Humain",
+    "Halfelin"
+   ],
+   "biomes": "collines, plaines",
+   "population": [
+    100,
+    350
+   ],
+   "croissance_pct_mois": 2.5,
+   "soldats_fiche": 15,
+   "murs": 1.0,
+   "richesse_depart": 250,
+   "commerce": true,
+   "plaque_tournante": false,
+   "auberge": true,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + nourriture, pierre",
+    "prix_moins_20_pct": [
+     "nourriture",
+     "pierre"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 5,
+   "agressivite": 1,
+   "par_carte_max": 4,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    1,
+    4
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "avant_poste_lisiere",
+   "app_id": "villages-avant-poste-de-la-lisiere",
+   "nom": "Avant-poste de la lisière",
+   "type": "village",
+   "attitude_depart": "amical",
+   "hostile": false,
+   "faction": "royaume_elfique",
+   "especes": [
+    "Humain",
+    "Elfe",
+    "Demi-elfe"
+   ],
+   "biomes": "forêt tempérée, plaines",
+   "population": [
+    60,
+    220
+   ],
+   "croissance_pct_mois": 2.0,
+   "soldats_fiche": 25,
+   "murs": 2.0,
+   "richesse_depart": 300,
+   "commerce": true,
+   "plaque_tournante": false,
+   "auberge": true,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + bois, cuir",
+    "prix_moins_20_pct": [
+     "bois",
+     "cuir"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 3,
+   "agressivite": 2,
+   "par_carte_max": 2,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    3,
+    6
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "forteresse_frontaliere",
+   "app_id": "villages-forteresse-frontaliere",
+   "nom": "Forteresse frontalière",
+   "type": "forteresse",
+   "attitude_depart": "indifferent",
+   "hostile": false,
+   "faction": "clans_nains",
+   "especes": [
+    "Humain",
+    "Nain"
+   ],
+   "biomes": "collines, montagnes",
+   "population": [
+    150,
+    500
+   ],
+   "croissance_pct_mois": 1.0,
+   "soldats_fiche": 120,
+   "murs": 3.5,
+   "richesse_depart": 500,
+   "commerce": true,
+   "plaque_tournante": false,
+   "auberge": true,
+   "temple": true,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + armes",
+    "prix_moins_20_pct": [
+     "armes"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 1,
+   "agressivite": 4,
+   "par_carte_max": 2,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    5,
+    9
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "tribu_gobelinoide",
+   "app_id": "villages-tribu-gobelinoide",
+   "nom": "Tribu gobelinoïde",
+   "type": "tribu",
+   "attitude_depart": "hostile",
+   "hostile": true,
+   "faction": "legions_gobelinoides",
+   "especes": [
+    "Gobelin",
+    "Hobgobelin",
+    "Gobelours (Bugbear)"
+   ],
+   "biomes": "forêt tempérée, collines, souterrains",
+   "population": [
+    60,
+    250
+   ],
+   "croissance_pct_mois": 3.0,
+   "soldats_fiche": 60,
+   "murs": 2.0,
+   "richesse_depart": 200,
+   "commerce": false,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8)",
+    "prix_moins_20_pct": []
+   },
+   "recrutement": false,
+   "expansion": 5,
+   "agressivite": 8,
+   "par_carte_max": 3,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    4,
+    8
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "camp_horde",
+   "app_id": "villages-camp-de-la-horde",
+   "nom": "Camp de la horde",
+   "type": "camp",
+   "attitude_depart": "hostile",
+   "hostile": true,
+   "faction": "horde_orque",
+   "especes": [
+    "Orc",
+    "Demi-orc",
+    "Gobelin",
+    "Ogre"
+   ],
+   "biomes": "collines, plaines, montagnes",
+   "population": [
+    80,
+    300
+   ],
+   "croissance_pct_mois": 2.5,
+   "soldats_fiche": 90,
+   "murs": 2.0,
+   "richesse_depart": 250,
+   "commerce": false,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8)",
+    "prix_moins_20_pct": []
+   },
+   "recrutement": false,
+   "expansion": 6,
+   "agressivite": 9,
+   "par_carte_max": 2,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    5,
+    9
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "repaire_brigands",
+   "app_id": "villages-repaire-de-brigands",
+   "nom": "Repaire de brigands",
+   "type": "repaire",
+   "attitude_depart": "hostile",
+   "hostile": true,
+   "faction": "bandits",
+   "especes": [
+    "Humain",
+    "Demi-orc",
+    "Gobelin"
+   ],
+   "biomes": "forêt tempérée, collines",
+   "population": [
+    20,
+    80
+   ],
+   "croissance_pct_mois": 1.5,
+   "soldats_fiche": 20,
+   "murs": 1.0,
+   "richesse_depart": 400,
+   "commerce": false,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + recel",
+    "prix_moins_20_pct": [
+     "recel"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 2,
+   "agressivite": 7,
+   "par_carte_max": 4,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    2,
+    6
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "refuge_parias",
+   "app_id": "villages-refuge-des-parias",
+   "nom": "Refuge des parias",
+   "type": "hameau",
+   "attitude_depart": "indifferent",
+   "hostile": false,
+   "faction": "guilde_des_voleurs",
+   "especes": [
+    "Tieffelin",
+    "Demi-orc",
+    "Changelin"
+   ],
+   "biomes": "marais, collines, ruines",
+   "population": [
+    30,
+    120
+   ],
+   "croissance_pct_mois": 1.5,
+   "soldats_fiche": 12,
+   "murs": 1.0,
+   "richesse_depart": 150,
+   "commerce": true,
+   "plaque_tournante": false,
+   "auberge": true,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + poisons, marche_noir",
+    "prix_moins_20_pct": [
+     "poisons",
+     "marche_noir"
+    ]
+   },
+   "recrutement": true,
+   "expansion": 2,
+   "agressivite": 2,
+   "par_carte_max": 2,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    3,
+    7
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "clairiere_feerique",
+   "app_id": "villages-clairiere-feerique",
+   "nom": "Clairière féerique",
+   "type": "hameau",
+   "attitude_depart": "indifferent",
+   "hostile": false,
+   "faction": "cercle_druidique",
+   "especes": [
+    "Fée / pixie",
+    "Satyre",
+    "Firbolg"
+   ],
+   "biomes": "forêt ancienne et féerique",
+   "population": [
+    20,
+    80
+   ],
+   "croissance_pct_mois": 0.5,
+   "soldats_fiche": 10,
+   "murs": 2.0,
+   "richesse_depart": 200,
+   "commerce": true,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": false,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8) + herbes, potions",
+    "prix_moins_20_pct": [
+     "herbes",
+     "potions"
+    ]
+   },
+   "recrutement": false,
+   "expansion": 0,
+   "agressivite": 1,
+   "par_carte_max": 1,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    3,
+    8
+   ],
+   "au_depart": 1
+  },
+  {
+   "id": "colonie_refugies",
+   "app_id": "villages-colonie-de-refugies",
+   "nom": "Colonie de réfugiés",
+   "type": "hameau",
+   "attitude_depart": "amical",
+   "hostile": false,
+   "faction": "",
+   "especes": [
+    "Humain",
+    "Halfelin",
+    "Nain",
+    "Demi-elfe"
+   ],
+   "biomes": "tous les biomes habités",
+   "population": [
+    40,
+    200
+   ],
+   "croissance_pct_mois": 2.0,
+   "soldats_fiche": 5,
+   "murs": 1.0,
+   "richesse_depart": 20,
+   "commerce": false,
+   "plaque_tournante": false,
+   "auberge": false,
+   "temple": true,
+   "marchand": {
+    "bourse": "richesse, remise a chaque aube de semaine",
+    "stock": "equipement de base (5.8)",
+    "prix_moins_20_pct": []
+   },
+   "recrutement": true,
+   "expansion": 3,
+   "agressivite": 0,
+   "par_carte_max": 3,
+   "distance_min": 6,
+   "anneaux_preferes": [
+    1,
+    10
+   ],
+   "au_depart": 0
+  }
+ ],
+ "reseau": {
+  "plaques_tournantes": [
+   "bourg_carrefour",
+   "comptoir_marchand"
+  ],
+  "regles": [
+   "Generation : placer d'abord une plaque tournante a 8 a 12 cases de la ville de depart (anneau 2, accord [01]-[05] du 10 dec.), a 6 cases au moins de tout autre village, (comptoir marchand ou bourg-carrefour, au hasard de la seed), puis les villes de faction (placement_villes_faction de economie_villages_factions_v1.json), puis les autres villages : de preference dans le territoire de leur faction, sinon dans leurs anneaux preferes, selon leur champ placement et leurs biomes, en respectant distance_min et par_carte_max (revu le 15 dec. : carte au hasard mais credible).",
+   "Nombre au depart : 12 villages (5.9), plaques tournantes comprises ; la colonie de refugies n'apparait qu'apres une guerre ou une catastrophe.",
+   "Routes : chaque plaque tournante est reliee aux villages avec commerce a 12 cases ou moins, et aux autres plaques tournantes a 30 cases ou moins. Une route est le plus court chemin par cases franchissables.",
+   "Danger d'une route = nombre de cases traversees dans des zones avec des groupes agressifs ou territoriaux ; recalcule a chaque fin de mois (les zones nettoyees rendent la route sure).",
+   "Un village avec commerce relie a une plaque tournante gagne +20 % de richesse par mois (commerce_v1.json)."
+  ]
+ }
+}

@@ -1,0 +1,359 @@
+{
+ "_statut": "Provisoire (fil [03], 14 décembre), pour [06]. D&D 2024 (SRD 5.2), choix d'Alexandre du 10 décembre (Validé) ; remplace la version 2014 du 10 décembre. S'appuie sur classes_v1_par_niveau.json, dons_palier.json et les fiches de l'app. Noms d'options en français ; [06] prend les id des fiches quand elles existent.",
+ "declenchement": {
+  "quand": "dès que l'XP atteint le seuil, à la fin de l'action en cours (jamais au milieu d'un combat)",
+  "plusieurs_niveaux": "si l'XP fait passer plusieurs niveaux d'un coup (rattrapage ×3), les écrans s'enchaînent dans l'ordre des niveaux",
+  "application": "le contenu D&D d'un niveau de rang (capacités, sort maximum, sorts en plus) s'applique au prochain repos long (Règles du jeu) ; les PV, la mana, le point d'étape et le don de palier s'appliquent tout de suite",
+  "reporter": "le joueur peut fermer l'écran ; le niveau reste « à choisir » (pastille sur le portrait) et les choix en attente bloquent seulement le niveau suivant"
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "id": "resume",
+   "toujours": true,
+   "contenu": "niveau, rang, palier, titre ; ce qui change (maîtrise, mana, sort maximum) en avant/après"
+  },
+  {
+   "n": 2,
+   "id": "pv",
+   "toujours": true,
+   "contenu": "au niveau de rang : dé de vie tiré par la seed + modificateur de Constitution (au moins 1), affiché puis versé en 5 parts (1/5 maintenant, le reste aux 4 niveaux suivants, l'arrondi au dernier). Aux autres niveaux : la part du rang. Niveaux 2 à 5 : rien.",
+   "choix": null
+  },
+  {
+   "n": 3,
+   "id": "capacites",
+   "si": "niveau de rang",
+   "contenu": "liste des capacités du niveau D&D (classes_v1_par_niveau.json, contenu_dnd), chacune avec sa fiche ; les choix de classe ci-dessous s'ouvrent ici"
+  },
+  {
+   "n": 4,
+   "id": "amelioration",
+   "si": "niveau de rang dont le niveau D&D porte « Amélioration de caractéristiques » (D&D 4, 8, 12, 16 ; Guerrier aussi 6 et 14 ; Roublard aussi 10)",
+   "choix": "un don pour lequel le personnage remplit les conditions : Amélioration de caractéristiques (+2 à une, ou +1 à deux, plafond 20), Lutteur, ou un don d'origine (Vigilant, Initié à la magie, Attaquant sauvage, Doué) ; Guerrier et Rôdeur peuvent aussi prendre un don de style de combat. Au niveau D&D 19 : une Faveur épique (Prouesse martiale, Voyage dimensionnel, Destin, Attaque irrésistible, Rappel de sort, Esprit nocturne, Vision véritable), +1 à une caractéristique jusqu'à 30."
+  },
+  {
+   "n": 5,
+   "id": "sorts",
+   "si": "lanceur, niveau de rang",
+   "contenu": "toutes les classes V1 préparent leurs sorts (D&D 2024). Au niveau de rang : nouveaux tours de magie à choisir ; le nombre de sorts préparés monte. Clerc et Magicien changent toute leur liste au repos long (Magicien : dans son grimoire, +2 sorts gratuits par niveau D&D). Rôdeur : 1 sort préparé échangeable à chaque repos long. Occultiste : 1 sort préparé échangeable à chaque niveau de rang. Sorts toujours préparés hors du compte : Marque du chasseur (Rôdeur), sorts du domaine de la Vie, sorts du Fiélon."
+  },
+  {
+   "n": 6,
+   "id": "etape",
+   "si": "niveau d'étape",
+   "choix": "1 point dans le catalogue d'étapes (22 lignes) ; une ligne à son plafond est grisée"
+  },
+  {
+   "n": 7,
+   "id": "palier",
+   "si": "niveau 10, 20, … 100",
+   "choix": "1 don parmi les 3 du palier (dons_palier.json) ; un don déjà pris est grisé ; le titre s'affiche"
+  },
+  {
+   "n": 8,
+   "id": "confirmer",
+   "toujours": true,
+   "contenu": "récapitulatif ; « Valider » enregistre les choix (sauvegarde) ; « Retour » revient aux étapes"
+  }
+ ],
+ "choix_de_classe": {
+  "Guerrier": [
+   {
+    "dnd": 1,
+    "id": "style_de_combat",
+    "choix": "1 don de style : Archerie, Défense, Combat à l'arme à deux mains, Combat à deux armes"
+   },
+   {
+    "dnd": 1,
+    "id": "maitrise_armes",
+    "choix": "3 armes dont il utilise la botte (maîtrise d'armes) ; 1 échange possible à chaque repos long"
+   },
+   {
+    "dnd": [
+     4,
+     10,
+     16
+    ],
+    "id": "maitrise_armes_plus",
+    "choix": "1 arme de plus"
+   },
+   {
+    "dnd": 7,
+    "id": "style_supplementaire",
+    "choix": "1 autre don de style (Champion)"
+   },
+   {
+    "_note": "automatique : Second souffle, Fougue, Esprit tactique, Attaque supplémentaire, Changement tactique, Indomptable, Maître tacticien, Attaques étudiées ; Champion au rang 3 (Critique amélioré, Athlète remarquable), Guerrier héroïque, Critique supérieur, Survivant"
+   }
+  ],
+  "Clerc": [
+   {
+    "dnd": 1,
+    "id": "ordre_divin",
+    "choix": "Protecteur (armures lourdes et armes de guerre) ou Thaumaturge (1 tour de magie de plus, + Sagesse aux tests d'Arcanes et de Religion)"
+   },
+   {
+    "dnd": 1,
+    "id": "tours_de_magie",
+    "choix": "3 tours de magie de clerc"
+   },
+   {
+    "dnd": [
+     4,
+     10
+    ],
+    "id": "tours_de_magie_plus",
+    "choix": "1 tour de magie de plus"
+   },
+   {
+    "dnd": 7,
+    "id": "frappes_benies",
+    "choix": "Frappe divine (1 fois par tour, +1d8 radiant ou nécrotique sur une attaque d'arme ; 2d8 au rang 14) ou Incantation puissante (+ Sagesse aux dégâts des tours de magie ; au rang 14, PV temporaires)"
+   },
+   {
+    "_note": "Domaine de la Vie automatique au rang 3. Sorts du domaine toujours préparés, hors du compte : D&D 3 Aide, Bénédiction, Soins, Restauration partielle ; 5 Mot de guérison de groupe, Retour à la vie ; 7 Aura de vie, Protection contre la mort ; 9 Restauration supérieure, Soins de groupe. Plus de maîtrise des armures lourdes par le domaine (2014) : elle passe par l'ordre Protecteur."
+   }
+  ],
+  "Rôdeur": [
+   {
+    "dnd": 1,
+    "id": "maitrise_armes",
+    "choix": "2 armes (maîtrise d'armes) ; 1 échange à chaque repos long"
+   },
+   {
+    "dnd": 1,
+    "id": "sorts_prepares",
+    "choix": "2 sorts de rôdeur de niveau 1 (plus Marque du chasseur, toujours préparée et lancée gratuitement 2 fois par repos long)"
+   },
+   {
+    "dnd": 2,
+    "id": "explorateur_habile",
+    "choix": "Expertise dans 1 compétence maîtrisée et 2 langues"
+   },
+   {
+    "dnd": 2,
+    "id": "style_de_combat",
+    "choix": "1 don de style : Archerie, Défense, Combat à deux armes, ou Guerrier druidique (2 tours de magie de druide)"
+   },
+   {
+    "dnd": 3,
+    "id": "proie_du_chasseur",
+    "choix": "Tueur de colosses ou Briseur de hordes ; échange possible à chaque repos long"
+   },
+   {
+    "dnd": 7,
+    "id": "tactiques_defensives",
+    "choix": "Échapper à la horde ou Défense contre les attaques multiples ; échange possible à chaque repos long"
+   },
+   {
+    "dnd": 9,
+    "id": "expertise",
+    "choix": "Expertise dans 2 compétences maîtrisées"
+   },
+   {
+    "_note": "automatique : Ennemi juré (Marque du chasseur), Attaque supplémentaire, Itinérance, Infatigable, Chasseur implacable, Voile de la nature, Chasseur précis, Sens sauvages, Tueur d'ennemis (dé de Marque du chasseur d10) ; Chasseur : Savoir du chasseur, Proie supérieure (11), Défense supérieure (15). Plus de choix de type d'ennemi ni de terrain favori (2014)."
+   }
+  ],
+  "Roublard": [
+   {
+    "dnd": 1,
+    "id": "expertise",
+    "choix": "2 compétences maîtrisées (ou 1 compétence et les outils de voleur)"
+   },
+   {
+    "dnd": 1,
+    "id": "maitrise_armes",
+    "choix": "2 armes (maîtrise d'armes) ; 1 échange à chaque repos long"
+   },
+   {
+    "dnd": 6,
+    "id": "expertise_2",
+    "choix": "2 compétences maîtrisées de plus"
+   },
+   {
+    "_note": "automatique : Attaque sournoise (+1d6 aux rangs impairs), Ruse, Visée assurée, Frappe astucieuse (5, effets choisis en combat : empoisonner, faire trébucher, se retirer), Esquive instinctive, Évasion, Talent fiable, Frappe astucieuse améliorée (11), Frappes sournoises (14 : hébéter, assommer, entailler), Esprit fuyant, Insaisissable, Coup de chance ; Voleur au rang 3"
+   }
+  ],
+  "Occultiste (Warlock)": [
+   {
+    "dnd": 1,
+    "id": "tours_et_sorts",
+    "choix": "2 tours de magie (Décharge occulte conseillée) et 2 sorts d'occultiste de niveau 1 préparés"
+   },
+   {
+    "dnd": 1,
+    "id": "manifestation",
+    "choix": "1 manifestation occulte (au niveau 1 : Armure d'ombres, Esprit occulte, ou un pacte : Pacte de la lame, de la chaîne ou du grimoire)"
+   },
+   {
+    "dnd": [
+     2,
+     5,
+     7,
+     9,
+     12,
+     15,
+     18
+    ],
+    "id": "manifestation_plus",
+    "choix": "les manifestations en plus (total 3, 5, 6, 7, 8, 9, 10, 12, 13, 14 aux rangs 2, 5, 7, 9, 11, 12, 13, 15, 17, 18)"
+   },
+   {
+    "dnd": [
+     11,
+     13,
+     15,
+     17
+    ],
+    "id": "arcanum",
+    "choix": "1 manifestation de plus à la place de l'Arcanum mystique (plafond V1 : sorts limités au niveau 5, Validé le 14 décembre)"
+   },
+   {
+    "dnd": "chaque rang",
+    "id": "echanges",
+    "choix": "1 sort préparé et 1 manifestation échangeables"
+   },
+   {
+    "_sorts_du_fielon": "toujours préparés, hors du compte : D&D 3 Mains brûlantes, Injonction, Rayon ardent, Suggestion ; 5 Boule de feu, Nuage puant ; 7 Bouclier de feu, Mur de feu ; 9 Quête, Fléau d'insectes"
+   }
+  ],
+  "Magicien": [
+   {
+    "dnd": 1,
+    "id": "tours_et_grimoire",
+    "choix": "3 tours de magie et 6 sorts de niveau 1 dans le grimoire ; 4 préparés"
+   },
+   {
+    "dnd": "chaque rang",
+    "id": "grimoire",
+    "choix": "2 sorts de magicien de plus dans le grimoire, de niveau au plus égal au sort maximum"
+   },
+   {
+    "dnd": [
+     4,
+     10
+    ],
+    "id": "tours_de_magie_plus",
+    "choix": "1 tour de magie de plus"
+   },
+   {
+    "dnd": 2,
+    "id": "erudit",
+    "choix": "Expertise dans 1 compétence : Arcanes, Histoire, Investigation, Médecine, Nature ou Religion"
+   },
+   {
+    "dnd": 3,
+    "id": "savant_en_evocation",
+    "choix": "2 sorts d'évocation gratuits dans le grimoire, puis 1 de plus à chaque nouveau niveau de sort"
+   },
+   {
+    "dnd": 18,
+    "id": "maitrise_des_sorts",
+    "choix": "1 sort de niveau 1 et 1 de niveau 2, lancés sans mana"
+   },
+   {
+    "dnd": 20,
+    "id": "sorts_de_predilection",
+    "choix": "2 sorts de niveau 3, lancés 1 fois chacun sans mana par repos court"
+   }
+  ],
+  "_manifestations_srd52": [
+   {
+    "nom": "Armure d'ombres",
+    "prerequis": null
+   },
+   {
+    "nom": "Esprit occulte",
+    "prerequis": null
+   },
+   {
+    "nom": "Pacte de la lame",
+    "prerequis": null
+   },
+   {
+    "nom": "Pacte de la chaîne",
+    "prerequis": null
+   },
+   {
+    "nom": "Pacte du grimoire",
+    "prerequis": null
+   },
+   {
+    "nom": "Décharge déchirante",
+    "prerequis": "niveau D&D 2, un tour de magie d'occultiste qui inflige des dégâts"
+   },
+   {
+    "nom": "Décharge repoussante",
+    "prerequis": "niveau D&D 2, un tour de magie d'occultiste qui exige un jet d'attaque"
+   },
+   {
+    "nom": "Lance occulte",
+    "prerequis": "niveau D&D 2, un tour de magie d'occultiste qui inflige des dégâts"
+   },
+   {
+    "nom": "Vision du diable",
+    "prerequis": "niveau D&D 2"
+   },
+   {
+    "nom": "Vigueur fiélonne",
+    "prerequis": "niveau D&D 2"
+   },
+   {
+    "nom": "Masque des mille visages",
+    "prerequis": "niveau D&D 2"
+   },
+   {
+    "nom": "Saut d'outre-monde",
+    "prerequis": "niveau D&D 2"
+   },
+   {
+    "nom": "Leçons des Premiers",
+    "prerequis": "niveau D&D 2 (un don d'origine)"
+   },
+   {
+    "nom": "Lame assoiffée",
+    "prerequis": "niveau D&D 5, Pacte de la lame"
+   },
+   {
+    "nom": "Châtiment occulte",
+    "prerequis": "niveau D&D 5, Pacte de la lame"
+   },
+   {
+    "nom": "Investissement du maître des chaînes",
+    "prerequis": "niveau D&D 5, Pacte de la chaîne"
+   },
+   {
+    "nom": "Regard des deux esprits",
+    "prerequis": "niveau D&D 5"
+   },
+   {
+    "nom": "Un avec les ombres",
+    "prerequis": "niveau D&D 5"
+   },
+   {
+    "nom": "Buveur de vie",
+    "prerequis": "niveau D&D 9, Pacte de la lame"
+   },
+   {
+    "nom": "Don des protecteurs",
+    "prerequis": "niveau D&D 9, Pacte du grimoire"
+   },
+   {
+    "nom": "Lame dévorante",
+    "prerequis": "niveau D&D 12, Lame assoiffée"
+   },
+   {
+    "nom": "Vue de sorcier",
+    "prerequis": "niveau D&D 15"
+   },
+   {
+    "_note": "liste courte pour la V1, prise dans le SRD 5.2 ; le reste vient après avec ses fiches"
+   }
+  ]
+ },
+ "sous_classes_v1": "une seule par classe (SRD 5.2), donc automatique, toutes au niveau D&D 3 (niveau 11) : Guerrier Champion, Clerc Domaine de la Vie, Rôdeur Chasseur, Roublard Voleur, Occultiste Fiélon, Magicien Évocateur",
+ "multiclasse": "pas en V1 (Règles du jeu)",
+ "a_la_creation": "hors de cet écran (écran de création) : don d'origine donné par l'historique, maîtrise d'armes de départ, ordre divin du Clerc, manifestation de niveau 1",
+ "plafond_v1": "sorts limités au niveau 5 (Alexandre, 14 décembre, Validé) : l'étape sorts ne propose jamais de sort de niveau 6 à 9 ; les 100 niveaux restent"
+}

@@ -1,0 +1,292 @@
+{
+ "statut": "Propose ([05], 10 dec.) : 15 cas de test chiffres de la ville ; une valeur attendue se compare a 0,01 pres",
+ "cas": [
+  {
+   "id": "V01",
+   "sujet": "production",
+   "etat": {
+    "batiment": "Camp de bûcherons",
+    "travailleurs": 10,
+    "valeur_case": 2,
+    "saison": "printemps"
+   },
+   "action": "aube",
+   "attendu": {
+    "bois": 10.0
+   },
+   "regle": "5.1 : production x (0,5 + 0,25 x valeur) ; catalogue 1 bois par travailleur"
+  },
+  {
+   "id": "V02",
+   "sujet": "production",
+   "etat": {
+    "batiment": "Carrière",
+    "travailleurs": 10,
+    "valeur_case": 3,
+    "saison": "ete"
+   },
+   "action": "aube",
+   "attendu": {
+    "pierre": 25.0
+   },
+   "regle": "2 pierres x 10 x 1,25 (montagne valeur 3) ; la saison ne touche pas la carriere"
+  },
+  {
+   "id": "V03",
+   "sujet": "production",
+   "etat": {
+    "batiment": "Ferme",
+    "travailleurs": 20,
+    "valeur_case": 2,
+    "saison": "hiver",
+    "moulin_voisin": true
+   },
+   "action": "aube",
+   "attendu": {
+    "nourriture": 168.0
+   },
+   "regle": "10 x 20 x 0,7 (hiver) x 1,2 (moulin)"
+  },
+  {
+   "id": "V04",
+   "sujet": "production",
+   "etat": {
+    "batiment": "Tannerie",
+    "travailleurs": 5,
+    "stock": {
+     "peau": 12,
+     "cuir": 0
+    }
+   },
+   "action": "aube",
+   "attendu": {
+    "stock": {
+     "peau": 2,
+     "cuir": 5
+    }
+   },
+   "regle": "2 peaux -> 1 cuir par travailleur"
+  },
+  {
+   "id": "V05",
+   "sujet": "impots",
+   "etat": {
+    "habitants": 120,
+    "travailleurs": 40,
+    "taux": "moyen"
+   },
+   "action": "aube",
+   "attendu": {
+    "or_po": 8.0
+   },
+   "regle": "1 pa par habitant sans travail (Valide) : 80 x 0,1"
+  },
+  {
+   "id": "V06",
+   "sujet": "chauffage",
+   "etat": {
+    "habitants": 500,
+    "saison": "hiver",
+    "stock": {
+     "bois": 30
+    }
+   },
+   "action": "aube",
+   "attendu": {
+    "stock": {
+     "bois": 0
+    },
+    "manque_bois": 20,
+    "prosperite_x": 0.5
+   },
+   "regle": "saisons : 0,1 bois par habitant ; sans bois, prosperite x 0,5"
+  },
+  {
+   "id": "V07",
+   "sujet": "stockage",
+   "etat": {
+    "centre": "Maison commune",
+    "entrepots": 0,
+    "marche": false,
+    "stock": {
+     "bois": 240
+    },
+    "production": {
+     "bois": 20
+    }
+   },
+   "action": "aube",
+   "attendu": {
+    "stock": {
+     "bois": 250
+    },
+    "perdu": {
+     "bois": 10
+    },
+    "or_po": 0
+   },
+   "regle": "plafond 250 ; sans marche, le surplus est perdu"
+  },
+  {
+   "id": "V08",
+   "sujet": "arrivees",
+   "etat": {
+    "niveau": "Village",
+    "prosperite": 1.2,
+    "saison": "printemps",
+    "logements_libres": 10,
+    "surplus_nourriture": true
+   },
+   "action": "aube",
+   "attendu": {
+    "arrivees": 10
+   },
+   "regle": "15 x 1,2 x 1,25 = 22,5, plafonne par 10 logements libres"
+  },
+  {
+   "id": "V09",
+   "sujet": "construction",
+   "etat": {
+    "tresor_po": 1000,
+    "stock": {
+     "bois": 100,
+     "pierre": 50,
+     "fer": 0
+    },
+    "lieu": "hameau",
+    "variation": 0
+   },
+   "action": "lancer Forge",
+   "attendu": {
+    "tresor_po": 636.6,
+    "stock": {
+     "bois": 25,
+     "pierre": 0,
+     "fer": 0
+    },
+    "duree_jours": 20
+   },
+   "regle": "250 po + 75 bois, 100 pierre, 38 fer ; manquent 50 pierre (0,9 po) et 38 fer (1,8 po) = 113,4 po"
+  },
+  {
+   "id": "V10",
+   "sujet": "construction_hiver",
+   "etat": {
+    "batiment": "Salle du village",
+    "duree_jours": 30,
+    "debut": "1er jour de l'hiver"
+   },
+   "action": "avancer chaque aube",
+   "attendu": {
+    "fini_au_jour": 40
+   },
+   "regle": "hiver : chantiers exterieurs a 75 %, 30 / 0,75 = 40 jours"
+  },
+  {
+   "id": "V11",
+   "sujet": "construction_isolee",
+   "etat": {
+    "batiment": "Mine",
+    "distance_cases": 7
+   },
+   "action": "lancer",
+   "attendu": {
+    "or_po": 225,
+    "materiaux": {
+     "bois": 68,
+     "pierre": 90,
+     "fer": 34
+    },
+    "duree_jours": 23
+   },
+   "regle": "5.2 : prix x1,5 (450 po) ; +1 jour par tranche de 2 cases"
+  },
+  {
+   "id": "V12",
+   "sujet": "raid_tirage",
+   "etat": {
+    "tresor_po": 12500
+   },
+   "action": "fin de mois",
+   "attendu": {
+    "chance": 0.22
+   },
+   "regle": "10 % + 1 % par 1 000 po"
+  },
+  {
+   "id": "V13",
+   "sujet": "raid_defense",
+   "etat": {
+    "heros_en_ville": false,
+    "soldats_points": 3600,
+    "murs": "palissade",
+    "raid_points": 3600
+   },
+   "action": "defense calculee",
+   "attendu": {
+    "r": 2.0,
+    "p": 0.8218
+   },
+   "regle": "r = soldats x murs / raid ; p = x^1,6/(1+x^1,6), x = 1,3 r"
+  },
+  {
+   "id": "V14",
+   "sujet": "raid_perdu",
+   "etat": {
+    "tresor_po": 20000,
+    "raid_points": 3600,
+    "stock": {
+     "bois": 400
+    },
+    "habitants": 300,
+    "prosperite": 1.0
+   },
+   "action": "raid perdu",
+   "attendu": {
+    "tresor_po": 5040.0,
+    "stock": {
+     "bois": 360
+    },
+    "habitants": 294,
+    "prosperite": 0.5,
+    "prosperite_jours": 30
+   },
+   "regle": "4 po par point (14 400) + 10 % du reste (560) ; -10 % des stocks ; -2 % des habitants"
+  },
+  {
+   "id": "V15",
+   "sujet": "vente",
+   "etat": {
+    "lieu": "hameau",
+    "variation": 0,
+    "bourse_marchand": 500,
+    "objet": "Chemise de mailles",
+    "prix_dd": 50,
+    "etat": "bon"
+   },
+   "action": "vendre",
+   "attendu": {
+    "or_recu": 30.0,
+    "bourse_marchand": 470.0
+   },
+   "regle": "50 % (bon) x 50 x 1,2 (objet fabrique, hameau)"
+  }
+ ],
+ "cas_sous_drapeau": [
+  {
+   "id": "C01",
+   "drapeau": "caravane_luxe_capital (option A, Provisoire)",
+   "etat": {
+    "capital_po": 1000,
+    "distance_cases": 12,
+    "chariots": 1
+   },
+   "action": "aller-retour",
+   "attendu": {
+    "duree_jours": 6,
+    "capital_po": 1534.0
+   },
+   "regle": "1 000 x (1 + 0,30 + 0,02 x 12) - 1 po x 1 chariot x 6 jours"
+  }
+ ]
+}

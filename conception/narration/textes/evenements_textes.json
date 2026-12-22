@@ -1,0 +1,667 @@
+{
+ "_regle": "Textes des événements du monde (fil [04], Proposé). Rumeur loin = au-delà de 40 cases (direction seulement), zone = 12 à 40 cases, proche = 12 cases ou moins (case exacte), journal = le jour même (2 variantes, tirées par le flux « textes »), fin = quand l'événement s'arrête, si_evite = quand le joueur l'a empêché. Règle des rumeurs : 4.3. Les 6 événements marqués tri_app « patch » sont triés Patch dans l'app mais servent des histoires V1.",
+ "marqueurs": {
+  "{lieu}": "le lieu principal de l'événement (ville, village, case nommée)",
+  "{lieu_b}": "le second lieu (l'autre ville d'une guerre, d'une route, d'une alliance)",
+  "{zone}": "le nom de la zone ou du biome (« les collines de l'est »)",
+  "{direction}": "direction depuis le lieu du joueur le plus proche (« au nord », « vers le couchant »)",
+  "{espece}": "l'espèce concernée, au pluriel (« les loups », « des orcs »)",
+  "{faction}": "le nom de la faction principale",
+  "{faction_b}": "le nom de la seconde faction",
+  "{chef}": "le nom du chef, du PNJ ou du monstre nommé",
+  "{ressource}": "la ressource ou la marchandise",
+  "{jours}": "nombre de jours avant l'événement"
+ },
+ "evenements": [
+  {
+   "id": "guerre_entre_villes",
+   "nom": "Guerre entre deux villes",
+   "rumeur_loin": "Des voyageurs venus {direction} parlent de levées de troupes et de forges qui ne s'éteignent plus.",
+   "rumeur_zone": "Dans {zone}, {lieu} et {lieu_b} amassent des soldats. La guerre est pour dans {jours} jours.",
+   "rumeur_proche": "{lieu} et {lieu_b} vont s'affronter dans {jours} jours. Les routes entre les deux villes sont déjà surveillées.",
+   "journal": [
+    "La guerre a éclaté entre {lieu} et {lieu_b}. On se bat aux portes de la ville.",
+    "{faction} et {faction_b} sont en guerre : {lieu} est attaquée par les troupes de {lieu_b}."
+   ],
+   "fin": "La guerre entre {lieu} et {lieu_b} est finie. Les survivants comptent leurs morts.",
+   "si_evite": "Grâce à votre médiation, {lieu} et {lieu_b} ont rangé leurs armes. La guerre n'aura pas lieu.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "siege_ville",
+   "nom": "Siège d'une ville",
+   "rumeur_loin": "On dit qu'une ville est encerclée, quelque part {direction}. Plus aucun marchand n'en revient.",
+   "rumeur_zone": "Une armée de {faction} campe autour de {lieu}, dans {zone}. Les routes sont coupées.",
+   "rumeur_proche": "{lieu} est assiégée par {faction}. Le camp ennemi tient toutes les routes autour des murs.",
+   "journal": [
+    "Les troupes de {faction} ont encerclé {lieu}. Les vivres vont commencer à manquer.",
+    "Le siège de {lieu} commence : plus rien n'entre, plus rien ne sort."
+   ],
+   "fin": "Le siège de {lieu} est terminé. Les routes rouvrent.",
+   "si_evite": "Le siège de {lieu} est levé. Les habitants sortent enfin des murs.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "raid_pillards",
+   "nom": "Raid de pillards",
+   "rumeur_loin": "Des fumées se sont élevées {direction}. On parle de pillards.",
+   "rumeur_zone": "Des pillards rôdent dans {zone}. Les villages isolés barricadent leurs portes.",
+   "rumeur_proche": "Des {espece} préparent un raid sur {lieu}. Ils frapperont d'ici {jours} jours.",
+   "journal": [
+    "Des {espece} ont pillé {lieu} : les greniers sont vides et des habitants ont été emmenés.",
+    "{lieu} a été attaquée cette nuit. Les pillards sont repartis chargés de butin."
+   ],
+   "fin": null,
+   "si_evite": "Le raid sur {lieu} a été repoussé. Les pillards sont repartis les mains vides.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "guerre_des_clans",
+   "nom": "Guerre des clans",
+   "rumeur_loin": "Les nuits {direction} résonnent de tambours de guerre. Les clans se déchirent.",
+   "rumeur_zone": "Dans {zone}, les clans de {espece} se battent entre eux. Le plus fort absorbera les autres.",
+   "rumeur_proche": "Les camps de {espece} près de {lieu} s'affrontent. Le clan de {chef} prend l'avantage.",
+   "journal": [
+    "La guerre des clans fait rage dans {zone}. Les {espece} sont trop occupés à s'entretuer pour piller.",
+    "Les clans de {zone} ont pris les armes les uns contre les autres."
+   ],
+   "fin": "La guerre des clans est finie : {chef} a soumis les autres clans de {zone}.",
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "horde_en_marche",
+   "nom": "Horde en marche",
+   "rumeur_loin": "Les réfugiés qui arrivent {direction} parlent d'une armée sans fin.",
+   "rumeur_zone": "Une horde menée par {chef} traverse {zone}. Elle avance de ville en ville.",
+   "rumeur_proche": "La horde de {chef} marche sur {lieu}. Elle sera là dans {jours} jours.",
+   "journal": [
+    "La horde de {chef} s'est mise en marche. Chaque ville sur sa route est en danger.",
+    "{chef} a réuni les clans : la horde quitte {zone} et marche vers les villes."
+   ],
+   "fin": "La horde de {chef} s'est dispersée. Ses guerriers retournent dans leurs camps.",
+   "si_evite": "{chef} est mort avant d'avoir pu lancer sa horde. Les clans retournent à leurs querelles.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "revolte_paysanne",
+   "nom": "Révolte paysanne",
+   "rumeur_loin": "On raconte que des paysans ont pris les fourches, {direction}.",
+   "rumeur_zone": "La colère gronde dans les villages de {zone}. On parle de révolte à {lieu}.",
+   "rumeur_proche": "Les habitants de {lieu} vont se soulever contre leur seigneur. Le meneur s'appelle {chef}.",
+   "journal": [
+    "{lieu} s'est révoltée : {chef} et les paysans ont chassé les collecteurs d'impôts.",
+    "Les habitants de {lieu} ont pris les armes contre leur seigneur."
+   ],
+   "fin": "La révolte de {lieu} est terminée.",
+   "si_evite": "Le grain livré et l'impôt allégé ont calmé {lieu}. Il n'y aura pas de révolte.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "alliance_villes",
+   "nom": "Alliance entre deux villes",
+   "rumeur_loin": "Des hérauts passent {direction} : deux villes vont s'allier.",
+   "rumeur_zone": "{lieu} et {lieu_b} négocient une alliance, dans {zone}.",
+   "rumeur_proche": "{lieu} et {lieu_b} signeront leur alliance dans {jours} jours.",
+   "journal": [
+    "{lieu} et {lieu_b} ont signé une alliance. Une attaque contre l'une fera venir l'armée de l'autre.",
+    "Alliance conclue entre {lieu} et {lieu_b} : leurs marchands commercent désormais librement."
+   ],
+   "fin": null,
+   "si_evite": "La méfiance a eu raison des négociations : {lieu} et {lieu_b} ne s'allieront pas.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "traite_de_paix",
+   "nom": "Traité de paix",
+   "rumeur_loin": "On dit que la guerre touche à sa fin, {direction}.",
+   "rumeur_zone": "Des ambassadeurs vont et viennent entre {lieu} et {lieu_b}. La paix est proche.",
+   "rumeur_proche": "L'ambassadeur de {lieu} part signer la paix à {lieu_b} dans {jours} jours.",
+   "journal": [
+    "{lieu} et {lieu_b} ont signé la paix. Les routes rouvrent et les prix redescendent.",
+    "La paix est signée entre {faction} et {faction_b}. Les soldats rentrent chez eux."
+   ],
+   "fin": "Le traité est entré en vigueur : le commerce reprend entre {lieu} et {lieu_b}.",
+   "si_evite": "L'ambassadeur n'est jamais arrivé. La guerre entre {lieu} et {lieu_b} reprend.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "mort_d_un_chef",
+   "nom": "Mort d'un chef",
+   "rumeur_loin": "Les cloches ont sonné le glas {direction}. Un seigneur serait mort.",
+   "rumeur_zone": "On dit que {chef}, qui règne sur {lieu}, est au plus mal.",
+   "rumeur_proche": "{chef}, le chef de {lieu}, est mourant. Ses héritiers se disputent déjà sa place.",
+   "journal": [
+    "{chef}, le chef de {lieu}, est mort. Ses héritiers se disputent le pouvoir.",
+    "Deuil à {lieu} : {chef} n'est plus. Qui lui succédera ?"
+   ],
+   "fin": "Un nouveau chef gouverne {lieu}.",
+   "si_evite": "{chef} a survécu. {lieu} garde son chef.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "usurpateur",
+   "nom": "Usurpateur",
+   "rumeur_loin": "On parle d'un coup de force dans une ville {direction}.",
+   "rumeur_zone": "À {lieu}, un capitaine de la garde se fait trop d'amis. On murmure le mot complot.",
+   "rumeur_proche": "{chef} prépare un coup contre le chef de {lieu}. Il frappera d'ici {jours} jours.",
+   "journal": [
+    "{chef} a pris le pouvoir à {lieu} par la force. La ville devient plus belliqueuse.",
+    "Coup d'État à {lieu} : {chef} s'est emparé du trône."
+   ],
+   "fin": null,
+   "si_evite": "Le complot de {chef} a été révélé. Il croupit dans les geôles de {lieu}.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "fondation_colonie",
+   "nom": "Fondation d'une colonie",
+   "rumeur_loin": "Des chariots de colons ont été vus {direction}.",
+   "rumeur_zone": "Des colons de {lieu} cherchent une terre libre dans {zone}.",
+   "rumeur_proche": "Les colons de {lieu} vont s'installer près d'ici, dans {jours} jours.",
+   "journal": [
+    "Des colons venus de {lieu} ont fondé un nouveau village dans {zone}.",
+    "Un nouveau village est né : les colons de {lieu} ont planté leurs premiers pieux."
+   ],
+   "fin": null,
+   "si_evite": "Les monstres de la case ont fait fuir les colons. La colonie n'a pas vu le jour.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "pullulement",
+   "nom": "Pullulement",
+   "rumeur_loin": "Les chasseurs qui reviennent {direction} parlent de bêtes en nombre jamais vu.",
+   "rumeur_zone": "Les {espece} pullulent dans {zone}. Affamés, ils attaquent les fermes.",
+   "rumeur_proche": "Les {espece} sont partout autour de {lieu}. Les rencontres sont deux fois plus fréquentes.",
+   "journal": [
+    "Les {espece} ont envahi {zone} : les fermes autour de {lieu} produisent moins.",
+    "Trop nombreux pour leur territoire, les {espece} sortent de {zone} et attaquent les routes."
+   ],
+   "fin": "Les {espece} de {zone} sont revenus à un nombre normal.",
+   "si_evite": "La chasse a fait baisser le nombre des {espece} : la zone est de nouveau calme.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "reveil_dragon",
+   "nom": "Réveil d'un dragon",
+   "rumeur_loin": "La terre a tremblé {direction} et une ombre immense est passée devant la lune.",
+   "rumeur_zone": "Un dragon s'est réveillé dans {zone}. Les villes voisines tremblent.",
+   "rumeur_proche": "{chef} s'est réveillé dans son repaire, près de {lieu}. Il exige un tribut.",
+   "journal": [
+    "{chef} s'est réveillé. Chaque mois, il exige un dixième de l'or des villes voisines.",
+    "Un dragon survole {zone} : {chef} réclame tribut, ou il brûlera un village."
+   ],
+   "fin": null,
+   "si_evite": "{chef} a été tué dans son sommeil. Son repaire est désormais sans maître.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "nid_de_monstres",
+   "nom": "Nid de monstres",
+   "rumeur_loin": "Des bergers disent que des créatures ont pris une grotte, {direction}.",
+   "rumeur_zone": "Des {espece} ont fait leur nid dans une grotte ou une ruine de {zone}.",
+   "rumeur_proche": "Des {espece} se sont installés près de {lieu}. Leur antre est sur cette case.",
+   "journal": [
+    "Des {espece} ont fait d'une ruine leur antre, près de {lieu}.",
+    "Un nid de {espece} est apparu dans {zone}. Ils vont se reproduire."
+   ],
+   "fin": null,
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "necromancien",
+   "nom": "Nécromancien",
+   "rumeur_loin": "On murmure {direction} que les morts ne restent plus dans leurs tombes.",
+   "rumeur_zone": "Des tombes sont ouvertes dans {zone}. Quelqu'un lève les morts.",
+   "rumeur_proche": "Un nécromancien, {chef}, s'est installé dans la crypte de {lieu}.",
+   "journal": [
+    "{chef} s'est installé dans une crypte près de {lieu} : les morts du cimetière se relèvent.",
+    "Des morts-vivants rôdent autour de {lieu}. Un nécromancien est à l'œuvre."
+   ],
+   "fin": null,
+   "si_evite": "{chef} est mort. Plus aucun mort ne se lève dans la crypte de {lieu}.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "geant_descendu",
+   "nom": "Géant descendu des montagnes",
+   "rumeur_loin": "Des empreintes énormes ont été vues {direction}.",
+   "rumeur_zone": "Un géant affamé est descendu dans {zone}. Il vole le bétail.",
+   "rumeur_proche": "Un géant pille les fermes de {lieu}. On l'a vu sur cette case.",
+   "journal": [
+    "Un géant descendu des montagnes vole le bétail de {lieu} : les fermes produisent moitié moins.",
+    "Les fermes de {lieu} sont dévastées par un géant affamé."
+   ],
+   "fin": "Le géant est remonté dans ses montagnes.",
+   "si_evite": "Le géant est reparti, nourri ou chassé. Les fermes de {lieu} reprennent le travail.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "lycanthropie",
+   "nom": "Lycanthropie",
+   "rumeur_loin": "Des hurlements étranges sont entendus {direction}, les nuits de pleine lune.",
+   "rumeur_zone": "Dans {zone}, des villageois disparaissent les nuits de pleine lune.",
+   "rumeur_proche": "Un loup-garou se cache parmi les habitants de {lieu}.",
+   "journal": [
+    "Un habitant de {lieu} a disparu cette nuit. On a retrouvé des traces de loup énormes.",
+    "La pleine lune a encore pris une victime à {lieu}."
+   ],
+   "fin": null,
+   "si_evite": "Le loup-garou de {lieu} a été démasqué. Le village respire.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "famine",
+   "nom": "Famine",
+   "rumeur_loin": "Les marchands venus {direction} n'ont plus de grain à vendre.",
+   "rumeur_zone": "La récolte a manqué dans {zone}. Les greniers se vident.",
+   "rumeur_proche": "{lieu} n'a plus que quelques jours de vivres.",
+   "journal": [
+    "La famine frappe {zone} : les fermes produisent moitié moins.",
+    "Les greniers de {lieu} sont vides. On se bat pour un sac de grain."
+   ],
+   "fin": "La famine est finie : les nouvelles récoltes remplissent les greniers.",
+   "si_evite": "Les réserves ont tenu : {lieu} a passé la disette sans perdre d'habitants.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "epidemie",
+   "nom": "Épidémie",
+   "rumeur_loin": "On parle d'une fièvre qui vide les villes, {direction}.",
+   "rumeur_zone": "Une maladie se répand dans {zone}, de ville en ville.",
+   "rumeur_proche": "L'épidémie a gagné {lieu}. Y entrer est risqué.",
+   "journal": [
+    "Une épidémie frappe {lieu}. Les héros qui y entrent risquent d'être contaminés.",
+    "La maladie se répand le long des routes : {lieu} compte ses malades."
+   ],
+   "fin": "L'épidémie s'est éteinte.",
+   "si_evite": "La quarantaine et les soins ont arrêté la maladie à {lieu}.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "secheresse",
+   "nom": "Sécheresse",
+   "rumeur_loin": "Il ne pleut plus depuis des semaines, {direction}.",
+   "rumeur_zone": "La sécheresse frappe {zone} : les rivières baissent et les récoltes sèchent.",
+   "rumeur_proche": "Les champs de {lieu} sèchent sur pied. Le gué voisin est praticable.",
+   "journal": [
+    "La sécheresse s'installe dans {zone} : la nourriture produite baisse d'un tiers.",
+    "Pas une goutte de pluie : les rivières de {zone} se franchissent à pied."
+   ],
+   "fin": "La pluie est revenue sur {zone}.",
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "hiver_rigoureux",
+   "nom": "Hiver rigoureux",
+   "rumeur_loin": "Le froid est déjà terrible {direction}.",
+   "rumeur_zone": "Un hiver terrible gèle {zone}. Les bêtes affamées descendent vers les villages.",
+   "rumeur_proche": "La neige bloque les routes autour de {lieu}. Les loups rôdent près des murs.",
+   "journal": [
+    "L'hiver s'abat sur {zone} : la neige rend chaque case difficile à traverser.",
+    "Un froid mordant gèle {zone}. Loups et géants attaquent plus souvent les villages."
+   ],
+   "fin": "Le dégel est arrivé sur {zone}.",
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "inondation",
+   "nom": "Inondation",
+   "rumeur_loin": "Les rivières montent dangereusement, {direction}.",
+   "rumeur_zone": "Les pluies font monter les eaux dans {zone}. La vallée va déborder.",
+   "rumeur_proche": "La rivière va noyer les fermes de {lieu} d'ici {jours} jours.",
+   "journal": [
+    "La rivière a débordé : les fermes de {lieu} sont sous l'eau.",
+    "Inondation dans {zone} : les berges sont devenues des marais."
+   ],
+   "fin": "Les eaux se sont retirées de {zone}.",
+   "si_evite": "La digue a tenu : les fermes de {lieu} sont restées au sec.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "incendie_foret",
+   "nom": "Incendie de forêt",
+   "rumeur_loin": "Une épaisse fumée monte {direction}.",
+   "rumeur_zone": "Un incendie ravage la forêt de {zone}. Les bêtes fuient.",
+   "rumeur_proche": "La forêt brûle près de {lieu}. Le feu avance vers la ville.",
+   "journal": [
+    "La forêt de {zone} est en flammes : le bois disparaît, les bêtes fuient.",
+    "Un grand feu dévore {zone}. Il ne restera qu'une plaine de cendres."
+   ],
+   "fin": "L'incendie de {zone} est éteint. Il faudra des années pour que la forêt repousse.",
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "seisme",
+   "nom": "Séisme",
+   "rumeur_loin": "La terre a tremblé jusqu'ici. L'épicentre serait {direction}.",
+   "rumeur_zone": "Un séisme a secoué {zone}. Une crevasse s'est ouverte.",
+   "rumeur_proche": "Le séisme a fendu le sol près de {lieu} : une entrée vers les souterrains est apparue.",
+   "journal": [
+    "La terre a tremblé : les murailles de {lieu} sont lézardées et une crevasse s'ouvre sur les souterrains.",
+    "Un séisme frappe {zone}. Des murs sont tombés et un passage vers les profondeurs est apparu."
+   ],
+   "fin": null,
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "lune_de_sang",
+   "nom": "Lune de sang",
+   "rumeur_loin": "Les anciens disent qu'une lune rouge approche.",
+   "rumeur_zone": "La prochaine lune sera rouge sang sur {zone}.",
+   "rumeur_proche": "Cette nuit, la lune sera rouge au-dessus de {lieu}.",
+   "journal": [
+    "La lune est rouge sang : pendant trois tours, les morts-vivants et les lycanthropes sont plus forts.",
+    "Lune de sang ! Les nécromanciens lèvent deux fois plus de morts cette nuit."
+   ],
+   "fin": "La lune a repris sa couleur.",
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "village_maudit",
+   "nom": "Village maudit",
+   "rumeur_loin": "On dit qu'un village dépérit, {direction}, sans qu'on sache pourquoi.",
+   "rumeur_zone": "Une malédiction frappe un village de {zone} : les récoltes pourrissent.",
+   "rumeur_proche": "{lieu} est maudit. Une guenaude rôde près du village.",
+   "journal": [
+    "{lieu} est maudit : ses récoltes pourrissent et ses habitants dépérissent.",
+    "Une sorcière a jeté un sort sur {lieu}. Dormir là-bas n'est pas sans danger."
+   ],
+   "fin": null,
+   "si_evite": "La malédiction de {lieu} est levée.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "tour_de_mage_apparue",
+   "nom": "Tour de mage apparue",
+   "rumeur_loin": "Une lueur étrange a brillé toute une nuit {direction}.",
+   "rumeur_zone": "Une tour a surgi en une nuit dans {zone}.",
+   "rumeur_proche": "Une tour de mage se dresse désormais près de {lieu}. Son maître s'appelle {chef}.",
+   "journal": [
+    "Une tour est apparue en une nuit près de {lieu}. Un mage, {chef}, s'y est installé.",
+    "Une tour de pierre noire a surgi dans {zone}. On ne sait pas ce que veut son maître."
+   ],
+   "fin": null,
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "artefact_decouvert",
+   "nom": "Artefact découvert",
+   "rumeur_loin": "On parle d'un trésor ancien trouvé {direction}.",
+   "rumeur_zone": "Des paysans de {zone} ont déterré une relique. Toutes les factions la veulent.",
+   "rumeur_proche": "La relique a été trouvée près de {lieu}. Les émissaires des factions arrivent.",
+   "journal": [
+    "Des paysans ont découvert une relique près de {lieu}. {faction} et {faction_b} la convoitent.",
+    "Un artefact ancien refait surface dans {zone}. La course est lancée."
+   ],
+   "fin": "La relique a trouvé un maître : {faction}.",
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "ruee_vers_l_or",
+   "nom": "Ruée vers l'or",
+   "rumeur_loin": "On dit qu'on a trouvé de l'or {direction}.",
+   "rumeur_zone": "De l'or a été découvert dans les collines de {zone}. Les mineurs affluent.",
+   "rumeur_proche": "Un filon d'or a été découvert près de {lieu}. Un village de mineurs y pousse déjà.",
+   "journal": [
+    "De l'or ! Un filon a été trouvé près de {lieu} et un village de mineurs naît en quelques semaines.",
+    "La ruée vers l'or commence dans {zone}."
+   ],
+   "fin": null,
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "grande_foire",
+   "nom": "Grande foire",
+   "rumeur_loin": "Les marchands parlent d'une grande foire, {direction}.",
+   "rumeur_zone": "Une grande foire va se tenir à {lieu}, dans {zone}.",
+   "rumeur_proche": "La grande foire de {lieu} ouvre dans {jours} jours.",
+   "journal": [
+    "La grande foire de {lieu} est ouverte : prix réduits et objets rares pendant un mois.",
+    "Les marchands de toute la région se sont donné rendez-vous à {lieu}."
+   ],
+   "fin": "La grande foire de {lieu} a fermé ses étals.",
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "route_commerciale",
+   "nom": "Route commerciale ouverte",
+   "rumeur_loin": "On parle d'une nouvelle route marchande, {direction}.",
+   "rumeur_zone": "{lieu} et {lieu_b} vont ouvrir une route entre elles.",
+   "rumeur_proche": "La route entre {lieu} et {lieu_b} passe par ici.",
+   "journal": [
+    "Une route commerciale relie désormais {lieu} et {lieu_b} : on voyage plus vite, et les prix baissent.",
+    "Les premières caravanes circulent entre {lieu} et {lieu_b}."
+   ],
+   "fin": null,
+   "si_evite": "La route entre {lieu} et {lieu_b} reste ouverte malgré les bandits.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "caravane_attaquee",
+   "nom": "Caravane attaquée",
+   "rumeur_loin": "Une caravane ne serait jamais arrivée, {direction}.",
+   "rumeur_zone": "Des bandits guettent les caravanes sur les routes de {zone}.",
+   "rumeur_proche": "Une caravane vers {lieu} sera attaquée sur cette route.",
+   "journal": [
+    "La caravane pour {lieu} a été attaquée : sa cargaison de {ressource} est perdue.",
+    "Des brigands ont pillé une caravane sur la route de {lieu}. La marchandise va manquer."
+   ],
+   "fin": null,
+   "si_evite": "La caravane est arrivée à {lieu} sans encombre.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "penurie",
+   "nom": "Pénurie",
+   "rumeur_loin": "Le {ressource} se fait rare, dit-on, {direction}.",
+   "rumeur_zone": "Le {ressource} manque à {lieu}, dans {zone}.",
+   "rumeur_proche": "{lieu} manque de {ressource} : son prix a doublé.",
+   "journal": [
+    "Pénurie de {ressource} à {lieu} : son prix double et les objets qui en sont faits coûtent plus cher.",
+    "Plus de {ressource} sur les étals de {lieu}."
+   ],
+   "fin": "Le {ressource} est revenu à {lieu} et les prix redescendent.",
+   "si_evite": "La source a été rouverte : le {ressource} afflue de nouveau à {lieu}.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "refugies",
+   "nom": "Réfugiés",
+   "rumeur_loin": "Des colonnes de gens à pied arrivent {direction}.",
+   "rumeur_zone": "Des réfugiés fuient {zone} et cherchent un abri.",
+   "rumeur_proche": "Des réfugiés attendent aux portes de {lieu}.",
+   "journal": [
+    "Des réfugiés arrivent aux portes de {lieu}. Les accueillir, c'est plus d'habitants mais moins de nourriture.",
+    "Chassés de chez eux, des réfugiés demandent asile à {lieu}."
+   ],
+   "fin": null,
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "prophete",
+   "nom": "Prophète",
+   "rumeur_loin": "On parle d'un prêcheur qui attire les foules, {direction}.",
+   "rumeur_zone": "Un prophète, {chef}, prêche dans les villages de {zone}.",
+   "rumeur_proche": "{chef} prêche à {lieu}. Ses fidèles sont chaque jour plus nombreux.",
+   "journal": [
+    "{chef} prêche à {lieu} : ses fidèles se multiplient.",
+    "Un prophète parcourt {zone}. Des villages entiers le suivent."
+   ],
+   "fin": "Le prophète {chef} a quitté la région.",
+   "si_evite": "{chef} a été démasqué : ses fidèles se dispersent.",
+   "tri_app": "v1"
+  },
+  {
+   "id": "pelerinage",
+   "nom": "Pèlerinage",
+   "rumeur_loin": "Des pèlerins ont été vus {direction}.",
+   "rumeur_zone": "Des pèlerins traversent {zone} vers un lieu sacré.",
+   "rumeur_proche": "Les pèlerins passeront par {lieu} dans {jours} jours.",
+   "journal": [
+    "Des pèlerins traversent {zone} vers {lieu}, chargés d'offrandes.",
+    "Une procession de pèlerins prend la route de {lieu}."
+   ],
+   "fin": "Les pèlerins sont arrivés à {lieu}.",
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "nouveau_village",
+   "nom": "Nouveau village",
+   "rumeur_loin": "On dit qu'un village a poussé {direction}.",
+   "rumeur_zone": "Un nouveau village a été fondé dans {zone}.",
+   "rumeur_proche": "Un village tout neuf, {lieu}, se trouve sur cette case.",
+   "journal": [
+    "Un nouveau village, {lieu}, a été fondé dans {zone}.",
+    "Des {espece} ont fondé un village dans {zone}."
+   ],
+   "fin": null,
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "aventuriers_rivaux",
+   "nom": "Aventuriers rivaux",
+   "rumeur_loin": "Une compagnie d'aventuriers fait parler d'elle {direction}.",
+   "rumeur_zone": "Des aventuriers menés par {chef} explorent les donjons de {zone}.",
+   "rumeur_proche": "{chef} et sa compagnie se dirigent vers le donjon près de {lieu}.",
+   "journal": [
+    "{chef} et sa compagnie ont vidé un donjon de {zone} et emporté son trésor.",
+    "Des aventuriers rivaux vous ont devancé : le donjon près de {lieu} est vide."
+   ],
+   "fin": null,
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "tournoi",
+   "nom": "Tournoi",
+   "rumeur_loin": "On parle d'un grand tournoi, {direction}.",
+   "rumeur_zone": "Un tournoi se prépare à {lieu}.",
+   "rumeur_proche": "Le tournoi de {lieu} commence dans {jours} jours. Les inscriptions sont ouvertes.",
+   "journal": [
+    "Le tournoi de {lieu} est ouvert : joutes, combats et tir à l'arc, avec une forte récompense.",
+    "Les champions de la région se retrouvent à {lieu} pour le tournoi."
+   ],
+   "fin": "Le tournoi de {lieu} est terminé. Son vainqueur est {chef}.",
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "prime_monstre",
+   "nom": "Prime sur un monstre",
+   "rumeur_loin": "Une ville offre une prime pour un monstre, {direction}.",
+   "rumeur_zone": "{lieu} offre une prime pour la tête d'un monstre qui terrorise {zone}.",
+   "rumeur_proche": "{lieu} paie une prime pour {chef}. Le monstre a été vu sur cette case.",
+   "journal": [
+    "{lieu} offre une récompense à qui tuera {chef}.",
+    "Avis de prime : {chef} terrorise {zone}. {lieu} paiera le chasseur."
+   ],
+   "fin": "Personne n'a tué {chef} : d'autres aventuriers tentent leur chance.",
+   "si_evite": null,
+   "tri_app": "v1"
+  },
+  {
+   "id": "croisade",
+   "nom": "Croisade",
+   "rumeur_loin": "On dit que l'Église lève une armée, {direction}.",
+   "rumeur_zone": "{faction} rassemble des croisés pour marcher sur {zone}.",
+   "rumeur_proche": "Les croisés de {faction} marcheront sur {lieu} dans {jours} jours.",
+   "journal": [
+    "{faction} lance une croisade contre {lieu}.",
+    "Une armée sainte quitte les temples : {faction} marche sur {lieu}."
+   ],
+   "fin": "La croisade est terminée.",
+   "si_evite": null,
+   "tri_app": "patch",
+   "utilise_par": "Les pèlerins, La montée du nécromancien, Le prophète"
+  },
+  {
+   "id": "mariage_princier",
+   "nom": "Mariage princier",
+   "rumeur_loin": "Les cloches sonneront bientôt pour un mariage princier, {direction}.",
+   "rumeur_zone": "{lieu} et {lieu_b} préparent un mariage qui unira leurs maisons.",
+   "rumeur_proche": "Le cortège de la mariée partira de {lieu} pour {lieu_b} dans {jours} jours.",
+   "journal": [
+    "Mariage princier : les maisons de {lieu} et {lieu_b} sont unies.",
+    "On festoie à {lieu} : un mariage scelle l'alliance avec {lieu_b}."
+   ],
+   "fin": null,
+   "si_evite": "Le mariage entre {lieu} et {lieu_b} n'aura pas lieu.",
+   "tri_app": "patch",
+   "utilise_par": "Le mariage trahi"
+  },
+  {
+   "id": "secession_village",
+   "nom": "Sécession d'un village",
+   "rumeur_loin": "Un village refuserait de payer l'impôt, {direction}.",
+   "rumeur_zone": "{lieu} gronde contre l'impôt de {faction}.",
+   "rumeur_proche": "{lieu} va déclarer son indépendance d'ici {jours} jours.",
+   "journal": [
+    "{lieu} déclare son indépendance et cherche un nouveau protecteur.",
+    "Lassé de payer, {lieu} rompt avec {faction}."
+   ],
+   "fin": null,
+   "si_evite": "{lieu} reste fidèle : l'impôt a été baissé ou le village défendu.",
+   "tri_app": "patch",
+   "utilise_par": "Les colons, La révolte, Le prophète"
+  },
+  {
+   "id": "extinction_locale",
+   "nom": "Extinction locale",
+   "rumeur_loin": "Les chasseurs disent qu'une espèce se fait rare, {direction}.",
+   "rumeur_zone": "Il ne reste presque plus de {espece} dans {zone}.",
+   "rumeur_proche": "Les derniers {espece} de {zone} vivent près de {lieu}.",
+   "journal": [
+    "Les {espece} ont disparu de {zone}.",
+    "Plus aucun {espece} dans {zone} : leurs proies vont se multiplier."
+   ],
+   "fin": null,
+   "si_evite": "Les derniers {espece} ont été épargnés : ils se reproduiront de nouveau.",
+   "tri_app": "patch",
+   "utilise_par": "La bête de la région"
+  },
+  {
+   "id": "zone_magie_sauvage",
+   "nom": "Zone de magie sauvage",
+   "rumeur_loin": "Des mages se plaignent que leurs sorts tournent mal, {direction}.",
+   "rumeur_zone": "La magie devient folle dans {zone}.",
+   "rumeur_proche": "Autour de {lieu}, chaque sort peut avoir un effet imprévu.",
+   "journal": [
+    "La magie devient sauvage dans {zone} : chaque sort lancé peut mal tourner.",
+    "Des éclairs de couleur et des sorts déréglés : {zone} est devenue une zone de magie sauvage."
+   ],
+   "fin": "La magie de {zone} est redevenue stable.",
+   "si_evite": "L'objet qui déréglait la magie a été détruit. {zone} est calme.",
+   "tri_app": "patch",
+   "utilise_par": "La tour du mage"
+  },
+  {
+   "id": "ouverture_faille",
+   "nom": "Ouverture d'une faille",
+   "rumeur_loin": "Le ciel s'est déchiré {direction}, dit-on.",
+   "rumeur_zone": "Une faille vers un autre plan s'est ouverte dans {zone}.",
+   "rumeur_proche": "Une faille s'est ouverte près de {lieu} : des {espece} en sortent.",
+   "journal": [
+    "Une faille s'ouvre près de {lieu} : des {espece} en sortent.",
+    "Le monde se déchire dans {zone}. Des {espece} franchissent la faille."
+   ],
+   "fin": null,
+   "si_evite": "La faille de {lieu} est refermée.",
+   "tri_app": "patch",
+   "utilise_par": "La tour du mage"
+  }
+ ]
+}

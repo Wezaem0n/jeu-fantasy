@@ -1,0 +1,61 @@
+== 1. Premier passage (moral normal partout) ==
+Defense sans heros jouee par le moteur, 200 combats par ligne. r = XP garnison / XP raid (sans murs).
+Garnison       Raid                    r XP r ajust.  formule | sans mur palis.+2  mur. +5 | formule x1,25   x1,5
+garde 4        gobelin 2               1.00     1.33      50% |      73%      80%      86% |           66%    77%
+garde 4        gobelin 4               0.50     0.50      11% |      42%      52%      72% |           20%    30%
+garde 8        gobelin 4               1.00     1.25      50% |      70%      70%      78% |           66%    77%
+garde 6        orc 1                   1.50     3.00      77% |      77%      82%      90% |           87%    92%
+garde 4        orc 1                   1.00     2.00      50% |      80%      81%      89% |           66%    77%
+garde 8        orc 2                   1.00     1.67      50% |      74%      73%      84% |           66%    77%
+garde 12       orc 2                   1.50     3.00      77% |      72%      79%      84% |           87%    92%
+garde 16       orc 2 + gobelin 4       1.00     2.00      50% |      63%      64%      70% |           66%    77%
+garde 20       ogre 1                  1.11     4.44      58% |      72%      74%      82% |           73%    82%
+garde 18       ogre 1                  1.00     4.00      50% |      74%      70%      84% |           66%    77%
+garde 12       hobgobelin 4            0.75     1.12      30% |      66%      67%      82% |           45%    59%
+veteran 1      orc 7                   1.00     0.40      50% |      32%      34%      62% |           66%    77%
+veteran 1      orc 4                   1.75     0.88      84% |      67%      71%      95% |           91%    95%
+veteran 2      ogre 3                  1.04     0.78      53% |      48%      62%      86% |           69%    79%
+veteran 2      ogre 2                  1.56     1.56      79% |      80%      92%      96% |           88%    93%
+veteran 3      ogre 4 + orc 3          1.00     0.80      50% |      51%      61%      84% |           66%    77%
+veteran 4      ogre 6                  1.04     1.04      53% |      44%      51%      76% |           69%    79%
+veteran 4      ogre 4 + hobgobelin 6   1.17     0.93      61% |      51%      55%      86% |           76%    84%
+veteran 6      ogre 9                  1.04     0.83      53% |      46%      50%      74% |           69%    79%
+veteran 5      ogre 6 + orc 8          1.00     0.67      50% |      50%      57%      78% |           66%    77%
+
+== 2. Calage (moral avec avantage pour les defenseurs derriere des murs ; colonnes : sans mur, palissade +2, muraille +5) ==
+garde  4 gobelin 2                r  1.00 raj  1.33 |   73%   90%   94%
+garde  4 gobelin 4                r  0.50 raj  0.50 |   42%   70%   90%
+garde  8 gobelin 4                r  1.00 raj  1.25 |   70%   91%   92%
+garde  2 gobelin 4                r  0.25 raj  0.19 |   20%   28%   55%
+garde  4 orc 1                    r  1.00 raj  2.00 |   80%   89%   94%
+garde  2 orc 1                    r  0.50 raj  0.75 |   48%   66%   80%
+garde  8 orc 2                    r  1.00 raj  1.67 |   74%   88%   92%
+garde  4 orc 2                    r  0.50 raj  0.67 |   40%   68%   80%
+garde 16 orc 2 + gobelin 4        r  1.00 raj  2.00 |   63%   84%   89%
+garde 18 ogre 1                   r  1.00 raj  4.00 |   74%   90%   90%
+garde  9 ogre 1                   r  0.50 raj  1.25 |   60%   88%   88%
+garde 12 hobgobelin 4             r  0.75 raj  1.12 |   66%   90%   92%
+garde  6 hobgobelin 4             r  0.38 raj  0.38 |   36%   64%   82%
+veteran  1 orc 7                    r  1.00 raj  0.40 |   32%   34%   62%
+veteran  1 orc 4                    r  1.75 raj  0.88 |   67%   71%   95%
+veteran  1 orc 2                    r  3.50 raj  2.33 |   97%   99%  100%
+veteran  2 ogre 3                   r  1.04 raj  0.78 |   48%   64%   92%
+veteran  2 ogre 2                   r  1.56 raj  1.56 |   80%   97%   98%
+veteran  1 ogre 3                   r  0.52 raj  0.26 |    6%   14%   47%
+veteran  3 ogre 4 + orc 3           r  1.00 raj  0.80 |   51%   68%   92%
+veteran  4 ogre 6                   r  1.04 raj  1.04 |   44%   62%   88%
+veteran  4 ogre 4 + hobgobelin 6    r  1.17 raj  0.93 |   51%   64%   96%
+veteran  6 ogre 9                   r  1.04 raj  0.83 |   46%   62%   89%
+veteran  5 ogre 6 + orc 8           r  1.00 raj  0.67 |   50%   64%   86%
+veteran  3 ogre 9                   r  0.52 raj  0.41 |   10%   33%   47%
+r XP: p = (a r)^k / (1 + (a r)^k), k = 1.64, a = 1.29, ecart type 16%
+   palissade: multiplicateur median 2.35 (quartiles 1.02 - 2.85)
+   muraille: multiplicateur median 3.42 (quartiles 2.66 - 4.25)
+r ajuste: p = (a r)^k / (1 + (a r)^k), k = 1.44, a = 1.25, ecart type 9%
+   palissade: multiplicateur median 1.72 (quartiles 1.27 - 2.67)
+   muraille: multiplicateur median 3.83 (quartiles 2.85 - 5.37)
+
+Proposition (Provisoire) : p = x^1,5 / (1 + x^1,5), x = 1,25 x r ajuste x murs ; murs : aucun 1, palissade 1,75, muraille 3,5.
+r ajuste = (XP garnison x mult(nombre)) / (XP raid x mult(nombre)), mult D&D = 1 ; 1,5 ; 2 (3-6) ; 2,5 (7-10) ; 3 (11-14) ; 4 (15+).
+Sans les nombres d'unites : p = (1,3 r m)^1,6 / (1 + ...), r en XP bruts, palissade m = 2, muraille m = 3,5 (ecart type 16 %).
+Scripts : sim_raids.py, calage_raids.py (python3 calage_raids.py 200 avantage).

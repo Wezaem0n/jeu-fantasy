@@ -1,0 +1,69 @@
+{
+ "_statut": "Règle Validée par Alexandre le 15 décembre (pool de PNJ, une seule règle avec ou sans ville, remplace R2 et les candidats d'auberge) ; chiffres Proposés (fil [03] avec [05]).",
+ "population_de_depart": {
+  "source": "chiffres de [05] (nomade_v1.json, pool_pnj) : 1 PNJ par village non hostile avec auberge, 2 à la plaque tournante, 3 par ville de faction non hostile (dont 1 de la classe de la faction) ; ville du joueur : règle du jour 1 (niveaux 1 à 3)"
+ },
+ "niveau": {
+  "formule": "niveau(jour) = arrondi(m × niveau_normal(jour)), au moins 1",
+  "m": "tiré une fois pour toutes : uniforme 0,5 à 1,0 ; 1 aventurier sur 10 a m = 1,2 (les forts, plutôt dans les villes de faction et la plaque tournante)",
+  "progression": "le 1er de chaque mois : niveau = max(niveau actuel ; arrondi(m × niveau_normal(jour))) (calage [05]) ; l'XP suit le niveau",
+  "niveau_normal": "courbe de [01] (L_norm × r, r = 0,78 après le jour 90, Provisoire)",
+  "exemples": {
+   "1": {
+    "m_0.5": 1,
+    "m_0.75": 2,
+    "m_1.0": 3,
+    "m_1.2": 3
+   },
+   "30": {
+    "m_0.5": 6,
+    "m_0.75": 9,
+    "m_1.0": 12,
+    "m_1.2": 15
+   },
+   "120": {
+    "m_0.5": 10,
+    "m_0.75": 15,
+    "m_1.0": 20,
+    "m_1.2": 24
+   },
+   "300": {
+    "m_0.5": 16,
+    "m_0.75": 24,
+    "m_1.0": 32,
+    "m_1.2": 38
+   },
+   "600": {
+    "m_0.5": 23,
+    "m_0.75": 34,
+    "m_1.0": 45,
+    "m_1.2": 54
+   },
+   "1200": {
+    "m_0.5": 32,
+    "m_0.75": 48,
+    "m_1.0": 64,
+    "m_1.2": 76
+   }
+  }
+ },
+ "arrivees": {
+  "rythme": "1 par mois pour 5 lieux non hostiles de la carte (au moins 1 par mois), dans un lieu à 40 cases ou moins du groupe ; au plus 3 PNJ non recrutés par lieu, le plus ancien part",
+  "niveau_de_base": "m × niveau_normal(jour), m tiré comme au départ (0,5 à 1,0 ; 1,2 une fois sur 10), au lieu de 0,5 fixe",
+  "attires_par_le_groupe": "1 arrivée sur 4 : niveau max(√(L̄² − 670), m × niveau_normal) (plancher de R2, erreur E5)"
+ },
+ "departs": {
+  "recrute": "quitte la liste",
+  "pas_recrute_90_jours": "part vers un autre village (rumeur à la taverne)",
+  "mort": "un aventurier peut mourir dans un événement ou une histoire (fil [04])"
+ },
+ "recrutement": {
+  "cout": "1 action sur place ; prime et salaire inchangés (prime max(50 N, 5 N²), salaire 3 × 1,06^N, Validé)",
+  "solde_impayee": "−3 d'affinité par jour, départ au 7e jour",
+  "groupe": "héros + 3 compagnons, 4 unités sur un plan (R1, R9)"
+ },
+ "remplace_R2": "Oui (Validé le 15 décembre). La formule √(L̄² − 670) ne reste que pour les arrivées attirées par le groupe (Proposé).",
+ "repos_et_soins": "payants à l'auberge (Alexandre, 15 déc.) : prix à fixer par [05]",
+ "R3": "le rattrapage XP ×3 s'applique dès le recrutement, jusqu'au niveau moyen du groupe ; il ne s'applique pas aux PNJ non recrutés (ils suivent seulement leur courbe)",
+ "ville_du_joueur": "l'auberge attire 1 PNJ du pool par semaine (le plus proche à 40 cases ou moins, qui vient s'y installer), au lieu de 1d3 candidats créés ; sans auberge, rien. Une seule règle pour les deux modes."
+}

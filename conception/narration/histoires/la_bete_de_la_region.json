@@ -1,0 +1,211 @@
+{
+ "id": "la_bete_de_la_region",
+ "nom": "La bête de la région",
+ "tri": "V1",
+ "chance_pct": 80,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": true,
+  "fenetres_2_5": false,
+  "finale": false
+ },
+ "role_joueur": "VILLAGE",
+ "roles": {
+  "VILLAGE": {
+   "type": "village",
+   "choix": "un village PNJ à 40 cases ou moins de la capitale, ou un village du joueur ; de préférence celui dont la zone a une espèce de bête au plafond depuis 2 mois (condition de l'événement pullulement)"
+  },
+  "BETE": {
+   "type": "espece",
+   "filtre": "Bêtes (type bete du bestiaire V1), sinon monstruosité non intelligente",
+   "choix": "l'espèce de bête de zone(VILLAGE) la plus proche de son plafond ; s'il n'y en a pas, une bête des rencontres du biome de la zone"
+  },
+  "DRUIDES": {
+   "type": "faction",
+   "valeur": "cercle_druidique"
+  },
+  "DRUIDE": {
+   "type": "pnj",
+   "choix": "druide de passage, posé au village à l'étape 3"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "pullulement",
+   "type": "fort",
+   "texte": "Les {BETE} sont partout autour de {VILLAGE}.",
+   "effets": [
+    {
+     "op": "plafond",
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "facteur": 2,
+     "jusqu_a": "fin"
+    },
+    {
+     "op": "renforcer",
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "facteur": 2
+    },
+    {
+     "op": "rencontres",
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "facteur": 2,
+     "jusqu_a": "fin"
+    },
+    {
+     "op": "poser_groupe",
+     "role": "MEUTE",
+     "espece": "{BETE}",
+     "force": "etape",
+     "ou": "3 à 6 cases de {VILLAGE}",
+     "repaire": false,
+     "comportement": "attaque {VILLAGE} 10 jours après l'étape s'il vit encore"
+    }
+   ],
+   "quete": {
+    "type": "chasser",
+    "taille": "petite",
+    "titre": "Les {BETE} de {VILLAGE}",
+    "cible": {
+     "groupe": "MEUTE"
+    },
+    "texte": "Les {BETE} rôdent jusqu'aux portes. Abattez la meute avant qu'elle n'entre.",
+    "echec": "la meute attaque {VILLAGE} (village PNJ : −2 % d'habitants ; village du joueur : règle des raids de [05])"
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 1,
+   "evenement": "prime_monstre",
+   "type": "fond",
+   "texte": "{VILLAGE} paie par tête de {BETE}.",
+   "effets": [
+    {
+     "op": "prime",
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "po_par_tete": "10 % de l'XP du monstre",
+     "payeur": "{VILLAGE}",
+     "jusqu_a": "etape 3"
+    }
+   ],
+   "quete": {
+    "type": "chasser",
+    "taille": "petite",
+    "titre": "La prime de {VILLAGE}",
+    "cible": {
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "nombre": "la moitié du compteur de la zone, au moins 3"
+    },
+    "texte": "Rapportez des têtes : la prime court jusqu'à la fin de la saison."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 4,
+   "evenement": "extinction_locale",
+   "type": "fond",
+   "si": {
+    "compteur": {
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "op": "<=",
+     "valeur": 3
+    }
+   },
+   "sinon": "l'étape n'a pas lieu : la population a tenu ; la fin s'évalue quand même",
+   "texte": "Il ne reste presque plus de {BETE}.",
+   "effets": [
+    {
+     "op": "journal",
+     "texte": "Un druide demande d'épargner les derniers {BETE}."
+    }
+   ],
+   "quete": {
+    "type": "sauver",
+    "taille": "petite",
+    "donneur": "DRUIDE",
+    "titre": "Les derniers {BETE}",
+    "cible": {
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "condition": "au moins 2 {BETE} vivants dans la zone à l'échéance, et aucun tué par le joueur pendant la quête"
+    },
+    "texte": "Il n'en reste que quelques-uns. Laissez-les vivre, et chassez ceux qui les traquent."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 3 + 30 jours",
+ "fins": [
+  {
+   "id": "equilibre",
+   "nom": "Équilibre",
+   "defaut": true,
+   "condition": {
+    "compteur": {
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "op": ">=",
+     "valeur": 2
+    }
+   },
+   "consequences": [
+    {
+     "op": "plafond",
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "facteur": 1,
+     "jusqu_a": "permanent"
+    },
+    {
+     "op": "reproduction",
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "etat": "lente"
+    }
+   ],
+   "reputation": {
+    "{DRUIDES}": 1
+   },
+   "texte": "Les {BETE} se reproduisent à nouveau, lentement."
+  },
+  {
+   "id": "disparition",
+   "nom": "Disparition",
+   "defaut": false,
+   "condition": {
+    "compteur": {
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "op": "<=",
+     "valeur": 1
+    }
+   },
+   "consequences": [
+    {
+     "op": "reproduction",
+     "espece": "{BETE}",
+     "zone": "zone(VILLAGE)",
+     "etat": "arretee"
+    },
+    {
+     "op": "plafond",
+     "espece": "proies de {BETE} (bêtes de FP inférieur de la zone)",
+     "zone": "zone(VILLAGE)",
+     "facteur": 1.2,
+     "jusqu_a": "permanent"
+    }
+   ],
+   "reputation": {
+    "{DRUIDES}": -2
+   },
+   "texte": "Plus de {BETE} dans la zone. Leurs proies se multiplient."
+  }
+ ]
+}

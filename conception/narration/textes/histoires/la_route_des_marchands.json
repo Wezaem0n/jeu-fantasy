@@ -1,0 +1,68 @@
+{
+ "titre": "La route des marchands",
+ "intro": "{VILLE_A} et {VILLE_B} ouvrent une route commerciale. Les premières caravanes prennent la route.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "On trace une route entre {VILLE_A} et {VILLE_B}.",
+   "journal": "Une route relie désormais {VILLE_A} et {VILLE_B}. Les prix baissent un peu.",
+   "quete": null,
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": "Les caravaniers de {VILLE_A} parlent d'une bande qui s'installe près de la route.",
+   "rumeur_7j": "On a vu des hommes armés le long de la route de {VILLE_B}.",
+   "journal": "Des {BANDITS} ont attaqué une caravane sur la route de {VILLE_B}.",
+   "quete": {
+    "offre": "Ils ont pris trois chariots et tué un cocher. La prochaine caravane part dans une semaine. Accompagnez-la, ou trouvez leur camp.",
+    "accepter": "Je préviens les cochers. Ils seront contents d'avoir de l'escorte.",
+    "refuser": "Alors je ne sais pas si la route survivra à l'hiver.",
+    "rappel": "Escorter la caravane de {VILLE_A} à {VILLE_B}.",
+    "reussite": "La caravane est arrivée entière. La route vivra.",
+    "echec": "La caravane n'est jamais arrivée. Plus personne ne veut prendre la route."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {VILLE_B}, on ne trouve plus de {RESSOURCE}.",
+   "journal": "{VILLE_B} manque de {RESSOURCE}. Les prix y ont doublé.",
+   "quete": {
+    "offre": "Plus un grain de {RESSOURCE} à vendre ici. Apportez-en, je paie le double du prix normal.",
+    "accepter": "Faites vite, avant qu'un autre ne vous devance.",
+    "refuser": "Dommage. Quelqu'un d'autre fera fortune.",
+    "rappel": "Livrer du {RESSOURCE} à {VILLE_B}.",
+    "reussite": "Parfait. Comme promis : le double, et un peu plus.",
+    "echec": "Trop tard. La pénurie a fait ses dégâts."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 4,
+   "rumeur_30j": null,
+   "rumeur_7j": "Les marchands de toute la région convergent vers {VILLE_A} pour une foire.",
+   "journal": "La route a tenu : une grande foire s'ouvre à {VILLE_A}.",
+   "quete": null,
+   "choix": null,
+   "si_sautee": "La route n'est pas sûre : pas de foire cette année."
+  }
+ ],
+ "fins": {
+  "route_coupee": {
+   "journal": "La route de {VILLE_B} est coupée.",
+   "epilogue": "Les caravanes ne passent plus entre {VILLE_A} et {VILLE_B}. Chacune vit sur ses réserves, et tout coûte un peu plus cher."
+  },
+  "route_sure": {
+   "journal": "La route entre {VILLE_A} et {VILLE_B} est sûre.",
+   "epilogue": "Les caravanes passent sans escorte. Les prix ont baissé dans les deux villes, et les marchands disent votre nom avec respect."
+  }
+ },
+ "id": "la_route_des_marchands",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/la_route_des_marchands.json, plus {heros}."
+}

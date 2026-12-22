@@ -1,0 +1,77 @@
+{
+ "_statut": "Proposé (fil [03], 10 décembre). Vérification des licences des 6 classes de l'app sans progression SRD, et versions originales pour le patch. Ce n'est pas un avis juridique : à faire relire avant une sortie commerciale. Rien n'est Validé.",
+ "principe": "Le SRD 5.1 (et le SRD 5.2 de 2024) est sous licence CC-BY-4.0 : on peut tout en reprendre, avec la mention d'attribution. Hors SRD, les règles de jeu en elles-mêmes ne sont en général pas protégées, mais les noms, les textes et l'agencement précis d'une classe publiée le sont, et certains noms sont des marques. On garde donc des mécaniques génériques, avec des noms, des textes et des chiffres à nous.",
+ "attribution_srd": "This work includes material taken from the System Reference Document 5.1 (\"SRD 5.1\") by Wizards of the Coast LLC, available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License.",
+ "classes": [
+  {
+   "fiche_app": "Artificier (Alchimiste, Armurier, Artilleur, Forgeron de bataille)",
+   "source": "Wizards of the Coast (Eberron, Tasha's Cauldron of Everything) ; absent du SRD 5.1 et 5.2",
+   "risque": "élevé",
+   "probleme": "Le nom de la classe, les 4 spécialités et les noms de capacités (Infusions, Le bon outil, Éclair de génie, Objet de stockage de sort, Âme de l'artifice…) viennent du livre ; les nombres d'infusions de la trame du matin étaient ceux du livre.",
+   "version_originale": {
+    "nom": "Ingénieur runique",
+    "idee": "Il grave des runes sur les objets du groupe et sur la ville. Demi-lanceur à l'Intelligence, magie dès le rang 1.",
+    "ateliers": {
+     "Rempart": "armure gravée, défense et attaque supplémentaire",
+     "Fondeur": "un serviteur de fer qui combat à ses côtés, attaque supplémentaire",
+     "Graveur de sceaux": "sceaux de zone qui ralentissent ou blessent"
+    },
+    "ressource": "runes actives 2 → 8, runes connues 4 → 8, harmonisations 3 → 4",
+    "lien_avec_le_jeu": "au rang 10, une rune peut être gravée sur un bâtiment de la ville (effet à chiffrer avec [05])"
+   }
+  },
+  {
+   "fiche_app": "Chasseur de sang",
+   "source": "Matthew Mercer / Critical Role, publié sur la DMs Guild ; marque et contenu protégés, hors licence ouverte",
+   "risque": "élevé",
+   "probleme": "Blood Hunter, Crimson Rite, Blood Curses, Hemocraft et les Ordres viennent de ce produit, ainsi que la progression du dé (d4, d6, d8, d10 aux niveaux 1, 5, 11, 17) reprise dans la trame du matin. La description de l'app cite Critical Role.",
+   "version_originale": {
+    "nom": "Saigneur",
+    "idee": "Guerrier qui paie de son sang : une lame saignante en action bonus, des signes en réaction, tout payé en PV.",
+    "voies": {
+     "Fer rouge": "encaisse, regagne des PV en frappant",
+     "Veine": "donne son sang pour soigner un allié",
+     "Sang noir": "peur et contrôle"
+    },
+    "ressource": "lame saignante d6 → d8 (rang 6) → d10 (12) → 2d6 (18), coût = rang en PV, gratuite au rang 20 ; signes 1 → 5"
+   }
+  },
+  {
+   "fiche_app": "Mystique / Psion (version test)",
+   "source": "Wizards of the Coast, Unearthed Arcana 2017 (Mystic) et playtests du Psion ; textes d'essai, sans licence",
+   "risque": "moyen",
+   "probleme": "Le mot « psion » est générique, mais les disciplines, talents et ordres de la trame suivent le Mystic.",
+   "version_originale": {
+    "nom": "Psion",
+    "idee": "Lanceur complet à l'Intelligence. Ses pouvoirs sont des sorts de l'app sans composantes, pris dans une liste psychique (enchantement, divination, illusion, sorts de force du Magicien) : rien de nouveau à coder.",
+    "voies": {
+     "Télépathe": "liens mentaux et contrôle",
+     "Télékinésiste": "force et déplacement",
+     "Voyant": "divination et esquive"
+    },
+    "ressource": "la mana d'un lanceur complet ; Révélation (un sort de niveau 6 à 9 par repos long) à partir du rang 11"
+   }
+  },
+  {
+   "fiche_app": "Classes de comparses : Expert, Lanceur de sorts, Guerrier",
+   "source": "Wizards of the Coast (Essentials Kit, Tasha's) ; absentes du SRD",
+   "risque": "moyen",
+   "probleme": "Le principe de classes simplifiées pour les compagnons est générique, mais les noms des 3 classes, les rôles (guérisseur, mage, prodige) et des capacités comme Utile ou Inspirant viennent du livre.",
+   "version_originale": {
+    "noms": {
+     "Compagnon : Spécialiste": "remplace Expert",
+     "Compagnon : Adepte": "remplace Lanceur de sorts, listes Soigneur (Clerc) ou Arcaniste (Magicien)",
+     "Compagnon : Soldat": "remplace Guerrier"
+    },
+    "idee": "Des capacités reprises du SRD (Second souffle, Ruse, Esquive instinctive, Dérobade, Talent fiable, Insaisissable, Coup de chance, Indomptable, Critique amélioré, Survivant), rangées dans une progression à nous ; attaque supplémentaire au rang 5.",
+    "usage": "classes simples pour les compagnons que le joueur ne veut pas gérer en détail"
+   }
+  }
+ ],
+ "a_faire": [
+  "Remplacer dans l'app les descriptions de ces 4 fiches, qui citent encore Infusions, Rite cramoisi, Critical Role et Arcanes exhumés (à faire par [00], qui publie l'app).",
+  "Mettre la mention d'attribution du SRD 5.1 dans les crédits du jeu.",
+  "Faire relire par un juriste avant une sortie commerciale ; c'est d'autant plus utile pour les noms de monstres et de sorts hors SRD dans le reste de l'app."
+ ],
+ "fichier_des_niveaux": "classes_patch_par_niveau.json (régénéré avec ces versions)"
+}

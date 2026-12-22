@@ -1,0 +1,145 @@
+
+=== Regle actuelle : fenetres strictes, finale au hasard parmi les invasions tirees, 18 histoires V1 ===
+Histoires par partie : moyenne 12.0, min 8, max 17 ; ajoutees par la seed : 2.51 par partie
+Avant la finale : 3.6 histoires par an ; apres la finale (courbe gelee, 9 ans simules) : 2.8 par an
+Histoires qui visent le joueur : 8.2 par partie ; parties avec deux temps forts contre le joueur a moins de 30 jours : 0
+Finale : la_montee_du_necromancien 51%, la_horde 24%, le_reveil_du_dragon 24%
+Fenetre 1 : la_route_des_marchands 22%, la_bete_de_la_region 22%, les_colons 21%, les_pelerins 21%, la_ruee_vers_l_or 14%
+Fenetre 2 : le_siege 30%, la_malediction_de_la_lune 28%, la_guerre_de_succession 26%, la_montee_du_necromancien 6%, le_reveil_du_dragon 5%, la_horde 5%
+Fenetre 3 : le_siege 28%, la_guerre_de_succession 25%, la_malediction_de_la_lune 23%, la_horde 10%, la_montee_du_necromancien 8%, le_reveil_du_dragon 7%
+Fenetre 4 : la_guerre_de_succession 22%, la_malediction_de_la_lune 22%, le_siege 20%, la_horde 13%, le_reveil_du_dragon 12%, la_montee_du_necromancien 11%
+Fenetre 5 : la_horde 20%, le_reveil_du_dragon 19%, la_guerre_de_succession 17%, la_montee_du_necromancien 16%, la_malediction_de_la_lune 15%, le_siege 13%
+Suites de fenetres (1 a 5 + finale) : 609 differentes sur 1000 parties ; 390 parties ont une suite que personne d'autre n'a ; la plus frequente revient 10 fois
+Similarite de deux parties (Jaccard des histoires) : moyenne 0.60, parties identiques 0.1%
+Presence de chaque histoire : la_montee_du_necromancien 92%, le_siege 91%, la_guerre_de_succession 91%, la_malediction_de_la_lune 88%, la_revolte 81%, les_aventuriers_rivaux 80%, les_colons 80%, les_pelerins 79%, la_bete_de_la_region 79%, la_route_des_marchands 78%, la_horde 71%, le_reveil_du_dragon 68%, le_prophete 52%, la_ruee_vers_l_or 51%, le_fleau 49%, la_tour_du_mage 25%, le_mariage_trahi 24%, l_artefact_convoite 24%
+Roles remplis a moins de 85 % de la force voulue : la_malediction_de_la_lune/LOUP 8, la_bete_de_la_region/BETE 6
+Qui remplit les roles monstres :
+  la_bete_de_la_region/BETE : Hibours (owlbear) 285, Manticore 268, Lion 32, Araignée géante 31, Ours (brun, noir, polaire) 30, Harpie 27
+  la_horde/HORDE : Ogre 710
+  la_malediction_de_la_lune/LOUP : Loup-garou 880
+  la_montee_du_necromancien/NECROMANCIEN : Liche 513, PNJ mages (mage, archimage) 132, Chevalier de la mort 85, Seigneur momie 73, Demi-liche 71, Vampire 41
+  la_tour_du_mage/CREATURES : Gargouille 250
+  le_reveil_du_dragon/DRAGON : Dragon rouge adulte 436, Dragon rouge jeune 102, Dragon vert adulte 85, Dragon rouge dragonnet 28, Dragon vert jeune 26
+  les_aventuriers_rivaux/MONSTRE : Géant de pierre 142, Roc 109, Jotun 86, Sylvanien (treant) 72, Vampire 69, Géant des tempêtes 68
+  les_colons/MONSTRE : Jotun 125, Géant de pierre 93, Rakshasa 79, Géant des tempêtes 75, Géant des nuages 64, Sylvanien (treant) 51
+
+=== Regle stricte, finale a chances egales, 18 histoires V1 ===
+Histoires par partie : moyenne 12.0, min 8, max 17 ; ajoutees par la seed : 2.52 par partie
+Avant la finale : 3.6 histoires par an ; apres la finale (courbe gelee, 9 ans simules) : 2.8 par an
+Histoires qui visent le joueur : 8.2 par partie ; parties avec deux temps forts contre le joueur a moins de 30 jours : 0
+Finale : le_reveil_du_dragon 34%, la_horde 33%, la_montee_du_necromancien 33%
+Fenetre 1 : la_route_des_marchands 22%, la_bete_de_la_region 22%, les_colons 21%, les_pelerins 21%, la_ruee_vers_l_or 14%
+Fenetre 2 : le_siege 26%, la_malediction_de_la_lune 23%, la_guerre_de_succession 21%, la_montee_du_necromancien 14%, le_reveil_du_dragon 8%, la_horde 8%
+Fenetre 3 : le_siege 24%, la_guerre_de_succession 22%, la_malediction_de_la_lune 21%, la_montee_du_necromancien 14%, la_horde 10%, le_reveil_du_dragon 9%
+Fenetre 4 : la_guerre_de_succession 22%, la_malediction_de_la_lune 22%, le_siege 20%, la_montee_du_necromancien 14%, la_horde 11%, le_reveil_du_dragon 10%
+Fenetre 5 : la_guerre_de_succession 22%, la_malediction_de_la_lune 18%, le_siege 18%, la_montee_du_necromancien 16%, le_reveil_du_dragon 14%, la_horde 13%
+Suites de fenetres (1 a 5 + finale) : 711 differentes sur 1000 parties ; 501 parties ont une suite que personne d'autre n'a ; la plus frequente revient 6 fois
+Similarite de deux parties (Jaccard des histoires) : moyenne 0.59, parties identiques 0.1%
+Presence de chaque histoire : la_montee_du_necromancien 91%, le_siege 88%, la_guerre_de_succession 88%, la_malediction_de_la_lune 85%, la_revolte 81%, les_aventuriers_rivaux 80%, les_colons 80%, les_pelerins 79%, la_bete_de_la_region 79%, la_route_des_marchands 78%, le_reveil_du_dragon 75%, la_horde 75%, le_prophete 52%, la_ruee_vers_l_or 51%, le_fleau 49%, la_tour_du_mage 25%, le_mariage_trahi 24%, l_artefact_convoite 24%
+Roles remplis a moins de 85 % de la force voulue : la_malediction_de_la_lune/LOUP 7, la_bete_de_la_region/BETE 6
+Qui remplit les roles monstres :
+  la_bete_de_la_region/BETE : Hibours (owlbear) 285, Manticore 268, Lion 32, Araignée géante 31, Ours (brun, noir, polaire) 30, Harpie 27
+  la_horde/HORDE : Ogre 746
+  la_malediction_de_la_lune/LOUP : Loup-garou 847
+  la_montee_du_necromancien/NECROMANCIEN : Liche 330, PNJ mages (mage, archimage) 283, Seigneur momie 84, Demi-liche 78, Chevalier de la mort 78, Vampire 55
+  la_tour_du_mage/CREATURES : Gargouille 250
+  le_reveil_du_dragon/DRAGON : Dragon rouge adulte 476, Dragon rouge jeune 114, Dragon vert adulte 78, Dragon vert jeune 41, Dragon rouge dragonnet 40
+  les_aventuriers_rivaux/MONSTRE : Géant de pierre 142, Roc 109, Jotun 86, Sylvanien (treant) 72, Vampire 69, Géant des tempêtes 68
+  les_colons/MONSTRE : Jotun 127, Géant de pierre 92, Rakshasa 80, Géant des tempêtes 75, Géant des nuages 63, Sylvanien (treant) 50
+
+=== Regle stricte, finale a chances egales, 23 histoires ===
+Histoires par partie : moyenne 12.9, min 8, max 19 ; ajoutees par la seed : 1.37 par partie
+Avant la finale : 3.9 histoires par an ; apres la finale (courbe gelee, 9 ans simules) : 3.5 par an
+Histoires qui visent le joueur : 8.5 par partie ; parties avec deux temps forts contre le joueur a moins de 30 jours : 0
+Finale : la_faille 25%, la_horde 25%, le_reveil_du_dragon 25%, la_montee_du_necromancien 25%
+Fenetre 1 : la_bete_de_la_region 22%, les_pelerins 22%, les_colons 21%, la_route_des_marchands 20%, la_ruee_vers_l_or 14%
+Fenetre 2 : l_hiver_sans_fin 23%, le_siege 16%, la_malediction_de_la_lune 13%, la_guerre_de_succession 12%, la_montee_du_necromancien 9%, l_etoile_tombee 6%, la_horde 6%, le_volcan 6%, le_reveil_du_dragon 5%, la_faille 4%
+Fenetre 3 : l_hiver_sans_fin 25%, la_guerre_de_succession 13%, la_malediction_de_la_lune 13%, le_siege 13%, la_montee_du_necromancien 11%, le_volcan 6%, l_etoile_tombee 5%, la_faille 5%, le_reveil_du_dragon 5%, la_horde 4%
+Fenetre 4 : l_hiver_sans_fin 13%, l_etoile_tombee 12%, le_volcan 12%, le_siege 12%, la_guerre_de_succession 10%, la_malediction_de_la_lune 9%, le_reveil_du_dragon 9%, la_horde 9%, la_faille 8%, la_montee_du_necromancien 7%
+Fenetre 5 : l_hiver_sans_fin 17%, le_siege 16%, la_guerre_de_succession 15%, la_malediction_de_la_lune 14%, la_montee_du_necromancien 11%, la_faille 6%, l_etoile_tombee 6%, le_volcan 6%, le_reveil_du_dragon 5%, la_horde 5%
+Suites de fenetres (1 a 5 + finale) : 978 differentes sur 1000 parties ; 956 parties ont une suite que personne d'autre n'a ; la plus frequente revient 2 fois
+Similarite de deux parties (Jaccard des histoires) : moyenne 0.47, parties identiques 0.0%
+Presence de chaque histoire : l_hiver_sans_fin 88%, les_aventuriers_rivaux 82%, les_pelerins 81%, la_route_des_marchands 81%, la_revolte 81%, la_bete_de_la_region 78%, les_colons 78%, la_montee_du_necromancien 69%, le_siege 64%, la_guerre_de_succession 58%, la_malediction_de_la_lune 56%, la_ruee_vers_l_or 51%, le_prophete 50%, le_reveil_du_dragon 49%, la_secheresse_et_le_feu 49%, la_horde 49%, la_faille 48%, le_fleau 48%, le_volcan 31%, l_etoile_tombee 30%, l_artefact_convoite 24%, le_mariage_trahi 24%, la_tour_du_mage 24%
+Roles remplis a moins de 85 % de la force voulue : la_bete_de_la_region/BETE 7, la_malediction_de_la_lune/LOUP 2
+Qui remplit les roles monstres :
+  l_etoile_tombee/MONSTRE : Géant de pierre 53, Seigneur momie 41, Ver pourpre 34, Androsphinx 34, Dracoliche 25, Géant des tempêtes 23
+  l_hiver_sans_fin/GEANT : Géant de pierre 231, Titan 190, Géant des nuages 183, Géant des tempêtes 133, Jotun 115, Troll 14
+  la_bete_de_la_region/BETE : Hibours (owlbear) 282, Manticore 266, Harpie 31, Ours (brun, noir, polaire) 30, Hippogriffe 27, Araignée géante 25
+  la_faille/CREATURES : Rakshasa 388, Gargouille 92
+  la_horde/HORDE : Ogre 486
+  la_malediction_de_la_lune/LOUP : Loup-garou 564
+  la_montee_du_necromancien/NECROMANCIEN : Liche 247, PNJ mages (mage, archimage) 238, Demi-liche 62, Seigneur momie 53, Chevalier de la mort 45, Vampire 44
+  la_tour_du_mage/CREATURES : Gargouille 235
+  le_reveil_du_dragon/DRAGON : Dragon rouge adulte 301, Dragon rouge jeune 83, Dragon vert adulte 58, Dragon vert jeune 26, Dragon rouge dragonnet 22
+  le_volcan/ELEMENTAIRES : Rakshasa 180, Gargouille 128
+  les_aventuriers_rivaux/MONSTRE : Géant de pierre 145, Roc 116, Jotun 93, Vampire 71, Sylvanien (treant) 68, Géant des tempêtes 66
+  les_colons/MONSTRE : Jotun 109, Géant de pierre 97, Géant des tempêtes 79, Rakshasa 68, Géant des nuages 58, Sylvanien (treant) 47
+
+=== Regle elargie, finale a chances egales, 18 histoires V1 ===
+Histoires par partie : moyenne 10.7, min 7, max 16 ; ajoutees par la seed : 1.15 par partie
+Avant la finale : 3.2 histoires par an ; apres la finale (courbe gelee, 9 ans simules) : 2.8 par an
+Histoires qui visent le joueur : 7.4 par partie ; parties avec deux temps forts contre le joueur a moins de 30 jours : 0
+Finale : le_reveil_du_dragon 34%, la_horde 33%, la_montee_du_necromancien 33%
+Fenetre 1 : la_route_des_marchands 22%, la_bete_de_la_region 22%, les_colons 21%, les_pelerins 21%, la_ruee_vers_l_or 14%
+Fenetre 2 : la_revolte 21%, le_siege 14%, le_prophete 12%, la_malediction_de_la_lune 12%, la_guerre_de_succession 10%, la_ruee_vers_l_or 8%, la_montee_du_necromancien 7%, la_tour_du_mage 6%, la_horde 5%, le_reveil_du_dragon 5%
+Fenetre 3 : la_revolte 21%, le_siege 13%, le_prophete 12%, la_malediction_de_la_lune 12%, la_guerre_de_succession 12%, la_montee_du_necromancien 9%, la_ruee_vers_l_or 9%, la_tour_du_mage 5%, le_reveil_du_dragon 4%, la_horde 3%
+Fenetre 4 : la_revolte 16%, la_tour_du_mage 14%, le_prophete 11%, la_guerre_de_succession 10%, le_siege 10%, la_malediction_de_la_lune 9%, le_reveil_du_dragon 8%, la_horde 8%, la_ruee_vers_l_or 8%, la_montee_du_necromancien 5%
+Fenetre 5 : la_revolte 17%, la_guerre_de_succession 15%, le_siege 13%, la_malediction_de_la_lune 13%, le_prophete 12%, la_ruee_vers_l_or 10%, la_montee_du_necromancien 9%, la_tour_du_mage 4%, la_horde 3%, le_reveil_du_dragon 3%
+Suites de fenetres (1 a 5 + finale) : 979 differentes sur 1000 parties ; 958 parties ont une suite que personne d'autre n'a ; la plus frequente revient 2 fois
+Similarite de deux parties (Jaccard des histoires) : moyenne 0.49, parties identiques 0.0%
+Presence de chaque histoire : la_revolte 86%, les_aventuriers_rivaux 80%, les_colons 80%, les_pelerins 79%, la_bete_de_la_region 79%, la_route_des_marchands 78%, la_montee_du_necromancien 69%, le_siege 59%, le_prophete 57%, la_guerre_de_succession 56%, la_ruee_vers_l_or 56%, le_reveil_du_dragon 54%, la_malediction_de_la_lune 54%, la_horde 53%, le_fleau 49%, la_tour_du_mage 30%, le_mariage_trahi 24%, l_artefact_convoite 24%
+Roles remplis a moins de 85 % de la force voulue : la_malediction_de_la_lune/LOUP 8, la_bete_de_la_region/BETE 4
+Qui remplit les roles monstres :
+  la_bete_de_la_region/BETE : Hibours (owlbear) 285, Manticore 268, Lion 32, Araignée géante 31, Ours (brun, noir, polaire) 30, Harpie 27
+  la_horde/HORDE : Ogre 531
+  la_malediction_de_la_lune/LOUP : Loup-garou 538
+  la_montee_du_necromancien/NECROMANCIEN : Liche 330, PNJ mages (mage, archimage) 184, Demi-liche 50, Seigneur momie 44, Vampire 41, Chevalier de la mort 41
+  la_tour_du_mage/CREATURES : Gargouille 296
+  le_reveil_du_dragon/DRAGON : Dragon rouge adulte 371, Dragon rouge jeune 66, Dragon vert adulte 61, Dragon rouge dragonnet 26, Dragon vert jeune 20
+  les_aventuriers_rivaux/MONSTRE : Géant de pierre 142, Roc 109, Jotun 86, Sylvanien (treant) 72, Vampire 69, Géant des tempêtes 68
+  les_colons/MONSTRE : Jotun 128, Géant de pierre 87, Géant des tempêtes 79, Rakshasa 78, Géant des nuages 65, Sylvanien (treant) 54
+
+=== Regle elargie, finale a chances egales, 23 histoires ===
+Histoires par partie : moyenne 12.3, min 7, max 19 ; ajoutees par la seed : 0.80 par partie
+Avant la finale : 3.7 histoires par an ; apres la finale (courbe gelee, 9 ans simules) : 3.5 par an
+Histoires qui visent le joueur : 8.2 par partie ; parties avec deux temps forts contre le joueur a moins de 30 jours : 0
+Finale : la_faille 25%, la_horde 25%, le_reveil_du_dragon 25%, la_montee_du_necromancien 25%
+Fenetre 1 : la_bete_de_la_region 22%, les_pelerins 22%, les_colons 21%, la_route_des_marchands 20%, la_ruee_vers_l_or 14%
+Fenetre 2 : la_revolte 16%, l_hiver_sans_fin 15%, le_siege 10%, le_prophete 9%, la_malediction_de_la_lune 9%, la_guerre_de_succession 8%, la_ruee_vers_l_or 7%, la_montee_du_necromancien 6%, le_volcan 4%, la_tour_du_mage 4%, la_horde 3%, la_faille 3%, le_reveil_du_dragon 3%, l_etoile_tombee 3%
+Fenetre 3 : l_hiver_sans_fin 17%, la_revolte 14%, le_siege 10%, le_prophete 8%, la_malediction_de_la_lune 8%, la_guerre_de_succession 8%, la_montee_du_necromancien 6%, la_ruee_vers_l_or 6%, la_tour_du_mage 5%, l_etoile_tombee 4%, le_volcan 4%, le_reveil_du_dragon 4%, la_horde 4%, la_faille 2%
+Fenetre 4 : l_etoile_tombee 12%, la_tour_du_mage 11%, le_volcan 11%, la_revolte 9%, la_horde 9%, le_reveil_du_dragon 8%, la_faille 7%, l_hiver_sans_fin 7%, le_prophete 5%, la_guerre_de_succession 4%, le_siege 4%, la_ruee_vers_l_or 4%, la_malediction_de_la_lune 4%, la_montee_du_necromancien 3%
+Fenetre 5 : l_hiver_sans_fin 15%, la_revolte 14%, le_prophete 10%, la_malediction_de_la_lune 9%, le_siege 8%, la_guerre_de_succession 8%, la_montee_du_necromancien 7%, la_ruee_vers_l_or 5%, le_volcan 5%, l_etoile_tombee 5%, la_faille 4%, le_reveil_du_dragon 4%, la_tour_du_mage 3%, la_horde 3%
+Suites de fenetres (1 a 5 + finale) : 994 differentes sur 1000 parties ; 988 parties ont une suite que personne d'autre n'a ; la plus frequente revient 2 fois
+Similarite de deux parties (Jaccard des histoires) : moyenne 0.45, parties identiques 0.0%
+Presence de chaque histoire : l_hiver_sans_fin 83%, la_revolte 82%, les_aventuriers_rivaux 82%, les_pelerins 81%, la_route_des_marchands 81%, la_bete_de_la_region 78%, les_colons 78%, la_montee_du_necromancien 63%, le_siege 54%, la_ruee_vers_l_or 52%, le_prophete 52%, la_malediction_de_la_lune 50%, la_guerre_de_succession 49%, la_secheresse_et_le_feu 49%, le_fleau 48%, le_reveil_du_dragon 44%, la_horde 44%, la_faille 42%, le_volcan 25%, l_etoile_tombee 25%, l_artefact_convoite 24%, le_mariage_trahi 24%, la_tour_du_mage 24%
+Roles remplis a moins de 85 % de la force voulue : la_bete_de_la_region/BETE 7, la_malediction_de_la_lune/LOUP 3
+Qui remplit les roles monstres :
+  l_etoile_tombee/MONSTRE : Seigneur momie 41, Ver pourpre 32, Dracoliche 27, Géant de pierre 26, Géant des tempêtes 25, Jotun 23
+  l_hiver_sans_fin/GEANT : Géant de pierre 184, Géant des nuages 178, Titan 162, Géant des tempêtes 143, Jotun 119, Troll 19
+  la_bete_de_la_region/BETE : Hibours (owlbear) 282, Manticore 266, Harpie 31, Ours (brun, noir, polaire) 30, Hippogriffe 27, Araignée géante 25
+  la_faille/CREATURES : Rakshasa 366, Gargouille 59
+  la_horde/HORDE : Ogre 440
+  la_malediction_de_la_lune/LOUP : Loup-garou 503
+  la_montee_du_necromancien/NECROMANCIEN : Liche 247, PNJ mages (mage, archimage) 227, Vampire 48, Seigneur momie 38, Demi-liche 36, Chevalier de la mort 35
+  la_tour_du_mage/CREATURES : Gargouille 240
+  le_reveil_du_dragon/DRAGON : Dragon rouge adulte 286, Dragon rouge jeune 71, Dragon vert adulte 55, Dragon rouge dragonnet 16, Dragon vert jeune 16
+  le_volcan/ELEMENTAIRES : Rakshasa 162, Gargouille 91
+  les_aventuriers_rivaux/MONSTRE : Géant de pierre 145, Roc 116, Jotun 93, Vampire 71, Sylvanien (treant) 68, Géant des tempêtes 66
+  les_colons/MONSTRE : Jotun 108, Géant de pierre 94, Géant des tempêtes 77, Rakshasa 73, Géant des nuages 62, Sylvanien (treant) 46
+
+=== Exemple : seed 7, regle elargie, V1 ===
+  la_bete_de_la_region         fenetre 1      etapes aux jours [32, 62, 152] force 402 vise le joueur True {'BETE': {'chef': 'Ettercap', 'fp': '2', 'groupes': [], 'points': 450}}
+  la_montee_du_necromancien    fenetre 2      etapes aux jours [1, 82, 136, 196] force 4136 vise le joueur True {'NECROMANCIEN': {'chef': 'PNJ mages (mage, archimage)', 'fp': '6', 'groupes': [('Nécrophage', 2)], 'points': 4400}}
+  les_aventuriers_rivaux       fenetre None   etapes aux jours [47, 137, 227] force 2076 vise le joueur False {'MONSTRE': {'chef': 'Troll', 'fp': '5', 'groupes': [], 'points': 1800}}
+  la_route_des_marchands       fenetre None   etapes aux jours [87, 147, 177, 267] force 2150 vise le joueur False 
+  l_artefact_convoite          fenetre None   etapes aux jours [46, 76, 166] force 2296 vise le joueur False 
+  la_revolte                   fenetre 3      etapes aux jours [223, 283, 343] force 6929 vise le joueur True 
+  les_colons                   fenetre None   etapes aux jours [285, 315, 645] force 3695 vise le joueur False {'MONSTRE': {'chef': 'Géant de pierre', 'fp': '7', 'groupes': [('Vouivre', 1)], 'points': 5200}}
+  la_malediction_de_la_lune    fenetre 4      etapes aux jours [516, 546, 636] force 13347 vise le joueur True {'LOUP': {'chef': 'Loup-garou', 'fp': '3', 'groupes': [('Loup-garou', 8)], 'points': 11900}}
+  le_fleau                     fenetre None   etapes aux jours [545, 605, 635, 695] force 6939 vise le joueur True 
+  le_prophete                  fenetre 5      etapes aux jours [601, 691, 781] force 20900 vise le joueur True 
+  le_reveil_du_dragon          fenetre finale etapes aux jours [1110, 1200, 1230, 1350] force 32557 vise le joueur True {'DRAGON': {'chef': 'Dragon rouge adulte', 'fp': '17', 'groupes': [('Vouivre', 3)], 'points': 31800}}
+
+=== Volume de quetes (regle elargie, V1) ===
+Quetes d'histoires qui visent le joueur, en equivalent quetes moyennes jusqu'au jour 1 200 : 24.3 ; il en faut environ 81 (une moyenne par niveau pour 25 % de l'XP).
+Le tableau des quetes doit fournir le reste : environ 1.4 quete moyenne acceptee par mois de jeu.

@@ -1,0 +1,121 @@
+{
+ "titre": "La horde",
+ "intro": "Les clans de {CLANS} se battent entre eux. Un chef nommé {CHEF} gagne tous ses duels.",
+ "finale": {
+  "_regle": "Textes de la version finale (Validé : finale à chances égales, jour 1 200, 1,25 × P(1200)). annonce = rumeur 90 jours avant le temps fort ; intro, rumeurs et journal remplacent ceux de l'étape « fort » ; veille = ligne du rapport de l'aube la veille ; fins = remplacent celles de l'histoire ; apres = ligne du journal le lendemain de la fin.",
+  "annonce": "Les marchands du nord ne viennent plus. On parle d'une guerre entre les clans de {CLANS}, plus grande que toutes les autres.",
+  "intro": "Tous les clans de {CLANS} ont plié le genou devant {CHEF}. Jamais on n'a vu une horde pareille, et elle regarde vers {CIBLE}.",
+  "rumeur_30j": "La horde de {CHEF} s'est mise en marche. Elle couvre les collines d'un bout à l'autre. Elle sera devant {CIBLE} dans un mois.",
+  "rumeur_7j": "Plus que sept jours. La nuit, on voit les feux de la horde depuis les murs de {CIBLE}.",
+  "journal": "La horde de {CHEF} est devant {CIBLE}. C'est l'heure de la dernière bataille.",
+  "veille": "Demain, la horde attaque. Personne ne dort à {CIBLE}.",
+  "fins": {
+   "cible_rasee": {
+    "journal": "{CIBLE} est tombée devant la horde.",
+    "epilogue": "Les clans de {CLANS} campent dans les ruines de {CIBLE}. Le pays a changé de maître, mais tant qu'un héros vit, rien n'est fini."
+   },
+   "horde_brisee": {
+    "journal": "La horde est brisée. {CHEF} est tombé.",
+    "epilogue": "Les clans de {CLANS} rentrent chez eux, chacun pour soi. On chantera longtemps la bataille de {CIBLE}, et votre nom avec elle."
+   }
+  },
+  "apres": "Le monde ne connaîtra plus de menace aussi grande. Ce qui reste à faire, c'est à vous de le choisir."
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "Les tambours de {CLANS} résonnent dans les collines.",
+   "journal": "{CHEF} unit les clans de {CLANS} par la force.",
+   "quete": {
+    "offre": "Il n'est encore qu'un chef parmi d'autres. Tuez-le maintenant, et la horde ne naîtra jamais.",
+    "accepter": "Son camp est à l'est. Il n'a que sa garde.",
+    "refuser": "Alors nous le reverrons, avec dix mille guerriers.",
+    "rappel": "Tuer {CHEF} dans son camp.",
+    "reussite": "{CHEF} est mort. Les clans se déchirent à nouveau.",
+    "echec": "{CHEF} a quitté son camp. Il est trop tard."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": null,
+   "rumeur_7j": "Des fermes brûlent à l'horizon de {CIBLE}.",
+   "journal": "Les éclaireurs de {CLANS} pillent les villages autour de {CIBLE}.",
+   "quete": {
+    "offre": "Ils testent nos défenses. Montrez-leur qu'on ne passe pas.",
+    "accepter": "Ils frapperont dans une semaine.",
+    "refuser": "Alors le village tombera.",
+    "rappel": "Repousser le raid près de {CIBLE}.",
+    "reussite": "Le raid est repoussé.",
+    "echec": "Le village a brûlé."
+   },
+   "choix": null,
+   "si_sautee": "{CHEF} est mort : les raids cessent."
+  },
+  {
+   "n": 3,
+   "rumeur_30j": "On dit que {CHEF} a rassemblé tous les clans. La horde va marcher sur {CIBLE}.",
+   "rumeur_7j": "La horde sera là dans une semaine. On la voit depuis les tours.",
+   "journal": "La horde de {CHEF} marche sur {CIBLE}.",
+   "quete": [
+    {
+     "offre": "Seuls, nous ne tiendrons pas. Allez trouver les villes voisines et ramenez leurs soldats.",
+     "accepter": "Allez vite.",
+     "refuser": "Alors nous serons seuls.",
+     "rappel": "Unir les villes voisines contre la horde.",
+     "reussite": "Les voisins envoient leurs troupes.",
+     "echec": "Les voisins restent derrière leurs murs."
+    },
+    {
+     "offre": "Ils seront là dans un mois. Préparez la défense de {CIBLE}.",
+     "accepter": "Aux murs.",
+     "refuser": "Que les dieux nous gardent.",
+     "rappel": "Défendre {CIBLE} contre la horde.",
+     "reussite": "La horde est brisée devant nos murs.",
+     "echec": "Les murs ont cédé."
+    }
+   ],
+   "choix": [
+    {
+     "option": "Unir les voisins",
+     "texte": "Plus nous serons nombreux, plus nous tiendrons."
+    },
+    {
+     "option": "Tenir les murs",
+     "texte": "Nous ne comptons que sur nous."
+    }
+   ],
+   "si_sautee": "{CHEF} est mort : la horde ne marche pas."
+  },
+  {
+   "n": 4,
+   "rumeur_30j": null,
+   "rumeur_7j": "Des familles entières fuient vers les villes.",
+   "journal": "Les réfugiés affluent vers la ville la plus proche.",
+   "quete": {
+    "offre": "Ils ont tout perdu. Il faut des toits avant l'hiver.",
+    "accepter": "Merci.",
+    "refuser": "Alors ils dormiront dehors.",
+    "rappel": "Loger les réfugiés.",
+    "reussite": "Les réfugiés ont un toit.",
+    "echec": "La famine guette les réfugiés."
+   },
+   "choix": null,
+   "si_sautee": null
+  }
+ ],
+ "fins": {
+  "cible_rasee": {
+   "journal": "{CIBLE} a été rasée par la horde.",
+   "epilogue": "Il ne reste de {CIBLE} que des ruines et un camp de réfugiés. Si c'était votre capitale, elle a été pillée, mais elle se relèvera."
+  },
+  "horde_brisee": {
+   "journal": "La horde est brisée.",
+   "epilogue": "{CLANS} a perdu sa force. Ses camps se dispersent, et les villes voisines chantent votre nom."
+  }
+ },
+ "id": "la_horde",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/la_horde.json, plus {heros}."
+}

@@ -1,0 +1,68 @@
+{
+ "_statut": "Préparation (fil [03], 14 décembre), sans rien changer : effet de chacune des trois lectures de « plafonner la V1 plus bas » (choix d'Alexandre du 10 décembre, à préciser par lui). Repère du joueur normal : courbe de [01] (temps-actions/courbe_longue.md), niveau 21 au jour 120, 34 au jour 300, 48 au jour 600, 68 au jour 1 200 (D&D 14).",
+ "lectures": {
+  "1_sorts_limites_au_niveau_5": {
+   "regle": "aucun sort de niveau 6 à 9 en V1 ; les classes gardent toutes leurs autres capacités jusqu'au rang 20",
+   "mana": "réserve = seuls les emplacements de niveau 1 à 5 de D&D : 64 du rang 10 au rang 17, 71 aux rangs 18 à 20 (au lieu de 73 → 133). Pas de compensation en emplacements plus forts : c'est l'option qu'Alexandre a écartée.",
+   "classes_touchees": {
+    "Clerc": "Intervention divine supérieure (20) retirée ou remplacée ; Intervention divine (10) reste (sort de niveau 5 au plus)",
+    "Magicien": "rien d'autre (Maîtrise des sorts et Sorts de prédilection portent sur les niveaux 1 à 3)",
+    "Occultiste": "Arcanum mystique (11, 13, 15, 17) retiré : à remplacer par une manifestation de plus à ces rangs (proposé)",
+    "Rôdeur, Roublard, Guerrier": "rien (le Rôdeur plafonne déjà au niveau 5)"
+   },
+   "equilibre": "les lanceurs plafonnent à partir du rang 11 (niveau 51, vers le jour 640 pour le joueur normal), les martiaux continuent (3e attaque du Guerrier au rang 11, 4e au 20). À surveiller par [02] aux rangs 11 à 20 ; levier possible sans emplacements renforcés : dons de palier orientés lanceurs.",
+   "fichiers_a_changer": [
+    "mana_par_niveau.py (plafond 64 puis 71)",
+    "classes_v1_par_niveau.py (arcanum, intervention supérieure)",
+    "ecran_montee_niveau.json (choix d'arcanum)",
+    "fiches_classes_v1_2024.json"
+   ],
+   "ne_change_pas": "table d'XP, 100 niveaux, courbe, R2, R13, prime, salaire, dons de palier"
+  },
+  "2_classes_figees_apres_le_rang_10": {
+   "regle": "plus aucun contenu D&D après le niveau D&D 10 (niveau 50) ; les niveaux 51 à 100 ne donnent que PV, étapes, paliers et titres",
+   "effets": [
+    "sorts limités au niveau 5 de fait, mana figée à 64",
+    "bonus de maîtrise bloqué à +4",
+    "PV après le rang 10 : dé de vie moyen fixe par rang (proposé, comme D&D au-delà du niveau 10 sans le dé)",
+    "le joueur normal atteint le rang 10 vers le jour 640 : la moitié de la partie sans capacité nouvelle",
+    "menace et anneaux 8 à 10 (budgets D&D 16 à 20) à recaler par [05], [01] et [02] sur un plafond D&D 10, avec des groupes plus nombreux"
+   ],
+   "variante_conseillee_si_cette_lecture": "garder 100 niveaux mais les découper en 10 rangs de 10 niveaux (1 rang = 1 niveau D&D, de 1 à 10) : chaque niveau garde son 1/10 de PV et de mana, et il y a du contenu jusqu'au niveau 100. Seuils inchangés (table d'XP validée).",
+   "fichiers_a_changer": [
+    "classes_v1_par_niveau.py (rang = 10 niveaux ou contenu figé)",
+    "mana_par_niveau.py",
+    "options_niveaux_bc.json (une option D de plus)",
+    "stock des anneaux (3.8)"
+   ],
+   "ne_change_pas": "table d'XP et courbe ; R2, R13, prime et salaire si les 100 niveaux restent"
+  },
+  "3_niveau_max_50": {
+   "regle": "50 niveaux (rangs 1 à 10, D&D 1 à 10) ; tout ce qui dépasse disparaît",
+   "seuils": "la table actuelle s'arrête au niveau 50 (564 611 XP) : l'aventurier y serait vers le jour 300, le joueur normal vers le jour 640. Pour finir au jour 1 200, il faut une table refaite (temps par niveau × 4 et XP par niveau ×4 environ), et la courbe de menace de [01] avec.",
+   "constantes_a_reprendre": {
+    "R2": "√(L̄² − 670) → √(L̄² − 168) (670 / 4)",
+    "R13": "repères 40 → 25, 60 → 38, 100 → 66 à refaire",
+    "resurrection": "500 + 5 N² → 500 + 20 N² (même prix au même moment)",
+    "prime": "max(50 N, 5 N²) → max(100 N, 20 N²)",
+    "salaire": "3 × 1,06^N → 3 × 1,1236^N (1,06^(2N)), sinon les compagnons coûtent 55 po par jour au lieu de 1 018 au niveau max et l'économie de [05] se décale"
+   },
+   "fichiers_a_changer": [
+    "table d'XP (Validée le 1er décembre : il faudrait la rouvrir)",
+    "courbe et niveau_normal de [01]",
+    "classes_v1_par_niveau.json, dons_palier.json (5 paliers)",
+    "reglages_defaut.json (point 1)",
+    "cas_de_test_progression.json",
+    "code de [06] (NIVEAU_MAX, table_xp.json, auberge.gd)"
+   ],
+   "risque": "la plus coûteuse : rouvre une règle Validée (table d'XP) et touche tous les fils"
+  }
+ },
+ "recommandation_03": "Lecture 1 si la question portait sur les sorts de niveau 6 à 9 ([02] a déjà mis Arcanum et Intervention divine améliorée hors V1) : elle ne touche que la mana et 3 capacités. Si Alexandre veut aussi figer les classes, la variante « 10 rangs de 10 niveaux » de la lecture 2 garde la table d'XP validée et du contenu jusqu'au niveau 100.",
+ "temps_pour_appliquer": {
+  "1": "une heure (3 fichiers régénérés)",
+  "2": "une demi-journée, plus le recalage des anneaux par [05] et [02]",
+  "3": "plusieurs jours, tous les fils"
+ },
+ "decision": "Lecture 1 choisie par Alexandre le 14 décembre (Validé) et appliquée le même jour : mana_par_niveau.py, classes_v1_par_niveau.json, ecran_montee_niveau.json, fiches_classes_v1_2024.json. Arcanum remplacé par 1 manifestation de plus aux rangs 11, 13, 15, 17 (Proposé) ; Intervention divine supérieure remplacée par une Intervention divine sans délai de 7 jours (Proposé)."
+}

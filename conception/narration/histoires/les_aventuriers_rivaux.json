@@ -1,0 +1,166 @@
+{
+ "id": "les_aventuriers_rivaux",
+ "nom": "Les aventuriers rivaux",
+ "tri": "V1",
+ "chance_pct": 80,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": false,
+  "finale": false
+ },
+ "role_joueur": null,
+ "roles": {
+  "CHEF": {
+   "type": "pnj",
+   "filtre": "chef aventurier",
+   "choix": "PNJ nommé, niveau du joueur normal du jour + 2, avec un groupe de 3"
+  },
+  "DONJON": {
+   "type": "case",
+   "filtre": "donjon",
+   "choix": "un site de la Population à 6-20 cases, pas encore vidé"
+  },
+  "MONSTRE": {
+   "type": "monstre",
+   "filtre": "prime (pool « nid »)",
+   "choix": "rempli par points à la force du temps fort"
+  },
+  "GUILDE": {
+   "type": "faction",
+   "valeur": "compagnie_de_mercenaires"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "aventuriers_rivaux",
+   "type": "fond",
+   "texte": "{CHEF} et sa compagnie partent vider {DONJON}.",
+   "effets": [
+    {
+     "op": "retirer_groupes",
+     "site": "{DONJON}",
+     "jour": "jour de l'étape + 10",
+     "note": "si le joueur n'a pas nettoyé le site avant"
+    }
+   ],
+   "quete": {
+    "type": "nettoyer",
+    "taille": "moyenne",
+    "titre": "Arriver en premier",
+    "cible": {
+     "site": "{DONJON}",
+     "avant": "jour de l'étape + 10"
+    },
+    "texte": "{CHEF} a dix jours de route. Le trésor sera à qui arrive le premier."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 3,
+   "evenement": "prime_monstre",
+   "type": "fort",
+   "texte": "Course à la prime sur {MONSTRE}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "PROIE",
+     "espece": "{MONSTRE}",
+     "force": "etape",
+     "ou": "à 10-20 cases de la capitale",
+     "repaire": true
+    },
+    {
+     "op": "prime",
+     "espece": "{MONSTRE}",
+     "zone": "zone de PROIE",
+     "po_par_tete": "1 po par point de menace",
+     "payeur": "ville la plus proche",
+     "jusqu_a": "mort de la proie"
+    }
+   ],
+   "quete": {
+    "type": "chasser",
+    "taille": "majeure",
+    "titre": "Avant {CHEF}",
+    "cible": {
+     "groupe": "PROIE",
+     "avant": "jour de l'étape + 20 (sinon {CHEF} la tue)"
+    },
+    "texte": "{CHEF} est déjà en route. La prime ira au premier."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 6,
+   "evenement": "tournoi",
+   "type": "fond",
+   "texte": "Un tournoi est donné à la capitale.",
+   "effets": [
+    {
+     "op": "journal",
+     "texte": "{CHEF} s'inscrit au tournoi."
+    }
+   ],
+   "quete": {
+    "type": "parler",
+    "taille": "moyenne",
+    "titre": "Le tournoi",
+    "cible": {
+     "pnj": "{CHEF}",
+     "condition": "battre {CHEF} en duel joué (combat sur le plan, à 1 PV au lieu de 0)"
+    },
+    "texte": "Montrez qui est le meilleur."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 3",
+ "fins": [
+  {
+   "id": "rival_celebre",
+   "nom": "Rival célèbre",
+   "defaut": true,
+   "condition": {
+    "non": {
+     "quete": {
+      "etape": 3,
+      "issue": "reussie"
+     }
+    }
+   },
+   "consequences": [
+    {
+     "op": "recompenses_quetes",
+     "facteur": 0.8,
+     "jusqu_a": "défaite de {CHEF}"
+    }
+   ],
+   "reputation": {},
+   "texte": "Récompenses en or des quêtes −20 % : il prend les meilleures."
+  },
+  {
+   "id": "rival_battu",
+   "nom": "Rival battu",
+   "defaut": false,
+   "condition": {
+    "quete": {
+     "etape": 3,
+     "issue": "reussie"
+    }
+   },
+   "consequences": [
+    {
+     "op": "recrutable",
+     "pnj": "{CHEF}",
+     "ou": "auberge de la capitale"
+    }
+   ],
+   "reputation": {
+    "{GUILDE}": 2
+   },
+   "texte": "{CHEF} devient recrutable."
+  }
+ ]
+}

@@ -1,0 +1,570 @@
+[
+{
+"nom": "Aigle géant",
+"fp": "1",
+"gmin": 1,
+"gmax": 2,
+"rang": "commun",
+"type": "bete"
+},
+{
+"nom": "Ankheg",
+"fp": "2",
+"gmin": 1,
+"gmax": 2,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Araignée géante",
+"fp": "1",
+"gmin": 1,
+"gmax": 3,
+"rang": "commun",
+"type": "bete"
+},
+{
+"nom": "Arbre éveillé",
+"fp": "2",
+"gmin": 1,
+"gmax": 1,
+"rang": "commun",
+"type": "plante"
+},
+{
+"nom": "Armure animée",
+"fp": "1",
+"gmin": 1,
+"gmax": 2,
+"rang": "commun",
+"type": "artificiel"
+},
+{
+"nom": "Banshee",
+"fp": "4",
+"gmin": 1,
+"gmax": 1,
+"rang": "commun",
+"type": "mort_vivant"
+},
+{
+"nom": "Blême (ghast)",
+"fp": "2",
+"gmin": 1,
+"gmax": 4,
+"rang": "commun",
+"type": "mort_vivant"
+},
+{
+"nom": "Brindilles malfaisantes (blights)",
+"fp": "1/8",
+"gmin": 3,
+"gmax": 10,
+"rang": "commun",
+"type": "plante"
+},
+{
+"nom": "Bulette",
+"fp": "5",
+"gmin": 1,
+"gmax": 1,
+"rang": "elite",
+"type": "monstruosite"
+},
+{
+"nom": "Centaure",
+"fp": "2",
+"gmin": 1,
+"gmax": 6,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Cheval (de selle, de trait, de guerre)",
+"fp": "1/4",
+"gmin": 1,
+"gmax": 1,
+"rang": "commun",
+"type": "bete"
+},
+{
+"nom": "Chevalier de la mort",
+"fp": "17",
+"gmin": 1,
+"gmax": 1,
+"rang": "boss",
+"type": "mort_vivant"
+},
+{
+"nom": "Chien esquiveur",
+"fp": "1/4",
+"gmin": 3,
+"gmax": 6,
+"rang": "commun",
+"type": "fee"
+},
+{
+"nom": "Chimère",
+"fp": "6",
+"gmin": 1,
+"gmax": 1,
+"rang": "elite",
+"type": "monstruosite"
+},
+{
+"nom": "Cocatrix",
+"fp": "1/2",
+"gmin": 1,
+"gmax": 3,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Demi-liche",
+"fp": "18",
+"gmin": 1,
+"gmax": 1,
+"rang": "boss",
+"type": "mort_vivant"
+},
+{
+"nom": "Dragon de cuivre",
+"fp": "14",
+"gmin": 1,
+"gmax": 1,
+"rang": "rare",
+"type": "dragon"
+},
+{
+"nom": "Dragon féerique",
+"fp": "1",
+"gmin": 1,
+"gmax": 1,
+"rang": "commun",
+"type": "dragon"
+},
+{
+"nom": "Dragon rouge",
+"fp": "17",
+"gmin": 1,
+"gmax": 1,
+"rang": "boss",
+"type": "dragon"
+},
+{
+"nom": "Dragon vert",
+"fp": "15",
+"gmin": 1,
+"gmax": 1,
+"rang": "rare",
+"type": "dragon"
+},
+{
+"nom": "Dryade",
+"fp": "1",
+"gmin": 1,
+"gmax": 1,
+"rang": "commun",
+"type": "fee"
+},
+{
+"nom": "Esprit follet (sprite)",
+"fp": "1/4",
+"gmin": 2,
+"gmax": 6,
+"rang": "commun",
+"type": "fee"
+},
+{
+"nom": "Ettercap",
+"fp": "2",
+"gmin": 1,
+"gmax": 3,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Ettin",
+"fp": "4",
+"gmin": 1,
+"gmax": 1,
+"rang": "commun",
+"type": "geant"
+},
+{
+"nom": "Fantôme",
+"fp": "4",
+"gmin": 1,
+"gmax": 1,
+"rang": "commun",
+"type": "mort_vivant"
+},
+{
+"nom": "Feu follet",
+"fp": "2",
+"gmin": 1,
+"gmax": 3,
+"rang": "commun",
+"type": "mort_vivant"
+},
+{
+"nom": "Gargouille",
+"fp": "2",
+"gmin": 1,
+"gmax": 4,
+"rang": "commun",
+"type": "elementaire"
+},
+{
+"nom": "Gnoll",
+"fp": "1/2",
+"gmin": 3,
+"gmax": 8,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "Gobelin",
+"fp": "1/4",
+"gmin": 3,
+"gmax": 8,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "Gobelours",
+"fp": "1",
+"gmin": 1,
+"gmax": 4,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "Goule",
+"fp": "1",
+"gmin": 2,
+"gmax": 6,
+"rang": "commun",
+"type": "mort_vivant"
+},
+{
+"nom": "Griffon",
+"fp": "2",
+"gmin": 1,
+"gmax": 4,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Guenaude verte",
+"fp": "3",
+"gmin": 1,
+"gmax": 3,
+"rang": "commun",
+"type": "fee"
+},
+{
+"nom": "Géant de pierre",
+"fp": "7",
+"gmin": 1,
+"gmax": 3,
+"rang": "elite",
+"type": "geant"
+},
+{
+"nom": "Géant des collines",
+"fp": "5",
+"gmin": 1,
+"gmax": 3,
+"rang": "elite",
+"type": "geant"
+},
+{
+"nom": "Géant des nuages",
+"fp": "9",
+"gmin": 1,
+"gmax": 2,
+"rang": "elite",
+"type": "geant"
+},
+{
+"nom": "Harpie",
+"fp": "1",
+"gmin": 2,
+"gmax": 6,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Hibours (owlbear)",
+"fp": "3",
+"gmin": 1,
+"gmax": 2,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Hippogriffe",
+"fp": "1",
+"gmin": 1,
+"gmax": 4,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Hobgobelin",
+"fp": "1/2",
+"gmin": 2,
+"gmax": 8,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "Hyène",
+"fp": "0",
+"gmin": 3,
+"gmax": 8,
+"rang": "commun",
+"type": "bete"
+},
+{
+"nom": "Kobold",
+"fp": "1/8",
+"gmin": 4,
+"gmax": 12,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "Liche",
+"fp": "21",
+"gmin": 1,
+"gmax": 1,
+"rang": "boss",
+"type": "mort_vivant"
+},
+{
+"nom": "Licorne",
+"fp": "5",
+"gmin": 1,
+"gmax": 1,
+"rang": "elite",
+"type": "celeste"
+},
+{
+"nom": "Lion",
+"fp": "1",
+"gmin": 1,
+"gmax": 5,
+"rang": "commun",
+"type": "bete"
+},
+{
+"nom": "Loup",
+"fp": "1/4",
+"gmin": 2,
+"gmax": 6,
+"rang": "commun",
+"type": "bete"
+},
+{
+"nom": "Loup-garou",
+"fp": "3",
+"gmin": 1,
+"gmax": 3,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "Lutin (pixie)",
+"fp": "1/4",
+"gmin": 2,
+"gmax": 6,
+"rang": "commun",
+"type": "fee"
+},
+{
+"nom": "Manticore",
+"fp": "3",
+"gmin": 1,
+"gmax": 2,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Mimique",
+"fp": "2",
+"gmin": 1,
+"gmax": 1,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Nécrophage (wight)",
+"fp": "3",
+"gmin": 1,
+"gmax": 3,
+"rang": "commun",
+"type": "mort_vivant"
+},
+{
+"nom": "Ogre",
+"fp": "2",
+"gmin": 1,
+"gmax": 4,
+"rang": "commun",
+"type": "geant"
+},
+{
+"nom": "Ombre",
+"fp": "1/2",
+"gmin": 2,
+"gmax": 6,
+"rang": "commun",
+"type": "mort_vivant"
+},
+{
+"nom": "Orc",
+"fp": "1/2",
+"gmin": 3,
+"gmax": 10,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "Ours (brun, noir, polaire)",
+"fp": "1",
+"gmin": 1,
+"gmax": 1,
+"rang": "commun",
+"type": "bete"
+},
+{
+"nom": "PNJ civils (noble, roturier)",
+"fp": "0",
+"gmin": 1,
+"gmax": 10,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "PNJ combattants (garde, bandit, chef bandit, chevalier, vétéran, gladiateur, berserker)",
+"fp": "3",
+"gmin": 1,
+"gmax": 6,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "PNJ discrets (éclaireur, espion, assassin)",
+"fp": "1",
+"gmin": 1,
+"gmax": 3,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "PNJ mages (mage, archimage)",
+"fp": "6",
+"gmin": 1,
+"gmax": 1,
+"rang": "elite",
+"type": "humanoide"
+},
+{
+"nom": "PNJ religieux (cultiste, fanatique, acolyte, prêtre, druide)",
+"fp": "2",
+"gmin": 1,
+"gmax": 4,
+"rang": "commun",
+"type": "humanoide"
+},
+{
+"nom": "Roc",
+"fp": "11",
+"gmin": 1,
+"gmax": 1,
+"rang": "rare",
+"type": "monstruosite"
+},
+{
+"nom": "Sanglier",
+"fp": "1/4",
+"gmin": 1,
+"gmax": 4,
+"rang": "commun",
+"type": "bete"
+},
+{
+"nom": "Satyre",
+"fp": "1/2",
+"gmin": 1,
+"gmax": 4,
+"rang": "commun",
+"type": "fee"
+},
+{
+"nom": "Spectre",
+"fp": "1",
+"gmin": 1,
+"gmax": 4,
+"rang": "commun",
+"type": "mort_vivant"
+},
+{
+"nom": "Squelette",
+"fp": "1/4",
+"gmin": 2,
+"gmax": 8,
+"rang": "commun",
+"type": "mort_vivant"
+},
+{
+"nom": "Sylvanien (treant)",
+"fp": "9",
+"gmin": 1,
+"gmax": 1,
+"rang": "elite",
+"type": "plante"
+},
+{
+"nom": "Troll",
+"fp": "5",
+"gmin": 1,
+"gmax": 3,
+"rang": "elite",
+"type": "geant"
+},
+{
+"nom": "Vampire",
+"fp": "13",
+"gmin": 1,
+"gmax": 1,
+"rang": "rare",
+"type": "mort_vivant"
+},
+{
+"nom": "Vouivre",
+"fp": "6",
+"gmin": 1,
+"gmax": 2,
+"rang": "elite",
+"type": "dragon"
+},
+{
+"nom": "Worg",
+"fp": "1/2",
+"gmin": 2,
+"gmax": 6,
+"rang": "commun",
+"type": "monstruosite"
+},
+{
+"nom": "Zombie",
+"fp": "1/4",
+"gmin": 2,
+"gmax": 10,
+"rang": "commun",
+"type": "mort_vivant"
+}
+]

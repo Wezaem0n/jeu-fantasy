@@ -1,0 +1,866 @@
+{
+ "_regle": "Offres du tableau de la ville, une par type (fil [04], Proposé). Les <…> sont remplis par le jeu (cases réelles).",
+ "reglages": {
+  "offres_capitale": 2,
+  "offres_par_village_amical": 1,
+  "rayon_village_amical": 12,
+  "jours_par_semaine": 7,
+  "duree_offre_jours": 7,
+  "quetes_actives_max": 5,
+  "poids_taille": {
+   "petite": 40,
+   "moyenne": 45,
+   "majeure": 15
+  },
+  "distance_max": {
+   "petite": 16,
+   "moyenne": 30,
+   "majeure": 42
+  },
+  "bande": {
+   "petite": [
+    [
+     "facile",
+     1
+    ],
+    [
+     "moyen",
+     1
+    ]
+   ],
+   "moyenne": [
+    [
+     "moyen",
+     1
+    ],
+    [
+     "difficile",
+     3
+    ]
+   ],
+   "majeure": [
+    [
+     "difficile",
+     1
+    ],
+    [
+     "difficile",
+     6
+    ]
+   ]
+  },
+  "groupe_max": {
+   "petite": [
+    "moyen",
+    1
+   ],
+   "moyenne": [
+    "mortel",
+    1
+   ],
+   "majeure": [
+    "mortel",
+    1.5
+   ]
+  },
+  "reference": {
+   "petite": [
+    "moyen",
+    1
+   ],
+   "moyenne": [
+    "moyen",
+    3
+   ],
+   "majeure": [
+    "difficile",
+    3
+   ]
+  },
+  "poids_type": {
+   "nettoyer": 16,
+   "chasser": 16,
+   "recuperer": 10,
+   "sauver": 8,
+   "escorter": 10,
+   "defendre": 8,
+   "enqueter": 8,
+   "explorer": 8,
+   "parler": 6,
+   "livrer": 6,
+   "construire": 4
+  },
+  "raid_dans_jours": [
+   5,
+   10
+  ],
+  "indices": {
+   "petite": [
+    2,
+    10
+   ],
+   "moyenne": [
+    3,
+    12
+   ],
+   "majeure": [
+    4,
+    15
+   ]
+  },
+  "parler_dd": {
+   "petite": 10,
+   "moyenne": 13,
+   "majeure": 16
+  },
+  "livrer_quantite": {
+   "petite": 20,
+   "moyenne": 50,
+   "majeure": 120
+  },
+  "prix_ressource_po": {
+   "nourriture": 0.5,
+   "bois": 1,
+   "pierre": 1,
+   "fer": 2,
+   "cuir": 1
+  },
+  "chance_compagnon_sauver": 0.5,
+  "renfort_echec": 0.25
+ },
+ "offres": [
+  {
+   "id": "tab-64-capitale-0",
+   "type": "nettoyer",
+   "taille": "moyenne",
+   "titre": "Le repaire de la vieille tour",
+   "texte": "Des gobelours ont fait de la vieille tour un vrai repaire. Les voyageurs l'évitent et les fermiers dorment avec une fourche. Il faut vider cet endroit, salle après salle.",
+   "textes": {
+    "titre": "Le repaire de la vieille tour",
+    "offre": "Des gobelours ont fait de la vieille tour un vrai repaire. Les voyageurs l'évitent et les fermiers dorment avec une fourche. Il faut vider cet endroit, salle après salle.",
+    "details": "Ils sont organisés : des guetteurs devant, le gros de la troupe au fond, et un chef qui ne se montre qu'en dernier.",
+    "accepter": "Prenez des torches et des bandages. Je vous attends ici.",
+    "refuser": "Je comprends. C'est un vrai danger, pas une promenade.",
+    "rappel": "Vider le repaire de la vieille tour, salle après salle. Il reste 10 jours.",
+    "reussite": "Le repaire est vide ? Toute la région vous doit une fière chandelle. Voici 967 pièces d'or.",
+    "partielle": "Le chef a filé avant la fin, mais son repaire est détruit. Je vous verse la moitié de la prime.",
+    "echec": "Le repaire tient toujours, et ses occupants se vengent sur ceux qui passent."
+   },
+   "donneur": {
+    "id": "pnj-maitre-oeuvre",
+    "role": "maître d'œuvre",
+    "faction": "royaume_des_hommes",
+    "lieu": "capitale"
+   },
+   "cible": {
+    "groupes": [
+     24,
+     22,
+     57
+    ],
+    "case": "<case du groupe 24>",
+    "zone": "z2-4",
+    "nom_lieu": "la vieille tour",
+    "distance": 11,
+    "site": "site-14",
+    "condition": "tous les groupes du site tués, en fuite ou soumis"
+   },
+   "points_menace": 1900,
+   "offerte_le": 64,
+   "accepter_avant": 71,
+   "delai_jours": 10,
+   "or_base_po": 967,
+   "or_po": 967,
+   "xp_part": 0.25,
+   "renommee": 2,
+   "conseille": "3 personnage(s)",
+   "anneau": 2,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort",
+     "fuite du site (R17)"
+    ],
+    "renommee": -1,
+    "consequence": "le groupe pille un bâtiment hors murs à l'aube suivante (règle des raids de [05])"
+   },
+   "partielle": "chef enfui : moitié de l'or, quête réussie",
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    64,
+    "capitale",
+    0
+   ]
+  },
+  {
+   "id": "tab-64-capitale-0",
+   "type": "chasser",
+   "taille": "petite",
+   "titre": "Une bête de trop",
+   "texte": "3 worgs, du côté de la mare aux fées. Ce n'est pas grand-chose, mais ça finit toujours par mordre quelqu'un.",
+   "textes": {
+    "titre": "Une bête de trop",
+    "offre": "3 worgs, du côté de la mare aux fées. Ce n'est pas grand-chose, mais ça finit toujours par mordre quelqu'un.",
+    "details": "Ils ne craignent pas le feu. Ne comptez pas sur une torche pour les tenir à distance.",
+    "accepter": "Revenez vite.",
+    "refuser": "D'accord. Je préviendrai les enfants de ne plus aller là-bas.",
+    "rappel": "Éliminer 3 worgs près de la mare aux fées. Il reste 7 jours.",
+    "reussite": "Bien joué. 144 pièces d'or, comme promis.",
+    "partielle": "Le travail est à moitié fait, la prime aussi.",
+    "echec": "Quelqu'un s'est fait mordre. Si seulement vous étiez allé là-bas."
+   },
+   "donneur": {
+    "id": "pnj-marchand",
+    "role": "marchand",
+    "faction": "guilde_des_marchands",
+    "lieu": "capitale"
+   },
+   "cible": {
+    "groupes": [
+     56
+    ],
+    "case": "<case du groupe 56>",
+    "zone": "z2-4",
+    "nom_lieu": "la mare aux fées",
+    "distance": 8,
+    "espece": "Worg",
+    "nombre": 3,
+    "condition": "tous les membres du groupe tués ou en fuite"
+   },
+   "points_menace": 600,
+   "offerte_le": 64,
+   "accepter_avant": 71,
+   "delai_jours": 7,
+   "or_base_po": 144,
+   "or_po": 144,
+   "xp_part": 0.1,
+   "renommee": 1,
+   "conseille": "3 personnage(s)",
+   "anneau": 2,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort",
+     "cible tuée par un autre"
+    ],
+    "renommee": -1,
+    "consequence": "le groupe pille un bâtiment hors murs à l'aube suivante (règle des raids de [05])"
+   },
+   "partielle": "au moins la moitié du groupe tuée : moitié de l'or",
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    64,
+    "capitale",
+    0
+   ]
+  },
+  {
+   "id": "tab-1-capitale-1",
+   "type": "recuperer",
+   "taille": "moyenne",
+   "titre": "Le sceau du bailli",
+   "texte": "Le sceau du bailli se trouve à la colline aux corbeaux, où un worg monte la garde. Sans cela, je suis ruiné. 49 pièces d'or à qui me le rapporte.",
+   "textes": {
+    "titre": "Le sceau du bailli",
+    "offre": "Le sceau du bailli se trouve à la colline aux corbeaux, où un worg monte la garde. Sans cela, je suis ruiné. 49 pièces d'or à qui me le rapporte.",
+    "details": "Il l'a caché au fond de son repaire.",
+    "accepter": "Je n'oublierai pas ce service.",
+    "refuser": "Je trouverai quelqu'un de plus téméraire.",
+    "rappel": "Rapporter le sceau du bailli depuis la colline aux corbeaux. Délai : 7 jours.",
+    "reussite": "Vous m'avez sauvé. Voici 49 pièces d'or.",
+    "partielle": null,
+    "echec": "Le sceau du bailli est perdu, et moi avec. Ne revenez pas me voir de sitôt."
+   },
+   "donneur": {
+    "id": "pnj-capitaine",
+    "role": "capitaine de la garde",
+    "faction": "royaume_des_hommes",
+    "lieu": "capitale"
+   },
+   "cible": {
+    "groupes": [
+     18
+    ],
+    "case": "<case du groupe 18>",
+    "zone": "z1-1",
+    "nom_lieu": "la colline aux corbeaux",
+    "distance": 6,
+    "objet": "le sceau du bailli",
+    "condition": "objet ramassé sur le groupe vaincu (objet_ramasse) puis rendu au donneur"
+   },
+   "points_menace": 100,
+   "offerte_le": 1,
+   "accepter_avant": 8,
+   "delai_jours": 7,
+   "or_base_po": 49,
+   "or_po": 49,
+   "xp_part": 0.25,
+   "renommee": 2,
+   "conseille": "2 personnage(s)",
+   "anneau": 1,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort",
+     "fuite du site (R17)"
+    ],
+    "renommee": -1,
+    "consequence": "l'objet est perdu ; le donneur ne propose plus de quête pendant 30 jours"
+   },
+   "partielle": null,
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    1,
+    "capitale",
+    1
+   ]
+  },
+  {
+   "id": "tab-22-capitale-0",
+   "type": "sauver",
+   "taille": "moyenne",
+   "titre": "Celui qu'on n'attendait plus",
+   "texte": "Tout le monde croit le fils du meunier mort. Moi, je sais qu'il est retenu à la vieille tour par un blême. Prouvez-leur qu'ils ont tort.",
+   "textes": {
+    "titre": "Celui qu'on n'attendait plus",
+    "offre": "Tout le monde croit le fils du meunier mort. Moi, je sais qu'il est retenu à la vieille tour par un blême. Prouvez-leur qu'ils ont tort.",
+    "details": "Un chasseur l'a aperçu il y a trois jours, enchaîné mais debout.",
+    "accepter": "Je savais que je pouvais compter sur vous.",
+    "refuser": "Vous aussi, vous le croyez mort.",
+    "rappel": "Retrouver le fils du meunier à la vieille tour. Délai : 7 jours.",
+    "reussite": "Vous voyez ! Il était vivant. Voici 231 pièces d'or.",
+    "partielle": null,
+    "echec": "Ils avaient raison, finalement. Il est mort."
+   },
+   "donneur": {
+    "id": "pnj-capitaine",
+    "role": "capitaine de la garde",
+    "faction": "royaume_des_hommes",
+    "lieu": "capitale"
+   },
+   "cible": {
+    "groupes": [
+     28
+    ],
+    "case": "<case du groupe 28>",
+    "zone": "z2-5",
+    "nom_lieu": "la vieille tour",
+    "distance": 7,
+    "captif": "le fils du meunier",
+    "compagnon": false,
+    "condition": "captif libéré (captif_libere) puis ramené vivant au donneur"
+   },
+   "points_menace": 450,
+   "offerte_le": 22,
+   "accepter_avant": 29,
+   "delai_jours": 7,
+   "or_base_po": 231,
+   "or_po": 231,
+   "xp_part": 0.25,
+   "renommee": 2,
+   "conseille": "3 personnage(s)",
+   "anneau": 2,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort",
+     "fuite du site (R17)",
+     "captif mort"
+    ],
+    "renommee": -1,
+    "consequence": "le captif meurt : 1 habitant de moins, et −1 de renommée de plus chez le donneur"
+   },
+   "partielle": null,
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    22,
+    "capitale",
+    0
+   ]
+  },
+  {
+   "id": "tab-22-capitale-1",
+   "type": "escorter",
+   "taille": "moyenne",
+   "titre": "Un voyage risqué",
+   "texte": "Je dois envoyer un chef de colons à Village gobelin, et je n'ai pas le choix. Ceux qui ont pris la route la semaine dernière ne sont pas arrivés.",
+   "textes": {
+    "titre": "Un voyage risqué",
+    "offre": "Je dois envoyer un chef de colons à Village gobelin, et je n'ai pas le choix. Ceux qui ont pris la route la semaine dernière ne sont pas arrivés.",
+    "details": "Ils ont été attaqués au même endroit. Quelqu'un guette ce passage.",
+    "accepter": "Revenez me dire qu'il est arrivé.",
+    "refuser": "Je comprends votre prudence.",
+    "rappel": "Mener un chef de colons à Village gobelin. Il reste 7 jours.",
+    "reussite": "Il est arrivé. Je respire. Voici votre récompense.",
+    "partielle": "Il est arrivé, mais pas tout le monde. La moitié.",
+    "echec": "Le voyage s'est fini comme le précédent."
+   },
+   "donneur": {
+    "id": "pnj-maitre-oeuvre",
+    "role": "maître d'œuvre",
+    "faction": "royaume_des_hommes",
+    "lieu": "capitale"
+   },
+   "cible": {
+    "pnj": "un chef de colons",
+    "depart": "capitale",
+    "destination": "v8",
+    "nom_destination": "Village gobelin",
+    "distance": 6,
+    "embuscade": {
+     "groupe": 22,
+     "a_mi_route": true
+    },
+    "condition": "le PNJ arrive vivant à destination (arrivee_case)"
+   },
+   "points_menace": 675,
+   "offerte_le": 22,
+   "accepter_avant": 29,
+   "delai_jours": 7,
+   "or_base_po": 326,
+   "or_po": 326,
+   "xp_part": 0.25,
+   "renommee": 2,
+   "conseille": "3 personnage(s)",
+   "anneau": 1,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort",
+     "PNJ escorté mort"
+    ],
+    "renommee": -1,
+    "consequence": "le PNJ meurt ; le donneur ne propose plus de quête pendant 30 jours"
+   },
+   "partielle": "convoi arrivé avec des pertes : moitié de l'or",
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    22,
+    "capitale",
+    1
+   ]
+  },
+  {
+   "id": "tab-64-v8-0",
+   "type": "defendre",
+   "taille": "moyenne",
+   "titre": "Tenir Forteresse frontalière",
+   "texte": "Dans 8 jours, 4 orcs vont s'en prendre à Forteresse frontalière. Nous n'avons pas assez de bras pour tenir.",
+   "textes": {
+    "titre": "Tenir Forteresse frontalière",
+    "offre": "Dans 8 jours, 4 orcs vont s'en prendre à Forteresse frontalière. Nous n'avons pas assez de bras pour tenir.",
+    "details": "Ils viendront avec des torches. Protégez d'abord les greniers.",
+    "accepter": "Merci. Les gens dormiront mieux.",
+    "refuser": "Je comprends.",
+    "rappel": "Tenir Forteresse frontalière dans 8 jours.",
+    "reussite": "Forteresse frontalière a tenu. Merci. Voici votre récompense.",
+    "partielle": "Nous avons tenu, mais à quel prix. La moitié.",
+    "echec": "Forteresse frontalière n'a pas tenu."
+   },
+   "donneur": {
+    "id": "chef-v8",
+    "role": "chef du village",
+    "faction": "clans_nains",
+    "lieu": "v8"
+   },
+   "cible": {
+    "groupes": [
+     61
+    ],
+    "case": "<case du groupe 61>",
+    "zone": "z2-5",
+    "nom_lieu": "les ruines du moulin",
+    "distance": 8,
+    "lieu": "v8",
+    "jour_du_raid": 72,
+    "condition": "le raid est repoussé (raid_repousse) : le groupe est tué ou en fuite avant d'atteindre le lieu, ou vaincu sur place"
+   },
+   "points_menace": 800,
+   "offerte_le": 64,
+   "accepter_avant": 71,
+   "delai_jours": 8,
+   "or_base_po": 367,
+   "or_po": 367,
+   "xp_part": 0.25,
+   "renommee": 2,
+   "conseille": "3 personnage(s)",
+   "anneau": 2,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort",
+     "raid réussi"
+    ],
+    "renommee": -1,
+    "consequence": "le raid réussit (règle des raids de [05]) : un bâtiment hors murs pillé, 7 jours d'arrêt"
+   },
+   "partielle": "raid repoussé mais un bâtiment hors murs a été pillé : moitié de l'or",
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    64,
+    "v8",
+    0
+   ]
+  },
+  {
+   "id": "tab-302-v6-0",
+   "type": "enqueter",
+   "taille": "petite",
+   "titre": "Un mystère à Avant-poste de la lisière",
+   "texte": "Voilà : le grain du moulin est volé. Personne ne sait pourquoi. Trouvez qui fait cela.",
+   "textes": {
+    "titre": "Un mystère à Avant-poste de la lisière",
+    "offre": "Voilà : le grain du moulin est volé. Personne ne sait pourquoi. Trouvez qui fait cela.",
+    "details": "Les traces mènent vers les champs. Ce n'est pas un voisin, j'en suis sûr.",
+    "accepter": "Merci. Posez vos questions à qui vous voulez.",
+    "refuser": "Le mystère restera entier.",
+    "rappel": "Découvrir pourquoi le grain du moulin est volé. Il reste 12 jours.",
+    "reussite": "Vous avez trouvé ! Voici 637 pièces d'or. Il ne reste plus qu'à s'en occuper.",
+    "partielle": null,
+    "echec": "Le coupable a encore frappé, et nous ne savons toujours pas qui c'est."
+   },
+   "donneur": {
+    "id": "chef-v6",
+    "role": "chef du village",
+    "faction": "royaume_elfique",
+    "lieu": "v6"
+   },
+   "cible": {
+    "indices": [
+     {
+      "ou": "un PNJ de la ville (Perspicacité)",
+      "dd": 10
+     },
+     {
+      "ou": "le lieu du méfait (Investigation)",
+      "dd": 11
+     }
+    ],
+    "coupable": {
+     "groupe": 175,
+     "cache": true
+    },
+    "condition": "tous les indices trouvés (indice_trouve) : le coupable est révélé sur la carte, et le donneur offre aussitôt une quête Chasser de même taille sur ce groupe (gratuite, hors tableau)",
+    "test_rate": "un indice raté se retente le lendemain, au même DD"
+   },
+   "points_menace": 2700,
+   "offerte_le": 302,
+   "accepter_avant": 309,
+   "delai_jours": 12,
+   "or_base_po": 637,
+   "or_po": 637,
+   "xp_part": 0.1,
+   "renommee": 1,
+   "conseille": "3 personnage(s)",
+   "anneau": null,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort"
+    ],
+    "renommee": -1,
+    "consequence": "le coupable frappe à l'aube suivante : raid sur un bâtiment hors murs"
+   },
+   "partielle": null,
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    302,
+    "v6",
+    0
+   ]
+  },
+  {
+   "id": "tab-1-capitale-0",
+   "type": "explorer",
+   "taille": "moyenne",
+   "titre": "Une expédition",
+   "texte": "J'organise une expédition à la combe noire. Il me faut quelqu'un pour ouvrir la route.",
+   "textes": {
+    "titre": "Une expédition",
+    "offre": "J'organise une expédition à la combe noire. Il me faut quelqu'un pour ouvrir la route.",
+    "details": "On dit qu'il y a des ruines anciennes.",
+    "accepter": "L'expédition part quand vous êtes prêt.",
+    "refuser": "Elle attendra.",
+    "rappel": "Ouvrir la route jusqu'à la combe noire. Délai : 14 jours.",
+    "reussite": "La route est ouverte. Voici 79 pièces d'or.",
+    "partielle": null,
+    "echec": "L'expédition est annulée."
+   },
+   "donneur": {
+    "id": "pnj-mage",
+    "role": "mage de l'académie",
+    "faction": "academie_des_mages",
+    "lieu": "capitale"
+   },
+   "cible": {
+    "zone": "<zone jamais vue à 24 cases>",
+    "case": "<case de repère de la zone>",
+    "nom_lieu": "la combe noire",
+    "distance": 24,
+    "condition": "un héros entre sur la case (case_exploree) et en revient"
+   },
+   "points_menace": 150,
+   "offerte_le": 1,
+   "accepter_avant": 8,
+   "delai_jours": 14,
+   "or_base_po": 79,
+   "or_po": 79,
+   "xp_part": 0.25,
+   "renommee": 2,
+   "conseille": null,
+   "anneau": 4,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort"
+    ],
+    "renommee": -1,
+    "consequence": "la zone reste inconnue ; le donneur ne repropose pas d'exploration pendant 30 jours"
+   },
+   "partielle": null,
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    1,
+    "capitale",
+    0
+   ]
+  },
+  {
+   "id": "tab-120-capitale-0",
+   "type": "parler",
+   "taille": "majeure",
+   "titre": "Le traité",
+   "texte": "Il faut un traité avec un géant de pierre, au gué des saules. Sans lui, c'est toute la région qui brûlera.",
+   "textes": {
+    "titre": "Le traité",
+    "offre": "Il faut un traité avec un géant de pierre, au gué des saules. Sans lui, c'est toute la région qui brûlera.",
+    "details": "Il exigera quelque chose en échange. Soyez prêt à céder un peu.",
+    "accepter": "Allez signer la paix.",
+    "refuser": "La région brûlera.",
+    "rappel": "Obtenir le traité. Délai : 18 jours.",
+    "reussite": "Le traité est signé. Voici votre récompense.",
+    "partielle": "Pas de traité, mais plus d'ennemi. La moitié.",
+    "echec": "Pas de traité. Le feu approche."
+   },
+   "donneur": {
+    "id": "pnj-maitre-oeuvre",
+    "role": "maître d'œuvre",
+    "faction": "royaume_des_hommes",
+    "lieu": "capitale"
+   },
+   "cible": {
+    "groupes": [
+     551
+    ],
+    "case": "<case du groupe 551>",
+    "zone": "z6-8",
+    "nom_lieu": "le gué des saules",
+    "distance": 32,
+    "test": {
+     "competence": "persuasion",
+     "caracteristique": "charisme",
+     "dd": 16
+    },
+    "alternatives": {
+     "payer_po": 1450,
+     "rang_faction": "Amical chez la faction du groupe, s'il en a une"
+    },
+    "condition": "le groupe accepte (dialogue_reussi) : il quitte la case pour sa zone, il ne compte plus comme menace ; le combattre fait aussi réussir la quête, avec la moitié de l'or"
+   },
+   "points_menace": 2900,
+   "offerte_le": 120,
+   "accepter_avant": 127,
+   "delai_jours": 18,
+   "or_base_po": 2699,
+   "or_po": 2699,
+   "xp_part": 0.5,
+   "renommee": 3,
+   "conseille": "4 personnage(s)",
+   "anneau": 6,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort",
+     "dialogue raté sans autre solution (or ou rang) avant l'échéance"
+    ],
+    "renommee": -1,
+    "consequence": "le groupe se sent menacé : il raide la route du donneur dans les 7 jours"
+   },
+   "partielle": "le groupe a été combattu au lieu d'être convaincu : moitié de l'or",
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    120,
+    "capitale",
+    0
+   ]
+  },
+  {
+   "id": "tab-64-v1-0",
+   "type": "livrer",
+   "taille": "petite",
+   "titre": "20 unités de bois",
+   "texte": "Village gobelin manque de bois. Apportez-en 20 unités : le prix vous sera remboursé, plus une prime.",
+   "textes": {
+    "titre": "20 unités de bois",
+    "offre": "Village gobelin manque de bois. Apportez-en 20 unités : le prix vous sera remboursé, plus une prime.",
+    "details": "Ils en ont besoin avant la fin de la semaine.",
+    "accepter": "Merci. Ils vous attendent.",
+    "refuser": "Ils patienteront.",
+    "rappel": "Livrer 20 unités de bois à Village gobelin. Il reste 7 jours.",
+    "reussite": "Livraison reçue. Voici 169 pièces d'or.",
+    "partielle": "Une partie seulement ? Je paie au prorata.",
+    "echec": "Village gobelin n'a rien reçu."
+   },
+   "donneur": {
+    "id": "chef-v1",
+    "role": "chef du village",
+    "faction": "royaume_des_hommes",
+    "lieu": "v1"
+   },
+   "cible": {
+    "ressource": "bois",
+    "quantite": 20,
+    "destination": "v8",
+    "nom_destination": "Village gobelin",
+    "distance": 6,
+    "remboursement_po": 20,
+    "condition": "la quantité est remise au chef du village (objet_livre)"
+   },
+   "points_menace": 686,
+   "offerte_le": 64,
+   "accepter_avant": 71,
+   "delai_jours": 7,
+   "or_base_po": 169,
+   "or_po": 169,
+   "xp_part": 0.1,
+   "renommee": 1,
+   "conseille": null,
+   "anneau": 1,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort"
+    ],
+    "renommee": -1,
+    "consequence": "le village a faim : prospérité −10 % pendant 30 jours"
+   },
+   "partielle": "au moins la moitié livrée : or et remboursement au prorata",
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    64,
+    "v1",
+    0
+   ]
+  },
+  {
+   "id": "tab-120-capitale-1",
+   "type": "construire",
+   "taille": "petite",
+   "titre": "Bâtir pour demain",
+   "texte": "Pensons à demain : il nous faudrait trois maisons pour des réfugiés. J'en paie la moitié.",
+   "textes": {
+    "titre": "Bâtir pour demain",
+    "offre": "Pensons à demain : il nous faudrait trois maisons pour des réfugiés. J'en paie la moitié.",
+    "details": "Le meilleur emplacement est déjà repéré.",
+    "accepter": "Construisons.",
+    "refuser": "Demain attendra.",
+    "rappel": "Faire bâtir trois maisons pour des réfugiés. Délai : 20 jours.",
+    "reussite": "Bel ouvrage. Voici ma part : 75 pièces d'or.",
+    "partielle": null,
+    "echec": "Rien n'a été bâti."
+   },
+   "donneur": {
+    "id": "pnj-mage",
+    "role": "mage de l'académie",
+    "faction": "academie_des_mages",
+    "lieu": "capitale"
+   },
+   "cible": {
+    "batiment": "batiments-maison",
+    "nombre": 3,
+    "lieu": "capitale",
+    "condition": "le bâtiment est fini (batiment_fini) dans le délai ; il appartient à la ville du joueur"
+   },
+   "points_menace": 0,
+   "offerte_le": 120,
+   "accepter_avant": 127,
+   "delai_jours": 20,
+   "or_base_po": 75,
+   "or_po": 75,
+   "xp_part": 0.1,
+   "renommee": 1,
+   "conseille": null,
+   "anneau": null,
+   "statut": "offerte",
+   "echeance": -1,
+   "cause_echec": "",
+   "echec": {
+    "causes": [
+     "échéance dépassée",
+     "abandon",
+     "donneur mort"
+    ],
+    "renommee": -1,
+    "consequence": "le donneur retire son aide : la moitié promise n'est pas versée"
+   },
+   "partielle": null,
+   "flux_hasard": [
+    "quete",
+    "tableau",
+    120,
+    "capitale",
+    1
+   ]
+  }
+ ]
+}

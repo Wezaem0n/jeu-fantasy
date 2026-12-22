@@ -1,0 +1,75 @@
+{
+ "titre": "Les colons",
+ "intro": "{VILLE} est trop pleine. Des familles de {ESPECE} veulent fonder un hameau plus loin.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {VILLE}, des familles chargent leurs charrettes.",
+   "journal": "Dix familles quittent {VILLE} pour s'installer à {CASE}.",
+   "quete": {
+    "offre": "Dix familles partent fonder un hameau à {CASE}. Elles ne savent pas se battre. Veillez à ce qu'elles arrivent.",
+    "accepter": "Elles partent à l'aube. Merci.",
+    "refuser": "Elles partiront quand même. Que les dieux les gardent.",
+    "rappel": "Escorter les colons jusqu'à {CASE}.",
+    "reussite": "Ils sont arrivés et ont déjà planté les premiers piquets.",
+    "echec": "Le convoi n'est jamais arrivé à {CASE}."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": "On dit qu'une grotte près de {CASE} n'est pas vide.",
+   "rumeur_7j": "Les colons de {CASE} entendent des bruits dans la grotte voisine.",
+   "journal": "Des {MONSTRE} ont surgi près du chantier de {CASE}.",
+   "quete": {
+    "offre": "Des {MONSTRE} sont sortis de la grotte. Ils ont tué deux bêtes et blessé un homme. Sans vous, nous ne passerons pas l'hiver.",
+    "accepter": "Faites vite. Les enfants dorment dans les charrettes.",
+    "refuser": "Alors nous reviendrons à {VILLE}, si nous le pouvons.",
+    "rappel": "Nettoyer le nid près de {CASE}.",
+    "reussite": "La grotte est vide. Le hameau peut grandir.",
+    "echec": "Nous abandonnons. Ce lieu est maudit."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {CASE}, on parle de liberté.",
+   "journal": "Le hameau de {CASE} veut se gouverner seul.",
+   "quete": {
+    "offre": "Nous avons tout bâti nous-mêmes. Nous voulons décider seuls. Êtes-vous avec nous ?",
+    "accepter": "Merci. Nous nous en souviendrons.",
+    "refuser": "Alors nous déciderons sans vous.",
+    "rappel": "Répondre aux colons de {CASE}.",
+    "reussite": "Le hameau a trouvé sa voie.",
+    "echec": "Le hameau reste amer."
+   },
+   "choix": [
+    {
+     "option": "Soutenir la colonie",
+     "texte": "Vous êtes libres. Que ce hameau prospère."
+    },
+    {
+     "option": "La garder",
+     "texte": "Vous restez des nôtres. En échange, l'impôt baissera."
+    }
+   ],
+   "si_sautee": "Il n'y a plus de colonie à {CASE}."
+  }
+ ],
+ "fins": {
+  "colonie_perdue": {
+   "journal": "Les colons de {VILLE} ont échoué.",
+   "epilogue": "Les colons sont morts ou revenus à {VILLE}, plus pauvres qu'avant. La grotte de {CASE} est devenue un repaire."
+  },
+  "colonie_prospere": {
+   "journal": "Un hameau de {ESPECE} est né à {CASE}.",
+   "epilogue": "Le hameau de {CASE} grandit. Ses habitants n'oublient pas qui les a aidés."
+  }
+ },
+ "id": "les_colons",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/les_colons.json, plus {heros}."
+}

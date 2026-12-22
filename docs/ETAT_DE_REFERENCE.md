@@ -1,0 +1,260 @@
+# État de référence du projet — Jeu Fantasy
+
+Document de travail permanent. Il remplace la mémoire des conversations : toute session (Claude Code ou fil du projet) doit pouvoir reprendre à partir d'ici.
+Mise à jour : à la fin de chaque tâche importante (étape 7 du cycle, voir § 9), seulement les sections touchées.
+
+- **Pause et audit :** 15 décembre 2026 (pause), audit rédigé le 21 décembre 2026 (fil « Auditer le projet et réorganiser la feuille de route »).
+- **Ordre de priorité en cas de contradiction :** 1) dernière décision explicite d'Alexandre ; 2) doc « Règles du jeu » et blocs `_regle` de `jeu/donnees/reglages/regles.json` ; 3) doc de conception du fil ; 4) anciennes notes.
+
+---
+
+## 1. État réel au moment de la pause
+
+### Dépôt Git
+| Élément | Valeur vérifiée |
+|---|---|
+| Branche de référence | `main`, commit `d4d4cf7` (fusion de la PR 49, 15 déc. 18:39 UTC) |
+| Branches distantes | `claude/project-thread-9a0s7f` (= main, tout fusionné) ; `claude/project-thread-i3hg47` (PR 1, fusionnée) |
+| PR ouvertes | aucune (avant la PR de documentation de cet audit) |
+| Fichiers modifiés non commités | aucun dans le dépôt (vérifié sur un clone frais ; [06] confirme pour son clone) |
+| Moteur | Godot 4.7 (`config/features = "4.7"`), rendu GL Compatibility |
+| Tests | **388 tests GUT, 388 réussis, 0 échec**, 135 548 assertions, 54 scripts, **537 s** (relancés le 21 déc. avec Godot 4.7-stable en mode headless). Avertissement en fin de suite : 7 534 objets non libérés. |
+
+Commande de test (depuis `jeu/`) :
+```
+godot --headless --import --path .
+godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://test/unitaires -ginclude_subdirs -gexit
+```
+
+### Travail hors Git (dossier partagé `/mnt/project-files/`)
+Depuis le 22 déc. (décision d'Alexandre), une copie versionnée en est gardée dans `conception/` (voir `conception/LISEZMOI.md`, copie par `sh conception/synchroniser.sh`). Les originaux restent dans le dossier partagé.
+
+Les fils [01] à [05] n'ont jamais travaillé dans le dépôt. Leur travail est dans le dossier partagé, produit par des scripts Python qui régénèrent leurs JSON. Rien n'y était en cours d'écriture à la pause (réponses des fils du 15 et du 21 déc.).
+
+| Fil | Dossier | Derniers fichiers touchés (statut) |
+|---|---|---|
+| [01] Temps et actions | `temps-actions/` | `conseil_anneau.md`, `courbe_longue.md`, `journee_j1_j120.md` + scripts, résultats du 15 déc. ; anciens chiffres gardés en `_2014` |
+| [02] Combat | `combat/` | `sim_combat.py`, `v1/combats_test_v1.{json,txt,py}`, `v1/resultats_xp_jauge.txt`, `v1/srd52/ecarts_sim_2024.md`. Ses copies « avant étape » étaient dans `/tmp/w/` : **perdues ou à considérer comme perdues** (non durable) ; les fichiers finaux, eux, sont cohérents. |
+| [03] Progression | `progression-groupe/` | `classes_v1_par_niveau`, `mana_par_niveau`, `ecran_montee_niveau`, `fiches_classes_v1_2024`, `plafond_v1_lectures`, `pnj_aventuriers`, `recrues_batiments`, `reglages_defaut`, `cas_de_test_progression`, `affinite_compagnons`, `options_niveaux_bc`, `classes_patch_par_niveau`, `licences_classes_hors_srd`, `points_ouverts_3-4.md` (Proposé ou Provisoire) |
+| [04] Narration | `narration/` | `religions_textes`, `fin_de_partie_textes`, `compagnons_textes`, `conseils_textes`, `evenements_eco_textes` (Proposés), `sauvetage_textes` (Provisoire) |
+| [05] Ville | `ville-territoire/`, `ville-territoire/v1/` | `nomade_v1.json` + `gen_v1l.py`, `religions_v1.json` + `gen_v1k.py`, `villages_pnj_v1.json`, `objets_base_v1.json`, `objets_magiques_v1.json`, `batiments_fiches_v1.json`, `cite_d3_v1.json`, `tresor_v1.json`, `ecran_marchand_v1.md` (doc [05] rév. 76) |
+| [00] Direction | docs « Règles du jeu », « Plan directeur », app de suivi | tout enregistré ; jamais dans Git |
+| App de suivi | `app-suivi/` | refonte du 14 déc. terminée ; point de restauration dans `app-suivi/sauvegardes/2026-12-14_avant-refonte/` |
+
+### Ce qu'on obtient en lançant le jeu (F5)
+La scène principale est toujours **`scenes/prototype_carte.tscn`** : la carte d'une partie (CarteMonde tirée d'une seed, biomes des fiches, rivières, routes, lieux) avec un héros qu'on déplace et un bouton « fin du tour ». Ce héros et ce tour **ne passent pas par la logique de partie** (`Partie`, ordres, horloge). L'écran Nouvelle partie existe (`scenes/ecrans/nouvelle_partie.tscn`) mais **rien n'écoute son signal `partie_lancee`** et aucune scène n'y mène : c'est la cause du « bouton Commencer qui ne lance rien » signalé par [00] le 14 déc.
+
+**En une phrase :** la logique du jeu J1 est largement codée et testée sans interface, mais il n'existe pas encore d'écran de partie qui la rende jouable.
+
+---
+
+## 2. Fonctionnalités : terminées, partielles, absentes
+
+« Terminé » = codé, intégré à `Partie`, couvert par des tests qui passent. Rien n'est « terminé » côté joueur tant que l'écran de partie (B1) n'existe pas.
+
+### Logique terminée et testée (sans interface)
+| Système | Fichiers principaux | Tests |
+|---|---|---|
+| Hasard déterministe par flux nommés, seed de partie | `noyau/hasard.gd`, `flux_hasard.gd`, `etat_hasard.gd` | `test_hasard` (18), `test_pas_de_hasard_cache` |
+| Partie = seed + journal d'ordres, rejouable ; sauvegarde, copie de secours, mode Héroïque/Récit | `noyau/partie.gd`, `ordre.gd`, `ordres/*` (24 ordres), `sauvegarde*.gd` | `test_partie`, `test_sauvegarde_continue`, `test_sauvegarde_j1` |
+| Horloge (4 actions/jour, nuit, aube) | `noyau/horloge.gd` | `test_horloge`, `test_nuit` |
+| Carte du monde (hexagone rayon 60, 10 anneaux, biomes par fiches avec parts de carte, rivières, zones, villes, villages, routes) | `monde/carte_monde.gd`, `rivieres.gd`, `decoupage_zones.gd`, `etablissements.gd` | `test_carte_monde` (14) |
+| Marche sur la carte, vision, lumière, cachette, errants, fourrage, vivres | `ordres/ordre_marcher.gd`, `monde/vision.gd`, `personnages/vivres.gd` | `test_marche`, `test_vision`, `test_lumiere`, `test_cachette`, `test_errants`, `test_vivres` |
+| Population des zones, rencontres, difficulté, conseil d'anneau | `monde/population.gd`, `difficulte_rencontre.gd`, `conseil_anneau.gd` | `test_population` (16), `test_rencontre`, `test_conseil_anneau` |
+| Combat tactique (grille carrée, plan généré, IA par profils, sorts à mana, pouvoirs de monstres, jauge) | `combat/*.gd` | `test_combat` (26), `test_sorts`, `test_combats_02`, `test_pouvoirs_monstres`, `test_profils_ia`, `test_plan_de_combat`, `test_grille_carree`, `test_jauge`, `test_marque`, `test_roublard` |
+| Personnages : création, classes V1 (2024), niveaux, dons de palier, mana, repos, inventaire en places de sac, affinités, statut des compagnons | `personnages/*.gd` | `test_creation`, `test_classes_v1`, `test_classes_2024`, `test_niveaux`, `test_progression`, `test_cas_progression_03`, `test_dons_palier`, `test_repos`, `test_repos_long`, `test_inventaire`, `test_affinites`, `test_statut_compagnons` |
+| Ville du joueur (chantiers, impôts, population), marchand, trésor | `ville/ville.gd`, `ville/marchand.gd`, `monde/tresor.gd` | `test_ville`, `test_marchand`, `test_tresor` |
+| Quête du jour 1 (tertre des gobelins, salles, échéance, rendu) | `quetes/quete_j1.gd` | `test_quete_j1` (11) |
+| Mort, défaite, succession par un compagnon, résurrection à deux tarifs (PR 46) | `partie.gd`, `ordre_choisir_chef.gd`, `ordre_ressusciter.gd`, `bilan_de_fin.gd` | `test_fin_de_partie` (14) |
+| Pool de PNJ aventuriers (PR 47), auberge et temple payants (PR 48) | `personnages/pool_pnj.gd`, `auberge.gd`, `monde/services_des_lieux.gd` | `test_pool_pnj`, `test_auberge`, `test_services_des_lieux` |
+| Départ nomade, fondation de ville (PR 49) | `lancement.gd`, `ordre_fonder_ville.gd` | `test_nomade` (4) |
+| Import des fiches de l'app | `donnees/importeur_fiches.gd`, `noyau/catalogue.gd`, `outils/importer_fiches*.gd` | `test_importeur` (8) |
+
+### Écrans existants mais isolés (pas reliés entre eux)
+Nouvelle partie, Combat (minimal), Inventaire, Dons de palier, Repos long, Plan de combat. Chacun fonctionne seul (tests de modèle ou d'écran) ; aucun enchaînement entre eux.
+
+### Partiel ou absent
+| Élément | État exact |
+|---|---|
+| **Écran de partie** (carte + groupe + actions + passage aux écrans) | Absent. Point bloquant pour jouer. |
+| Menu principal / enchaînement des scènes | Absent (scène principale = prototype). |
+| Règle « héros sans religion » (Héritage + Esprit libre, Validé 15 déc.) | Non commencée : les héros n'ont pas encore de religion dans le jeu. |
+| Choix de religion des héros | Absent. |
+| Soins du poison et de la maladie au temple | Non faits : le jeu ne garde ni poison ni maladie hors combat. |
+| Défaite « à l'aube » | Écart connu : la défaite arrive tout de suite, le texte de [04] la place à l'aube. |
+| `cite_v1` | Seulement dans les données, pas dans le moteur (Cité passée au Patch le 15 déc.). |
+| Épuisement et autres « écarts moyens » de [01] | Spécifiés (`temps-actions/ecarts_moyens_spec.md`), non codés. |
+| 8 cas du calibrage [02] | En attente de Boule de feu, Esprits gardiens et héros de haut niveau dans le moteur. |
+| Résidus de l'ancienne règle R13 (héritier) | Commentaires dans `creation_heros.gd` et `auberge.gd` ; bonus « famille du mort » encore codé dans `affinites.gd` (`accueillir(..., mort)`), plus appelé avec un mort ; texte R13 encore dans `donnees/reglages/affinite_compagnons.json` alors que la version du dossier partagé l'a retiré le 15 déc. |
+
+---
+
+## 3. Décisions déjà prises qui structurent le code (ne pas rouvrir sans Alexandre)
+
+**Techniques (constatées dans le code, à conserver)**
+1. Logique séparée de l'affichage : `Partie` + ordres (`Ordre.verifier()` puis `appliquer()`), sans nœud Godot. Les écrans lisent la partie et envoient des ordres.
+2. Partie = seed + `Lancement` + journal d'ordres : rejouer redonne la même partie (base de la sauvegarde et des tests).
+3. Tout hasard passe par `Hasard.flux(seed, domaine, clés)` ; un test interdit le hasard caché.
+4. Catalogue : export JSON de l'app → `ImporteurFiches` → `.tres` (V1 seulement) dans `donnees/fiches/` ; surcouche `donnees/correctifs/*.json` ; chiffres de règles dans `donnees/reglages/*.json` avec leur statut (`_regle`).
+5. Coordonnées : axiales dans la logique (`CarteMonde.distance/voisines`), décalées dans l'affichage (`GrilleHex`), conversion par `GrilleHex.axial_vers_case`. Combat sur grille carrée à part (`grille_carree.gd`).
+6. Godot 4.7, GDScript, GUT pour les tests, noms et commentaires en français.
+
+**Décisions de jeu récentes (15 déc., Validé)** : mort définitive seulement quand tous les héros sont morts ; un compagnon choisi prend la tête ; résurrection 500 + 5N² dans les 10 jours puis 2 000 + 10N² au grand temple ; pas de poids, sacs de 6 à 60 places, or sans limite ; pool de PNJ aventuriers dans tous les modes (remplace R2) ; départ nomade N1 à N4 ; héros sans religion = Héritage + Esprit libre ; Cité au Patch ; 11 réglages de progression en option A.
+
+---
+
+## 4. Problèmes connus (vérifiés le 21 déc.)
+
+Gravité : Critique (empêche d'avancer), Élevée, Moyenne, Faible.
+
+| # | Problème | Où | Gravité |
+|---|---|---|---|
+| P1 | Pas d'écran de partie : la logique J1 n'est jouable que par les tests. | `scenes/`, `ecran_nouvelle_partie.gd` (signal sans destinataire), `project.godot` (scène principale) | Critique |
+| P2 | La vérité des données de combat n'est plus dans l'app : ~660 correctifs (236 sorts, 72 monstres 2024, 148 recettes de monstres, 69 capacités, 56 objets magiques…) écrits par [02] remplacent les fiches importées. L'app affiche donc d'autres chiffres que le jeu. | `donnees/correctifs/*.json`, `Catalogue.appliquer_correctifs` | Élevée |
+| P3 | Copies de données qui divergent entre dossier partagé et dépôt, sans règle de synchronisation (ex. `affinite_compagnons.json` garde R13 dans le dépôt ; `tresor_v1.json` diffère). | `donnees/reglages/`, dossier partagé | Élevée |
+| P4 | Le travail de conception (scripts Python, JSON sources) n'était pas versionné. **Traité le 22 déc. :** copie dans `conception/` ; reste à tenir la copie à jour à chaque fin de tâche. | `/mnt/project-files/`, `conception/` | Moyenne |
+| P5 | Ancien chemin de génération toujours présent et documenté comme actif : `Carte.generer()` + `donnees/biomes/*.tres`, que le README dit de modifier alors qu'ils n'ont aucun effet sur une partie. | `carte.gd` l. 41-100, `donnees/biomes/`, `README.md` | Moyenne |
+| P6 | Le prototype calcule les déplacements avec d'autres règles que la partie : `Carte.cout_pour_entrer` utilise `TypeCaseData.franchissable_par` (par défaut marche + vol, jamais rempli depuis les fiches) alors que `OrdreMarcher` refuse les types de `marche.types_infranchissables` (« Pic infranchissable »). | `carte.gd` l. 144-200, `ordre_marcher.gd` | Moyenne |
+| P7 | Champs de fiche Biome déclarés mais sans effet : `or`, `mana` et `bonus_ca` des types de case (bonus_ca seulement repris pour l'affichage), `ressources`. | fiches Biome, `carte_monde.gd` | Faible (à documenter, pas à coder) |
+| P8 | Gros fichiers coûteux à relire : `combat.gd` 2 748 lignes / 120 fonctions, `partie.gd` 1 226 lignes. | `scripts/combat/combat.gd`, `scripts/noyau/partie.gd` | Moyenne |
+| P9 | Suite de tests lente (≈ 9 min) : chaque PR coûte cher en temps. | `test/unitaires/` | Moyenne |
+| P10 | Résidus R13 (voir § 2). | `affinites.gd`, `creation_heros.gd`, `auberge.gd`, `affinite_compagnons.json` | Faible |
+| P11 | 7 534 objets non libérés en fin de tests. | tests | Faible |
+| P12 | README obsolète (décrit le prototype de novembre). | `README.md` | Faible (corrigé par la PR de documentation) |
+
+---
+
+## 5. Tâches suspendues et point exact de reprise
+
+| Fil | Ce qui est fait | Ce qui reste | Bloqué par | Point de reprise |
+|---|---|---|---|---|
+| [00] | Décisions du 15 déc. reportées en Validé dans Règles du jeu et l'app. | 5 cartes ouvertes : chiffres nomade (repos 0,5 po, soins, pool PNJ, sacs) ; contenu de la ville fondée ; quête J1 du nomade ; 11 monstres absents du 2024 ; feu follet et momie. | Alexandre | Reporter les réponses aux 5 cartes dans Règles du jeu et l'app. |
+| [01] | Conseil d'anneau et courbes revus avec les monstres 2024 (10p−9, solo 10p+1, r = 0,78). | r = 0,78, conseil et solo en Provisoire/Proposé ; anneau 4 estimé ; épuisement spécifié non codé. | Alexandre (validation de r) | Section « Monstres 2024 » du doc [01] et « Suite du 15 décembre » de `courbe_longue.md`. |
+| [02] | Calibrage croisé sim ↔ moteur clos : 25 ok, 8 en attente, 0 hors tolérance. | Q1 feu follet, Q2 momie, 11 monstres hors SRD 5.2, jauge 2024 et facteur ×1,5 de l'ombre, chef gobelin, anneau 3 et 18 sorts. | Alexandre ; [06] pour les 8 cas | Relancer `combat/v1/combats_test_v1.py` seulement si une décision change la sim. |
+| [03] | Décisions du 15 déc. reportées dans le doc [03]. | Points 3.4 ouverts (2, 3b, 4, 5, 6, 8b, 9b, 10, 11) ; R15 ; chiffres du pool PNJ ; plafond ; solde et cadences ; r ; licences ; létalité. | Alexandre, [05] (pool), [01] (r) | `progression-groupe/points_ouverts_3-4.md` et `reglages_defaut.json`. |
+| [04] | Textes « sans religion » Validés, [05] et [06] prévenus. | Relire histoires et tableau pour retirer R12/R13 ; mise en page du doc [04]. | Réponse de [06] sur l'écran de défaite | Doc [04], section « Règles envoyées à [00], fichiers et scripts ». |
+| [05] | Nomade, religions, auberges et temples, sacs. | Valider le reste du nomade ; règles Proposées (rumeurs, économie, factions, événements, marchand, résurrection 2 000 + 10N²) ; sim P12 à relancer sans la Cité. | Carte nomade de [00] | `python3 -I gen_v1l.py` après la carte, puis sim P12. |
+| [06] | PR 44 à 49 fusionnées, 388 tests verts. | Règle « sans religion » ; provisoires nomade (ville fondée, 1 action, 3 cases, pas de quête J1, 500 po) ; sorts du temple ; défaite à l'aube ; `cite_v1`. | Choix de religion (conception) ; cartes de [00] | Blocs `_regle` de `jeu/donnees/reglages/regles.json`. **Nouvelle priorité proposée : B1 (écran de partie).** |
+
+---
+
+## 6. Feuille de route priorisée
+
+Chaque tâche suit le cycle du § 9. Pas de pourcentage global. Trois indicateurs seulement : **Fondations** (fiables et testées), **Intégration** (les systèmes marchent ensemble dans une partie), **Jouable** (on peut jouer une journée du début à la fin).
+Aujourd'hui : Fondations = solides ; Intégration = seulement dans les tests ; Jouable = non.
+
+### A. Travaux à terminer
+| # | Objectif | État | Dépend de | Fichiers | Terminé quand | Tests |
+|---|---|---|---|---|---|---|
+| A1 | Reporter les 5 cartes ouvertes de [00] (règles, app, `regles.json`) | décisions attendues | Alexandre | Règles du jeu, app, `regles.json`, `nomade_v1.json` | statuts à jour partout, aucun écart app ↔ `regles.json` | `test_nomade`, `test_services_des_lieux` |
+| A2 | Retirer les résidus R13 | repéré | — | `affinites.gd`, `creation_heros.gd`, `auberge.gd`, `affinite_compagnons.json` | plus aucune mention d'héritier hors historique ; JSON identique à la source | `test_affinites`, `test_fin_de_partie` |
+| A3 | Défaite à l'aube (aligner code et texte de [04]) | écart connu | décision : code ou texte | `partie.gd`, `fin_de_partie_textes.json` | un seul comportement, documenté | `test_fin_de_partie` |
+
+### B. Corrections prioritaires (fondations)
+| # | Objectif | État | Dépend de | Fichiers | Terminé quand | Tests |
+|---|---|---|---|---|---|---|
+| **B1** | **Écran de partie jouable** : menu → Nouvelle partie → carte de la partie (position du groupe, actions restantes, marche par `OrdreMarcher`) → rencontre → écran de combat → retour ; ville, marchand, repos, inventaire accessibles ; sauvegarde/chargement. | absent | aucune (la logique existe) | nouvelle scène `scenes/partie.tscn` + script ; `prototype_carte.gd` sert de base d'affichage ; `project.godot` | on joue le jour 1 complet (quête du tertre incluse) à la souris, sans console ; la partie rechargée est identique | test d'intégration : lancer, marcher, combattre, rendre la quête, sauvegarder, recharger (modèle sans fenêtre comme `modele_nouvelle_partie.gd`) ; essai manuel avec captures |
+| B2 | Une seule règle de déplacement : l'affichage demande à la logique (coût, infranchissable) au lieu de `TypeCaseData` | écart (P6) | B1 (fait dans la foulée) | `carte.gd`, `carte_monde.gd`, `ordre_marcher.gd` | surbrillance = cases que `OrdreMarcher` accepte | test : chaque case surlignée est acceptée par `OrdreMarcher.verifier` |
+| B3 | Contrat de données : qui fait foi pour quoi (voir § 7), et règle de synchronisation dossier partagé → dépôt | à décider (carte) | Alexandre | `docs/ETAT_DE_REFERENCE.md` § 7, `CLAUDE.md` | règle écrite ; chaque JSON du dépôt cite sa source ; un test signale une copie qui diverge (si la source est versionnée) | test de cohérence des copies |
+
+### C. Consolidation
+| # | Objectif | Dépend de | Terminé quand |
+|---|---|---|---|
+| C1 | Retirer l'ancien générateur (`Carte.generer`, `donnees/biomes/*.tres`, export `biomes`) une fois B1 fait | B1 | plus de `.tres` de biome ; `test_grille_hex` n'utilise plus `generer` ; 388 tests verts |
+| C2 | Matrice des champs de fiche par catégorie (déclaré / importé / utilisé / testé), en commençant par Biome, Monstre, Sort | B3 | tableau dans § 7 ; chaque champ « déclaré non utilisé » est marqué Réservé ou À retirer |
+| C3 | Accélérer la suite de tests (repérer les 5 scripts les plus lents, cache du catalogue) et ajouter une commande « tests rapides » | — | suite rapide < 2 min pour le cycle courant ; suite complète avant fusion |
+| C4 | Découper `combat.gd` par responsabilité (actions, sorts, IA, réactions) sans changer le comportement | B1 ; pas pendant un chantier combat | aucun fichier > 1 000 lignes dans `combat/` ; mêmes résultats de calibrage [02] |
+| C5 | Recopier dans l'app les chiffres codés (correctifs) et y marquer ces champs « lecture, source : dépôt » (dépôt fait foi, décision du 22 déc.) | B3 | l'app affiche les mêmes chiffres que le jeu pour toute fiche V1 |
+
+### D. Développements futurs (gardés, pas maintenant)
+Religions et règle « sans religion » ; épuisement et écarts moyens de [01] ; 8 cas de calibrage (Boule de feu, Esprits gardiens, haut niveau) ; sim P12 sans la Cité ; météo ; diplomatie ; factions actives ; Cité (Patch) ; modes Survie et 1 contre 1 ; graphismes, sons, plugins Dialogic, Beehave, Phantom Camera (installés, non utilisés).
+
+### E. Améliorations facultatives
+Fusionner les deux jeux de fonctions hexagonales en un seul fichier ; corriger les objets non libérés des tests ; utiliser `TasMin` dans `Carte.cases_atteignables` ; renommer `prototype_carte` une fois remplacé.
+
+**Ordre conseillé :** A1 et A2 (courts) → **B1** (+ B2) → B3 → C1 → C3 → reste.
+
+**Gel décidé par Alexandre le 22 déc. (Validé) :** pas de nouvelle règle ni de nouveau contenu avant l'écran de partie (B1). Les fils ne traitent que les cartes déjà ouvertes.
+
+---
+
+## 7. Contrat de données (résumé)
+
+| Donnée | Source qui fait foi aujourd'hui | Copie dans le jeu | Remarque |
+|---|---|---|---|
+| Liste des fiches, tri V1, textes | App de suivi (artifact) → `export/fiches-app.json` | `jeu/donnees/app/fiches-app.json` (identique au 21 déc.) → `.tres` par `ImporteurFiches` | Ne pas modifier les `.tres` à la main (réimport) |
+| Chiffres de combat des sorts, monstres 2024, capacités, objets magiques | **Le dépôt** (`jeu/donnees/correctifs/*.json`), produit par les scripts de [02] et [05] | priment sur l'app | Décidé le 22 déc. : le dépôt fait foi pour tout ce qui est codé ; l'app sert au tri et à l'affichage, on y recopie les chiffres codés (C5) |
+| Réglages des règles (statut par règle) | Doc Règles du jeu + décisions d'Alexandre | `jeu/donnees/reglages/regles.json` (blocs `_regle`) | Seul endroit lu par le code |
+| Autres réglages (table XP, trésor, villages, affinités, options) | JSON des fils dans le dossier partagé | `jeu/donnees/reglages/*.json` | Copies parfois adaptées, parfois en retard (P3) |
+| Biomes `.tres` | aucune (hérités du prototype de novembre) | `jeu/donnees/biomes/*.tres` | **Sans effet sur une partie** (P5) |
+
+Champs de fiche Biome : `generation` (fourchettes et `part_carte_pct`) → utilisés par `CarteMonde` ; `cases[].cout_deplacement`, `modif_vision`, `proportion_pct`, `nourriture`, `production` → utilisés ; `cases[].bonus_ca` → affichage seulement ; `cases[].or`, `cases[].mana`, `ressources` → non utilisés (réservés) ; `rencontres` → `Population` ; `famille` → rivières et établissements.
+
+---
+
+## 8. Organisation des fils et passations
+
+Rôles inchangés : [00] Direction générale, [01] Temps et actions, [02] Combat, [03] Progression, [04] Narration, [05] Ville et territoire, [06] Technique, sauvegarde et V1.
+
+| Domaine | Fil responsable | Règle |
+|---|---|---|
+| Moteur Godot, scènes, interfaces, tests, dépôt | [06] (seul à écrire dans le dépôt) | Les autres fils livrent des spécifications ou des JSON, jamais du GDScript. |
+| Mécaniques (règles chiffrées) | le fil du domaine ([01] à [05]) | Envoie à [00] la règle et son statut ; [06] code seulement ce qui est Validé ou explicitement Provisoire. |
+| Catalogue, fiches, app de suivi | [00] (app) ; le fil du domaine pour le contenu | Toute décision met à jour l'app et ses cases d'avancement (règle permanente du projet). |
+| Données copiées dans le dépôt | le fil source + [06] | Le fil source prévient [06] avec le chemin du fichier ; [06] copie et cite la source dans `_source`. |
+| Documentation de référence | [06] pour ce fichier et `CLAUDE.md` ; [00] pour Règles du jeu | Mise à jour à la fin de chaque tâche, sections touchées seulement. |
+| Copie `conception/` | [06] (seul à écrire dans le dépôt) | À la fin d'une tâche d'un fil qui a touché le dossier partagé : `sh conception/synchroniser.sh` et commit. |
+| Génération du monde | [01] (règles), [06] (code) | |
+
+**Format de passation (10 lignes au plus)** : `[fil] → [fil]` ; fait ; fichiers touchés (chemins) ; statut (Validé/Proposé/Provisoire) ; ce que le destinataire doit faire ; ce qui reste ouvert ; point de reprise.
+
+**Tâche multi-domaines B1 :** responsable [06]. Besoin : rien de nouveau côté règles. Doit communiquer à [00] (captures et liste des écrans pour l'app) et à [04] (où les textes s'affichent). [01] et [02] relisent le déroulé d'une journée jouée.
+
+---
+
+## 9. Cycle de travail (pour chaque tâche importante)
+
+1. Écrire le résultat attendu (1 à 3 lignes, critère vérifiable).
+2. Lire seulement les fichiers concernés (ce document, puis le code ciblé).
+3. Vérifier les dépendances (§ 6) ; si une dépend d'un point instable, s'arrêter et le signaler.
+4. Modifier dans un périmètre défini, sur une branche, une PR par tâche.
+5. Lancer les tests concernés, puis la suite complète avant fusion.
+6. Vérifier les régressions (calibrage [02] si le combat bouge).
+7. Mettre à jour ce document (§ 1, 2, 4, 5, 6 si touchés), l'app et Règles du jeu si une règle change.
+8. Écrire la prochaine tâche dans § 6.
+
+Une tâche suspendue est consignée au § 5 avant de changer de direction. Pas de nouvel audit global : un contrôle ciblé des fichiers modifiés suffit.
+
+---
+
+## 10. Questions qui attendent un arbitrage
+
+1. ~~Priorité : geler les nouvelles règles et le nouveau contenu jusqu'à l'écran de partie (B1) ?~~ Tranché le 22 déc. : oui, écran de partie d'abord.
+2. ~~Source qui fait foi pour les chiffres déjà codés~~ Tranché le 22 déc. : le dépôt fait foi pour ce qui est codé.
+3. ~~Versionner le travail de conception~~ Tranché le 22 déc. : oui, dans `conception/` (originaux laissés en place).
+4. Les 5 cartes ouvertes de [00] (voir § 5).
+5. Défaite immédiate ou à l'aube (A3).
+
+---
+
+## Annexe — Avis sur le rapport critique externe (21 déc.)
+
+Le rapport a été écrit sur le prototype de carte public (fin novembre). Chaque point a été vérifié contre `main` à `d4d4cf7`.
+Catégories : 1 confirmé · 2 partiellement confirmé · 3 risque à surveiller · 4 intéressant non prioritaire · 5 non pertinent ou déjà corrigé · 6 décision de conception.
+
+| Point du rapport | Constat dans le code actuel | Cat. |
+|---|---|---|
+| Garder `grille_hex.gd` centralisé | Juste. Mais la logique a ses propres fonctions axiales dans `CarteMonde` (autre système de coordonnées). Doublon limité et voulu (logique sans nœud). | 3 |
+| Génération par bruits + rangs, graine reproductible | Juste, et va plus loin : `CarteMonde` tire tout de la seed par flux nommés ; testé (`test_meme_seed_meme_carte…`). | 5 (rien à faire) |
+| Dijkstra pour les déplacements | Existe dans `Carte` (affichage) ; la logique (`OrdreMarcher`) suit un chemin donné et vérifie case par case. | 3 (voir B2) |
+| P1 – Deux systèmes de biomes (`.tres` et Catalogue) | Confirmé : l'ancien générateur et les 7 `.tres` sont encore là, inutilisés par une partie, et le README dit de les modifier. Mais le vrai double système est ailleurs : les ~660 correctifs qui priment sur l'app (P2 ci-dessus). | 1 |
+| P2 – `part_de_la_carte`, `biomes_voisins` inutilisés | Déjà corrigé pour la part : `CarteMonde._choisir_biomes` respecte `part_carte_pct` des fiches. `biomes_voisins` n'existe que dans l'ancien `BiomeData`. D'autres champs de fiche sont bien sans effet (`or`, `mana`, `ressources`). | 2 |
+| P3 – Conversion fiche → moteur perd des champs | Partiellement : `_biome_depuis_fiche` ne sert plus qu'à l'affichage ; la logique lit les fiches directement. Conséquence réelle : le prototype surligne des cases que la marche refuse (P6). | 2 |
+| P4 – Trop de responsabilités dans `carte.gd` | `carte.gd` (373 lignes) est devenu un afficheur + ancien générateur. Le vrai risque est `combat.gd` (2 748 lignes). La séparation données / logique / présentation existe déjà (`Partie` + ordres). | 2 |
+| Boucle de gameplay complète | Confirmé, mais inversé : la boucle J1 existe dans la logique et les tests ; c'est l'écran qui manque. | 1 |
+| Gestionnaire de tour indépendant de l'interface | Déjà fait : `Horloge` + `OrdreFinirJournee` + aube/nuit ; `finir_tour()` cité n'est que le prototype. | 5 |
+| Système central de résolution des règles / effets | Partiel : `RegleReussite` et la file d'effets de `combat.gd` ; pas de mécanique commune hors combat (pièges, terrains dangereux). | 4 |
+| Tests prioritaires (hex, graine, biomes, déplacement, obstacles, PM, tours, fiches) | Presque tous présents ; 388 tests réellement exécutés et verts. Manquent : test d'intégration « jouer une journée par l'interface », test « surbrillance = marche acceptée ». | 2 |
+| 5 fichiers de doc (`CLAUDE.md`, ARCHITECTURE, ROADMAP, DECISIONS, DATA_CONTRACT) | Utile sur le fond, trop de fichiers : regroupés dans `CLAUDE.md` + ce document ; les décisions restent dans Règles du jeu et `regles.json`. | 4 |
+| Lien app ↔ Godot (dernière question du rapport) | Déjà en place (export → importeur → `.tres`) mais court-circuité par les correctifs. | 6 (B3) |
+| Ne pas confondre quantité de contenu et avancement | Juste et important ici : 883 fiches importées, 0 partie jouable à l'écran. | 1 |

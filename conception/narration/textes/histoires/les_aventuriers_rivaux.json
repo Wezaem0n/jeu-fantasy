@@ -1,0 +1,66 @@
+{
+ "titre": "Les aventuriers rivaux",
+ "intro": "Une compagnie d'aventuriers menée par {CHEF} arrive en ville. Elle cherche la gloire.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "On dit que {CHEF} vise {DONJON}.",
+   "journal": "{CHEF} part vider {DONJON}.",
+   "quete": {
+    "offre": "{CHEF} a dix jours de route. Le trésor sera à qui arrive le premier.",
+    "accepter": "Bonne chance.",
+    "refuser": "Alors il aura tout.",
+    "rappel": "Nettoyer {DONJON} avant {CHEF}.",
+    "reussite": "Vous l'avez devancé.",
+    "echec": "{CHEF} a vidé {DONJON}."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": "Un {MONSTRE} terrorise la région. {CHEF} en parle à l'auberge.",
+   "rumeur_7j": "Une prime est offerte pour un {MONSTRE}.",
+   "journal": "Course à la prime sur un {MONSTRE}.",
+   "quete": {
+    "offre": "{CHEF} est déjà en route. La prime ira au premier.",
+    "accepter": "Courez.",
+    "refuser": "Alors elle sera pour lui.",
+    "rappel": "Tuer le {MONSTRE} avant {CHEF}.",
+    "reussite": "Vous avez gagné la prime.",
+    "echec": "{CHEF} a gagné."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": null,
+   "rumeur_7j": "Un tournoi se prépare.",
+   "journal": "Un tournoi est donné à la capitale.",
+   "quete": {
+    "offre": "Montrez qui est le meilleur.",
+    "accepter": "Que le meilleur gagne.",
+    "refuser": "Alors {CHEF} gagnera.",
+    "rappel": "Battre {CHEF} au tournoi.",
+    "reussite": "Vous avez battu {CHEF}.",
+    "echec": "{CHEF} a gagné."
+   },
+   "choix": null,
+   "si_sautee": null
+  }
+ ],
+ "fins": {
+  "rival_celebre": {
+   "journal": "{CHEF} est le héros de la région.",
+   "epilogue": "{CHEF} prend les meilleures primes. Les récompenses en or des quêtes baissent."
+  },
+  "rival_battu": {
+   "journal": "Vous avez battu {CHEF}.",
+   "epilogue": "{CHEF} reconnaît sa défaite et propose de vous rejoindre."
+  }
+ },
+ "id": "les_aventuriers_rivaux",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/les_aventuriers_rivaux.json, plus {heros}."
+}

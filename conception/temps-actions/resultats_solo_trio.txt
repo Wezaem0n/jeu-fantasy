@@ -1,0 +1,33 @@
+
+== XP partagée (code et Règles du jeu actuels) ==
+taille   politique   | niv.10 au jour | entrée anneau 2 (jour, part) | défaites 10 j après l'entrée | victoires anneau 1 | jour 30 : niveau, défaites, jours perdus | jour 60 : niveau, défaites, jours perdus
+solo     A (niv. 10) |     32 |    33 ( 99%) |   3.7 |   13 |   9.7   8.5   9.7 |  12.7  18.7  22.0
+duo      A (niv. 10) |     35 |    36 (100%) |   2.1 |   26 |   9.4   3.6   4.1 |  13.0   9.0  10.4
+trio     A (niv. 10) |     42 |    43 (100%) |   0.8 |   38 |   8.9   1.0   1.1 |  12.4   2.4   2.8
+quatuor  A (niv. 10) |     52 |    53 ( 98%) |   0.1 |   51 |   8.2   0.1   0.1 |  11.1   0.2   0.2
+solo     B (niv. 13) |     32 |    52 ( 67%) |   2.6 |   29 |   9.7   8.0   9.3 |  13.3  13.5  15.8
+duo      B (niv. 13) |     35 |    60 (  2%) |   0.5 |   50 |   9.4   3.4   4.0 |  12.4   4.3   5.0
+trio     B (niv. 13) |     42 |     - (  0%) |   0.0 |   56 |   8.9   1.0   1.2 |  11.4   1.2   1.4
+quatuor  B (niv. 13) |     52 |     - (  0%) |   0.0 |   58 |   8.2   0.1   0.2 |  10.5   0.2   0.2
+
+== Option 1 : XP de combat x 2, partagée ==
+taille   politique   | niv.10 au jour | entrée anneau 2 (jour, part) | défaites 10 j après l'entrée | victoires anneau 1 | jour 30 : niveau, défaites, jours perdus | jour 60 : niveau, défaites, jours perdus
+solo     A (niv. 10) |     18 |    19 (100%) |   3.7 |    7 |  12.6   9.3  10.5 |  16.6  18.9  22.4
+duo      A (niv. 10) |     18 |    19 (100%) |   2.1 |   13 |  12.9   4.4   4.9 |  17.2   9.2  10.7
+trio     A (niv. 10) |     22 |    23 (100%) |   0.8 |   19 |  12.2   1.2   1.3 |  16.6   2.8   3.2
+quatuor  A (niv. 10) |     27 |    28 (100%) |   0.1 |   26 |  10.9   0.1   0.1 |  15.4   0.3   0.4
+solo     B (niv. 13) |     16 |    29 (100%) |   3.4 |   15 |  13.1   6.9   7.9 |  17.2  15.7  18.5
+duo      B (niv. 13) |     18 |    37 (100%) |   1.8 |   30 |  12.3   2.2   2.6 |  16.6   6.3   7.3
+trio     B (niv. 13) |     22 |    48 (100%) |   0.5 |   44 |  11.3   0.6   0.7 |  15.0   1.3   1.5
+quatuor  B (niv. 13) |     27 |    59 ( 35%) |   0.0 |   57 |  10.4   0.1   0.1 |  13.0   0.1   0.1
+
+== Option 2 : chaque héros reçoit toute l'XP du groupe ==
+taille   politique   | niv.10 au jour | entrée anneau 2 (jour, part) | défaites 10 j après l'entrée | victoires anneau 1 | jour 30 : niveau, défaites, jours perdus | jour 60 : niveau, défaites, jours perdus
+solo     A (niv. 10) |     32 |    33 ( 99%) |   3.7 |   13 |   9.7   8.5   9.7 |  12.7  18.7  22.0
+duo      A (niv. 10) |     18 |    19 (100%) |   2.1 |   13 |  12.9   4.4   4.9 |  17.2   9.2  10.7
+trio     A (niv. 10) |     15 |    16 (100%) |   0.7 |   13 |  14.7   1.4   1.6 |  19.4   2.2   2.6
+quatuor  A (niv. 10) |     14 |    15 (100%) |   0.1 |   13 |  15.2   0.2   0.2 |  20.0   0.2   0.3
+solo     B (niv. 13) |     32 |    52 ( 67%) |   2.6 |   29 |   9.7   8.0   9.3 |  13.3  13.5  15.8
+duo      B (niv. 13) |     18 |    37 (100%) |   1.8 |   30 |  12.3   2.2   2.6 |  16.6   6.3   7.3
+trio     B (niv. 13) |     14 |    32 (100%) |   0.5 |   30 |  12.8   0.4   0.5 |  18.3   1.5   1.8
+quatuor  B (niv. 13) |     14 |    32 (100%) |   0.1 |   30 |  12.9   0.0   0.0 |  18.7   0.2   0.2

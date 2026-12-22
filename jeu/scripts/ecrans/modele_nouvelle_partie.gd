@@ -133,4 +133,6 @@ func apercu() -> Personnage:
 func lancer() -> Partie:
 	if not raison().is_empty():
 		return null
-	return Partie.lancer(lancement(), catalogue)
+	var l := lancement()
+	l.histoire = StringName(str(Reglages.charger().valeur("histoire.des_nouvelles_parties", "")))
+	return Partie.lancer(l, catalogue)

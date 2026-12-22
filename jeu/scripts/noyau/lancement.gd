@@ -21,6 +21,9 @@ var mode_sauvegarde: StringName = &"heroique"
 ## Partir sans ville (nomade, Alexandre, 15 déc., Validé) : pas de ville du joueur au départ ;
 ## un feu de camp en fonde une plus tard (OrdreFonderVille).
 var nomade: bool = false
+## L'histoire de la partie (Histoire.CHEMINS), ou "" pour une partie sans histoire. Fixée au
+## lancement : une partie déjà commencée garde son histoire, ou son absence d'histoire.
+var histoire: StringName = &""
 ## Les choix de création du héros principal (voir CreationHeros).
 var heros: Dictionary = {}
 
@@ -40,6 +43,8 @@ func verifier(catalogue: Catalogue) -> String:
 		return "Difficulté inconnue : %s." % difficulte
 	if not MODES_DE_SAUVEGARDE.has(mode_sauvegarde):
 		return "Mode de sauvegarde inconnu : %s." % mode_sauvegarde
+	if histoire != &"" and not Histoire.existe(histoire):
+		return "Histoire inconnue : %s." % histoire
 	return CreationHeros.verifier(heros, catalogue)
 
 
@@ -51,6 +56,7 @@ func vers_dict() -> Dictionary:
 		"difficulte": String(difficulte),
 		"mode_sauvegarde": String(mode_sauvegarde),
 		"nomade": nomade,
+		"histoire": String(histoire),
 		"heros": heros.duplicate(true),
 	}
 
@@ -61,4 +67,5 @@ static func depuis_dict(donnees: Dictionary) -> Lancement:
 	lancement.difficulte = StringName(str(donnees.get("difficulte", "normale")))
 	lancement.mode_sauvegarde = StringName(str(donnees.get("mode_sauvegarde", "heroique")))
 	lancement.nomade = bool(donnees.get("nomade", false))
+	lancement.histoire = StringName(str(donnees.get("histoire", "")))
 	return lancement

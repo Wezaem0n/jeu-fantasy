@@ -29,6 +29,8 @@ static func types() -> Dictionary:
 		&"dormir_a_l_auberge": OrdreDormirALAuberge,
 		&"soigner_au_temple": OrdreSoignerAuTemple,
 		&"fonder_ville": OrdreFonderVille,
+		&"choix_histoire": OrdreChoixHistoire,
+		&"parler_histoire": OrdreParlerHistoire,
 	}
 
 

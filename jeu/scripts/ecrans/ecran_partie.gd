@@ -39,6 +39,7 @@ func ouvrir(modele_de_partie: ModelePartie) -> void:
 	modele.modifie.connect(_rafraichir)
 	_carte.afficher_monde(modele.partie.monde(), modele.catalogue)
 	_calque.modele = modele
+	_calque.peinte = _carte.peinte
 	_camera.definir_limites(_carte.limites_en_pixels())
 	_pion.nom_affiche = modele.partie.heros_principal().nom if modele.partie.heros_principal() else "Groupe"
 	_rafraichir()
@@ -149,6 +150,9 @@ func _label(parent: Node, taille: int) -> Label:
 
 func _rafraichir() -> void:
 	var partie := modele.partie
+	var chef := partie.heros_principal()
+	_pion.portrait = ImagesCombat.portrait_de(chef) if chef else null
+	_pion.dans_un_lieu = _calque.lieu_dessine(partie.position)
 	_etat.text = modele.ligne_d_etat()
 	_lieu.text = modele.lieu_ici_texte()
 	_groupe.text = "\n".join(modele.lignes_du_groupe())

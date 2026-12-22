@@ -26,6 +26,8 @@ var graine: int = 0
 ## Pour chaque case Vector2i : {"biome": BiomeData, "type": TypeCaseData}.
 var _cases: Dictionary = {}
 var _biomes_tries: Array[BiomeData] = []
+## L'habillage d'une carte de partie (null pour l'ancien générateur, dessiné par _draw).
+var peinte: CartePeinte
 ## Vrai quand la carte vient d'une partie (afficher_monde), faux pour l'ancien générateur.
 var _carte_de_partie: bool = false
 ## Les rivières de la carte de partie, en points (centres des cases), pour le dessin.
@@ -42,6 +44,9 @@ func generer(nouvelle_graine: int) -> void:
 	graine = nouvelle_graine
 	_cases.clear()
 	_carte_de_partie = false
+	if peinte:
+		peinte.queue_free()
+		peinte = null
 
 	_biomes_tries = biomes.duplicate()
 	_biomes_tries.sort_custom(func(a: BiomeData, b: BiomeData) -> bool: return a.priorite > b.priorite)
@@ -137,6 +142,11 @@ func afficher_monde(monde: CarteMonde, catalogue: Catalogue) -> void:
 		for lieu: Dictionary in monde.etablissements.lieux:
 			_lieux_en_pixels.append({"centre": GrilleHex.case_vers_pixel(GrilleHex.axial_vers_case(lieu["case"])),
 				"genre": lieu["genre"], "hostile": lieu["hostile"]})
+	if CartePeinte.disponible():
+		if peinte == null:
+			peinte = CartePeinte.new()
+			add_child(peinte)
+		peinte.afficher(monde)
 	queue_redraw()
 	carte_generee.emit()
 
@@ -265,6 +275,9 @@ func limites_en_pixels() -> Rect2:
 
 
 func _draw() -> void:
+	# Une carte de partie est peinte par CartePeinte, bien plus vite que case par case.
+	if _carte_de_partie and peinte:
+		return
 	for case_carte: Vector2i in _cases:
 		var type_case := type_de(case_carte)
 		var centre := GrilleHex.case_vers_pixel(case_carte)

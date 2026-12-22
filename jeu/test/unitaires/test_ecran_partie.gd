@@ -136,3 +136,31 @@ func test_les_ecrans_prennent_toute_la_fenetre() -> void:
 	assert_not_null(ecran)
 	assert_gt(ecran.size.x, 0.0)
 	assert_gt(ecran.size.y, 0.0)
+
+
+func test_l_ecran_de_partie_s_ouvre_en_ville_et_ses_lieux_jouent() -> void:
+	var m := _modele()
+	var e := EcranPartie.new()
+	add_child_autofree(e)
+	e.ouvrir(m)
+	assert_eq(e._vue, "ville", "on arrive dans sa ville")
+	# Chaque section du modèle a sa place à l'écran.
+	for s: Dictionary in m.sections():
+		assert_true(s.has("id"), str(s["titre"]))
+	e._ouvrir_lieu_de_la_ville("auberge")
+	assert_eq(e._dialogue_ouvert.get("lieu", ""), "auberge")
+	var avant := m.partie.groupe.size()
+	var boutons := e._dialogue.find_children("*", "Button", true, false)
+	for b: Button in boutons:
+		if b.text.begins_with("Recruter"):
+			b.pressed.emit()
+			break
+	assert_eq(m.partie.groupe.size(), avant + 1, "le dialogue de l'auberge recrute")
+	e._ouvrir_lieu_de_la_ville("route")
+	assert_eq(e._vue, "carte")
+	assert_false(m.actions_rapides().is_empty())
+	assert_false(m.infos_case(m.partie.position).is_empty())
+	e._choisir_onglet("journal")
+	assert_eq(e._dialogue_ouvert.get("genre", ""), "journal")
+	e._choisir_onglet("carte")
+	assert_true(e._dialogue_ouvert.is_empty())

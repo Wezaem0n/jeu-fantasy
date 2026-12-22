@@ -21,6 +21,12 @@ const SEUILS := {
 	17: [2000, 3900, 5900, 8800], 18: [2100, 4200, 6300, 9500], 19: [2400, 4900, 7300, 10900],
 	20: [2800, 5700, 8500, 12700],
 }
+## Budget d'XP d'une rencontre difficile pour un personnage, par niveau D&D (règles 2024, SRD 5.2) :
+## il se compare à l'XP des monstres sans multiplicateur de nombre.
+const BUDGET_2024 := {
+	1: 100, 2: 200, 3: 400, 4: 500, 5: 1100, 6: 1400, 7: 1700, 8: 2100, 9: 2600, 10: 3100,
+	11: 4100, 12: 4700, 13: 5400, 14: 6200, 15: 7800, 16: 9800, 17: 11700, 18: 14200, 19: 17200, 20: 22000,
+}
 const ECHELLE := [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0]
 
 enum { TRIVIALE, FACILE, MOYENNE, DIFFICILE, MORTELLE }
@@ -67,6 +73,13 @@ static func seuils_du_groupe(niveau: float, groupe: int) -> Array[float]:
 	for i in 4:
 		seuils.append((float(bas[i]) + (d - n) * (float(haut[i]) - float(bas[i]))) * groupe)
 	return seuils
+
+
+## Budget 2024 de « groupe » personnages de niveau de jeu « niveau », interpolé de même.
+static func budget_2024(niveau: float, groupe: int) -> float:
+	var d := clampf(niveau / 5.0, 1.0, 20.0)
+	var n := int(d)
+	return lerpf(BUDGET_2024[n], BUDGET_2024[mini(n + 1, 20)], d - n) * groupe
 
 
 static func difficulte(xp_ajustes: float, seuils: Array[float]) -> int:

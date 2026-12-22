@@ -69,6 +69,25 @@ func arreter(id: StringName, jours: int) -> void:
 			b["arret"] = maxi(int(b.get("arret", 0)), jours)
 
 
+## Un pillage : une part de chaque réserve disparaît, et une part des bâtiments de production
+## (un au moins) s'arrête pendant « jours » aubes. Renvoie {stocks, batiments, jours}.
+func piller(part_reserves: float, part_batiments: float, jours: int, flux: FluxHasard, reglages: Reglages) -> Dictionary:
+	var voles := {}
+	for r in RESSOURCES:
+		var vole := floori(int(stocks.get(r, 0)) * part_reserves)
+		if vole > 0:
+			stocks[r] = int(stocks[r]) - vole
+			voles[r] = vole
+	var intacts := batiments.filter(func(b: Dictionary) -> bool: return spec(b["id"], reglages).has("produit"))
+	var abimes: Array[String] = []
+	for i in ceili(intacts.size() * part_batiments):
+		var b: Dictionary = flux.choisir(intacts)
+		intacts.erase(b)
+		b["arret"] = maxi(int(b.get("arret", 0)), jours)
+		abimes.append(String(b["id"]))
+	return {"stocks": voles, "batiments": abimes, "jours": jours}
+
+
 func spec(id: StringName, reglages: Reglages) -> Dictionary:
 	return reglages.valeur("ville.batiments", {}).get(String(id), {})
 

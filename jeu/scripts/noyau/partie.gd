@@ -80,6 +80,8 @@ var _objet_suivant: int = 1
 var quetes: Array[Dictionary] = []
 ## La renommée auprès de chaque faction (fil [04]).
 var renommee: Dictionary = {}
+## L'histoire de la partie (Histoire : un grand méchant et son plan), ou null.
+var histoire: Histoire
 ## Les affinités entre membres du groupe ([03], Proposé).
 var affinites := Affinites.new()
 ## Les grands temples connus (trouvés en explorant ou bâtis), seuls lieux de résurrection.
@@ -221,6 +223,9 @@ func noter_combat(id_groupe: int, issue: String) -> void:
 	if id_groupe < 0 or id_groupe >= population().groupes.size():
 		return
 	var cible: Dictionary = population().groupes[id_groupe]
+	if histoire and cible.has("histoire"):
+		histoire.apres_combat(self, cible, issue)
+		return
 	var q := quete_du_groupe(cible)
 	if q.is_empty() or q["statut"] not in ["offerte", "acceptee"]:
 		return
@@ -398,6 +403,8 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 	for c in partie.monde().cases:
 		if CarteMonde.distance(c, Vector2i.ZERO) <= autour:
 			partie.cases_connues[c] = true
+	if depart.histoire != &"":
+		partie.histoire = Histoire.lancer(depart.histoire, partie)
 	return partie
 
 
@@ -671,6 +678,8 @@ func vers_dict() -> Dictionary:
 	# La population n'est écrite qu'une fois posée : avant, la seed suffit à la refaire.
 	if _population:
 		donnees["population"] = _population.vers_dict()
+	if histoire:
+		donnees["histoire"] = histoire.vers_dict()
 	return donnees
 
 
@@ -741,6 +750,7 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 		partie.renommee[faction] = int(renommee_lue[faction])
 	if donnees.get("population") is Dictionary:
 		partie._population = Population.depuis_dict(donnees["population"])
+	partie.histoire = Histoire.depuis_dict(donnees.get("histoire", {}), partie.hasard.seed_partie)
 	for c: Array in donnees.get("cases_connues", []):
 		partie.cases_connues[Vector2i(int(c[0]), int(c[1]))] = true
 	var vus: Dictionary = donnees.get("groupes_vus", {})
@@ -815,7 +825,7 @@ func _test_d_approche(jour: int, action: int) -> void:
 	var portee := int(reglages.valeur("approche_de_jour.distance_max", 1))
 	var proches: Array[Dictionary] = []
 	for g in _population.groupes:
-		if g.has("site") or bool(g["repaire"]) or Population.effectif(g) == 0:
+		if not Population.est_errant(g):
 			continue
 		if CarteMonde.distance(g["case"], position) <= portee:
 			proches.append(g)
@@ -896,7 +906,7 @@ func deplacer_errants(jour: int) -> void:
 		if Population.effectif(g) > 0:
 			occupees[g["case"]] = true
 	for g in population().groupes:
-		if g.has("site") or bool(g["repaire"]) or Population.effectif(g) == 0:
+		if not Population.est_errant(g):
 			continue
 		var ici: Vector2i = g["case"]
 		# Un groupe au contact des héros (rencontre en attente) ne s'en va pas.
@@ -1035,7 +1045,7 @@ func _test_de_rencontre_de_nuit(jour: int) -> void:
 	var portee := int(reglages.valeur("nuit.distance_max", 2))
 	var proches: Array[Dictionary] = []
 	for g in population().groupes:
-		if g.has("site") or bool(g["repaire"]) or Population.effectif(g) == 0:
+		if not Population.est_errant(g):
 			continue
 		if CarteMonde.distance(g["case"], position) <= portee:
 			proches.append(g)
@@ -1123,6 +1133,8 @@ func _sur_aube(jour: int) -> void:
 	if _population:
 		deplacer_errants(jour)
 	_quetes_a_l_aube(jour)
+	if histoire:
+		histoire.aube(self, jour)
 	_effacer_le_vieux_butin(jour)
 	# La ville n'avance qu'à l'aube ([01]) ; elle a disparu si elle est perdue.
 	if ville and villes.has(VILLE_DE_DEPART):

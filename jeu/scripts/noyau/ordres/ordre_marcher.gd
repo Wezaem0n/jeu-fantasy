@@ -108,6 +108,8 @@ func appliquer(partie: Partie) -> void:
 	for c: Vector2i in marche["faits"]:
 		partie.position = c
 		partie.voir()
+		if partie.histoire:
+			QuetesHistoire.sur_case(partie.histoire, partie)
 		var groupes := OrdreMarcher.groupes_visibles_sur(partie, c)
 		if not groupes.is_empty():
 			partie.rencontre_en_attente = int(groupes[0]["id"])
@@ -129,9 +131,10 @@ static func case_franchissable(partie: Partie, c: Vector2i) -> bool:
 ## Les cases que le groupe peut atteindre en dépensant au plus « budget » points
 ## (Dijkstra, coûts de CarteMonde.cout) : case -> {cout, depuis}. La case du groupe en fait partie.
 ## C'est la seule règle de déplacement : l'écran de la carte l'utilise pour sa surbrillance (B2).
-## Avec une cible, la recherche s'arrête dès qu'elle est sûre de son chemin.
-static func cases_atteignables(partie: Partie, budget: int, cible: Variant = null) -> Dictionary:
-	var depart := partie.position
+## Avec une cible, la recherche s'arrête dès qu'elle est sûre de son chemin. « depuis » : une
+## autre case de départ que celle du groupe (lieux et trajets d'une histoire).
+static func cases_atteignables(partie: Partie, budget: int, cible: Variant = null, depuis: Variant = null) -> Dictionary:
+	var depart: Vector2i = partie.position if depuis == null else depuis
 	var resultat := {depart: {"cout": 0, "depuis": depart}}
 	var tas := TasMin.new()
 	var ordre := 0

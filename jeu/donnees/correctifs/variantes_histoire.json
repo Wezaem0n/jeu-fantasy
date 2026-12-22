@@ -1,0 +1,150 @@
+{
+ "fil": "[04] Narration, fiches écrites par le moteur de l'histoire",
+ "statut": "Proposé, chiffres à valider par [02]",
+ "variantes": [
+  {
+   "from": "monstres-orc",
+   "id": "monstres-chef-orc-leger",
+   "nom": "Chef orc",
+   "data": {
+    "nom": "Chef orc",
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposée : le chef de la horde (« La horde en 30 jours ») face à un héros seul. Partie de la fiche Orc ; chiffres à valider par [02].",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "3d8+5",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 18
+    },
+    "attaques": [
+     {
+      "nom": "Hache à deux mains",
+      "min": 4,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Javeline",
+      "min": 4,
+      "max": 9,
+      "portee": 6,
+      "type_degats": "perforant"
+     }
+    ]
+   }
+  },
+  {
+   "from": "monstres-orc",
+   "id": "monstres-chef-orc",
+   "nom": "Chef orc",
+   "data": {
+    "nom": "Chef orc",
+    "fp": "1",
+    "xp_donnee": 200,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposée : le chef de la horde (« La horde en 30 jours ») face à un petit groupe. Partie de la fiche Orc ; chiffres à valider par [02].",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 14,
+     "des_de_vie": "4d8+8",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 26
+    },
+    "attaques": [
+     {
+      "nom": "Hache à deux mains",
+      "min": 4,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Javeline",
+      "min": 4,
+      "max": 9,
+      "portee": 6,
+      "type_degats": "perforant"
+     }
+    ]
+   }
+  },
+  {
+   "from": "monstres-orc",
+   "id": "monstres-chef-orc-aguerri",
+   "nom": "Chef orc aguerri",
+   "data": {
+    "nom": "Chef orc aguerri",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposée : le chef de la horde (« La horde en 30 jours ») face à un groupe de niveau moyen. Partie de la fiche Orc ; chiffres à valider par [02].",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 15,
+     "des_de_vie": "8d8+16",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 52
+    },
+    "attaques": [
+     {
+      "nom": "Hache à deux mains",
+      "min": 6,
+      "max": 20,
+      "portee": 1,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Javeline",
+      "min": 5,
+      "max": 14,
+      "portee": 6,
+      "type_degats": "perforant"
+     }
+    ]
+   }
+  },
+  {
+   "from": "monstres-orc",
+   "id": "monstres-chef-orc-redoutable",
+   "nom": "Chef orc redoutable",
+   "data": {
+    "nom": "Chef orc redoutable",
+    "fp": "4",
+    "xp_donnee": 1100,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposée : le chef de la horde (« La horde en 30 jours ») face à un groupe fort. Partie de la fiche Orc ; chiffres à valider par [02].",
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 16,
+     "des_de_vie": "12d8+36",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 90
+    },
+    "attaques": [
+     {
+      "nom": "Hache à deux mains",
+      "min": 12,
+      "max": 40,
+      "portee": 1,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Javeline",
+      "min": 6,
+      "max": 18,
+      "portee": 6,
+      "type_degats": "perforant"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1086,10 +1086,14 @@ func _test_de_rencontre_de_nuit(jour: int) -> void:
 func voir() -> void:
 	if lancement == null:
 		return
+	var visibles := {}
 	for c in Vision.cases_visibles(self):
 		cases_connues[c] = true
+		visibles[c] = true
+	# Les cases visibles d'abord : c'est le test le moins cher, et il écarte presque tous
+	# les groupes de la carte (même résultat que Vision.est_visible, case par case).
 	for g in population().groupes:
-		if Population.effectif(g) == 0 or Vision.groupe_cache(self, g) or not Vision.est_visible(self, g["case"]):
+		if not visibles.has(g["case"]) or Population.effectif(g) == 0 or Vision.groupe_cache(self, g):
 			continue
 		var id := int(g["id"])
 		var nouveau := not groupes_vus.has(id)

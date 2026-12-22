@@ -8,6 +8,8 @@ var _ecran: Node
 
 
 func _ready() -> void:
+	# Tout l'habillage vient de ThemeJeu, posé une fois sur la fenêtre.
+	get_window().theme = ThemeJeu.theme()
 	catalogue = Catalogue.depuis_dossier()
 	if catalogue.nombre() == 0:
 		_remplacer(_ecran_message("Les données du jeu sont introuvables (aucune fiche chargée).\nRelance le jeu ; si l'écran revient, signale-le."))
@@ -19,7 +21,7 @@ func _ready() -> void:
 func _ecran_message(texte: String) -> Control:
 	var ecran := Control.new()
 	var fond := ColorRect.new()
-	fond.color = Color(0.1, 0.1, 0.13)
+	fond.color = ThemeJeu.FOND
 	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ecran.add_child(fond)
 	var centre := CenterContainer.new()
@@ -47,7 +49,7 @@ func montrer_menu() -> void:
 	var menu := Control.new()
 	menu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	var fond := ColorRect.new()
-	fond.color = Color(0.1, 0.1, 0.13)
+	fond.color = ThemeJeu.FOND
 	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
 	menu.add_child(fond)
 	var centre := CenterContainer.new()
@@ -56,9 +58,7 @@ func montrer_menu() -> void:
 	var colonne := VBoxContainer.new()
 	colonne.add_theme_constant_override("separation", 14)
 	centre.add_child(colonne)
-	var titre := Label.new()
-	titre.text = "Jeu Fantasy"
-	titre.add_theme_font_size_override("font_size", 40)
+	var titre := ThemeJeu.titre("Jeu Fantasy", 64)
 	titre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	colonne.add_child(titre)
 	var derniere := ModelePartie.derniere_partie()
@@ -69,9 +69,8 @@ func montrer_menu() -> void:
 
 
 func _bouton(parent: Node, texte: String, action: Callable) -> Button:
-	var b := Button.new()
-	b.text = texte
-	b.custom_minimum_size = Vector2(280, 44)
+	var b := ThemeJeu.bouton_principal(texte, 20) if parent.get_child_count() == 1 else ThemeJeu.bouton(texte, 18)
+	b.custom_minimum_size = Vector2(320, 50)
 	b.pressed.connect(action)
 	parent.add_child(b)
 	return b
@@ -81,7 +80,7 @@ func montrer_nouvelle_partie() -> void:
 	var ecran := EcranNouvellePartie.new()
 	ecran.modele = ModeleNouvellePartie.new(catalogue)
 	var fond := ColorRect.new()
-	fond.color = Color(0.1, 0.1, 0.13)
+	fond.color = ThemeJeu.FOND
 	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ecran.add_child(fond)
 	ecran.partie_lancee.connect(func(partie: Partie) -> void: jouer(ModelePartie.nouvelle(partie)))

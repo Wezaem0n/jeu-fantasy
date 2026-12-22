@@ -19,15 +19,23 @@ var serie: int = 0
 var placement: Array = [0, 1, 2, 3, 4, 5]
 ## Partir sans ville (nomade, Validé le 15 déc.).
 var nomade: bool = false
+## L'étape affichée (maquettes du 22 déc.) : 0 classe, 1 peuple, 2 dés, 3 départ.
+var etape: int = 0
+## Les lancers déjà montrés (0 à 3). Les 3 séries sont tirées par la seed dès le
+## départ : « lancer » ne fait que les dévoiler une à une, sans nouveau hasard.
+var lancers_faits: int = 0
 
 var _series_en_cache: Array = []
+var _des_en_cache: Array = []
 var _seed_en_cache: int = -1
+var _reglages: Reglages
 
 
 ## Sans seed donnée, la partie en reçoit une au hasard (seul usage permis du hasard du moteur).
 func _init(catalogue_du_jeu: Catalogue, seed_de_depart: int = -1) -> void:
 	catalogue = catalogue_du_jeu
 	seed_partie = seed_de_depart if seed_de_depart >= 0 else Hasard.seed_aleatoire()
+	_placer_par_defaut()
 
 
 func code_seed() -> String:
@@ -38,13 +46,25 @@ func code_seed() -> String:
 func taper_seed(texte: String) -> void:
 	if texte.strip_edges().is_empty():
 		return
-	seed_partie = Hasard.texte_vers_seed(texte)
+	var nouvelle := Hasard.texte_vers_seed(texte)
+	if nouvelle == seed_partie:
+		return
+	seed_partie = nouvelle
+	_apres_changement_de_seed()
 	modifie.emit()
 
 
 func nouvelle_seed() -> void:
 	seed_partie = Hasard.seed_aleatoire()
+	_apres_changement_de_seed()
 	modifie.emit()
+
+
+## Une autre seed donne d'autres dés : ceux déjà montrés sont à relancer.
+func _apres_changement_de_seed() -> void:
+	lancers_faits = 0
+	serie = 0
+	_placer_par_defaut()
 
 
 func changer_nom(texte: String) -> void:
@@ -59,12 +79,41 @@ func changer_espece(id: StringName) -> void:
 
 func changer_classe(id: StringName) -> void:
 	classe = id
+	_placer_par_defaut()
 	modifie.emit()
 
 
 func choisir_serie(numero: int) -> void:
 	serie = clampi(numero, 0, CreationHeros.NOMBRE_DE_SERIES - 1)
+	_placer_par_defaut()
 	modifie.emit()
+
+
+## Montre le lancer suivant (3 au plus) et le garde ; les valeurs sont replacées au
+## mieux pour la classe.
+func lancer_les_des() -> void:
+	if lancers_faits >= CreationHeros.NOMBRE_DE_SERIES:
+		return
+	lancers_faits += 1
+	choisir_serie(lancers_faits - 1)
+
+
+func aller_a(numero: int) -> void:
+	etape = clampi(numero, 0, 3)
+	modifie.emit()
+
+
+## Les meilleures valeurs de la série sur ce qui compte pour la classe (CreationHeros).
+func _placer_par_defaut() -> void:
+	placement = CreationHeros.placement_par_defaut(series()[serie], catalogue.fiche(classe))
+
+
+## Les dés de chaque série, pour les montrer : [série][valeur] = 4 dés.
+func des() -> Array:
+	series()
+	if _des_en_cache.is_empty():
+		_des_en_cache = CreationHeros.des_des_series(seed_partie)
+	return _des_en_cache
 
 
 ## Échange les valeurs placées sur deux caractéristiques.
@@ -83,6 +132,7 @@ func echanger(carac_a: String, carac_b: String) -> void:
 func series() -> Array:
 	if _seed_en_cache != seed_partie:
 		_series_en_cache = CreationHeros.series(seed_partie)
+		_des_en_cache = []
 		_seed_en_cache = seed_partie
 	return _series_en_cache
 
@@ -127,6 +177,16 @@ func apercu() -> Personnage:
 	if not CreationHeros.verifier(choix, catalogue).is_empty():
 		return null
 	return CreationHeros.creer(choix, seed_partie, catalogue)
+
+
+## La défense (CA) du héros de l'aperçu avec son équipement de départ, 0 si inconnue.
+func defense() -> int:
+	var heros := apercu()
+	if heros == null:
+		return 0
+	if _reglages == null:
+		_reglages = Reglages.charger()
+	return Combattant.depuis_personnage(heros, catalogue, _reglages).ca()
 
 
 ## Crée la partie. Null (et rien d'autre) si le lancement n'est pas valable.

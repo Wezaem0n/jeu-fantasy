@@ -1,0 +1,293 @@
+{
+ "_regle": "Textes de prise en main (fil [04], Proposé ; plan Validé le 22 déc.). Ils décrivent l'existant sans changer de règle. Un atout marqué « a_venir » n'est pas encore codé : l'écran le cache. Les fiches suivent le dépôt (fiches especes/classes et regles.json « paquetage_j1 », main du 22 déc.).",
+ "especes": {
+  "especes-humain": {
+   "nom": "Humain",
+   "ambiance": "Le peuple le plus répandu du monde. Il vit peu longtemps, alors il apprend vite et bâtit vite.",
+   "atouts": [
+    {
+     "nom": "Polyvalent",
+     "texte": "+1 à chacune des six caractéristiques : bon dans tout, faible nulle part."
+    },
+    {
+     "nom": "Ingénieux",
+     "a_venir": true,
+     "texte": "Une fois entre deux repos longs, il a l'avantage sur l'action de son choix."
+    },
+    {
+     "nom": "Débrouillard",
+     "a_venir": true,
+     "texte": "Il connaît une compétence de plus, au choix."
+    },
+    {
+     "nom": "Bon marcheur",
+     "texte": "Déplacement 6 : il va un peu plus loin que le nain à chaque pas."
+    }
+   ]
+  },
+  "especes-nain": {
+   "nom": "Nain",
+   "ambiance": "Un peuple robuste des montagnes, de mineurs et de forgerons. Les nains n'oublient ni un service rendu, ni une offense.",
+   "atouts": [
+    {
+     "nom": "Robuste",
+     "texte": "+2 en Constitution : plus de points de vie, à chaque niveau."
+    },
+    {
+     "nom": "Résistance naine",
+     "texte": "Le poison lui fait moitié moins de dégâts, et il a l'avantage pour y résister."
+    },
+    {
+     "nom": "Vision dans le noir",
+     "texte": "Il voit dans l'obscurité, dans les cavernes comme la nuit."
+    },
+    {
+     "nom": "Taillé pour l'armure",
+     "a_venir": true,
+     "texte": "Une armure lourde ne le ralentit pas. En échange, son déplacement est de 5."
+    }
+   ]
+  }
+ },
+ "classes": {
+  "classes-guerrier": {
+   "nom": "Guerrier",
+   "ambiance": "Il se bat avec toutes les armes et porte toutes les armures. C'est lui qui tient la ligne quand tout le monde recule.",
+   "role": "Devant, au contact. Le plus simple à jouer.",
+   "atouts": [
+    {
+     "nom": "Solide",
+     "texte": "10 PV au départ, la meilleure armure (CA 18) et +1 de CA grâce à son style Défense."
+    },
+    {
+     "nom": "Second souffle",
+     "texte": "En action bonus, il regagne 1d10 + son niveau en PV, sans l'aide de personne."
+    },
+    {
+     "nom": "Maîtrise des armes",
+     "texte": "Chaque arme a un effet en plus (renverser, ralentir, pousser…), qu'il sait utiliser."
+    },
+    {
+     "nom": "Fougue",
+     "texte": "Au niveau 2, une fois par repos, il gagne une action entière en plus."
+    }
+   ],
+   "equipement": "Cotte de mailles, bouclier, épée longue."
+  },
+  "classes-magicien": {
+   "nom": "Magicien",
+   "ambiance": "Un érudit qui apprend ses sorts dans un grimoire. Fragile, mais ses sorts frappent loin et changent un combat.",
+   "role": "Derrière, à distance. Il faut le protéger.",
+   "atouts": [
+    {
+     "nom": "Sorts",
+     "texte": "Il commence avec Projectile magique, Mains brûlantes, Vague tonnante, Bouclier, Sommeil et Armure de mage. Chaque sort coûte du mana."
+    },
+    {
+     "nom": "Trait de feu",
+     "texte": "Un sort d'attaque qui ne coûte pas de mana : il peut le lancer à chaque tour."
+    },
+    {
+     "nom": "Restauration arcanique",
+     "texte": "Pendant un repos court, il récupère une partie de son mana."
+    },
+    {
+     "nom": "Fragile",
+     "texte": "6 PV au départ et pas d'armure (CA 10 + Dextérité) : Armure de mage et Bouclier le protègent."
+    }
+   ],
+   "equipement": "Bâton, grimoire."
+  },
+  "classes-roublard": {
+   "nom": "Roublard",
+   "ambiance": "Discret, agile et rusé. Il frappe là où ça fait mal, au moment où personne ne le regarde.",
+   "role": "En retrait ou sur le flanc, toujours à côté d'un allié.",
+   "atouts": [
+    {
+     "nom": "Attaque sournoise",
+     "texte": "Une fois par tour, +1d6 dégâts s'il a l'avantage ou si un allié est à côté de sa cible."
+    },
+    {
+     "nom": "Archer",
+     "texte": "Il part avec un arc court : il touche de loin, sans prendre de coups."
+    },
+    {
+     "nom": "Ruse",
+     "texte": "Au niveau 2, il se cache, fonce ou se dégage en action bonus."
+    },
+    {
+     "nom": "Esquive",
+     "texte": "Au niveau 5, il peut diviser par deux les dégâts d'une attaque, en réaction."
+    }
+   ],
+   "equipement": "Armure de cuir, arc court ; au sac : épée courte, dague, 20 flèches, outils de voleur."
+  },
+  "classes-clerc": {
+   "nom": "Clerc",
+   "ambiance": "Le serviteur d'un dieu, guérisseur et protecteur. Il soigne ses amis et fait reculer les morts-vivants.",
+   "role": "Au deuxième rang, prêt à soigner.",
+   "atouts": [
+    {
+     "nom": "Soins",
+     "texte": "Soins et Mot de guérison (en action bonus) relèvent un allié tombé."
+    },
+    {
+     "nom": "Bien armé",
+     "texte": "Chemise de mailles et bouclier : CA 18 au départ, et 8 PV."
+    },
+    {
+     "nom": "Bénédiction",
+     "texte": "Ses alliés touchent et résistent mieux pendant le combat."
+    },
+    {
+     "nom": "Flamme sacrée",
+     "texte": "Un sort d'attaque sans mana, qui frappe à distance."
+    }
+   ],
+   "equipement": "Chemise de mailles, bouclier, masse d'armes."
+  },
+  "classes-rodeur": {
+   "nom": "Rôdeur",
+   "ambiance": "Chasseur et pisteur des terres sauvages. Il connaît les bêtes et ne lâche jamais une proie.",
+   "role": "À distance, avec son arc, ou au contact s'il le faut.",
+   "atouts": [
+    {
+     "nom": "Archer",
+     "texte": "Arc long et cuir clouté : il frappe fort et de loin. 10 PV au départ."
+    },
+    {
+     "nom": "Ennemi juré",
+     "texte": "Il lance Marque du chasseur sans mana, 2 fois : +1d6 dégâts sur la cible marquée."
+    },
+    {
+     "nom": "Soins",
+     "texte": "Il connaît le sort Soins, utile quand le groupe n'a pas de clerc."
+    },
+    {
+     "nom": "Attaque supplémentaire",
+     "texte": "Au niveau 5, il attaque deux fois par action."
+    }
+   ],
+   "equipement": "Armure de cuir clouté, arc long ; au sac : cimeterre, épée courte, 20 flèches."
+  },
+  "classes-occultiste-warlock": {
+   "nom": "Occultiste",
+   "ambiance": "Il a passé un pacte avec un fiélon. Il a peu de sorts, mais ils sont puissants, et son maître le récompense à chaque ennemi abattu.",
+   "role": "À distance, il harcèle l'ennemi à chaque tour.",
+   "atouts": [
+    {
+     "nom": "Décharge occulte",
+     "texte": "Un rayon d'énergie sans mana, à chaque tour (1d10, plus son Charisme dès le niveau 2)."
+    },
+    {
+     "nom": "Maléfice",
+     "texte": "Il maudit une cible : elle prend des dégâts en plus à chaque coup."
+    },
+    {
+     "nom": "Magie de pacte",
+     "texte": "Peu de mana, mais il revient entièrement au repos court."
+    },
+    {
+     "nom": "Bénédiction du ténébreux",
+     "texte": "Quand un ennemi tombe près de lui, il gagne des PV temporaires."
+    }
+   ],
+   "equipement": "Armure de cuir, dague."
+  }
+ },
+ "tutoriel": {
+  "_regle": "6 bulles, une à la fois, chacune à la première fois que le joueur peut faire l'action. Une bulle disparaît quand l'action est faite, ou avec « Compris ». Aucun coût de temps. Option « Afficher les conseils » des réglages.",
+  "bulles": [
+   {
+    "id": "marcher",
+    "quand": "début de partie, carte affichée",
+    "texte": "Cliquez sur une case pour y marcher. Chaque pas coûte une action, et la journée en compte 4."
+   },
+   {
+    "id": "entrer",
+    "quand": "le groupe est sur la case d'un lieu (ville, village, site)",
+    "texte": "Vous êtes sur un lieu. Ce que vous pouvez y faire s'affiche à droite : marchand, auberge, temple, quêtes."
+   },
+   {
+    "id": "quete",
+    "quand": "une quête est offerte là où est le groupe",
+    "texte": "Une quête vous attend. Demandez des détails, négociez la prime, puis acceptez. Elle s'affiche à droite avec son échéance."
+   },
+   {
+    "id": "combattre",
+    "quand": "première rencontre",
+    "texte": "Des monstres ! Combattez sur le plan pour tout contrôler, ou laissez l'IA résoudre le combat. La jauge vous donne vos chances."
+   },
+   {
+    "id": "repos",
+    "quand": "un héros a perdu des PV ou du mana hors combat",
+    "texte": "Blessé ? Un repos court prend 1 action. Un repos long prend la journée et rend tout. Finir la journée repose aussi le groupe."
+   },
+   {
+    "id": "retour",
+    "quand": "le site de la quête est nettoyé",
+    "texte": "Le site est nettoyé. Retournez voir le donneur et rendez la quête pour toucher la prime et l'XP."
+   }
+  ]
+ },
+ "objectifs_depart": {
+  "_regle": "Affiché au début de la partie, dans le panneau de droite, jusqu'à ce que la quête du jour 1 soit rendue.",
+  "ville": {
+   "titre": "Votre première quête",
+   "texte": "Le marchand ou le prêtre de votre ville a besoin d'aide. Parlez-lui, acceptez sa quête, nettoyez le site, puis revenez toucher la prime. Pensez à passer à l'auberge : un compagnon vous y attend."
+  },
+  "nomade": {
+   "titre": "Sans ville, sans toit",
+   "texte": "Vous partez sans ville. Un village proche a une quête pour vous : rejoignez-le, aidez-le, et gagnez de quoi vivre. Quand vous aurez trouvé le bon endroit, allumez un feu de camp pour y fonder votre ville."
+  }
+ },
+ "infobulles": {
+  "_regle": "Une ligne par mot de règle visible à l'écran, au survol du mot.",
+  "CA": "Classe d'armure : plus elle est haute, plus il est dur de vous toucher.",
+  "PV": "Points de vie. À 0, le héros tombe à terre, inconscient.",
+  "PV temporaires": "Des PV en plus, perdus en premier. Ils ne se soignent pas et partent au repos.",
+  "Mana": "L'énergie des sorts. Chaque sort en coûte ; le repos la rend.",
+  "Niveau": "La puissance du héros. Il monte avec l'XP et donne des PV et des capacités.",
+  "XP": "Points d'expérience, gagnés en combattant, en explorant et en réussissant des quêtes.",
+  "Action": "Ce que vous faites à votre tour : attaquer, lancer un sort, aider…",
+  "Action bonus": "Une petite action en plus, seulement pour certaines capacités et certains sorts.",
+  "Réaction": "Une action hors de votre tour, déclenchée par un événement, une fois par tour.",
+  "Déplacement": "Le nombre de cases que vous pouvez parcourir à votre tour.",
+  "Initiative": "L'ordre de jeu du combat. Le plus haut joue en premier.",
+  "Avantage": "On lance deux d20 et on garde le meilleur.",
+  "Désavantage": "On lance deux d20 et on garde le pire.",
+  "Jet de sauvegarde": "Un d20 pour résister à un sort, un poison ou un piège.",
+  "Concentration": "Certains sorts durent tant que le lanceur reste concentré. Un coup peut la briser.",
+  "Repos court": "1 action : on panse ses plaies et certains héros récupèrent du mana.",
+  "Repos long": "Toute la journée : PV, mana et capacités reviennent.",
+  "Journée": "4 actions de 3 heures. Les actions non jouées servent au repos.",
+  "Finir la journée": "Le groupe mange, campe et se repose jusqu'à l'aube.",
+  "Camp caché": "Pas de feu : les monstres doivent vous chercher, mais un combat de nuit se fait dans le noir.",
+  "Camp avec feu": "Le feu éclaire un combat de nuit, mais les monstres proches vous trouvent à coup sûr.",
+  "Jauge": "Vos chances avant un combat : favorable, incertain ou défavorable. C'est une estimation.",
+  "À terre": "Un héros à 0 PV ne meurt presque jamais : il se relève après le combat, affaibli.",
+  "Épuisement": "La fatigue s'accumule par niveaux. Chacun gêne les tests d20.",
+  "Prime": "L'or promis par le donneur à la réussite de la quête.",
+  "Échéance": "Le dernier jour pour réussir la quête. Après, elle échoue.",
+  "Donneur": "Celui qui vous confie la quête. Il faut revenir le voir pour la rendre.",
+  "Compagnon": "Un héros recruté qui vous suit. Il a son caractère et se souvient de vos choix.",
+  "Gouverner": "Donner des ordres à la ville : impôts, chantiers. Il faut être en ville."
+ },
+ "conseils_chargement": [
+  "Une journée a 4 actions. Une marche, une exploration ou un repos court en coûte une.",
+  "À deux, on gagne bien plus souvent qu'en solo. Passez à l'auberge recruter un compagnon.",
+  "La jauge défavorable n'interdit rien, mais une défaite coûte du temps et le butin.",
+  "Un héros à 0 PV est à terre, pas mort. Il se relève après le combat.",
+  "Les sorts coûtent du mana. Le repos long le rend en entier.",
+  "Le guerrier se soigne seul grâce à Second souffle. Pensez-y quand il est bas.",
+  "Le roublard fait plus de dégâts quand un allié est à côté de sa cible.",
+  "Le clerc peut relever un allié tombé avec Mot de guérison, en action bonus.",
+  "Un camp avec feu éclaire la nuit, mais les monstres proches le voient à coup sûr.",
+  "Dormir à l'auberge rend la nuit sûre.",
+  "Une quête a une échéance. Regardez les jours restants dans le panneau des quêtes.",
+  "Demander des détails au donneur ne coûte rien et peut tout changer.",
+  "Négocier la prime peut rapporter plus, si vous savez parler.",
+  "Les marchands achètent ce que vous rapportez : videz votre sac en ville.",
+  "Plus on s'éloigne de la ville, plus les monstres sont forts."
+ ]
+}

@@ -48,3 +48,40 @@ static func infobulle(mot: String) -> String:
 
 static func conseils_de_chargement() -> Array:
 	return donnees().get("conseils_chargement", [])
+
+
+# --- L'aubergiste (provisoire, fil de l'interface) ------------------------------------------
+
+const CHEMIN_AUBERGISTE := "res://donnees/textes/aubergiste.json"
+
+static var _aubergiste: Dictionary = {}
+
+
+static func aubergiste() -> Dictionary:
+	if _aubergiste.is_empty():
+		var fichier := FileAccess.open(CHEMIN_AUBERGISTE, FileAccess.READ)
+		if fichier:
+			var lu: Variant = JSON.parse_string(fichier.get_as_text())
+			_aubergiste = lu if lu is Dictionary else {}
+	return _aubergiste
+
+
+## Ce que dit l'aubergiste à une étape de la création ("" s'il ne dit rien).
+## « somme_des » : la somme des six valeurs du lancer gardé (-1 : pas encore lancé).
+static func replique_creation(etape: int, classe: StringName, espece: StringName, somme_des: int, nomade: bool) -> String:
+	var creation: Dictionary = aubergiste().get("creation", {})
+	match etape:
+		0:
+			return str((creation.get("classe", {}) as Dictionary).get(String(classe), ""))
+		1:
+			return str((creation.get("peuple", {}) as Dictionary).get(String(espece), ""))
+		2:
+			var des: Dictionary = creation.get("des", {})
+			if somme_des < 0:
+				return str(des.get("avant", ""))
+			for palier: Array in des.get("paliers", []):
+				if somme_des >= int(palier[0]):
+					return str(palier[1])
+		3:
+			return str((creation.get("depart", {}) as Dictionary).get("nomade" if nomade else "ville", ""))
+	return ""

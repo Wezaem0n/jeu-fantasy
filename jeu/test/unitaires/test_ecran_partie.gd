@@ -124,3 +124,15 @@ func test_le_jour_1_se_joue_au_clic() -> void:
 	assert_not_null(relu)
 	assert_eq(relu.partie.empreinte(), partie.empreinte())
 	assert_eq(ModelePartie.derniere_partie(), CHEMIN)
+
+
+func test_les_ecrans_prennent_toute_la_fenetre() -> void:
+	# Sans cela, l'écran Nouvelle partie restait gris (taille nulle).
+	var jeu: Jeu = load("res://scenes/jeu.tscn").instantiate()
+	add_child_autofree(jeu)
+	jeu.montrer_nouvelle_partie()
+	await wait_process_frames(2)
+	var ecran := jeu._ecran as Control
+	assert_not_null(ecran)
+	assert_gt(ecran.size.x, 0.0)
+	assert_gt(ecran.size.y, 0.0)

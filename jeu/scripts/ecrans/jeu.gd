@@ -45,28 +45,35 @@ func _remplacer(ecran: Node) -> void:
 
 
 func montrer_menu() -> void:
+	# Maquette « Accueil » : l'image d'Alexandre, le titre et les boutons à gauche.
 	var menu := Control.new()
 	menu.set_anchors_preset(Control.PRESET_FULL_RECT)
-	menu.add_child(ThemeJeu.fond())
-	var centre := CenterContainer.new()
-	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
-	menu.add_child(centre)
+	menu.add_child(ThemeJeu.fond(ThemeJeu.IMAGE_ACCUEIL, false))
+	var titre := ThemeJeu.titre("Jeu Fantasy", 110)
+	titre.position = Vector2(92, 80)
+	menu.add_child(titre)
 	var colonne := VBoxContainer.new()
-	colonne.add_theme_constant_override("separation", 14)
-	centre.add_child(colonne)
-	var titre := ThemeJeu.titre("Jeu Fantasy", 96)
-	titre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	colonne.add_child(titre)
+	colonne.add_theme_constant_override("separation", 18)
+	colonne.position = Vector2(96, 300)
+	colonne.custom_minimum_size.x = 400
+	menu.add_child(colonne)
 	var derniere := ModelePartie.derniere_partie()
-	_bouton(colonne, "Continuer", func() -> void: continuer(derniere)).disabled = derniere.is_empty()
-	_bouton(colonne, "Nouvelle partie", montrer_nouvelle_partie)
-	_bouton(colonne, "Quitter", func() -> void: get_tree().quit())
+	if not derniere.is_empty():
+		_bouton(colonne, "Continuer", "menu_continuer", func() -> void: continuer(derniere))
+	_bouton(colonne, "Nouvelle partie", "menu_nouvelle", montrer_nouvelle_partie)
+	_bouton(colonne, "Quitter", "menu_quitter", func() -> void: get_tree().quit())
 	_remplacer(menu)
 
 
-func _bouton(parent: Node, texte: String, action: Callable) -> Button:
-	var b := ThemeJeu.bouton_principal(texte, 28) if parent.get_child_count() == 1 else ThemeJeu.bouton(texte, 22)
-	b.custom_minimum_size = Vector2(360, 64 if parent.get_child_count() == 1 else 54)
+## Le premier bouton du menu est rouge, les autres en bois.
+func _bouton(parent: Node, texte: String, icone: String, action: Callable) -> Button:
+	var premier := parent.get_child_count() == 0
+	var b := ThemeJeu.bouton_principal(texte, 30) if premier else ThemeJeu.bouton(texte, 24)
+	b.custom_minimum_size = Vector2(400, 84 if premier else 60)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.icon = ThemeJeu.texture_icone(icone)
+	b.add_theme_constant_override("icon_max_width", 36 if premier else 30)
+	b.add_theme_constant_override("h_separation", 16)
 	b.pressed.connect(action)
 	parent.add_child(b)
 	return b

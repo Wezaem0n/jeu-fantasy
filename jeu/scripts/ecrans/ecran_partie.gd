@@ -21,11 +21,13 @@ const ONGLETS := [
 ]
 ## Les lieux de la ville, posés sur le décor (coin haut gauche de l'étiquette, en 1600 x 900),
 ## et les sections du modèle qu'ils ouvrent.
+## « ancre » : [centre x, haut y] de l'étiquette sur le décor de 1600 x 900
+## (theme_taverne.json, images.lieux_de_la_ville, fil de l'interface, 22 déc.).
 const LIEUX_DE_LA_VILLE := [
-	{"id": "route", "nom": "Partir sur la carte", "icone": "onglet_carte", "position": Vector2(728, 112)},
-	{"id": "auberge", "nom": "Auberge", "icone": "lieu_auberge", "position": Vector2(466, 300), "sections": ["auberge"]},
-	{"id": "feu", "nom": "Feu de camp", "icone": "lieu_feu", "position": Vector2(692, 496), "sections": ["gouverner"]},
-	{"id": "marchand", "nom": "Marchand", "icone": "lieu_marchand", "position": Vector2(306, 640),
+	{"id": "route", "nom": "Partir sur la carte", "icone": "onglet_carte", "ancre": Vector2(840, 206)},
+	{"id": "auberge", "nom": "Auberge", "icone": "lieu_auberge", "ancre": Vector2(480, 430), "sections": ["auberge"]},
+	{"id": "feu", "nom": "Feu de camp", "icone": "lieu_feu", "ancre": Vector2(805, 585), "sections": ["gouverner"]},
+	{"id": "marchand", "nom": "Marchand", "icone": "lieu_marchand", "ancre": Vector2(400, 668),
 		"sections": ["quetes", "marchand", "vendre"]},
 ]
 const DECOR_VILLE := "res://images/interface/taverne/decors/ville.jpg"
@@ -273,7 +275,6 @@ func _construire_ville() -> Control:
 		var b := Button.new()
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		b.position = lieu["position"]
 		b.custom_minimum_size = Vector2(250, 64)
 		ThemeJeu.styler_carte(b, false)
 		b.pressed.connect(_ouvrir_lieu_de_la_ville.bind(str(lieu["id"])))
@@ -294,7 +295,7 @@ func _construire_ville() -> Control:
 		l.add_child(c)
 		b.add_child(l)
 		vue.add_child(b)
-		_etiquettes_ville[lieu["id"]] = {"bouton": b, "sous": sous}
+		_etiquettes_ville[lieu["id"]] = {"bouton": b, "sous": sous, "ancre": lieu["ancre"]}
 	return vue
 
 
@@ -519,6 +520,8 @@ func _rafraichir_ville() -> void:
 		var b: Button = _etiquettes_ville[id]["bouton"]
 		ThemeJeu.styler_carte(b, id == guide)
 		b.custom_minimum_size.x = maxf(250.0, (b.get_child(0) as Control).get_combined_minimum_size().x + 26.0)
+		var ancre: Vector2 = _etiquettes_ville[id]["ancre"]
+		b.position = Vector2(ancre.x - b.custom_minimum_size.x / 2.0, ancre.y)
 
 
 ## Le lieu de la ville que l'aubergiste montre (premiers pas), ou "".
@@ -546,7 +549,7 @@ func _rafraichir_bulle() -> void:
 		for b: Dictionary in bulles:
 			if str(b.get("lieu", "")) == lieu and not lieu.is_empty():
 				var etiquette: Button = _etiquettes_ville.get(lieu, {}).get("bouton")
-				_bulle = _bulle_aubergiste(str(b["titre"]), str(b["texte"]))
+				_bulle = _bulle_aubergiste(str(b["titre"]), str(b["texte"]), str(b.get("humeur", "moqueur")))
 				_bulle.position = etiquette.position + Vector2(etiquette.custom_minimum_size.x + 36, -10)
 				if _bulle.position.x + 400 > 1580:
 					_bulle.position = etiquette.position + Vector2(-20, etiquette.custom_minimum_size.y + 24)
@@ -581,7 +584,7 @@ func _bulle_de_la_carte() -> String:
 	return ""
 
 
-func _bulle_aubergiste(titre: String, texte: String) -> Control:
+func _bulle_aubergiste(titre: String, texte: String, humeur: String = "moqueur") -> Control:
 	var feuille := ThemeJeu.boite()
 	feuille.custom_minimum_size.x = 390
 	feuille.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -593,7 +596,7 @@ func _bulle_aubergiste(titre: String, texte: String) -> Control:
 	(c.get_child(1) as Label).add_theme_font_override("font", ThemeJeu.police_manuscrite())
 	l.add_child(c)
 	var buste := TextureRect.new()
-	buste.texture = ThemeJeu.texture_buste(str(TextesPriseEnMain.aubergiste().get("portrait", "marchand")))
+	buste.texture = ThemeJeu.texture_aubergiste(humeur)
 	buste.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	buste.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	buste.custom_minimum_size = Vector2(96, 96)

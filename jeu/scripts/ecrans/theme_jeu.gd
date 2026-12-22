@@ -75,6 +75,13 @@ const DOSSIER_ICONES := "res://images/interface/icones/"
 const DOSSIER_CADRES := "res://images/interface/taverne/cadres/"
 const DOSSIER_BUSTES := "res://images/interface/taverne/bustes/"
 const IMAGE_TABLE := "res://images/interface/taverne/matieres/bois.jpg"
+const IMAGE_ACCUEIL := "res://images/interface/taverne/decors/accueil.jpg"
+## Images d'Alexandre (22 déc.), découpées par le fil de l'interface.
+const DOSSIER_AUBERGISTE := "res://images/interface/taverne/aubergiste/"
+const DOSSIER_CLASSES := "res://images/interface/taverne/classes/"
+const DOSSIER_OBJETS := "res://images/interface/taverne/objets/"
+## Voile sombre posé sur la table, pour que les titres clairs se lisent : [hauteur, opacité].
+const VOILE_DE_LA_TABLE := [[0.0, 0.78], [0.15, 0.30], [1.0, 0.60]]
 
 ## Découpe en neuf zones de chaque cadre : [gauche, haut, droite, bas], en pixels de l'image.
 ## Chaque image a un bord transparent (« deborde » : 10 px, 50 pour carte_choisie avec sa
@@ -82,7 +89,7 @@ const IMAGE_TABLE := "res://images/interface/taverne/matieres/bois.jpg"
 ## « dedans » : la marge du contenu, mesurée depuis le bord peint.
 const CADRES := {
 	"panneau_papier": {"marges": [26, 26, 26, 26], "dedans": [22, 18, 22, 18], "deborde": 10},
-	"plateau_bois": {"marges": [32, 32, 32, 32], "dedans": [28, 18, 28, 18], "deborde": 10},
+	"plateau_bois": {"marges": [32, 32, 32, 32], "dedans": [38, 26, 38, 26], "deborde": 10},
 	"carte": {"marges": [28, 28, 28, 28], "dedans": [10, 8, 10, 8], "deborde": 10},
 	"carte_choisie": {"marges": [68, 68, 68, 68], "dedans": [10, 8, 10, 8], "deborde": 50},
 	"bouton_rouge": {"marges": [22, 22, 22, 22], "dedans": [24, 6, 24, 8], "deborde": 10},
@@ -489,6 +496,26 @@ static func texture_buste(nom: String) -> Texture2D:
 	return _charger(DOSSIER_BUSTES + nom + ".png")
 
 
+## Le buste de l'aubergiste selon son humeur (moqueur, hilare, inquiet, accueillant) ;
+## sans cette image, celui du marchand.
+static func texture_aubergiste(humeur: String = "moqueur") -> Texture2D:
+	var t: Texture2D = _charger(DOSSIER_AUBERGISTE + humeur + ".png")
+	if t == null:
+		t = _charger(DOSSIER_AUBERGISTE + "moqueur.png")
+	return t if t else texture_buste("marchand")
+
+
+## Le héros en pied de sa classe (« classes-guerrier » ou « guerrier »), ou null.
+static func texture_classe(classe: String) -> Texture2D:
+	var nom := classe.trim_prefix("classes-").get_slice("-", 0)
+	return _charger(DOSSIER_CLASSES + nom + ".png")
+
+
+## L'image peinte d'un objet du sac (« epee_longue »…), ou null.
+static func texture_objet(nom: String) -> Texture2D:
+	return _charger(DOSSIER_OBJETS + nom + ".png")
+
+
 ## Un buste sur le dégradé de sa classe, dans un cadre arrondi. Sans buste, le portrait
 ## rond des pions de combat (« portrait_secours ») le remplace.
 static func buste(nom: String, couleurs: Array, taille: Vector2, portrait_secours: String = "") -> Control:
@@ -567,8 +594,8 @@ static func medaillon(texture: Texture2D, diametre: float, anneau: Color = CHOIS
 # --- Mise en page -----------------------------------------------------------------------------
 
 ## La table en bois, plein écran.
-static func fond() -> Control:
-	var texture: Texture2D = _charger(IMAGE_TABLE)
+static func fond(image: String = IMAGE_TABLE, voile: bool = true) -> Control:
+	var texture: Texture2D = _charger(image)
 	if texture == null:
 		var f := ColorRect.new()
 		f.color = BOIS
@@ -581,6 +608,24 @@ static func fond() -> Control:
 	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not voile:
+		return r
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array(VOILE_DE_LA_TABLE.map(func(v: Array) -> float: return v[0]))
+	g.colors = PackedColorArray(VOILE_DE_LA_TABLE.map(func(v: Array) -> Color: return Color("1d0d06", v[1])))
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill_from = Vector2(0, 0)
+	t.fill_to = Vector2(0, 1)
+	t.width = 4
+	t.height = 256
+	var voile_rect := TextureRect.new()
+	voile_rect.texture = t
+	voile_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	voile_rect.stretch_mode = TextureRect.STRETCH_SCALE
+	voile_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	voile_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.add_child(voile_rect)
 	return r
 
 

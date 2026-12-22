@@ -18,16 +18,17 @@ const COULEURS_DECOR := {
 	&"eau": Color(0.45, 0.62, 0.8), &"eau_profonde": Color(0.22, 0.38, 0.62),
 	&"fosse": Color(0.08, 0.06, 0.05),
 }
-## Décor → [image, taille en cases, nombre par case]. Eau, murs et hautes herbes sont peints dans le sol.
+## Décor → [images possibles, taille en cases, nombre par case] ; répéter une image la rend
+## plus fréquente. Eau, murs, hautes herbes et broussailles sont peints dans le sol.
 const IMAGES_DECOR := {
-	&"arbre": ["arbre", 1.4, 1], &"rocher": ["rocher", 1.08, 1], &"muret": ["rocher", 0.52, 3],
-	&"broussailles": ["broussailles", 1.15, 1],
-	&"difficile": ["gravats", 1.0, 1], &"fosse": ["fosse", 1.0, 1],
+	&"arbre": [["arbre", "arbre", "arbre_2", "arbre_2", "arbre_3", "sapin"], 1.42, 1],
+	&"rocher": [["rocher", "rocher_2"], 1.1, 1], &"muret": [["rocher", "rocher_2"], 0.54, 3],
+	&"difficile": [["gravats"], 1.0, 1], &"fosse": [["fosse"], 1.0, 1],
 }
-## Dans un donjon, le même décor est une autre chose (colonne, caisse), si son image existe.
-const IMAGES_DECOR_DONJON := {&"rocher": ["colonne", 1.0, 1], &"muret": ["caisse", 0.92, 1]}
+## Dans un donjon, le même décor est une autre chose (colonne, caisse).
+const IMAGES_DECOR_DONJON := {&"rocher": [["colonne"], 0.96, 1], &"muret": [["caisse", "caisse", "tonneau"], 0.86, 1]}
 const PEINTS_DANS_LE_SOL: Array[StringName] = [GrilleCarree.MUR, GrilleCarree.EAU, GrilleCarree.EAU_PROFONDE,
-	GrilleCarree.HAUTES_HERBES]
+	GrilleCarree.HAUTES_HERBES, GrilleCarree.BROUSSAILLES]
 const TRAIT := Color(0, 0, 0, 0.13)
 const ACCESSIBLE := Color(0.75, 0.88, 1.0, 0.14)
 const BORD_ACCESSIBLE := Color(0.88, 0.95, 1.0, 0.75)
@@ -198,6 +199,7 @@ func _peindre_le_sol() -> void:
 	_sol.visible = texture_sol != null
 	if texture_sol == null:
 		return
+	var masque_ronces := Image.create_empty(g.largeur, g.hauteur, false, Image.FORMAT_L8)
 	var masque := Image.create_empty(g.largeur, g.hauteur, false, Image.FORMAT_RGBA8)
 	for c: Vector2i in g.decor:
 		if not g.contient(c):
@@ -211,15 +213,17 @@ func _peindre_le_sol() -> void:
 			GrilleCarree.HAUTES_HERBES: couleur.g = 1.0
 			GrilleCarree.MUR: couleur.a = 1.0
 			GrilleCarree.ARBRE, GrilleCarree.DIFFICILE: couleur.b = 0.9
-			GrilleCarree.ROCHER, GrilleCarree.MURET, GrilleCarree.BROUSSAILLES: couleur.b = 0.6
+			GrilleCarree.ROCHER, GrilleCarree.MURET: couleur.b = 0.6
+			GrilleCarree.BROUSSAILLES: masque_ronces.set_pixelv(c, Color.WHITE)
 		masque.set_pixelv(c, couleur)
 	var donjon := g.type_case == GrilleCarree.SALLE_DE_DONJON
 	var matiere := ShaderMaterial.new()
 	matiere.shader = preload("res://scripts/ecrans/sol_du_plan.gdshader")
 	matiere.set_shader_parameter("sol", texture_sol)
-	for nom in ["terre", "eau", "eau_profonde", "roche", "hautes_herbes", "bruit"]:
+	for nom in ["terre", "eau", "eau_profonde", "roche", "hautes_herbes", "ronces", "bruit"]:
 		matiere.set_shader_parameter(nom, ImagesCombat.image("sols/" + nom))
 	matiere.set_shader_parameter("masque", ImageTexture.create_from_image(masque))
+	matiere.set_shader_parameter("masque_ronces", ImageTexture.create_from_image(masque_ronces))
 	matiere.set_shader_parameter("cases", Vector2(g.largeur, g.hauteur))
 	matiere.set_shader_parameter("cases_par_motif", 4.0 if donjon else 14.0)
 	matiere.set_shader_parameter("nature", 0.0 if donjon else 1.0)
@@ -288,16 +292,18 @@ func _poser_les_decors(g: GrilleCarree) -> Array[Dictionary]:
 		if type_decor in PEINTS_DANS_LE_SOL and _sol.visible:
 			continue
 		var recette: Array = IMAGES_DECOR.get(type_decor, [])
-		if donjon and IMAGES_DECOR_DONJON.has(type_decor) \
-				and ImagesCombat.image("decors/" + str(IMAGES_DECOR_DONJON[type_decor][0])):
+		if donjon and IMAGES_DECOR_DONJON.has(type_decor):
 			recette = IMAGES_DECOR_DONJON[type_decor]
-		var texture: Texture2D = ImagesCombat.image("decors/" + str(recette[0])) if not recette.is_empty() else null
-		if texture == null:
+		if recette.is_empty() or ImagesCombat.image("decors/" + str(recette[0][0])) == null:
 			poses.append({"texture": null, "case": c, "centre": Vector2(c), "haut": false,
 				"couleur": COULEURS_DECOR.get(type_decor, Color.GRAY)})
 			continue
 		var nombre: int = recette[2]
+		var choix: Array = recette[0]
 		for i in nombre:
+			var texture := ImagesCombat.image("decors/" + str(choix[int(_variation(c, 100 + i) * choix.size())]))
+			if texture == null:
+				continue
 			var v := _variation(c, i * 4)
 			var centre := Vector2(c) + Vector2(0.5, 0.5)
 			if nombre > 1:

@@ -1,0 +1,617 @@
+{
+ "statut": "Propose ([05], 9 dec.) : D&D 2014, 5 po de travail par jour et par artisan, materiaux = prix / 2",
+ "regles": {
+  "duree": "jours_artisan / nombre d'artisans (forge 5, alchimiste 3, tour de mage 2, academie 2)",
+  "materiaux": "unites du stock de la ville ; ce qui manque, ou fait moins d'une unite, se paie en or (or_complement)",
+  "materiau_special": "multiplicateur de prix de la fiche Materiau sur le prix, donc sur materiaux et duree",
+  "qualite_superieure": "guilde : duree x2, test d'artisanat DD 15, vendu x1,5",
+  "mediocre": "duree / 2, objet mediocre"
+ },
+ "recettes": [
+  {
+   "objet": "Bâton",
+   "id": "armes-baton",
+   "type": "arme",
+   "prix_po": 0.2,
+   "materiaux": {},
+   "or_complement": 0.1,
+   "batiment": "Forge",
+   "jours_artisan": 0.04
+  },
+  {
+   "objet": "Dague",
+   "id": "armes-dague",
+   "type": "arme",
+   "prix_po": 2,
+   "materiaux": {},
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 0.4
+  },
+  {
+   "objet": "Gourdin",
+   "id": "armes-gourdin",
+   "type": "arme",
+   "prix_po": 0.1,
+   "materiaux": {},
+   "or_complement": 0.05,
+   "batiment": "Forge",
+   "jours_artisan": 0.02
+  },
+  {
+   "objet": "Massue",
+   "id": "armes-massue",
+   "type": "arme",
+   "prix_po": 0.2,
+   "materiaux": {},
+   "or_complement": 0.1,
+   "batiment": "Forge",
+   "jours_artisan": 0.04
+  },
+  {
+   "objet": "Hachette",
+   "id": "armes-hachette",
+   "type": "arme",
+   "prix_po": 5,
+   "materiaux": {
+    "fer": 1
+   },
+   "or_complement": 0.5,
+   "batiment": "Forge",
+   "jours_artisan": 1.0
+  },
+  {
+   "objet": "Javeline",
+   "id": "armes-javeline",
+   "type": "arme",
+   "prix_po": 0.5,
+   "materiaux": {},
+   "or_complement": 0.25,
+   "batiment": "Forge",
+   "jours_artisan": 0.1
+  },
+  {
+   "objet": "Marteau léger",
+   "id": "armes-marteau-leger",
+   "type": "arme",
+   "prix_po": 2,
+   "materiaux": {},
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 0.4
+  },
+  {
+   "objet": "Masse d'armes",
+   "id": "armes-masse-d-armes",
+   "type": "arme",
+   "prix_po": 5,
+   "materiaux": {
+    "fer": 1
+   },
+   "or_complement": 0.5,
+   "batiment": "Forge",
+   "jours_artisan": 1.0
+  },
+  {
+   "objet": "Serpe",
+   "id": "armes-serpe",
+   "type": "arme",
+   "prix_po": 1,
+   "materiaux": {},
+   "or_complement": 0.5,
+   "batiment": "Forge",
+   "jours_artisan": 0.2
+  },
+  {
+   "objet": "Lance",
+   "id": "armes-lance",
+   "type": "arme",
+   "prix_po": 1,
+   "materiaux": {},
+   "or_complement": 0.5,
+   "batiment": "Forge",
+   "jours_artisan": 0.2
+  },
+  {
+   "objet": "Arbalète légère",
+   "id": "armes-arbalete-legere",
+   "type": "arme",
+   "prix_po": 25,
+   "materiaux": {
+    "fer": 5,
+    "bois": 1
+   },
+   "or_complement": 1.5,
+   "batiment": "Forge",
+   "jours_artisan": 5.0
+  },
+  {
+   "objet": "Fléchette",
+   "id": "armes-flechette",
+   "type": "arme",
+   "prix_po": 0.05,
+   "materiaux": {},
+   "or_complement": 0.03,
+   "batiment": "Forge",
+   "jours_artisan": 0.01
+  },
+  {
+   "objet": "Arc court",
+   "id": "armes-arc-court",
+   "type": "arme",
+   "prix_po": 25,
+   "materiaux": {
+    "fer": 5,
+    "bois": 1
+   },
+   "or_complement": 1.5,
+   "batiment": "Forge",
+   "jours_artisan": 5.0
+  },
+  {
+   "objet": "Fronde",
+   "id": "armes-fronde",
+   "type": "arme",
+   "prix_po": 0.1,
+   "materiaux": {},
+   "or_complement": 0.05,
+   "batiment": "Forge",
+   "jours_artisan": 0.02
+  },
+  {
+   "objet": "Épée longue",
+   "id": "armes-epee-longue",
+   "type": "arme",
+   "prix_po": 15,
+   "materiaux": {
+    "fer": 3
+   },
+   "or_complement": 1.5,
+   "batiment": "Forge",
+   "jours_artisan": 3.0
+  },
+  {
+   "objet": "Épée courte",
+   "id": "armes-epee-courte",
+   "type": "arme",
+   "prix_po": 10,
+   "materiaux": {
+    "fer": 2
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 2.0
+  },
+  {
+   "objet": "Épée à deux mains",
+   "id": "armes-epee-a-deux-mains",
+   "type": "arme",
+   "prix_po": 50,
+   "materiaux": {
+    "fer": 10,
+    "bois": 2
+   },
+   "or_complement": 3.0,
+   "batiment": "Forge",
+   "jours_artisan": 10.0
+  },
+  {
+   "objet": "Rapière",
+   "id": "armes-rapiere",
+   "type": "arme",
+   "prix_po": 25,
+   "materiaux": {
+    "fer": 5,
+    "bois": 1
+   },
+   "or_complement": 1.5,
+   "batiment": "Forge",
+   "jours_artisan": 5.0
+  },
+  {
+   "objet": "Cimeterre",
+   "id": "armes-cimeterre",
+   "type": "arme",
+   "prix_po": 25,
+   "materiaux": {
+    "fer": 5,
+    "bois": 1
+   },
+   "or_complement": 1.5,
+   "batiment": "Forge",
+   "jours_artisan": 5.0
+  },
+  {
+   "objet": "Hache d'armes",
+   "id": "armes-hache-d-armes",
+   "type": "arme",
+   "prix_po": 10,
+   "materiaux": {
+    "fer": 2
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 2.0
+  },
+  {
+   "objet": "Grande hache",
+   "id": "armes-grande-hache",
+   "type": "arme",
+   "prix_po": 30,
+   "materiaux": {
+    "fer": 6,
+    "bois": 2
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 6.0
+  },
+  {
+   "objet": "Marteau de guerre",
+   "id": "armes-marteau-de-guerre",
+   "type": "arme",
+   "prix_po": 15,
+   "materiaux": {
+    "fer": 3
+   },
+   "or_complement": 1.5,
+   "batiment": "Forge",
+   "jours_artisan": 3.0
+  },
+  {
+   "objet": "Maillet",
+   "id": "armes-maillet",
+   "type": "arme",
+   "prix_po": 10,
+   "materiaux": {
+    "fer": 2
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 2.0
+  },
+  {
+   "objet": "Morgenstern",
+   "id": "armes-morgenstern",
+   "type": "arme",
+   "prix_po": 15,
+   "materiaux": {
+    "fer": 3
+   },
+   "or_complement": 1.5,
+   "batiment": "Forge",
+   "jours_artisan": 3.0
+  },
+  {
+   "objet": "Fléau",
+   "id": "armes-fleau",
+   "type": "arme",
+   "prix_po": 10,
+   "materiaux": {
+    "fer": 2
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 2.0
+  },
+  {
+   "objet": "Pic de guerre",
+   "id": "armes-pic-de-guerre",
+   "type": "arme",
+   "prix_po": 5,
+   "materiaux": {
+    "fer": 1
+   },
+   "or_complement": 0.5,
+   "batiment": "Forge",
+   "jours_artisan": 1.0
+  },
+  {
+   "objet": "Coutille",
+   "id": "armes-coutille",
+   "type": "arme",
+   "prix_po": 20,
+   "materiaux": {
+    "fer": 4,
+    "bois": 1
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 4.0
+  },
+  {
+   "objet": "Hallebarde",
+   "id": "armes-hallebarde",
+   "type": "arme",
+   "prix_po": 20,
+   "materiaux": {
+    "fer": 4,
+    "bois": 1
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 4.0
+  },
+  {
+   "objet": "Pique",
+   "id": "armes-pique",
+   "type": "arme",
+   "prix_po": 5,
+   "materiaux": {
+    "fer": 1
+   },
+   "or_complement": 0.5,
+   "batiment": "Forge",
+   "jours_artisan": 1.0
+  },
+  {
+   "objet": "Lance d'arçon",
+   "id": "armes-lance-d-arcon",
+   "type": "arme",
+   "prix_po": 10,
+   "materiaux": {
+    "fer": 2
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 2.0
+  },
+  {
+   "objet": "Trident",
+   "id": "armes-trident",
+   "type": "arme",
+   "prix_po": 5,
+   "materiaux": {
+    "bois": 2
+   },
+   "or_complement": 0.5,
+   "batiment": "Forge",
+   "jours_artisan": 1.0
+  },
+  {
+   "objet": "Fouet",
+   "id": "armes-fouet",
+   "type": "arme",
+   "prix_po": 2,
+   "materiaux": {},
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 0.4
+  },
+  {
+   "objet": "Arc long",
+   "id": "armes-arc-long",
+   "type": "arme",
+   "prix_po": 50,
+   "materiaux": {
+    "fer": 10,
+    "bois": 2
+   },
+   "or_complement": 3.0,
+   "batiment": "Forge",
+   "jours_artisan": 10.0
+  },
+  {
+   "objet": "Arbalète lourde",
+   "id": "armes-arbalete-lourde",
+   "type": "arme",
+   "prix_po": 50,
+   "materiaux": {
+    "fer": 10,
+    "bois": 2
+   },
+   "or_complement": 3.0,
+   "batiment": "Forge",
+   "jours_artisan": 10.0
+  },
+  {
+   "objet": "Arbalète de poing",
+   "id": "armes-arbalete-de-poing",
+   "type": "arme",
+   "prix_po": 75,
+   "materiaux": {
+    "fer": 15,
+    "cuir": 1,
+    "bois": 4
+   },
+   "or_complement": 0.5,
+   "batiment": "Forge",
+   "jours_artisan": 15.0
+  },
+  {
+   "objet": "Sarbacane",
+   "id": "armes-sarbacane",
+   "type": "arme",
+   "prix_po": 10,
+   "materiaux": {
+    "fer": 2
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 2.0
+  },
+  {
+   "objet": "Filet",
+   "id": "armes-filet",
+   "type": "arme",
+   "prix_po": 1,
+   "materiaux": {},
+   "or_complement": 0.5,
+   "batiment": "Forge",
+   "jours_artisan": 0.2
+  },
+  {
+   "objet": "Matelassée",
+   "type": "armure",
+   "prix_po": 5,
+   "materiaux": {},
+   "or_complement": 2.5,
+   "batiment": "Tannerie",
+   "jours_artisan": 1.0
+  },
+  {
+   "objet": "Cuir",
+   "type": "armure",
+   "prix_po": 10,
+   "materiaux": {
+    "cuir": 1
+   },
+   "or_complement": 2.0,
+   "batiment": "Tannerie",
+   "jours_artisan": 2.0
+  },
+  {
+   "objet": "Cuir clouté",
+   "type": "armure",
+   "prix_po": 45,
+   "materiaux": {
+    "cuir": 6,
+    "fer": 2
+   },
+   "or_complement": 0.5,
+   "batiment": "Tannerie",
+   "jours_artisan": 9.0
+  },
+  {
+   "objet": "Peau",
+   "type": "armure",
+   "prix_po": 10,
+   "materiaux": {
+    "cuir": 1
+   },
+   "or_complement": 2.0,
+   "batiment": "Tannerie",
+   "jours_artisan": 2.0
+  },
+  {
+   "objet": "Chemise de mailles",
+   "type": "armure",
+   "prix_po": 50,
+   "materiaux": {
+    "fer": 10,
+    "bois": 2
+   },
+   "or_complement": 3.0,
+   "batiment": "Forge",
+   "jours_artisan": 10.0
+  },
+  {
+   "objet": "Écailles",
+   "type": "armure",
+   "prix_po": 50,
+   "materiaux": {
+    "fer": 10,
+    "bois": 2
+   },
+   "or_complement": 3.0,
+   "batiment": "Forge",
+   "jours_artisan": 10.0
+  },
+  {
+   "objet": "Cuirasse",
+   "type": "armure",
+   "prix_po": 400,
+   "materiaux": {
+    "fer": 80,
+    "cuir": 7,
+    "bois": 20
+   },
+   "or_complement": 0.0,
+   "batiment": "Forge",
+   "jours_artisan": 80.0
+  },
+  {
+   "objet": "Demi-plate",
+   "type": "armure",
+   "prix_po": 750,
+   "materiaux": {
+    "fer": 150,
+    "cuir": 12,
+    "bois": 38
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 150.0
+  },
+  {
+   "objet": "Broigne",
+   "type": "armure",
+   "prix_po": 30,
+   "materiaux": {
+    "fer": 6,
+    "bois": 2
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 6.0
+  },
+  {
+   "objet": "Cotte de mailles",
+   "type": "armure",
+   "prix_po": 75,
+   "materiaux": {
+    "fer": 15,
+    "cuir": 1,
+    "bois": 4
+   },
+   "or_complement": 0.5,
+   "batiment": "Forge",
+   "jours_artisan": 15.0
+  },
+  {
+   "objet": "Clibanion",
+   "type": "armure",
+   "prix_po": 200,
+   "materiaux": {
+    "fer": 40,
+    "cuir": 3,
+    "bois": 10
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 40.0
+  },
+  {
+   "objet": "Harnois",
+   "type": "armure",
+   "prix_po": 1500,
+   "materiaux": {
+    "fer": 300,
+    "cuir": 25,
+    "bois": 75
+   },
+   "or_complement": 0.0,
+   "batiment": "Forge",
+   "jours_artisan": 300.0
+  },
+  {
+   "objet": "Bouclier",
+   "type": "armure",
+   "prix_po": 10,
+   "materiaux": {
+    "bois": 4
+   },
+   "or_complement": 1.0,
+   "batiment": "Forge",
+   "jours_artisan": 2.0
+  },
+  {
+   "objet": "Potion de soins",
+   "type": "potion",
+   "prix_po": 50,
+   "materiaux": {},
+   "or_complement": 25,
+   "batiment": "Alchimiste",
+   "jours_artisan": 1
+  },
+  {
+   "objet": "20 flèches ou carreaux",
+   "type": "munitions",
+   "prix_po": 1,
+   "materiaux": {},
+   "or_complement": 0.5,
+   "batiment": "aucun (camp)",
+   "jours_artisan": 0.2
+  }
+ ]
+}

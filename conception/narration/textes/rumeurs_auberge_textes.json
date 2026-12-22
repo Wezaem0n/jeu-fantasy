@@ -1,0 +1,51 @@
+{
+ "_regle": "Textes modèles de la table des rumeurs d'auberge (demande de [05], rumeurs_v1.json, clé textes_modeles). Proposé, fil [04]. Mêmes marqueurs que [05] : {case} = lieu en clair à 1 case près (« près du vieux moulin, au nord »), {taille} = taille en mots (« une poignée de », « une bande de », « une horde de »), {espece} au pluriel, {chance} en mots. Variante tirée par le flux « rumeurs », semaine, n° de la rumeur.",
+ "textes_modeles": {
+  "repaire": [
+   "Un chasseur jure avoir vu {taille} {espece} {case}. Il n'y retournera pas.",
+   "Les bergers ne mènent plus leurs bêtes {case} : {taille} {espece} y ont fait leur repaire.",
+   "On a retrouvé des traces fraîches {case}. Des {espece}, d'après le forgeron, et pas qu'un peu.",
+   "Le fils du meunier est rentré blanc comme un linge. Il a vu {taille} {espece}, {case}."
+  ],
+  "nomme": [
+   "On parle de {chef}, {direction}. Un vieux soldat dit que {trait}.",
+   "{chef} a encore frappé {direction}. Ceux qui en sont revenus disent que {trait}.",
+   "Le nom de {chef} revient dans toutes les conversations. Il hante {zone}, et {trait}.",
+   "Un marchand a fait un grand détour pour éviter {chef}. Il paraît que {trait}."
+  ],
+  "histoire": [
+   "(texte de [04] : rumeur_30j ou rumeur_7j de l'étape dans textes/histoires/<id>.json ; pour une accroche, le champ « intro » ; pour un événement, rumeur_zone ou rumeur_proche de textes/evenements_textes.json)"
+  ],
+  "commerce_besoin": [
+   "À {lieu}, on paie {ressource} à prix d'or.",
+   "Un colporteur raconte que {lieu} manque de {ressource} depuis la dernière lune.",
+   "Les gens de {lieu} cherchent du {ressource} et paieront bien, mais pas longtemps."
+  ],
+  "commerce_surplus": [
+   "À {lieu}, on brade {ressource}. Les greniers débordent.",
+   "Un charretier dit qu'à {lieu}, le {ressource} ne vaut presque plus rien.",
+   "{lieu} a trop de {ressource} et cherche des acheteurs."
+  ],
+  "menace": [
+   "Des {espece} rôdent {direction}, et {chance}.",
+   "Les gens de {faction} ne cachent plus leur hostilité. On dit qu'ils regardent vers la ville.",
+   "Les {espece} sont nombreux cette année {direction}. Les fermiers comptent leurs bêtes chaque matin.",
+   "Les gardes ont doublé les rondes {direction}. Personne ne dit pourquoi, mais tout le monde le sait : {espece}."
+  ],
+  "fausse_piste": [
+   "Un ivrogne affirme avoir vu {taille} {espece} {case}. Personne ne le croit vraiment.",
+   "On raconte, sans trop y croire, que {chef} rôde {direction}.",
+   "Un voyageur pressé jure qu'il y a un trésor {case}. Il n'a pas voulu en dire plus."
+  ],
+  "tresor": [
+   "Un mourant a parlé d'un trésor caché {case}. Il a juste eu le temps de dire que des {espece} le gardent.",
+   "Une vieille carte vendue pour une pièce de cuivre montre une croix {case}. On dit que des {espece} y vivent.",
+   "Les {espece} {case} dorment sur un tas d'or, d'après un nain qui y a laissé un doigt."
+  ],
+  "rien_de_neuf": [
+   "L'aubergiste hausse les épaules : rien de neuf cette semaine.",
+   "Rien qu'on ne sache déjà, dit l'aubergiste en essuyant un verre.",
+   "La salle est calme. On parle du temps et du prix de la bière."
+  ]
+ }
+}

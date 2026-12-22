@@ -1,0 +1,14 @@
+{"fil": "[02] Combat", "statut": "Provisoire : valeurs D&D 2024 (sort Insecte geant) reprises de memoire, a verifier sur le texte avant Valide",
+ "fiche": {"type": "monstre", "from": "monstres-insecte-geant-esprit", "t": 1796900000000, "data": {
+  "id": "insecte_geant_esprit", "nom": "Insecte géant (esprit)", "taille": 2, "type_creature": "bete", "rang": "invocation", "fp": "-", "xp_donnee": 0,
+  "invocation": {"sort": "sorts-insecte-geant", "niveau_min": 4, "formes": ["mille-pattes", "araignee", "guepe"], "joue": "apres_invocateur"},
+  "stats_combat": {"ca": "11 + niveau du sort", "pv_max": "30 + 10 par niveau au-dessus de 4", "bonus_attaque": "attaque de sort de l'invocateur", "initiative": 1, "energie_max": 0},
+  "caracteristiques": {"force": 17, "dexterite": 13, "constitution": 15, "intelligence": 4, "sagesse": 14, "charisme": 3},
+  "mouvement": {"marche": 8, "escalade": 8, "vol": "8 (guepe seulement)", "nage": 0, "fouissement": 0},
+  "sens": {"vision_nuit": 12, "vision": 12, "odorat": 0},
+  "capacites": ["capacites-pattes-d-araignee"],
+  "attaques": [{"nom": "Dard venimeux", "portee": 2, "degats": "1d6 + 3 + niveau du sort perforant, + 1d4 poison", "nombre": "moitie du niveau du sort, arrondi en dessous"},
+               {"nom": "Jet de toile (araignee)", "portee": 12, "degats": "1d10 + 3 + niveau du sort contondant ; vitesse 0 jusqu'a son prochain tour", "nombre": 1}],
+  "action_bonus": {"nom": "Crachat venimeux (mille-pattes)", "effet": "sauvegarde de Constitution contre le DD de l'invocateur ; ratee : empoisonne jusqu'au debut du prochain tour de l'insecte"},
+  "description": "Esprit d'insecte invoque par le sort Insecte geant ; ses chiffres montent avec le niveau du sort. Disparait a 0 PV ou quand la concentration tombe.",
+  "licence": "srd", "version": "v1", "tri": "v1"}}}

@@ -1,0 +1,1110 @@
+{
+ "regles": {
+  "statut": "Propose ([05], 9 dec.) ; prix, durees et entretiens du catalogue de l'app (Ville x0,2 Valide)",
+  "paiement": "moitie en or (or_po), moitie en materiaux (unites ci-dessous) ; un materiau manquant s'achete au marchand a son prix (bois 1, pierre 1, fer 2 po)",
+  "repartition_materiaux": {
+   "bois": {
+    "bois": 1.0
+   },
+   "mixte": {
+    "bois": 0.5,
+    "pierre": 0.5
+   },
+   "pierre": {
+    "bois": 0.2,
+    "pierre": 0.8
+   },
+   "murs": {
+    "pierre": 1.0
+   },
+   "metal": {
+    "bois": 0.3,
+    "pierre": 0.4,
+    "fer": 0.3
+   }
+  },
+  "prix_unites": {
+   "bois": 1.0,
+   "pierre": 1.0,
+   "fer": 2.0,
+   "cuir": 3.0,
+   "peau": 1.0
+  },
+  "par_case": "palissade et muraille : prix, or et materiaux par case de la carte enclose",
+  "construction_isolee": "prix, or et materiaux x1,5 ; +1 jour par tranche de 2 cases de distance (5.2)",
+  "parcelles": "0 = sur une case du territoire ou en enceinte ; 1 = une parcelle du plan ; 4 = 2 x 2 parcelles"
+ },
+ "batiments": [
+  {
+   "id": "batiments-feu-de-camp",
+   "nom": "Feu de camp",
+   "tri": "v1",
+   "niveau": 1,
+   "niveau_nom": "Campement",
+   "categorie": "Centre",
+   "prix_po": 0,
+   "par_case": false,
+   "or_po": 0.0,
+   "materiaux": {
+    "bois": 0
+   },
+   "facon": "bois",
+   "duree_jours": 0,
+   "entretien_po_jour": 0.0,
+   "il_faut": "—",
+   "effets": {
+    "centre": 1,
+    "stockage": 100
+   },
+   "parcelles": 4
+  },
+  {
+   "id": "batiments-maison",
+   "nom": "Maison",
+   "tri": "v1",
+   "niveau": 1,
+   "niveau_nom": "Campement",
+   "categorie": "Habitat",
+   "prix_po": 50,
+   "par_case": false,
+   "or_po": 25.0,
+   "materiaux": {
+    "bois": 25
+   },
+   "facon": "bois",
+   "duree_jours": 5,
+   "entretien_po_jour": 0.0,
+   "il_faut": "—",
+   "effets": {
+    "loge": 5
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-ferme",
+   "nom": "Ferme",
+   "tri": "v1",
+   "niveau": 1,
+   "niveau_nom": "Campement",
+   "categorie": "Nourriture",
+   "prix_po": 100,
+   "par_case": false,
+   "or_po": 50.0,
+   "materiaux": {
+    "bois": 50
+   },
+   "facon": "bois",
+   "duree_jours": 10,
+   "entretien_po_jour": 0.5,
+   "il_faut": "Case de plaine ou de prairie",
+   "effets": {
+    "travailleurs_max": 20,
+    "production": {
+     "nourriture": 10
+    }
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-cabane-de-chasseur",
+   "nom": "Cabane de chasseur",
+   "tri": "v1",
+   "niveau": 1,
+   "niveau_nom": "Campement",
+   "categorie": "Nourriture",
+   "prix_po": 50,
+   "par_case": false,
+   "or_po": 25.0,
+   "materiaux": {
+    "bois": 25
+   },
+   "facon": "bois",
+   "duree_jours": 5,
+   "entretien_po_jour": 0.1,
+   "il_faut": "Case de forêt ou de prairie",
+   "effets": {
+    "travailleurs_max": 5,
+    "production": {
+     "nourriture": 4,
+     "peau": 1
+    }
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-camp-de-bucherons",
+   "nom": "Camp de bûcherons",
+   "tri": "v1",
+   "niveau": 1,
+   "niveau_nom": "Campement",
+   "categorie": "Production",
+   "prix_po": 50,
+   "par_case": false,
+   "or_po": 25.0,
+   "materiaux": {
+    "bois": 25
+   },
+   "facon": "bois",
+   "duree_jours": 5,
+   "entretien_po_jour": 0.1,
+   "il_faut": "Case de forêt",
+   "effets": {
+    "travailleurs_max": 10,
+    "production": {
+     "bois": 1
+    }
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-palissade",
+   "nom": "Palissade",
+   "tri": "v1",
+   "niveau": 1,
+   "niveau_nom": "Campement",
+   "categorie": "Défense",
+   "prix_po": 100,
+   "par_case": true,
+   "or_po": 50.0,
+   "materiaux": {
+    "bois": 50
+   },
+   "facon": "bois",
+   "duree_jours": 10,
+   "entretien_po_jour": 0.0,
+   "il_faut": "—",
+   "effets": {
+    "murs": 2.0,
+    "inflammable": true
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-maison-commune",
+   "nom": "Maison commune",
+   "tri": "v1",
+   "niveau": 2,
+   "niveau_nom": "Hameau",
+   "categorie": "Centre",
+   "prix_po": 250,
+   "par_case": false,
+   "or_po": 125.0,
+   "materiaux": {
+    "bois": 125
+   },
+   "facon": "bois",
+   "duree_jours": 10,
+   "entretien_po_jour": 0.5,
+   "il_faut": "20 habitants, une ferme",
+   "effets": {
+    "centre": 2,
+    "stockage": 250
+   },
+   "parcelles": 4
+  },
+  {
+   "id": "batiments-scierie",
+   "nom": "Scierie",
+   "tri": "v1",
+   "niveau": 2,
+   "niveau_nom": "Hameau",
+   "categorie": "Production",
+   "prix_po": 100,
+   "par_case": false,
+   "or_po": 50.0,
+   "materiaux": {
+    "bois": 50
+   },
+   "facon": "bois",
+   "duree_jours": 10,
+   "entretien_po_jour": 0.5,
+   "il_faut": "Camp de bûcherons",
+   "effets": {
+    "travailleurs_max": 10,
+    "production": {
+     "bois": 2
+    }
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-carriere",
+   "nom": "Carrière",
+   "tri": "v1",
+   "niveau": 2,
+   "niveau_nom": "Hameau",
+   "categorie": "Production",
+   "prix_po": 150,
+   "par_case": false,
+   "or_po": 75.0,
+   "materiaux": {
+    "bois": 75
+   },
+   "facon": "bois",
+   "duree_jours": 15,
+   "entretien_po_jour": 0.5,
+   "il_faut": "Case de colline ou de montagne",
+   "effets": {
+    "travailleurs_max": 10,
+    "production": {
+     "pierre": 2
+    }
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-tannerie",
+   "nom": "Tannerie",
+   "tri": "v1",
+   "niveau": 2,
+   "niveau_nom": "Hameau",
+   "categorie": "Production",
+   "prix_po": 150,
+   "par_case": false,
+   "or_po": 75.0,
+   "materiaux": {
+    "bois": 75
+   },
+   "facon": "bois",
+   "duree_jours": 10,
+   "entretien_po_jour": 0.5,
+   "il_faut": "Cabane de chasseur",
+   "effets": {
+    "travailleurs_max": 5,
+    "conversion": {
+     "entree": {
+      "peau": 2
+     },
+     "sortie": {
+      "cuir": 1
+     },
+     "par_travailleur": 1
+    }
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-entrepot",
+   "nom": "Entrepôt",
+   "tri": "v1",
+   "niveau": 2,
+   "niveau_nom": "Hameau",
+   "categorie": "Stockage",
+   "prix_po": 200,
+   "par_case": false,
+   "or_po": 100.0,
+   "materiaux": {
+    "bois": 100
+   },
+   "facon": "bois",
+   "duree_jours": 10,
+   "entretien_po_jour": 0.1,
+   "il_faut": "—",
+   "effets": {
+    "stockage_plus": 500
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-sanctuaire",
+   "nom": "Sanctuaire",
+   "tri": "v1",
+   "niveau": 2,
+   "niveau_nom": "Hameau",
+   "categorie": "Foi",
+   "prix_po": 100,
+   "par_case": false,
+   "or_po": 50.0,
+   "materiaux": {
+    "bois": 25,
+    "pierre": 25
+   },
+   "facon": "mixte",
+   "duree_jours": 10,
+   "entretien_po_jour": 0.1,
+   "il_faut": "—",
+   "effets": {
+    "soins": "legers",
+    "pnj": [
+     "acolyte"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-tour-de-guet",
+   "nom": "Tour de guet",
+   "tri": "v1",
+   "niveau": 2,
+   "niveau_nom": "Hameau",
+   "categorie": "Défense",
+   "prix_po": 200,
+   "par_case": false,
+   "or_po": 100.0,
+   "materiaux": {
+    "bois": 100
+   },
+   "facon": "bois",
+   "duree_jours": 15,
+   "entretien_po_jour": 0.1,
+   "il_faut": "—",
+   "effets": {
+    "vision_cases": 3,
+    "alerte_tours_plus": 1
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-salle-du-village",
+   "nom": "Salle du village",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Centre",
+   "prix_po": 1000,
+   "par_case": false,
+   "or_po": 500.0,
+   "materiaux": {
+    "bois": 250,
+    "pierre": 250
+   },
+   "facon": "mixte",
+   "duree_jours": 30,
+   "entretien_po_jour": 2.0,
+   "il_faut": "100 habitants, une scierie et une carrière",
+   "effets": {
+    "centre": 3,
+    "stockage": 1000
+   },
+   "parcelles": 4
+  },
+  {
+   "id": "batiments-quartier-d-habitation",
+   "nom": "Quartier d'habitation",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Habitat",
+   "prix_po": 1000,
+   "par_case": false,
+   "or_po": 500.0,
+   "materiaux": {
+    "bois": 250,
+    "pierre": 250
+   },
+   "facon": "mixte",
+   "duree_jours": 30,
+   "entretien_po_jour": 1.0,
+   "il_faut": "—",
+   "effets": {
+    "loge": 100
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-moulin",
+   "nom": "Moulin",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Nourriture",
+   "prix_po": 300,
+   "par_case": false,
+   "or_po": 150.0,
+   "materiaux": {
+    "bois": 75,
+    "pierre": 75
+   },
+   "facon": "mixte",
+   "duree_jours": 20,
+   "entretien_po_jour": 1.0,
+   "il_faut": "Une ferme",
+   "effets": {
+    "bonus_fermes_voisines_pct": 20
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-mine",
+   "nom": "Mine",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Production",
+   "prix_po": 300,
+   "par_case": false,
+   "or_po": 150.0,
+   "materiaux": {
+    "bois": 45,
+    "pierre": 60,
+    "fer": 22
+   },
+   "facon": "metal",
+   "duree_jours": 20,
+   "entretien_po_jour": 1.0,
+   "il_faut": "Case avec un filon",
+   "effets": {
+    "travailleurs_max": 10,
+    "production": {
+     "filon": 1
+    }
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-forge",
+   "nom": "Forge",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Artisanat",
+   "prix_po": 500,
+   "par_case": false,
+   "or_po": 250.0,
+   "materiaux": {
+    "bois": 75,
+    "pierre": 100,
+    "fer": 38
+   },
+   "facon": "metal",
+   "duree_jours": 20,
+   "entretien_po_jour": 2.0,
+   "il_faut": "Une mine ou un entrepôt",
+   "effets": {
+    "artisans_max": 5,
+    "fabrique": [
+     "armes",
+     "armures_metal",
+     "reparation"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-marche",
+   "nom": "Marché",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Commerce",
+   "prix_po": 500,
+   "par_case": false,
+   "or_po": 250.0,
+   "materiaux": {
+    "bois": 125,
+    "pierre": 125
+   },
+   "facon": "mixte",
+   "duree_jours": 20,
+   "entretien_po_jour": 2.0,
+   "il_faut": "—",
+   "effets": {
+    "service": true,
+    "bourse_marchand": 500,
+    "caravanes": 1
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-auberge",
+   "nom": "Auberge",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Commerce",
+   "prix_po": 1000,
+   "par_case": false,
+   "or_po": 500.0,
+   "materiaux": {
+    "bois": 250,
+    "pierre": 250
+   },
+   "facon": "mixte",
+   "duree_jours": 30,
+   "entretien_po_jour": 5.0,
+   "il_faut": "—",
+   "effets": {
+    "service": true,
+    "recrute": [
+     "compagnons"
+    ],
+    "rumeurs": true
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-ecurie",
+   "nom": "Écurie",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Militaire",
+   "prix_po": 500,
+   "par_case": false,
+   "or_po": 250.0,
+   "materiaux": {
+    "bois": 250
+   },
+   "facon": "bois",
+   "duree_jours": 20,
+   "entretien_po_jour": 1.0,
+   "il_faut": "—",
+   "effets": {
+    "recrute": [
+     "montures",
+     "cavalerie"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-caserne",
+   "nom": "Caserne",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Militaire",
+   "prix_po": 2000,
+   "par_case": false,
+   "or_po": 1000.0,
+   "materiaux": {
+    "bois": 300,
+    "pierre": 400,
+    "fer": 150
+   },
+   "facon": "metal",
+   "duree_jours": 40,
+   "entretien_po_jour": 5.0,
+   "il_faut": "Une forge",
+   "effets": {
+    "recrute": [
+     "garde",
+     "eclaireur",
+     "brute"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-petit-temple",
+   "nom": "Petit temple",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Foi",
+   "prix_po": 1000,
+   "par_case": false,
+   "or_po": 500.0,
+   "materiaux": {
+    "bois": 100,
+    "pierre": 400
+   },
+   "facon": "pierre",
+   "duree_jours": 30,
+   "entretien_po_jour": 1.0,
+   "il_faut": "Sanctuaire",
+   "effets": {
+    "service": true,
+    "sorts_niveau_max": 2,
+    "prix_sort_po": [
+     10,
+     50
+    ],
+    "pnj": [
+     "pretre"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-muraille-de-pierre",
+   "nom": "Muraille de pierre",
+   "tri": "v1",
+   "niveau": 3,
+   "niveau_nom": "Village",
+   "categorie": "Défense",
+   "prix_po": 1000,
+   "par_case": true,
+   "or_po": 500.0,
+   "materiaux": {
+    "pierre": 500
+   },
+   "facon": "murs",
+   "duree_jours": 30,
+   "entretien_po_jour": 1.0,
+   "il_faut": "Palissade, carrière",
+   "effets": {
+    "service": true,
+    "murs": 3.5
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-hotel-de-ville",
+   "nom": "Hôtel de ville",
+   "tri": "v1",
+   "niveau": 4,
+   "niveau_nom": "Bourg",
+   "categorie": "Centre",
+   "prix_po": 5000,
+   "par_case": false,
+   "or_po": 2500.0,
+   "materiaux": {
+    "bois": 500,
+    "pierre": 2000
+   },
+   "facon": "pierre",
+   "duree_jours": 60,
+   "entretien_po_jour": 5.0,
+   "il_faut": "1 000 habitants, un marché et une muraille",
+   "effets": {
+    "centre": 4,
+    "stockage": 5000
+   },
+   "parcelles": 4
+  },
+  {
+   "id": "batiments-quartier-urbain",
+   "nom": "Quartier urbain",
+   "tri": "patch",
+   "niveau": 4,
+   "niveau_nom": "Bourg",
+   "categorie": "Habitat",
+   "prix_po": 5000,
+   "par_case": false,
+   "or_po": 2500.0,
+   "materiaux": {
+    "bois": 500,
+    "pierre": 2000
+   },
+   "facon": "pierre",
+   "duree_jours": 60,
+   "entretien_po_jour": 5.0,
+   "il_faut": "Quartier d'habitation",
+   "effets": {
+    "loge": 1000
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-guilde",
+   "nom": "Guilde",
+   "tri": "v1",
+   "niveau": 4,
+   "niveau_nom": "Bourg",
+   "categorie": "Artisanat",
+   "prix_po": 5000,
+   "par_case": false,
+   "or_po": 2500.0,
+   "materiaux": {
+    "bois": 750,
+    "pierre": 1000,
+    "fer": 375
+   },
+   "facon": "metal",
+   "duree_jours": 60,
+   "entretien_po_jour": 5.0,
+   "il_faut": "Forge",
+   "effets": {
+    "qualite_superieure": true,
+    "artisans_max": 3,
+    "fabrique": [
+     "cuir",
+     "bois",
+     "bijoux"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-comptoir-commercial",
+   "nom": "Comptoir commercial",
+   "tri": "v1",
+   "niveau": 4,
+   "niveau_nom": "Bourg",
+   "categorie": "Commerce",
+   "prix_po": 5000,
+   "par_case": false,
+   "or_po": 2500.0,
+   "materiaux": {
+    "bois": 1250,
+    "pierre": 1250
+   },
+   "facon": "mixte",
+   "duree_jours": 60,
+   "entretien_po_jour": 10.0,
+   "il_faut": "Marché",
+   "effets": {
+    "bourse_marchand": 2000,
+    "caravanes": 2
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-pavillon-de-chasse",
+   "nom": "Pavillon de chasse",
+   "tri": "v1",
+   "niveau": 4,
+   "niveau_nom": "Bourg",
+   "categorie": "Nourriture",
+   "prix_po": 5000,
+   "par_case": false,
+   "or_po": 2500.0,
+   "materiaux": {
+    "bois": 1250,
+    "pierre": 1250
+   },
+   "facon": "mixte",
+   "duree_jours": 60,
+   "entretien_po_jour": 1.0,
+   "il_faut": "Cabane de chasseur",
+   "effets": {
+    "travailleurs_max": 5,
+    "production": {
+     "nourriture": 6,
+     "peau": 2
+    },
+    "apprivoisement": true
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-port",
+   "nom": "Port",
+   "tri": "patch",
+   "niveau": 4,
+   "niveau_nom": "Bourg",
+   "categorie": "Commerce",
+   "prix_po": 3000,
+   "par_case": false,
+   "or_po": 1500.0,
+   "materiaux": {
+    "bois": 750,
+    "pierre": 750
+   },
+   "facon": "mixte",
+   "duree_jours": 45,
+   "entretien_po_jour": 5.0,
+   "il_faut": "Case de côte",
+   "effets": {
+    "production": {
+     "nourriture": 8
+    },
+    "travailleurs_max": 10,
+    "caravanes": 1
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-alchimiste",
+   "nom": "Alchimiste",
+   "tri": "v1",
+   "niveau": 4,
+   "niveau_nom": "Bourg",
+   "categorie": "Magie",
+   "prix_po": 2000,
+   "par_case": false,
+   "or_po": 1000.0,
+   "materiaux": {
+    "bois": 500,
+    "pierre": 500
+   },
+   "facon": "mixte",
+   "duree_jours": 40,
+   "entretien_po_jour": 2.0,
+   "il_faut": "Marché",
+   "effets": {
+    "artisans_max": 3,
+    "fabrique": [
+     "potions"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-bibliotheque",
+   "nom": "Bibliothèque",
+   "tri": "v1",
+   "niveau": 4,
+   "niveau_nom": "Bourg",
+   "categorie": "Magie",
+   "prix_po": 2000,
+   "par_case": false,
+   "or_po": 1000.0,
+   "materiaux": {
+    "bois": 200,
+    "pierre": 800
+   },
+   "facon": "pierre",
+   "duree_jours": 40,
+   "entretien_po_jour": 2.0,
+   "il_faut": "—",
+   "effets": {
+    "rituels": true,
+    "pnj": [
+     "erudit"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-fort-ou-avant-poste",
+   "nom": "Fort ou avant-poste",
+   "tri": "v1",
+   "niveau": 4,
+   "niveau_nom": "Bourg",
+   "categorie": "Militaire",
+   "prix_po": 15000,
+   "par_case": false,
+   "or_po": 7500.0,
+   "materiaux": {
+    "bois": 2250,
+    "pierre": 3000,
+    "fer": 1125
+   },
+   "facon": "metal",
+   "duree_jours": 100,
+   "entretien_po_jour": 50.0,
+   "il_faut": "Caserne",
+   "effets": {
+    "murs": 3.5,
+    "garnison": true,
+    "tient_zone": true
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-tour-de-mage",
+   "nom": "Tour de mage",
+   "tri": "v1",
+   "niveau": 4,
+   "niveau_nom": "Bourg",
+   "categorie": "Magie",
+   "prix_po": 15000,
+   "par_case": false,
+   "or_po": 7500.0,
+   "materiaux": {
+    "bois": 1500,
+    "pierre": 6000
+   },
+   "facon": "pierre",
+   "duree_jours": 100,
+   "entretien_po_jour": 25.0,
+   "il_faut": "Bibliothèque",
+   "effets": {
+    "artisans_max": 2,
+    "fabrique": [
+     "magique_commun",
+     "magique_peu_commun"
+    ],
+    "recrute": [
+     "mage"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-donjon-ou-petit-chateau",
+   "nom": "Donjon ou petit château",
+   "tri": "v1",
+   "niveau": 5,
+   "niveau_nom": "Ville",
+   "categorie": "Centre",
+   "prix_po": 10000,
+   "par_case": false,
+   "or_po": 5000.0,
+   "materiaux": {
+    "pierre": 5000
+   },
+   "facon": "murs",
+   "duree_jours": 300,
+   "entretien_po_jour": 100.0,
+   "il_faut": "6 000 habitants, une guilde et un petit temple",
+   "effets": {
+    "centre": 5,
+    "stockage": 20000,
+    "murs": 4.0,
+    "recrute": [
+     "chevalier"
+    ]
+   },
+   "parcelles": 4
+  },
+  {
+   "id": "batiments-manoir",
+   "nom": "Manoir",
+   "tri": "v1",
+   "niveau": 5,
+   "niveau_nom": "Ville",
+   "categorie": "Prestige",
+   "prix_po": 5000,
+   "par_case": false,
+   "or_po": 2500.0,
+   "materiaux": {
+    "bois": 500,
+    "pierre": 2000
+   },
+   "facon": "pierre",
+   "duree_jours": 150,
+   "entretien_po_jour": 10.0,
+   "il_faut": "—",
+   "effets": {
+    "prestige": true,
+    "recrute": [
+     "heros_noble"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-grand-temple",
+   "nom": "Grand temple",
+   "tri": "v1",
+   "niveau": 5,
+   "niveau_nom": "Ville",
+   "categorie": "Foi",
+   "prix_po": 10000,
+   "par_case": false,
+   "or_po": 5000.0,
+   "materiaux": {
+    "bois": 1000,
+    "pierre": 4000
+   },
+   "facon": "pierre",
+   "duree_jours": 400,
+   "entretien_po_jour": 25.0,
+   "il_faut": "Petit temple",
+   "effets": {
+    "service": true,
+    "resurrection": true,
+    "recrute": [
+     "clerc"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-abbaye",
+   "nom": "Abbaye",
+   "tri": "v1",
+   "niveau": 5,
+   "niveau_nom": "Ville",
+   "categorie": "Foi",
+   "prix_po": 10000,
+   "par_case": false,
+   "or_po": 5000.0,
+   "materiaux": {
+    "bois": 1000,
+    "pierre": 4000
+   },
+   "facon": "pierre",
+   "duree_jours": 400,
+   "entretien_po_jour": 20.0,
+   "il_faut": "Petit temple",
+   "effets": {
+    "service": true,
+    "recrute": [
+     "clerc",
+     "roublard"
+    ],
+    "rituels": true
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-arene",
+   "nom": "Arène",
+   "tri": "patch",
+   "niveau": 5,
+   "niveau_nom": "Ville",
+   "categorie": "Militaire",
+   "prix_po": 2000,
+   "par_case": false,
+   "or_po": 1000.0,
+   "materiaux": {
+    "bois": 200,
+    "pierre": 800
+   },
+   "facon": "pierre",
+   "duree_jours": 100,
+   "entretien_po_jour": 10.0,
+   "il_faut": "Caserne",
+   "effets": {
+    "recrute": [
+     "gladiateur"
+    ],
+    "entrainement": true
+   },
+   "parcelles": 0
+  },
+  {
+   "id": "batiments-academie-de-magie",
+   "nom": "Académie de magie",
+   "tri": "v1",
+   "niveau": 5,
+   "niveau_nom": "Ville",
+   "categorie": "Magie",
+   "prix_po": 5000,
+   "par_case": false,
+   "or_po": 2500.0,
+   "materiaux": {
+    "bois": 500,
+    "pierre": 2000
+   },
+   "facon": "pierre",
+   "duree_jours": 150,
+   "entretien_po_jour": 25.0,
+   "il_faut": "Tour de mage",
+   "effets": {
+    "artisans_max": 2,
+    "fabrique": [
+     "magique_rare"
+    ]
+   },
+   "parcelles": 1
+  },
+  {
+   "id": "batiments-palais-ou-grand-chateau",
+   "nom": "Palais ou grand château",
+   "tri": "patch",
+   "niveau": 6,
+   "niveau_nom": "Cite",
+   "categorie": "Centre",
+   "prix_po": 100000,
+   "par_case": false,
+   "or_po": 50000.0,
+   "materiaux": {
+    "pierre": 50000
+   },
+   "facon": "murs",
+   "duree_jours": 600,
+   "entretien_po_jour": 400.0,
+   "il_faut": "25 000 habitants, un grand temple ou une abbaye",
+   "effets": {
+    "centre": 6
+   },
+   "parcelles": 4
+  },
+  {
+   "id": "batiments-merveilles",
+   "nom": "Merveilles",
+   "tri": "patch",
+   "niveau": 6,
+   "niveau_nom": "Cite",
+   "categorie": "Prestige",
+   "prix_po": 0,
+   "par_case": false,
+   "or_po": 0.0,
+   "materiaux": {
+    "bois": 0,
+    "pierre": 0
+   },
+   "facon": "mixte",
+   "duree_jours": 0,
+   "entretien_po_jour": null,
+   "il_faut": "Palais",
+   "effets": {},
+   "parcelles": 1
+  }
+ ]
+}

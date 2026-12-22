@@ -1,0 +1,1269 @@
+{
+ "fil": "[02] Combat",
+ "statut": "Propose",
+ "date": "2026-12-01",
+ "schema_effets": {
+  "effet": "{brique, quand, ...parametres}. quand = toujours | si_touche | si_rate | si_echec | si_reussite (resultat de la resolution de l'action).",
+  "briques": {
+   "degats": "des {nombre, faces, bonus}, type, moitie_si_reussite, par_niveau_sup, montee_tour_de_magie (niveaux D&D 5/11/17)",
+   "soin": "des, plus_niveau (ajoute le niveau D&D), temporaire",
+   "etat": "etat (id etats-...), duree {type, valeur}, sauvegarde_fin_tour {stat, dd} facultative, fin_si (liste d'evenements)",
+   "modificateur": "nom, chiffre (ca, ca_base, attaque, degats, vitesse, sauvegarde, avantage_attaque, desavantage_contre, reaction, opportunite, degats_min_de), valeur, filtre, duree {type, valeur}",
+   "deplacement": "mode (pousser | attirer | a_terre | teleporter), cases, depuis (lanceur | origine_zone)",
+   "invocation": "fiche, nombre, duree, concentration",
+   "zone": "forme, taille (cases), duree, terrain (difficile), vue (bloquee | legere), a_l_entree [briques], debut_tour [briques], pv, ca, vulnerable",
+   "declencheur": "evenement, condition [ids de conditions], limite (1_par_tour | 1_par_round | aucune), effets [briques]",
+   "ressource": "ressource (action | action_bonus | reaction | attaque | mana | charge), quantite, usage (ex. se_desengager, se_cacher, foncer)",
+   "dissipation": "famille, niveau_max, test"
+  },
+  "conditions": [
+   "allie_au_contact_cible",
+   "cible_vue",
+   "attaquant_vu",
+   "avantage_attaque",
+   "cible_a_terre",
+   "cible_taille_max",
+   "degats_non_radiants",
+   "coup_non_critique",
+   "arme_a_distance",
+   "arme_une_main_seule",
+   "arme_deux_mains",
+   "premiere_attaque_du_tour",
+   "ennemi_vu",
+   "pv_a_0",
+   "poison_met_a_0"
+  ],
+  "evenements": [
+   "debut_tour",
+   "fin_tour",
+   "attaque_declaree",
+   "attaque_touchee",
+   "je_suis_touche",
+   "cible_de_projectile_magique",
+   "degats_subis",
+   "pv_a_0",
+   "sortie_allonge",
+   "entree_zone",
+   "mort",
+   "fin_combat"
+  ],
+  "duree_type": "instantane | permanent | concentration | rounds | jusqu_au_debut_de_mon_tour | fin_de_mon_tour | fin_de_mon_prochain_tour | debut_du_prochain_tour_cible | fin_du_prochain_tour_cible | fin_action | crepuscule | lendemain | dissipation (conversion [01])",
+  "forme_zone": "sphere | aura | mur | cylindre | cone | cube | ligne | rebond ; zone = rayon (sphere, cylindre, aura), cote (cube) ou longueur (cone, ligne), en cases de 1,5 m"
+ },
+ "mode_emploi": "Les fiches marquees nouvelle=True sont a creer. Les autres sont des correctifs : seuls les champs listes sont a ajouter ou remplacer dans la fiche existante (meme from).",
+ "actions_heros": [
+  {
+   "type": "capacite",
+   "from": "capacites-attaque-d-arme",
+   "t": 1796112000000,
+   "data": {
+    "id": "attaque_d_arme",
+    "nom": "Attaque d'arme",
+    "classe": "commune",
+    "type": "action",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "description": "Attaque avec l'arme tenue : jet d'attaque contre la CA, degats de la fiche Arme + modificateur. Recette par defaut, aucun champ effets.",
+    "resolution": "attaque",
+    "effets": [],
+    "statut": "Propose",
+    "nouvelle": true
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-style-de-combat",
+   "t": 1796112000000,
+   "data": {
+    "variantes": {
+     "archerie": [
+      {
+       "brique": "modificateur",
+       "quand": "toujours",
+       "nom": "Archerie",
+       "chiffre": "attaque",
+       "valeur": 2,
+       "filtre": [
+        "arme_a_distance"
+       ],
+       "duree": {
+        "type": "permanent"
+       },
+       "id": "capacites-style-de-combat:archerie#1"
+      }
+     ],
+     "defense": [
+      {
+       "brique": "modificateur",
+       "quand": "toujours",
+       "nom": "Defense",
+       "chiffre": "ca",
+       "valeur": 1,
+       "filtre": [
+        "porte_armure"
+       ],
+       "duree": {
+        "type": "permanent"
+       },
+       "id": "capacites-style-de-combat:defense#1"
+      }
+     ],
+     "duel": [
+      {
+       "brique": "modificateur",
+       "quand": "toujours",
+       "nom": "Duel",
+       "chiffre": "degats",
+       "valeur": 2,
+       "filtre": [
+        "arme_une_main_seule"
+       ],
+       "duree": {
+        "type": "permanent"
+       },
+       "id": "capacites-style-de-combat:duel#1"
+      }
+     ],
+     "armes_a_deux_mains": [
+      {
+       "brique": "modificateur",
+       "quand": "toujours",
+       "nom": "Armes a deux mains",
+       "chiffre": "degats_min_de",
+       "valeur": 3,
+       "filtre": [
+        "arme_deux_mains"
+       ],
+       "duree": {
+        "type": "permanent"
+       },
+       "id": "capacites-style-de-combat:armes_a_deux_mains#1"
+      }
+     ]
+    },
+    "note": "Le joueur choisit une variante a la creation ; seule celle-la est active."
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-second-souffle",
+   "t": 1796112000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "soin",
+      "quand": "toujours",
+      "des": {
+       "nombre": 1,
+       "faces": 10,
+       "bonus": 0
+      },
+      "plus_niveau": true,
+      "id": "capacites-second-souffle#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-fougue-action-supplementaire",
+   "t": 1796112000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action",
+      "quantite": 1,
+      "id": "capacites-fougue-action-supplementaire#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-trait-de-feu",
+   "t": 1796112000000,
+   "data": {
+    "duree_type": "instantane",
+    "effets": [],
+    "note": "Recette par defaut (attaque + degats 1d10 feu). Enflamme les objets non portes : etiquette carte."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-rayon-de-givre",
+   "t": 1796112000000,
+   "data": {
+    "duree_type": "instantane",
+    "etat_inflige": "",
+    "effets": [
+     {
+      "brique": "degats",
+      "quand": "si_touche",
+      "des": {
+       "nombre": 1,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "froid",
+      "montee_tour_de_magie": true,
+      "id": "sorts-rayon-de-givre#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_touche",
+      "nom": "Rayon de givre",
+      "chiffre": "vitesse",
+      "valeur": -2,
+      "duree": {
+       "type": "jusqu_au_debut_de_mon_tour"
+      },
+      "id": "sorts-rayon-de-givre#2"
+     }
+    ],
+    "note": "etat_inflige 'ralenti' retire : en D&D c'est -10 pieds, pas l'etat Ralenti (sort Lenteur)."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-projectile-magique",
+   "t": 1796112000000,
+   "data": {
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "degats",
+      "quand": "toujours",
+      "des": {
+       "nombre": 1,
+       "faces": 4,
+       "bonus": 1
+      },
+      "type": "force",
+      "repetitions": 3,
+      "repartition_libre": true,
+      "par_niveau_sup_repetitions": 1,
+      "id": "sorts-projectile-magique#1"
+     }
+    ],
+    "note": "3 flechettes reparties librement, +1 flechette par niveau de sort au-dessus. Bloque par Bouclier."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-mains-brulantes",
+   "t": 1796112000000,
+   "data": {
+    "forme_zone": "cone",
+    "zone": 3,
+    "duree_type": "instantane",
+    "effets": [],
+    "note": "Recette par defaut. Enflamme les objets non portes."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-sommeil",
+   "t": 1796112000000,
+   "data": {
+    "forme_zone": "sphere",
+    "zone": 1,
+    "etat_inflige": "etats-inconscient",
+    "duree_type": "rounds",
+    "duree": 10,
+    "effets": [
+     {
+      "brique": "etat",
+      "quand": "si_echec",
+      "etat": "etats-neutralise",
+      "duree": {
+       "type": "fin_du_prochain_tour_cible"
+      },
+      "puis": {
+       "sauvegarde": {
+        "stat": "sagesse"
+       },
+       "si_echec": {
+        "brique": "etat",
+        "etat": "etats-inconscient",
+        "duree": {
+         "type": "concentration"
+        },
+        "fin_si": [
+         "degats_subis",
+         "secoue_par_allie"
+        ]
+       }
+      },
+      "id": "sorts-sommeil#1"
+     }
+    ],
+    "filtre": "reussite automatique pour les creatures qui ne dorment pas (elfes, morts-vivants) ou immunisees a l'Epuisement (D&D 2024)",
+    "note": "D&D 2024 : 1re sauvegarde ratee = Neutralise jusqu'a la fin de son prochain tour, 2e ratee = Inconscient (concentration, 1 minute)."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-couleurs-dansantes",
+   "t": 1796112000000,
+   "data": {
+    "forme_zone": "cone",
+    "zone": 3,
+    "etat_inflige": "etats-aveugle",
+    "duree_type": "fin_de_mon_prochain_tour",
+    "effets": [
+     {
+      "brique": "etat",
+      "quand": "si_echec",
+      "etat": "etats-aveugle",
+      "duree": {
+       "type": "fin_de_mon_prochain_tour"
+      },
+      "id": "sorts-couleurs-dansantes#1"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-poigne-electrique",
+   "t": 1796112000000,
+   "data": {
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "degats",
+      "quand": "si_touche",
+      "des": {
+       "nombre": 1,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "foudre",
+      "montee_tour_de_magie": true,
+      "id": "sorts-poigne-electrique#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "si_touche",
+      "nom": "Poigne electrique",
+      "chiffre": "reaction",
+      "valeur": "aucune",
+      "duree": {
+       "type": "debut_du_prochain_tour_cible"
+      },
+      "id": "sorts-poigne-electrique#2"
+     }
+    ]
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-bouclier",
+   "t": 1796112000000,
+   "data": {
+    "type_action": "reaction",
+    "duree_type": "jusqu_au_debut_de_mon_tour",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": [
+       "je_suis_touche",
+       "cible_de_projectile_magique"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "nom": "Bouclier",
+        "chiffre": "ca",
+        "valeur": 5,
+        "retroactif": true,
+        "duree": {
+         "type": "jusqu_au_debut_de_mon_tour"
+        },
+        "id": "sorts-bouclier#1.1"
+       },
+       {
+        "brique": "modificateur",
+        "nom": "Bouclier",
+        "chiffre": "immunite",
+        "valeur": "projectile_magique",
+        "duree": {
+         "type": "jusqu_au_debut_de_mon_tour"
+        },
+        "id": "sorts-bouclier#1.2"
+       }
+      ],
+      "id": "sorts-bouclier#1"
+     }
+    ],
+    "note": "Le jeu propose Bouclier quand le jet ennemi touche et que +5 le ferait rater (jet connu avant le resultat, 2.5)."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-armure-de-mage",
+   "t": 1796112000000,
+   "data": {
+    "duree_type": "crepuscule",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Armure de mage",
+      "chiffre": "ca_base",
+      "valeur": "13+dex",
+      "filtre": [
+       "sans_armure"
+      ],
+      "duree": {
+       "type": "crepuscule"
+      },
+      "id": "sorts-armure-de-mage#1"
+     }
+    ],
+    "note": "duree 600 tours remplacee par duree_type crepuscule (8 heures, conversion [01])."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-graisse",
+   "t": 1796112000000,
+   "data": {
+    "forme_zone": "cube",
+    "zone": 2,
+    "etat_inflige": "etats-a-terre",
+    "duree_type": "rounds",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cube",
+      "taille": 2,
+      "duree": {
+       "type": "rounds",
+       "valeur": 10
+      },
+      "terrain": "difficile",
+      "a_l_entree": [
+       {
+        "brique": "etat",
+        "etat": "etats-a-terre",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "id": "sorts-graisse#1.1"
+       }
+      ],
+      "fin_tour_dedans": [
+       {
+        "brique": "etat",
+        "etat": "etats-a-terre",
+        "sauvegarde": {
+         "stat": "dexterite"
+        },
+        "id": "sorts-graisse#1.1"
+       }
+      ],
+      "id": "sorts-graisse#1"
+     }
+    ],
+    "note": "zone 1 corrigee en 2 : carre de 3 m (D&D). Sauvegarde a l'apparition, en entrant et en finissant son tour dedans."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-vague-tonnante",
+   "t": 1796112000000,
+   "data": {
+    "forme_zone": "cube",
+    "zone": 3,
+    "origine": "lanceur",
+    "duree_type": "instantane",
+    "effets": [
+     {
+      "brique": "degats",
+      "quand": "toujours",
+      "des": {
+       "nombre": 2,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "tonnerre",
+      "moitie_si_reussite": true,
+      "par_niveau_sup": 1,
+      "id": "sorts-vague-tonnante#1"
+     },
+     {
+      "brique": "deplacement",
+      "quand": "si_echec",
+      "mode": "pousser",
+      "cases": 2,
+      "depuis": "lanceur",
+      "id": "sorts-vague-tonnante#2"
+     }
+    ],
+    "note": "Cube de 4,5 m partant du lanceur. Bruit audible a 60 m : peut attirer les monstres voisins (etiquette donjon)."
+   }
+  },
+  {
+   "type": "sort",
+   "from": "sorts-image-silencieuse",
+   "t": 1796112000000,
+   "data": {
+    "forme_zone": "cube",
+    "zone": 3,
+    "duree_type": "fin_action",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "cube",
+      "taille": 3,
+      "duree": {
+       "type": "concentration"
+      },
+      "vue": "bloquee",
+      "percer": {
+       "action": "etudier",
+       "test": "intelligence_investigation",
+       "contre": "dd_sorts"
+      },
+      "traversable": true,
+      "id": "sorts-image-silencieuse#1"
+     }
+    ],
+    "note": "Version jeu : un objet ou un mur illusoire qui bloque la vue des monstres qui y croient. Les monstres d'Intelligence 3 ou moins ne testent jamais."
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-esquiver",
+   "t": 1796112000000,
+   "data": {
+    "id": "esquiver",
+    "nom": "Esquiver",
+    "classe": "commune",
+    "type": "action",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Esquive",
+      "chiffre": "desavantage_contre",
+      "valeur": true,
+      "filtre": [
+       "attaquant_vu"
+      ],
+      "duree": {
+       "type": "jusqu_au_debut_de_mon_tour"
+      },
+      "id": "capacites-esquiver#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Esquive",
+      "chiffre": "avantage_sauvegarde",
+      "valeur": "dexterite",
+      "duree": {
+       "type": "jusqu_au_debut_de_mon_tour"
+      },
+      "id": "capacites-esquiver#2"
+     }
+    ],
+    "statut": "Propose",
+    "nouvelle": true,
+    "description": "Action commune D&D 2024, ecrite en briques (fil [02])."
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-se-desengager",
+   "t": 1796112000000,
+   "data": {
+    "id": "se_desengager",
+    "nom": "Se desengager",
+    "classe": "commune",
+    "type": "action",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Desengage",
+      "chiffre": "opportunite",
+      "valeur": "aucune_contre_moi",
+      "duree": {
+       "type": "fin_de_mon_tour"
+      },
+      "id": "capacites-se-desengager#1"
+     }
+    ],
+    "statut": "Propose",
+    "nouvelle": true,
+    "description": "Action commune D&D 2024, ecrite en briques (fil [02])."
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-foncer",
+   "t": 1796112000000,
+   "data": {
+    "id": "foncer",
+    "nom": "Foncer",
+    "classe": "commune",
+    "type": "action",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "deplacement",
+      "quantite": "vitesse",
+      "id": "capacites-foncer#1"
+     }
+    ],
+    "statut": "Propose",
+    "nouvelle": true,
+    "description": "Action commune D&D 2024, ecrite en briques (fil [02])."
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-se-cacher",
+   "t": 1796112000000,
+   "data": {
+    "id": "se_cacher",
+    "nom": "Se cacher",
+    "classe": "commune",
+    "type": "action",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "etat",
+      "quand": "si_reussite",
+      "etat": "cache",
+      "test": "dexterite_discretion",
+      "contre": "perception_passive_ennemis",
+      "fin_si": [
+       "attaque",
+       "vu"
+      ],
+      "id": "capacites-se-cacher#1"
+     }
+    ],
+    "statut": "Propose",
+    "nouvelle": true,
+    "description": "Action commune D&D 2024, ecrite en briques (fil [02])."
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-aider",
+   "t": 1796112000000,
+   "data": {
+    "id": "aider",
+    "nom": "Aider",
+    "classe": "commune",
+    "type": "action",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Aide",
+      "chiffre": "avantage_attaque",
+      "valeur": true,
+      "filtre": [
+       "prochaine_attaque_allie_contre_cible"
+      ],
+      "duree": {
+       "type": "debut_de_mon_prochain_tour"
+      },
+      "id": "capacites-aider#1"
+     }
+    ],
+    "statut": "Propose",
+    "nouvelle": true,
+    "description": "Action commune D&D 2024, ecrite en briques (fil [02])."
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-agripper",
+   "t": 1796112000000,
+   "data": {
+    "id": "agripper",
+    "nom": "Agripper",
+    "classe": "commune",
+    "type": "attaque",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "etat",
+      "quand": "si_echec",
+      "etat": "etats-agrippe",
+      "sauvegarde": {
+       "stat": "force_ou_dexterite",
+       "dd": "8+maitrise+force"
+      },
+      "filtre": [
+       "cible_taille_max_plus_1"
+      ],
+      "id": "capacites-agripper#1"
+     }
+    ],
+    "statut": "Propose",
+    "nouvelle": true,
+    "description": "Action commune D&D 2024, ecrite en briques (fil [02])."
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-bousculer",
+   "t": 1796112000000,
+   "data": {
+    "id": "bousculer",
+    "nom": "Bousculer",
+    "classe": "commune",
+    "type": "attaque",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "deplacement",
+      "quand": "si_echec",
+      "mode": "pousser_ou_a_terre",
+      "cases": 1,
+      "sauvegarde": {
+       "stat": "force_ou_dexterite",
+       "dd": "8+maitrise+force"
+      },
+      "filtre": [
+       "cible_taille_max_plus_1"
+      ],
+      "id": "capacites-bousculer#1"
+     }
+    ],
+    "statut": "Propose",
+    "nouvelle": true,
+    "description": "Action commune D&D 2024, ecrite en briques (fil [02])."
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-attaque-d-opportunite",
+   "t": 1796112000000,
+   "data": {
+    "id": "attaque_d_opportunite",
+    "nom": "Attaque d'opportunite",
+    "classe": "commune",
+    "type": "reaction",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "sortie_allonge",
+      "condition": [
+       "ennemi_vu"
+      ],
+      "limite": "1_par_round",
+      "effets": [
+       {
+        "brique": "attaque_corps_a_corps",
+        "id": "capacites-attaque-d-opportunite#1.1"
+       }
+      ],
+      "id": "capacites-attaque-d-opportunite#1"
+     }
+    ],
+    "statut": "Propose",
+    "nouvelle": true,
+    "description": "Action commune D&D 2024, ecrite en briques (fil [02])."
+   }
+  }
+ ],
+ "pouvoirs_monstres": [
+  {
+   "type": "capacite",
+   "from": "capacites-tactique-de-meute",
+   "t": 1796112000000,
+   "data": {
+    "id": "tactique_de_meute",
+    "nom": "Tactique de meute",
+    "classe": "monstre",
+    "type": "passive",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Tactique de meute",
+      "chiffre": "avantage_attaque",
+      "valeur": true,
+      "condition": [
+       "allie_au_contact_cible"
+      ],
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-tactique-de-meute#1"
+     }
+    ],
+    "description": "Avantage si un allie non neutralise est au contact de la cible (D&D).",
+    "statut": "Propose",
+    "nouvelle": true,
+    "licence": "srd"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-morsure-qui-renverse",
+   "t": 1796112000000,
+   "data": {
+    "id": "morsure_qui_renverse",
+    "nom": "Morsure qui renverse",
+    "classe": "monstre",
+    "type": "passive",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "attaque_nommee:Morsure",
+       "cible_taille_max:2"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "etat",
+        "etat": "etats-a-terre",
+        "sauvegarde": {
+         "stat": "force",
+         "dd": 11
+        },
+        "id": "capacites-morsure-qui-renverse#1.1"
+       }
+      ],
+      "id": "capacites-morsure-qui-renverse#1"
+     }
+    ],
+    "description": "Morsure : a terre sur echec de Force DD 11 (SRD 5.1 ; la 2024 supprime la sauvegarde).",
+    "statut": "Propose",
+    "nouvelle": true,
+    "licence": "srd"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-fuite-agile",
+   "t": 1796112000000,
+   "data": {
+    "id": "fuite_agile",
+    "nom": "Fuite agile",
+    "classe": "monstre",
+    "type": "action_bonus",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "quantite": 1,
+      "usage": [
+       "se_desengager",
+       "se_cacher"
+      ],
+      "id": "capacites-fuite-agile#1"
+     }
+    ],
+    "description": "Se desengager ou se cacher en action bonus, a chaque tour (D&D).",
+    "statut": "Propose",
+    "nouvelle": true,
+    "licence": "srd"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-avantage-martial",
+   "t": 1796112000000,
+   "data": {
+    "id": "avantage_martial",
+    "nom": "Avantage martial",
+    "classe": "monstre",
+    "type": "passive",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "allie_au_contact_cible"
+      ],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": {
+         "nombre": 2,
+         "faces": 6,
+         "bonus": 0
+        },
+        "type": "comme_arme",
+        "id": "capacites-avantage-martial#1.1"
+       }
+      ],
+      "id": "capacites-avantage-martial#1"
+     }
+    ],
+    "description": "+2d6 degats une fois par tour si un allie non neutralise est au contact de la cible (SRD 5.1).",
+    "statut": "Propose",
+    "nouvelle": true,
+    "licence": "srd"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-agressif",
+   "t": 1796112000000,
+   "data": {
+    "id": "agressif",
+    "nom": "Agressif",
+    "classe": "monstre",
+    "type": "action_bonus",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "quantite": 1,
+      "usage": [
+       "foncer_vers_ennemi_vu"
+      ],
+      "id": "capacites-agressif#1"
+     }
+    ],
+    "description": "En action bonus, se deplace de sa vitesse vers un ennemi qu'il voit (D&D).",
+    "statut": "Propose",
+    "nouvelle": true,
+    "licence": "srd"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-tenacite-des-morts-vivants",
+   "t": 1796112000000,
+   "data": {
+    "id": "tenacite_des_morts_vivants",
+    "nom": "Tenacite des morts-vivants",
+    "classe": "monstre",
+    "type": "passive",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "pv_a_0",
+      "condition": [
+       "degats_non_radiants",
+       "coup_non_critique"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "soin",
+        "fixe": 1,
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": "5+degats_subis"
+        },
+        "quand": "si_reussite",
+        "id": "capacites-tenacite-des-morts-vivants#1.1"
+       }
+      ],
+      "id": "capacites-tenacite-des-morts-vivants#1"
+     }
+    ],
+    "description": "A 0 PV : sauvegarde de Constitution DD 5 + degats subis ; reussie, reste a 1 PV. Sauf degats radiants ou coup critique (D&D).",
+    "statut": "Propose",
+    "nouvelle": true,
+    "licence": "srd"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-morsure-venimeuse",
+   "t": 1796112000000,
+   "data": {
+    "id": "morsure_venimeuse",
+    "nom": "Morsure venimeuse",
+    "classe": "monstre",
+    "type": "passive",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "attaque_nommee:Morsure"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": {
+         "nombre": 2,
+         "faces": 8,
+         "bonus": 0
+        },
+        "type": "poison",
+        "sauvegarde": {
+         "stat": "constitution",
+         "dd": 11
+        },
+        "moitie_si_reussite": true,
+        "id": "capacites-morsure-venimeuse#1.1"
+       },
+       {
+        "brique": "declencheur",
+        "evenement": "pv_a_0",
+        "condition": [
+         "poison_met_a_0"
+        ],
+        "effets": [
+         {
+          "brique": "etat",
+          "etat": "etats-empoisonne",
+          "duree": {
+           "type": "fin_action"
+          },
+          "stabilise": true,
+          "id": "capacites-morsure-venimeuse#1.2.1"
+         },
+         {
+          "brique": "etat",
+          "etat": "etats-paralyse",
+          "duree": {
+           "type": "fin_action"
+          },
+          "id": "capacites-morsure-venimeuse#1.2.2"
+         }
+        ],
+        "id": "capacites-morsure-venimeuse#1.2"
+       }
+      ],
+      "id": "capacites-morsure-venimeuse#1"
+     }
+    ],
+    "description": "+2d8 poison (Con DD 11, moitie si reussite) ; mis a 0 PV par le poison : stable mais empoisonne et paralyse 1 heure (SRD 5.1).",
+    "statut": "Propose",
+    "nouvelle": true,
+    "licence": "srd"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-toile",
+   "t": 1796112000000,
+   "data": {
+    "id": "toile",
+    "nom": "Toile",
+    "classe": "monstre",
+    "type": "action",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "si_touche",
+      "forme": "cible",
+      "duree": {
+       "type": "dissipation"
+      },
+      "effets_cible": [
+       {
+        "brique": "etat",
+        "etat": "etats-entrave",
+        "fin_si": [
+         "test_force_dd_12_reussi",
+         "toile_detruite"
+        ],
+        "id": "capacites-toile#1.1"
+       }
+      ],
+      "ca": 10,
+      "pv": 5,
+      "vulnerable": [
+       "feu"
+      ],
+      "immunise": [
+       "contondant",
+       "poison",
+       "psychique"
+      ],
+      "id": "capacites-toile#1"
+     }
+    ],
+    "description": "Attaque a distance +5, portee 6 cases (12 avec desavantage), recharge 5-6 : cible entravee ; Force DD 12 pour se liberer, toile CA 10, 5 PV (SRD 5.1).",
+    "statut": "Propose",
+    "nouvelle": true,
+    "licence": "srd"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-pattes-d-araignee",
+   "t": 1796112000000,
+   "data": {
+    "id": "pattes_d_araignee",
+    "nom": "Pattes d'araignee",
+    "classe": "monstre",
+    "type": "passive",
+    "recharge": "illimitee",
+    "utilisations": 0,
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Pattes d'araignee",
+      "chiffre": "deplacement",
+      "valeur": "murs_plafonds_toiles_sans_test",
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-pattes-d-araignee#1"
+     }
+    ],
+    "description": "Escalade les murs et plafonds sans test, perçoit et traverse les toiles (D&D). Utile dans les plans a hauteur (2.3).",
+    "statut": "Propose",
+    "nouvelle": true,
+    "licence": "srd"
+   }
+  }
+ ],
+ "correctifs_monstres": [
+  {
+   "type": "monstre",
+   "from": "monstres-loup",
+   "t": 1796112000000,
+   "data": {
+    "capacites": [
+     "capacites-tactique-de-meute",
+     "capacites-morsure-qui-renverse"
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-gobelin",
+   "t": 1796112000000,
+   "data": {
+    "capacites": [
+     "capacites-fuite-agile"
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-chef-de-bande-gobelin-leger",
+   "t": 1796112000000,
+   "data": {
+    "capacites": [
+     "capacites-fuite-agile"
+    ],
+    "note": "Fiche creee par [00] (monstres-chef-de-bande-gobelin-leger, id de catalogue de l app)."
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-hobgobelin",
+   "t": 1796112000000,
+   "data": {
+    "capacites": [
+     "capacites-avantage-martial"
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-orc",
+   "t": 1796112000000,
+   "data": {
+    "capacites": [
+     "capacites-agressif"
+    ]
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-squelette",
+   "t": 1796112000000,
+   "data": {
+    "capacites": [],
+    "note": "Aucun pouvoir actif ; vulnerable au contondant et immunise au poison deja dans resistances. Ajouter immunite aux etats Empoisonne et Epuisement (D&D)."
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-zombie",
+   "t": 1796112000000,
+   "data": {
+    "capacites": [
+     "capacites-tenacite-des-morts-vivants"
+    ],
+    "note": "Ajouter immunite a l'etat Empoisonne (D&D)."
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-araignee-geante",
+   "t": 1796112000000,
+   "data": {
+    "capacites": [
+     "capacites-morsure-venimeuse",
+     "capacites-toile",
+     "capacites-pattes-d-araignee"
+    ],
+    "note": "Toile en recharge 5-6 (charges : 1, regagnee sur 5 ou 6 au debut de son tour). Taille 2 = Grande.",
+    "recharges": {
+     "capacites-toile": "recharge_5_6"
+    }
+   }
+  },
+  {
+   "type": "monstre",
+   "from": "monstres-ogre",
+   "t": 1796112000000,
+   "data": {
+    "capacites": [],
+    "note": "Aucun pouvoir ; taille 2 = Grande (2 x 2 cases)."
+   }
+  }
+ ],
+ "regle_ids": "id de brique = <from>#<rang> ; jamais renumerote : ajout en fin de liste, brique retiree marquee retiree=true."
+}

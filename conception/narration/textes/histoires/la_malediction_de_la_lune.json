@@ -1,0 +1,59 @@
+{
+ "titre": "La malédiction de la lune",
+ "intro": "Une lune rouge s'est levée sur {VILLAGE}. Les chiens hurlent toute la nuit.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "La lune sera rouge cette semaine sur {VILLAGE}.",
+   "journal": "Une lune de sang se lève sur {VILLAGE}.",
+   "quete": null,
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": "On dit qu'un loup-garou rôde autour de {VILLAGE}.",
+   "rumeur_7j": "À {VILLAGE}, les gens ferment leurs volets la nuit.",
+   "journal": "Un habitant de {VILLAGE} a disparu. On a trouvé des traces de loup énormes.",
+   "quete": {
+    "offre": "Il vit parmi nous. Trouvez-le avant la prochaine pleine lune.",
+    "accepter": "Méfiez-vous de tout le monde.",
+    "refuser": "Alors il frappera encore.",
+    "rappel": "Démasquer le loup-garou de {VILLAGE}.",
+    "reussite": "C'était {SUSPECT}. La meute est morte.",
+    "echec": "Il a frappé encore."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {VILLAGE}, les voisins s'accusent.",
+   "journal": "La méfiance ronge {VILLAGE}.",
+   "quete": {
+    "offre": "On s'accuse entre voisins. Il faut un nom.",
+    "accepter": "Faites vite.",
+    "refuser": "Alors ils finiront par se battre.",
+    "rappel": "Démasquer {SUSPECT}.",
+    "reussite": "C'était {SUSPECT}.",
+    "echec": "Le village se déchire."
+   },
+   "choix": null,
+   "si_sautee": "Le loup est mort : le village respire."
+  }
+ ],
+ "fins": {
+  "la_meute": {
+   "journal": "{VILLAGE} est devenu un repaire de lycanthropes.",
+   "epilogue": "{VILLAGE} appartient à la meute. Un héros mordu là-bas peut attraper la malédiction."
+  },
+  "loup_demasque": {
+   "journal": "Le loup-garou de {VILLAGE} est démasqué.",
+   "epilogue": "{VILLAGE} est sauvé. Le temple peut soigner {SUSPECT}, si vous le voulez."
+  }
+ },
+ "id": "la_malediction_de_la_lune",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/la_malediction_de_la_lune.json, plus {heros}."
+}

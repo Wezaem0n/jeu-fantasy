@@ -1,0 +1,179 @@
+{
+ "id": "la_ruee_vers_l_or",
+ "nom": "La ruée vers l'or",
+ "tri": "V1",
+ "chance_pct": 50,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": true,
+  "fenetres_2_5": "elargie",
+  "finale": false
+ },
+ "role_joueur": "VILLE",
+ "roles": {
+  "LIEU": {
+   "type": "case",
+   "filtre": "collines ou montagnes, sans structure",
+   "choix": "à 8 à 20 cases de VILLE"
+  },
+  "VILLE": {
+   "type": "ville",
+   "choix": "la ville la plus proche de LIEU ; la capitale du joueur si c'est elle"
+  },
+  "BANDITS": {
+   "type": "faction",
+   "valeur": "bandits"
+  },
+  "MARCHANDS": {
+   "type": "faction",
+   "valeur": "guilde_des_marchands"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "ruee_vers_l_or",
+   "type": "fond",
+   "texte": "De l'or est trouvé près de {LIEU}.",
+   "effets": [
+    {
+     "op": "nouveau_site",
+     "type": "mine d'or",
+     "case": "{LIEU}"
+    },
+    {
+     "op": "nouveau_lieu",
+     "type": "village de mineurs",
+     "case": "voisine de {LIEU}",
+     "faction": "aucune",
+     "habitants": 30
+    }
+   ],
+   "quete": {
+    "type": "explorer",
+    "taille": "petite",
+    "titre": "Le filon de {LIEU}",
+    "cible": {
+     "case": "{LIEU}",
+     "condition": "un héros entre sur la case : la mine est réclamée au nom de VILLE"
+    },
+    "texte": "On parle d'or dans les collines. Allez planter notre bannière avant les autres."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 2,
+   "evenement": "caravane_attaquee",
+   "type": "menace",
+   "texte": "{BANDITS} attaquent l'or en route vers {VILLE}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "BANDE",
+     "faction": "{BANDITS}",
+     "espece": "PNJ combattants (bandit, chef bandit)",
+     "force": "etape",
+     "ou": "8 cases ou moins de {LIEU}",
+     "repaire": true
+    }
+   ],
+   "quete": {
+    "type": "escorter",
+    "taille": "moyenne",
+    "titre": "L'or de {LIEU}",
+    "cible": {
+     "pnj": "convoi d'or",
+     "de": "village de mineurs",
+     "vers": "{VILLE}",
+     "embuscade": "BANDE"
+    },
+    "texte": "Le dernier convoi n'est jamais arrivé. Celui-ci doit passer."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 4,
+   "evenement": "raid_pillards",
+   "type": "fort",
+   "texte": "{BANDITS} attaquent le village de mineurs.",
+   "effets": [
+    {
+     "op": "renforcer",
+     "role": "BANDE",
+     "jusqu_a_force": "etape",
+     "note": "si BANDE est détruite, un nouveau groupe est posé à 8 cases du village avec la force de l'étape"
+    },
+    {
+     "op": "attaque",
+     "attaquant": "BANDE",
+     "cible": "village de mineurs",
+     "jour": "jour de l'étape"
+    }
+   ],
+   "quete": {
+    "type": "defendre",
+    "taille": "moyenne",
+    "titre": "La mine assiégée",
+    "cible": {
+     "attaque": "etape 3"
+    },
+    "texte": "Ils reviennent en force. Tenez la mine."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 3, après l'attaque",
+ "fins": [
+  {
+   "id": "le_repaire",
+   "nom": "Le repaire",
+   "defaut": true,
+   "condition": {
+    "non": {
+     "attaque_repoussee": {
+      "etape": 3
+     }
+    }
+   },
+   "consequences": [
+    {
+     "op": "detruire_lieu",
+     "lieu": "village de mineurs"
+    },
+    {
+     "op": "nouveau_site",
+     "type": "repaire de bandits",
+     "case": "{LIEU}",
+     "groupes": [
+      "BANDE"
+     ]
+    }
+   ],
+   "reputation": {},
+   "texte": "La mine devient un repaire de {BANDITS}."
+  },
+  {
+   "id": "la_mine_prospere",
+   "nom": "La mine prospère",
+   "defaut": false,
+   "condition": {
+    "attaque_repoussee": {
+     "etape": 3
+    }
+   },
+   "consequences": [
+    {
+     "op": "or_mensuel",
+     "lieu": "{VILLE}",
+     "facteur": 1.2,
+     "note": "capitale du joueur : la mine est une construction isolée qui ajoute 20 % aux impôts du mois, si la quête de l'étape 1 a été réussie (Provisoire)"
+    }
+   ],
+   "reputation": {
+    "{BANDITS}": -3,
+    "{MARCHANDS}": 2
+   },
+   "texte": "{VILLE} gagne +20 % d'or par mois."
+  }
+ ]
+}

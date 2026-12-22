@@ -1,0 +1,210 @@
+{
+ "id": "les_colons",
+ "nom": "Les colons",
+ "tri": "V1",
+ "chance_pct": 80,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": true,
+  "fenetres_2_5": false,
+  "finale": false
+ },
+ "role_joueur": "VILLE",
+ "roles": {
+  "VILLE": {
+   "type": "ville",
+   "choix": "une ville qui a plus d'habitants que ses fermes n'en nourrissent ; la capitale du joueur si c'est son cas et qu'elle a 30 habitants ou plus"
+  },
+  "ESPECE": {
+   "type": "espece",
+   "choix": "le peuple principal de VILLE"
+  },
+  "FACTION_ESPECE": {
+   "type": "faction",
+   "choix": "la faction de ESPECE (royaume_des_hommes, clans_nains, royaume_elfique, communes_halfelines…)"
+  },
+  "CASE": {
+   "type": "case",
+   "choix": "une case libre avec une grotte ou une ruine, à 8 cases ou moins de VILLE"
+  },
+  "MONSTRE": {
+   "type": "monstre",
+   "filtre": "nid (pool « nid » de narration.py : pas de PNJ, de célestes ni de dragons métalliques)",
+   "choix": "rempli par points à la force de l'étape 2"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "fondation_colonie",
+   "type": "fond",
+   "texte": "Des colons ({ESPECE}) quittent {VILLE}.",
+   "effets": [
+    {
+     "op": "habitants",
+     "lieu": "{VILLE}",
+     "delta": -10
+    },
+    {
+     "op": "convoi",
+     "pnj": "colons",
+     "nombre": 10,
+     "de": "{VILLE}",
+     "vers": "{CASE}",
+     "jours": "trajet normal"
+    }
+   ],
+   "quete": {
+    "type": "escorter",
+    "taille": "petite",
+    "titre": "Les colons de {VILLE}",
+    "cible": {
+     "convoi": "etape 1",
+     "vers": "{CASE}",
+     "embuscade": "un groupe errant sur le trajet s'il y en a un, sinon aucune"
+    },
+    "texte": "Dix familles partent fonder un hameau. Veillez à ce qu'elles arrivent."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 1,
+   "evenement": "nid_de_monstres",
+   "type": "fort",
+   "texte": "Des {MONSTRE} attaquent le chantier.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "NID",
+     "espece": "{MONSTRE}",
+     "force": "etape",
+     "ou": "{CASE}",
+     "repaire": true
+    }
+   ],
+   "quete": {
+    "type": "nettoyer",
+    "taille": "moyenne",
+    "titre": "Le nid de {CASE}",
+    "cible": {
+     "groupe": "NID",
+     "site": "{CASE}"
+    },
+    "texte": "Des {MONSTRE} ont surgi de la grotte. Sans vous, les colons ne passeront pas l'hiver."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 12,
+   "evenement": "secession_village",
+   "type": "fond",
+   "si": {
+    "non": {
+     "groupe_vivant": {
+      "role": "NID"
+     }
+    }
+   },
+   "sinon": "pas d'étape : la colonie est perdue",
+   "texte": "La colonie veut être libre de {VILLE}.",
+   "effets": [
+    {
+     "op": "journal",
+     "texte": "Le hameau de {CASE} réclame sa liberté."
+    }
+   ],
+   "quete": {
+    "type": "parler",
+    "taille": "petite",
+    "titre": "L'avenir du hameau",
+    "cible": {
+     "lieu": "{CASE}",
+     "choix": [
+      "soutenir la colonie : elle devient libre et Amicale",
+      "la garder (seulement si VILLE est la capitale) : Persuasion DD 13, ou baisser son impôt d'un cran"
+     ]
+    },
+    "texte": "Les colons veulent décider seuls. Que leur répondez-vous ?"
+   }
+  }
+ ],
+ "fin_evaluee": "étape 2 + 30 jours",
+ "fins": [
+  {
+   "id": "colonie_perdue",
+   "nom": "Colonie perdue",
+   "defaut": true,
+   "condition": {
+    "un_de": [
+     {
+      "groupe_vivant": {
+       "role": "NID"
+      }
+     },
+     {
+      "quete": {
+       "etape": 1,
+       "issue": "echouee"
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "nouveau_site",
+     "type": "repaire",
+     "case": "{CASE}",
+     "groupes": [
+      "NID"
+     ]
+    },
+    {
+     "op": "journal",
+     "texte": "Les colons sont morts ou revenus à {VILLE}."
+    }
+   ],
+   "reputation": {},
+   "texte": "Les colons meurent ou reviennent à {VILLE}."
+  },
+  {
+   "id": "colonie_prospere",
+   "nom": "Colonie prospère",
+   "defaut": false,
+   "condition": {
+    "tous": [
+     {
+      "non": {
+       "groupe_vivant": {
+        "role": "NID"
+       }
+      }
+     },
+     {
+      "non": {
+       "quete": {
+        "etape": 1,
+        "issue": "echouee"
+       }
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "nouveau_lieu",
+     "type": "hameau",
+     "case": "{CASE}",
+     "faction": "{FACTION_ESPECE}",
+     "habitants": 10,
+     "attitude": "Amical",
+     "au_joueur": "si VILLE est la capitale du joueur"
+    }
+   ],
+   "reputation": {
+    "{FACTION_ESPECE}": 2
+   },
+   "texte": "Un nouveau village de {ESPECE} apparaît, amical envers le joueur."
+  }
+ ]
+}

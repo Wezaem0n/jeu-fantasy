@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projet jeu vidéo</title>
+<meta name="claude:search" content="Application de pilotage d'un jeu vidéo de fantasy au tour par tour sous Godot 4, inspiré de D&D. On y suit la synthèse du projet, les jalons et tâches, les règles et décisions, un catalogue de contenu trié en V1, Patch ou Écarté, un atelier de fiches avec calculs, le développement et l'historique. Interface sobre au bandeau lie-de-vin, proche d'un logiciel de gestion de projet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b1f2e'/%3E%3Cpath d='M32 9 53 21v22L32 55 11 43V21z' fill='none' stroke='%23f6eef0' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M32 9v15M11 21l21 3 21-3M32 24 20 44h24z' fill='none' stroke='%23f6eef0' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<header class="top">
+  <div class="top-row">
+    <div><h1>Projet jeu vidéo</h1><p>Jeu 2D de fantasy au tour par tour, inspiré de D&amp;D, sous Godot 4.</p></div>
+    <div class="gauge"><div class="bar" id="gbar"></div><div class="legend" id="glegend"></div><div class="save" id="save">Chargement du tri…</div></div>
+  </div>
+  <nav id="nav" aria-label="Sections"></nav>
+</header>
+<main id="main"></main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog" aria-labelledby="dtitle"></aside>
+<script>
+{
+ const st=document.getElementById('save');
+ const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+ Promise.all([get('data/catalogue.json'),get('data/regles.json'),get('data/regles-copie-7dec.json')]).then(([d,r,o])=>{
+  window.__D=d;window.__R=r;window.__RGOLD=o;
+  const s=document.createElement('script');s.src='js/app.js';s.onerror=()=>{st.textContent='Le code de l\'app n\'a pas pu être chargé.'};document.body.appendChild(s);
+ }).catch(e=>{st.textContent='Les données de l\'app n\'ont pas pu être chargées ('+e.message+').'});
+}
+</script>
+</body></html>

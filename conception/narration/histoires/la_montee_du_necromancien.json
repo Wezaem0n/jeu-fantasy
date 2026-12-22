@@ -1,0 +1,234 @@
+{
+ "id": "la_montee_du_necromancien",
+ "nom": "La montée du nécromancien",
+ "tri": "V1",
+ "chance_pct": 50,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": "stricte",
+  "finale": true
+ },
+ "role_joueur": "VILLAGE",
+ "roles": {
+  "NECROMANCIEN": {
+   "type": "pnj",
+   "filtre": "nécromancien",
+   "choix": "pool « necromancien » (PNJ mages + morts-vivants de FP 13 et plus) au FP le plus proche du temps fort"
+  },
+  "CRYPTE": {
+   "type": "case",
+   "filtre": "crypte, cimetière ou tertre",
+   "choix": "à 6-15 cases de VILLAGE"
+  },
+  "VILLAGE": {
+   "type": "village",
+   "choix": "le village le plus proche de CRYPTE ; un village du joueur si c'est lui"
+  },
+  "EGLISE": {
+   "type": "faction",
+   "valeur": "eglise_de_la_lumiere"
+  },
+  "LEGION": {
+   "type": "faction",
+   "valeur": "legion_des_morts"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "necromancien",
+   "type": "fond",
+   "texte": "Des tombes sont ouvertes près de {VILLAGE}.",
+   "effets": [
+    {
+     "op": "source",
+     "lieu": "{CRYPTE}",
+     "espece": "squelettes et zombies (morts-vivants de la zone)",
+     "lot_pct_par_mois": 25,
+     "jusqu_a": "fin"
+    }
+   ],
+   "quete": {
+    "type": "enqueter",
+    "taille": "petite",
+    "titre": "Les tombes ouvertes",
+    "cible": {
+     "indices": 2,
+     "revele": "la case de {CRYPTE}"
+    },
+    "texte": "Quelqu'un vole nos morts. Trouvez où on les emmène."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 3,
+   "evenement": "village_maudit",
+   "type": "menace",
+   "texte": "{VILLAGE} est maudit.",
+   "effets": [
+    {
+     "op": "production",
+     "lieu": "{VILLAGE}",
+     "ressource": "toutes",
+     "facteur": 0.5,
+     "jusqu_a": "fin"
+    },
+    {
+     "op": "habitants",
+     "lieu": "{VILLAGE}",
+     "pct": -2,
+     "par_mois": true
+    },
+    {
+     "op": "poser_groupe",
+     "role": "MORTS",
+     "espece": "morts-vivants",
+     "force": "etape",
+     "ou": "{CRYPTE}",
+     "repaire": false,
+     "comportement": "attaque {VILLAGE} 3 nuits de suite à partir du jour de l'étape + 7"
+    }
+   ],
+   "quete": {
+    "type": "defendre",
+    "taille": "moyenne",
+    "titre": "Trois nuits",
+    "cible": {
+     "attaque": "etape 2",
+     "condition": "le village tient les 3 nuits"
+    },
+    "texte": "Ils viennent à la nuit tombée. Tenez trois nuits."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 5,
+   "evenement": "lune_de_sang",
+   "type": "fort",
+   "texte": "Lune de sang : l'armée de {NECROMANCIEN} se lève.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "ARMEE",
+     "espece": "{NECROMANCIEN} + morts-vivants (serviteurs squelette … fantôme)",
+     "force": "etape",
+     "ou": "{CRYPTE}",
+     "repaire": true,
+     "comportement": "attaque {VILLAGE} à la pleine lune (jour de l'étape + 14) ; force doublée pendant les 3 jours de lune"
+    },
+    {
+     "op": "attaque",
+     "attaquant": "ARMEE",
+     "cible": "{VILLAGE}",
+     "jour": "jour de l'étape + 14"
+    }
+   ],
+   "quete": {
+    "type": "nettoyer",
+    "taille": "majeure",
+    "titre": "Avant la pleine lune",
+    "cible": {
+     "site": "{CRYPTE}",
+     "groupe": "ARMEE",
+     "condition": "{NECROMANCIEN} tué avant la lune (sinon force doublée)"
+    },
+    "texte": "Frappez la crypte avant la pleine lune, ou affrontez-les quand ils seront deux fois plus forts."
+   }
+  },
+  {
+   "n": 4,
+   "delai_mois": 7,
+   "evenement": "croisade",
+   "type": "menace",
+   "si": {
+    "non": {
+     "pnj_mort": {
+      "role": "NECROMANCIEN"
+     }
+    }
+   },
+   "sinon": "pas de croisade",
+   "texte": "{EGLISE} lance une croisade sur {CRYPTE}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "CROISES",
+     "faction": "{EGLISE}",
+     "espece": "PNJ combattants et religieux",
+     "force": "etape",
+     "ou": "ville de {EGLISE} la plus proche",
+     "repaire": false,
+     "comportement": "marche sur {CRYPTE} ; combat réglé par le calcul de [05] si aucun héros n'est présent"
+    }
+   ],
+   "quete": {
+    "type": "escorter",
+    "taille": "moyenne",
+    "titre": "La croisade",
+    "cible": {
+     "groupe_allie": "CROISES",
+     "vers": "{CRYPTE}",
+     "condition": "les croisés arrivent et le combat est gagné"
+    },
+    "texte": "L'Église marche sur la crypte. Joignez-vous à elle (renommée Église +3)."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 4 + 30 jours, ou à la mort de {NECROMANCIEN}",
+ "fins": [
+  {
+   "id": "royaume_des_morts",
+   "nom": "Le royaume des morts",
+   "defaut": true,
+   "condition": {
+    "non": {
+     "pnj_mort": {
+      "role": "NECROMANCIEN"
+     }
+    }
+   },
+   "consequences": [
+    {
+     "op": "lieu_devient",
+     "lieu": "{VILLAGE}",
+     "type": "repaire de morts-vivants"
+    },
+    {
+     "op": "source",
+     "lieu": "{VILLAGE}",
+     "espece": "morts-vivants",
+     "lot_pct_par_mois": 25,
+     "jusqu_a": "permanent"
+    }
+   ],
+   "reputation": {},
+   "texte": "{VILLAGE} devient un repaire de morts-vivants (source permanente)."
+  },
+  {
+   "id": "source_detruite",
+   "nom": "La source est détruite",
+   "defaut": false,
+   "condition": {
+    "pnj_mort": {
+     "role": "NECROMANCIEN"
+    }
+   },
+   "consequences": [
+    {
+     "op": "source",
+     "lieu": "{CRYPTE}",
+     "espece": "morts-vivants",
+     "lot_pct_par_mois": 0,
+     "jusqu_a": "permanent"
+    }
+   ],
+   "reputation": {
+    "{EGLISE}": 3,
+    "{LEGION}": -5
+   },
+   "texte": "Plus aucun mort-vivant ne sort de {CRYPTE}."
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "statut": "Proposé ([05], 7 déc.). Variantes D&D d'espèces déjà en V1, utilisées par le modèle 5.6 (règle « variantes » de sim_population.py).",
+ "regles": {
+  "ages_dragons": "Chaque fiche de dragon donne 4 âges (dragonnet, jeune, adulte, ancien) avec les FP ci-dessous. Rang : commun si FP < 5, élite si FP < 11, sinon le rang de la fiche. Mêmes biomes et même taille de groupe que la fiche.",
+  "profils_pnj": "Chaque fiche PNJ donne les profils ci-dessous, rang commun si FP < 5, élite sinon. Groupe : de 1 au maximum de la fiche, mais 1 seul individu si FP >= 6. Les PNJ vont dans les 6 biomes.",
+  "bande": "Anneaux 4 et plus : taille maximale x2 pour les communs et élites (règle « bande »).",
+  "plancher": "Dans l'anneau p, chaque créature a un FP d'au moins p - 1."
+ },
+ "ages_dragons": {
+  "Dragon rouge": {
+   "dragonnet": 4,
+   "jeune": 10,
+   "adulte": 17,
+   "ancien": 24
+  },
+  "Dragon vert": {
+   "dragonnet": 2,
+   "jeune": 8,
+   "adulte": 15,
+   "ancien": 22
+  },
+  "Dragon de cuivre": {
+   "dragonnet": 1,
+   "jeune": 7,
+   "adulte": 14,
+   "ancien": 21
+  },
+  "Dragon d'airain": {
+   "dragonnet": 1,
+   "jeune": 6,
+   "adulte": 13,
+   "ancien": 20
+  },
+  "Dragon d'argent": {
+   "dragonnet": 2,
+   "jeune": 9,
+   "adulte": 16,
+   "ancien": 23
+  },
+  "Dragon d'or": {
+   "dragonnet": 3,
+   "jeune": 10,
+   "adulte": 17,
+   "ancien": 24
+  }
+ },
+ "profils_pnj": {
+  "PNJ combattants": [
+   {
+    "profil": "garde",
+    "fp": 0.125
+   },
+   {
+    "profil": "bandit",
+    "fp": 0.125
+   },
+   {
+    "profil": "chef bandit",
+    "fp": 2
+   },
+   {
+    "profil": "berserker",
+    "fp": 2
+   },
+   {
+    "profil": "chevalier",
+    "fp": 3
+   },
+   {
+    "profil": "veteran",
+    "fp": 3
+   },
+   {
+    "profil": "gladiateur",
+    "fp": 5
+   }
+  ],
+  "PNJ discrets": [
+   {
+    "profil": "eclaireur",
+    "fp": 0.5
+   },
+   {
+    "profil": "espion",
+    "fp": 1
+   },
+   {
+    "profil": "assassin",
+    "fp": 8
+   }
+  ],
+  "PNJ religieux": [
+   {
+    "profil": "cultiste",
+    "fp": 0.125
+   },
+   {
+    "profil": "acolyte",
+    "fp": 0.25
+   },
+   {
+    "profil": "fanatique",
+    "fp": 2
+   },
+   {
+    "profil": "pretre",
+    "fp": 2
+   },
+   {
+    "profil": "druide",
+    "fp": 2
+   }
+  ],
+  "PNJ mages": [
+   {
+    "profil": "mage",
+    "fp": 6
+   },
+   {
+    "profil": "archimage",
+    "fp": 12
+   }
+  ],
+  "PNJ civils": [
+   {
+    "profil": "roturier",
+    "fp": 0
+   },
+   {
+    "profil": "noble",
+    "fp": 0.125
+   }
+  ]
+ }
+}

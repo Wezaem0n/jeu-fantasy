@@ -1,0 +1,175 @@
+{
+ "statut": "Decide par Alexandre le 15 dec. (Valide) : la Cite passe au Patch ; drapeau cite_v1 desactive en V1 (option false). Le quartier urbain reste en V1.",
+ "decision": "false",
+ "drapeau": "cite_v1",
+ "commun_aux_deux": {
+  "quartier_urbain": {
+   "tri": "v1",
+   "prix_po": 5000,
+   "or_po": 2500,
+   "materiaux": {
+    "bois": 500,
+    "pierre": 2000
+   },
+   "duree_jours": 60,
+   "entretien_po_jour": 5,
+   "loge": 1000,
+   "il_faut": "Quartier d'habitation",
+   "raison": "sans lui, la Ville (6 000 habitants) prend 60 quartiers d'habitation sur 100 parcelles ; il faut donc le passer en V1 dans les deux options"
+  }
+ },
+ "options": {
+  "true": {
+   "titre": "Cité en V1 (recommandé par [00])",
+   "niveau_max": 6,
+   "niveaux": [
+    {
+     "niveau": 1,
+     "nom": "Campement",
+     "habitants": 0,
+     "centre": "Feu de camp",
+     "attraction": 2,
+     "chantiers": 1,
+     "territoire": 1,
+     "parcelles": "3x3"
+    },
+    {
+     "niveau": 2,
+     "nom": "Hameau",
+     "habitants": 20,
+     "centre": "Maison commune",
+     "attraction": 5,
+     "chantiers": 1,
+     "territoire": 1,
+     "parcelles": "4x4"
+    },
+    {
+     "niveau": 3,
+     "nom": "Village",
+     "habitants": 100,
+     "centre": "Salle du village",
+     "attraction": 15,
+     "chantiers": 2,
+     "territoire": 2,
+     "parcelles": "6x6"
+    },
+    {
+     "niveau": 4,
+     "nom": "Bourg",
+     "habitants": 1000,
+     "centre": "Hôtel de ville",
+     "attraction": 20,
+     "chantiers": 3,
+     "territoire": 3,
+     "parcelles": "8x8"
+    },
+    {
+     "niveau": 5,
+     "nom": "Ville",
+     "habitants": 6000,
+     "centre": "Donjon ou petit château",
+     "attraction": 25,
+     "chantiers": 4,
+     "territoire": 4,
+     "parcelles": "10x10"
+    },
+    {
+     "niveau": 6,
+     "nom": "Cité",
+     "habitants": 25000,
+     "centre": "Palais ou grand château",
+     "attraction": 30,
+     "chantiers": 5,
+     "territoire": 5,
+     "parcelles": "12x12"
+    }
+   ],
+   "batiments_v1_en_plus": [
+    "Palais ou grand château"
+   ],
+   "palais": {
+    "prix_po": 100000,
+    "or_po": 50000,
+    "materiaux": {
+     "pierre": 50000
+    },
+    "duree_jours": 600,
+    "entretien_po_jour": 400,
+    "il_faut": "25 000 habitants, un grand temple ou une abbaye",
+    "effets": {
+     "centre": 6,
+     "stockage": 100000,
+     "murs": 4.0,
+     "vend": "1 objet tres rare par mois"
+    }
+   },
+   "rythme": "Batisseur a la Cite vers le jour 1 246 (1 290 avec les saisons) ; repere du jour 1 200 (Valide).",
+   "objets_tres_rares_achetables": true
+  },
+  "false": {
+   "titre": "Cité après la V1",
+   "niveau_max": 5,
+   "niveaux": [
+    {
+     "niveau": 1,
+     "nom": "Campement",
+     "habitants": 0,
+     "centre": "Feu de camp",
+     "attraction": 2,
+     "chantiers": 1,
+     "territoire": 1,
+     "parcelles": "3x3"
+    },
+    {
+     "niveau": 2,
+     "nom": "Hameau",
+     "habitants": 20,
+     "centre": "Maison commune",
+     "attraction": 5,
+     "chantiers": 1,
+     "territoire": 1,
+     "parcelles": "4x4"
+    },
+    {
+     "niveau": 3,
+     "nom": "Village",
+     "habitants": 100,
+     "centre": "Salle du village",
+     "attraction": 15,
+     "chantiers": 2,
+     "territoire": 2,
+     "parcelles": "6x6"
+    },
+    {
+     "niveau": 4,
+     "nom": "Bourg",
+     "habitants": 1000,
+     "centre": "Hôtel de ville",
+     "attraction": 20,
+     "chantiers": 3,
+     "territoire": 3,
+     "parcelles": "8x8"
+    },
+    {
+     "niveau": 5,
+     "nom": "Ville",
+     "habitants": 6000,
+     "centre": "Donjon ou petit château",
+     "attraction": 25,
+     "chantiers": 4,
+     "territoire": 4,
+     "parcelles": "10x10"
+    }
+   ],
+   "batiments_v1_en_plus": [],
+   "palais": null,
+   "regles": [
+    "Le donjon reste le dernier centre ; la barre de niveau s'arrete a la Ville.",
+    "Les habitants continuent d'arriver (attraction 25) tant qu'il y a des logements ; pas de plafond de population.",
+    "Objets tres rares : seulement par le tresor et les quetes, pas d'achat."
+   ],
+   "consequence": "La ville est finie vers le jour 420 a 730 selon le style : il reste environ 500 a 800 jours sans objectif de ville, et l'or s'accumule plus (pas de palais a 100 000 po ni d'objet tres rare a acheter).",
+   "objets_tres_rares_achetables": false
+  }
+ }
+}

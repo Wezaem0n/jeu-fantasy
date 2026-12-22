@@ -1,0 +1,185 @@
+{
+ "id": "les_pelerins",
+ "nom": "Les pèlerins",
+ "tri": "V1",
+ "chance_pct": 80,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": true,
+  "fenetres_2_5": false,
+  "finale": false
+ },
+ "role_joueur": null,
+ "roles": {
+  "FACTION": {
+   "type": "faction",
+   "valeur": "eglise_de_la_lumiere"
+  },
+  "LIEU": {
+   "type": "lieu",
+   "filtre": "source sacrée ou temple",
+   "choix": "le lieu sacré le plus proche, à 15 à 40 cases de DEPART ; s'il n'y en a pas, l'histoire pose une source sacrée sur une case libre"
+  },
+  "DEPART": {
+   "type": "ville",
+   "choix": "la ville où se trouve le prêtre de FACTION le plus proche du joueur (la capitale si elle a un sanctuaire)"
+  },
+  "BANDITS": {
+   "type": "faction",
+   "valeur": "bandits"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "pelerinage",
+   "type": "fond",
+   "texte": "Les pèlerins partent vers {LIEU}.",
+   "effets": [
+    {
+     "op": "convoi",
+     "pnj": "pèlerins",
+     "nombre": 12,
+     "de": "{DEPART}",
+     "vers": "{LIEU}",
+     "jours": "trajet à mi-vitesse"
+    },
+    {
+     "op": "or_mensuel",
+     "lieu": "villes à 6 cases ou moins du trajet",
+     "po": 20,
+     "jours": 30
+    }
+   ],
+   "quete": {
+    "type": "escorter",
+    "taille": "moyenne",
+    "titre": "Le chemin de {LIEU}",
+    "cible": {
+     "convoi": "etape 1",
+     "vers": "{LIEU}",
+     "embuscade": "le groupe BRIGANDS de l'étape 2"
+    },
+    "texte": "Douze fidèles partent pour {LIEU}. Ils ne savent pas se défendre."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 1,
+   "evenement": "caravane_attaquee",
+   "type": "fort",
+   "texte": "{BANDITS} attaquent les pèlerins.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "BRIGANDS",
+     "faction": "{BANDITS}",
+     "espece": "PNJ combattants (bandit, chef bandit)",
+     "force": "etape",
+     "ou": "sur le trajet du convoi, à mi-chemin",
+     "repaire": false
+    },
+    {
+     "op": "attaque",
+     "attaquant": "BRIGANDS",
+     "cible": "convoi de l'étape 1",
+     "jour": "le jour où le convoi passe à mi-chemin"
+    }
+   ],
+   "quete": {
+    "type": "defendre",
+    "taille": "moyenne",
+    "titre": "L'embuscade",
+    "cible": {
+     "attaque": "etape 2",
+     "condition": "le convoi survit à l'attaque (attaque_repoussee)"
+    },
+    "texte": "Des brigands guettent la route des pèlerins. Soyez là quand ils frapperont."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 4,
+   "evenement": "croisade",
+   "type": "menace",
+   "si": {
+    "non": {
+     "convoi_arrive": {
+      "etape": 1
+     }
+    }
+   },
+   "sinon": "pas de croisade : le pèlerinage a réussi",
+   "texte": "{FACTION} punit {BANDITS}.",
+   "effets": [
+    {
+     "op": "nouveau_site",
+     "type": "camp de bandits",
+     "case": "à 8 cases ou moins de l'embuscade",
+     "groupes": [
+      "BRIGANDS + renfort jusqu'à 0,25 × P"
+     ]
+    },
+    {
+     "op": "journal",
+     "texte": "{FACTION} lève des croisés contre {BANDITS}."
+    }
+   ],
+   "quete": {
+    "type": "nettoyer",
+    "taille": "moyenne",
+    "titre": "La punition",
+    "cible": {
+     "site": "camp de l'étape 3"
+    },
+    "texte": "Le sang des pèlerins appelle justice. Joignez-vous aux croisés."
+   }
+  }
+ ],
+ "fin_evaluee": "arrivée ou mort du convoi de l'étape 1",
+ "fins": [
+  {
+   "id": "massacre",
+   "nom": "Massacre",
+   "defaut": true,
+   "condition": {
+    "non": {
+     "convoi_arrive": {
+      "etape": 1
+     }
+    }
+   },
+   "consequences": [
+    {
+     "op": "journal",
+     "texte": "{FACTION} lance une croisade contre {BANDITS} (étape 3)."
+    },
+    {
+     "op": "puissance",
+     "faction": "{BANDITS}",
+     "delta": -1,
+     "si": "le camp de l'étape 3 est nettoyé"
+    }
+   ],
+   "reputation": {},
+   "texte": "{FACTION} lance une croisade contre {BANDITS}."
+  },
+  {
+   "id": "pelerinage_reussi",
+   "nom": "Pèlerinage réussi",
+   "defaut": false,
+   "condition": {
+    "convoi_arrive": {
+     "etape": 1
+    }
+   },
+   "consequences": [],
+   "reputation": {
+    "{FACTION}": 2,
+    "{BANDITS}": -2
+   },
+   "texte": "{FACTION} +2 de réputation avec le joueur."
+  }
+ ]
+}

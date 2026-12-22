@@ -26,7 +26,9 @@ godot --headless --import --path .
 godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://test/unitaires -ginclude_subdirs -gexit
 ```
 
-### Travail hors Git (dossier partagé `/mnt/project-files/`, non versionné)
+### Travail hors Git (dossier partagé `/mnt/project-files/`)
+Depuis le 22 déc. (décision d'Alexandre), une copie versionnée en est gardée dans `conception/` (voir `conception/LISEZMOI.md`, copie par `sh conception/synchroniser.sh`). Les originaux restent dans le dossier partagé.
+
 Les fils [01] à [05] n'ont jamais travaillé dans le dépôt. Leur travail est dans le dossier partagé, produit par des scripts Python qui régénèrent leurs JSON. Rien n'y était en cours d'écriture à la pause (réponses des fils du 15 et du 21 déc.).
 
 | Fil | Dossier | Derniers fichiers touchés (statut) |
@@ -110,7 +112,7 @@ Gravité : Critique (empêche d'avancer), Élevée, Moyenne, Faible.
 | P1 | Pas d'écran de partie : la logique J1 n'est jouable que par les tests. | `scenes/`, `ecran_nouvelle_partie.gd` (signal sans destinataire), `project.godot` (scène principale) | Critique |
 | P2 | La vérité des données de combat n'est plus dans l'app : ~660 correctifs (236 sorts, 72 monstres 2024, 148 recettes de monstres, 69 capacités, 56 objets magiques…) écrits par [02] remplacent les fiches importées. L'app affiche donc d'autres chiffres que le jeu. | `donnees/correctifs/*.json`, `Catalogue.appliquer_correctifs` | Élevée |
 | P3 | Copies de données qui divergent entre dossier partagé et dépôt, sans règle de synchronisation (ex. `affinite_compagnons.json` garde R13 dans le dépôt ; `tresor_v1.json` diffère). | `donnees/reglages/`, dossier partagé | Élevée |
-| P4 | Le travail de conception (scripts Python, JSON sources) n'est pas versionné : pas d'historique, pas de retour arrière, copies temporaires dans `/tmp` perdues. | `/mnt/project-files/` | Élevée |
+| P4 | Le travail de conception (scripts Python, JSON sources) n'était pas versionné. **Traité le 22 déc. :** copie dans `conception/` ; reste à tenir la copie à jour à chaque fin de tâche. | `/mnt/project-files/`, `conception/` | Moyenne |
 | P5 | Ancien chemin de génération toujours présent et documenté comme actif : `Carte.generer()` + `donnees/biomes/*.tres`, que le README dit de modifier alors qu'ils n'ont aucun effet sur une partie. | `carte.gd` l. 41-100, `donnees/biomes/`, `README.md` | Moyenne |
 | P6 | Le prototype calcule les déplacements avec d'autres règles que la partie : `Carte.cout_pour_entrer` utilise `TypeCaseData.franchissable_par` (par défaut marche + vol, jamais rempli depuis les fiches) alors que `OrdreMarcher` refuse les types de `marche.types_infranchissables` (« Pic infranchissable »). | `carte.gd` l. 144-200, `ordre_marcher.gd` | Moyenne |
 | P7 | Champs de fiche Biome déclarés mais sans effet : `or`, `mana` et `bonus_ca` des types de case (bonus_ca seulement repris pour l'affichage), `ressources`. | fiches Biome, `carte_monde.gd` | Faible (à documenter, pas à coder) |
@@ -201,6 +203,7 @@ Rôles inchangés : [00] Direction générale, [01] Temps et actions, [02] Comba
 | Catalogue, fiches, app de suivi | [00] (app) ; le fil du domaine pour le contenu | Toute décision met à jour l'app et ses cases d'avancement (règle permanente du projet). |
 | Données copiées dans le dépôt | le fil source + [06] | Le fil source prévient [06] avec le chemin du fichier ; [06] copie et cite la source dans `_source`. |
 | Documentation de référence | [06] pour ce fichier et `CLAUDE.md` ; [00] pour Règles du jeu | Mise à jour à la fin de chaque tâche, sections touchées seulement. |
+| Copie `conception/` | [06] (seul à écrire dans le dépôt) | À la fin d'une tâche d'un fil qui a touché le dossier partagé : `sh conception/synchroniser.sh` et commit. |
 | Génération du monde | [01] (règles), [06] (code) | |
 
 **Format de passation (10 lignes au plus)** : `[fil] → [fil]` ; fait ; fichiers touchés (chemins) ; statut (Validé/Proposé/Provisoire) ; ce que le destinataire doit faire ; ce qui reste ouvert ; point de reprise.
@@ -228,7 +231,7 @@ Une tâche suspendue est consignée au § 5 avant de changer de direction. Pas d
 
 1. ~~Priorité : geler les nouvelles règles et le nouveau contenu jusqu'à l'écran de partie (B1) ?~~ Tranché le 22 déc. : oui, écran de partie d'abord.
 2. ~~Source qui fait foi pour les chiffres déjà codés~~ Tranché le 22 déc. : le dépôt fait foi pour ce qui est codé.
-3. Versionner le travail de conception du dossier partagé dans Git ?
+3. ~~Versionner le travail de conception~~ Tranché le 22 déc. : oui, dans `conception/` (originaux laissés en place).
 4. Les 5 cartes ouvertes de [00] (voir § 5).
 5. Défaite immédiate ou à l'aube (A3).
 

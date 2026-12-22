@@ -1,0 +1,294 @@
+{
+ "_statut": "Provisoire (fil [03], 10 décembre). Valeurs attendues des règles Proposées ou Provisoires ; si une règle change, relancer le script.",
+ "cas": [
+  {
+   "id": "T01",
+   "regle": "table d'XP (Validée 1er déc.)",
+   "entree": {
+    "xp": [
+     500,
+     501,
+     7678610,
+     7678611
+    ]
+   },
+   "attendu": {
+    "niveau": [
+     5,
+     6,
+     99,
+     100
+    ],
+    "xp_pour_niveau_6": 501,
+    "xp_pour_niveau_100": 7678611
+   }
+  },
+  {
+   "id": "T02",
+   "regle": "montées enchaînées et PV versés en 5 parts",
+   "entree": {
+    "classe": "Guerrier",
+    "con_mod": 2,
+    "niveau": 5,
+    "pv_max": 12,
+    "gains_de_rang (dé + Con)": {
+     "rang_2": 9,
+     "rang_3": 7
+    },
+    "xp_recue_jusqua": 3521
+   },
+   "attendu": {
+    "niveaux_gagnes": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "niveau": 12,
+    "pv_max_par_niveau": {
+     "5": 12,
+     "6": 13,
+     "7": 15,
+     "8": 17,
+     "9": 19,
+     "10": 21,
+     "11": 22,
+     "12": 23
+    },
+    "ecrans": "7 écrans à la suite (6 à 12), un niveau de rang (11) ; le contenu D&D des rangs 2 et 3 attend le repos long",
+    "pv_actuels": "PV actuels + (nouveau max − ancien max) si le héros n'est pas à 0 PV"
+   }
+  },
+  {
+   "id": "T03",
+   "regle": "mana au 1/5 par niveau (mana_par_niveau.json)",
+   "entree": {
+    "niveaux": [
+     1,
+     5,
+     6,
+     8,
+     10,
+     11,
+     25
+    ]
+   },
+   "attendu": {
+    "Clerc_complet": {
+     "1": 4,
+     "5": 4,
+     "6": 4,
+     "8": 5,
+     "10": 6,
+     "11": 7,
+     "25": 27
+    },
+    "Rodeur_demi": {
+     "1": 4,
+     "5": 4,
+     "6": 4,
+     "8": 4,
+     "10": 4,
+     "11": 4,
+     "25": 14
+    },
+    "sort_max_Clerc_niveau_11": 2
+   }
+  },
+  {
+   "id": "T04",
+   "regle": "R5 : XP selon la difficulté, partagée, puis cohésion",
+   "entree": {
+    "monstres": "3 × FP 1 (200 XP chacun)",
+    "groupe": 3,
+    "cohesion": "+10 % (groupe soudé)"
+   },
+   "attendu": {
+    "triviale": {
+     "xp_rencontre": 60,
+     "par_personnage_avant_cohesion": 20,
+     "par_personnage": 22
+    },
+    "facile": {
+     "xp_rencontre": 300,
+     "par_personnage_avant_cohesion": 100,
+     "par_personnage": 110
+    },
+    "moyenne": {
+     "xp_rencontre": 600,
+     "par_personnage_avant_cohesion": 200,
+     "par_personnage": 220
+    },
+    "difficile": {
+     "xp_rencontre": 600,
+     "par_personnage_avant_cohesion": 200,
+     "par_personnage": 220
+    },
+    "mortelle": {
+     "xp_rencontre": 750,
+     "par_personnage_avant_cohesion": 250,
+     "par_personnage": 275
+    }
+   },
+   "note": "arrondi vers le bas à chaque division ; à aligner si [06] arrondit autrement"
+  },
+  {
+   "id": "T05",
+   "regle": "R2 : XP ×3 sous le niveau moyen, ×1 au-delà de l'XP du niveau moyen",
+   "cas": [
+    {
+     "compagnon_niveau": 30,
+     "xp": 94611,
+     "niveau_moyen_groupe": 40,
+     "xp_gagnee": 2000,
+     "xp_creditee": 6000,
+     "xp_apres": 100611,
+     "niveau_apres": 30
+    },
+    {
+     "compagnon_niveau": 39,
+     "xp": 232611,
+     "niveau_moyen_groupe": 40,
+     "xp_gagnee": 10000,
+     "xp_creditee": 24000,
+     "xp_apres": 256611,
+     "niveau_apres": 40
+    }
+   ],
+   "formule": "écart = XP(niveau moyen) − XP ; si 3 × gain ≤ écart : 3 × gain ; sinon écart + ⌊gain − écart / 3⌋"
+  },
+  {
+   "id": "T06",
+   "regle": "R2 : niveau d'arrivée = max(√(L̄² − 670), marché), arrondi au plus proche — sert désormais aux seules arrivées attirées par le groupe (pool de PNJ, 15 déc.)",
+   "entree": [
+    {
+     "niveau_moyen": 40,
+     "jour": 300,
+     "tirage_marche": 0.0
+    },
+    {
+     "niveau_moyen": 40,
+     "jour": 300,
+     "tirage_marche": 1.0
+    },
+    {
+     "niveau_moyen": 20,
+     "jour": 60,
+     "tirage_marche": 0.5
+    },
+    {
+     "niveau_moyen": 80,
+     "jour": 900,
+     "tirage_marche": 0.2
+    }
+   ],
+   "attendu": [
+    {
+     "formule": 30.5,
+     "marche": 20.42,
+     "niveau": 30
+    },
+    {
+     "formule": 30.5,
+     "marche": 40.84,
+     "niveau": 41
+    },
+    {
+     "formule": 0.0,
+     "marche": 13.71,
+     "niveau": 14
+    },
+    {
+     "formule": 75.7,
+     "marche": 42.43,
+     "niveau": 76
+    }
+   ],
+   "note": "joueur normal du jour = √(jour / 0,18 + 1), comme auberge.gd"
+  },
+  {
+   "id": "T09",
+   "regle": "résurrection 500 + 5 N² po, niveau × 0,975 en gardant la fraction (point 8b, option A)",
+   "cas": [
+    {
+     "niveau": 10,
+     "xp": 1981,
+     "prix_po": 1000,
+     "niveau_fractionnaire": 10.0,
+     "xp_apres": 1853,
+     "niveau_apres": 9,
+     "pv_au_retour": 1
+    },
+    {
+     "niveau": 50,
+     "xp": 585611,
+     "prix_po": 13000,
+     "niveau_fractionnaire": 50.5,
+     "xp_apres": 534110,
+     "niveau_apres": 49,
+     "pv_au_retour": 1
+    },
+    {
+     "niveau": 100,
+     "xp": 7678611,
+     "prix_po": 50500,
+     "niveau_fractionnaire": 100.0,
+     "xp_apres": 6843611,
+     "niveau_apres": 97,
+     "pv_au_retour": 1
+    }
+   ]
+  },
+  {
+   "id": "T10",
+   "regle": "prime max(50 N, 5 N²), à la part max(25 N, ⌊2,5 N²⌋), salaire 3 × 1,06^N po (en pc arrondis)",
+   "attendu": [
+    {
+     "niveau": 1,
+     "prime_solde": 50,
+     "prime_part": 25,
+     "salaire_pc_jour": 318,
+     "passage_part_vers_solde_po": 25
+    },
+    {
+     "niveau": 2,
+     "prime_solde": 100,
+     "prime_part": 50,
+     "salaire_pc_jour": 337,
+     "passage_part_vers_solde_po": 50
+    },
+    {
+     "niveau": 10,
+     "prime_solde": 500,
+     "prime_part": 250,
+     "salaire_pc_jour": 537,
+     "passage_part_vers_solde_po": 250
+    },
+    {
+     "niveau": 11,
+     "prime_solde": 605,
+     "prime_part": 302,
+     "salaire_pc_jour": 569,
+     "passage_part_vers_solde_po": 303
+    },
+    {
+     "niveau": 30,
+     "prime_solde": 4500,
+     "prime_part": 2250,
+     "salaire_pc_jour": 1723,
+     "passage_part_vers_solde_po": 2250
+    },
+    {
+     "niveau": 100,
+     "prime_solde": 50000,
+     "prime_part": 25000,
+     "salaire_pc_jour": 101791,
+     "passage_part_vers_solde_po": 25000
+    }
+   ]
+  }
+ ]
+}

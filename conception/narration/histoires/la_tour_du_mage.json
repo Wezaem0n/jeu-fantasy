@@ -1,0 +1,216 @@
+{
+ "id": "la_tour_du_mage",
+ "nom": "La tour du mage",
+ "tri": "V1",
+ "chance_pct": 25,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": "elargie",
+  "finale": false
+ },
+ "role_joueur": "LIEU_PROCHE",
+ "roles": {
+  "MAGE": {
+   "type": "pnj",
+   "filtre": "magicien",
+   "choix": "PNJ mage nommé (PNJ mages du bestiaire)"
+  },
+  "LIEU": {
+   "type": "case",
+   "choix": "une case libre à 8-25 cases de la capitale"
+  },
+  "LIEU_PROCHE": {
+   "type": "ville",
+   "choix": "le lieu le plus proche de LIEU (la capitale du joueur si c'est elle)"
+  },
+  "CREATURES": {
+   "type": "monstre",
+   "filtre": "élémentaire ; en V1 : gargouilles et armures animées (pool « construit », Provisoire)"
+  },
+  "ACADEMIE": {
+   "type": "faction",
+   "valeur": "academie_des_mages"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "tour_de_mage_apparue",
+   "type": "fond",
+   "texte": "Une tour apparaît en une nuit à {LIEU}.",
+   "effets": [
+    {
+     "op": "nouveau_site",
+     "type": "tour de mage",
+     "case": "{LIEU}"
+    }
+   ],
+   "quete": {
+    "type": "parler",
+    "taille": "petite",
+    "titre": "Le mage de la tour",
+    "cible": {
+     "pnj": "{MAGE}",
+     "condition": "un héros entre dans la tour et lui parle"
+    },
+    "texte": "Allez voir qui s'est installé là. Poliment."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 3,
+   "evenement": "zone_magie_sauvage",
+   "type": "fond",
+   "texte": "La magie devient folle autour de {LIEU}.",
+   "effets": [
+    {
+     "op": "magie_sauvage",
+     "zone": "zone(LIEU)",
+     "pct": 5,
+     "jusqu_a": "fin"
+    }
+   ],
+   "quete": {
+    "type": "enqueter",
+    "taille": "moyenne",
+    "titre": "Ce que prépare {MAGE}",
+    "cible": {
+     "indices": 3,
+     "revele": "le rituel de la faille et son jour"
+    },
+    "texte": "Les sorts tournent mal. Découvrez ce que fait le mage."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 6,
+   "evenement": "ouverture_faille",
+   "type": "fort",
+   "texte": "Une faille s'ouvre ; des {CREATURES} en sortent.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "FAILLE",
+     "espece": "{CREATURES}",
+     "force": "etape",
+     "ou": "{LIEU}",
+     "repaire": true,
+     "comportement": "un groupe sort chaque semaine vers {LIEU_PROCHE} tant que la faille est ouverte"
+    },
+    {
+     "op": "source",
+     "lieu": "{LIEU}",
+     "espece": "{CREATURES}",
+     "lot_pct_par_mois": 25,
+     "jusqu_a": "fin"
+    }
+   ],
+   "quete": {
+    "type": "nettoyer|parler",
+    "taille": "majeure",
+    "titre": "Arrêter {MAGE} | Refermer la faille",
+    "cible": [
+     {
+      "site": "{LIEU}",
+      "groupe": "FAILLE",
+      "condition": "{MAGE} vaincu et le site vidé"
+     },
+     {
+      "pnj": "{MAGE}",
+      "test": {
+       "competence": "arcanes",
+       "dd": 15
+      },
+      "condition": "aider au rituel : tenir 3 tours contre le groupe FAILLE pendant que le mage referme"
+     }
+    ],
+    "texte": "Il a ouvert quelque chose qu'il ne contrôle pas | Il dit pouvoir la refermer, si on le protège."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 3 + 30 jours",
+ "fins": [
+  {
+   "id": "catastrophe",
+   "nom": "Catastrophe",
+   "defaut": true,
+   "condition": {
+    "groupe_vivant": {
+     "role": "FAILLE"
+    }
+   },
+   "consequences": [
+    {
+     "op": "source",
+     "lieu": "{LIEU}",
+     "espece": "{CREATURES}",
+     "lot_pct_par_mois": 25,
+     "jusqu_a": "permanent"
+    }
+   ],
+   "reputation": {},
+   "texte": "La faille reste ouverte : source de {CREATURES}."
+  },
+  {
+   "id": "apprenti",
+   "nom": "Apprenti",
+   "defaut": false,
+   "condition": {
+    "quete": {
+     "etape": 3,
+     "issue": "reussie",
+     "option": 2
+    }
+   },
+   "consequences": [
+    {
+     "op": "source",
+     "lieu": "{LIEU}",
+     "espece": "{CREATURES}",
+     "lot_pct_par_mois": 0,
+     "jusqu_a": "permanent"
+    },
+    {
+     "op": "enseigne_sorts",
+     "pnj": "{MAGE}",
+     "regle": "1 sort de niveau ≤ rang ÷ 2 par visite à la tour"
+    }
+   ],
+   "reputation": {
+    "{ACADEMIE}": 3
+   },
+   "texte": "{MAGE} enseigne des sorts."
+  },
+  {
+   "id": "mage_vaincu",
+   "nom": "Le mage vaincu",
+   "defaut": false,
+   "condition": {
+    "quete": {
+     "etape": 3,
+     "issue": "reussie",
+     "option": 1
+    }
+   },
+   "consequences": [
+    {
+     "op": "source",
+     "lieu": "{LIEU}",
+     "espece": "{CREATURES}",
+     "lot_pct_par_mois": 0,
+     "jusqu_a": "permanent"
+    },
+    {
+     "op": "journal",
+     "texte": "La faille se referme avec la mort du mage (nouveau, [04], Provisoire : fin non prévue par l'app)."
+    }
+   ],
+   "reputation": {
+    "{ACADEMIE}": -1
+   },
+   "texte": "La faille se referme ; l'Académie regrette son mage."
+  }
+ ]
+}

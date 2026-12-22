@@ -1,0 +1,91 @@
+{
+ "titre": "Le fléau",
+ "intro": "Les rats ont mangé les réserves de {VILLE}. Puis les premiers malades sont apparus.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {VILLE}, le grain manque.",
+   "journal": "Les greniers de {VILLE} sont vides.",
+   "quete": {
+    "offre": "Les rats ont tout mangé. Il faut du grain.",
+    "accepter": "Merci.",
+    "refuser": "Alors on aura faim.",
+    "rappel": "Livrer du grain à {VILLE}.",
+    "reussite": "Les greniers sont pleins.",
+    "echec": "La faim affaiblit la ville."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": "Une étrange fièvre touche les quartiers pauvres de {VILLE}.",
+   "rumeur_7j": "On tousse beaucoup à {VILLE}.",
+   "journal": "Une épidémie frappe {VILLE}.",
+   "quete": {
+    "offre": "Je connais un remède, mais les herbes poussent loin, à {SITE}, et pas seules.",
+    "accepter": "Faites vite. Chaque jour, on enterre.",
+    "refuser": "Alors je soignerai ce que je peux.",
+    "rappel": "Rapporter les herbes du remède à {GUERISSEUR}.",
+    "reussite": "Le remède marche !",
+    "echec": "Les herbes ne sont pas venues."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": null,
+   "rumeur_7j": "Un prêcheur de malheur arrive à {VILLE}.",
+   "journal": "{PROPHETE} annonce la fin des temps.",
+   "quete": {
+    "offre": "Il effraie la foule. Faites-le taire, ou écoutez-le.",
+    "accepter": "Merci.",
+    "refuser": "Alors il continuera.",
+    "rappel": "Répondre à {PROPHETE}.",
+    "reussite": "Le prêcheur s'est tu.",
+    "echec": "La foule le suit."
+   },
+   "choix": [
+    {
+     "option": "Le faire taire",
+     "texte": "Ses paroles font plus de mal que la fièvre."
+    },
+    {
+     "option": "L'écouter",
+     "texte": "Peut-être a-t-il raison."
+    }
+   ],
+   "si_sautee": null
+  },
+  {
+   "n": 4,
+   "rumeur_30j": null,
+   "rumeur_7j": "La foule s'assemble devant le temple de {VILLE}.",
+   "journal": "L'émeute gronde à {VILLE}.",
+   "quete": {
+    "offre": "La foule veut un coupable. Calmez-la avant qu'elle ne brûle le temple.",
+    "accepter": "Allez-y.",
+    "refuser": "Alors le temple brûlera.",
+    "rappel": "Calmer la foule de {VILLE}.",
+    "reussite": "La foule s'est dispersée.",
+    "echec": "Le temple a brûlé."
+   },
+   "choix": null,
+   "si_sautee": "Le remède a calmé tout le monde : pas d'émeute."
+  }
+ ],
+ "fins": {
+  "ville_brisee": {
+   "journal": "Le fléau a brisé {VILLE}.",
+   "epilogue": "{VILLE} a perdu près de la moitié de ses habitants et a changé de chef."
+  },
+  "le_remede": {
+   "journal": "Le remède a vaincu le fléau.",
+   "epilogue": "La maladie s'arrête. {VILLE} et l'Église vous remercient."
+  }
+ },
+ "id": "le_fleau",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/le_fleau.json, plus {heros}."
+}

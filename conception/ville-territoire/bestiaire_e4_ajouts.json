@@ -1,0 +1,249 @@
+[
+ {
+  "id": "monstres-dragon-d-airain",
+  "nom": "Dragon d'airain",
+  "licence": "srd",
+  "fp": "13",
+  "type": "dragon",
+  "biome_v1_propose": "Plaines et prairies",
+  "biomes_app": [
+   "Rivières et lacs"
+  ],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   1
+  ],
+  "rang_app": "rare",
+  "rang_propose": "elite",
+  "raison": "Dragon adulte : se reproduit (très lent) et donne ses âges (jeune FP 6, ancien FP 20) ; dragon des terres sèches et ouvertes"
+ },
+ {
+  "id": "monstres-ver-pourpre",
+  "nom": "Ver pourpre",
+  "licence": "srd",
+  "fp": "15",
+  "type": "monstruosite",
+  "biome_v1_propose": "Plaines et prairies",
+  "biomes_app": [
+   "Désert",
+   "Souterrains (Outreterre)"
+  ],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   2
+  ],
+  "rang_app": "rare",
+  "rang_propose": "elite",
+  "raison": "Monstruosité qui se reproduit ; creuse sous les steppes ; seul ou par deux"
+ },
+ {
+  "id": "monstres-jotun",
+  "nom": "Jotun",
+  "licence": "generique",
+  "fp": "12",
+  "type": "geant",
+  "biome_v1_propose": "Forêt tempérée",
+  "biomes_app": [],
+  "groupe_app": [
+   1,
+   2
+  ],
+  "groupe_propose": [
+   1,
+   2
+  ],
+  "rang_app": "rare",
+  "rang_propose": "elite",
+  "raison": "Géant qui vit en famille et se reproduit ; géant nordique des forêts profondes"
+ },
+ {
+  "id": "monstres-rakshasa",
+  "nom": "Rakshasa",
+  "licence": "srd",
+  "fp": "13",
+  "type": "fielon",
+  "biome_v1_propose": "Forêt tempérée",
+  "biomes_app": [],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   1
+  ],
+  "rang_app": "rare",
+  "rang_propose": "elite",
+  "raison": "Fiélon chasseur à tête de tigre ; ne se reproduit pas, vient d'une source (faille) ; donne des paires en bande"
+ },
+ {
+  "id": "monstres-qilin-ki-rin",
+  "nom": "Qilin (ki-rin)",
+  "licence": "generique",
+  "fp": "12",
+  "type": "celeste",
+  "biome_v1_propose": "Forêt ancienne et féerique",
+  "biomes_app": [],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   2
+  ],
+  "rang_app": "rare",
+  "rang_propose": "elite",
+  "raison": "Licorne céleste, à sa place en forêt féerique ; vient d'une source"
+ },
+ {
+  "id": "monstres-dragon-d-or",
+  "nom": "Dragon d'or",
+  "licence": "srd",
+  "fp": "17",
+  "type": "dragon",
+  "biome_v1_propose": "Forêt ancienne et féerique",
+  "biomes_app": [],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   1
+  ],
+  "rang_app": "boss",
+  "rang_propose": "elite",
+  "raison": "Dragon adulte : se reproduit et donne ses âges (jeune FP 10, ancien FP 24) ; repaire caché en forêt ancienne"
+ },
+ {
+  "id": "monstres-titan",
+  "nom": "Titan",
+  "licence": "generique",
+  "fp": "16",
+  "type": "geant",
+  "biome_v1_propose": "Collines",
+  "biomes_app": [],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   2
+  ],
+  "rang_app": "rare",
+  "rang_propose": "elite",
+  "raison": "Géant primordial qui se reproduit ; mène les rencontres composées des collines"
+ },
+ {
+  "id": "monstres-androsphinx",
+  "nom": "Androsphinx",
+  "licence": "srd",
+  "fp": "17",
+  "type": "monstruosite",
+  "biome_v1_propose": "Collines",
+  "biomes_app": [],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   2
+  ],
+  "rang_app": "boss",
+  "rang_propose": "elite",
+  "raison": "Gardien des tertres et temples des collines ; se reproduit (monstruosité) ; FP 17 seul = rencontre de l'anneau 9"
+ },
+ {
+  "id": "monstres-geant-des-tempetes",
+  "nom": "Géant des tempêtes",
+  "licence": "srd",
+  "fp": "13",
+  "type": "geant",
+  "biome_v1_propose": "Montagnes",
+  "biomes_app": [],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   2
+  ],
+  "rang_app": "rare",
+  "rang_propose": "elite",
+  "raison": "Géant des sommets qui se reproduit ; paire de FP 13 = rencontre type des anneaux 9 et 10"
+ },
+ {
+  "id": "monstres-dragon-d-argent",
+  "nom": "Dragon d'argent",
+  "licence": "srd",
+  "fp": "16",
+  "type": "dragon",
+  "biome_v1_propose": "Montagnes",
+  "biomes_app": [],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   1
+  ],
+  "rang_app": "rare",
+  "rang_propose": "elite",
+  "raison": "Dragon des pics : se reproduit et donne ses âges (jeune FP 9, ancien FP 23)"
+ },
+ {
+  "id": "monstres-seigneur-momie",
+  "nom": "Seigneur momie",
+  "licence": "srd",
+  "fp": "15",
+  "type": "mort_vivant",
+  "biome_v1_propose": "Ruines, cimetières, tertres",
+  "biomes_app": [
+   "Désert"
+  ],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   1
+  ],
+  "rang_app": "rare",
+  "rang_propose": "elite",
+  "raison": "Mort-vivant des tertres, vient d'une source (tombeau) ; paire en bande à l'anneau 10"
+ },
+ {
+  "id": "monstres-dracoliche",
+  "nom": "Dracoliche",
+  "licence": "generique",
+  "fp": "17",
+  "type": "dragon",
+  "biome_v1_propose": "Ruines, cimetières, tertres",
+  "biomes_app": [],
+  "groupe_app": [
+   1,
+   1
+  ],
+  "groupe_propose": [
+   1,
+   1
+  ],
+  "rang_app": "boss",
+  "rang_propose": "elite",
+  "raison": "Dragon mort-vivant des ruines ; source ; FP 17 seul = rencontre de l'anneau 9"
+ }
+]

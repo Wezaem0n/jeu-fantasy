@@ -1,0 +1,234 @@
+{
+ "id": "la_route_des_marchands",
+ "nom": "La route des marchands",
+ "tri": "V1",
+ "chance_pct": 80,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": true,
+  "fenetres_2_5": false,
+  "finale": false
+ },
+ "role_joueur": "VILLE_A",
+ "roles": {
+  "VILLE_A": {
+   "type": "ville",
+   "choix": "une ville ou la capitale du joueur"
+  },
+  "VILLE_B": {
+   "type": "ville",
+   "choix": "une ville ou un village en paix avec VILLE_A, à 15 cases ou moins (condition de route_commerciale)"
+  },
+  "BANDITS": {
+   "type": "faction",
+   "valeur": "bandits"
+  },
+  "MARCHANDS": {
+   "type": "faction",
+   "valeur": "guilde_des_marchands"
+  },
+  "RESSOURCE": {
+   "type": "tirage",
+   "valeurs": [
+    "fer",
+    "bois",
+    "pierre",
+    "cuir"
+   ],
+   "choix": "tiré à l'étape 3 (flux « histoires », id, « ressource »)"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "route_commerciale",
+   "type": "fond",
+   "texte": "Une route relie {VILLE_A} et {VILLE_B}.",
+   "effets": [
+    {
+     "op": "route",
+     "entre": [
+      "{VILLE_A}",
+      "{VILLE_B}"
+     ],
+     "etat": "ouverte",
+     "cout_case": 0.5
+    },
+    {
+     "op": "prix",
+     "lieux": [
+      "{VILLE_A}",
+      "{VILLE_B}"
+     ],
+     "facteur": 0.95,
+     "jusqu_a": "fin"
+    }
+   ],
+   "quete": null
+  },
+  {
+   "n": 2,
+   "delai_mois": 2,
+   "evenement": "caravane_attaquee",
+   "type": "fort",
+   "texte": "{BANDITS} attaquent une caravane.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "CAMP",
+     "faction": "{BANDITS}",
+     "espece": "PNJ combattants (bandit, chef bandit)",
+     "force": "etape",
+     "ou": "6 cases ou moins de la route",
+     "repaire": true
+    },
+    {
+     "op": "prix",
+     "lieux": [
+      "{VILLE_B}"
+     ],
+     "facteur": 1.1,
+     "jours": 30
+    }
+   ],
+   "quete": {
+    "type": "escorter",
+    "taille": "moyenne",
+    "titre": "La caravane suivante",
+    "cible": {
+     "pnj": "caravane (3 chariots)",
+     "de": "{VILLE_A}",
+     "vers": "{VILLE_B}",
+     "embuscade": "CAMP",
+     "condition": "la caravane arrive, ou le groupe CAMP est détruit avant son départ"
+    },
+    "texte": "On m'a pris un convoi. Le prochain part dans une semaine : accompagnez-le."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 3,
+   "evenement": "penurie",
+   "type": "fond",
+   "texte": "Les marchandises manquent à {VILLE_B}.",
+   "effets": [
+    {
+     "op": "prix",
+     "lieux": [
+      "{VILLE_B}"
+     ],
+     "ressources": [
+      "{RESSOURCE}"
+     ],
+     "facteur": 2,
+     "jours": 30
+    }
+   ],
+   "quete": {
+    "type": "livrer",
+    "taille": "moyenne",
+    "titre": "Du {RESSOURCE} pour {VILLE_B}",
+    "cible": {
+     "ressource": "{RESSOURCE}",
+     "quantite": 50,
+     "vers": "{VILLE_B}",
+     "paiement": "au prix doublé de la pénurie, en plus de la récompense"
+    },
+    "texte": "Tout ce que vous apporterez sera payé double."
+   }
+  },
+  {
+   "n": 4,
+   "delai_mois": 6,
+   "evenement": "grande_foire",
+   "type": "fond",
+   "si": {
+    "non": {
+     "groupe_vivant": {
+      "role": "CAMP"
+     }
+    }
+   },
+   "sinon": "pas de foire",
+   "texte": "Si la route tient, une grande foire s'ouvre.",
+   "effets": [
+    {
+     "op": "prix",
+     "lieux": [
+      "{VILLE_A}"
+     ],
+     "facteur": 0.9,
+     "jours": 30
+    },
+    {
+     "op": "journal",
+     "texte": "Foire : le marchand de {VILLE_A} a des objets rares pendant 30 jours (stock tiré une fois de plus)."
+    }
+   ],
+   "quete": null
+  }
+ ],
+ "fin_evaluee": "étape 4",
+ "fins": [
+  {
+   "id": "route_coupee",
+   "nom": "Route coupée",
+   "defaut": true,
+   "condition": {
+    "groupe_vivant": {
+     "role": "CAMP"
+    }
+   },
+   "consequences": [
+    {
+     "op": "route",
+     "entre": [
+      "{VILLE_A}",
+      "{VILLE_B}"
+     ],
+     "etat": "coupee"
+    },
+    {
+     "op": "prix",
+     "lieux": [
+      "{VILLE_A}",
+      "{VILLE_B}"
+     ],
+     "facteur": 1.1,
+     "permanent": true
+    }
+   ],
+   "reputation": {},
+   "texte": "Les deux villes ne commercent plus."
+  },
+  {
+   "id": "route_sure",
+   "nom": "Route sûre",
+   "defaut": false,
+   "condition": {
+    "non": {
+     "groupe_vivant": {
+      "role": "CAMP"
+     }
+    }
+   },
+   "consequences": [
+    {
+     "op": "prix",
+     "lieux": [
+      "{VILLE_A}",
+      "{VILLE_B}"
+     ],
+     "facteur": 0.9,
+     "permanent": true
+    }
+   ],
+   "reputation": {
+    "{MARCHANDS}": 3,
+    "{BANDITS}": -2
+   },
+   "texte": "Prix −10 % dans les deux villes."
+  }
+ ]
+}

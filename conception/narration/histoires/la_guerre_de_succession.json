@@ -1,0 +1,292 @@
+{
+ "id": "la_guerre_de_succession",
+ "nom": "La guerre de succession",
+ "tri": "V1",
+ "chance_pct": 50,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": "stricte",
+  "finale": false
+ },
+ "role_joueur": "VILLE_VOISINE",
+ "roles": {
+  "VILLE": {
+   "type": "ville",
+   "choix": "une ville PNJ à 40 cases ou moins de la capitale"
+  },
+  "HERITIER": {
+   "type": "pnj",
+   "filtre": "héritier",
+   "choix": "PNJ nommé de VILLE"
+  },
+  "RIVAL": {
+   "type": "pnj",
+   "filtre": "capitaine de la garde",
+   "choix": "PNJ nommé de VILLE, chef de sa garde"
+  },
+  "VOISIN": {
+   "type": "faction",
+   "filtre": "peuples",
+   "choix": "la faction de peuple voisine de VILLE la plus agressive (hors celle de VILLE)"
+  },
+  "VILLE_VOISINE": {
+   "type": "ville",
+   "choix": "la capitale du joueur si elle est à 20 cases ou moins de VILLE (elle est alors sur le passage de l'armée)"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "mort_d_un_chef",
+   "type": "fond",
+   "texte": "Le chef de {VILLE} meurt sans avoir désigné d'héritier.",
+   "effets": [
+    {
+     "op": "changer_chef",
+     "lieu": "{VILLE}"
+    },
+    {
+     "op": "prix",
+     "lieux": [
+      "{VILLE}"
+     ],
+     "facteur": 1.1,
+     "jours": 60
+    }
+   ],
+   "quete": {
+    "type": "enqueter",
+    "taille": "petite",
+    "titre": "Une mort naturelle ?",
+    "cible": {
+     "indices": 3,
+     "tests": [
+      "Investigation",
+      "Perspicacité"
+     ],
+     "revele": "le poison venait des proches de {RIVAL} (journal ; l'avantage de la fin {HERITIER} règne)"
+    },
+    "texte": "Le vieux chef se portait bien la veille. Découvrez ce qui s'est passé."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 2,
+   "evenement": "usurpateur",
+   "type": "menace",
+   "texte": "{RIVAL} prend le pouvoir par la force et chasse {HERITIER}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "GARDES",
+     "espece": "PNJ combattants (garde, vétéran)",
+     "force": "etape",
+     "ou": "entre {VILLE} et la cachette de {HERITIER}",
+     "repaire": false,
+     "comportement": "traque {HERITIER}"
+    }
+   ],
+   "quete": {
+    "type": "escorter|parler",
+    "taille": "moyenne",
+    "titre": "L'héritier en fuite | La garde de {RIVAL}",
+    "cible": [
+     {
+      "pnj": "{HERITIER}",
+      "vers": "la capitale du joueur ou un lieu Amical",
+      "embuscade": "GARDES"
+     },
+     {
+      "pnj": "{RIVAL}",
+      "test": {
+       "competence": "persuasion",
+       "dd": 14
+      },
+      "condition": "rallier la garde à {RIVAL} : le joueur sert {RIVAL}"
+     }
+    ],
+    "texte": "{HERITIER} doit fuir la ville | {RIVAL} cherche des épées loyales."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 4,
+   "evenement": "guerre_entre_villes",
+   "type": "fort",
+   "texte": "{VOISIN} attaque {VILLE}, affaiblie par la crise.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "ARMEE",
+     "faction": "{VOISIN}",
+     "force": "etape",
+     "ou": "frontière de {VOISIN}, à 10-20 cases de {VILLE}",
+     "repaire": false,
+     "comportement": "marche sur {VILLE} ; si l'histoire est en fenêtre, passe d'abord par {VILLE_VOISINE}"
+    },
+    {
+     "op": "guerre",
+     "attaquant": "{VOISIN}",
+     "defenseur": "{VILLE}",
+     "jour": "jour de l'étape + 7",
+     "force": "etape"
+    },
+    {
+     "op": "prix",
+     "rayon_autour": "{VILLE}",
+     "rayon": 20,
+     "facteur": 1.2,
+     "jusqu_a": "etape 4"
+    }
+   ],
+   "quete": {
+    "type": "defendre",
+    "taille": "majeure",
+    "titre": "Le siège de {VILLE}",
+    "cible": {
+     "attaque": "etape 3",
+     "lieu": "{VILLE}, ou {VILLE_VOISINE} si l'armée y passe"
+    },
+    "texte": "L'armée de {VOISIN} approche. Tenez les murs jusqu'à ce qu'elle lève le camp."
+   }
+  },
+  {
+   "n": 4,
+   "delai_mois": 6,
+   "evenement": "traite_de_paix",
+   "type": "fond",
+   "si": {
+    "non": {
+     "guerre_gagnee": {
+      "etape": 3,
+      "par": "{VOISIN}"
+     }
+    }
+   },
+   "sinon": "pas de traité : {VILLE} est tombée",
+   "texte": "Épuisés, les deux camps signent la paix.",
+   "effets": [
+    {
+     "op": "journal",
+     "texte": "Les prix reviennent à la normale."
+    }
+   ],
+   "quete": {
+    "type": "escorter",
+    "taille": "petite",
+    "titre": "L'ambassadeur",
+    "cible": {
+     "pnj": "ambassadeur de {VILLE}",
+     "vers": "la ville de {VOISIN} la plus proche"
+    },
+    "texte": "Le traité doit arriver signé. Accompagnez l'ambassadeur."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 4 (ou étape 3 + 7 jours si {VILLE} tombe)",
+ "fins": [
+  {
+   "id": "rival_regne",
+   "nom": "{RIVAL} règne",
+   "defaut": true,
+   "condition": {
+    "tous": [
+     {
+      "non": {
+       "guerre_gagnee": {
+        "etape": 3,
+        "par": "{VOISIN}"
+       }
+      }
+     },
+     {
+      "non": {
+       "quete": {
+        "etape": 2,
+        "issue": "reussie",
+        "option": 1
+       }
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "attitude",
+     "lieu": "{VILLE}",
+     "valeur": "Hostile",
+     "si": "le joueur a aidé {HERITIER}"
+    },
+    {
+     "op": "journal",
+     "texte": "{VILLE} devient agressive (+3)."
+    }
+   ],
+   "reputation": {
+    "{VILLE}": -3
+   },
+   "texte": "{VILLE} devient agressive et hostile au joueur s'il a aidé {HERITIER}."
+  },
+  {
+   "id": "heritier_regne",
+   "nom": "{HERITIER} règne",
+   "defaut": false,
+   "condition": {
+    "tous": [
+     {
+      "quete": {
+       "etape": 2,
+       "issue": "reussie",
+       "option": 1
+      }
+     },
+     {
+      "non": {
+       "guerre_gagnee": {
+        "etape": 3,
+        "par": "{VOISIN}"
+       }
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "attitude",
+     "lieu": "{VILLE}",
+     "valeur": "Allié"
+    }
+   ],
+   "reputation": {
+    "{VILLE}": 5,
+    "{VOISIN}": -2
+   },
+   "texte": "{VILLE} devient alliée du joueur."
+  },
+  {
+   "id": "ville_tombe",
+   "nom": "{VILLE} tombe",
+   "defaut": false,
+   "condition": {
+    "guerre_gagnee": {
+     "etape": 3,
+     "par": "{VOISIN}"
+    }
+   },
+   "consequences": [
+    {
+     "op": "faction_lieu",
+     "lieu": "{VILLE}",
+     "faction": "{VOISIN}"
+    }
+   ],
+   "reputation": {
+    "{VOISIN}": 2,
+    "{VILLE}": -2
+   },
+   "texte": "{VILLE} passe à {VOISIN}."
+  }
+ ]
+}

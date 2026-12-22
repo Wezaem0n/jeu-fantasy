@@ -1,0 +1,716 @@
+{
+ "_statut": "Provisoire (fil [03], 10 décembre). Vérification des recrues proposées par [05] le 10 décembre et fiches des recrues. Rien n'est Validé.",
+ "verifications": [
+  {
+   "point": "Catégories (R1)",
+   "etat": "OK",
+   "detail": "Caserne, donjon, tour de mage et arène donnent des soldats (FP fixe, pas de niveau, promotion par points). Auberge, manoir, grand temple et abbaye donnent des compagnons à niveau. Aucune recrue de bâtiment ne crée une 3e catégorie."
+  },
+  {
+   "point": "Règle d'arrivée unique (R2, erreur E5)",
+   "etat": "OK avec une précision",
+   "detail": "Tous les compagnons de bâtiment arrivent par R2 : max(√(L̄² − 670), marché), arrondi au plus proche. Le bâtiment ne change que la classe proposée et la cadence, jamais le niveau. Le manoir utilise la variante déjà prévue par R2 (marché × 1,2, d'ordinaire 1 candidat sur 10 en grande ville) : c'est son seul avantage."
+  },
+  {
+   "point": "Auberge 1d3 candidats par semaine",
+   "etat": "OK",
+   "detail": "Environ 8 candidats par mois ; le meilleur tirage du mois vaut environ 0,94 × le joueur normal, sous le plafond de R2 (1,0). La règle du jour 1 (1 candidat sûr, un second 1 fois sur 2, niveaux 1 à 3) reste celle de la 1re semaine ; [06] la code déjà ainsi."
+  },
+  {
+   "point": "Prime et part (R4, 9b)",
+   "etat": "OK",
+   "detail": "Compagnons de bâtiment : prime max(50 N, 5 N²) à la solde, max(25 N, ⌊2,5 N²⌋) à la part, salaire 3 × 1,06^N po par jour (Validé). Pas de prix spécial par bâtiment."
+  },
+  {
+   "point": "Solde des soldats de bas FP",
+   "etat": "à corriger (proposé)",
+   "detail": "Avec le plancher de 2 po, le garde (FP 1/8, 25 points) coûte autant que l'éclaireur ou la brute (FP 1/2, 100 points) : personne ne prendrait de garde. Proposé : solde = max(0,5 ; min(0,02 × XP ; 1,7 × 1,06^(5 × FP))) po par jour. Garde 0,5 po, FP 1/4 1 po, FP 1/2 1,97 po, FP 1 et plus inchangé. La garnison Validée (vétérans, FP 3) ne change pas."
+  },
+  {
+   "point": "Classes des compagnons en V1",
+   "etat": "à corriger",
+   "detail": "Paladin et moine sont des classes du patch (classes_patch_par_niveau.json), pas de la V1. Proposé : en V1, le grand temple propose un Clerc (domaine de la Vie) et l'abbaye un Clerc ou un Roublard ; paladin et moine s'ajoutent avec le patch, sans changer la cadence."
+  },
+  {
+   "point": "Noble du manoir",
+   "etat": "précisé",
+   "detail": "Ce n'est pas une classe : un compagnon d'une classe V1 tirée (Guerrier, Magicien, Clerc, Roublard, Rôdeur, Occultiste) avec l'historique « noble » (Histoire et Persuasion, un jeu, une langue ; +5 d'affinité de départ avec un héros principal noble). La fiche PNJ civils « noble » (FP 0) reste un habitant."
+  },
+  {
+   "point": "Prix de résurrection au grand temple",
+   "etat": "à corriger (étiquette)",
+   "detail": "La fiche du grand temple marque « 500 + 5 × N² » comme Validé. Ce prix est le point 8b, encore ouvert (Proposé, option A, codée en Provisoire par [06]). Résurrection 2 000 + 10 × N² : cohérente (sans limite de 10 jours), Proposée par [05]."
+  },
+  {
+   "point": "Résurrection avant le grand temple",
+   "etat": "question pour Alexandre",
+   "detail": "Le petit temple ne lance que des sorts de niveau 1 et 2 ; Rappel à la vie (niveau 5) n'existe qu'au grand temple, ville de niveau 5 (vers le jour 400 au plus tôt). R12 promet une résurrection payée au temple, et [06] suppose le temple de la ville de départ ouvert. Options proposées à [00]."
+  }
+ ],
+ "question_pour_alexandre": {
+  "tranchee": "Alexandre, 14 décembre (Validé, D-1214-RESU-TEMPLES) : résurrection seulement dans un grand temple trouvé sur la carte, au prix R13, +50 % pour une autre religion."
+ },
+ "compagnons": [
+  {
+   "batiment": "auberge",
+   "cadence": "1d3 candidats par semaine (semaine 1 : règle du jour 1)",
+   "classes": "les 6 classes V1, espèces V1",
+   "niveau": "R2",
+   "historique": "tiré"
+  },
+  {
+   "batiment": "manoir",
+   "cadence": "1 candidat par mois (proposé)",
+   "classes": "une classe V1 tirée",
+   "niveau": "R2, variante marché × 1,2",
+   "historique": "noble"
+  },
+  {
+   "batiment": "grand temple",
+   "cadence": "1 candidat par mois (proposé)",
+   "classes": "V1 : Clerc ; patch : Clerc ou Paladin",
+   "niveau": "R2",
+   "historique": "acolyte"
+  },
+  {
+   "batiment": "abbaye",
+   "cadence": "1 candidat par mois (proposé)",
+   "classes": "V1 : Clerc ou Roublard ; patch : Moine",
+   "niveau": "R2",
+   "historique": "acolyte"
+  }
+ ],
+ "commun_compagnons": {
+  "prime_solde": "max(50 N, 5 N²) po",
+  "prime_part": "max(25 N, ⌊2,5 N²⌋) po",
+  "salaire": "3 × 1,06^N po par jour (Validé)",
+  "recrutement": "1 action en ville (gouverner : 1 action = 1 ordre)",
+  "candidat_non_pris": "reste 7 jours, puis part",
+  "affinite_depart": "affinite_compagnons.json"
+ },
+ "soldats": [
+  {
+   "batiment": "caserne",
+   "cadence": "1d6 par semaine (habitants sans travail)",
+   "tri": "v1",
+   "solde_actuelle_po_jour": 2,
+   "solde_proposee_po_jour": 0.5,
+   "prime_po (10 jours de solde)": 5.0,
+   "po_par_100_points_et_par_jour": 2.0,
+   "fiche": {
+    "id": "soldat_garde",
+    "nom": "Garde",
+    "variante_de": "pnj_combattants",
+    "variante": "Garde",
+    "licence": "srd",
+    "version": "v1",
+    "fp": "1/8",
+    "xp_donnee": 25,
+    "stats_combat": {
+     "ca": 16,
+     "pv_max": 11,
+     "des_de_vie": "2d8+2",
+     "bonus_attaque": 3,
+     "initiative": 0,
+     "energie_max": 0
+    },
+    "attaques": [
+     {
+      "nom": "Lance",
+      "min": 2,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "perforant"
+     },
+     {
+      "nom": "Lance lancée",
+      "min": 2,
+      "max": 7,
+      "portee": 4,
+      "type_degats": "perforant"
+     }
+    ],
+    "caracteristiques": {
+     "force": 13,
+     "dexterite": 12,
+     "constitution": 12,
+     "intelligence": 10,
+     "sagesse": 11,
+     "charisme": 10
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "sens": {
+     "vision": 12,
+     "vision_nuit": 0,
+     "odorat": 0
+    },
+    "resistances": {
+     "acide": 0,
+     "contondant": 0,
+     "feu": 0,
+     "force": 0,
+     "foudre": 0,
+     "froid": 0,
+     "necrotique": 0,
+     "perforant": 0,
+     "poison": 0,
+     "psychique": 0,
+     "radiant": 0,
+     "tonnerre": 0,
+     "tranchant": 0
+    },
+    "taille": 1,
+    "type_creature": "humanoide",
+    "rang": "commun",
+    "comportement": "defensif",
+    "tirage": "plus_moins_2",
+    "groupe": {
+     "min": 1,
+     "max": 8
+    },
+    "description": "SRD 5.1 Garde. Perception +2. Soldat de base de la caserne."
+   }
+  },
+  {
+   "batiment": "caserne",
+   "cadence": "1d6 par semaine (habitants sans travail)",
+   "tri": "v1",
+   "solde_actuelle_po_jour": 2,
+   "solde_proposee_po_jour": 1.97,
+   "prime_po (10 jours de solde)": 19.67,
+   "po_par_100_points_et_par_jour": 1.97,
+   "fiche": {
+    "id": "soldat_eclaireur",
+    "nom": "Éclaireur",
+    "variante_de": "pnj_discrets",
+    "variante": "Éclaireur",
+    "licence": "srd",
+    "version": "v1",
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "stats_combat": {
+     "ca": 13,
+     "pv_max": 16,
+     "des_de_vie": "3d8+3",
+     "bonus_attaque": 4,
+     "initiative": 2,
+     "energie_max": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée courte",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "perforant"
+     },
+     {
+      "nom": "Arc long",
+      "min": 3,
+      "max": 10,
+      "portee": 30,
+      "type_degats": "perforant"
+     }
+    ],
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 14,
+     "constitution": 12,
+     "intelligence": 11,
+     "sagesse": 13,
+     "charisme": 11
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "sens": {
+     "vision": 12,
+     "vision_nuit": 0,
+     "odorat": 0
+    },
+    "resistances": {
+     "acide": 0,
+     "contondant": 0,
+     "feu": 0,
+     "force": 0,
+     "foudre": 0,
+     "froid": 0,
+     "necrotique": 0,
+     "perforant": 0,
+     "poison": 0,
+     "psychique": 0,
+     "radiant": 0,
+     "tonnerre": 0,
+     "tranchant": 0
+    },
+    "taille": 1,
+    "type_creature": "humanoide",
+    "rang": "commun",
+    "comportement": "defensif",
+    "tirage": "plus_moins_2",
+    "groupe": {
+     "min": 1,
+     "max": 8
+    },
+    "description": "SRD 5.1 Éclaireur. Attaques multiples : 2. Perception +5, Discrétion +6, Survie +5 ; ouïe et vue aiguisées. Patrouille et interception."
+   }
+  },
+  {
+   "batiment": "caserne",
+   "cadence": "1d6 par semaine (habitants sans travail)",
+   "tri": "v1",
+   "solde_actuelle_po_jour": 2,
+   "solde_proposee_po_jour": 1.97,
+   "prime_po (10 jours de solde)": 19.67,
+   "po_par_100_points_et_par_jour": 1.97,
+   "fiche": {
+    "id": "soldat_brute",
+    "nom": "Brute",
+    "variante_de": "pnj_combattants",
+    "variante": "Brute",
+    "licence": "srd",
+    "version": "v1",
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "stats_combat": {
+     "ca": 11,
+     "pv_max": 32,
+     "des_de_vie": "5d8+10",
+     "bonus_attaque": 4,
+     "initiative": 0,
+     "energie_max": 0
+    },
+    "attaques": [
+     {
+      "nom": "Masse",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "contondant"
+     },
+     {
+      "nom": "Arbalète lourde",
+      "min": 1,
+      "max": 10,
+      "portee": 20,
+      "type_degats": "perforant"
+     }
+    ],
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 11,
+     "constitution": 14,
+     "intelligence": 10,
+     "sagesse": 10,
+     "charisme": 11
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "sens": {
+     "vision": 12,
+     "vision_nuit": 0,
+     "odorat": 0
+    },
+    "resistances": {
+     "acide": 0,
+     "contondant": 0,
+     "feu": 0,
+     "force": 0,
+     "foudre": 0,
+     "froid": 0,
+     "necrotique": 0,
+     "perforant": 0,
+     "poison": 0,
+     "psychique": 0,
+     "radiant": 0,
+     "tonnerre": 0,
+     "tranchant": 0
+    },
+    "taille": 1,
+    "type_creature": "humanoide",
+    "rang": "commun",
+    "comportement": "agressif",
+    "tirage": "plus_moins_2",
+    "groupe": {
+     "min": 1,
+     "max": 8
+    },
+    "description": "SRD 5.1 Malfrat (Thug). Attaques multiples : 2 au corps à corps. Tactique de meute (avantage si un allié est au contact de la cible)."
+   }
+  },
+  {
+   "batiment": "caserne (promotion)",
+   "cadence": "par promotion, pas par recrutement",
+   "tri": "v1",
+   "solde_actuelle_po_jour": 4.07,
+   "solde_proposee_po_jour": 4.07,
+   "prime_po (10 jours de solde)": 40.74,
+   "po_par_100_points_et_par_jour": 0.58,
+   "fiche": {
+    "id": "soldat_veteran",
+    "nom": "Vétéran",
+    "variante_de": "pnj_combattants",
+    "variante": "Vétéran",
+    "licence": "srd",
+    "version": "v1",
+    "fp": "3",
+    "xp_donnee": 700,
+    "stats_combat": {
+     "ca": 17,
+     "pv_max": 58,
+     "des_de_vie": "9d8+18",
+     "bonus_attaque": 5,
+     "initiative": 1,
+     "energie_max": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée longue",
+      "min": 4,
+      "max": 11,
+      "portee": 1,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Épée courte",
+      "min": 4,
+      "max": 9,
+      "portee": 1,
+      "type_degats": "perforant"
+     },
+     {
+      "nom": "Arbalète lourde",
+      "min": 2,
+      "max": 11,
+      "portee": 20,
+      "type_degats": "perforant"
+     }
+    ],
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 13,
+     "constitution": 14,
+     "intelligence": 10,
+     "sagesse": 11,
+     "charisme": 10
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "sens": {
+     "vision": 12,
+     "vision_nuit": 0,
+     "odorat": 0
+    },
+    "resistances": {
+     "acide": 0,
+     "contondant": 0,
+     "feu": 0,
+     "force": 0,
+     "foudre": 0,
+     "froid": 0,
+     "necrotique": 0,
+     "perforant": 0,
+     "poison": 0,
+     "psychique": 0,
+     "radiant": 0,
+     "tonnerre": 0,
+     "tranchant": 0
+    },
+    "taille": 1,
+    "type_creature": "humanoide",
+    "rang": "commun",
+    "comportement": "defensif",
+    "tirage": "plus_moins_2",
+    "groupe": {
+     "min": 1,
+     "max": 8
+    },
+    "description": "SRD 5.1 Vétéran (valeurs actuelles de la fiche PNJ combattants). Attaques multiples : 2 épée longue et 1 épée courte. Unité de référence de la garnison Validée."
+   }
+  },
+  {
+   "batiment": "donjon ou petit château",
+   "cadence": "1d4 par mois",
+   "tri": "v1",
+   "solde_actuelle_po_jour": 4.07,
+   "solde_proposee_po_jour": 4.07,
+   "prime_po (10 jours de solde)": 40.74,
+   "po_par_100_points_et_par_jour": 0.58,
+   "fiche": {
+    "id": "soldat_chevalier",
+    "nom": "Chevalier",
+    "variante_de": "pnj_combattants",
+    "variante": "Chevalier",
+    "licence": "srd",
+    "version": "v1",
+    "fp": "3",
+    "xp_donnee": 700,
+    "stats_combat": {
+     "ca": 18,
+     "pv_max": 52,
+     "des_de_vie": "8d8+16",
+     "bonus_attaque": 5,
+     "initiative": 0,
+     "energie_max": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée à deux mains",
+      "min": 5,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Arbalète lourde",
+      "min": 1,
+      "max": 10,
+      "portee": 20,
+      "type_degats": "perforant"
+     }
+    ],
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 11,
+     "constitution": 14,
+     "intelligence": 11,
+     "sagesse": 11,
+     "charisme": 15
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "sens": {
+     "vision": 12,
+     "vision_nuit": 0,
+     "odorat": 0
+    },
+    "resistances": {
+     "acide": 0,
+     "contondant": 0,
+     "feu": 0,
+     "force": 0,
+     "foudre": 0,
+     "froid": 0,
+     "necrotique": 0,
+     "perforant": 0,
+     "poison": 0,
+     "psychique": 0,
+     "radiant": 0,
+     "tonnerre": 0,
+     "tranchant": 0
+    },
+    "taille": 1,
+    "type_creature": "humanoide",
+    "rang": "commun",
+    "comportement": "defensif",
+    "tirage": "plus_moins_2",
+    "groupe": {
+     "min": 1,
+     "max": 8
+    },
+    "description": "SRD 5.1 Chevalier. Attaques multiples : 2. Brave (avantage contre la peur). Commandement (1 fois par repos court : +1d4 aux attaques et sauvegardes des alliés à 6 cases, 1 minute). Parade (réaction : +2 CA). Monté avec l'écurie."
+   }
+  },
+  {
+   "batiment": "tour de mage",
+   "cadence": "1 par mois (proposé, [05] n'a pas fixé la cadence)",
+   "tri": "v1",
+   "solde_actuelle_po_jour": 9.76,
+   "solde_proposee_po_jour": 9.76,
+   "prime_po (10 jours de solde)": 97.64,
+   "po_par_100_points_et_par_jour": 0.42,
+   "fiche": {
+    "id": "soldat_mage",
+    "nom": "Mage",
+    "variante_de": "pnj_mages",
+    "variante": "Mage",
+    "licence": "srd",
+    "version": "v1",
+    "fp": "6",
+    "xp_donnee": 2300,
+    "stats_combat": {
+     "ca": 12,
+     "pv_max": 40,
+     "des_de_vie": "9d8",
+     "bonus_attaque": 5,
+     "initiative": 2,
+     "energie_max": 57
+    },
+    "attaques": [
+     {
+      "nom": "Dague",
+      "min": 3,
+      "max": 6,
+      "portee": 1,
+      "type_degats": "perforant"
+     },
+     {
+      "nom": "Trait de feu",
+      "min": 2,
+      "max": 20,
+      "portee": 24,
+      "type_degats": "feu"
+     },
+     {
+      "nom": "Boule de feu",
+      "min": 8,
+      "max": 48,
+      "portee": 30,
+      "type_degats": "feu"
+     }
+    ],
+    "caracteristiques": {
+     "force": 9,
+     "dexterite": 14,
+     "constitution": 11,
+     "intelligence": 17,
+     "sagesse": 12,
+     "charisme": 11
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "sens": {
+     "vision": 12,
+     "vision_nuit": 0,
+     "odorat": 0
+    },
+    "resistances": {
+     "acide": 0,
+     "contondant": 0,
+     "feu": 0,
+     "force": 0,
+     "foudre": 0,
+     "froid": 0,
+     "necrotique": 0,
+     "perforant": 0,
+     "poison": 0,
+     "psychique": 0,
+     "radiant": 0,
+     "tonnerre": 0,
+     "tranchant": 0
+    },
+    "taille": 1,
+    "type_creature": "humanoide",
+    "rang": "commun",
+    "comportement": "prudent",
+    "tirage": "plus_moins_2",
+    "groupe": {
+     "min": 1,
+     "max": 8
+    },
+    "description": "SRD 5.1 Mage, lanceur de niveau 9 à l'Intelligence (DD 14, +6) ; mana 57 (points de sort D&D du niveau 9). Sorts : tours de magie trait de feu, lumière, main de mage, prestidigitation ; 1 détection de la magie, armure de mage (CA 15), projectile magique, bouclier ; 2 image miroir, pas brumeux ; 3 contresort, boule de feu, vol ; 4 invisibilité supérieure, tempête de grêle ; 5 cône de froid."
+   }
+  },
+  {
+   "batiment": "arène",
+   "cadence": "1 par mois (proposé)",
+   "tri": "patch",
+   "solde_actuelle_po_jour": 7.3,
+   "solde_proposee_po_jour": 7.3,
+   "prime_po (10 jours de solde)": 72.96,
+   "po_par_100_points_et_par_jour": 0.41,
+   "fiche": {
+    "id": "soldat_gladiateur",
+    "nom": "Gladiateur",
+    "variante_de": "pnj_combattants",
+    "variante": "Gladiateur",
+    "licence": "srd",
+    "version": "v1",
+    "fp": "5",
+    "xp_donnee": 1800,
+    "stats_combat": {
+     "ca": 16,
+     "pv_max": 112,
+     "des_de_vie": "15d8+45",
+     "bonus_attaque": 7,
+     "initiative": 0,
+     "energie_max": 0
+    },
+    "attaques": [
+     {
+      "nom": "Lance",
+      "min": 6,
+      "max": 16,
+      "portee": 1,
+      "type_degats": "perforant"
+     },
+     {
+      "nom": "Coup de bouclier",
+      "min": 3,
+      "max": 8,
+      "portee": 1,
+      "type_degats": "contondant"
+     }
+    ],
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 15,
+     "constitution": 16,
+     "intelligence": 10,
+     "sagesse": 12,
+     "charisme": 15
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "sens": {
+     "vision": 12,
+     "vision_nuit": 0,
+     "odorat": 0
+    },
+    "resistances": {
+     "acide": 0,
+     "contondant": 0,
+     "feu": 0,
+     "force": 0,
+     "foudre": 0,
+     "froid": 0,
+     "necrotique": 0,
+     "perforant": 0,
+     "poison": 0,
+     "psychique": 0,
+     "radiant": 0,
+     "tonnerre": 0,
+     "tranchant": 0
+    },
+    "taille": 1,
+    "type_creature": "humanoide",
+    "rang": "commun",
+    "comportement": "agressif",
+    "tirage": "plus_moins_2",
+    "groupe": {
+     "min": 1,
+     "max": 8
+    },
+    "description": "SRD 5.1 Gladiateur. Attaques multiples : 3 lance ou 2 lance et 1 coup de bouclier (renverse, DD 15). Brave, Brute (un dé de plus aux armes). Parade (+3 CA)."
+   }
+  }
+ ]
+}

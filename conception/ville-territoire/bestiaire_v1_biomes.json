@@ -1,0 +1,847 @@
+[
+ {
+  "nom": "Loup",
+  "sub": "Bêtes",
+  "biomes": [
+   "Plaines et prairies",
+   "Forêt tempérée"
+  ],
+  "fp": "1/4",
+  "gmin": 2,
+  "gmax": 6,
+  "rang": "commun",
+  "type": "bete"
+ },
+ {
+  "nom": "Ours (brun, noir, polaire)",
+  "sub": "Bêtes",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "commun",
+  "type": "bete"
+ },
+ {
+  "nom": "Sanglier",
+  "sub": "Bêtes",
+  "biomes": [
+   "Plaines et prairies"
+  ],
+  "fp": "1/4",
+  "gmin": 1,
+  "gmax": 4,
+  "rang": "commun",
+  "type": "bete"
+ },
+ {
+  "nom": "Lion",
+  "sub": "Bêtes",
+  "biomes": [
+   "Plaines et prairies"
+  ],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 5,
+  "rang": "commun",
+  "type": "bete"
+ },
+ {
+  "nom": "Hyène",
+  "sub": "Bêtes",
+  "biomes": [
+   "Plaines et prairies"
+  ],
+  "fp": "0",
+  "gmin": 3,
+  "gmax": 8,
+  "rang": "commun",
+  "type": "bete"
+ },
+ {
+  "nom": "Cheval (de selle, de trait, de guerre)",
+  "sub": "Bêtes",
+  "biomes": [
+   "Plaines et prairies"
+  ],
+  "fp": "1/4",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "commun",
+  "type": "bete"
+ },
+ {
+  "nom": "Aigle géant",
+  "sub": "Bêtes",
+  "biomes": [
+   "Montagnes"
+  ],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 2,
+  "rang": "commun",
+  "type": "bete"
+ },
+ {
+  "nom": "Araignée géante",
+  "sub": "Bêtes",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "commun",
+  "type": "bete"
+ },
+ {
+  "nom": "Licorne",
+  "sub": "Célestes",
+  "biomes": [
+   "Forêt ancienne et féerique"
+  ],
+  "fp": "5",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "elite",
+  "type": "celeste"
+ },
+ {
+  "nom": "Armure animée",
+  "sub": "Créatures artificielles",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 2,
+  "rang": "commun",
+  "type": "artificiel"
+ },
+ {
+  "nom": "Dragon rouge",
+  "sub": "Dragons",
+  "biomes": [
+   "Montagnes"
+  ],
+  "fp": "17",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "boss",
+  "type": "dragon"
+ },
+ {
+  "nom": "Dragon vert",
+  "sub": "Dragons",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "15",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "rare",
+  "type": "dragon"
+ },
+ {
+  "nom": "Dragon de cuivre",
+  "sub": "Dragons",
+  "biomes": [
+   "Collines"
+  ],
+  "fp": "14",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "rare",
+  "type": "dragon"
+ },
+ {
+  "nom": "Vouivre",
+  "sub": "Dragons",
+  "biomes": [
+   "Montagnes"
+  ],
+  "fp": "6",
+  "gmin": 1,
+  "gmax": 2,
+  "rang": "elite",
+  "type": "dragon"
+ },
+ {
+  "nom": "Dragon féerique",
+  "sub": "Dragons",
+  "biomes": [
+   "Forêt ancienne et féerique"
+  ],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "commun",
+  "type": "dragon"
+ },
+ {
+  "nom": "Gargouille",
+  "sub": "Élémentaires",
+  "biomes": [
+   "Montagnes"
+  ],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 4,
+  "rang": "commun",
+  "type": "elementaire"
+ },
+ {
+  "nom": "Dryade",
+  "sub": "Fées",
+  "biomes": [
+   "Forêt ancienne et féerique"
+  ],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "commun",
+  "type": "fee"
+ },
+ {
+  "nom": "Esprit follet (sprite)",
+  "sub": "Fées",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "1/4",
+  "gmin": 2,
+  "gmax": 6,
+  "rang": "commun",
+  "type": "fee"
+ },
+ {
+  "nom": "Lutin (pixie)",
+  "sub": "Fées",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "1/4",
+  "gmin": 2,
+  "gmax": 6,
+  "rang": "commun",
+  "type": "fee"
+ },
+ {
+  "nom": "Satyre",
+  "sub": "Fées",
+  "biomes": [
+   "Forêt ancienne et féerique"
+  ],
+  "fp": "1/2",
+  "gmin": 1,
+  "gmax": 4,
+  "rang": "commun",
+  "type": "fee"
+ },
+ {
+  "nom": "Chien esquiveur",
+  "sub": "Fées",
+  "biomes": [
+   "Forêt ancienne et féerique"
+  ],
+  "fp": "1/4",
+  "gmin": 3,
+  "gmax": 6,
+  "rang": "commun",
+  "type": "fee"
+ },
+ {
+  "nom": "Guenaude verte",
+  "sub": "Fées",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "3",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "commun",
+  "type": "fee"
+ },
+ {
+  "nom": "Géant des collines",
+  "sub": "Géants",
+  "biomes": [
+   "Collines"
+  ],
+  "fp": "5",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "elite",
+  "type": "geant"
+ },
+ {
+  "nom": "Géant de pierre",
+  "sub": "Géants",
+  "biomes": [
+   "Montagnes"
+  ],
+  "fp": "7",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "elite",
+  "type": "geant"
+ },
+ {
+  "nom": "Géant des nuages",
+  "sub": "Géants",
+  "biomes": [
+   "Montagnes"
+  ],
+  "fp": "9",
+  "gmin": 1,
+  "gmax": 2,
+  "rang": "elite",
+  "type": "geant"
+ },
+ {
+  "nom": "Ettin",
+  "sub": "Géants",
+  "biomes": [
+   "Collines"
+  ],
+  "fp": "4",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "commun",
+  "type": "geant"
+ },
+ {
+  "nom": "Ogre",
+  "sub": "Géants",
+  "biomes": [
+   "Collines"
+  ],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 4,
+  "rang": "commun",
+  "type": "geant"
+ },
+ {
+  "nom": "Troll",
+  "sub": "Géants",
+  "biomes": [
+   "Montagnes"
+  ],
+  "fp": "5",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "elite",
+  "type": "geant"
+ },
+ {
+  "nom": "PNJ combattants (garde, bandit, chef bandit, chevalier, vétéran, gladiateur, berserker)",
+  "sub": "Humanoïdes",
+  "biomes": [],
+  "fp": "3",
+  "gmin": 1,
+  "gmax": 6,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "PNJ discrets (éclaireur, espion, assassin)",
+  "sub": "Humanoïdes",
+  "biomes": [],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "PNJ civils (noble, roturier)",
+  "sub": "Humanoïdes",
+  "biomes": [],
+  "fp": "0",
+  "gmin": 1,
+  "gmax": 10,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "PNJ religieux (cultiste, fanatique, acolyte, prêtre, druide)",
+  "sub": "Humanoïdes",
+  "biomes": [],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 4,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "PNJ mages (mage, archimage)",
+  "sub": "Humanoïdes",
+  "biomes": [],
+  "fp": "6",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "elite",
+  "type": "humanoide"
+ },
+ {
+  "nom": "Gobelin",
+  "sub": "Humanoïdes",
+  "biomes": [
+   "Forêt tempérée",
+   "Collines"
+  ],
+  "fp": "1/4",
+  "gmin": 3,
+  "gmax": 8,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "Hobgobelin",
+  "sub": "Humanoïdes",
+  "biomes": [
+   "Collines"
+  ],
+  "fp": "1/2",
+  "gmin": 2,
+  "gmax": 8,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "Gobelours",
+  "sub": "Humanoïdes",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 4,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "Kobold",
+  "sub": "Humanoïdes",
+  "biomes": [
+   "Montagnes"
+  ],
+  "fp": "1/8",
+  "gmin": 4,
+  "gmax": 12,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "Gnoll",
+  "sub": "Humanoïdes",
+  "biomes": [
+   "Plaines et prairies"
+  ],
+  "fp": "1/2",
+  "gmin": 3,
+  "gmax": 8,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "Orc",
+  "sub": "Humanoïdes",
+  "biomes": [
+   "Collines"
+  ],
+  "fp": "1/2",
+  "gmin": 3,
+  "gmax": 10,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "Loup-garou",
+  "sub": "Humanoïdes",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "3",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "commun",
+  "type": "humanoide"
+ },
+ {
+  "nom": "Ankheg",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Plaines et prairies"
+  ],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 2,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Bulette",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Plaines et prairies"
+  ],
+  "fp": "5",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "elite",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Centaure",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Plaines et prairies"
+  ],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 6,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Chimère",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Collines"
+  ],
+  "fp": "6",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "elite",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Cocatrix",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Collines"
+  ],
+  "fp": "1/2",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Ettercap",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Griffon",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Plaines et prairies",
+   "Montagnes"
+  ],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 4,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Harpie",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Montagnes"
+  ],
+  "fp": "1",
+  "gmin": 2,
+  "gmax": 6,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Hippogriffe",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Collines"
+  ],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 4,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Hibours (owlbear)",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "3",
+  "gmin": 1,
+  "gmax": 2,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Manticore",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Collines"
+  ],
+  "fp": "3",
+  "gmin": 1,
+  "gmax": 2,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Mimique",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Roc",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Montagnes"
+  ],
+  "fp": "11",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "rare",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Worg",
+  "sub": "Monstruosités",
+  "biomes": [
+   "Forêt tempérée"
+  ],
+  "fp": "1/2",
+  "gmin": 2,
+  "gmax": 6,
+  "rang": "commun",
+  "type": "monstruosite"
+ },
+ {
+  "nom": "Sylvanien (treant)",
+  "sub": "Plantes",
+  "biomes": [
+   "Forêt ancienne et féerique"
+  ],
+  "fp": "9",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "elite",
+  "type": "plante"
+ },
+ {
+  "nom": "Arbre éveillé",
+  "sub": "Plantes",
+  "biomes": [
+   "Forêt ancienne et féerique"
+  ],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "commun",
+  "type": "plante"
+ },
+ {
+  "nom": "Brindilles malfaisantes (blights)",
+  "sub": "Plantes",
+  "biomes": [
+   "Forêt ancienne et féerique"
+  ],
+  "fp": "1/8",
+  "gmin": 3,
+  "gmax": 10,
+  "rang": "commun",
+  "type": "plante"
+ },
+ {
+  "nom": "Squelette",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "1/4",
+  "gmin": 2,
+  "gmax": 8,
+  "rang": "commun",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Zombie",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "1/4",
+  "gmin": 2,
+  "gmax": 10,
+  "rang": "commun",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Goule",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "1",
+  "gmin": 2,
+  "gmax": 6,
+  "rang": "commun",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Blême (ghast)",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 4,
+  "rang": "commun",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Ombre",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "1/2",
+  "gmin": 2,
+  "gmax": 6,
+  "rang": "commun",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Spectre",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "1",
+  "gmin": 1,
+  "gmax": 4,
+  "rang": "commun",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Nécrophage (wight)",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "3",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "commun",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Fantôme",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "4",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "commun",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Banshee",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "4",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "commun",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Liche",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "21",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "boss",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Demi-liche",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "18",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "boss",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Vampire",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "13",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "rare",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Feu follet",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Forêt ancienne et féerique"
+  ],
+  "fp": "2",
+  "gmin": 1,
+  "gmax": 3,
+  "rang": "commun",
+  "type": "mort_vivant"
+ },
+ {
+  "nom": "Chevalier de la mort",
+  "sub": "Morts-vivants",
+  "biomes": [
+   "Ruines, cimetières, tertres"
+  ],
+  "fp": "17",
+  "gmin": 1,
+  "gmax": 1,
+  "rang": "boss",
+  "type": "mort_vivant"
+ }
+]

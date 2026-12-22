@@ -1,0 +1,66 @@
+{
+ "titre": "La ruée vers l'or",
+ "intro": "Un prospecteur jure avoir trouvé de l'or près de {LIEU}.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "Un prospecteur montre des pépites dans les tavernes de {VILLE}.",
+   "journal": "De l'or à {LIEU} : un village de mineurs pousse en quelques jours.",
+   "quete": {
+    "offre": "On parle d'or dans les collines de {LIEU}. Allez planter notre bannière avant les autres.",
+    "accepter": "Ne traînez pas. Tout le monde a entendu la même rumeur.",
+    "refuser": "Quelqu'un d'autre le fera.",
+    "rappel": "Réclamer la mine de {LIEU} au nom de {VILLE}.",
+    "reussite": "La mine est à nous. Les mineurs travaillent déjà.",
+    "echec": "D'autres ont réclamé la mine avant nous."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": null,
+   "rumeur_7j": "On dit que l'or de {LIEU} n'arrive pas toujours à {VILLE}.",
+   "journal": "Des {BANDITS} attaquent les convois d'or.",
+   "quete": {
+    "offre": "Le dernier convoi n'est jamais arrivé. Celui-ci doit passer. Escortez-le.",
+    "accepter": "Il part demain. Gardez l'œil ouvert.",
+    "refuser": "Alors on perdra encore de l'or.",
+    "rappel": "Escorter le convoi d'or jusqu'à {VILLE}.",
+    "reussite": "L'or est arrivé. Voilà votre part.",
+    "echec": "Le convoi a été pris. Les mineurs commencent à partir."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": "Les mineurs de {LIEU} disent que les bandits préparent un gros coup.",
+   "rumeur_7j": "Les mineurs de {LIEU} ont vu des feux de camp sur la crête.",
+   "journal": "Les {BANDITS} attaquent le village de mineurs.",
+   "quete": {
+    "offre": "Ils reviennent en force. Si la mine tombe, elle devient leur repaire. Tenez-la.",
+    "accepter": "Les mineurs ont des pioches. Ils se battront avec vous.",
+    "refuser": "Alors la mine est perdue.",
+    "rappel": "Défendre le village de mineurs.",
+    "reussite": "Les bandits ont fui. La mine est sauvée.",
+    "echec": "La mine est tombée."
+   },
+   "choix": null,
+   "si_sautee": null
+  }
+ ],
+ "fins": {
+  "le_repaire": {
+   "journal": "La mine de {LIEU} est tombée aux mains des {BANDITS}.",
+   "epilogue": "Le village de mineurs a brûlé. La mine est devenue un repaire de bandits, et l'or sert à payer leurs lames."
+  },
+  "la_mine_prospere": {
+   "journal": "La mine de {LIEU} prospère.",
+   "epilogue": "L'or coule vers {VILLE}. Les coffres se remplissent, et les marchands ont trouvé un nouvel ami."
+  }
+ },
+ "id": "la_ruee_vers_l_or",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/la_ruee_vers_l_or.json, plus {heros}."
+}

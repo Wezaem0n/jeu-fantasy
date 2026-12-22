@@ -1,0 +1,274 @@
+
+P1  Rencontres moyennes ou difficiles pour 4 heros au milieu de l'anneau (bestiaire V1, 71 monstres)
+    especes = especes qui peuvent former ou mener une rencontre ; taille = individus moyens par groupe
+    variantes = compose + ages des dragons V1 et profils de PNJ (especes comptees par fiche d'origine)
+anneau niveau | fiche: esp. taille | bande: esp. taille | compose: esp. taille | variantes: esp. taille | biomes (compose / variantes)
+     1      5 |        28   2.8 |        28   2.8 |        31   2.1 |        34   2.2 | 6/6 / 6/6
+     2     15 |        28   2.0 |        28   2.0 |        33   2.0 |        36   2.0 | 6/6 / 6/6
+     3     25 |        18   2.7 |        18   2.7 |        28   2.7 |        32   2.7 | 6/6 / 6/6
+     4     35 |         8   2.4 |        15   2.8 |        19   2.6 |        23   2.6 | 6/6 / 6/6
+     5     45 |         7   1.6 |        11   1.7 |        14   2.1 |        19   2.1 | 6/6 / 6/6
+     6     55 |         8   1.8 |        10   1.9 |        14   2.0 |        17   2.0 | 6/6 / 6/6
+     7     65 |         8   1.4 |        10   1.8 |        13   1.9 |        14   2.0 | 5/6 / 6/6
+     8     75 |         7   1.4 |         8   1.8 |         9   1.9 |        12   1.9 | 5/6 / 6/6
+     9     85 |         4   1.0 |         5   1.4 |        10   1.8 |        12   1.9 | 2/6 / 6/6
+    10     95 |         2   1.0 |         3   2.2 |         8   2.1 |        11   2.0 | 2/6 / 6/6
+
+P2  Stock a poser par anneau (regle « variantes »), carte V1 de rayon 60, zones d'environ 27 cases
+anneau  cases  zones  groupes(Prog.)  taille  individus  groupes/zone  especes  part nommes  part sources
+     1    127      4             15     2.2         33           3.8       34           0%           20%
+     2    342     11             45     2.0         90           4.1       36           0%           18%
+     3    558     18             80     2.7        217           4.4       32           0%           24%
+     4    774     24            150     2.6        383           6.2       23           0%           21%
+     5    990     31            195     2.1        402           6.3       19           1%            1%
+     6   1206     38            240     2.0        477           6.3       17          15%            1%
+     7   1422     45            280     2.0        548           6.2       14          45%           17%
+     8   1638     52            325     1.9        633           6.2       12          58%           24%
+     9   1854     58            365     1.9        684           6.3       12          91%           22%
+    10   2070     65            410     2.0        803           6.3       11          88%           54%
+
+P3  Le stock tient-il sous la chasse de l'aventurier ? (moyenne de 30 graines)
+    stock mini = plus petit stock de depart sans aucune rencontre manquee ; reste = groupes au plus bas
+    sejour x2 = le joueur reste deux fois plus longtemps dans l'anneau et y joue deux fois plus
+anneau  Prog.  jouees  jours  taux  sources  stock mini  reste(Prog.) | sejour x2 : rencontres trouvees
+     1     15      18     12  0.17      20%          18             0 |        42%
+     2     45      54     36  0.13      18%          52             0 |        45%
+     3     80      90     60  0.08      24%          84             0 |        53%
+     4    150     126     84  0.06      21%         112            44 |        76%
+     5    195     162    108  0.04       1%         158            40 |        63%
+     6    240     198    132  0.04       1%         192            54 |        64%
+     7    280     234    156  0.02      17%         196            99 |        83%
+     8    325     270    180  0.02      24%         212           130 |        94%
+     9    365     306    204  0.01      22%         237           145 |        95%
+    10    410     342    228  0.02      54%         179           264 |       100%
+
+P4  Croissance de la ville : jour ou chaque niveau est atteint (- = pas atteint au jour 1 400)
+    attraction par jour : campement 2, hameau 5, village 15, bourg 20, ville 25, cite 30 ; x prosperite
+style                                               Hameau  Village  Bourg  Ville   Cite
+Batisseur (prosperite 1,25, ouvriers -50 %)             16       61    121    421   1221
+Equilibre (0,8, gouverne des le jour 20, -25 %)         38       91    151    464      -
+Marchand (0,7, jour 30)                                 48      101    172    529      -
+Aventurier (0,5, intendant novice, jour 40)             60      120    225    725      -
+    Lecture litterale du catalogue (habitants et conditions exiges avant de lancer le centre) :
+Batisseur (prosperite 1,25, ouvriers -50 %)             16       61    156    611   1779
+
+P5  L'or des 4 styles (tache 5.10) : tresor au jour donne / niveau de ville atteint
+    butin = tresors D&D de l'Economie (palier 1 : 19 po par rencontre, 2 : 190, 3 : 513, 4 : 3 700, +25 % de
+    tresor individuel) ; 30 % des habitants produisent 1,5 po de materiaux par jour (plafond de postes
+    selon le niveau), 10 % nourrissent la ville, les autres paient 1 pa ; surplus de materiaux vendu a 50 % ;
+    compagnons : 1 au jour 15, 2 au jour 50, 3 au jour 120 ; centre lance seulement si le tresor paie le
+    centre et autant pour les autres batiments du niveau (moitie or, moitie materiaux) ; logements 5 po
+  Compagnons a la solde, salaire actuel 2 + 0,1 x N2 :
+  style                     120               300               500               750              1200
+  Aventurier       5105 Village    -13687   Bourg     45129   Bourg    -53896   Bourg   1137521   Ville
+  Equilibre        6310 Village     -6256   Bourg      8211   Bourg     41292   Bourg    480878   Ville
+  Batisseur       -3311  Hameau    -25360  Hameau    -95156  Hameau   -252358  Hameau   -652038  Hameau
+  Marchand        -6065  Hameau    -75776  Hameau   -232477  Hameau   -556456  Hameau  -1492892  Hameau
+  Compagnons a la solde, salaire propose 3 x 1,06^N :
+  style                     120               300               500               750              1200
+  Aventurier      13007 Village      7068   Bourg    205809   Bourg    422199   Ville   2265301   Ville
+  Equilibre        2773 Village      1363   Bourg    139937   Bourg    387162   Ville   1005891   Ville
+  Batisseur         -31  Hameau     10623   Bourg     36300   Bourg    259437   Ville    395049   Ville
+  Marchand         -104  Hameau     -2630  Hameau    -24515  Hameau   -119779  Hameau   -679037  Hameau
+  Compagnons a la part (10 % du butin chacun) :
+  style                     120               300               500               750              1200
+  Aventurier       9907 Village      5724   Bourg    195417   Bourg    485460   Ville   2188120   Ville
+  Equilibre        1846 Village     47897   Bourg    135971   Bourg    400155   Ville   1022976   Ville
+  Batisseur         946  Hameau     17677   Bourg     63803   Bourg    322748   Ville    577798   Ville
+  Marchand            9  Hameau      9734   Bourg     20089   Bourg    191740   Ville    134204   Ville
+  Detail au jour 300 et 1 200 (po par jour, salaire actuel) : butin, ville (impots et ventes), salaires
+  Aventurier  J300 : butin    962, impots    318, salaires    727 | J1200 : butin   6938, impots    632, salaires   2946
+  Equilibre   J300 : butin    256, impots    333, salaires    480 | J1200 : butin   4995, impots    789, salaires   1948
+  Batisseur   J300 : butin    128, impots     15, salaires    343 | J1200 : butin    346, impots     15, salaires   1394
+  Marchand    J300 : butin     89, impots     17, salaires    669 | J1200 : butin    240, impots     17, salaires   2714
+  Batisseur (salaire propose) : leviers sur l'or de la ville -> jours d'arrivee aux niveaux
+    regles actuelles                       {'Hameau': 11, 'Village': 174, 'Bourg': 278, 'Ville': 720, 'Cite': 1768}
+    surplus vendu au prix local            {'Hameau': 11, 'Village': 167, 'Bourg': 265, 'Ville': 693, 'Cite': 1732}
+    2 fois plus de postes de production    {'Hameau': 11, 'Village': 165, 'Bourg': 248, 'Ville': 651, 'Cite': 1632}
+    les deux                               {'Hameau': 11, 'Village': 113, 'Bourg': 218, 'Ville': 599, 'Cite': 1538}
+  Marchand (salaire propose) : caravanes de luxe (800 po par jour chacune, a partir du jour 150)
+    0 caravane(s) : tresor J1200    -679037, plus bas releve    -679037, ville Hameau
+    1 caravane(s) : tresor J1200      93432, plus bas releve       -104, ville Ville
+    2 caravane(s) : tresor J1200     779845, plus bas releve       -104, ville Ville
+    3 caravane(s) : tresor J1200    1549688, plus bas releve       -104, ville Ville
+    4 caravane(s) : tresor J1200    2390488, plus bas releve       -104, ville Ville
+    5 caravane(s) : tresor J1200    3231288, plus bas releve       -104, ville Ville
+
+P6  Variante Cite au jour 1 200 : baisse du cout en or (salaire propose, Marchand avec 1 caravane)
+    k = prix des centres (moitie or, moitie materiaux) : 4 = Ville (50 000), 5 = Cite (500 000) ; jour Ville/Cite
+  variante                                        Aventurier   Equilibre   Batisseur    Marchand
+  prix actuels                                      696/2216    597/1657    720/1768    613/1699
+  Ville x0,5, Cite x0,5                             696/2216    520/1430    648/1555    613/1699
+  Ville x0,2, Cite x0,2                             696/2216    470/1420    592/1394    613/1699
+  Ville x0,1, Cite x0,1                             696/2216    470/1420    579/1380    613/1699
+  Ville et Cite x0,2, centre de Cite 700 j          696/2216    470/1420    592/1294    613/1699
+  Ville et Cite x0,2, centre de Cite 600 j          696/2216    470/1420    592/1194    613/1699
+  x0,2 + Hameau a Bourg x0,25                       696/2216    443/1393    521/1322    587/1673
+  idem + logements 2 po + soldats des le Bourg      696/2216    442/1392    459/1260    524/1609
+  Plancher sans or (P4), batisseur : centre de Cite 800 j -> 1221 ; 600 j -> 1021
+
+P7  Decision E4 : 12 monstres de FP 12 a 20 (2 par biome V1, rang elite propose) ; P1 a P3 refaits
+
+P1  Rencontres moyennes ou difficiles pour 4 heros au milieu de l'anneau (bestiaire V1, 71 monstres)
+    especes = especes qui peuvent former ou mener une rencontre ; taille = individus moyens par groupe
+    variantes = compose + ages des dragons V1 et profils de PNJ (especes comptees par fiche d'origine)
+anneau niveau | fiche: esp. taille | bande: esp. taille | compose: esp. taille | variantes: esp. taille | biomes (compose / variantes)
+     1      5 |        28   2.8 |        28   2.8 |        31   2.1 |        35   2.2 | 6/6 / 6/6
+     2     15 |        28   2.0 |        28   2.0 |        33   2.0 |        39   2.0 | 6/6 / 6/6
+     3     25 |        18   2.7 |        18   2.7 |        28   2.7 |        35   2.7 | 6/6 / 6/6
+     4     35 |         8   2.4 |        15   2.8 |        19   2.6 |        26   2.5 | 6/6 / 6/6
+     5     45 |         9   1.4 |        13   1.6 |        16   2.1 |        24   2.1 | 6/6 / 6/6
+     6     55 |        15   1.4 |        17   1.6 |        21   1.8 |        26   1.9 | 6/6 / 6/6
+     7     65 |        18   1.2 |        20   1.4 |        25   1.8 |        26   1.9 | 6/6 / 6/6
+     8     75 |        16   1.3 |        17   1.5 |        22   1.8 |        24   1.9 | 6/6 / 6/6
+     9     85 |        10   1.3 |        13   1.5 |        22   1.9 |        24   1.9 | 6/6 / 6/6
+    10     95 |         6   1.7 |        10   2.1 |        22   2.0 |        23   2.0 | 6/6 / 6/6
+
+P2  Stock a poser par anneau (regle « variantes »), carte V1 de rayon 60, zones d'environ 27 cases
+anneau  cases  zones  groupes(Prog.)  taille  individus  groupes/zone  especes  part nommes  part sources
+     1    127      4             15     2.2         33           3.8       35           0%           19%
+     2    342     11             45     2.0         90           4.1       39           0%           17%
+     3    558     18             80     2.7        218           4.4       35           0%           22%
+     4    774     24            150     2.5        379           6.2       26           0%           20%
+     5    990     31            195     2.1        400           6.3       24           1%            1%
+     6   1206     38            240     1.9        463           6.3       26          11%            3%
+     7   1422     45            280     1.9        532           6.2       26          21%           24%
+     8   1638     52            325     1.9        620           6.2       24          23%           33%
+     9   1854     58            365     1.9        707           6.3       24          36%           20%
+    10   2070     65            410     2.0        813           6.3       23          32%           22%
+
+P3  Le stock tient-il sous la chasse de l'aventurier ? (moyenne de 30 graines)
+    stock mini = plus petit stock de depart sans aucune rencontre manquee ; reste = groupes au plus bas
+    sejour x2 = le joueur reste deux fois plus longtemps dans l'anneau et y joue deux fois plus
+anneau  Prog.  jouees  jours  taux  sources  stock mini  reste(Prog.) | sejour x2 : rencontres trouvees
+     1     15      18     12  0.17      19%          18             1 |        39%
+     2     45      54     36  0.13      17%          52             0 |        44%
+     3     80      90     60  0.08      22%          85             1 |        52%
+     4    150     126     84  0.06      20%         113            43 |        75%
+     5    195     162    108  0.04       1%         158            41 |        63%
+     6    240     198    132  0.04       3%         188            58 |        66%
+     7    280     234    156  0.02      24%         187           113 |        91%
+     8    325     270    180  0.01      33%         197           150 |       100%
+     9    365     306    204  0.01      20%         242           138 |        92%
+    10    410     342    228  0.01      22%         261           169 |        96%
+  Especes non nommees (commun ou elite) qui menent une rencontre, par biome :
+    anneau  8 : Plaines 4 Forêt 5 Collines 4 Montagnes 7 Ruines 4 Forêt 5
+    anneau  9 : Plaines 3 Forêt 3 Collines 3 Montagnes 5 Ruines 3 Forêt 3
+    anneau 10 : Plaines 3 Forêt 3 Collines 3 Montagnes 4 Ruines 3 Forêt 3
+
+P8  Raids (tache 5.5) : 1 tirage par mois (10 % + 1 % par 1 000 po, 50 % au plus), raid = P/2 ;
+    D2 : raid JOUE si un heros est la (chance 1 - efficacite du style ; estime ici par (heros + garnison x murs)),
+    CALCULE sinon (garnison x murs seule) ; victoire = (1,3r)^1,6/(1+..) ([02], forme en points bruts) ;
+    raid perdu = 4 po par point du raid + 10 % du tresor ; 200 graines, jours 30 a 1 200
+  garnison de la Progression (4 gardes + veterans) :
+    Aventurier  raids subis  17.5   repousses  40%   or perdu    1107772
+    Equilibre   raids subis  15.8   repousses  86%   or perdu     187831
+    Batisseur   raids subis  14.6   repousses  95%   or perdu      45931
+    Marchand    raids subis  16.8   repousses  37%   or perdu     811852
+  garnison = 0.5 x raid du jour (en points) :
+    Aventurier  raids subis  17.5   repousses  80%   or perdu     381541
+    Equilibre   raids subis  15.8   repousses  84%   or perdu     226130
+    Batisseur   raids subis  14.6   repousses  85%   or perdu     165655
+    Marchand    raids subis  16.8   repousses  84%   or perdu     184515
+  garnison = 0.75 x raid du jour (en points) :
+    Aventurier  raids subis  17.5   repousses  87%   or perdu     246035
+    Equilibre   raids subis  15.8   repousses  90%   or perdu     145314
+    Batisseur   raids subis  14.6   repousses  90%   or perdu     100030
+    Marchand    raids subis  16.8   repousses  90%   or perdu     118005
+  garnison = 1.0 x raid du jour (en points) :
+    Aventurier  raids subis  17.5   repousses  91%   or perdu     149288
+    Equilibre   raids subis  15.8   repousses  93%   or perdu      89556
+    Batisseur   raids subis  14.6   repousses  93%   or perdu      66234
+    Marchand    raids subis  16.8   repousses  93%   or perdu      77168
+  garnison = 1 x raid, aucun raid avant le jour 60 :
+    Aventurier  raids subis  17.2   repousses  91%   or perdu     148488
+    Equilibre   raids subis  15.4   repousses  93%   or perdu      93757
+    Batisseur   raids subis  14.4   repousses  93%   or perdu      68191
+    Marchand    raids subis  16.6   repousses  93%   or perdu      75793
+  Valide 1er dec. : garnison = max(Progression, 1 x raid du jour) :
+    Aventurier  raids subis  17.5   repousses  91%   or perdu     149288
+    Equilibre   raids subis  15.8   repousses  93%   or perdu      89556
+    Batisseur   raids subis  14.6   repousses  95%   or perdu      45903
+    Marchand    raids subis  16.8   repousses  93%   or perdu      77168
+  Garnison = 1 x raid en veterans (FP 3, 700 points, 4 po par jour) :
+    jour    60 : raid     550 points ->   0.8 veterans,    3.1 po par jour
+    jour   120 : raid    1236 points ->   1.8 veterans,    7.1 po par jour
+    jour   300 : raid    3600 points ->   5.1 veterans,   20.6 po par jour
+    jour   750 : raid    8412 points ->  12.0 veterans,   48.1 po par jour
+    jour  1200 : raid   13000 points ->  18.6 veterans,   74.3 po par jour
+
+P9  Villes PNJ (21 types V1), 12 villages au depart, 40 mois, 200 graines
+    croissance +0,5 % x croissance par mois (plafond population_max) ; colonie a 2 % x expansion par mois
+    au plafond (par_carte_max respecte) ; raid d'un village hostile : 1 % x agressivite par mois
+    villages au mois 40 : 18.9 ; colonies : 6.9 ; raids entre villages : 16.8 ; detruits : 0.0 ; population x1.80 ; hostiles 4.0 -> 7.5
+
+P10 L'or des 4 styles refait (1er dec.) : salaire 3 x 1,06^N, Ville et Cite x0,2, palais 600 j,
+    1,3 rencontre par tour, garnison = max(Progression, raid du jour), raids de 5.5, Marchand 1 caravane ;
+    moyenne de 50 graines ; jours negatifs = jours apres le 60e avec un tresor < 0
+  style            J300       J750       J1200  Ville   Cite  neg.  plus bas  raids perdus     pille  revenu/j depense/j J1200 en jours de revenu
+  Aventurier      49587     200625     2542467    696      -     0         0   17.9    1.6    148648      7898      3105        322
+  Equilibre       43513     363630     1645879    482   1424     0        -0   16.8    1.1     79107      6954      1203        237
+  Batisseur        7052     136620     1141349    619   1220    73       -54   15.0    0.8     43347      3677       721        310
+  Marchand        86008     334391      782830    616   1701    91     -1582   17.7    1.3     81357      3248      2506        241
+
+P11 Densite des anneaux 8 a 10 (liste D4 comprise) : condition de [01] = au moins 0,15 groupe par case
+    pour tenir 1,3 rencontre par tour ; chasse a 1,3 rencontre par tour pendant le sejour de la Progression
+anneau  cases  stock  depart/case | jouees  plus bas  plus bas/case  moyenne sejour | stock pour 0,15 au plus bas
+     8   1638    325        0.198 |    234       172          0.105           0.152 |        400
+     9   1854    365        0.197 |    265       168          0.091           0.144 |        480
+    10   2070    410        0.198 |    296       200          0.097           0.147 |        525
+
+P12 L'or des 4 styles refait (10 dec.) : comme P10, plus saisons (arrivees, chantiers d'hiver a 75 %),
+    moitie des compagnons a la part, objets magiques des amas revendus (moitie, a 50 %) ;
+    achats = objets magiques achetes chaque mois au-dela d'une reserve (tour de mage, academie, palais) ;
+    fabrication = carte fin de partie (tres rare a l'academie 20 000 po / 125 j, legendaire au palais 100 000 po / 250 j)
+    moyenne de 30 graines ; Cite = jour median (course de 1 800 jours) ; J1200 en jours de revenu final
+  7 dec. (P10), Cite, caravane :
+    Aventurier  J1200     2555605  Ville   696  Cite     -  achats         0  fabrication        0  plus bas        0  jours neg.    0  =   324 jours de revenu
+    Equilibre   J1200     1654914  Ville   481  Cite  1424  achats         0  fabrication        0  plus bas        0  jours neg.    0  =   238 jours de revenu
+    Batisseur   J1200     1142841  Ville   619  Cite  1220  achats         0  fabrication        0  plus bas      -54  jours neg.   73  =   311 jours de revenu
+    Marchand    J1200      779870  Ville   616  Cite  1701  achats         0  fabrication        0  plus bas    -1582  jours neg.   91  =   240 jours de revenu
+  10 dec. sans puits, Cite, caravane :
+    Aventurier  J1200     3077617  Ville   710  Cite     -  achats         0  fabrication        0  plus bas        0  jours neg.    0  =   414 jours de revenu
+    Equilibre   J1200     1819440  Ville   502  Cite  1446  achats         0  fabrication        0  plus bas        0  jours neg.    0  =   283 jours de revenu
+    Batisseur   J1200     1303568  Ville   600  Cite  1246  achats         0  fabrication        0  plus bas      -39  jours neg.   31  =   350 jours de revenu
+    Marchand    J1200     1208234  Ville   587  Cite  1672  achats         0  fabrication        0  plus bas      -21  jours neg.   30  =   370 jours de revenu
+  10 dec. + achats, Cite, caravane :
+    Aventurier  J1200     2961745  Ville   710  Cite     -  achats    120250  fabrication        0  plus bas        0  jours neg.    0  =   399 jours de revenu
+    Equilibre   J1200     1686964  Ville   502  Cite  1446  achats    136617  fabrication        0  plus bas        0  jours neg.    0  =   262 jours de revenu
+    Batisseur   J1200     1193419  Ville   600  Cite  1246  achats    113208  fabrication        0  plus bas      -39  jours neg.   31  =   320 jours de revenu
+    Marchand    J1200     1074230  Ville   587  Cite  1672  achats    138625  fabrication        0  plus bas      -21  jours neg.   30  =   329 jours de revenu
+  10 dec. + achats + fabrication, Cite, caravane :
+    Aventurier  J1200     2885852  Ville   710  Cite     -  achats    120042  fabrication    78400  plus bas        0  jours neg.    0  =   388 jours de revenu
+    Equilibre   J1200     1597629  Ville   502  Cite  1446  achats    132867  fabrication    96027  plus bas        0  jours neg.    0  =   248 jours de revenu
+    Batisseur   J1200     1115363  Ville   600  Cite  1246  achats    112792  fabrication    79797  plus bas      -39  jours neg.   31  =   299 jours de revenu
+    Marchand    J1200      979386  Ville   587  Cite  1672  achats    138625  fabrication    97808  plus bas      -21  jours neg.   30  =   300 jours de revenu
+  10 dec. + achats, sans Cite, caravane :
+    Aventurier  J1200     3146224  Ville   710  Cite     -  achats    120250  fabrication        0  plus bas        0  jours neg.    0  =   423 jours de revenu
+    Equilibre   J1200     1852533  Ville   502  Cite     -  achats    156825  fabrication        0  plus bas        0  jours neg.    0  =   288 jours de revenu
+    Batisseur   J1200     1359516  Ville   600  Cite     -  achats    133000  fabrication        0  plus bas      -39  jours neg.   31  =   365 jours de revenu
+    Marchand    J1200     1258229  Ville   587  Cite     -  achats    139250  fabrication        0  plus bas      -21  jours neg.   30  =   385 jours de revenu
+  10 dec. + achats + fabrication, sans Cite, caravane :
+    Aventurier  J1200     3070144  Ville   710  Cite     -  achats    120250  fabrication    78400  plus bas        0  jours neg.    0  =   413 jours de revenu
+    Equilibre   J1200     1744483  Ville   502  Cite     -  achats    156825  fabrication   111600  plus bas        0  jours neg.    0  =   271 jours de revenu
+    Batisseur   J1200     1265217  Ville   600  Cite     -  achats    132792  fabrication    95883  plus bas      -39  jours neg.   31  =   339 jours de revenu
+    Marchand    J1200     1163136  Ville   587  Cite     -  achats    139250  fabrication    98080  plus bas      -21  jours neg.   30  =   356 jours de revenu
+  variante : academie a 1d2 tres rares, + fabrication, Cite, caravane :
+    Aventurier  J1200     2159512  Ville   710  Cite     -  achats    869100  fabrication    78299  plus bas        0  jours neg.    0  =   291 jours de revenu
+    Equilibre   J1200      788820  Ville   502  Cite  1446  achats    967533  fabrication    95909  plus bas        0  jours neg.    0  =   123 jours de revenu
+    Batisseur   J1200      429692  Ville   600  Cite  1246  achats    807000  fabrication    79765  plus bas      -39  jours neg.   31  =   115 jours de revenu
+    Marchand    J1200      208144  Ville   587  Cite  1672  achats    936200  fabrication    96571  plus bas      -21  jours neg.   30  =    64 jours de revenu
+  variante : academie a 1d2 tres rares, + fabrication, sans Cite, caravane :
+    Aventurier  J1200     2332500  Ville   710  Cite     -  achats    881000  fabrication    78400  plus bas        0  jours neg.    0  =   314 jours de revenu
+    Equilibre   J1200      780610  Ville   502  Cite     -  achats   1152833  fabrication   110885  plus bas        0  jours neg.    0  =   121 jours de revenu
+    Batisseur   J1200      442593  Ville   600  Cite     -  achats    966800  fabrication    95797  plus bas      -39  jours neg.   31  =   119 jours de revenu
+    Marchand    J1200      257440  Ville   587  Cite     -  achats   1073900  fabrication    98048  plus bas      -21  jours neg.   30  =    79 jours de revenu
+  variante : academie a 1d2 tres rares + objets aux paliers 3-4, + fabrication, Cite, caravane :
+    Aventurier  J1200     1311722  Ville   710  Cite     -  achats    792600  fabrication    76379  plus bas        0  jours neg.    0  =   238 jours de revenu
+    Equilibre   J1200      554156  Ville   502  Cite  1446  achats    906333  fabrication    92784  plus bas        0  jours neg.    0  =   110 jours de revenu
+    Batisseur   J1200      394951  Ville   600  Cite  1246  achats    807000  fabrication    79765  plus bas      -39  jours neg.   31  =   109 jours de revenu
+    Marchand    J1200      208077  Ville   587  Cite  1672  achats    936200  fabrication    96571  plus bas      -21  jours neg.   30  =    65 jours de revenu
+  10 dec. + achats, Cite, sans caravane :
+    Marchand    J1200      243147  Ville   749  Cite  1763  achats     42033  fabrication        0  plus bas      -22  jours neg.   70  =   104 jours de revenu
+  10 dec. + achats, sans Cite, sans caravane :
+    Marchand    J1200      351287  Ville   749  Cite     -  achats     78908  fabrication        0  plus bas      -22  jours neg.   70  =   150 jours de revenu

@@ -1,0 +1,197 @@
+Entrée d'anneau (1000 combats par case, Mort rare). Groupe prévu pour 4 héros D&D 2p-1 ; joueur entrant D&D 2p-2 en duo ou trio.
+Fiches monstres D&D 2024 (SRD 5.2.1). Jauge 2024 du duo ou du trio : favorable >= 1,5 ; incertain >= 1,0 ; défavorable < 1,0 (Proposée, sim_combat.py). Comparaison 2014 : resultats_entree_anneau_2014.txt.
+
+== Anneau 1 : groupes pour 4 héros D&D 1 (moyenne 200 XP ajustés, difficile 300) ; entrée D&D 1 ==
+groupe                          XP aj. type       équipe       jauge bande         vict.   déf. morts/1000
+2 loup                             150 moyenne    duo G+C       1.50 favorable     86.7%  13.3%        0.0
+2 loup                             150 moyenne    duo G+M       1.50 favorable     96.8%   3.2%        0.0
+2 loup                             150 moyenne    trio G+M+C    2.25 favorable    100.0%   0.0%        0.0
+2 loup                             150 moyenne    trio G+C+R    2.25 favorable     99.8%   0.2%        0.0
+3 gobelin                          300 difficile  duo G+C       1.00 incertain     65.0%  35.0%        0.0
+3 gobelin                          300 difficile  duo G+M       1.00 incertain     74.0%  26.0%        0.0
+3 gobelin                          300 difficile  trio G+M+C    1.50 favorable     91.6%   8.4%        0.0
+3 gobelin                          300 difficile  trio G+C+R    1.50 favorable     91.9%   8.1%        0.0
+1 orc + 1 gobelin                  225 moyenne    duo G+C       1.00 incertain     73.7%  26.3%        1.0
+1 orc + 1 gobelin                  225 moyenne    duo G+M       1.00 incertain     80.0%  20.0%        2.0
+1 orc + 1 gobelin                  225 moyenne    trio G+M+C    1.50 favorable     96.1%   3.9%        2.0
+1 orc + 1 gobelin                  225 moyenne    trio G+C+R    1.50 favorable     94.7%   5.3%        0.0
+3 zombie                           300 difficile  duo G+C       1.00 incertain     70.2%  29.8%        0.0
+3 zombie                           300 difficile  duo G+M       1.00 incertain     76.2%  23.8%        0.0
+3 zombie                           300 difficile  trio G+M+C    1.50 favorable     94.6%   5.4%        0.0
+3 zombie                           300 difficile  trio G+C+R    1.50 favorable     98.1%   1.9%        0.0
+3 loup                             300 difficile  duo G+C       1.00 incertain     64.3%  35.7%        0.0
+3 loup                             300 difficile  duo G+M       1.00 incertain     90.3%   9.7%        0.0
+3 loup                             300 difficile  trio G+M+C    1.50 favorable     97.9%   2.1%        0.0
+3 loup                             300 difficile  trio G+C+R    1.50 favorable     96.4%   3.6%        0.0
+2 orc                              300 difficile  duo G+C       0.75 défavorable   54.1%  45.9%        1.0
+2 orc                              300 difficile  duo G+M       0.75 défavorable   70.1%  29.9%        2.0
+2 orc                              300 difficile  trio G+M+C    1.12 incertain     91.8%   8.2%        2.0
+2 orc                              300 difficile  trio G+C+R    1.12 incertain     87.5%  12.5%        1.0
+4 gobelin                          400 difficile  duo G+C       0.75 défavorable   45.7%  54.3%        0.0
+4 gobelin                          400 difficile  duo G+M       0.75 défavorable   56.7%  43.3%        0.0
+4 gobelin                          400 difficile  trio G+M+C    1.12 incertain     74.5%  25.5%        0.0
+4 gobelin                          400 difficile  trio G+C+R    1.12 incertain     77.4%  22.6%        0.0
+
+== Anneau 2 : groupes pour 4 héros D&D 3 (moyenne 600 XP ajustés, difficile 900) ; entrée D&D 2 ==
+groupe                          XP aj. type       équipe       jauge bande         vict.   déf. morts/1000
+3 orc                              600 moyenne    duo G+C       1.00 incertain     64.5%  35.5%        0.0
+3 orc                              600 moyenne    duo G+M       1.00 incertain     80.2%  19.8%        0.0
+3 orc                              600 moyenne    trio G+M+C    1.50 favorable     94.1%   5.9%        0.0
+3 orc                              600 moyenne    trio G+C+R    1.50 favorable     93.3%   6.7%        0.0
+6 loup                             600 moyenne    duo G+C       1.00 incertain     50.5%  49.5%        0.0
+6 loup                             600 moyenne    duo G+M       1.00 incertain     86.5%  13.5%        0.0
+6 loup                             600 moyenne    trio G+M+C    1.50 favorable     94.9%   5.1%        0.0
+6 loup                             600 moyenne    trio G+C+R    1.50 favorable     84.8%  15.2%        0.0
+3 worg                             600 moyenne    duo G+C       1.00 incertain     49.6%  50.4%        0.0
+3 worg                             600 moyenne    duo G+M       1.00 incertain     85.8%  14.2%        0.0
+3 worg                             600 moyenne    trio G+M+C    1.50 favorable     95.7%   4.3%        0.0
+3 worg                             600 moyenne    trio G+C+R    1.50 favorable     88.1%  11.9%        0.0
+2 araignee                         600 moyenne    duo G+C       0.75 défavorable   52.9%  47.1%        0.0
+2 araignee                         600 moyenne    duo G+M       0.75 défavorable   78.0%  22.0%        0.0
+2 araignee                         600 moyenne    trio G+M+C    1.12 incertain     93.3%   6.7%        0.0
+2 araignee                         600 moyenne    trio G+C+R    1.12 incertain     92.7%   7.3%        0.0
+1 ogre + 1 orc                     825 moyenne    duo G+C       0.55 défavorable   57.0%  43.0%        0.0
+1 ogre + 1 orc                     825 moyenne    duo G+M       0.55 défavorable   63.4%  36.6%        1.0
+1 ogre + 1 orc                     825 moyenne    trio G+M+C    0.82 défavorable   88.5%  11.5%        0.0
+1 ogre + 1 orc                     825 moyenne    trio G+C+R    0.82 défavorable   88.9%  11.1%        0.0
+4 hobgobelin                       800 moyenne    duo G+C       0.75 défavorable   24.4%  75.6%        0.0
+4 hobgobelin                       800 moyenne    duo G+M       0.75 défavorable   57.8%  42.2%        0.0
+4 hobgobelin                       800 moyenne    trio G+M+C    1.12 incertain     71.6%  28.4%        0.0
+4 hobgobelin                       800 moyenne    trio G+C+R    1.12 incertain     53.0%  47.0%        0.0
+4 gnoll                            800 moyenne    duo G+C       0.75 défavorable   42.1%  57.9%        0.0
+4 gnoll                            800 moyenne    duo G+M       0.75 défavorable   78.2%  21.8%        0.0
+4 gnoll                            800 moyenne    trio G+M+C    1.12 incertain     91.8%   8.2%        0.0
+4 gnoll                            800 moyenne    trio G+C+R    1.12 incertain     80.8%  19.2%        0.0
+4 orc                              800 moyenne    duo G+C       0.75 défavorable   46.7%  53.3%        0.0
+4 orc                              800 moyenne    duo G+M       0.75 défavorable   69.0%  31.0%        0.0
+4 orc                              800 moyenne    trio G+M+C    1.12 incertain     88.8%  11.2%        0.0
+4 orc                              800 moyenne    trio G+C+R    1.12 incertain     81.2%  18.8%        0.0
+
+== Anneau 3 : groupes pour 4 héros D&D 5 (moyenne 2000 XP ajustés, difficile 3000) ; entrée D&D 4 ==
+groupe                          XP aj. type       équipe       jauge bande         vict.   déf. morts/1000
+3 ogre                            2700 moyenne    duo G+C       0.56 défavorable   13.7%  86.3%        0.0
+3 ogre                            2700 moyenne    duo G+M       0.56 défavorable   42.1%  57.9%        0.0
+3 ogre                            2700 moyenne    trio G+M+C    0.83 défavorable   70.2%  29.8%        0.0
+3 ogre                            2700 moyenne    trio G+C+R    0.83 défavorable   69.9%  30.1%        0.0
+2 hibours                         2100 moyenne    duo G+C       0.54 défavorable    2.5%  97.5%        0.0
+2 hibours                         2100 moyenne    duo G+M       0.54 défavorable   16.4%  83.6%        0.0
+2 hibours                         2100 moyenne    trio G+M+C    0.80 défavorable   42.1%  57.9%        0.0
+2 hibours                         2100 moyenne    trio G+C+R    0.80 défavorable   51.3%  48.7%        0.0
+2 manticore                       2100 moyenne    duo G+C       0.54 défavorable    4.4%  95.6%        0.0
+2 manticore                       2100 moyenne    duo G+M       0.54 défavorable   28.4%  71.6%        0.0
+2 manticore                       2100 moyenne    trio G+M+C    0.80 défavorable   62.6%  37.4%        0.0
+2 manticore                       2100 moyenne    trio G+C+R    0.80 défavorable   76.9%  23.1%        0.0
+2 veteran                         2100 moyenne    duo G+C       0.54 défavorable    1.5%  98.5%        0.0
+2 veteran                         2100 moyenne    duo G+M       0.54 défavorable   24.2%  75.8%        0.0
+2 veteran                         2100 moyenne    trio G+M+C    0.80 défavorable   49.3%  50.7%        0.0
+2 veteran                         2100 moyenne    trio G+C+R    0.80 défavorable   64.9%  35.1%        0.0
+1 troll                           1800 moyenne    duo G+C       0.42 défavorable    0.0% 100.0%        0.0
+1 troll                           1800 moyenne    duo G+M       0.42 défavorable    0.5%  99.5%        0.0
+1 troll                           1800 moyenne    trio G+M+C    0.62 défavorable    5.0%  95.0%        0.0
+1 troll                           1800 moyenne    trio G+C+R    0.62 défavorable    0.9%  99.1%        0.0
+2 ettin                           3300 difficile  duo G+C       0.34 défavorable    0.0% 100.0%        0.0
+2 ettin                           3300 difficile  duo G+M       0.34 défavorable    0.0% 100.0%        0.0
+2 ettin                           3300 difficile  trio G+M+C    0.51 défavorable    0.0% 100.0%        0.0
+2 ettin                           3300 difficile  trio G+C+R    0.51 défavorable    1.3%  98.7%        0.0
+5 ours                            2000 moyenne    duo G+C       0.75 défavorable   29.0%  71.0%        0.0
+5 ours                            2000 moyenne    duo G+M       0.75 défavorable   65.0%  35.0%        0.0
+5 ours                            2000 moyenne    trio G+M+C    1.12 incertain     79.2%  20.8%        0.0
+5 ours                            2000 moyenne    trio G+C+R    1.12 incertain     73.7%  26.3%        0.0
+
+== Anneau 4 : groupes pour 4 héros D&D 7 (moyenne 3000 XP ajustés, difficile 4400) ; entrée D&D 6 ==
+groupe                          XP aj. type       équipe       jauge bande         vict.   déf. morts/1000
+2 ettin                           3300 moyenne    duo G+C       0.91 défavorable    6.3%  93.7%        0.0
+2 ettin                           3300 moyenne    duo G+M       0.91 défavorable   51.4%  48.6%        0.0
+2 ettin                           3300 moyenne    trio G+M+C    1.36 incertain     95.5%   4.5%        0.0
+2 ettin                           3300 moyenne    trio G+C+R    1.36 incertain     68.1%  31.9%        0.0
+3 manticore                       4200 moyenne    duo G+C       0.95 défavorable   59.9%  40.1%        0.0
+3 manticore                       4200 moyenne    duo G+M       0.95 défavorable   98.4%   1.6%        0.0
+3 manticore                       4200 moyenne    trio G+M+C    1.43 incertain     99.9%   0.1%        0.0
+3 manticore                       4200 moyenne    trio G+C+R    1.43 incertain     96.5%   3.5%        0.0
+3 hibours                         4200 moyenne    duo G+C       0.95 défavorable   42.2%  57.8%        0.0
+3 hibours                         4200 moyenne    duo G+M       0.95 défavorable   92.4%   7.6%        0.0
+3 hibours                         4200 moyenne    trio G+M+C    1.43 incertain     99.6%   0.4%        0.0
+3 hibours                         4200 moyenne    trio G+C+R    1.43 incertain     84.8%  15.2%        0.0
+3 veteran                         4200 moyenne    duo G+C       0.95 défavorable   50.7%  49.3%        0.0
+3 veteran                         4200 moyenne    duo G+M       0.95 défavorable   96.1%   3.9%        0.0
+3 veteran                         4200 moyenne    trio G+M+C    1.43 incertain     99.6%   0.4%        0.0
+3 veteran                         4200 moyenne    trio G+C+R    1.43 incertain     93.2%   6.8%        0.0
+1 geant_pierre                    2900 moyenne    duo G+C       0.69 défavorable    8.8%  91.2%        0.0
+1 geant_pierre                    2900 moyenne    duo G+M       0.69 défavorable    6.6%  93.4%        0.0
+1 geant_pierre                    2900 moyenne    trio G+M+C    1.03 incertain     45.9%  54.1%        0.0
+1 geant_pierre                    2900 moyenne    trio G+C+R    1.03 incertain     72.6%  27.4%        0.0
+1 geant_collines + 2 ogre         5400 difficile  duo G+C       0.74 défavorable   20.2%  79.8%        0.0
+1 geant_collines + 2 ogre         5400 difficile  duo G+M       0.74 défavorable   65.5%  34.5%        0.0
+1 geant_collines + 2 ogre         5400 difficile  trio G+M+C    1.11 incertain     90.3%   9.7%        0.0
+1 geant_collines + 2 ogre         5400 difficile  trio G+C+R    1.11 incertain     57.8%  42.2%        0.0
+2 troll                           5400 difficile  duo G+C       0.56 défavorable    0.5%  99.5%        0.0
+2 troll                           5400 difficile  duo G+M       0.56 défavorable   71.0%  29.0%        0.0
+2 troll                           5400 difficile  trio G+M+C    0.83 défavorable   96.3%   3.7%        0.0
+2 troll                           5400 difficile  trio G+C+R    0.83 défavorable   34.1%  65.9%        0.0
+
+== Anneau 5 : groupes pour 4 héros D&D 9 (moyenne 4400 XP ajustés, difficile 6400) ; entrée D&D 8 ==
+groupe                          XP aj. type       équipe       jauge bande         vict.   déf. morts/1000
+2 troll                           5400 moyenne    duo G+C       0.94 défavorable   28.9%  71.1%        0.0
+2 troll                           5400 moyenne    duo G+M       0.94 défavorable   95.1%   4.9%        0.0
+2 troll                           5400 moyenne    trio G+M+C    1.42 incertain     99.9%   0.1%        0.0
+2 troll                           5400 moyenne    trio G+C+R    1.42 incertain     95.1%   4.9%        0.0
+2 geant_collines                  5400 moyenne    duo G+C       0.94 défavorable   19.2%  80.8%        0.0
+2 geant_collines                  5400 moyenne    duo G+M       0.94 défavorable   48.9%  51.1%        0.0
+2 geant_collines                  5400 moyenne    trio G+M+C    1.42 incertain     92.4%   7.6%        0.0
+2 geant_collines                  5400 moyenne    trio G+C+R    1.42 incertain     78.6%  21.4%        0.0
+4 manticore                       5600 moyenne    duo G+C       1.21 incertain     86.4%  13.6%        0.0
+4 manticore                       5600 moyenne    duo G+M       1.21 incertain     99.5%   0.5%        0.0
+4 manticore                       5600 moyenne    trio G+M+C    1.82 favorable    100.0%   0.0%        0.0
+4 manticore                       5600 moyenne    trio G+C+R    1.82 favorable     99.6%   0.4%        0.0
+3 ettin                           6600 difficile  duo G+C       1.03 incertain     11.1%  88.9%        0.0
+3 ettin                           6600 difficile  duo G+M       1.03 incertain     75.1%  24.9%        0.0
+3 ettin                           6600 difficile  trio G+M+C    1.55 favorable     98.8%   1.2%        0.0
+3 ettin                           6600 difficile  trio G+C+R    1.55 favorable     74.1%  25.9%        0.0
+1 jeune_dragon_vert + 1 ogre      6525 difficile  duo G+C       0.78 défavorable   23.8%  76.2%        0.0
+1 jeune_dragon_vert + 1 ogre      6525 difficile  duo G+M       0.78 défavorable   43.1%  56.9%        0.0
+1 jeune_dragon_vert + 1 ogre      6525 difficile  trio G+M+C    1.17 incertain     75.7%  24.3%        0.0
+1 jeune_dragon_vert + 1 ogre      6525 difficile  trio G+C+R    1.17 incertain     73.3%  26.7%        0.0
+1 geant_pierre + 2 ogre           7600 difficile  duo G+C       0.89 défavorable   31.9%  68.1%        0.0
+1 geant_pierre + 2 ogre           7600 difficile  duo G+M       0.89 défavorable   55.7%  44.3%        0.0
+1 geant_pierre + 2 ogre           7600 difficile  trio G+M+C    1.34 incertain     93.0%   7.0%        0.0
+1 geant_pierre + 2 ogre           7600 difficile  trio G+C+R    1.34 incertain     77.1%  22.9%        0.0
+
+== Anneau 6 : groupes pour 4 héros D&D 11 (moyenne 6400 XP ajustés, difficile 9600) ; entrée D&D 10 ==
+groupe                          XP aj. type       équipe       jauge bande         vict.   déf. morts/1000
+2 troll                           5400 moyenne    duo G+C       1.28 incertain     67.9%  32.1%        0.0
+2 troll                           5400 moyenne    duo G+M       1.28 incertain     99.8%   0.2%        0.0
+2 troll                           5400 moyenne    trio G+M+C    1.92 favorable    100.0%   0.0%        0.0
+2 troll                           5400 moyenne    trio G+C+R    1.92 favorable     99.9%   0.1%        0.0
+3 ettin                           6600 moyenne    duo G+C       1.39 incertain     47.8%  52.2%        0.0
+3 ettin                           6600 moyenne    duo G+M       1.39 incertain     98.3%   1.7%        0.0
+3 ettin                           6600 moyenne    trio G+M+C    2.09 favorable    100.0%   0.0%        0.0
+3 ettin                           6600 moyenne    trio G+C+R    2.09 favorable     96.3%   3.7%        0.0
+5 manticore                       7000 moyenne    duo G+C       1.31 incertain     90.5%   9.5%        0.0
+5 manticore                       7000 moyenne    duo G+M       1.31 incertain    100.0%   0.0%        0.0
+5 manticore                       7000 moyenne    trio G+M+C    1.97 favorable    100.0%   0.0%        0.0
+5 manticore                       7000 moyenne    trio G+C+R    1.97 favorable     99.8%   0.2%        0.0
+2 geant_collines                  5400 moyenne    duo G+C       1.28 incertain     48.8%  51.2%        0.0
+2 geant_collines                  5400 moyenne    duo G+M       1.28 incertain     84.4%  15.6%        0.0
+2 geant_collines                  5400 moyenne    trio G+M+C    1.92 favorable     99.6%   0.4%        0.0
+2 geant_collines                  5400 moyenne    trio G+C+R    1.92 favorable     97.1%   2.9%        0.0
+2 geant_pierre                    8700 moyenne    duo G+C       0.79 défavorable   14.1%  85.9%        0.0
+2 geant_pierre                    8700 moyenne    duo G+M       0.79 défavorable   44.2%  55.8%        0.0
+2 geant_pierre                    8700 moyenne    trio G+M+C    1.19 incertain     92.5%   7.5%        0.0
+2 geant_pierre                    8700 moyenne    trio G+C+R    1.19 incertain     75.5%  24.5%        0.0
+3 troll                          10800 difficile  duo G+C       0.85 défavorable   36.2%  63.8%        0.0
+3 troll                          10800 difficile  duo G+M       0.85 défavorable   99.4%   0.6%        0.0
+3 troll                          10800 difficile  trio G+M+C    1.28 incertain    100.0%   0.0%        0.0
+3 troll                          10800 difficile  trio G+C+R    1.28 incertain     91.5%   8.5%        0.0
+3 geant_collines                 10800 difficile  duo G+C       0.85 défavorable   18.3%  81.7%        0.0
+3 geant_collines                 10800 difficile  duo G+M       0.85 défavorable   75.4%  24.6%        0.0
+3 geant_collines                 10800 difficile  trio G+M+C    1.28 incertain     94.9%   5.1%        0.0
+3 geant_collines                 10800 difficile  trio G+C+R    1.28 incertain     69.2%  30.8%        0.0
+1 jeune_dragon_vert + 1 troll     8550 moyenne    duo G+C       0.81 défavorable   16.8%  83.2%        0.0
+1 jeune_dragon_vert + 1 troll     8550 moyenne    duo G+M       0.81 défavorable   63.0%  37.0%        0.0
+1 jeune_dragon_vert + 1 troll     8550 moyenne    trio G+M+C    1.21 incertain     94.1%   5.9%        0.0
+1 jeune_dragon_vert + 1 troll     8550 moyenne    trio G+C+R    1.21 incertain     73.6%  26.4%        0.0
+
+== Ce que dit chaque bande (toutes les cases ci-dessus) ==
+favorable     30 cases : défaite moyenne   4.6% (de 0% à 26%), morts 0.1 pour 1000 (max 2.0)
+incertain     68 cases : défaite moyenne  20.0% (de 0% à 89%), morts 0.1 pour 1000 (max 2.0)
+défavorable   74 cases : défaite moyenne  56.6% (de 1% à 100%), morts 0.1 pour 1000 (max 2.0)

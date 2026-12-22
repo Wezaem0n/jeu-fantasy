@@ -1,0 +1,2755 @@
+{
+ "fil": "[02] Combat",
+ "statut": "Provisoire (recettes), tout en D&D 2024 (choix d'Alexandre, 10 déc.) ; chiffres et noms relus contre le SRD 5.2.1 FR le 15 déc.",
+ "regle_ids": "id de brique = <from>#<rang> ; jamais renumerote.",
+ "hors_combat": [
+  "expertise",
+  "grimoire",
+  "argot-des-voleurs",
+  "talent-fiable",
+  "explorateur-ne",
+  "camouflage-naturel (2014, retiré)",
+  "pas-dans-la-nature (2014, retiré)",
+  "amelioration-de-caracteristique",
+  "evocation-evocateur-savant",
+  "explorateur-habile",
+  "itinerance",
+  "erudit",
+  "contacter-le-patron"
+ ],
+ "reporte": [],
+ "hors_v1": [
+  "arcanum-mystique",
+  "intervention-divine-amelioree"
+ ],
+ "retirees_2024": {
+  "vie-maitrise-armures-lourdes": "remplacée par ordre-divin (base clerc, Protecteur)",
+  "vie-frappe-divine": "remplacée par frappes-benies (base clerc, niveau 7)",
+  "chasseur-vigilance-primitive": "n'existe plus en 2024",
+  "chasseur-attaque-multiple": "remplacée par chasseur-proie-superieure (niveau 11)",
+  "perception-aveugle": "n'existe plus en 2024 (niveau 14 : frappes-sournoises)",
+  "variante_dnd2014": "retirée : tout est en 2024 (choix d'Alexandre, 10 déc.)"
+ },
+ "fiches": [
+  {
+   "type": "capacite",
+   "from": "capacites-incantation-emplacements-de-sorts",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "mana",
+      "quantite": "table mana_par_niveau de [03]",
+      "recharge": "repos_long",
+      "id": "capacites-incantation-emplacements-de-sorts#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-attaque-supplementaire",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "attaque",
+      "quantite": 1,
+      "condition": [
+       "action_attaquer"
+      ],
+      "par_niveau": {
+       "guerrier": {
+        "11": 2,
+        "20": 3
+       }
+      },
+      "compte": "attaques en plus de la premiere (guerrier : 2 au niveau 5, 3 au 11, 4 au 20)",
+      "id": "capacites-attaque-supplementaire#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-renvoi-des-morts-vivants",
+   "t": 1796900000000,
+   "data": {
+    "cout": "1 conduit divin",
+    "effets": [
+     {
+      "brique": "zone",
+      "quand": "toujours",
+      "forme": "aura",
+      "taille": 6,
+      "duree": {
+       "type": "instantane"
+      },
+      "filtre": "morts-vivants",
+      "a_l_apparition": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-effraye",
+        "duree": {
+         "type": "rounds",
+         "valeur": 10
+        },
+        "sauvegarde": {
+         "stat": "sagesse"
+        },
+        "effets_etat": [
+         {
+          "brique": "etat",
+          "quand": "toujours",
+          "etat": "etats-neutralise",
+          "duree": {
+           "type": "rounds",
+           "valeur": 10
+          },
+          "id": "capacites-renvoi-des-morts-vivants#1.1.1"
+         },
+         "doit_s_eloigner"
+        ],
+        "fin_si": [
+         "degats_subis"
+        ],
+        "id": "capacites-renvoi-des-morts-vivants#1.1"
+       }
+      ],
+      "id": "capacites-renvoi-des-morts-vivants#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-destruction-des-morts-vivants",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 5,
+    "note": "Calcination de Mort-vivant (D&D 2024).",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "renvoi_rate",
+      "condition": [
+       "cible_mort_vivant"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": "mod_sagesse x d8 (minimum 1d8)",
+        "type": "radiant",
+        "ne_met_pas_fin_au_renvoi": true,
+        "id": "capacites-destruction-des-morts-vivants#1.1"
+       }
+      ],
+      "id": "capacites-destruction-des-morts-vivants#1"
+     }
+    ],
+    "nom_srd52": "Calcination de Mort-vivant",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-conduit-divin",
+   "t": 1796900000000,
+   "data": {
+    "note": "D&D 2024 : Etincelle divine ajoutee aux options.",
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "charge",
+      "quantite": 2,
+      "par_niveau": {
+       "6": 3,
+       "18": 4
+      },
+      "recharge": {
+       "repos_court": 1,
+       "repos_long": "toutes"
+      },
+      "id": "capacites-conduit-divin#1"
+     },
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "options": {
+       "renvoi": [
+        "capacites-renvoi-des-morts-vivants"
+       ],
+       "etincelle_divine": [
+        {
+         "brique": "choix_cible",
+         "portee": 6,
+         "effets": [
+          {
+           "brique": "soin",
+           "des": {
+            "nombre": 1,
+            "faces": 8,
+            "bonus": 0
+           },
+           "plus": "mod_sagesse",
+           "cible": "allie",
+           "id": "capacites-conduit-divin#2.1.1"
+          },
+          {
+           "brique": "degats",
+           "quand": "toujours",
+           "des": {
+            "nombre": 1,
+            "faces": 8,
+            "bonus": 0
+           },
+           "type": "radiant_ou_necrotique",
+           "sauvegarde": {
+            "stat": "constitution"
+           },
+           "moitie_si_reussite": true,
+           "bonus": "mod_sagesse",
+           "cible": "ennemi",
+           "id": "capacites-conduit-divin#2.1.2"
+          }
+         ],
+         "montee": {
+          "7": {
+           "nombre": 2,
+           "faces": 8,
+           "bonus": 0
+          },
+          "13": {
+           "nombre": 3,
+           "faces": 8,
+           "bonus": 0
+          },
+          "18": {
+           "nombre": 4,
+           "faces": 8,
+           "bonus": 0
+          }
+         },
+         "id": "capacites-conduit-divin#2.1"
+        }
+       ]
+      },
+      "id": "capacites-conduit-divin#2"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-indomptable",
+   "t": 1796900000000,
+   "data": {
+    "utilisations": {
+     "9": 1,
+     "13": 2,
+     "17": 3
+    },
+    "recharge": "repos_long",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "sauvegarde_ratee",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "relance",
+        "bonus": "niveau_dnd_guerrier",
+        "id": "capacites-indomptable#1.1"
+       }
+      ],
+      "id": "capacites-indomptable#1"
+     }
+    ],
+    "nom_srd52": "Inflexible",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-restauration-arcanique",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "repos_court",
+      "ressource": "mana",
+      "quantite": "emplacements dont le total vaut la moitie du niveau D&D (arrondi au-dessus), aucun de niveau 6+",
+      "recharge": "repos_long",
+      "utilisations": 1,
+      "id": "capacites-restauration-arcanique#1"
+     }
+    ],
+    "nom_srd52": "Restauration magique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-maitrise-des-sorts",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Maitrise des sorts",
+      "chiffre": "sorts_sans_mana",
+      "valeur": [
+       "un sort de niveau 1",
+       "un sort de niveau 2"
+      ],
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-maitrise-des-sorts#1"
+     }
+    ],
+    "nom_srd52": "Maîtrise des sorts",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-sorts-de-predilection",
+   "t": 1796900000000,
+   "data": {
+    "recharge": "repos_court",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Sorts de predilection",
+      "chiffre": "sorts_sans_mana_1_fois",
+      "valeur": [
+       "deux sorts de niveau 3"
+      ],
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-sorts-de-predilection#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-evasion",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Evasion",
+      "chiffre": "sauvegarde_dexterite_moitie",
+      "valeur": {
+       "reussite": 0,
+       "echec": 0.5
+      },
+      "duree": {
+       "type": "permanent"
+      },
+      "condition": [
+       "pas_neutralise"
+      ],
+      "id": "capacites-evasion#1"
+     }
+    ],
+    "nom_srd52": "Esquive totale",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-faveur-de-pacte-lame-chaine-grimoire",
+   "t": 1796900000000,
+   "data": {
+    "note": "D&D 2024 : Pacte de la lame, de la chaîne et du grimoire sont des manifestations occultes à choisir.",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "options": {
+       "lame": [
+        {
+         "brique": "action_accordee",
+         "action": "invoquer_arme_de_pacte",
+         "type_action": "action_bonus",
+         "effets": [
+          {
+           "brique": "modificateur",
+           "quand": "toujours",
+           "nom": "Arme de pacte",
+           "chiffre": "carac_attaque",
+           "valeur": "charisme",
+           "duree": {
+            "type": "repos_court"
+           },
+           "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1.1.1"
+          }
+         ],
+         "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1.1"
+        }
+       ],
+       "chaine": [
+        {
+         "brique": "invocation",
+         "fiche": "familier special (diablotin, quasit, sprite, pseudodragon)",
+         "duree": {
+          "type": "dissipation"
+         },
+         "peut_attaquer": "reaction_de_l_occultiste",
+         "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1.1"
+        }
+       ],
+       "grimoire": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Grimoire",
+         "chiffre": "tours_de_magie_supplementaires",
+         "valeur": 3,
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1.1"
+        }
+       ]
+      },
+      "id": "capacites-faveur-de-pacte-lame-chaine-grimoire#1"
+     }
+    ],
+    "nom_srd52": "Pacte de la lame / de la chaîne / du grimoire (manifestations)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-manifestations-occultes-invocations",
+   "t": 1796900000000,
+   "data": {
+    "note": "Liste reduite aux manifestations utiles au combat de la V1.",
+    "effets": [
+     {
+      "brique": "choix_multiple",
+      "quand": "toujours",
+      "options": {
+       "decharge_amelioree": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Decharge amelioree",
+         "chiffre": "degats_sort",
+         "valeur": "+mod_charisme",
+         "duree": {
+          "type": "permanent"
+         },
+         "filtre": [
+          "decharge_occulte"
+         ],
+         "id": "capacites-manifestations-occultes-invocations#1.1"
+        }
+       ],
+       "decharge_repoussante": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_touchee",
+         "condition": [
+          "sort:decharge_occulte"
+         ],
+         "limite": "aucune",
+         "effets": [
+          {
+           "brique": "deplacement",
+           "mode": "pousser",
+           "cases": 2,
+           "id": "capacites-manifestations-occultes-invocations#1.1.1"
+          }
+         ],
+         "id": "capacites-manifestations-occultes-invocations#1.1"
+        }
+       ],
+       "armure_d_ombres": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Armure d'ombres",
+         "chiffre": "sort_a_volonte",
+         "valeur": "sorts-armure-de-mage",
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-manifestations-occultes-invocations#1.1"
+        }
+       ],
+       "regard_du_diable": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Regard du diable",
+         "chiffre": "vision_dans_le_noir_magique",
+         "valeur": 24,
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-manifestations-occultes-invocations#1.1"
+        }
+       ]
+      },
+      "id": "capacites-manifestations-occultes-invocations#1"
+     }
+    ],
+    "nom_srd52": "Manifestations occultes (Décharge déchirante, Décharge répulsive, Armure d'ombres, Vision du diable)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-magie-de-pacte",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "mana",
+      "quantite": "emplacements de pacte, tous au plus haut niveau",
+      "recharge": "repos_court",
+      "id": "capacites-magie-de-pacte#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-arcanum-mystique",
+   "t": 1796900000000,
+   "data": {
+    "recharge": "repos_long",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Arcanum",
+      "chiffre": "sort_sans_mana_1_fois",
+      "valeur": "un sort de niveau 6 (7 au 13, 8 au 15, 9 au 17)",
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-arcanum-mystique#1"
+     }
+    ],
+    "hors_v1": "sorts de niveau 6 à 9 hors V1 (choix d'Alexandre, 10 déc.)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-maitre-de-l-occulte",
+   "t": 1796900000000,
+   "data": {
+    "recharge": "repos_long",
+    "type_action": "action",
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "mana",
+      "quantite": "tous les emplacements de pacte",
+      "via": "astuce-magique",
+      "id": "capacites-maitre-de-l-occulte#1"
+     }
+    ],
+    "note": "2024 : Astuce magique rend tous les emplacements.",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-attaque-sournoise",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [
+       "arme_finesse_ou_distance",
+       "avantage_ou_allie_au_contact_cible",
+       "pas_de_desavantage"
+      ],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": "ceil(niveau_dnd/2) d6",
+        "type": "comme_arme",
+        "id": "capacites-attaque-sournoise#1.1"
+       }
+      ],
+      "id": "capacites-attaque-sournoise#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-insaisissable",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Insaisissable",
+      "chiffre": "pas_d_avantage_contre",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "condition": [
+       "pas_neutralise"
+      ],
+      "id": "capacites-insaisissable#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-ruse",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "foncer",
+       "se_desengager",
+       "se_cacher"
+      ],
+      "id": "capacites-ruse#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-coup-de-chance",
+   "t": 1796900000000,
+   "data": {
+    "recharge": "repos_court_ou_long",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "jet_d20_rate",
+      "condition": [
+       "test_d20_quelconque"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "resultat_force",
+        "valeur": 20,
+        "id": "capacites-coup-de-chance#1.1"
+       }
+      ],
+      "id": "capacites-coup-de-chance#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-esquive-instinctive",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "reaction",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "je_suis_touche",
+      "condition": [
+       "attaquant_vu"
+      ],
+      "limite": "1_par_round",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Esquive instinctive",
+        "chiffre": "degats_recus_mult",
+        "valeur": 0.5,
+        "duree": {
+         "type": "instantane"
+        },
+        "id": "capacites-esquive-instinctive#1.1"
+       }
+      ],
+      "id": "capacites-esquive-instinctive#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-ennemi-jure",
+   "t": 1796900000000,
+   "data": {
+    "utilisations": {
+     "1": 2,
+     "5": 3,
+     "9": 4,
+     "13": 5,
+     "17": 6
+    },
+    "recharge": "repos_long",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Ennemi jure",
+      "chiffre": "sort_sans_mana",
+      "valeur": "sorts-marque-du-chasseur",
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-ennemi-jure#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-disparition",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "se_cacher"
+      ],
+      "id": "capacites-disparition#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Disparition",
+      "chiffre": "impossible_a_pister",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-disparition#2"
+     }
+    ],
+    "retiree_2024": "remplacée par voile-de-la-nature (niveau 14)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-tueur-d-ennemis",
+   "t": 1796900000000,
+   "data": {
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Tueur d'ennemis",
+      "chiffre": "de_marque_du_chasseur",
+      "valeur": 10,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-tueur-d-ennemis#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-ordre-divin",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 1,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "options": {
+       "protecteur": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Protecteur",
+         "chiffre": "maitrise_armure",
+         "valeur": "lourde",
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-ordre-divin#1.1"
+        },
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Protecteur",
+         "chiffre": "maitrise_armes",
+         "valeur": "guerre",
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-ordre-divin#1.2"
+        }
+       ],
+       "thaumaturge": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Thaumaturge",
+         "chiffre": "tours_de_magie_supplementaires",
+         "valeur": 1,
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-ordre-divin#1.1"
+        },
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Thaumaturge",
+         "chiffre": "bonus_tests_arcanes_religion",
+         "valeur": "mod_sagesse (min 1)",
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-ordre-divin#1.2"
+        }
+       ]
+      },
+      "id": "capacites-ordre-divin#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-frappes-benies",
+   "t": 1796900000000,
+   "data": {
+    "montee": {
+     "14": {
+      "frappe_divine": {
+       "nombre": 2,
+       "faces": 8,
+       "bonus": 0
+      },
+      "incantation_puissante": "et PV temporaires = 2 x mod_sagesse a un allie a 12 cases"
+     }
+    },
+    "niveau_dnd": 7,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "options": {
+       "frappe_divine": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_arme_touchee",
+         "condition": [],
+         "limite": "1_par_tour",
+         "effets": [
+          {
+           "brique": "degats",
+           "des": {
+            "nombre": 1,
+            "faces": 8,
+            "bonus": 0
+           },
+           "type": "radiant_ou_necrotique",
+           "id": "capacites-frappes-benies#1.1.1"
+          }
+         ],
+         "id": "capacites-frappes-benies#1.1"
+        }
+       ],
+       "incantation_puissante": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Incantation puissante",
+         "chiffre": "degats_tour_de_magie",
+         "valeur": "+mod_sagesse",
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-frappes-benies#1.1"
+        }
+       ]
+      },
+      "id": "capacites-frappes-benies#1"
+     }
+    ],
+    "nom_srd52": "Impacts bénis (Impact divin ou Incantation puissante)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-intervention-divine",
+   "t": 1796900000000,
+   "data": {
+    "utilisations": 1,
+    "recharge": "repos_long",
+    "niveau_dnd": 10,
+    "note": "2024 : plus de jet ; un sort de clerc de niveau 5 au plus, sans mana ni composante.",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "action_accordee",
+      "quand": "toujours",
+      "action": "lancer_un_sort_de_clerc_niveau_5_au_plus_sans_mana",
+      "type_action": "action",
+      "id": "capacites-intervention-divine#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-intervention-divine-amelioree",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 20,
+    "hors_v1": true,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "options": {
+       "souhait": [
+        "sort de niveau 9 : hors V1 (pas de sort de niveau 6 à 9 en V1)"
+       ]
+      },
+      "id": "capacites-intervention-divine-amelioree#1"
+     }
+    ],
+    "nom_srd52": "Intervention divine suprême",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-vie-disciple-de-la-vie",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Clerc Vie",
+    "niveau_dnd": 3,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "sort_de_soin_lance",
+      "condition": [
+       "sort_niveau_1_plus"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "soin",
+        "des": "2 + niveau_du_sort",
+        "cible": "chaque_cible_du_sort",
+        "id": "capacites-vie-disciple-de-la-vie#1.1"
+       }
+      ],
+      "id": "capacites-vie-disciple-de-la-vie#1"
+     }
+    ],
+    "nom_srd52": "Disciple de la Vie",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-vie-preservation-de-la-vie",
+   "t": 1796900000000,
+   "data": {
+    "cout": "1 conduit divin",
+    "type_action": "action",
+    "sous_classe": "Clerc Vie",
+    "niveau_dnd": 3,
+    "note": "En sang : PV au plus à la moitié du maximum.",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "soin",
+      "quand": "toujours",
+      "des": "5 x niveau_dnd_clerc",
+      "repartition": "libre",
+      "portee": 6,
+      "cible": "allies_en_sang",
+      "plafond": "moitie_pv_max_par_cible",
+      "id": "capacites-vie-preservation-de-la-vie#1"
+     }
+    ],
+    "nom_srd52": "Survivance",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-vie-guerisseur-beni",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Clerc Vie",
+    "niveau_dnd": 6,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "sort_de_soin_lance",
+      "condition": [
+       "sort_niveau_1_plus",
+       "cible_autre_que_soi"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "soin",
+        "des": "2 + niveau_du_sort",
+        "cible": "soi",
+        "id": "capacites-vie-guerisseur-beni#1.1"
+       }
+      ],
+      "id": "capacites-vie-guerisseur-beni#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-vie-guerison-supreme",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Clerc Vie",
+    "niveau_dnd": 17,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Guérison suprême",
+      "chiffre": "des_de_soin_au_maximum",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-vie-guerison-supreme#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-infatigable",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action",
+    "utilisations": "mod_sagesse (min 1)",
+    "recharge": "repos_long",
+    "niveau_dnd": 10,
+    "note": "Un repos court retire aussi 1 niveau d'épuisement.",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "soin",
+      "quand": "toujours",
+      "des": {
+       "nombre": 1,
+       "faces": 8,
+       "bonus": 0
+      },
+      "plus": "mod_sagesse",
+      "type": "pv_temporaires",
+      "cible": "soi",
+      "id": "capacites-infatigable#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-chasseur-implacable",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 13,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Chasseur implacable",
+      "chiffre": "concentration_marque_du_chasseur_ininterruptible_par_degats",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-chasseur-implacable#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-voile-de-la-nature",
+   "t": 1796900000000,
+   "data": {
+    "utilisations": "mod_sagesse (min 1)",
+    "recharge": "repos_long",
+    "niveau_dnd": 14,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "etat",
+      "quand": "toujours",
+      "etat": "etats-invisible",
+      "duree": {
+       "type": "rounds",
+       "valeur": 1
+      },
+      "type_action": "action_bonus",
+      "jusqu_a": "fin_de_mon_prochain_tour",
+      "id": "capacites-voile-de-la-nature#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-chasseur-precis",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 17,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Chasseur précis",
+      "chiffre": "avantage_attaque",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "condition": [
+       "cible_marquee_par_marque_du_chasseur"
+      ],
+      "id": "capacites-chasseur-precis#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-sens-sauvages",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 18,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Sens sauvages",
+      "chiffre": "vision_aveugle",
+      "valeur": 6,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-sens-sauvages#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-chasseur-savoir-du-chasseur",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Rôdeur Chasseur",
+    "niveau_dnd": 3,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Savoir du chasseur",
+      "chiffre": "connait_immunites_resistances_vulnerabilites",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "condition": [
+       "cible_marquee"
+      ],
+      "id": "capacites-chasseur-savoir-du-chasseur#1"
+     }
+    ],
+    "nom_srd52": "Savoir du Chasseur",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-chasseur-proie-du-chasseur",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Rôdeur Chasseur",
+    "niveau_dnd": 3,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "changer": "repos_court_ou_long",
+      "options": {
+       "tueur_de_colosses": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_arme_touchee",
+         "condition": [
+          "cible_pv_sous_max"
+         ],
+         "limite": "1_par_tour",
+         "effets": [
+          {
+           "brique": "degats",
+           "des": {
+            "nombre": 1,
+            "faces": 8,
+            "bonus": 0
+           },
+           "type": "comme_arme",
+           "id": "capacites-chasseur-proie-du-chasseur#1.1.1"
+          }
+         ],
+         "id": "capacites-chasseur-proie-du-chasseur#1.1"
+        }
+       ],
+       "briseur_de_hordes": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_arme_effectuee",
+         "condition": [],
+         "limite": "1_par_tour",
+         "effets": [
+          {
+           "brique": "action_accordee",
+           "action": "attaque_arme_meme_arme",
+           "cible": "autre_ennemi_a_1_case_de_la_cible",
+           "id": "capacites-chasseur-proie-du-chasseur#1.1.1"
+          }
+         ],
+         "id": "capacites-chasseur-proie-du-chasseur#1.1"
+        }
+       ]
+      },
+      "id": "capacites-chasseur-proie-du-chasseur#1"
+     }
+    ],
+    "nom_srd52": "Proie du chasseur (Goût du sang ou Briseur de hordes)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-chasseur-tactiques-defensives",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Rôdeur Chasseur",
+    "niveau_dnd": 7,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "changer": "repos_court_ou_long",
+      "options": {
+       "cauchemar_de_la_horde": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Cauchemar de la horde",
+         "chiffre": "desavantage_attaques_d_opportunite_contre",
+         "valeur": true,
+         "duree": {
+          "type": "permanent"
+         },
+         "id": "capacites-chasseur-tactiques-defensives#1.1"
+        }
+       ],
+       "defense_contre_attaques_multiples": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "je_suis_touche",
+         "condition": [],
+         "limite": "1_par_tour",
+         "effets": [
+          {
+           "brique": "modificateur",
+           "quand": "toujours",
+           "nom": "Défense multiattaque",
+           "chiffre": "desavantage_attaques_suivantes_de_l_attaquant",
+           "valeur": true,
+           "duree": {
+            "type": "tour_attaquant"
+           },
+           "id": "capacites-chasseur-tactiques-defensives#1.1.1"
+          }
+         ],
+         "id": "capacites-chasseur-tactiques-defensives#1.1"
+        }
+       ]
+      },
+      "id": "capacites-chasseur-tactiques-defensives#1"
+     }
+    ],
+    "nom_srd52": "Tactiques défensives (Cauchemar de la horde ou Défense contre les attaques multiples)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-chasseur-proie-superieure",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Rôdeur Chasseur",
+    "niveau_dnd": 11,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "degats_marque_du_chasseur_infliges",
+      "condition": [],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "choix_cible",
+        "portee": 6,
+        "cible": "autre_creature_a_6_cases_de_la_premiere",
+        "effets": [
+         {
+          "brique": "degats_copie",
+          "source": "degats_de_la_marque",
+          "id": "capacites-chasseur-proie-superieure#1.1.1"
+         }
+        ],
+        "id": "capacites-chasseur-proie-superieure#1.1"
+       }
+      ],
+      "id": "capacites-chasseur-proie-superieure#1"
+     }
+    ],
+    "nom_srd52": "Proie du chasseur supérieure",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-chasseur-defense-superieure",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "reaction",
+    "sous_classe": "Rôdeur Chasseur",
+    "niveau_dnd": 15,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "je_subis_des_degats",
+      "condition": [],
+      "limite": "1_par_round",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Défense supérieure du chasseur",
+        "chiffre": "resistance",
+        "valeur": "type_des_degats_subis",
+        "duree": {
+         "type": "fin_du_tour"
+        },
+        "id": "capacites-chasseur-defense-superieure#1.1"
+       }
+      ],
+      "id": "capacites-chasseur-defense-superieure#1"
+     }
+    ],
+    "nom_srd52": "Défense de chasseur supérieure",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-visee-assuree",
+   "t": 1796900000000,
+   "data": {
+    "type_action": "action_bonus",
+    "niveau_dnd": 3,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Visée appliquée",
+      "chiffre": "avantage_prochaine_attaque",
+      "valeur": true,
+      "duree": {
+       "type": "tour"
+      },
+      "condition": [
+       "ne_bouge_pas_ce_tour"
+      ],
+      "id": "capacites-visee-assuree#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Visée appliquée",
+      "chiffre": "vitesse",
+      "valeur": 0,
+      "duree": {
+       "type": "tour"
+      },
+      "id": "capacites-visee-assuree#2"
+     }
+    ],
+    "nom_srd52": "Visée appliquée",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-frappe-astucieuse",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 5,
+    "note": "Les dés dépensés sont retirés de l'Attaque sournoise. DD = 8 + Dex + maîtrise.",
+    "montee": {
+     "11": "deux effets par attaque (Frappe astucieuse améliorée)"
+    },
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_sournoise_infligee",
+      "condition": [],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "choix",
+        "options": {
+         "poison": [
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "etats-empoisonne",
+           "duree": {
+            "type": "rounds",
+            "valeur": 10
+           },
+           "sauvegarde": {
+            "stat": "constitution"
+           },
+           "sauvegarde_chaque_tour": true,
+           "cout_des": "1d6",
+           "condition": [
+            "materiel_d_empoisonneur"
+           ],
+           "id": "capacites-frappe-astucieuse#1.1.1"
+          }
+         ],
+         "croc_en_jambe": [
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "etats-a-terre",
+           "duree": {
+            "type": "instantane"
+           },
+           "sauvegarde": {
+            "stat": "dexterite"
+           },
+           "cout_des": "1d6",
+           "condition": [
+            "cible_taille_au_plus_grande"
+           ],
+           "id": "capacites-frappe-astucieuse#1.1.1"
+          }
+         ],
+         "repli": [
+          {
+           "brique": "deplacement",
+           "mode": "libre",
+           "cases": "moitie_vitesse",
+           "sans_attaque_d_opportunite": true,
+           "cout_des": "1d6",
+           "id": "capacites-frappe-astucieuse#1.1.1"
+          }
+         ]
+        },
+        "id": "capacites-frappe-astucieuse#1.1"
+       }
+      ],
+      "id": "capacites-frappe-astucieuse#1"
+     }
+    ],
+    "nom_srd52": "Frappe malicieuse",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-frappes-sournoises",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 14,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "ajoute_a": "capacites-frappe-astucieuse",
+      "options": {
+       "hebeter": [
+        {
+         "brique": "etat",
+         "quand": "si_echec",
+         "etat": "hebete",
+         "duree": {
+          "type": "rounds",
+          "valeur": 1
+         },
+         "sauvegarde": {
+          "stat": "constitution"
+         },
+         "etat_sans_fiche": true,
+         "cout_des": "2d6",
+         "effets_etat": [
+          "une_seule_action_ou_action_bonus_ou_deplacement"
+         ],
+         "id": "capacites-frappes-sournoises#1.1"
+        }
+       ],
+       "assommer": [
+        {
+         "brique": "etat",
+         "quand": "si_echec",
+         "etat": "etats-inconscient",
+         "duree": {
+          "type": "rounds",
+          "valeur": 10
+         },
+         "sauvegarde": {
+          "stat": "constitution"
+         },
+         "cout_des": "6d6",
+         "fin_si": [
+          "degats_subis"
+         ],
+         "sauvegarde_chaque_tour": true,
+         "id": "capacites-frappes-sournoises#1.1"
+        }
+       ],
+       "aveugler": [
+        {
+         "brique": "etat",
+         "quand": "si_echec",
+         "etat": "etats-aveugle",
+         "duree": {
+          "type": "jusqu_a_la_fin_de_son_prochain_tour"
+         },
+         "sauvegarde": {
+          "stat": "dexterite"
+         },
+         "cout_des": "3d6",
+         "id": "capacites-frappes-sournoises#1.1"
+        }
+       ]
+      },
+      "id": "capacites-frappes-sournoises#1"
+     }
+    ],
+    "nom_srd52": "Coups vicieux",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-esprit-fuyant",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 15,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Esprit fuyant",
+      "chiffre": "maitrise_sauvegarde",
+      "valeur": [
+       "sagesse",
+       "charisme"
+      ],
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-esprit-fuyant#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-voleur-mains-lestes",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Roublard Voleur",
+    "niveau_dnd": 3,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "action_bonus",
+      "usage": [
+       "utiliser_un_objet",
+       "escamotage",
+       "crocheter",
+       "action_utiliser"
+      ],
+      "id": "capacites-voleur-mains-lestes#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-voleur-monte-en-l-air",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Roublard Voleur",
+    "niveau_dnd": 3,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Monte-en-l'air",
+      "chiffre": "vitesse_escalade",
+      "valeur": "vitesse",
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-voleur-monte-en-l-air#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Monte-en-l'air",
+      "chiffre": "saut_utilise_dexterite",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-voleur-monte-en-l-air#2"
+     }
+    ],
+    "nom_srd52": "Monte-en-l'air",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-voleur-discretion-supreme",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Roublard Voleur",
+    "niveau_dnd": 9,
+    "note": "Option de Frappe malicieuse « Attaque furtive » (coût 1d6), relue dans le SRD 5.2.1.",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Attaque furtive",
+      "chiffre": "attaque_ne_rompt_pas_invisible_de_se_cacher",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "condition": [
+       "finit_le_tour_derriere_abri_3_4"
+      ],
+      "cout_des": "1d6",
+      "id": "capacites-voleur-discretion-supreme#1"
+     }
+    ],
+    "nom_srd52": "Furtivité suprême",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-voleur-utilisation-d-objets-magiques",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Roublard Voleur",
+    "niveau_dnd": 13,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Objets magiques",
+      "chiffre": "harmonisations_max",
+      "valeur": 4,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-voleur-utilisation-d-objets-magiques#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Objets magiques",
+      "chiffre": "parchemins_de_tout_sort",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-voleur-utilisation-d-objets-magiques#2"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-voleur-reflexes-de-voleur",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Roublard Voleur",
+    "niveau_dnd": 17,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Réflexes de voleur",
+      "chiffre": "tours_au_premier_round",
+      "valeur": 2,
+      "duree": {
+       "type": "round_1"
+      },
+      "initiative_second_tour": "initiative - 10",
+      "condition": [
+       "pas_surpris"
+      ],
+      "id": "capacites-voleur-reflexes-de-voleur#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-astuce-magique",
+   "t": 1796900000000,
+   "data": {
+    "utilisations": 1,
+    "recharge": "repos_long",
+    "niveau_dnd": 2,
+    "note": "Maître de l'occulte (niveau 20) : rend tous les emplacements.",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "ressource",
+      "quand": "toujours",
+      "ressource": "mana",
+      "quantite": "moitié des emplacements de pacte (arrondi au-dessus)",
+      "duree_rite": "1 minute",
+      "id": "capacites-astuce-magique#1"
+     }
+    ],
+    "nom_srd52": "Rouerie magique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-fielon-benediction-du-tenebreux",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Occultiste Fiélon",
+    "niveau_dnd": 3,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "un_ennemi_tombe_a_0",
+      "condition": [
+       "c_est_moi_ou_a_2_cases_de_moi"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "soin",
+        "des": "mod_charisme + niveau_dnd_occultiste",
+        "minimum": 1,
+        "type": "pv_temporaires",
+        "cible": "soi",
+        "id": "capacites-fielon-benediction-du-tenebreux#1.1"
+       }
+      ],
+      "id": "capacites-fielon-benediction-du-tenebreux#1"
+     }
+    ],
+    "nom_srd52": "Bénédiction du ténébreux",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-fielon-chance-du-tenebreux",
+   "t": 1796900000000,
+   "data": {
+    "utilisations": "mod_charisme (min 1)",
+    "recharge": "repos_long",
+    "sous_classe": "Occultiste Fiélon",
+    "niveau_dnd": 6,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "test_d20_effectue",
+      "condition": [
+       "test_de_caracteristique_ou_sauvegarde"
+      ],
+      "limite": "1_par_jet",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "nom": "Chance du ténébreux",
+        "chiffre": "jet",
+        "valeur": {
+         "nombre": 1,
+         "faces": 10,
+         "bonus": 0
+        },
+        "duree": {
+         "type": "instantane"
+        },
+        "id": "capacites-fielon-chance-du-tenebreux#1.1"
+       }
+      ],
+      "id": "capacites-fielon-chance-du-tenebreux#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-fielon-resistance-fielonne",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Occultiste Fiélon",
+    "niveau_dnd": 10,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "repos_court",
+      "options": {
+       "type_de_degats": [
+        {
+         "brique": "modificateur",
+         "quand": "toujours",
+         "nom": "Résistance fiélonne",
+         "chiffre": "resistance",
+         "valeur": "un type au choix sauf force",
+         "duree": {
+          "type": "repos_court"
+         },
+         "id": "capacites-fielon-resistance-fielonne#1.1"
+        }
+       ]
+      },
+      "id": "capacites-fielon-resistance-fielonne#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-fielon-traversee-de-l-enfer",
+   "t": 1796900000000,
+   "data": {
+    "utilisations": 1,
+    "recharge": "repos_long",
+    "autre_recharge": "1 emplacement de pacte",
+    "sous_classe": "Occultiste Fiélon",
+    "niveau_dnd": 14,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_touchee",
+      "condition": [],
+      "limite": "1_par_tour",
+      "effets": [
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "hors_du_plan",
+        "duree": {
+         "type": "rounds",
+         "valeur": 1
+        },
+        "etat_sans_fiche": true,
+        "sauvegarde": {
+         "stat": "charisme",
+         "dd": "dd_sorts"
+        },
+        "effets_etat": [
+         "retire_de_la_carte",
+         "revient_sur_sa_case"
+        ],
+        "id": "capacites-fielon-traversee-de-l-enfer#1.1"
+       },
+       {
+        "brique": "degats",
+        "quand": "si_echec",
+        "des": {
+         "nombre": 8,
+         "faces": 10,
+         "bonus": 0
+        },
+        "type": "psychique",
+        "condition": [
+         "cible_pas_fielon"
+        ],
+        "id": "capacites-fielon-traversee-de-l-enfer#1.2"
+       },
+       {
+        "brique": "etat",
+        "quand": "si_echec",
+        "etat": "etats-neutralise",
+        "duree": {
+         "type": "jusqu_a_la_fin_de_mon_prochain_tour"
+        },
+        "id": "capacites-fielon-traversee-de-l-enfer#1.3"
+       }
+      ],
+      "id": "capacites-fielon-traversee-de-l-enfer#1"
+     }
+    ],
+    "nom_srd52": "Traversée des enfers",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-maitrise-des-armes",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 1,
+    "classes": [
+     "guerrier",
+     "rodeur",
+     "roublard"
+    ],
+    "note": "Guerrier 3 armes (plus aux niveaux 4, 10, 16) ; rôdeur et roublard 2. DD = 8 + carac + maîtrise.",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "choix_multiple",
+      "quand": "toujours",
+      "nombre": {
+       "1": 3,
+       "4": 4,
+       "10": 5,
+       "16": 6
+      },
+      "filtre": "armes_maitrisees",
+      "options": {
+       "renversement": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_touchee",
+         "condition": [],
+         "limite": "aucune",
+         "effets": [
+          {
+           "brique": "etat",
+           "quand": "si_echec",
+           "etat": "etats-a-terre",
+           "duree": {
+            "type": "instantane"
+           },
+           "sauvegarde": {
+            "stat": "constitution"
+           },
+           "id": "capacites-maitrise-des-armes#1.1.1"
+          }
+         ],
+         "id": "capacites-maitrise-des-armes#1.1"
+        }
+       ],
+       "vexation": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_touchee",
+         "condition": [],
+         "limite": "aucune",
+         "effets": [
+          {
+           "brique": "modificateur",
+           "quand": "toujours",
+           "nom": "Vexation",
+           "chiffre": "avantage_prochaine_attaque_contre_cible",
+           "valeur": true,
+           "duree": {
+            "type": "fin_de_mon_prochain_tour"
+           },
+           "id": "capacites-maitrise-des-armes#1.1.1"
+          }
+         ],
+         "id": "capacites-maitrise-des-armes#1.1"
+        }
+       ],
+       "sape": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_touchee",
+         "condition": [],
+         "limite": "aucune",
+         "effets": [
+          {
+           "brique": "modificateur",
+           "quand": "toujours",
+           "nom": "Sape",
+           "chiffre": "desavantage_prochaine_attaque_de_la_cible",
+           "valeur": true,
+           "duree": {
+            "type": "debut_de_mon_prochain_tour"
+           },
+           "id": "capacites-maitrise-des-armes#1.1.1"
+          }
+         ],
+         "id": "capacites-maitrise-des-armes#1.1"
+        }
+       ],
+       "ralentissement": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_touchee",
+         "condition": [],
+         "limite": "aucune",
+         "effets": [
+          {
+           "brique": "modificateur",
+           "quand": "toujours",
+           "nom": "Ralentissement",
+           "chiffre": "vitesse",
+           "valeur": -2,
+           "duree": {
+            "type": "debut_de_mon_prochain_tour"
+           },
+           "id": "capacites-maitrise-des-armes#1.1.1"
+          }
+         ],
+         "id": "capacites-maitrise-des-armes#1.1"
+        }
+       ],
+       "enchainement": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_touchee",
+         "condition": [],
+         "limite": "1_par_tour",
+         "effets": [
+          {
+           "brique": "action_accordee",
+           "action": "attaque_arme_sans_mod_degats",
+           "cible": "autre_ennemi_a_1_case",
+           "id": "capacites-maitrise-des-armes#1.1.1"
+          }
+         ],
+         "id": "capacites-maitrise-des-armes#1.1"
+        }
+       ],
+       "eraflure": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_ratee",
+         "condition": [],
+         "limite": "aucune",
+         "effets": [
+          {
+           "brique": "degats",
+           "des": "mod_carac",
+           "type": "comme_arme",
+           "id": "capacites-maitrise-des-armes#1.1.1"
+          }
+         ],
+         "id": "capacites-maitrise-des-armes#1.1"
+        }
+       ],
+       "entaille": [
+        {
+         "brique": "ressource",
+         "quand": "toujours",
+         "ressource": "attaque",
+         "quantite": 1,
+         "condition": [
+          "arme_legere_action_bonus_incluse_dans_l_action_attaquer"
+         ],
+         "id": "capacites-maitrise-des-armes#1.1"
+        }
+       ],
+       "poussee": [
+        {
+         "brique": "declencheur",
+         "quand": "toujours",
+         "evenement": "attaque_touchee",
+         "condition": [],
+         "limite": "aucune",
+         "effets": [
+          {
+           "brique": "deplacement",
+           "mode": "pousser",
+           "cases": 2,
+           "condition": [
+            "cible_taille_au_plus_grande"
+           ],
+           "id": "capacites-maitrise-des-armes#1.1.1"
+          }
+         ],
+         "id": "capacites-maitrise-des-armes#1.1"
+        }
+       ]
+      },
+      "id": "capacites-maitrise-des-armes#1"
+     }
+    ],
+    "nom_srd52": "Bottes d'arme",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-esprit-tactique",
+   "t": 1796900000000,
+   "data": {
+    "cout": "1 usage de Second souffle (rendu si le test reste raté)",
+    "niveau_dnd": 2,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "test_de_caracteristique_rate",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "nom": "Esprit tactique",
+        "chiffre": "jet",
+        "valeur": {
+         "nombre": 1,
+         "faces": 10,
+         "bonus": 0
+        },
+        "duree": {
+         "type": "instantane"
+        },
+        "id": "capacites-esprit-tactique#1.1"
+       }
+      ],
+      "id": "capacites-esprit-tactique#1"
+     }
+    ],
+    "nom_srd52": "Sens tactique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-changement-tactique",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 5,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "second_souffle_utilise",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "deplacement",
+        "mode": "libre",
+        "cases": "moitie_vitesse",
+        "sans_attaque_d_opportunite": true,
+        "id": "capacites-changement-tactique#1.1"
+       }
+      ],
+      "id": "capacites-changement-tactique#1"
+     }
+    ],
+    "nom_srd52": "Décalage tactique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-attaques-etudiees",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 13,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_ratee",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Attaques étudiées",
+        "chiffre": "avantage_prochaine_attaque_contre_cible",
+        "valeur": true,
+        "duree": {
+         "type": "fin_de_mon_prochain_tour"
+        },
+        "id": "capacites-attaques-etudiees#1.1"
+       }
+      ],
+      "id": "capacites-attaques-etudiees#1"
+     }
+    ],
+    "nom_srd52": "Attaques avisées",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-champion-critique-ameliore",
+   "t": 1796900000000,
+   "data": {
+    "montee": {
+     "15": 18
+    },
+    "sous_classe": "Guerrier Champion",
+    "niveau_dnd": 3,
+    "note": "Critique supérieur au niveau D&D 15 : 18-20.",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Critique amélioré",
+      "chiffre": "seuil_critique",
+      "valeur": 19,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-champion-critique-ameliore#1"
+     }
+    ],
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-champion-athlete-remarquable",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Guerrier Champion",
+    "niveau_dnd": 3,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Athlète remarquable",
+      "chiffre": "avantage_initiative",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-champion-athlete-remarquable#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Athlète remarquable",
+      "chiffre": "avantage_athletisme",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-champion-athlete-remarquable#2"
+     },
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "je_fais_un_critique",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "deplacement",
+        "mode": "libre",
+        "cases": "moitie_vitesse",
+        "sans_attaque_d_opportunite": true,
+        "id": "capacites-champion-athlete-remarquable#3.1"
+       }
+      ],
+      "id": "capacites-champion-athlete-remarquable#3"
+     }
+    ],
+    "nom_srd52": "Athlète accompli",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-champion-style-supplementaire",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Guerrier Champion",
+    "niveau_dnd": 7,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "choix",
+      "quand": "toujours",
+      "options": {
+       "style": [
+        "capacites-style-de-combat"
+       ]
+      },
+      "id": "capacites-champion-style-supplementaire#1"
+     }
+    ],
+    "nom_srd52": "Style de combat supplémentaire",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-champion-guerrier-heroique",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Guerrier Champion",
+    "niveau_dnd": 10,
+    "note": "Inspiration héroïque : relancer un dé d20 (D&D 2024).",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "debut_de_mon_tour",
+      "condition": [
+       "pas_d_inspiration"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "modificateur",
+        "quand": "toujours",
+        "nom": "Inspiration héroïque",
+        "chiffre": "inspiration_heroique",
+        "valeur": 1,
+        "duree": {
+         "type": "jusqu_a_usage"
+        },
+        "id": "capacites-champion-guerrier-heroique#1.1"
+       }
+      ],
+      "id": "capacites-champion-guerrier-heroique#1"
+     }
+    ],
+    "nom_srd52": "Héros du champ d'honneur",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-champion-survivant",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Guerrier Champion",
+    "niveau_dnd": 18,
+    "note": "Sous Mort rare il n'y a pas de jets contre la mort : seul Ralliement héroïque compte.",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "debut_de_mon_tour",
+      "condition": [
+       "en_sang",
+       "pv_au_moins_1"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "soin",
+        "des": "5 + mod_constitution",
+        "cible": "soi",
+        "id": "capacites-champion-survivant#1.1"
+       }
+      ],
+      "id": "capacites-champion-survivant#1"
+     },
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Défier la mort",
+      "chiffre": "avantage_jets_contre_la_mort",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-champion-survivant#2"
+     }
+    ],
+    "nom_srd52": "Survivant (Trompe-la-mort, Ralliement héroïque)",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-evocation-tour-de-magie-puissant",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Magicien Évocation",
+    "niveau_dnd": 3,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Tour de magie puissant",
+      "chiffre": "tour_de_magie_rate_ou_sauvegarde_reussie_moitie",
+      "valeur": true,
+      "duree": {
+       "type": "permanent"
+      },
+      "id": "capacites-evocation-tour-de-magie-puissant#1"
+     }
+    ],
+    "nom_srd52": "Sort mineur appuyé",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-evocation-sculpter-les-sorts",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Magicien Évocation",
+    "niveau_dnd": 6,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "sort_d_evocation_lance",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "choix_cible",
+        "nombre": "1 + niveau_du_sort",
+        "parmi": "allies_dans_la_zone",
+        "effets": [
+         {
+          "brique": "resultat_force",
+          "valeur": "sauvegarde_reussie",
+          "id": "capacites-evocation-sculpter-les-sorts#1.1.1"
+         },
+         {
+          "brique": "modificateur",
+          "quand": "toujours",
+          "nom": "Sculpter",
+          "chiffre": "degats_si_reussite",
+          "valeur": 0,
+          "duree": {
+           "type": "instantane"
+          },
+          "id": "capacites-evocation-sculpter-les-sorts#1.1.2"
+         }
+        ],
+        "id": "capacites-evocation-sculpter-les-sorts#1.1"
+       }
+      ],
+      "id": "capacites-evocation-sculpter-les-sorts#1"
+     }
+    ],
+    "nom_srd52": "Façonneur de sorts",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-evocation-evocation-renforcee",
+   "t": 1796900000000,
+   "data": {
+    "sous_classe": "Magicien Évocation",
+    "niveau_dnd": 10,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Évocation renforcée",
+      "chiffre": "degats_sort",
+      "valeur": "+mod_intelligence",
+      "duree": {
+       "type": "permanent"
+      },
+      "filtre": [
+       "ecole_evocation"
+      ],
+      "limite": "un_jet_par_sort",
+      "id": "capacites-evocation-evocation-renforcee#1"
+     }
+    ],
+    "nom_srd52": "Évocation améliorée",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-evocation-surcharge",
+   "t": 1796900000000,
+   "data": {
+    "utilisations": 1,
+    "recharge": "repos_long",
+    "sous_classe": "Magicien Évocation",
+    "niveau_dnd": 14,
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "modificateur",
+      "quand": "toujours",
+      "nom": "Surcharge",
+      "chiffre": "degats_sort_au_maximum",
+      "valeur": true,
+      "duree": {
+       "type": "instantane"
+      },
+      "filtre": [
+       "sort_niveau_1_a_5"
+      ],
+      "id": "capacites-evocation-surcharge#1"
+     },
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "surcharge_reutilisee_avant_repos_long",
+      "condition": [],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "degats",
+        "des": "2d12 par niveau du sort (+1d12 par usage en plus)",
+        "type": "necrotique",
+        "cible": "soi",
+        "ignore_resistance": true,
+        "id": "capacites-evocation-surcharge#2.1"
+       }
+      ],
+      "id": "capacites-evocation-surcharge#2"
+     }
+    ],
+    "nom_srd52": "Surcharge magique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  },
+  {
+   "type": "capacite",
+   "from": "capacites-botte-tactique",
+   "t": 1796900000000,
+   "data": {
+    "niveau_dnd": 9,
+    "classes": [
+     "guerrier"
+    ],
+    "note": "Remplace la botte de l'arme par Poussée, Ralentissement ou Sape pour cette attaque.",
+    "fiche_a_creer": true,
+    "source": "D&D 2024",
+    "effets": [
+     {
+      "brique": "declencheur",
+      "quand": "toujours",
+      "evenement": "attaque_arme_effectuee",
+      "condition": [
+       "arme_dont_la_botte_est_maitrisee"
+      ],
+      "limite": "aucune",
+      "effets": [
+       {
+        "brique": "choix",
+        "quand": "toujours",
+        "options": {
+         "poussee": [
+          "voir maitrise-des-armes"
+         ],
+         "ralentissement": [
+          "voir maitrise-des-armes"
+         ],
+         "sape": [
+          "voir maitrise-des-armes"
+         ]
+        },
+        "id": "capacites-botte-tactique#1.1"
+       }
+      ],
+      "id": "capacites-botte-tactique#1"
+     }
+    ],
+    "nom_srd52": "Botte tactique",
+    "verification_15_dec": "relu contre le SRD 5.2.1 FR"
+   }
+  }
+ ]
+}

@@ -1,0 +1,523 @@
+{
+ "_titre": "[01] Voyage long et saisons, prêt à coder pour [06]",
+ "_version": "2026-12-10",
+ "_statuts": "Validé = décidé par Alexandre. D&D = règle D&D 2024. Proposé = proposition de [01], à confirmer. Provisoire = valeur de départ, à régler en jeu.",
+ "_unites": "Points de marche stockés en demi-points (entiers) pour gérer l'allure prudente (1,5 point par action). Coût d'une case en demi-points = cout_deplacement × 2.",
+ "saisons": {
+  "_statut": "Proposé",
+  "_regle": "Une année = 12 mois de 30 jours = 360 jours. 4 saisons de 3 mois. La partie commence au premier jour du printemps (jour 1). Le changement de saison se fait avec la fin de mois (aube du jour 91, 181, 271, 361...).",
+  "calcul": {
+   "mois": "((jour - 1) / 30) % 12 + 1   (division entière)",
+   "annee": "(jour - 1) / 360 + 1",
+   "saison_index": "(mois - 1) / 3   → 0 printemps, 1 été, 2 automne, 3 hiver",
+   "jour_du_mois": "(jour - 1) % 30 + 1"
+  },
+  "liste": [
+   {
+    "id": "printemps",
+    "nom": "Printemps",
+    "mois": [
+     1,
+     2,
+     3
+    ],
+    "mod_dd_fourrage": 0,
+    "facteur_reproduction": 1.5,
+    "effets_montagne": null
+   },
+   {
+    "id": "ete",
+    "nom": "Été",
+    "mois": [
+     4,
+     5,
+     6
+    ],
+    "mod_dd_fourrage": -2,
+    "facteur_reproduction": 1.0,
+    "effets_montagne": null
+   },
+   {
+    "id": "automne",
+    "nom": "Automne",
+    "mois": [
+     7,
+     8,
+     9
+    ],
+    "mod_dd_fourrage": -5,
+    "facteur_reproduction": 1.0,
+    "effets_montagne": null
+   },
+   {
+    "id": "hiver",
+    "nom": "Hiver",
+    "mois": [
+     10,
+     11,
+     12
+    ],
+    "mod_dd_fourrage": 5,
+    "facteur_reproduction": 0.5,
+    "effets_montagne": {
+     "biomes": [
+      "Montagnes"
+     ],
+     "cout_deplacement_bonus": 1,
+     "camp_sans_feu": {
+      "jet": "Constitution",
+      "dd": 10,
+      "echec": "+1 niveau d'épuisement"
+     }
+    }
+   }
+  ],
+  "fourrage": {
+   "_statut": "Proposé",
+   "dd": "20 - 5 × nourriture de la case + mod_dd_fourrage de la saison",
+   "jet": "Sagesse (Survie), D&D",
+   "_note": "nourriture = champ « nourriture » de la fiche Biome (0, 1 ou 2)."
+  },
+  "reproduction": {
+   "_statut": "Proposé",
+   "regle": "À chaque fin de mois, le taux de croissance des groupes de monstres (sim_population de [04]) est multiplié par facteur_reproduction de la saison du mois qui se termine. La moyenne sur l'année vaut 1 : la cadence vérifiée (1,3 rencontre par tour, Validé) ne bouge pas."
+  },
+  "affichage": "Le calendrier montre « Jour 47 · 17 du mois 2 · Printemps · An 1 ». Voir ecran_fin_de_journee.md."
+ },
+ "voyage_long": {
+  "_statut": "Proposé",
+  "_regle": "Un seul ordre « Voyager vers » qui enchaîne des actions de marche avec les mêmes règles que le jeu action par action (aucune règle propre au voyage). Il s'arrête dès qu'un événement demande une décision du joueur. Pas de voyage rapide ni de téléportation en V1.",
+  "ordre": {
+   "type": "voyager",
+   "parametres": {
+    "destination": "Vector2i, case visible ou déjà découverte",
+    "allure": "prudente | normale | rapide   (défaut : normale)",
+    "camp": "cache | feu | auto   (défaut : auto = feu en hiver dans un biome Montagnes, caché sinon)",
+    "seuil_pv": "0.5   (part des PV max sous laquelle un héros arrête le voyage)"
+   },
+   "verifier": [
+    "Au moins 1 action restante aujourd'hui ; sinon le voyage est accepté et commence à l'action 1 du lendemain.",
+    "Un chemin existe (aucune case infranchissable, destination sur la carte).",
+    "Vivres : rations > taille du groupe, sinon refus « Moins d'un jour de vivres après ce soir »."
+   ]
+  },
+  "allures": {
+   "_statut": "Règles du jeu (Validé pour les points : 1,5 / 2 / 2,5 par action ; effets repris des Règles du jeu)",
+   "prudente": {
+    "demi_points_par_action": 3,
+    "effet": "discrète : un groupe agressif doit réussir sa Perception (mod. de Sagesse) contre 10 + meilleur mod. de Dextérité des héros pour les repérer (voir ecarts_moyens_spec.md, E7)"
+   },
+   "normale": {
+    "demi_points_par_action": 4,
+    "effet": "aucun"
+   },
+   "rapide": {
+    "demi_points_par_action": 5,
+    "effet": "Perception passive −5 : les lieux cachés sont plus durs à voir (voir ecarts_moyens_spec.md, E6)"
+   },
+   "surcharge": "un groupe surchargé (R11) a 2 demi-points par action quelle que soit l'allure"
+  },
+  "chemin": {
+   "_statut": "Proposé",
+   "algorithme": "A* sur le coût de déplacement de la saison, cases infranchissables exclues, cases où un groupe de monstres est connu évitées (coût +20).",
+   "recalcul": "à chaque aube et quand une case nouvelle devient visible."
+  },
+  "boucle": [
+   "1. Avant chaque action : tester les arrêts (liste « arrets », phase « avant_action »).",
+   "2. Action de marche : budget = demi-points restants du jour + demi_points_par_action de l'allure. Avancer case par case tant que le coût de la case ≤ budget restant. Après chaque case : mise à jour de la vision (2 cases), puis test des arrêts « pendant_marche ».",
+   "3. Une case plus chère que le budget : le groupe ne bouge pas et garde ses points jusqu'à pouvoir la payer (Validé, Q1). Les points restent perdus au crépuscule.",
+   "4. Après l'action 4 : crépuscule normal (rations mangées, points de marche remis à 0), camp choisi selon le paramètre camp, test de rencontre de nuit habituel.",
+   "5. Aube : mises à jour habituelles (ville, quêtes, errants), puis tests « aube ».",
+   "6. Arrivée sur la destination : fin du voyage, les actions restantes du jour sont rendues au joueur."
+  ],
+  "arrets": [
+   {
+    "id": "arrivee",
+    "phase": "pendant_marche",
+    "condition": "position == destination",
+    "message": "Vous êtes arrivés."
+   },
+   {
+    "id": "groupe_vu",
+    "phase": "pendant_marche",
+    "condition": "un groupe de monstres non encore vu entre dans la vision",
+    "message": "Un groupe est en vue : %s à %d cases."
+   },
+   {
+    "id": "rencontre",
+    "phase": "pendant_marche",
+    "condition": "la case atteinte contient un groupe (rencontre, consomme l'action en cours)",
+    "message": "Rencontre !"
+   },
+   {
+    "id": "lieu_decouvert",
+    "phase": "pendant_marche",
+    "condition": "une structure, un repaire ou un lieu nommé devient visible pour la première fois",
+    "message": "Vous découvrez %s."
+   },
+   {
+    "id": "rencontre_nuit",
+    "phase": "aube",
+    "condition": "un combat a eu lieu cette nuit",
+    "message": "Vous avez été attaqués cette nuit."
+   },
+   {
+    "id": "pv_bas",
+    "phase": "avant_action",
+    "condition": "après le repos court automatique, un héros vivant a encore pv < seuil_pv × pv_max",
+    "message": "%s est blessé (%d/%d PV)."
+   },
+   {
+    "id": "vivres",
+    "phase": "aube",
+    "condition": "rations ≤ taille du groupe (1 jour ou moins)",
+    "message": "Il reste %d ration(s) : un jour de vivres."
+   },
+   {
+    "id": "epuisement",
+    "phase": "aube",
+    "condition": "un héros a gagné un niveau d'épuisement depuis le départ",
+    "message": "%s est épuisé (niveau %d)."
+   },
+   {
+    "id": "rumeur_quete",
+    "phase": "aube",
+    "condition": "une rumeur ou une quête nouvelle est arrivée",
+    "message": "Nouvelle : %s."
+   },
+   {
+    "id": "ville_attaquee",
+    "phase": "aube",
+    "condition": "un raid vise la ville aujourd'hui (voir [04])",
+    "message": "La ville est menacée !"
+   }
+  ],
+  "apres_arret": "Les points de marche restants du jour sont gardés jusqu'au crépuscule. Le joueur reprend la main : il peut relancer « Voyager vers » (même destination proposée par défaut).",
+  "repos_auto": {
+   "_statut": "Proposé (doc [01], Voyage long)",
+   "regle": "Au début de chaque jour du voyage, si un héros vivant a pv < seuil_pv × pv_max, la 1re action devient un repos court. S'il reste sous le seuil après ce repos, le voyage s'arrête (arrêt « pv_bas »).",
+   "_depend": "E1 de journee_type_j1_j30.md : tant que le repos ne rend pas de PV, ce repos ne sert à rien."
+  }
+ },
+ "questions": {
+  "Q1": {
+   "statut": "Validé par Alexandre (via [00]) : option A, accumulation",
+   "question": "Que fait une case plus chère que les points de l'action (forêt pour un groupe surchargé, col en hiver) ?",
+   "constat": "Le code actuel (ordre_marcher.gd, Provisoire [06]) fait entrer le groupe en prenant l'action entière. Conséquence : une case de coût 3 coûte autant qu'une case de coût 2, donc le +1 de l'hiver en montagne et la surcharge en forêt n'ont aucun effet.",
+   "options": {
+    "A_accumulation": "Le groupe reste sur place et garde ses points jusqu'à pouvoir payer la case (recommandé : la règle « points gardés jusqu'au crépuscule » existe déjà, le coût compte vraiment).",
+    "B_dette": "Le groupe entre tout de suite et les points manquants sont retirés de l'action suivante du même jour.",
+    "C_garder": "Garder le code actuel (l'hiver en montagne et la surcharge ne ralentissent pas)."
+   },
+   "recommandation": "A_accumulation",
+   "decision": "A_accumulation"
+  }
+ },
+ "cas_de_test": [
+  {
+   "n": 1,
+   "nom": "Calendrier et saisons",
+   "entree": {
+    "jours": [
+     1,
+     90,
+     91,
+     180,
+     181,
+     270,
+     271,
+     360,
+     361,
+     1200
+    ]
+   },
+   "sortie": [
+    {
+     "jour": 1,
+     "mois": 1,
+     "jour_du_mois": 1,
+     "annee": 1,
+     "saison": "printemps"
+    },
+    {
+     "jour": 90,
+     "mois": 3,
+     "jour_du_mois": 30,
+     "annee": 1,
+     "saison": "printemps"
+    },
+    {
+     "jour": 91,
+     "mois": 4,
+     "jour_du_mois": 1,
+     "annee": 1,
+     "saison": "ete"
+    },
+    {
+     "jour": 180,
+     "mois": 6,
+     "jour_du_mois": 30,
+     "annee": 1,
+     "saison": "ete"
+    },
+    {
+     "jour": 181,
+     "mois": 7,
+     "jour_du_mois": 1,
+     "annee": 1,
+     "saison": "automne"
+    },
+    {
+     "jour": 270,
+     "mois": 9,
+     "jour_du_mois": 30,
+     "annee": 1,
+     "saison": "automne"
+    },
+    {
+     "jour": 271,
+     "mois": 10,
+     "jour_du_mois": 1,
+     "annee": 1,
+     "saison": "hiver"
+    },
+    {
+     "jour": 360,
+     "mois": 12,
+     "jour_du_mois": 30,
+     "annee": 1,
+     "saison": "hiver"
+    },
+    {
+     "jour": 361,
+     "mois": 1,
+     "jour_du_mois": 1,
+     "annee": 2,
+     "saison": "printemps"
+    },
+    {
+     "jour": 1200,
+     "mois": 4,
+     "jour_du_mois": 30,
+     "annee": 4,
+     "saison": "ete"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "nom": "DD de fourrage selon la case et la saison",
+   "entree": [
+    {
+     "case": "Clairière",
+     "nourriture": 2,
+     "saison": "automne"
+    },
+    {
+     "case": "Prairie",
+     "nourriture": 2,
+     "saison": "printemps"
+    },
+    {
+     "case": "Forêt dense",
+     "nourriture": 1,
+     "saison": "ete"
+    },
+    {
+     "case": "Prairie",
+     "nourriture": 2,
+     "saison": "hiver"
+    },
+    {
+     "case": "Pente rocheuse",
+     "nourriture": 0,
+     "saison": "hiver"
+    }
+   ],
+   "sortie": [
+    5,
+    10,
+    13,
+    15,
+    25
+   ]
+  },
+  {
+   "n": 3,
+   "nom": "Reproduction des monstres",
+   "entree": {
+    "croissance_de_base_par_mois": 0.1,
+    "saisons": [
+     "printemps",
+     "ete",
+     "automne",
+     "hiver"
+    ]
+   },
+   "sortie": {
+    "croissance": [
+     0.15,
+     0.1,
+     0.1,
+     0.05
+    ],
+    "moyenne_des_facteurs": 1.0
+   }
+  },
+  {
+   "n": 4,
+   "nom": "Voyage 16 cases de Prairie, allure normale, rien ne se passe",
+   "entree": {
+    "depart": "jour 1, action 1",
+    "chemin": "16 cases Prairie (coût 1)",
+    "allure": "normale",
+    "groupe": 2,
+    "rations": 10
+   },
+   "sortie": {
+    "arrivee": "jour 2, fin de l'action 4",
+    "actions_utilisees": 8,
+    "rations_restantes_apres_crepuscule_jour_2": 6,
+    "arrets": [
+     "arrivee"
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "nom": "Même voyage aux allures prudente et rapide",
+   "entree": {
+    "chemin": "16 cases Prairie",
+    "depart": "jour 1, action 1"
+   },
+   "sortie": {
+    "prudente": {
+     "cases_par_jour": 6,
+     "arrivee": "jour 3, action 3"
+    },
+    "rapide": {
+     "cases_par_jour": 10,
+     "arrivee": "jour 2, action 3"
+    }
+   }
+  },
+  {
+   "n": 6,
+   "nom": "Arrêt sur les vivres",
+   "entree": {
+    "groupe": 2,
+    "rations_au_depart": 5,
+    "chemin": "30 cases Prairie, allure normale"
+   },
+   "sortie": {
+    "crepuscule_jour_1": "rations 5 → 3",
+    "aube_jour_2": "3 > 2, on continue",
+    "crepuscule_jour_2": "rations 3 → 1",
+    "aube_jour_3": "arrêt « vivres » (1 ≤ 2), position = case 16"
+   }
+  },
+  {
+   "n": 7,
+   "nom": "Hiver en montagne, règle « accumulation » (Validé)",
+   "entree": {
+    "jour": 280,
+    "chemin": "6 cases Col (coût 2, +1 l'hiver = 3)",
+    "allure": "normale"
+   },
+   "sortie": {
+    "action_1": "budget 4 demi-points < 6 : reste sur place (4 gardés)",
+    "action_2": "budget 8 : entre case 1, reste 2",
+    "action_3": "budget 6 : entre case 2, reste 0",
+    "action_4": "budget 4 : reste sur place",
+    "crepuscule": "4 demi-points perdus",
+    "cases_par_jour": 2,
+    "_comparaison": "été : 4 cases par jour ; code actuel (option C) : 4 cases par jour même l'hiver"
+   }
+  },
+  {
+   "n": 8,
+   "nom": "Nuit d'hiver en montagne",
+   "entree": [
+    {
+     "jour": 280,
+     "biome": "Montagnes",
+     "camp": "cache",
+     "heros": [
+      {
+       "nom": "A",
+       "mod_con": 1,
+       "d20": 8
+      },
+      {
+       "nom": "B",
+       "mod_con": 3,
+       "d20": 7
+      }
+     ]
+    },
+    {
+     "jour": 280,
+     "biome": "Montagnes",
+     "camp": "feu"
+    },
+    {
+     "jour": 200,
+     "biome": "Montagnes",
+     "camp": "cache"
+    }
+   ],
+   "sortie": [
+    {
+     "A": "9 < 10 : +1 épuisement (−2 aux tests d20)",
+     "B": "10 ≥ 10 : rien",
+     "voyage": "arrêt « epuisement » à l'aube"
+    },
+    {
+     "jet_con": "aucun",
+     "nuit": "repéré sans test par tout groupe agressif à 2 cases ou moins"
+    },
+    {
+     "jet_con": "aucun (automne)",
+     "nuit": "test de nuit normal, camp caché"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "nom": "Arrêt sur un groupe vu en marchant",
+   "entree": {
+    "depart": "jour 5, action 1, allure normale, chemin Prairie",
+    "evenement": "après la 3e case (action 2, 1re case), un groupe errant apparaît à 2 cases"
+   },
+   "sortie": {
+    "arret": "groupe_vu",
+    "position": "case 3",
+    "action_courante": "action 2 comptée comme jouée",
+    "points_gardes": "2 demi-points jusqu'au crépuscule",
+    "actions_restantes": 2
+   }
+  },
+  {
+   "n": 10,
+   "nom": "PV bas au matin d'un jour de voyage",
+   "entree": {
+    "seuil_pv": 0.5,
+    "heros": [
+     {
+      "nom": "A",
+      "pv": 9,
+      "pv_max": 20,
+      "des_de_vie_restants": 1,
+      "soin_d_un_de": "1d10+2, ici 7"
+     }
+    ],
+    "nuit": "combat de nuit gagné"
+   },
+   "sortie": {
+    "aube": "arrêt « rencontre_nuit » (Vous avez été attaqués cette nuit.)",
+    "si_relance_le_meme_jour": "action 1 = repos court automatique : A dépense 1 dé de vie, 9 + 7 = 16 ≥ 10, le voyage continue à l'action 2",
+    "si_aucun_de_de_vie": "A reste à 9 < 10 : arrêt « pv_bas » après l'action 1"
+   }
+  }
+ ]
+}

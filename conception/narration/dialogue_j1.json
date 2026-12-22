@@ -1,0 +1,39 @@
+{
+ "_note": "[04] 4.2 Dialogue du donneur de la quete de J1. Format maison, Proposé : noeuds, choix, tests en %, effets. Parler ne coute aucune action. {..} = parametres de la quete. Chaque test affiche sa chance avant le clic (formule Validee) ; un test ne se retente pas (le flux de des de la quete le fixe).",
+ "id": "dialogue-donneur-j1",
+ "debut": "accueil",
+ "noeuds": {
+  "accueil": {
+   "texte_selon_attitude": {
+    "amical": "Ah, {nom_heros} ! Tu tombes bien. {motif}",
+    "indifferent": "Tu cherches du travail ? {motif}",
+    "hostile": "Je n'ai rien pour toi."
+   },
+   "choix": [
+    {"texte": "Raconte.", "vers": "offre", "si": "attitude != hostile"},
+    {"texte": "Au revoir.", "vers": "fin"}
+   ]
+  },
+  "offre": {
+   "texte": "{site_nom}, a {distance_cases} cases. Videz-le avant {delai_jours} jours et je paie {or_po} po.",
+   "choix": [
+    {"texte": "J'accepte.", "vers": "accepte", "effets": [["quete_acceptee", "{id_quete}"]]},
+    {"texte": "Que sais-tu de ce lieu ?", "vers": "details", "test": {"competence": "Perspicacite", "dd": 10, "une_fois": true},
+     "reussite": "details_ok", "echec": "details_ko"},
+    {"texte": "C'est dangereux. {or_negocie} po et j'y vais.", "vers": "negocier",
+     "test": {"competence": "Persuasion", "dd": 12, "avantage_si": "attitude == amical", "desavantage_si": "attitude == hostile", "une_fois": true},
+     "reussite": "negocie_ok", "echec": "negocie_ko"},
+    {"texte": "Pas maintenant.", "vers": "fin", "effets": [["quete_laissee", "{id_quete}"]]}
+   ]
+  },
+  "details_ok": {"texte": "On parle de {nb_salles} salles, et d'un chef qui tire a l'arc.", "effets": [["revele", "nb_salles"], ["revele", "chef"]], "vers": "offre"},
+  "details_ko": {"texte": "Des gobelins, c'est tout ce que je sais.", "vers": "offre"},
+  "negocie_ok": {"texte": "Bon, {or_negocie} po. Mais pas un jour de plus.", "effets": [["recompense_or", "x1.25"]], "vers": "offre"},
+  "negocie_ko": {"texte": "C'est mon dernier mot.", "vers": "offre"},
+  "accepte": {"texte": "Que les dieux te gardent. Reviens me voir quand c'est fait.", "vers": "fin"},
+  "retour_reussi": {"texte": "C'est fait ? Voici ton du : {or_po} po.", "effets": [["quete_reussie", "{id_quete}"]], "vers": "fin"},
+  "retour_partiel": {"texte": "Le chef s'est enfui ? Je paie la moitie.", "effets": [["quete_reussie_partielle", "{id_quete}"]], "vers": "fin"},
+  "retour_echec": {"texte": "Ils ont pille la ferme. Je ne compterai plus sur toi.", "vers": "fin"},
+  "fin": {}
+ }
+}

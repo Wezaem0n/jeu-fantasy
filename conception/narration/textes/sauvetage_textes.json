@@ -1,0 +1,345 @@
+{
+ "_regle": "Suite « emporté au repaire » (demande de [02], 2.8), Provisoire, fil [04]. Textes jouables pour [06].",
+ "marqueurs": {
+  "emporte": "nom du héros emporté",
+  "survivants": "noms des héros qui se réveillent (« Aldric et Mira »)",
+  "espece": "le groupe vainqueur, au pluriel ou au singulier (« les goules », « l'ours »)",
+  "repaire": "nom du repaire (« la crypte du Vallon »), tiré de la famille",
+  "a_repaire": "« à la crypte du Vallon » / « au terrier »",
+  "jours": "jours qui restent avant la mort du héros emporté",
+  "direction": "direction du repaire depuis le lieu du combat (« vers le nord »)",
+  "de_repaire": "« de la crypte du Vallon » / « du terrier »"
+ },
+ "quete_sauvetage": {
+  "type": "sauver",
+  "taille": "selon les monstres du repaire (règle du tableau, tableau.py)",
+  "donneur": "aucun : quête personnelle, ouverte au réveil des survivants, sans récompense en or ni renommée",
+  "delai_jours": 3,
+  "compte_a_rebours": "affiché dans le journal et sur la carte (« {emporte} : encore {jours} jours ») ; vérifié à l'aube",
+  "fins": {
+   "sauve_a_temps": "le héros emporté est libéré vivant (captif_libere) avant la 3e aube : il revient à 1 PV, avec 1 niveau d'épuisement",
+   "trouve_mort": "les héros entrent dans le repaire après la 3e aube : le corps est là ; résurrection seulement si on rapporte le corps à un grand temple de sa religion (D-1214-RESU-TEMPLES)",
+   "jamais_retrouve": "personne n'entre dans le repaire dans les 30 jours : le corps est perdu, pas de résurrection"
+  }
+ },
+ "evasion_solo": {
+  "regle": "seul (aucun survivant) : 3 tentatives, une par aube ; le joueur choisit Force ou Dextérité, DD 15 ; réussite = sortie à 1 PV sans équipement, l'équipement reste au repaire ; 3 échecs = le héros meurt ; si c'était le dernier héros, la partie est perdue (décision du 15 déc., plus de nouveau héros)",
+  "chance_affichee": "le % de réussite est affiché avant le choix (règle Validée des tests en %)"
+ },
+ "choix_famille": "par espèce du groupe vainqueur (liste « especes » de chaque famille) ; repaire et variante d'accroche tirés par le flux « quete », id du sauvetage, « texte »",
+ "familles": {
+  "garde_manger": {
+   "especes": [
+    "Goule",
+    "Blême (ghast)",
+    "Ogre",
+    "Géant des collines"
+   ],
+   "repaires": [
+    "la fosse aux os",
+    "le charnier",
+    "la cave aux crochets"
+   ],
+   "accroche_reveil": [
+    "{survivants} se réveillent dans la boue, la tête lourde. {emporte} n'est plus là. Des traces de pieds nus s'éloignent {direction}, avec un sillon : on l'a traîné.",
+    "Quand {survivants} rouvrent les yeux, {espece} sont partis. {emporte} aussi. Ils ne l'ont pas achevé : ils le gardent pour plus tard."
+   ],
+   "rappel": {
+    "3": "{espece} gardent {emporte} {a_repaire}. Ils ne mangent pas tout de suite. Il reste {jours} jours.",
+    "2": "{emporte} est toujours {a_repaire}. Il reste {jours} jours, peut-être moins.",
+    "1": "Dernier jour. Si personne n'arrive avant l'aube, {espece} passeront à table."
+   },
+   "sauve_a_temps": "Dans un coin {de_repaire}, entre les os, {emporte} respire encore. Il a les poignets liés et ne parle pas, mais il vous a reconnus.",
+   "trouve_mort": "Vous arrivez trop tard. Il ne reste de {emporte} que ce que {espece} n'ont pas voulu. Il faudra porter le corps à un grand temple, et beaucoup d'or.",
+   "jamais_retrouve": "Personne n'est venu chercher {emporte}. {repaire} a gardé son secret.",
+   "solo": {
+    "reveil": "{emporte} se réveille dans le noir, suspendu par les poignets. L'odeur est insoutenable. Quelque part, quelque chose mâche.",
+    "tentative": {
+     "force": "{emporte} tire sur ses liens de toutes ses forces.",
+     "dexterite": "{emporte} se tord pour faire glisser une main hors de la corde."
+    },
+    "reussite": "La corde cède. {emporte} rampe entre les os jusqu'à l'air libre, sans armes, sans armure, mais vivant.",
+    "echec": "Les liens tiennent. Un bruit de pas : {espece} viennent voir si la viande est toujours fraîche.",
+    "echec_final": "À la troisième aube, {espece} reviennent avec faim. L'histoire de {emporte} s'arrête ici. Un autre prendra la suite."
+   }
+  },
+  "taniere": {
+   "especes": [
+    "Loup",
+    "Hyène",
+    "Lion",
+    "Ours (brun, noir, polaire)",
+    "Sanglier",
+    "Hibours (owlbear)",
+    "Chimère"
+   ],
+   "repaires": [
+    "la tanière",
+    "la grotte aux ossements",
+    "le fourré épais"
+   ],
+   "accroche_reveil": [
+    "{survivants} se relèvent péniblement. Des traces de sang mènent {direction}. {espece} ont emporté {emporte} dans leur tanière.",
+    "Plus un bruit dans la clairière. {emporte} a disparu ; des touffes de poils et des traînées rouges montrent le chemin."
+   ],
+   "rappel": {
+    "3": "{emporte} a été traîné jusqu'à {repaire}. Les bêtes nourrissent leurs petits. Il reste {jours} jours.",
+    "2": "On entend parfois des grognements du côté {de_repaire}. Il reste {jours} jours.",
+    "1": "Dernier jour pour {emporte}."
+   },
+   "sauve_a_temps": "Au fond {de_repaire}, sous un tas de feuilles, {emporte} est vivant. Mordu, couvert de terre, mais vivant.",
+   "trouve_mort": "Les bêtes n'ont pas attendu. Ce qui reste de {emporte} est au fond {de_repaire}.",
+   "jamais_retrouve": "Personne n'a trouvé {repaire}. Les bêtes, elles, ont trouvé leur repas.",
+   "solo": {
+    "reveil": "{emporte} reprend conscience dans une odeur de fauve. Des petits jouent avec sa botte.",
+    "tentative": {
+     "force": "{emporte} pousse le rocher qui ferme le fond de la tanière.",
+     "dexterite": "{emporte} attend que les adultes dorment et se glisse vers la sortie."
+    },
+    "reussite": "{emporte} est dehors. Il court sans se retourner, à demi nu, jusqu'à ce que la forêt s'éclaircisse.",
+    "echec": "Une bête relève la tête et grogne. {emporte} se fige et attend la prochaine aube.",
+    "echec_final": "La meute rentre de la chasse bredouille. Pour {emporte}, c'est fini. Un autre prendra la suite."
+   }
+  },
+  "nid": {
+   "especes": [
+    "Aigle géant",
+    "Roc",
+    "Griffon",
+    "Hippogriffe",
+    "Vouivre",
+    "Cocatrix"
+   ],
+   "repaires": [
+    "le nid de la falaise",
+    "l'aire au sommet du pic",
+    "le nid de branches mortes"
+   ],
+   "accroche_reveil": [
+    "{survivants} se réveillent seuls. Une ombre immense est passée au-dessus d'eux : {espece} ont emporté {emporte} dans les airs, {direction}.",
+    "Des plumes, du sang, et le ciel vide. {emporte} a été enlevé vers les hauteurs."
+   ],
+   "rappel": {
+    "3": "{emporte} est quelque part dans {repaire}. Il reste {jours} jours.",
+    "2": "On voit tourner {espece} au-dessus des falaises. Il reste {jours} jours.",
+    "1": "Dernier jour. Les petits du nid ont faim."
+   },
+   "sauve_a_temps": "Tout en haut, au bord du nid, {emporte} s'accroche à une branche. Il vous voit et rit, d'un rire nerveux.",
+   "trouve_mort": "Le nid est vide de vie. {emporte} y est, mais trop tard.",
+   "jamais_retrouve": "Personne n'a pu atteindre {repaire}. Le vent garde ce qui reste de {emporte}.",
+   "solo": {
+    "reveil": "{emporte} se réveille au bord du vide, dans un nid immense. Le sol est à cent mètres.",
+    "tentative": {
+     "force": "{emporte} arrache une longue branche du nid pour s'en faire une prise.",
+     "dexterite": "{emporte} descend la paroi, prise après prise, sans regarder en bas."
+    },
+    "reussite": "Ses pieds touchent enfin le sol. {emporte} tremble, mais il est sauf.",
+    "echec": "Une prise cède. {emporte} remonte de justesse dans le nid.",
+    "echec_final": "Le parent revient avec le vent du matin. {emporte} ne verra pas le soir. Un autre prendra la suite."
+   }
+  },
+  "terrier": {
+   "especes": [
+    "Ankheg",
+    "Bulette",
+    "Ver pourpre"
+   ],
+   "repaires": [
+    "le terrier",
+    "les galeries sous la plaine",
+    "le trou béant"
+   ],
+   "accroche_reveil": [
+    "Le sol s'est refermé. {emporte} a été tiré sous terre. Une galerie part {direction}.",
+    "{survivants} se réveillent au bord d'un trou. {emporte} est dessous, quelque part."
+   ],
+   "rappel": {
+    "3": "{emporte} est dans les galeries {de_repaire}. Il reste {jours} jours.",
+    "2": "Le sol tremble parfois. Il reste {jours} jours.",
+    "1": "Dernier jour pour {emporte}."
+   },
+   "sauve_a_temps": "Au bout d'une galerie, coincé dans la terre, {emporte} gratte encore. Il est vivant.",
+   "trouve_mort": "Les galeries ne rendent qu'un corps.",
+   "jamais_retrouve": "Personne n'est descendu dans {repaire}. La terre garde {emporte}.",
+   "solo": {
+    "reveil": "{emporte} se réveille dans la terre, à peine de quoi respirer.",
+    "tentative": {
+     "force": "{emporte} pousse de toutes ses forces contre la terre meuble.",
+     "dexterite": "{emporte} se faufile dans une fissure trop étroite pour la bête."
+    },
+    "reussite": "{emporte} jaillit de terre en pleine lumière, couvert de boue, vivant.",
+    "echec": "La galerie s'effondre un peu plus. {emporte} attend l'aube suivante.",
+    "echec_final": "Le sol vibre une dernière fois. Un autre prendra la suite de {emporte}."
+   }
+  },
+  "cocon": {
+   "especes": [
+    "Araignée géante",
+    "Mimique"
+   ],
+   "repaires": [
+    "le bois aux toiles",
+    "la grotte tapissée de soie",
+    "la salle piégée"
+   ],
+   "accroche_reveil": [
+    "Des fils de soie partent {direction}. {emporte} a été emballé et emporté vivant.",
+    "{survivants} se réveillent collés au sol par des fils. {emporte} n'est plus là."
+   ],
+   "rappel": {
+    "3": "{emporte} pend dans un cocon {a_repaire}. Il reste {jours} jours.",
+    "2": "Le poison engourdit {emporte}. Il reste {jours} jours.",
+    "1": "Dernier jour : le cocon ne bouge presque plus."
+   },
+   "sauve_a_temps": "Un cocon bouge encore. Vous le tranchez : c'est {emporte}, engourdi mais vivant.",
+   "trouve_mort": "Le cocon ne bouge plus. Il faudra trouver un grand temple.",
+   "jamais_retrouve": "Personne n'a trouvé {repaire}. Les toiles gardent leur prise.",
+   "solo": {
+    "reveil": "{emporte} se réveille emballé dans la soie, la tête en bas.",
+    "tentative": {
+     "force": "{emporte} tend les muscles pour déchirer le cocon.",
+     "dexterite": "{emporte} fait glisser sa dague cachée entre deux fils."
+    },
+    "reussite": "Le cocon se déchire. {emporte} tombe au sol, se relève et s'enfuit.",
+    "echec": "La soie tient. Le poison fait son œuvre.",
+    "echec_final": "Le poison a gagné. Un autre prendra la suite de {emporte}."
+   }
+  },
+  "racines": {
+   "especes": [
+    "Sylvanien (treant)",
+    "Arbre éveillé",
+    "Brindilles malfaisantes (blights)"
+   ],
+   "repaires": [
+    "le cœur du bois",
+    "le cercle d'arbres morts",
+    "le hallier noir"
+   ],
+   "accroche_reveil": [
+    "Des racines ont traîné {emporte} {direction}, vers le cœur du bois.",
+    "{survivants} se réveillent dans les feuilles. {emporte} a été emporté par la forêt elle-même."
+   ],
+   "rappel": {
+    "3": "{emporte} est pris dans les racines {de_repaire}. Il reste {jours} jours.",
+    "2": "Les racines serrent un peu plus chaque jour. Il reste {jours} jours.",
+    "1": "Dernier jour : la forêt va digérer {emporte}."
+   },
+   "sauve_a_temps": "{emporte} est pris dans les racines, mais il respire. Vous le dégagez à la hache.",
+   "trouve_mort": "Les racines ont fini leur œuvre. Il faudra trouver un grand temple.",
+   "jamais_retrouve": "Personne n'est revenu dans {repaire}. Un arbre de plus y pousse.",
+   "solo": {
+    "reveil": "{emporte} se réveille enserré par les racines, enfoncé dans la terre noire.",
+    "tentative": {
+     "force": "{emporte} tire pour arracher une racine.",
+     "dexterite": "{emporte} se tortille pour glisser hors de l'étreinte."
+    },
+    "reussite": "La racine casse. {emporte} sort du bois en titubant.",
+    "echec": "Les racines se resserrent.",
+    "echec_final": "La forêt garde {emporte}. Un autre prendra la suite."
+   }
+  },
+  "crypte": {
+   "especes": [
+    "Squelette",
+    "Zombie",
+    "Ombre",
+    "Feu follet"
+   ],
+   "repaires": [
+    "la crypte oubliée",
+    "le tertre des morts",
+    "le marais aux lueurs"
+   ],
+   "accroche_reveil": [
+    "{survivants} se réveillent dans le froid. {espece} ont emporté {emporte} {direction}, sans un bruit, comme on porte un des leurs.",
+    "{emporte} a disparu. Les morts n'achèvent pas : ils rangent."
+   ],
+   "rappel": {
+    "3": "{emporte} a été déposé {a_repaire}. Il reste {jours} jours.",
+    "2": "Le froid de {repaire} ronge {emporte}. Il reste {jours} jours.",
+    "1": "Dernier jour : les morts attendent qu'il les rejoigne."
+   },
+   "sauve_a_temps": "Allongé sur une dalle, au milieu des morts, {emporte} ouvre les yeux. Il est glacé, mais vivant.",
+   "trouve_mort": "{emporte} est allongé parmi les morts. Il est des leurs à présent. Il faudra trouver un grand temple.",
+   "jamais_retrouve": "Personne n'est descendu dans {repaire}. Il compte un mort de plus.",
+   "solo": {
+    "reveil": "{emporte} se réveille sur une dalle de pierre, dans le noir. Autour de lui, des formes immobiles.",
+    "tentative": {
+     "force": "{emporte} pousse la lourde dalle qui ferme le caveau.",
+     "dexterite": "{emporte} se glisse sans bruit entre les morts, vers une faible lueur."
+    },
+    "reussite": "{emporte} sort au grand air. Il ne s'était jamais réjoui d'une aube grise à ce point.",
+    "echec": "Un mort se tourne vers lui. {emporte} se couche et attend.",
+    "echec_final": "Le froid gagne. {emporte} rejoint les morts. Un autre prendra la suite."
+   }
+  },
+  "gardien": {
+   "especes": [
+    "Armure animée",
+    "Gargouille"
+   ],
+   "repaires": [
+    "la salle gardée",
+    "la tour en ruine",
+    "le cachot oublié"
+   ],
+   "accroche_reveil": [
+    "{espece} ont soulevé {emporte} et l'ont porté {direction}, vers ce qu'ils gardent.",
+    "{survivants} se réveillent seuls. Les gardiens ont fait un prisonnier."
+   ],
+   "rappel": {
+    "3": "{emporte} est enfermé dans {repaire}. Il reste {jours} jours.",
+    "2": "Ni eau ni pain pour {emporte}. Il reste {jours} jours.",
+    "1": "Dernier jour : la soif aura raison de lui."
+   },
+   "sauve_a_temps": "Derrière une grille rouillée, {emporte} vous attend, la gorge sèche.",
+   "trouve_mort": "Trop tard : {emporte} est mort de soif derrière la grille.",
+   "jamais_retrouve": "Personne n'a trouvé {repaire}. La grille ne s'est jamais rouverte.",
+   "solo": {
+    "reveil": "{emporte} se réveille derrière une grille, dans une salle de pierre.",
+    "tentative": {
+     "force": "{emporte} secoue la grille de toutes ses forces.",
+     "dexterite": "{emporte} glisse le bras entre les barreaux pour atteindre le loquet."
+    },
+    "reussite": "La grille s'ouvre. {emporte} passe devant le gardien immobile et s'en va.",
+    "echec": "La grille ne bouge pas. Le gardien n'a pas bougé non plus.",
+    "echec_final": "La soif l'emporte. Un autre prendra la suite de {emporte}."
+   }
+  },
+  "celeste": {
+   "especes": [
+    "Licorne",
+    "Qilin (ki-rin)",
+    "Cheval (de selle, de trait, de guerre)"
+   ],
+   "repaires": [
+    "la clairière sacrée",
+    "le vallon secret",
+    "la prairie cachée"
+   ],
+   "accroche_reveil": [
+    "{emporte} a été emporté {direction}. Les traces sont légères, presque invisibles.",
+    "{survivants} se réveillent. {emporte} a disparu, sans trace de lutte."
+   ],
+   "rappel": {
+    "3": "{emporte} est dans {repaire}. Il reste {jours} jours.",
+    "2": "Il reste {jours} jours.",
+    "1": "Dernier jour pour {emporte}."
+   },
+   "sauve_a_temps": "{emporte} est étendu dans l'herbe, vivant.",
+   "trouve_mort": "{emporte} est étendu dans l'herbe, sans vie.",
+   "jamais_retrouve": "Personne n'a trouvé {repaire}.",
+   "solo": {
+    "reveil": "{emporte} se réveille dans une clairière inconnue.",
+    "tentative": {
+     "force": "{emporte} se lève et cherche la sortie.",
+     "dexterite": "{emporte} se glisse hors du vallon."
+    },
+    "reussite": "{emporte} retrouve le chemin.",
+    "echec": "{emporte} tourne en rond.",
+    "echec_final": "{emporte} ne retrouvera pas le chemin. Un autre prendra la suite."
+   }
+  }
+ }
+}

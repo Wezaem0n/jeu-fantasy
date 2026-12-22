@@ -1,0 +1,23 @@
+Dégradé de l'anneau 3 (1000 combats par case, Mort rare). Défaites moyennes (min-max) par zone, taille d'équipe et rang.
+
+== bord (13-14 cases), budget D&D 4 : moyenne 1000, difficile 1500 XP ajustés ; groupes : 2 ogre, 1 ettin, 3 ours, 1 hibours + 1 ogre, 1 manticore + 1 ogre, 1 troll
+  rang 4, duo  :  57.4% de défaites (de 15% à 100%) ; pire cas duo G+C contre 1 troll
+  rang 4, trio :  19.7% de défaites (de 1% à 80%) ; pire cas trio G+M+C contre 1 troll
+  rang 5, duo  :   7.3% de défaites (de 0% à 41%) ; pire cas duo G+C contre 1 troll
+  rang 5, trio :   0.3% de défaites (de 0% à 2%) ; pire cas trio G+C+R contre 1 troll
+
+== milieu (15-16 cases), budget D&D 4,5 : moyenne 1500, difficile 2250 XP ajustés ; groupes : 4 ours, 1 troll, 2 hibours, 2 manticore, 2 veteran, 1 ettin + 1 ogre
+  rang 4, duo  :  73.2% de défaites (de 37% à 100%) ; pire cas duo G+C contre 1 troll
+  rang 4, trio :  32.0% de défaites (de 6% à 80%) ; pire cas trio G+M+C contre 1 troll
+  rang 5, duo  :  10.6% de défaites (de 0% à 42%) ; pire cas duo G+C contre 1 troll
+  rang 5, trio :   0.5% de défaites (de 0% à 2%) ; pire cas trio G+C+R contre 1 ettin + 1 ogre
+
+== cœur (17-18 cases), budget D&D 5 : moyenne 2000, difficile 3000 XP ajustés ; groupes : 3 ogre, 2 hibours, 2 manticore, 2 veteran, 1 troll, 2 ettin, 5 ours
+  rang 4, duo  :  73.2% de défaites (de 34% à 100%) ; pire cas duo G+C contre 1 troll
+  rang 4, trio :  38.3% de défaites (de 6% à 80%) ; pire cas trio G+M+C contre 1 troll
+  rang 5, duo  :  14.8% de défaites (de 0% à 58%) ; pire cas duo G+C contre 2 ettin
+  rang 5, trio :   1.8% de défaites (de 0% à 13%) ; pire cas trio G+C+R contre 2 ettin
+
+== Variante : bord sans monstre seul de FP 5 (troll retiré du bord) ==
+  rang 4, duo  :  49.3% de défaites (de 16% à 70%)
+  rang 4, trio :   9.1% de défaites (de 1% à 27%)

@@ -1,0 +1,105 @@
+{
+ "titre": "La guerre de succession",
+ "intro": "Le chef de {VILLE} est mort cette nuit. Il n'avait pas désigné d'héritier.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "On dit que le chef de {VILLE} est très malade.",
+   "journal": "Le chef de {VILLE} est mort. {HERITIER} et {RIVAL} se disputent le pouvoir.",
+   "quete": {
+    "offre": "Le vieux chef se portait bien la veille. On murmure qu'il a été empoisonné. Découvrez ce qui s'est passé.",
+    "accepter": "Soyez discret. Les murs ont des oreilles.",
+    "refuser": "Alors la vérité restera enterrée avec lui.",
+    "rappel": "Enquêter sur la mort du chef de {VILLE}.",
+    "reussite": "Le poison venait des proches de {RIVAL}. Gardez cela pour vous, pour l'instant.",
+    "echec": "Les preuves ont disparu."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": null,
+   "rumeur_7j": "La garde de {VILLE} ne répond plus qu'à {RIVAL}.",
+   "journal": "{RIVAL} a pris le pouvoir par la force. {HERITIER} est en fuite.",
+   "quete": [
+    {
+     "offre": "{HERITIER} doit fuir la ville. Les gardes de {RIVAL} le traquent. Mettez-le à l'abri.",
+     "accepter": "Je savais qu'on pouvait compter sur vous.",
+     "refuser": "Alors je fuirai seul.",
+     "rappel": "Mettre {HERITIER} à l'abri.",
+     "reussite": "{HERITIER} est en sécurité. Il n'oubliera pas.",
+     "echec": "{HERITIER} a été pris."
+    },
+    {
+     "offre": "{RIVAL} cherche des épées loyales. Servez-le, et la ville sera à vous aussi.",
+     "accepter": "Sage décision.",
+     "refuser": "Vous choisissez le mauvais camp.",
+     "rappel": "Rallier la garde à {RIVAL}.",
+     "reussite": "La garde vous salue comme un des siens.",
+     "echec": "{RIVAL} n'a pas aimé votre hésitation."
+    }
+   ],
+   "choix": [
+    {
+     "option": "Protéger {HERITIER}",
+     "texte": "Le trône revient à l'héritier."
+    },
+    {
+     "option": "Servir {RIVAL}",
+     "texte": "La ville a besoin d'une main ferme."
+    }
+   ],
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": "Les espions disent que {VOISIN} lorgne sur {VILLE}, affaiblie par la crise.",
+   "rumeur_7j": "L'armée de {VOISIN} se rassemble à la frontière.",
+   "journal": "{VOISIN} attaque {VILLE}.",
+   "quete": {
+    "offre": "L'armée de {VOISIN} approche. Elle profite de notre faiblesse. Tenez les murs jusqu'à ce qu'elle lève le camp.",
+    "accepter": "Aux murs, alors.",
+    "refuser": "Que les dieux nous gardent.",
+    "rappel": "Défendre {VILLE} contre {VOISIN}.",
+    "reussite": "Ils ont levé le camp. {VILLE} tient.",
+    "echec": "Les portes ont cédé."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 4,
+   "rumeur_30j": null,
+   "rumeur_7j": "On parle de paix entre {VILLE} et {VOISIN}.",
+   "journal": "La paix est signée entre {VILLE} et {VOISIN}.",
+   "quete": {
+    "offre": "Le traité doit arriver signé. Accompagnez l'ambassadeur.",
+    "accepter": "Il part à l'aube.",
+    "refuser": "Il partira seul.",
+    "rappel": "Escorter l'ambassadeur.",
+    "reussite": "Le traité est signé. La guerre est finie.",
+    "echec": "L'ambassadeur n'est jamais arrivé."
+   },
+   "choix": null,
+   "si_sautee": "Il n'y a pas de traité : {VILLE} est tombée."
+  }
+ ],
+ "fins": {
+  "rival_regne": {
+   "journal": "{RIVAL} règne sur {VILLE}.",
+   "epilogue": "{RIVAL} tient {VILLE} d'une main de fer. La ville devient plus agressive, et elle se souvient de ceux qui ont aidé {HERITIER}."
+  },
+  "heritier_regne": {
+   "journal": "{HERITIER} monte sur le trône de {VILLE}.",
+   "epilogue": "{HERITIER} règne. {VILLE} vous considère désormais comme un allié."
+  },
+  "ville_tombe": {
+   "journal": "{VILLE} est tombée aux mains de {VOISIN}.",
+   "epilogue": "{VILLE} appartient désormais à {VOISIN}. Ses bannières ont changé de couleur."
+  }
+ },
+ "id": "la_guerre_de_succession",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/la_guerre_de_succession.json, plus {heros}."
+}

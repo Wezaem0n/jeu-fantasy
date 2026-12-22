@@ -1,0 +1,250 @@
+{
+ "id": "la_horde",
+ "nom": "La horde",
+ "tri": "V1",
+ "chance_pct": 25,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": "stricte",
+  "finale": true
+ },
+ "role_joueur": "CIBLE",
+ "roles": {
+  "CLANS": {
+   "type": "faction",
+   "valeur": "horde_orque"
+  },
+  "CHEF": {
+   "type": "pnj",
+   "filtre": "chef de guerre",
+   "choix": "orc nommé ; son groupe est rempli par points (pool « horde » : orcs, ogres)"
+  },
+  "CIBLE": {
+   "type": "ville",
+   "choix": "la ville la plus proche des terres de CLANS ; la capitale du joueur si c'est elle, ou toujours en finale"
+  },
+  "VILLES_VOISINES": {
+   "type": "factions",
+   "choix": "les factions des villes à 20 cases ou moins de CIBLE"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "guerre_des_clans",
+   "type": "menace",
+   "texte": "{CHEF} unit les clans par la force.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "GARDE_DU_CHEF",
+     "espece": "pool horde, avec {CHEF} en chef",
+     "force": "etape",
+     "ou": "camp à 10-20 cases de {CIBLE}",
+     "repaire": true
+    }
+   ],
+   "quete": {
+    "type": "chasser",
+    "taille": "majeure",
+    "titre": "Le chef de guerre",
+    "cible": {
+     "pnj": "{CHEF}",
+     "groupe": "GARDE_DU_CHEF"
+    },
+    "texte": "Il n'est encore qu'un chef parmi d'autres. Tuez-le maintenant et la horde ne naîtra pas."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 3,
+   "evenement": "raid_pillards",
+   "type": "menace",
+   "si": {
+    "non": {
+     "pnj_mort": {
+      "role": "CHEF"
+     }
+    }
+   },
+   "sinon": "pas de raid : la horde n'a plus de chef (fin « La horde est brisée »)",
+   "texte": "Les éclaireurs de {CLANS} pillent les villages autour de {CIBLE}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "PILLARDS",
+     "espece": "pool horde",
+     "force": "etape",
+     "ou": "à 8 cases du village le plus proche de {CIBLE}",
+     "repaire": false
+    },
+    {
+     "op": "attaque",
+     "attaquant": "PILLARDS",
+     "cible": "village ou construction isolée la plus proche de {CIBLE}",
+     "jour": "jour de l'étape + 7"
+    }
+   ],
+   "quete": {
+    "type": "defendre",
+    "taille": "moyenne",
+    "titre": "Le premier raid",
+    "cible": {
+     "attaque": "etape 2"
+    },
+    "texte": "Les orcs testent nos défenses. Montrez-leur qu'on ne passe pas."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 6,
+   "evenement": "horde_en_marche",
+   "type": "fort",
+   "si": {
+    "non": {
+     "pnj_mort": {
+      "role": "CHEF"
+     }
+    }
+   },
+   "sinon": "pas de marche",
+   "texte": "La horde marche sur {CIBLE}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "HORDE",
+     "espece": "pool horde, jusqu'à 60 groupes",
+     "force": "etape (fenêtre ou 1,25 × P(1200) en finale)",
+     "ou": "camp de {CHEF}",
+     "repaire": false,
+     "comportement": "marche sur {CIBLE}, 1 case par jour, rumeur 30 et 7 jours avant"
+    },
+    {
+     "op": "attaque",
+     "attaquant": "HORDE",
+     "cible": "{CIBLE}",
+     "jour": "arrivée de la horde"
+    }
+   ],
+   "quete": {
+    "type": "parler|defendre",
+    "taille": "majeure",
+    "titre": "L'alliance | Les murs de {CIBLE}",
+    "cible": [
+     {
+      "condition": "rang Amical ou mieux avec 2 factions de VILLES_VOISINES, puis Persuasion DD 15 : leurs troupes (20 % de leur armée chacune) rejoignent la défense"
+     },
+     {
+      "attaque": "etape 3"
+     }
+    ],
+    "texte": "Seuls, nous ne tiendrons pas | Ils seront là dans un mois. Préparez la défense."
+   }
+  },
+  {
+   "n": 4,
+   "delai_mois": 8,
+   "evenement": "refugies",
+   "type": "fond",
+   "texte": "Les réfugiés affluent vers la ville la plus proche.",
+   "effets": [
+    {
+     "op": "habitants",
+     "lieu": "ville la plus proche des lieux battus",
+     "delta": "10 % des habitants des lieux battus"
+    }
+   ],
+   "quete": {
+    "type": "construire",
+    "taille": "petite",
+    "titre": "Les réfugiés",
+    "cible": {
+     "batiment": "batiments-maison",
+     "nombre": "assez pour loger les réfugiés",
+     "condition": "logements libres, sinon famine (règle de la ville)"
+    },
+    "texte": "Ils ont tout perdu. Il faut des toits avant l'hiver."
+   }
+  }
+ ],
+ "fin_evaluee": "après l'attaque de l'étape 3 (ou à la mort de {CHEF})",
+ "fins": [
+  {
+   "id": "cible_rasee",
+   "nom": "{CIBLE} est rasée",
+   "defaut": true,
+   "condition": {
+    "tous": [
+     {
+      "non": {
+       "pnj_mort": {
+        "role": "CHEF"
+       }
+      }
+     },
+     {
+      "non": {
+       "attaque_repoussee": {
+        "etape": 3
+       }
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "lieu_devient",
+     "lieu": "{CIBLE}",
+     "type": "ruines + colonie de réfugiés",
+     "si": "lieu PNJ"
+    },
+    {
+     "op": "attaque",
+     "attaquant": "HORDE",
+     "cible": "{CIBLE}",
+     "jour": "fin",
+     "note": "capitale du joueur : défaite de la défense (règle de [05]) et pillage, pas de destruction totale"
+    }
+   ],
+   "reputation": {},
+   "texte": "{CIBLE} est rasée."
+  },
+  {
+   "id": "horde_brisee",
+   "nom": "La horde est brisée",
+   "defaut": false,
+   "condition": {
+    "un_de": [
+     {
+      "pnj_mort": {
+       "role": "CHEF"
+      }
+     },
+     {
+      "attaque_repoussee": {
+       "etape": 3
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "puissance",
+     "faction": "{CLANS}",
+     "delta": -3
+    },
+    {
+     "op": "journal",
+     "texte": "Les camps de {CLANS} à 20 cases ou moins se dispersent (leurs groupes rentrent dans leur zone)."
+    }
+   ],
+   "reputation": {
+    "{CLANS}": -5,
+    "{VILLES_VOISINES}": 3
+   },
+   "texte": "{CLANS} perd 3 de puissance."
+  }
+ ]
+}

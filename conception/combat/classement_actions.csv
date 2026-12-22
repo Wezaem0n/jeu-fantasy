@@ -1,0 +1,410 @@
+type,nom,niveau,classes,briques,forme_zone,zone,duree_jeu,concentration,categorie
+sort,Absorption des éléments,1,"magicien, rôdeur",modificateur + declencheur,,0,1 round(s),False,RECETTE
+sort,Agrandissement / Rétrécissement,2,magicien,modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Aide,2,"clerc, rôdeur",soin,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Alarme,1,"magicien, rôdeur",zone + declencheur,sphere,4,8 h : jusqu'au crépuscule,False,CARTE
+sort,Allié planaire,6,clerc,invocation,,0,instantané,False,REPORTE
+sort,Amélioration de caractéristique,2,"clerc, rôdeur",modificateur,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Amis,0,"magicien, occultiste",modificateur,,0,1 minute (10 rounds),True,CARTE
+sort,Amitié avec les animaux,1,rôdeur,etat,,0,jusqu'à la même action le lendemain,False,FICHE
+sort,Animation d'objets,5,magicien,degats,,0,1 minute (10 rounds),True,FICHE
+sort,Animation des morts,3,"clerc, magicien",invocation,,0,jusqu'à la même action le lendemain,False,REPORTE
+sort,Antidétection,3,"magicien, rôdeur",,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Antipathie / Sympathie,8,magicien,deplacement + dissipation,,0,jusqu'à dissipation,False,RECETTE
+sort,Apaisement des émotions,2,clerc,zone,sphere,4,1 minute (10 rounds),True,RECETTE
+sort,Apparence trompeuse,5,magicien,,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Appel de familier,1,magicien,invocation + dissipation,,0,jusqu'à dissipation,False,RECETTE
+sort,Arme magique,2,magicien,modificateur,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Arme spirituelle,2,clerc,degats,,0,1 minute (10 rounds),True,FICHE
+sort,Armure de mage,1,magicien,modificateur,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Arrêt du temps,9,magicien,,,0,instantané,False,REPORTE
+sort,Aspersion acide,0,magicien,degats,sphere,1,instantané,False,FICHE
+sort,Assassin imaginaire,4,magicien,degats + etat + modificateur,,0,1 minute (10 rounds),True,REPORTE
+sort,Assistance,0,clerc,modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Augure,2,clerc,,,0,instantané,False,CARTE
+sort,Aura magique,2,magicien,modificateur,,0,jusqu'à la même action le lendemain,False,CARTE
+sort,Aura sacrée,8,clerc,modificateur + zone,aura,6,1 minute (10 rounds),True,RECETTE
+sort,Baies nourricières,1,rôdeur,soin,,0,jusqu'à la même action le lendemain,False,CARTE
+sort,Bannissement,4,"clerc, magicien, occultiste",,,0,1 minute (10 rounds),True,REPORTE
+sort,Barrière de lames,6,clerc,degats + zone,mur,20,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Bénédiction,1,clerc,modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Blessure,1,clerc,degats,,0,instantané,False,FICHE
+sort,Bouche magique,2,magicien,declencheur + dissipation,,0,jusqu'à dissipation,False,CARTE
+sort,Bouclier de feu,4,magicien,degats,,0,10 min à 1 h : fin de l'action,False,FICHE
+sort,Bouclier de la foi,1,clerc,modificateur,,0,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Bouclier,1,magicien,modificateur + declencheur,,0,1 round(s),False,RECETTE
+sort,Bouffée de poison,0,"magicien, occultiste",degats + zone,,0,instantané,False,FICHE
+sort,Boule de feu à retardement,7,magicien,degats + modificateur + zone,sphere,4,1 minute (10 rounds),True,RECETTE
+sort,Boule de feu,3,magicien,degats,sphere,4,instantané,False,FICHE
+sort,Bourrasque,2,magicien,modificateur + deplacement + zone,ligne,12,1 minute (10 rounds),True,RECETTE
+sort,Bras d'Hadar,1,occultiste,degats,sphere,2,instantané,False,FICHE
+sort,Brume mortelle,5,magicien,degats + zone,sphere,4,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Cage à âmes,6,"magicien, occultiste",modificateur,,0,8 h : jusqu'au crépuscule,False,REPORTE
+sort,Cage de force,7,"magicien, occultiste",zone,sphere,2,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Caresse du vampire,3,"magicien, occultiste",degats + soin,,0,1 minute (10 rounds),True,FICHE
+sort,Catapulte,1,magicien,degats,,0,instantané,False,FICHE
+sort,Cécité / Surdité,2,"clerc, magicien",etat,,0,1 minute (10 rounds),False,FICHE
+sort,Cercle de mort,6,"magicien, occultiste",degats,sphere,12,instantané,False,FICHE
+sort,Cercle de téléportation,5,magicien,zone,sphere,1,1 round(s),False,REPORTE
+sort,Cercle magique,3,"clerc, magicien, occultiste",zone,aura,2,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Chaîne d'éclairs,6,magicien,degats,,0,instantané,False,FICHE
+sort,Champ antimagie,8,"clerc, magicien",zone,aura,2,8 h : jusqu'au crépuscule,True,REPORTE
+sort,Changement de forme,9,magicien,,,0,8 h : jusqu'au crépuscule,True,REPORTE
+sort,Changement de plan,7,"clerc, magicien, occultiste",,,0,instantané,False,REPORTE
+sort,Charme de monstre,4,"magicien, occultiste",etat,,0,8 h : jusqu'au crépuscule,False,REPORTE
+sort,Charme-personne,1,"magicien, occultiste",etat,,0,8 h : jusqu'au crépuscule,False,REPORTE
+sort,Chien de garde fidèle,4,magicien,degats,,0,8 h : jusqu'au crépuscule,False,FICHE
+sort,Clairvoyance,3,"clerc, magicien",modificateur,,0,10 min à 1 h : fin de l'action,True,CARTE
+sort,Clignotement,3,magicien,,,0,1 minute (10 rounds),False,REPORTE
+sort,Clone,8,magicien,,,0,instantané,False,REPORTE
+sort,Coffre secret,4,magicien,modificateur + dissipation,,0,jusqu'à dissipation,False,CARTE
+sort,Colonne de flamme,5,clerc,degats,cylindre,2,instantané,False,FICHE
+sort,Communication à distance,3,"clerc, magicien",modificateur,,0,1 round(s),False,CARTE
+sort,Communication avec les animaux,1,rôdeur,,,0,10 min à 1 h : fin de l'action,False,CARTE
+sort,Communication avec les morts,3,clerc,modificateur,,0,10 min à 1 h : fin de l'action,False,CARTE
+sort,Communication avec les plantes,3,rôdeur,,sphere,6,10 min à 1 h : fin de l'action,False,CARTE
+sort,Communion avec la nature,5,rôdeur,,,0,instantané,False,CARTE
+sort,Communion,5,clerc,,,0,1 minute (10 rounds),False,CARTE
+sort,Compréhension des langues,1,"magicien, occultiste",,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Cône de froid,5,magicien,degats,cone,12,instantané,False,FICHE
+sort,Confusion,4,magicien,zone,sphere,2,1 minute (10 rounds),True,REPORTE
+sort,Contact avec les plans,5,"magicien, occultiste",,,0,1 minute (10 rounds),False,CARTE
+sort,Contact glacial,0,"magicien, occultiste",degats + soin,,0,1 round(s),False,FICHE
+sort,Contagion,5,clerc,degats + etat,,0,jusqu'à la même action le lendemain,False,FICHE
+sort,Contingence,6,magicien,declencheur + dissipation,,0,jusqu'à dissipation,False,REPORTE
+sort,Contresort,3,"magicien, occultiste",declencheur + dissipation,,0,instantané,False,RECETTE
+sort,Contrôle de l'eau,4,"clerc, magicien",zone,sphere,20,10 min à 1 h : fin de l'action,True,CARTE
+sort,Contrôle des flammes,0,magicien,zone,sphere,1,8 h : jusqu'au crépuscule,False,CARTE
+sort,Contrôle du climat,8,"clerc, magicien",,,0,8 h : jusqu'au crépuscule,True,CARTE
+sort,Convocation instantanée,6,magicien,dissipation,,0,jusqu'à dissipation,False,RECETTE
+sort,Corde enchantée,2,magicien,,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Couleurs dansantes,1,magicien,etat + zone,cone,3,1 round(s),False,FICHE
+sort,Coup au but,0,"magicien, occultiste",degats + modificateur,,0,instantané,False,RECETTE
+sort,Coup de tonnerre,0,"magicien, occultiste",degats,aura,1,instantané,False,FICHE
+sort,Couronne d'étoiles,7,"magicien, occultiste",degats + zone,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Couronne de folie,2,"magicien, occultiste",etat,,0,1 minute (10 rounds),True,REPORTE
+sort,Création de morts-vivants,6,"clerc, magicien, occultiste",,,0,jusqu'à la même action le lendemain,False,REPORTE
+sort,Création de nourriture et d'eau,3,clerc,,,0,instantané,False,CARTE
+sort,Création ou destruction d'eau,1,clerc,,,0,instantané,False,CARTE
+sort,Création,5,magicien,dissipation,,0,jusqu'à dissipation,False,CARTE
+sort,Cri psychique,9,"magicien, occultiste",degats + etat,,0,instantané,False,FICHE
+sort,Croissance d'épines,2,rôdeur,degats + modificateur + zone,sphere,4,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Croissance végétale,3,rôdeur,,sphere,20,instantané,False,CARTE
+sort,Danse irrésistible,6,magicien,modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Débilité mentale,8,"magicien, occultiste",degats + etat,,0,instantané,False,REPORTE
+sort,Déblocage,2,magicien,,,0,instantané,False,CARTE
+sort,Décharge occulte,0,occultiste,degats,,0,instantané,False,FICHE
+sort,Déguisement,1,magicien,,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Demi-plan,8,"magicien, occultiste",,,0,8 h : jusqu'au crépuscule,False,REPORTE
+sort,Désintégration,6,magicien,degats,,0,instantané,False,FICHE
+sort,Détection de la magie,1,"clerc, magicien, rôdeur",,aura,6,10 min à 1 h : fin de l'action,True,CARTE
+sort,Détection des pensées,2,magicien,,,0,1 minute (10 rounds),True,CARTE
+sort,Détection du mal et du bien,1,clerc,,sphere,6,10 min à 1 h : fin de l'action,True,CARTE
+sort,Détection du poison et des maladies,1,"clerc, rôdeur",,sphere,6,10 min à 1 h : fin de l'action,True,CARTE
+sort,Diable de poussière,2,magicien,degats + zone,cylindre,1,1 minute (10 rounds),True,RECETTE
+sort,Dispersion,6,"magicien, occultiste",deplacement,,0,instantané,False,RECETTE
+sort,Disque flottant,1,magicien,,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Dissipation de la magie,3,"clerc, magicien, occultiste",dissipation,,0,instantané,False,RECETTE
+sort,Dissipation du mal et du bien,5,clerc,,,0,1 minute (10 rounds),True,CARTE
+sort,Divination,4,"clerc, magicien",,,0,instantané,False,CARTE
+sort,Doigt de mort,7,"magicien, occultiste",degats,,0,instantané,False,FICHE
+sort,Domination de bête,4,rôdeur,etat,,0,1 minute (10 rounds),True,REPORTE
+sort,Domination de monstre,8,"magicien, occultiste",etat,,0,8 h : jusqu'au crépuscule,True,REPORTE
+sort,Domination de personne,5,magicien,etat,,0,1 minute (10 rounds),True,REPORTE
+sort,Don des langues,3,"clerc, magicien, occultiste",,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Double illusoire,5,magicien,etat,,0,8 h : jusqu'au crépuscule,True,REPORTE
+sort,Dragon illusoire,8,magicien,degats + etat,,0,1 minute (10 rounds),True,REPORTE
+sort,Éclair traçant,1,clerc,degats + modificateur,,0,1 round(s),False,RECETTE
+sort,Éclair,3,magicien,degats + modificateur,ligne,20,instantané,False,FICHE
+sort,Éclat du soleil,8,"clerc, magicien",degats + etat,sphere,12,instantané,False,FICHE
+sort,Écriture illusoire,1,"magicien, occultiste",modificateur + dissipation,,0,jusqu'à dissipation,False,CARTE
+sort,Éloquence,8,occultiste,,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Embrasement,0,"magicien, occultiste",degats + modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Embruns prismatiques,7,magicien,degats,cone,12,instantané,False,REPORTE
+sort,Emprisonnement,9,"magicien, occultiste",dissipation,,0,jusqu'à dissipation,False,REPORTE
+sort,Ennemi subconscient (weird),9,magicien,degats + etat + modificateur + zone,sphere,6,1 minute (10 rounds),True,REPORTE
+sort,Envoûtement,2,occultiste,,,0,1 minute (10 rounds),True,REPORTE
+sort,Épée arcanique,7,magicien,degats,,0,1 minute (10 rounds),True,FICHE
+sort,Esprit de la tempête,4,magicien,degats + zone,sphere,4,1 minute (10 rounds),True,RECETTE
+sort,Esprit impénétrable,8,magicien,modificateur,,0,jusqu'à la même action le lendemain,False,REPORTE
+sort,Esprits gardiens,3,clerc,degats + modificateur + invocation + zone,aura,3,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Essaim de boules de neige,2,magicien,degats,sphere,1,instantané,False,FICHE
+sort,Fabrication,4,magicien,,,0,instantané,False,CARTE
+sort,Façonnage de l'eau,0,magicien,zone,sphere,1,8 h : jusqu'au crépuscule,False,CARTE
+sort,Façonnage de la pierre,4,"clerc, magicien",,,0,instantané,False,CARTE
+sort,Faim d'Hadar,3,occultiste,degats + etat + zone,sphere,4,1 minute (10 rounds),True,RECETTE
+sort,Festin des héros,6,clerc,soin + modificateur,,0,jusqu'à la même action le lendemain,False,CARTE
+sort,Feuille morte,1,magicien,,,0,1 minute (10 rounds),False,CARTE
+sort,Flamme éternelle,2,"clerc, magicien",dissipation,,0,jusqu'à dissipation,False,CARTE
+sort,Flamme sacrée,0,clerc,degats,,0,instantané,False,FICHE
+sort,Fléau d'insectes,5,clerc,degats + zone,cylindre,4,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Fléau élémentaire,4,"magicien, occultiste",modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Fléau,1,clerc,modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Flèche acide,2,magicien,degats,,0,1 round(s),False,FICHE
+sort,Flèche de foudre,3,rôdeur,degats,rebond,2,instantané,False,FICHE
+sort,Flèche de glace,1,magicien,degats,sphere,1,instantané,False,FICHE
+sort,Flétrissement horrible,8,magicien,degats + deplacement,sphere,6,instantané,False,RECETTE
+sort,Flétrissement,4,"magicien, occultiste",degats,,0,instantané,False,FICHE
+sort,Flou,2,magicien,modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Forme éthérée,7,"clerc, magicien, occultiste",,,0,8 h : jusqu'au crépuscule,False,REPORTE
+sort,Forme gazeuse,3,"magicien, occultiste",,,0,8 h : jusqu'au crépuscule,True,REPORTE
+sort,Forteresse puissante,8,magicien,modificateur + zone + dissipation,sphere,20,jusqu'à dissipation,False,CARTE
+sort,Fou rire,1,magicien,etat,,0,1 minute (10 rounds),True,FICHE
+sort,Fouet de foudre,0,"magicien, occultiste",degats + modificateur + deplacement,,0,instantané,False,RECETTE
+sort,Fracassement,2,"magicien, occultiste",degats,sphere,2,instantané,False,FICHE
+sort,Frappe du vent d'acier,5,"magicien, rôdeur",degats,,0,instantané,False,FICHE
+sort,Fusion dans la pierre,3,clerc,modificateur,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Gardes et sceaux,6,magicien,zone,sphere,20,jusqu'à la même action le lendemain,False,CARTE
+sort,Gardien de la foi,4,clerc,degats + zone,sphere,2,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Gardien de la nature,4,rôdeur,,,0,1 minute (10 rounds),True,CARTE
+sort,Gelure,0,"magicien, occultiste",degats + modificateur,,0,instantané,False,RECETTE
+sort,glace,6,magicien,degats + modificateur,sphere,3,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Glas des morts,0,"clerc, magicien, occultiste",degats + declencheur,,0,instantané,False,RECETTE
+sort,Glissement de terrain,6,magicien,zone,sphere,8,8 h : jusqu'au crépuscule,True,CARTE
+sort,Globe d'invulnérabilité,6,magicien,zone,aura,2,1 minute (10 rounds),True,RECETTE
+sort,Glyphe de garde,3,"clerc, magicien",degats + dissipation,,0,jusqu'à dissipation,False,REPORTE
+sort,Graisse,1,magicien,etat + zone,cube,1,1 minute (10 rounds),False,FICHE
+sort,Grande foulée,1,"magicien, rôdeur",modificateur,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Grondement de terre,1,magicien,degats + etat + deplacement,sphere,2,instantané,False,RECETTE
+sort,Guérison de groupe,9,clerc,soin,,0,instantané,False,FICHE
+sort,Guérison,6,clerc,soin + modificateur,,0,instantané,False,FICHE
+sort,Hâte,3,magicien,modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Identification,1,magicien,,,0,instantané,False,CARTE
+sort,Œil magique,4,magicien,,,0,8 h : jusqu'au crépuscule,True,CARTE
+sort,Illusion mineure,0,"magicien, occultiste",,,0,1 minute (10 rounds),False,CARTE
+sort,Illusion programmée,6,magicien,zone + declencheur + dissipation,sphere,6,jusqu'à dissipation,False,REPORTE
+sort,Image majeure,3,"magicien, occultiste",zone,sphere,4,10 min à 1 h : fin de l'action,True,REPORTE
+sort,Image miroir,2,"magicien, occultiste",,,0,1 minute (10 rounds),False,CARTE
+sort,Image silencieuse,1,magicien,,,0,10 min à 1 h : fin de l'action,True,CARTE
+sort,Immobilisation de monstre,5,"magicien, occultiste",etat,,0,1 minute (10 rounds),True,FICHE
+sort,Immobilisation de personne,2,"clerc, magicien, occultiste",etat,,0,1 minute (10 rounds),True,FICHE
+sort,Immolation,5,magicien,degats + etat,,0,1 minute (10 rounds),True,FICHE
+sort,Infestation,0,"magicien, occultiste",degats + modificateur + deplacement,,0,instantané,False,RECETTE
+sort,Injonction,1,clerc,,,0,1 round(s),False,CARTE
+sort,Interdiction,6,clerc,degats + zone,sphere,20,jusqu'à la même action le lendemain,False,REPORTE
+sort,Inversion de la gravité,7,magicien,zone,sphere,10,1 minute (10 rounds),True,REPORTE
+sort,Investitures (flamme,6,magicien,degats + modificateur,sphere,1,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Invisibilité supérieure,4,magicien,etat,,0,1 minute (10 rounds),True,FICHE
+sort,Invisibilité,2,"magicien, occultiste",etat,,0,8 h : jusqu'au crépuscule,True,FICHE
+sort,Invocation d'aberration,4,"magicien, occultiste",invocation,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Invocation d'animaux,3,rôdeur,degats + invocation + zone,aura,2,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Invocation d'élémentaire,5,magicien,degats + invocation + zone,sphere,2,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Invocation d'élémentaires mineurs,4,magicien,degats + invocation + zone,aura,3,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Invocation d'êtres sylvestres,4,rôdeur,degats + invocation + zone,aura,2,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Invocation de bête,2,rôdeur,invocation,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Invocation de céleste,7,clerc,degats + soin + invocation + zone,sphere,2,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Invocation de céleste,5,clerc,invocation,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Invocation de fée,6,occultiste,degats + deplacement + invocation,,0,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Invocation de fée,3,"rôdeur, magicien, occultiste",invocation,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Invocation de fiélon,6,"magicien, occultiste",invocation,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Invocation de mort-vivant,3,"magicien, occultiste",invocation,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Invocation draconique,5,magicien,invocation,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Invocation élémentaire,4,"magicien, rôdeur",invocation,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Invulnérabilité,9,magicien,modificateur,,0,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Labyrinthe,8,magicien,,,0,10 min à 1 h : fin de l'action,True,REPORTE
+sort,Lame aux flammes vertes,0,"magicien, occultiste",degats + modificateur,rebond,1,instantané,False,RECETTE
+sort,Lame d'ombre,2,"magicien, occultiste",degats + modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Lame du désastre,9,"magicien, occultiste",degats,,0,1 minute (10 rounds),True,FICHE
+sort,Lame retentissante,0,"magicien, occultiste",degats + declencheur,rebond,1,1 round(s),False,RECETTE
+sort,Lenteur,3,magicien,etat + modificateur,sphere,4,1 minute (10 rounds),True,RECETTE
+sort,Levée de malédiction,3,"clerc, magicien, occultiste",dissipation,,0,instantané,False,CARTE
+sort,Lévitation,2,magicien,,,0,10 min à 1 h : fin de l'action,True,CARTE
+sort,Liberté de mouvement,4,"clerc, rôdeur",zone,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Lien de protection,2,clerc,modificateur,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Lien planaire,5,"clerc, magicien, occultiste",,,0,jusqu'à la même action le lendemain,False,REPORTE
+sort,Lien télépathique,5,magicien,,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Linceul spirituel,3,"clerc, magicien, occultiste",degats + modificateur + zone,aura,2,1 minute (10 rounds),True,RECETTE
+sort,Localisation d'animaux ou de plantes,2,rôdeur,,,0,instantané,False,CARTE
+sort,Localisation d'objet,2,"clerc, magicien, rôdeur",,,0,10 min à 1 h : fin de l'action,True,CARTE
+sort,Localisation de créature,4,"clerc, magicien, rôdeur",,,0,8 h : jusqu'au crépuscule,True,CARTE
+sort,Localisation des pièges,2,"clerc, rôdeur",,,0,instantané,False,CARTE
+sort,Lueur d'espoir,3,clerc,modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Lumière du jour,3,"clerc, rôdeur",zone + dissipation,sphere,12,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Lumière,0,"clerc, magicien",modificateur,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Lumières dansantes,0,magicien,,,0,1 minute (10 rounds),True,CARTE
+sort,Main arcanique,5,magicien,degats,,0,1 minute (10 rounds),True,FICHE
+sort,Main de mage,0,"magicien, occultiste",,,0,1 minute (10 rounds),False,CARTE
+sort,Mains brûlantes,1,magicien,degats,cone,3,instantané,False,FICHE
+sort,Malédiction,3,"clerc, magicien",degats + etat + modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Maléfice,1,occultiste,degats + etat + modificateur,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Manoir somptueux,7,magicien,,,0,jusqu'à la même action le lendemain,False,REPORTE
+sort,Marche sur l'onde,3,"clerc, rôdeur",,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Marque du chasseur,1,rôdeur,degats + modificateur,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Mauvais œil,6,"magicien, occultiste",etat,,0,1 minute (10 rounds),True,FICHE
+sort,Message,0,magicien,,,0,1 round(s),False,CARTE
+sort,Messager animal,2,rôdeur,,,0,jusqu'à la même action le lendemain,False,CARTE
+sort,Métamorphose de groupe,9,magicien,,,0,8 h : jusqu'au crépuscule,True,REPORTE
+sort,Métamorphose suprême,9,magicien,,,0,8 h : jusqu'au crépuscule,True,REPORTE
+sort,Métamorphose,4,magicien,,,0,8 h : jusqu'au crépuscule,True,REPORTE
+sort,Mirage,7,magicien,modificateur + zone + dissipation,sphere,20,jusqu'à dissipation,False,CARTE
+sort,Mise à mal,6,clerc,degats,,0,instantané,False,FICHE
+sort,Modification d'apparence,2,magicien,,,0,8 h : jusqu'au crépuscule,True,CARTE
+sort,Modification de mémoire,5,magicien,etat,,0,1 minute (10 rounds),True,REPORTE
+sort,Monture fantôme,3,magicien,,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Mot de guérison de groupe,3,clerc,soin,,0,instantané,False,FICHE
+sort,Mot de guérison,1,clerc,soin + modificateur,,0,instantané,False,FICHE
+sort,Mot de pouvoir étourdissant,8,"magicien, occultiste",etat,,0,instantané,False,FICHE
+sort,Mot de pouvoir guérison,9,clerc,soin + dissipation,,0,instantané,False,RECETTE
+sort,Mot de pouvoir mortel,9,"magicien, occultiste",,,0,instantané,False,FICHE
+sort,Mot de puissance douleur,7,"magicien, occultiste",,,0,instantané,False,CARTE
+sort,Mot de rappel,6,clerc,deplacement,,0,instantané,False,CARTE
+sort,Mot de rayonnement,0,clerc,degats,aura,1,instantané,False,FICHE
+sort,Motif hypnotique,3,"magicien, occultiste",etat + zone,cube,3,1 minute (10 rounds),True,RECETTE
+sort,Mur d'eau,3,magicien,zone,mur,6,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Mur de feu,4,magicien,degats + zone,mur,12,1 minute (10 rounds),True,RECETTE
+sort,Mur de force,5,magicien,zone,mur,10,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Mur de glace,6,magicien,degats + zone,mur,10,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Mur de pierre,5,magicien,zone,mur,20,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Mur de sable,3,magicien,zone,mur,6,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Mur de vent,3,rôdeur,degats + zone,mur,10,1 minute (10 rounds),True,RECETTE
+sort,Mur prismatique,9,magicien,zone,mur,18,10 min à 1 h : fin de l'action,False,REPORTE
+sort,Mythes et légendes,5,magicien,,,0,instantané,False,CARTE
+sort,Nappe de brouillard,1,"magicien, rôdeur",zone,sphere,4,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Nuage de dagues,2,"magicien, occultiste",degats + zone,sphere,1,1 minute (10 rounds),True,RECETTE
+sort,Nuage incendiaire,8,magicien,degats + zone,sphere,4,1 minute (10 rounds),True,RECETTE
+sort,Nuage puant,3,magicien,etat + zone,sphere,4,1 minute (10 rounds),True,RECETTE
+sort,Nuée de météores,9,magicien,degats + modificateur,cylindre,8,instantané,False,FICHE
+sort,Ombre de Moil,4,occultiste,degats,,0,1 minute (10 rounds),True,FICHE
+sort,Orbe chromatique,1,magicien,degats,,0,instantané,False,FICHE
+sort,Orientation,6,clerc,,,0,jusqu'à la même action le lendemain,True,CARTE
+sort,Parole divine,7,clerc,etat,sphere,6,instantané,False,FICHE
+sort,Pas brumeux,2,"magicien, occultiste",modificateur + deplacement,,0,instantané,False,RECETTE
+sort,Pas du tonnerre,3,"magicien, occultiste",degats + deplacement,sphere,2,instantané,False,RECETTE
+sort,Passage sans trace,2,rôdeur,zone,sphere,6,8 h : jusqu'au crépuscule,True,CARTE
+sort,Passe-muraille,5,magicien,zone,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Pattes d'araignée,2,"magicien, occultiste",zone,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Peau d'écorce,2,rôdeur,modificateur,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Peau de pierre,4,"magicien, rôdeur",modificateur,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Petite hutte,3,magicien,zone,aura,2,8 h : jusqu'au crépuscule,False,CARTE
+sort,Pierre à chair (pétrification),6,"magicien, occultiste",etat,,0,1 minute (10 rounds),True,FICHE
+sort,pierre,6,magicien,etat + modificateur,sphere,3,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Pluie de météores mineure,3,magicien,degats + zone,sphere,1,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Poigne de la terre,2,magicien,degats + etat,,0,1 minute (10 rounds),True,FICHE
+sort,Poigne de la terre,0,magicien,zone,sphere,1,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Poigne électrique,0,magicien,degats,,0,instantané,False,FICHE
+sort,Pointe mentale,2,"magicien, occultiste",degats,,0,8 h : jusqu'au crépuscule,True,FICHE
+sort,Portail,9,"clerc, magicien",,,0,1 minute (10 rounds),True,REPORTE
+sort,Porte dimensionnelle,4,"magicien, occultiste",modificateur + deplacement,,0,instantané,False,RECETTE
+sort,Possession (réceptacle magique),6,magicien,etat + dissipation,,0,jusqu'à dissipation,False,REPORTE
+sort,Précognition,9,"magicien, occultiste",modificateur,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Préservation des morts,2,"clerc, magicien",dissipation,,0,jusqu'à dissipation,False,CARTE
+sort,Prestidigitation,0,"magicien, occultiste",,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Prière de guérison,2,clerc,soin,,0,instantané,False,FICHE
+sort,Prison mentale,6,"magicien, occultiste",degats,,0,1 minute (10 rounds),True,REPORTE
+sort,Projectile magique,1,magicien,degats,,0,instantané,False,FICHE
+sort,Projection astrale,9,"clerc, magicien, occultiste",dissipation,,0,jusqu'à dissipation,False,REPORTE
+sort,Projection d'image,7,magicien,modificateur,,0,jusqu'à la même action le lendemain,True,REPORTE
+sort,Protection contre la mort,4,clerc,,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Protection contre le mal et le bien,1,"clerc, magicien, occultiste",,,0,10 min à 1 h : fin de l'action,True,CARTE
+sort,Protection contre le poison,2,"clerc, rôdeur",modificateur,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Protection contre les énergies,3,"clerc, magicien, rôdeur",modificateur,,0,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Purification de nourriture et d'eau,1,clerc,,sphere,1,instantané,False,CARTE
+sort,Pyrotechnie,2,magicien,etat,,0,instantané,False,FICHE
+sort,Quête,5,"clerc, magicien",degats + etat,,0,jusqu'à la même action le lendemain,False,CARTE
+sort,Rafale,0,magicien,modificateur + deplacement,,0,instantané,False,RECETTE
+sort,Rappel à la vie,5,clerc,soin,,0,instantané,False,CARTE
+sort,Rayon affaiblissant,2,"magicien, occultiste",modificateur,,0,1 minute (10 rounds),True,RECETTE
+sort,Rayon ardent,2,magicien,degats,,0,instantané,False,FICHE
+sort,Rayon de givre,0,magicien,degats + etat + modificateur,,0,instantané,False,FICHE
+sort,Rayon de maladie,1,magicien,degats + etat,,0,instantané,False,FICHE
+sort,Rayon de soleil,6,"clerc, magicien",degats + etat + zone,ligne,12,1 minute (10 rounds),True,RECETTE
+sort,Régénération,7,clerc,soin + deplacement,,0,8 h : jusqu'au crépuscule,False,RECETTE
+sort,Réparation,0,"clerc, magicien",modificateur,,0,instantané,False,CARTE
+sort,Repli expéditif,1,"magicien, occultiste",modificateur,,0,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Représailles infernales,1,occultiste,degats + declencheur,,0,instantané,False,RECETTE
+sort,Résistance,0,clerc,,,0,1 minute (10 rounds),True,CARTE
+sort,Respiration aquatique,3,"magicien, rôdeur",,,0,jusqu'à la même action le lendemain,False,CARTE
+sort,Restauration partielle,2,"clerc, rôdeur",dissipation,,0,instantané,False,CARTE
+sort,Restauration supérieure,5,"clerc, rôdeur",modificateur + dissipation,,0,instantané,False,CARTE
+sort,Résurrection suprême,9,clerc,,,0,instantané,False,CARTE
+sort,Résurrection,7,clerc,,,0,instantané,False,CARTE
+sort,Retour à la vie,3,"clerc, rôdeur",soin,,0,instantané,False,CARTE
+sort,Rêve du voile bleu,7,"magicien, occultiste",,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Sanctification,5,clerc,zone + dissipation,sphere,12,jusqu'à dissipation,False,CARTE
+sort,Sanctuaire privé,4,magicien,zone,sphere,20,jusqu'à la même action le lendemain,False,CARTE
+sort,Sanctuaire,1,clerc,,,0,1 minute (10 rounds),False,CARTE
+sort,Saut,1,"magicien, rôdeur",,,0,1 minute (10 rounds),False,CARTE
+sort,Scrutation,5,"clerc, magicien, occultiste",,,0,10 min à 1 h : fin de l'action,True,REPORTE
+sort,Séquestre,7,magicien,modificateur + dissipation,,0,jusqu'à dissipation,False,REPORTE
+sort,Serviteur invisible,1,"magicien, occultiste",invocation,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Silence,2,"clerc, rôdeur",zone,sphere,4,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Simulacre de vie,1,magicien,soin,,0,instantané,False,FICHE
+sort,Simulacre,7,magicien,dissipation,,0,jusqu'à dissipation,False,REPORTE
+sort,Soins de groupe,5,clerc,soin,sphere,6,instantané,False,FICHE
+sort,Soins,1,"clerc, rôdeur",soin + modificateur,,0,instantané,False,FICHE
+sort,Sommeil,1,magicien,etat + zone,sphere,1,1 minute (10 rounds),True,FICHE
+sort,Songe,5,"magicien, occultiste",degats + modificateur,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Souhait,9,"magicien, occultiste",,,0,instantané,False,REPORTE
+sort,Sphère aqueuse,4,magicien,etat + zone,sphere,1,1 minute (10 rounds),True,RECETTE
+sort,Sphère de feu,2,magicien,degats + zone,sphere,1,1 minute (10 rounds),True,RECETTE
+sort,Sphère glaciale,6,magicien,degats,sphere,12,instantané,False,FICHE
+sort,Sphère résiliente,4,magicien,,,0,1 minute (10 rounds),True,CARTE
+sort,Stabilisation,0,clerc,,,0,instantané,False,CARTE
+sort,Suggestion de groupe,6,"magicien, occultiste",etat,,0,jusqu'à la même action le lendemain,False,REPORTE
+sort,Suggestion,2,"magicien, occultiste",etat,,0,8 h : jusqu'au crépuscule,True,REPORTE
+sort,Symbole,7,"clerc, magicien",dissipation,,0,jusqu'à dissipation,False,REPORTE
+sort,Synaptique statique,5,"magicien, occultiste",degats + modificateur,sphere,4,instantané,False,RECETTE
+sort,Télékinésie,5,magicien,etat,,0,10 min à 1 h : fin de l'action,True,FICHE
+sort,Télépathie,8,magicien,,,0,jusqu'à la même action le lendemain,False,CARTE
+sort,Téléportation,7,magicien,deplacement,,0,instantané,False,REPORTE
+sort,Tempête de feu,7,clerc,degats,sphere,20,instantané,False,FICHE
+sort,Tempête de grêle,4,magicien,degats + zone,cylindre,4,instantané,False,RECETTE
+sort,Tempête de neige,3,"magicien, rôdeur",etat + zone,cylindre,8,1 minute (10 rounds),True,RECETTE
+sort,Temple des dieux,7,clerc,zone,sphere,6,jusqu'à la même action le lendemain,False,CARTE
+sort,Ténèbres affolantes,8,"magicien, occultiste",degats + zone,mur,12,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Ténèbres,2,"magicien, occultiste",zone,sphere,3,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Tentacules noirs,4,magicien,degats + etat + zone,cube,2,1 minute (10 rounds),True,RECETTE
+sort,Terrain hallucinatoire,4,"magicien, occultiste",zone,sphere,20,jusqu'à la même action le lendemain,False,CARTE
+sort,Terreur,3,"magicien, occultiste",etat + zone,cone,6,1 minute (10 rounds),True,RECETTE
+sort,Thaumaturgie,0,clerc,,,0,1 minute (10 rounds),False,CARTE
+sort,Toile d'araignée,2,magicien,etat + zone,cube,2,8 h : jusqu'au crépuscule,True,RECETTE
+sort,Tourbillon,7,magicien,degats + deplacement + zone,cylindre,2,1 minute (10 rounds),True,RECETTE
+sort,Trait de feu,0,magicien,degats,,0,instantané,False,FICHE
+sort,Transformation martiale,6,magicien,degats,,0,10 min à 1 h : fin de l'action,True,FICHE
+sort,Transmutation de la roche,5,magicien,zone + dissipation,sphere,8,jusqu'à dissipation,False,CARTE
+sort,Tremblement de terre,8,clerc,etat + modificateur + deplacement + zone,sphere,20,1 minute (10 rounds),True,REPORTE
+sort,Vague tonnante,1,magicien,degats + modificateur + deplacement,cube,3,instantané,False,RECETTE
+sort,vent),6,magicien,degats + modificateur,sphere,3,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Verrou magique,2,magicien,dissipation,,0,jusqu'à dissipation,False,CARTE
+sort,Vision dans le noir,2,"magicien, rôdeur",,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Vision suprême,6,"clerc, magicien, occultiste",,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Voir l'invisible,2,magicien,,,0,8 h : jusqu'au crépuscule,False,CARTE
+sort,Vol,3,"magicien, occultiste",modificateur,,0,10 min à 1 h : fin de l'action,True,RECETTE
+sort,Vortex d'aile,2,magicien,modificateur + deplacement,,0,instantané,False,REPORTE
+sort,Voyage par les arbres,5,rôdeur,,,0,1 minute (10 rounds),True,CARTE
+sort,Zone de vérité,2,clerc,zone,sphere,3,10 min à 1 h : fin de l'action,False,CARTE
+capacite,Amélioration de caractéristique,4,toutes,modificateur,,0,,False,CARTE
+capacite,Arcanum mystique,11,occultiste,,,0,,False,FICHE
+capacite,Argot des voleurs,1,roublard,,,0,,False,CARTE
+capacite,Attaque sournoise,1,roublard,degats + modificateur + declencheur,,0,,False,RECETTE
+capacite,Attaque supplémentaire,5,classes martiales,ressource,,0,,False,RECETTE
+capacite,Camouflage naturel,10,rôdeur,modificateur,,0,,False,CARTE
+capacite,Conduit divin,2,"clerc, paladin",,,0,,False,RECETTE
+capacite,Coup de chance,20,roublard,,,0,,False,FICHE
+capacite,Destruction des morts-vivants,5,clerc,degats,,0,,False,RECETTE
+capacite,Disparition,14,rôdeur,modificateur,,0,,False,FICHE
+capacite,Ennemi juré,1,rôdeur,,,0,,False,FICHE
+capacite,Esquive instinctive,5,roublard,degats + modificateur + declencheur,,0,,False,RECETTE
+capacite,Évasion,7,"moine, roublard",,,0,,False,FICHE
+capacite,Expertise,1,"barde, roublard",modificateur,,0,,False,CARTE
+capacite,Explorateur-né,1,rôdeur,,,0,,False,CARTE
+capacite,"Faveur de pacte (lame, chaîne, grimoire)",1,occultiste,,,0,,False,FICHE
+capacite,Fougue (action supplémentaire),2,guerrier,ressource,,0,,False,RECETTE
+capacite,Grimoire,1,magicien,modificateur,,0,,False,CARTE
+capacite,Incantation (emplacements de sorts),1,classes de lanceurs,ressource,,0,,False,RECETTE
+capacite,Indomptable,9,guerrier,modificateur + declencheur,,0,,False,RECETTE
+capacite,Insaisissable,18,roublard,modificateur,,0,,False,FICHE
+capacite,Intervention divine,10,clerc,,,0,,False,REPORTE
+capacite,Magie de pacte,1,occultiste,ressource,,0,,False,RECETTE
+capacite,Maître de l'occulte,20,occultiste,ressource,,0,,False,RECETTE
+capacite,Maîtrise des sorts,18,magicien,,,0,,False,FICHE
+capacite,Manifestations occultes (invocations),1,occultiste,modificateur,,0,,False,FICHE
+capacite,Pas dans la nature,8,rôdeur,,,0,,False,CARTE
+capacite,Renvoi des morts-vivants,2,clerc,etat + modificateur,,0,,False,RECETTE
+capacite,Restauration arcanique,1,magicien,ressource,,0,,False,RECETTE
+capacite,Ruse,2,roublard,modificateur + deplacement,,0,,False,RECETTE
+capacite,Second souffle,1,guerrier,soin,,0,,False,FICHE
+capacite,Sorts de prédilection,20,magicien,,,0,,False,FICHE
+capacite,Style de combat,1,"guerrier, paladin, rôdeur",degats + modificateur,,0,,False,RECETTE
+capacite,Talent fiable,7,roublard,,,0,,False,CARTE
+capacite,Tueur d'ennemis,20,rôdeur,,,0,,False,FICHE

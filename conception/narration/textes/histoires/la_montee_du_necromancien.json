@@ -1,0 +1,102 @@
+{
+ "titre": "La montée du nécromancien",
+ "intro": "Des tombes ont été ouvertes près de {VILLAGE}. Les corps ont disparu.",
+ "finale": {
+  "_regle": "Textes de la version finale (Validé : finale à chances égales, jour 1 200, 1,25 × P(1200)). annonce = rumeur 90 jours avant le temps fort ; intro, rumeurs et journal remplacent ceux de l'étape « fort » ; veille = ligne du rapport de l'aube la veille ; fins = remplacent celles de l'histoire ; apres = ligne du journal le lendemain de la fin.",
+  "annonce": "Les prêtres disent que les morts dorment mal. Dans les cimetières, la terre bouge la nuit.",
+  "intro": "{NECROMANCIEN} a percé le dernier secret de la mort. Toutes les tombes autour de {CRYPTE} sont vides.",
+  "rumeur_30j": "La lune de sang sera pleine dans un mois. Ce soir-là, dit-on, {NECROMANCIEN} lèvera tous les morts de la région.",
+  "rumeur_7j": "La lune est presque rouge. Dans sept jours, les morts marcheront.",
+  "journal": "La lune de sang est pleine. L'armée de {NECROMANCIEN} sort de {CRYPTE} et marche sur les vivants.",
+  "veille": "Demain, la lune de sang. On allume des feux à toutes les portes.",
+  "fins": {
+   "royaume_des_morts": {
+    "journal": "Les morts ont vaincu. {VILLAGE} est à eux.",
+    "epilogue": "{NECROMANCIEN} règne sur un royaume de tombes. Ses morts rôdent sans fin, et chaque nuit le royaume grandit un peu."
+   },
+   "source_detruite": {
+    "journal": "{NECROMANCIEN} est détruit. Les morts retombent en poussière.",
+    "epilogue": "Les cloches sonnent dans toute la région. Les morts dorment enfin, et l'Église grave votre nom sur ses murs."
+   }
+  },
+  "apres": "Le monde ne connaîtra plus de menace aussi grande. Ce qui reste à faire, c'est à vous de le choisir."
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "On a trouvé des tombes ouvertes au cimetière de {VILLAGE}.",
+   "journal": "Des tombes ont été pillées près de {VILLAGE}.",
+   "quete": {
+    "offre": "Quelqu'un vole nos morts. Trouvez où on les emmène.",
+    "accepter": "Commencez par le cimetière.",
+    "refuser": "Alors nos morts ne reposeront pas.",
+    "rappel": "Trouver où vont les corps.",
+    "reussite": "La piste mène à {CRYPTE}.",
+    "echec": "La piste s'est perdue."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {VILLAGE}, les champs se fanent et les gens tombent malades.",
+   "journal": "Une malédiction frappe {VILLAGE}. Les morts marchent la nuit.",
+   "quete": {
+    "offre": "Ils viennent à la nuit tombée. Tenez trois nuits, le temps que le prêtre bénisse les portes.",
+    "accepter": "Le soleil se couche bientôt.",
+    "refuser": "Alors nous fuirons.",
+    "rappel": "Protéger {VILLAGE} trois nuits.",
+    "reussite": "Le village a tenu trois nuits.",
+    "echec": "Les morts sont entrés."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": "On dit qu'un nécromancien prépare quelque chose pour la prochaine lune de sang.",
+   "rumeur_7j": "La lune rougit chaque soir un peu plus.",
+   "journal": "La lune de sang approche. L'armée de {NECROMANCIEN} se lève.",
+   "quete": {
+    "offre": "Frappez la crypte avant la pleine lune, ou affrontez-les quand ils seront deux fois plus forts.",
+    "accepter": "Vous avez quatorze jours.",
+    "refuser": "Alors nous attendrons la lune.",
+    "rappel": "Frapper {CRYPTE} avant la pleine lune.",
+    "reussite": "{NECROMANCIEN} est mort. La crypte se tait.",
+    "echec": "L'armée des morts est sortie."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 4,
+   "rumeur_30j": null,
+   "rumeur_7j": "{EGLISE} rassemble ses fidèles.",
+   "journal": "{EGLISE} lance une croisade sur {CRYPTE}.",
+   "quete": {
+    "offre": "L'Église marche sur la crypte. Joignez-vous à elle.",
+    "accepter": "La Lumière vous accompagne.",
+    "refuser": "Nous irons sans vous.",
+    "rappel": "Rejoindre la croisade.",
+    "reussite": "La croisade a vaincu.",
+    "echec": "La croisade a échoué."
+   },
+   "choix": null,
+   "si_sautee": "{NECROMANCIEN} est mort : il n'y a pas de croisade."
+  }
+ ],
+ "fins": {
+  "royaume_des_morts": {
+   "journal": "{VILLAGE} est tombé aux mains des morts.",
+   "epilogue": "{VILLAGE} n'est plus qu'un repaire de morts-vivants. Ils en sortent sans cesse."
+  },
+  "source_detruite": {
+   "journal": "{NECROMANCIEN} est vaincu.",
+   "epilogue": "Plus aucun mort-vivant ne sort de {CRYPTE}. L'Église vous remercie."
+  }
+ },
+ "id": "la_montee_du_necromancien",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/la_montee_du_necromancien.json, plus {heros}."
+}

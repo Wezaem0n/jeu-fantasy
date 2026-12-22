@@ -1,0 +1,66 @@
+{
+ "titre": "La bête de la région",
+ "intro": "On parle de {BETE} partout autour de {VILLAGE}. Les bergers rentrent les troupeaux avant la nuit.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": "Les bergers de {VILLAGE} disent que les {BETE} n'ont jamais été aussi nombreux.",
+   "rumeur_7j": "À {VILLAGE}, on trouve des carcasses de moutons chaque matin. Les {BETE} sont de plus en plus nombreux.",
+   "journal": "Les {BETE} pullulent autour de {VILLAGE}. Une meute rôde aux portes.",
+   "quete": {
+    "offre": "Une meute de {BETE} tourne autour du village depuis trois nuits. Elle finira par entrer. Abattez-la avant.",
+    "accepter": "Merci. Les enfants dormiront mieux.",
+    "refuser": "Alors on barricadera les portes et on priera.",
+    "rappel": "Abattre la meute de {BETE} près de {VILLAGE}.",
+    "reussite": "La meute ne reviendra pas. Tenez, c'est tout ce que le village a pu réunir.",
+    "echec": "La meute est entrée cette nuit. Nous avons enterré des gens ce matin."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": null,
+   "rumeur_7j": "{VILLAGE} va offrir une prime aux chasseurs.",
+   "journal": "{VILLAGE} paie une prime pour chaque tête de {BETE}.",
+   "quete": {
+    "offre": "Le conseil a voté une prime : de l'or pour chaque tête de {BETE} rapportée. Il y en a pour tout le monde.",
+    "accepter": "Rapportez les têtes au conseil, on paie comptant.",
+    "refuser": "Tant pis, d'autres chasseurs viendront.",
+    "rappel": "Rapporter des têtes de {BETE} à {VILLAGE}.",
+    "reussite": "Belle chasse. Voilà la prime, et notre reconnaissance.",
+    "echec": "La saison de chasse est finie. La prime est close."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": null,
+   "rumeur_7j": "Un druide est arrivé à {VILLAGE}. Il parle d'équilibre et de bêtes qu'on ne reverra plus.",
+   "journal": "Il ne reste presque plus de {BETE} autour de {VILLAGE}. {DRUIDE} est venu plaider pour les derniers.",
+   "quete": {
+    "offre": "Vous les avez presque tous tués. Il en reste deux ou trois. Laissez-les vivre, et chassez ceux qui les traquent encore.",
+    "accepter": "La forêt s'en souviendra.",
+    "refuser": "Alors la forêt perdra une part d'elle-même.",
+    "rappel": "Garder en vie les derniers {BETE} de la zone.",
+    "reussite": "Ils vivent. Le cercle n'oublie pas ceux qui épargnent.",
+    "echec": "Le dernier est mort. Ce qui suivra, vous l'aurez voulu."
+   },
+   "choix": null,
+   "si_sautee": "Les {BETE} sont encore nombreux : le druide repart sans rien demander."
+  }
+ ],
+ "fins": {
+  "equilibre": {
+   "journal": "Les {BETE} se font plus rares, mais ils sont toujours là.",
+   "epilogue": "La région a trouvé son équilibre. Les {BETE} se reproduisent à nouveau, lentement, et les bergers ont appris à compter avec eux."
+  },
+  "disparition": {
+   "journal": "Plus aucun {BETE} dans la zone de {VILLAGE}.",
+   "epilogue": "On ne voit plus de {BETE} autour de {VILLAGE}. Leurs proies, elles, se multiplient dans les champs. Les druides ne vous le pardonnent pas tout à fait."
+  }
+ },
+ "id": "la_bete_de_la_region",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/la_bete_de_la_region.json, plus {heros}."
+}

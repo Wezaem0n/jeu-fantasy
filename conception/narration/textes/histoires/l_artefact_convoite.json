@@ -1,0 +1,102 @@
+{
+ "titre": "L'artefact convoité",
+ "intro": "On dit que {OBJET} a été retrouvé près de {LIEU}.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "Un vieux grimoire parle de {OBJET}, caché à {LIEU}.",
+   "journal": "{OBJET} est quelque part dans {LIEU}.",
+   "quete": {
+    "offre": "On dit qu'un trésor dort à {LIEU}. Ramenez-le avant les autres.",
+    "accepter": "Ne le dites à personne.",
+    "refuser": "Quelqu'un d'autre le prendra.",
+    "rappel": "Récupérer {OBJET} à {LIEU}.",
+    "reussite": "Vous l'avez. Gardez-le bien.",
+    "echec": "Il a disparu."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": null,
+   "rumeur_7j": "Une compagnie d'aventuriers part pour {LIEU}.",
+   "journal": "Des aventuriers rivaux courent après {OBJET}.",
+   "quete": [
+    {
+     "offre": "Ils ont deux jours d'avance. Devancez-les.",
+     "accepter": "Vite.",
+     "refuser": "Alors ils l'auront.",
+     "rappel": "Devancer les rivaux.",
+     "reussite": "Vous êtes arrivés les premiers.",
+     "echec": "Ils l'ont pris."
+    },
+    {
+     "offre": "Ils proposent un partage : vous gardez l'objet, ils prennent l'or.",
+     "accepter": "Marché conclu.",
+     "refuser": "Alors ce sera la course.",
+     "rappel": "Faire équipe avec les rivaux.",
+     "reussite": "Le partage est fait.",
+     "echec": "Ils ont trahi le marché."
+    }
+   ],
+   "choix": [
+    {
+     "option": "Les devancer",
+     "texte": "L'objet sera à nous seuls."
+    },
+    {
+     "option": "Les rejoindre",
+     "texte": "Mieux vaut partager que se battre."
+    }
+   ],
+   "si_sautee": "Les rivaux arrivent trop tard et exigent l'objet."
+  },
+  {
+   "n": 3,
+   "rumeur_30j": "{FACTION_A} et {FACTION_B} se menacent à cause d'un objet ancien.",
+   "rumeur_7j": "Deux émissaires vous cherchent.",
+   "journal": "{FACTION_A} et {FACTION_B} se battent pour {OBJET}.",
+   "quete": {
+    "offre": "Deux émissaires attendent votre réponse. À qui ira {OBJET} ?",
+    "accepter": "Votre choix est fait.",
+    "refuser": "Alors ils se battront.",
+    "rappel": "Décider du sort de {OBJET}.",
+    "reussite": "Votre choix est connu de tous.",
+    "echec": "Ils se battent."
+   },
+   "choix": [
+    {
+     "option": "Le garder",
+     "texte": "Il reste avec moi."
+    },
+    {
+     "option": "Le donner à {FACTION_A}",
+     "texte": "{FACTION_A} en fera bon usage."
+    },
+    {
+     "option": "Le donner à {FACTION_B}",
+     "texte": "{FACTION_B} en fera bon usage."
+    }
+   ],
+   "si_sautee": null
+  }
+ ],
+ "fins": {
+  "a_une_faction": {
+   "journal": "Une faction a mis la main sur {OBJET}.",
+   "epilogue": "{OBJET} a changé de mains, et la faction qui le tient est plus forte."
+  },
+  "au_joueur": {
+   "journal": "{OBJET} est à vous.",
+   "epilogue": "Vous gardez {OBJET}. {FACTION_A} et {FACTION_B} ne vous le pardonnent pas."
+  },
+  "donne": {
+   "journal": "Vous avez donné {OBJET} à {CHOISIE}.",
+   "epilogue": "{CHOISIE} vous remercie. {AUTRE} vous en veut."
+  }
+ },
+ "id": "l_artefact_convoite",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/l_artefact_convoite.json, plus {heros}."
+}

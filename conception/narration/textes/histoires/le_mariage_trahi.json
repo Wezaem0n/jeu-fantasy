@@ -1,0 +1,66 @@
+{
+ "titre": "Le mariage trahi",
+ "intro": "{VILLE_A} et {VILLE_B} vont sceller leur alliance par un mariage.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "On prépare un grand mariage à {VILLE_A}.",
+   "journal": "Fête à {VILLE_A} : {MARIEE} part épouser l'héritier de {VILLE_B}.",
+   "quete": {
+    "offre": "Menez {MARIEE} jusqu'à son époux. Que rien ne gâche ce jour.",
+    "accepter": "Elle part demain.",
+    "refuser": "Elle partira avec la garde.",
+    "rappel": "Escorter {MARIEE} jusqu'à {VILLE_B}.",
+    "reussite": "Le mariage est célébré. Les deux villes sont unies.",
+    "echec": "Le cortège a été attaqué."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {VILLE_B}, le chef est tombé malade après le banquet.",
+   "journal": "Le chef de {VILLE_B} est mort. On accuse {VILLE_A}.",
+   "quete": {
+    "offre": "Ce n'est pas nous. Quelqu'un veut cette guerre. Trouvez qui, avant que les épées ne sortent.",
+    "accepter": "Le temps presse.",
+    "refuser": "Alors la guerre viendra.",
+    "rappel": "Trouver qui a tué le chef de {VILLE_B}.",
+    "reussite": "C'était {TRAITRE}. Les preuves sont accablantes.",
+    "echec": "Personne n'a été démasqué."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": "Les marchands évitent la route entre {VILLE_A} et {VILLE_B}.",
+   "rumeur_7j": "Les deux armées se rassemblent.",
+   "journal": "{VILLE_B} déclare la guerre à {VILLE_A}.",
+   "quete": {
+    "offre": "Il reste quelques jours. Convainquez le chef de {VILLE_B} de notre innocence.",
+    "accepter": "Bonne chance.",
+    "refuser": "Alors ce sera la bataille.",
+    "rappel": "Convaincre {VILLE_B} avant la bataille.",
+    "reussite": "Les armées rentrent chez elles.",
+    "echec": "La bataille a eu lieu."
+   },
+   "choix": null,
+   "si_sautee": "Le traître est démasqué : il n'y a pas de guerre."
+  }
+ ],
+ "fins": {
+  "guerre_fratricide": {
+   "journal": "{VILLE_A} et {VILLE_B} se sont fait la guerre.",
+   "epilogue": "La guerre a coûté cher. Le perdant a perdu près d'un tiers de ses habitants, et personne n'a oublié."
+  },
+  "alliance_sauvee": {
+   "journal": "L'alliance entre {VILLE_A} et {VILLE_B} est sauvée.",
+   "epilogue": "{TRAITRE} a payé. Les deux villes sont alliées et la route qui les relie est plus fréquentée que jamais."
+  }
+ },
+ "id": "le_mariage_trahi",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/le_mariage_trahi.json, plus {heros}."
+}

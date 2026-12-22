@@ -1,0 +1,2322 @@
+{
+ "fil": "[02] Combat",
+ "statut": "Provisoire (fiches D&D 2024 du SRD 5.2.1, Validé 14 déc. ; jauge 2024 Proposée ; Mort rare Provisoire)",
+ "moteur_reference": "combat/sim_combat.py (graines fixes, reproductible)",
+ "niveau_de_jeu": "Fin de rang (5 × niveau D&D ; 1 pour J1) : tous les PV du rang versés, comme les héros de la référence (réponse à [06], 14 déc.).",
+ "note": "Héros : chiffres de sim_combat.py (guerrier, magicien, clerc, roublard, rodeur, occultiste, heros_haut). Le moteur de [06] compte les abris et le terrain ; ces tests se jouent sur un plan vide pour rester comparables. Un écart hors tolérance signale soit un bug, soit une règle codée autrement : me le signaler avec le test.",
+ "combats": [
+  {
+   "id": "T01",
+   "titre": "J1 : guerrier seul contre un loup",
+   "verifie": "attaque de base, Second souffle, Morsure qui renverse (2024 : à terre sans sauvegarde)",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-loup",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       2,
+       8,
+       2
+      ],
+      "ca": 12,
+      "att": 4,
+      "dmg": [
+       1,
+       6,
+       2
+      ],
+      "vit": 8,
+      "ini": 2,
+      "xp": 50,
+      "fp": 0.25
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1000,
+   "tirages": 1000,
+   "jauge": 1.5,
+   "bande_jauge": "favorable",
+   "attendu": {
+    "victoire": 0.928,
+    "defaite": 0.072,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.895,
+    "rounds_moyens": 3.335
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T02",
+   "titre": "J1 : guerrier seul contre un gobelin",
+   "verifie": "tireur qui recule, Fuite agile, tir au contact avec désavantage",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-gobelin",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       3,
+       6,
+       0
+      ],
+      "ca": 15,
+      "att": 4,
+      "dmg": [
+       1,
+       6,
+       2
+      ],
+      "vit": 6,
+      "ini": 2,
+      "xp": 50,
+      "fp": 0.25
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1001,
+   "tirages": 1000,
+   "jauge": 1.5,
+   "bande_jauge": "favorable",
+   "attendu": {
+    "victoire": 0.95,
+    "defaite": 0.05,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.856,
+    "rounds_moyens": 4.012
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T03",
+   "titre": "J1 : magicien seul contre un zombie",
+   "verifie": "Ténacité des morts-vivants, Projectile magique, Bouclier",
+   "groupe": [
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-zombie",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       2,
+       8,
+       6
+      ],
+      "ca": 8,
+      "att": 3,
+      "dmg": [
+       1,
+       8,
+       1
+      ],
+      "vit": 4,
+      "ini": -2,
+      "xp": 50,
+      "fp": 0.25
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1002,
+   "tirages": 1000,
+   "jauge": 1.5,
+   "bande_jauge": "favorable",
+   "attendu": {
+    "victoire": 0.81,
+    "defaite": 0.19,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.812,
+    "rounds_moyens": 4.047
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T04",
+   "titre": "Donjon J1 : guerrier contre le chef de bande",
+   "verifie": "chef (moral au chef), tir puis contact",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-chef-de-bande-gobelin-leger",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       4,
+       6,
+       2
+      ],
+      "ca": 15,
+      "att": 4,
+      "dmg": [
+       1,
+       8,
+       2
+      ],
+      "vit": 6,
+      "ini": 2,
+      "xp": 100,
+      "fp": 0.5
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1003,
+   "tirages": 1000,
+   "jauge": 0.75,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.832,
+    "defaite": 0.168,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.826,
+    "rounds_moyens": 4.59
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T05",
+   "titre": "Roublard seul contre deux loups",
+   "verifie": "Attaque sournoise, Tactique de meute, à terre",
+   "groupe": [
+    {
+     "classe": "Roublard",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-loup",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       2,
+       8,
+       2
+      ],
+      "ca": 12,
+      "att": 4,
+      "dmg": [
+       1,
+       6,
+       2
+      ],
+      "vit": 8,
+      "ini": 2,
+      "xp": 50,
+      "fp": 0.25
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1004,
+   "tirages": 1000,
+   "jauge": 0.75,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.326,
+    "defaite": 0.674,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.798,
+    "rounds_moyens": 3.28
+   },
+   "tolerance": {
+    "victoire": 0.044,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T06",
+   "titre": "Rôdeur seul contre deux gobelins",
+   "verifie": "Marque du chasseur (Ennemi juré), duel de tireurs",
+   "groupe": [
+    {
+     "classe": "Rôdeur",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "arc long, archer ; Marque du chasseur (2 lancers gratuits d'Ennemi juré) ; style Archerie dès D&D 2"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-gobelin",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       3,
+       6,
+       0
+      ],
+      "ca": 15,
+      "att": 4,
+      "dmg": [
+       1,
+       6,
+       2
+      ],
+      "vit": 6,
+      "ini": 2,
+      "xp": 50,
+      "fp": 0.25
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1005,
+   "tirages": 1000,
+   "jauge": 0.75,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.572,
+    "defaite": 0.428,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.654,
+    "rounds_moyens": 3.108
+   },
+   "tolerance": {
+    "victoire": 0.047,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T07",
+   "titre": "Occultiste seul contre deux squelettes",
+   "verifie": "Maléfice sur emplacement de pacte, concentration, morts-vivants sans peur",
+   "groupe": [
+    {
+     "classe": "Occultiste",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "Décharge occulte (24 cases) ; Maléfice sur emplacement de pacte (connu dès le niveau 1) ; Décharge améliorée dès D&D 2"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-squelette",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       2,
+       8,
+       4
+      ],
+      "ca": 14,
+      "att": 5,
+      "dmg": [
+       1,
+       6,
+       3
+      ],
+      "vit": 6,
+      "ini": 3,
+      "xp": 50,
+      "fp": 0.25
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1006,
+   "tirages": 1000,
+   "jauge": 1.5,
+   "bande_jauge": "favorable",
+   "attendu": {
+    "victoire": 0.271,
+    "defaite": 0.729,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.462,
+    "rounds_moyens": 2.815
+   },
+   "tolerance": {
+    "victoire": 0.042,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T08",
+   "titre": "Groupe de 4 contre six gobelins",
+   "verifie": "Sommeil, Mains brûlantes, Mot de guérison, moral à la moitié ; gobelin 2024 : +1d4 avec Avantage",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    },
+    {
+     "classe": "Roublard",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-gobelin",
+     "nombre": 6,
+     "stats_sim": {
+      "dv": [
+       3,
+       6,
+       0
+      ],
+      "ca": 15,
+      "att": 4,
+      "dmg": [
+       1,
+       6,
+       2
+      ],
+      "vit": 6,
+      "ini": 2,
+      "xp": 50,
+      "fp": 0.25
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1007,
+   "tirages": 1000,
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
+   "attendu": {
+    "victoire": 0.694,
+    "defaite": 0.306,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.722,
+    "rounds_moyens": 5.23
+   },
+   "tolerance": {
+    "victoire": 0.044,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T09",
+   "titre": "Groupe mixte contre une araignée géante et deux loups",
+   "verifie": "Toile (recharge 5-6, 2024 : JS Dex DD 13), Morsure +2d6 poison, entravé",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    },
+    {
+     "classe": "Rôdeur",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "arc long, archer ; Marque du chasseur (2 lancers gratuits d'Ennemi juré) ; style Archerie dès D&D 2"
+    },
+    {
+     "classe": "Occultiste",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "Décharge occulte (24 cases) ; Maléfice sur emplacement de pacte (connu dès le niveau 1) ; Décharge améliorée dès D&D 2"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-araignee-geante",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       4,
+       10,
+       4
+      ],
+      "ca": 14,
+      "att": 5,
+      "dmg": [
+       1,
+       8,
+       3
+      ],
+      "vit": 6,
+      "ini": 3,
+      "xp": 200,
+      "fp": 1
+     }
+    },
+    {
+     "fiche": "monstres-loup",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       2,
+       8,
+       2
+      ],
+      "ca": 12,
+      "att": 4,
+      "dmg": [
+       1,
+       6,
+       2
+      ],
+      "vit": 8,
+      "ini": 2,
+      "xp": 50,
+      "fp": 0.25
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1008,
+   "tirages": 1000,
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
+   "attendu": {
+    "victoire": 0.981,
+    "defaite": 0.019,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.891,
+    "rounds_moyens": 3.628
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T10",
+   "titre": "Entrée de l'anneau 2 : duo D&D 2 contre trois orcs",
+   "verifie": "groupe prévu pour 4 héros D&D 3 ; Agressif (charge), Fougue",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-orc",
+     "nombre": 3,
+     "stats_sim": {
+      "dv": [
+       2,
+       8,
+       6
+      ],
+      "ca": 13,
+      "att": 5,
+      "dmg": [
+       1,
+       12,
+       3
+      ],
+      "vit": 6,
+      "ini": 1,
+      "xp": 100,
+      "fp": 0.5
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1009,
+   "tirages": 1000,
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
+   "attendu": {
+    "victoire": 0.696,
+    "defaite": 0.304,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.628,
+    "rounds_moyens": 5.821
+   },
+   "tolerance": {
+    "victoire": 0.044,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T11",
+   "titre": "Duo contre trois goules",
+   "verifie": "2024 : Griffe paralysante (Con DD 10) puis deux Morsures +1d6 nécrotiques sur la cible paralysée ; goule sans « achever » (décision du 14 déc.)",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-goule",
+     "nombre": 3,
+     "stats_sim": {
+      "dv": [
+       5,
+       8,
+       0
+      ],
+      "ca": 12,
+      "att": 4,
+      "dmg": [
+       1,
+       6,
+       2
+      ],
+      "vit": 6,
+      "ini": 2,
+      "xp": 200,
+      "fp": 1
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1010,
+   "tirages": 1000,
+   "jauge": 0.5,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.829,
+    "defaite": 0.171,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.698,
+    "rounds_moyens": 7.712
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T12",
+   "titre": "Groupe de 4 contre deux ogres et deux hobgobelins",
+   "verifie": "hobgobelin 2024 : Tactique de meute, arc long +3d4 poison ; chef qui tombe, moral",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    },
+    {
+     "classe": "Roublard",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-ogre",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       8,
+       10,
+       24
+      ],
+      "ca": 11,
+      "att": 6,
+      "dmg": [
+       2,
+       8,
+       4
+      ],
+      "vit": 8,
+      "ini": -1,
+      "xp": 450,
+      "fp": 2
+     }
+    },
+    {
+     "fiche": "monstres-hobgobelin",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       2,
+       8,
+       2
+      ],
+      "ca": 18,
+      "att": 3,
+      "dmg": [
+       2,
+       10,
+       1
+      ],
+      "vit": 6,
+      "ini": 3,
+      "xp": 100,
+      "fp": 0.5
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1011,
+   "tirages": 1000,
+   "jauge": 0.55,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.685,
+    "defaite": 0.315,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 1.0,
+    "pv_restants_si_victoire": 0.689,
+    "rounds_moyens": 6.07
+   },
+   "tolerance": {
+    "victoire": 0.044,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T13",
+   "titre": "Guerrier et magicien contre un troll",
+   "verifie": "régénération bloquée par les dégâts du mage, Boule de feu",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 5,
+     "niveau_de_jeu": 25,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 5,
+     "niveau_de_jeu": 25,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-troll",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       9,
+       10,
+       45
+      ],
+      "ca": 15,
+      "att": 7,
+      "dmg": [
+       2,
+       6,
+       4
+      ],
+      "vit": 6,
+      "ini": 1,
+      "xp": 1800,
+      "fp": 5
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": "Boule de feu (Magicien D&D 5)",
+   "graine_sim": 1012,
+   "tirages": 1000,
+   "jauge": 0.64,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.466,
+    "defaite": 0.534,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.603,
+    "rounds_moyens": 5.746
+   },
+   "tolerance": {
+    "victoire": 0.047,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T14",
+   "titre": "Entrée de l'anneau 6 : duo D&D 10 contre deux géants de pierre",
+   "verifie": "groupe prévu pour 4 héros D&D 11 ; tir de rochers, Cône de froid",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 10,
+     "niveau_de_jeu": 50,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 10,
+     "niveau_de_jeu": 50,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-geant-de-pierre",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       11,
+       12,
+       55
+      ],
+      "ca": 17,
+      "att": 9,
+      "dmg": [
+       3,
+       10,
+       6
+      ],
+      "vit": 8,
+      "ini": 5,
+      "xp": 2900,
+      "fp": 7
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": "Cône de froid, Boule de feu (D&D 10)",
+   "graine_sim": 1013,
+   "tirages": 1000,
+   "jauge": 0.79,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.444,
+    "defaite": 0.556,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.492,
+    "rounds_moyens": 4.677
+   },
+   "tolerance": {
+    "victoire": 0.047,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T15",
+   "titre": "Guerrier et clerc contre un jeune dragon vert",
+   "verifie": "souffle en recharge 5-6, Esprits gardiens, Second souffle",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 10,
+     "niveau_de_jeu": 50,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 10,
+     "niveau_de_jeu": 50,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-dragon-vert (jeune, FP 8 : variante à créer)",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       16,
+       10,
+       48
+      ],
+      "ca": 18,
+      "att": 7,
+      "dmg": [
+       2,
+       6,
+       4
+      ],
+      "vit": 8,
+      "ini": 4,
+      "xp": 3900,
+      "fp": 8
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": "Esprits gardiens (Clerc D&D 10)",
+   "graine_sim": 1014,
+   "tirages": 1000,
+   "jauge": 1.18,
+   "bande_jauge": "incertain",
+   "attendu": {
+    "victoire": 0.702,
+    "defaite": 0.298,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.385,
+    "rounds_moyens": 5.391
+   },
+   "tolerance": {
+    "victoire": 0.043,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T16",
+   "titre": "Entrée de l'anneau 2 : duo D&D 2 contre trois worgs",
+   "verifie": "anneau 2, groupe moyen ; meute, à terre",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-worg",
+     "nombre": 3,
+     "stats_sim": {
+      "dv": [
+       4,
+       10,
+       4
+      ],
+      "ca": 13,
+      "att": 5,
+      "dmg": [
+       1,
+       8,
+       3
+      ],
+      "vit": 10,
+      "ini": 1,
+      "xp": 100,
+      "fp": 0.5
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1015,
+   "tirages": 1000,
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
+   "attendu": {
+    "victoire": 0.749,
+    "defaite": 0.251,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.796,
+    "rounds_moyens": 6.32
+   },
+   "tolerance": {
+    "victoire": 0.041,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T17",
+   "titre": "Entrée de l'anneau 2 : trio D&D 2 contre six loups",
+   "verifie": "anneau 2, groupe moyen ; meute nombreuse",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    },
+    {
+     "classe": "Roublard",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-loup",
+     "nombre": 6,
+     "stats_sim": {
+      "dv": [
+       2,
+       8,
+       2
+      ],
+      "ca": 12,
+      "att": 4,
+      "dmg": [
+       1,
+       6,
+       2
+      ],
+      "vit": 8,
+      "ini": 2,
+      "xp": 50,
+      "fp": 0.25
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1016,
+   "tirages": 1000,
+   "jauge": 1.5,
+   "bande_jauge": "favorable",
+   "attendu": {
+    "victoire": 0.836,
+    "defaite": 0.164,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.773,
+    "rounds_moyens": 5.246
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T18",
+   "titre": "Entrée de l'anneau 3 : duo D&D 4 contre trois ogres",
+   "verifie": "anneau 3 ; niveau D&D 4 sans Attaque supplémentaire ni sorts de niveau 3",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 4,
+     "niveau_de_jeu": 20,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 4,
+     "niveau_de_jeu": 20,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-ogre",
+     "nombre": 3,
+     "stats_sim": {
+      "dv": [
+       8,
+       10,
+       24
+      ],
+      "ca": 11,
+      "att": 6,
+      "dmg": [
+       2,
+       8,
+       4
+      ],
+      "vit": 8,
+      "ini": -1,
+      "xp": 450,
+      "fp": 2
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": "héros D&D 4 complets",
+   "graine_sim": 1017,
+   "tirages": 1000,
+   "jauge": 0.56,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.389,
+    "defaite": 0.611,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.553,
+    "rounds_moyens": 9.274
+   },
+   "tolerance": {
+    "victoire": 0.046,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T19",
+   "titre": "Entrée de l'anneau 3 : trio D&D 4 contre deux hibours",
+   "verifie": "anneau 3, groupe moyen ; multiattaque",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 4,
+     "niveau_de_jeu": 20,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 4,
+     "niveau_de_jeu": 20,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 4,
+     "niveau_de_jeu": 20,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-hibours-owlbear",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       7,
+       10,
+       21
+      ],
+      "ca": 13,
+      "att": 7,
+      "dmg": [
+       2,
+       8,
+       5
+      ],
+      "vit": 8,
+      "ini": 1,
+      "xp": 700,
+      "fp": 3
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": "héros D&D 4 complets",
+   "graine_sim": 1018,
+   "tirages": 1000,
+   "jauge": 0.8,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.307,
+    "defaite": 0.693,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.467,
+    "rounds_moyens": 6.988
+   },
+   "tolerance": {
+    "victoire": 0.044,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T20",
+   "titre": "Entrée de l'anneau 4 : duo D&D 6 contre deux ettins",
+   "verifie": "anneau 4, groupe moyen ; Esprits gardiens, Attaque supplémentaire",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 6,
+     "niveau_de_jeu": 30,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 6,
+     "niveau_de_jeu": 30,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-ettin",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       10,
+       10,
+       30
+      ],
+      "ca": 12,
+      "att": 7,
+      "dmg": [
+       2,
+       8,
+       5
+      ],
+      "vit": 8,
+      "ini": -1,
+      "xp": 1100,
+      "fp": 4
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": "Esprits gardiens, Attaque supplémentaire (D&D 6)",
+   "graine_sim": 1019,
+   "tirages": 1000,
+   "jauge": 0.7,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.052,
+    "defaite": 0.948,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.36,
+    "rounds_moyens": 4.34
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T21",
+   "titre": "Entrée de l'anneau 4 : trio D&D 6 contre un géant de pierre",
+   "verifie": "anneau 4, groupe moyen ; rochers à distance",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 6,
+     "niveau_de_jeu": 30,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 6,
+     "niveau_de_jeu": 30,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 6,
+     "niveau_de_jeu": 30,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-geant-de-pierre",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       11,
+       12,
+       55
+      ],
+      "ca": 17,
+      "att": 9,
+      "dmg": [
+       3,
+       10,
+       6
+      ],
+      "vit": 8,
+      "ini": 5,
+      "xp": 2900,
+      "fp": 7
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": "Boule de feu, Esprits gardiens (D&D 6)",
+   "graine_sim": 1020,
+   "tirages": 1000,
+   "jauge": 1.03,
+   "bande_jauge": "incertain",
+   "attendu": {
+    "victoire": 0.454,
+    "defaite": 0.546,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.44,
+    "rounds_moyens": 5.766
+   },
+   "tolerance": {
+    "victoire": 0.047,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T22",
+   "titre": "Entrée de l'anneau 5 : duo D&D 8 contre deux géants des collines",
+   "verifie": "anneau 5, groupe moyen ; Boule de feu",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 8,
+     "niveau_de_jeu": 40,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 8,
+     "niveau_de_jeu": 40,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-geant-des-collines",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       10,
+       12,
+       40
+      ],
+      "ca": 13,
+      "att": 8,
+      "dmg": [
+       3,
+       8,
+       5
+      ],
+      "vit": 8,
+      "ini": 2,
+      "xp": 1800,
+      "fp": 5
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": "Boule de feu (D&D 8)",
+   "graine_sim": 1021,
+   "tirages": 1000,
+   "jauge": 0.73,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.481,
+    "defaite": 0.519,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.531,
+    "rounds_moyens": 4.148
+   },
+   "tolerance": {
+    "victoire": 0.047,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T23",
+   "titre": "Entrée de l'anneau 5 : trio D&D 8 contre un jeune dragon vert et un ogre",
+   "verifie": "anneau 5, groupe difficile ; souffle",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 8,
+     "niveau_de_jeu": 40,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 8,
+     "niveau_de_jeu": 40,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    },
+    {
+     "classe": "Roublard",
+     "niveau_dnd": 8,
+     "niveau_de_jeu": 40,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-dragon-vert (jeune, FP 8 : variante à créer)",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       16,
+       10,
+       48
+      ],
+      "ca": 18,
+      "att": 7,
+      "dmg": [
+       2,
+       6,
+       4
+      ],
+      "vit": 8,
+      "ini": 4,
+      "xp": 3900,
+      "fp": 8
+     }
+    },
+    {
+     "fiche": "monstres-ogre",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       8,
+       10,
+       24
+      ],
+      "ca": 11,
+      "att": 6,
+      "dmg": [
+       2,
+       8,
+       4
+      ],
+      "vit": 8,
+      "ini": -1,
+      "xp": 450,
+      "fp": 2
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": "Esprits gardiens, sournoise 4d6 (D&D 8)",
+   "graine_sim": 1022,
+   "tirages": 1000,
+   "jauge": 1.17,
+   "bande_jauge": "incertain",
+   "attendu": {
+    "victoire": 0.733,
+    "defaite": 0.267,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.482,
+    "rounds_moyens": 5.751
+   },
+   "tolerance": {
+    "victoire": 0.042,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T24",
+   "titre": "Guerrier D&D 1 contre deux sangliers",
+   "verifie": "2024 : après 4 cases, +1d6 et à terre sans sauvegarde ; Fureur du péril (Avantage En péril)",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-sanglier",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       2,
+       8,
+       4
+      ],
+      "ca": 11,
+      "att": 3,
+      "dmg": [
+       1,
+       6,
+       1
+      ],
+      "vit": 8,
+      "ini": 0,
+      "xp": 50,
+      "fp": 0.25
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1023,
+   "tirages": 1000,
+   "jauge": 0.75,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.843,
+    "defaite": 0.157,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.808,
+    "rounds_moyens": 5.391
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T25",
+   "titre": "Duo D&D 2 contre deux lions",
+   "verifie": "2024 : deux Saignées, Tactique de meute (Rugissement non simulé)",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-lion",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       4,
+       10,
+       0
+      ],
+      "ca": 12,
+      "att": 5,
+      "dmg": [
+       1,
+       8,
+       3
+      ],
+      "vit": 10,
+      "ini": 2,
+      "xp": 200,
+      "fp": 1
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1024,
+   "tirages": 1000,
+   "jauge": 0.75,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.453,
+    "defaite": 0.547,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.584,
+    "rounds_moyens": 4.216
+   },
+   "tolerance": {
+    "victoire": 0.047,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T26",
+   "titre": "Duo D&D 2 contre trois gnolls déchaînés",
+   "verifie": "2024 : Déchaînement 1/jour, demi-déplacement et Saignée après des dégâts à un héros déjà En péril",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-gnoll",
+     "nombre": 3,
+     "stats_sim": {
+      "dv": [
+       6,
+       8,
+       0
+      ],
+      "ca": 15,
+      "att": 4,
+      "dmg": [
+       1,
+       6,
+       2
+      ],
+      "vit": 6,
+      "ini": 1,
+      "xp": 100,
+      "fp": 0.5
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1025,
+   "tirages": 1000,
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
+   "attendu": {
+    "victoire": 0.873,
+    "defaite": 0.127,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.751,
+    "rounds_moyens": 9.586
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T27",
+   "titre": "Duo D&D 2 contre deux gobelours",
+   "verifie": "2024 : Empoignade 2d6+2, Marteau léger 3d4+2 (lien d'empoignade non simulé)",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-gobelours",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       6,
+       8,
+       6
+      ],
+      "ca": 14,
+      "att": 4,
+      "dmg": [
+       2,
+       6,
+       2
+      ],
+      "vit": 6,
+      "ini": 2,
+      "xp": 200,
+      "fp": 1
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1026,
+   "tirages": 1000,
+   "jauge": 0.75,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.787,
+    "defaite": 0.213,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.608,
+    "rounds_moyens": 8.261
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T28",
+   "titre": "Groupe de 4 D&D 2 contre un loup-garou",
+   "verifie": "2024 : plus d'immunité aux armes ordinaires ; deux Éraflures, Tactique de meute",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    },
+    {
+     "classe": "Roublard",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-loup-garou",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       11,
+       8,
+       22
+      ],
+      "ca": 15,
+      "att": 5,
+      "dmg": [
+       2,
+       6,
+       3
+      ],
+      "vit": 6,
+      "ini": 4,
+      "xp": 700,
+      "fp": 3
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1027,
+   "tirages": 1000,
+   "jauge": 0.86,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.953,
+    "defaite": 0.047,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.705,
+    "rounds_moyens": 5.851
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T29",
+   "titre": "Trio D&D 2 contre deux harpies",
+   "verifie": "Chant envoûtant (Sag DD 11) : héros charmés qui marchent vers la harpie",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    },
+    {
+     "classe": "Roublard",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "arc court, reste à distance (archer) ; Ruse dès D&D 2 (pas au niveau 1) ; Esquive instinctive dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-harpie",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       7,
+       8,
+       7
+      ],
+      "ca": 11,
+      "att": 3,
+      "dmg": [
+       2,
+       4,
+       1
+      ],
+      "vit": 4,
+      "ini": 1,
+      "xp": 200,
+      "fp": 1
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1028,
+   "tirages": 1000,
+   "jauge": 1.12,
+   "bande_jauge": "incertain",
+   "attendu": {
+    "victoire": 0.999,
+    "defaite": 0.001,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.834,
+    "rounds_moyens": 6.403
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T30",
+   "titre": "Duo D&D 2 contre trois ombres",
+   "verifie": "Drain de Force (Mort rare : à terre et stable à Force 0), résistance au feu (2024 : plus de résistance aux armes ordinaires)",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-ombre",
+     "nombre": 3,
+     "stats_sim": {
+      "dv": [
+       5,
+       8,
+       5
+      ],
+      "ca": 12,
+      "att": 4,
+      "dmg": [
+       1,
+       6,
+       2
+      ],
+      "vit": 8,
+      "ini": 2,
+      "xp": 100,
+      "fp": 0.5
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1029,
+   "tirages": 1000,
+   "jauge": 0.67,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.355,
+    "defaite": 0.645,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.649,
+    "rounds_moyens": 13.337
+   },
+   "tolerance": {
+    "victoire": 0.045,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T31",
+   "titre": "Duo D&D 2 contre un nécrophage",
+   "verifie": "Absorption de vie (Con DD 13, PV max réduits), armes +1d8 nécrotiques (2024 : plus de résistance aux armes ordinaires)",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-necrophage-wight",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       11,
+       8,
+       33
+      ],
+      "ca": 14,
+      "att": 4,
+      "dmg": [
+       1,
+       8,
+       2
+      ],
+      "vit": 6,
+      "ini": 4,
+      "xp": 700,
+      "fp": 3
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1030,
+   "tirages": 1000,
+   "jauge": 0.43,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.022,
+    "defaite": 0.978,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.535,
+    "rounds_moyens": 6.297
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T32",
+   "titre": "Trio D&D 2 contre un ankheg",
+   "verifie": "Aspersion acide (ligne 6 cases, recharge 6, 2024 : Dex DD 12, 4d6), Morsure +1d6 acide",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Magicien",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "bâton, Armure du mage lancée avant ; Trait de feu, Projectile magique, Sommeil, Mains brûlantes, Bouclier ; Boule de feu dès D&D 5, Cône de froid D&D 10"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 2,
+     "niveau_de_jeu": 10,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-ankheg",
+     "nombre": 1,
+     "stats_sim": {
+      "dv": [
+       6,
+       10,
+       12
+      ],
+      "ca": 14,
+      "att": 5,
+      "dmg": [
+       2,
+       6,
+       3
+      ],
+      "vit": 6,
+      "ini": 0,
+      "xp": 450,
+      "fp": 2
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1031,
+   "tirages": 1000,
+   "jauge": 1.0,
+   "bande_jauge": "incertain",
+   "attendu": {
+    "victoire": 0.839,
+    "defaite": 0.161,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.578,
+    "rounds_moyens": 5.29
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  },
+  {
+   "id": "T33",
+   "titre": "Duo D&D 1 contre deux cocatrix",
+   "verifie": "Morsure pétrifiante : entravé puis pétrifié (Con DD 11 deux fois)",
+   "groupe": [
+    {
+     "classe": "Guerrier",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "épée longue + bouclier (Défense), Second souffle ; Fougue dès D&D 2"
+    },
+    {
+     "classe": "Clerc",
+     "niveau_dnd": 1,
+     "niveau_de_jeu": 1,
+     "paquetage": "masse, armure lourde, bouclier ; Mot de guérison ; Esprits gardiens dès D&D 5"
+    }
+   ],
+   "ennemis": [
+    {
+     "fiche": "monstres-cocatrix",
+     "nombre": 2,
+     "stats_sim": {
+      "dv": [
+       5,
+       6,
+       5
+      ],
+      "ca": 11,
+      "att": 3,
+      "dmg": [
+       1,
+       4,
+       1
+      ],
+      "vit": 4,
+      "ini": 1,
+      "xp": 100,
+      "fp": 0.5
+     }
+    }
+   ],
+   "regles": {
+    "mort": "rare",
+    "plan": "30 x 30 cases vides, départ à 12 cases",
+    "initiative": "monstres identiques groupés"
+   },
+   "en_attente_de": null,
+   "graine_sim": 1032,
+   "tirages": 1000,
+   "jauge": 0.75,
+   "bande_jauge": "défavorable",
+   "attendu": {
+    "victoire": 0.918,
+    "defaite": 0.082,
+    "nul": 0.0,
+    "rencontres_avec_mort_pour_1000": 0.0,
+    "pv_restants_si_victoire": 0.784,
+    "rounds_moyens": 6.202
+   },
+   "tolerance": {
+    "victoire": 0.04,
+    "rounds_moyens": "±15 %",
+    "pv_restants_si_victoire": "±0,05",
+    "rencontres_avec_mort_pour_1000": "au plus 5 si attendu < 1, sinon ±50 %"
+   }
+  }
+ ]
+}

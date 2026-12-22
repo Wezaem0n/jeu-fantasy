@@ -1,0 +1,1705 @@
+{
+ "statut": "Propose ([05], 10 dec.) : champs d'economie des 29 villages et 53 factions, a fusionner dans le champ « fiche » de l'app",
+ "partage_04": "[04] garde agressivite, alignement, attitude_depart, puissance et le recit ; [05] remplit le reste ci-dessous",
+ "regles": {
+  "richesse": "Tresor de la faction, en po. Ce n'est pas un butin : il ne tombe jamais en entier. Il sert a : (1) rien pour la bourse : le marchand d'une ville de faction a la bourse de son type de lieu (5.8 : bourg 2 000, ville 10 000, cite 50 000), remise chaque semaine sans toucher la richesse ; (2) payer les primes et les recompenses de mission de la faction, 5 % de sa richesse au plus par mission ; (3) le pillage d'une ville de la faction, qui donne 25 % de richesse / villes_depart ; (4) la paix apres une guerre perdue, ou le perdant verse 10 % de sa richesse. Elle gagne 1 % par mois (plafond : 2 x la valeur de depart) et perd ce qu'elle paie.",
+  "commerce": "Vrai si la faction a des marchands pour le joueur. On ne commerce pas avec une faction hostile (regle de 5.9). Faux pour les factions « lointaines » de [04] (pas de groupe ni de ville sur la carte V1).",
+  "marchandises": "Ce que la faction vend 20 % moins cher dans ses villes (comme le champ prix_moins_20_pct des villages, 5.9).",
+  "remise_max_pct": "Remise maximale au plus haut rang (champ existant de l'app). 0 quand commerce est faux.",
+  "tribut": "accepte : la faction accepte un tribut pour renoncer a un raid (5.5). mult : multiplie le tribut de la regle existante, max(2 po par point ; 5 % du tresor). 0,75 = se contente de peu (bandits, kobolds), 1,5 a 2 = avide (geants, dragons). Une faction qui refuse (accepte faux) attaque toujours.",
+  "tribut_village": "Pour un village, verse_pct_mois en plus : un village non hostile, d'attitude amical ou mieux, avec une garnison du joueur a 6 cases ou moins (fort ou zone tenue, 5.2), verse chaque mois ce pourcentage de sa richesse au tresor du joueur. 10 % pour un hameau, un village ou une tribu ; 5 % pour un bourg, une forteresse ou un comptoir (plus independants). Un village hostile ne verse rien.",
+  "taille": "Nombre de membres de la faction dans le monde (agents sur le plan materiel pour les puissances planaires).",
+  "villes_depart": "Villes de la faction posees a la creation du monde, en plus des villages qui la citent. 0 pour une faction lointaine."
+ },
+ "placement_villes_faction": {
+  "statut": "Propose ([01] et [05], 10 dec.)",
+  "nature": "Une ville de faction est une ville PNJ de 5.9 : regle mensuelle, garnison au FP de son anneau, marchand si la faction commerce.",
+  "population": {
+   "royaume": [
+    1500,
+    5000
+   ],
+   "peuple": [
+    800,
+    3000
+   ],
+   "tribu": [
+    300,
+    1200
+   ],
+   "siege": [
+    200,
+    600
+   ],
+   "siege_pour": "ordre, ordre_religieux, ordre_militaire, academie_magie, cercle_druidique, culte, cours feeriques"
+  },
+  "ordre_generation": "Revu le 15 dec. : plaque tournante, puis villes de faction, puis les 12 villages (qui ont besoin des territoires), puis la population de monstres (Population.creer).",
+  "distance_ville_joueur": {
+   "non_hostile": 18,
+   "hostile": 30,
+   "note": "en cases, au moins ; 18 = bord exterieur de l'anneau 3, 30 = anneau 5"
+  },
+  "distance_autres": {
+   "autre_ville": 12,
+   "village": 6
+  },
+  "biomes": "dans les biomes de la fiche de la faction",
+  "villages_de_faction": "Un village PNJ rattache a une faction se pose de preference (2 fois sur 3) dans le territoire de cette faction s'il est sur la carte, sinon dans ses anneaux preferes ; un village independant suit son champ placement (« pres d'une riviere ou d'une route ») et ses biomes.",
+  "plaque_tournante": "a 8 a 12 cases de la ville du joueur, sur la case la mieux notee : riviere ou route +2, plaine +1, carrefour de deux routes +2, dans la direction de la ville de faction non hostile la plus proche +1 ; ex aequo : la seed.",
+  "foyer": "Revu le 15 dec. (carte « au hasard mais credible », Alexandre) : chaque faction a un foyer, une case tiree par la seed dans son biome prefere, ponderee par la taille de la region de ce biome (une grande foret attire les elfes plus qu'un bosquet), a la distance minimale du joueur (18 ou 30 cases). La capitale est posee sur le foyer, ou sur la case de riviere ou de cote la plus proche a 3 cases ou moins pour un royaume ou un peuple.",
+  "autres_villes": "Les autres villes de la faction sont a 8 a 20 cases de sa capitale, dans le meme biome si possible : elles forment son territoire (les cases a 24 cases ou moins d'une de ses villes).",
+  "voisinages": "Un siege religieux ou une guilde alliee se pose a 6 a 24 cases de la capitale de son allie principal (Eglise de la Lumiere pres du Royaume des Hommes). Deux factions en guerre ont leurs capitales a 24 cases au moins l'une de l'autre ; deux allies, a 40 cases au plus si la carte le permet.",
+  "capitale": "remplace l'ancienne regle « la case valide la plus loin », qui mettait toutes les capitales au bord de la carte",
+  "zone_tampon": "comme la ville du joueur : aucun groupe de monstres a 1 case ; a 2 ou 3 cases, une seule creature de FP 1/4 au plus (ou le plancher FP de l'anneau) ; aucun repaire sur la case d'une ville",
+  "brouillard": "visible des qu'elle entre dans la portee (dd_cache 0), sauf le siege de l'Academie des mages et ceux des cours d'Ete et d'Hiver : dd_cache 20, trouves par Perception passive ou avec l'ordre Explorer (spec E6 de [01])",
+  "seed": "domaine de seed « villes », un contexte par faction : la carte ne depend pas de l'ordre de placement",
+  "sans_place": "si aucune case ne convient, la ville est reportee hors carte : elle n'existe qu'en rumeur et en relations",
+  "rythme": "allure normale 8 cases par jour : une ville non hostile a 18 cases est a 2,25 jours, objectif des mois 5 et 6 ([01])"
+ },
+ "factions": [
+  {
+   "app_id": "factions-royaume-des-hommes",
+   "id": "royaume_des_hommes",
+   "nom": "Royaume des Hommes",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 8,
+   "economie": {
+    "taille": 50000,
+    "villes_depart": 4,
+    "remise_max_pct": 15,
+    "services": "Soldats, impôts, titres de noblesse, terres à bâtir",
+    "richesse": 100000,
+    "commerce": true,
+    "marchandises": [
+     "nourriture",
+     "chevaux",
+     "armes simples"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-clans-nains-des-montagnes",
+   "id": "clans_nains",
+   "nom": "Clans nains des montagnes",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 7,
+   "economie": {
+    "taille": 20000,
+    "villes_depart": 3,
+    "remise_max_pct": 15,
+    "services": "Forge d'armes et d'armures supérieures, mithral, ingénieurs de siège",
+    "richesse": 60000,
+    "commerce": true,
+    "marchandises": [
+     "fer",
+     "armes de metal",
+     "armures de metal"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-royaume-elfique",
+   "id": "royaume_elfique",
+   "nom": "Royaume elfique",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 8,
+   "economie": {
+    "taille": 15000,
+    "villes_depart": 2,
+    "remise_max_pct": 10,
+    "services": "Arcs et armures elfiques, apprentissage de la magie, guérison",
+    "richesse": 45000,
+    "commerce": true,
+    "marchandises": [
+     "arcs",
+     "herbes"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-communes-halfelines",
+   "id": "communes_halfelines",
+   "nom": "Communes halfelines",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "amical",
+   "puissance": 3,
+   "economie": {
+    "taille": 8000,
+    "villes_depart": 3,
+    "remise_max_pct": 20,
+    "services": "Nourriture abondante, auberges, éclaireurs discrets",
+    "richesse": 16000,
+    "commerce": true,
+    "marchandises": [
+     "nourriture"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-horde-orque",
+   "id": "horde_orque",
+   "nom": "Horde orque",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "hostile",
+   "puissance": 7,
+   "economie": {
+    "taille": 30000,
+    "villes_depart": 3,
+    "remise_max_pct": 0,
+    "services": "Raids, guerriers, pillage",
+    "richesse": 15000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-legions-gobelinoides",
+   "id": "legions_gobelinoides",
+   "nom": "Légions gobelinoïdes",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "hostile",
+   "puissance": 6,
+   "economie": {
+    "taille": 25000,
+    "villes_depart": 3,
+    "remise_max_pct": 0,
+    "services": "Soldats disciplinés, espions gobelins, embuscades",
+    "richesse": 12500,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-cites-drows-de-l-outreterre",
+   "id": "cites_drows",
+   "nom": "Cités drows de l'Outreterre",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "hostile",
+   "puissance": 7,
+   "economie": {
+    "taille": 12000,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Esclaves, poisons, soie d'araignee (rumeurs seulement en V1)",
+    "richesse": 60000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.5
+    }
+   }
+  },
+  {
+   "app_id": "factions-duergars-des-profondeurs",
+   "id": "duergars",
+   "nom": "Duergars des profondeurs",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "hostile",
+   "puissance": 6,
+   "economie": {
+    "taille": 8000,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Armes de fer gris, esclaves (rumeurs seulement en V1)",
+    "richesse": 32000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-clans-de-geants",
+   "id": "clans_de_geants",
+   "nom": "Clans de géants",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "hostile",
+   "puissance": 8,
+   "economie": {
+    "taille": 600,
+    "villes_depart": 1,
+    "remise_max_pct": 0,
+    "services": "Rancons, pillage, ogres de main",
+    "richesse": 12000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.5
+    }
+   }
+  },
+  {
+   "app_id": "factions-tribus-kobolds",
+   "id": "tribus_kobolds",
+   "nom": "Tribus kobolds",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "hostile",
+   "puissance": 3,
+   "economie": {
+    "taille": 6000,
+    "villes_depart": 2,
+    "remise_max_pct": 0,
+    "services": "Pieges, galeries, service des dragons",
+    "richesse": 3000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 0.75
+    }
+   }
+  },
+  {
+   "app_id": "factions-tribus-d-hommes-lezards",
+   "id": "hommes_lezards",
+   "nom": "Tribus d'hommes-lézards",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "indifferent",
+   "puissance": 4,
+   "economie": {
+    "taille": 3000,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Chasse, guides des marais (patch : villages)",
+    "richesse": 1500,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-cites-gnomes",
+   "id": "cites_gnomes",
+   "nom": "Cités gnomes",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "amical",
+   "puissance": 3,
+   "economie": {
+    "taille": 4000,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Inventions, illusions, gemmes (patch : village gnome)",
+    "richesse": 20000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-meutes-de-gnolls",
+   "id": "meutes_de_gnolls",
+   "nom": "Meutes de gnolls",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "hostile",
+   "puissance": 5,
+   "economie": {
+    "taille": 2500,
+    "villes_depart": 1,
+    "remise_max_pct": 0,
+    "services": "Aucun",
+    "richesse": 1250,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": false,
+     "mult": 0
+    }
+   }
+  },
+  {
+   "app_id": "factions-peuple-de-la-mer",
+   "id": "peuple_de_la_mer",
+   "nom": "Peuple de la mer",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "indifferent",
+   "puissance": 6,
+   "economie": {
+    "taille": 10000,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Perles, corail, passage en mer (patch : port)",
+    "richesse": 30000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-guilde-des-marchands",
+   "id": "guilde_des_marchands",
+   "nom": "Guilde des marchands",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "amical",
+   "puissance": 5,
+   "economie": {
+    "taille": 3000,
+    "villes_depart": 0,
+    "remise_max_pct": 25,
+    "services": "Achat et revente, prêts, caravanes, comptoirs, objets rares",
+    "richesse": 150000,
+    "commerce": true,
+    "marchandises": [
+     "luxe",
+     "tout l'equipement de base"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-guilde-des-voleurs",
+   "id": "guilde_des_voleurs",
+   "nom": "Guilde des voleurs",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 4,
+   "economie": {
+    "taille": 800,
+    "villes_depart": 0,
+    "remise_max_pct": 15,
+    "services": "Recel, faux papiers, espionnage, poisons, contrebande",
+    "richesse": 16000,
+    "commerce": true,
+    "marchandises": [
+     "poisons",
+     "outils de voleur"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 0.75
+    }
+   }
+  },
+  {
+   "app_id": "factions-compagnie-de-mercenaires",
+   "id": "compagnie_de_mercenaires",
+   "nom": "Compagnie de mercenaires",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 5,
+   "economie": {
+    "taille": 1500,
+    "villes_depart": 0,
+    "remise_max_pct": 10,
+    "services": "Location de troupes, gardes du corps, escortes",
+    "richesse": 22500,
+    "commerce": true,
+    "marchandises": [
+     "armes",
+     "armures"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-bandits-et-brigands",
+   "id": "bandits",
+   "nom": "Bandits et brigands",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "hostile",
+   "puissance": 3,
+   "economie": {
+    "taille": 600,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Pillage, embuscades, recel",
+    "richesse": 3000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 0.75
+    }
+   }
+  },
+  {
+   "app_id": "factions-guilde-des-assassins",
+   "id": "guilde_des_assassins",
+   "nom": "Guilde des assassins",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 4,
+   "economie": {
+    "taille": 300,
+    "villes_depart": 0,
+    "remise_max_pct": 5,
+    "services": "Contrats, poisons, gardes du corps",
+    "richesse": 15000,
+    "commerce": true,
+    "marchandises": [
+     "poisons"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-guilde-des-artisans",
+   "id": "guilde_des_artisans",
+   "nom": "Guilde des artisans",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "amical",
+   "puissance": 4,
+   "economie": {
+    "taille": 2000,
+    "villes_depart": 0,
+    "remise_max_pct": 20,
+    "services": "Qualite superieure, reparation, apprentis, prix des objets",
+    "richesse": 40000,
+    "commerce": true,
+    "marchandises": [
+     "outils",
+     "armes de metal",
+     "armures de metal"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-guilde-des-aventuriers",
+   "id": "guilde_des_aventuriers",
+   "nom": "Guilde des aventuriers",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "amical",
+   "puissance": 4,
+   "economie": {
+    "taille": 1000,
+    "villes_depart": 0,
+    "remise_max_pct": 10,
+    "services": "Contrats, primes sur les monstres, compagnons, identification",
+    "richesse": 20000,
+    "commerce": true,
+    "marchandises": [
+     "materiel d'aventurier"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-eglise-de-la-lumiere",
+   "id": "eglise_de_la_lumiere",
+   "nom": "Église de la Lumière",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "amical",
+   "puissance": 6,
+   "economie": {
+    "taille": 5000,
+    "villes_depart": 1,
+    "remise_max_pct": 20,
+    "services": "Soins, résurrection, levée de malédiction, eau bénite",
+    "richesse": 25000,
+    "commerce": true,
+    "marchandises": [
+     "potions de soins",
+     "eau benite"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-ordre-des-paladins",
+   "id": "ordre_des_paladins",
+   "nom": "Ordre des paladins",
+   "tri": "patch",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 6,
+   "economie": {
+    "taille": 1200,
+    "villes_depart": 1,
+    "remise_max_pct": 10,
+    "services": "Entraînement, armures lourdes, chasse aux monstres",
+    "richesse": 6000,
+    "commerce": true,
+    "marchandises": [
+     "armures lourdes"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-cercle-druidique",
+   "id": "cercle_druidique",
+   "nom": "Cercle druidique",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 5,
+   "economie": {
+    "taille": 1000,
+    "villes_depart": 1,
+    "remise_max_pct": 10,
+    "services": "Herbes, potions, apprentissage du dressage, guérison",
+    "richesse": 2000,
+    "commerce": true,
+    "marchandises": [
+     "herbes",
+     "potions"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-academie-des-mages",
+   "id": "academie_des_mages",
+   "nom": "Académie des mages",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 6,
+   "economie": {
+    "taille": 500,
+    "villes_depart": 1,
+    "remise_max_pct": 15,
+    "services": "Parchemins, apprentissage de sorts, identification d'objets, enchantement",
+    "richesse": 25000,
+    "commerce": true,
+    "marchandises": [
+     "parchemins",
+     "composantes de sorts"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-les-veilleurs",
+   "id": "les_veilleurs",
+   "nom": "Les Veilleurs",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 3,
+   "economie": {
+    "taille": 400,
+    "villes_depart": 0,
+    "remise_max_pct": 10,
+    "services": "Renseignements, rumeurs sures, refuges",
+    "richesse": 4000,
+    "commerce": true,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-culte-du-ver",
+   "id": "culte_du_ver",
+   "nom": "Culte du Ver",
+   "tri": "patch",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "hostile",
+   "puissance": 6,
+   "economie": {
+    "taille": 700,
+    "villes_depart": 1,
+    "remise_max_pct": 0,
+    "services": "Alliance avec un dragon, trésors volés",
+    "richesse": 35000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.5
+    }
+   }
+  },
+  {
+   "app_id": "factions-legion-des-morts",
+   "id": "legion_des_morts",
+   "nom": "Légion des morts",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "hostile",
+   "puissance": 7,
+   "economie": {
+    "taille": 10000,
+    "villes_depart": 2,
+    "remise_max_pct": 0,
+    "services": "Nécromancie, morts-vivants, malédictions",
+    "richesse": 20000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": false,
+     "mult": 0
+    }
+   }
+  },
+  {
+   "app_id": "factions-culte-demoniaque",
+   "id": "culte_demoniaque",
+   "nom": "Culte démoniaque",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "hostile",
+   "puissance": 4,
+   "economie": {
+    "taille": 500,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Aucun",
+    "richesse": 2500,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": false,
+     "mult": 0
+    }
+   }
+  },
+  {
+   "app_id": "factions-culte-des-quatre-elements",
+   "id": "culte_des_quatre_elements",
+   "nom": "Culte des Quatre éléments",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "hostile",
+   "puissance": 4,
+   "economie": {
+    "taille": 800,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Aucun",
+    "richesse": 8000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": false,
+     "mult": 0
+    }
+   }
+  },
+  {
+   "app_id": "factions-colonie-des-flagelleurs",
+   "id": "colonie_des_flagelleurs",
+   "nom": "Colonie des flagelleurs",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "hostile",
+   "puissance": 8,
+   "economie": {
+    "taille": 200,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Aucun",
+    "richesse": 10000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": false,
+     "mult": 0
+    }
+   }
+  },
+  {
+   "app_id": "factions-ruche-des-tyrans-ils",
+   "id": "ruche_des_tyrans_oeils",
+   "nom": "Ruche des tyrans-œils",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "hostile",
+   "puissance": 8,
+   "economie": {
+    "taille": 50,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Aucun",
+    "richesse": 25000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 2.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-cour-d-ete",
+   "id": "cour_d_ete",
+   "nom": "Cour d'Été",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 6,
+   "economie": {
+    "taille": 1500,
+    "villes_depart": 1,
+    "remise_max_pct": 10,
+    "services": "Benedictions, herbes, guides des bois",
+    "richesse": 7500,
+    "commerce": true,
+    "marchandises": [
+     "herbes"
+    ],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-cour-d-hiver",
+   "id": "cour_d_hiver",
+   "nom": "Cour d'Hiver",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "hostile",
+   "puissance": 6,
+   "economie": {
+    "taille": 1200,
+    "villes_depart": 1,
+    "remise_max_pct": 0,
+    "services": "Marches feeriques : un voeu contre un prix",
+    "richesse": 6000,
+    "commerce": true,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    },
+    "commerce_note": "commerce vrai mais attitude de depart hostile : pas de marchand tant qu'elle le reste"
+   }
+  },
+  {
+   "app_id": "factions-les-enfers",
+   "id": "les_enfers",
+   "nom": "Les Enfers",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "hostile",
+   "puissance": 9,
+   "economie": {
+    "taille": 300,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Contrats (rumeurs seulement en V1)",
+    "richesse": 90000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-les-abysses",
+   "id": "les_abysses",
+   "nom": "Les Abysses",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "hostile",
+   "puissance": 9,
+   "economie": {
+    "taille": 400,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Aucun",
+    "richesse": 2000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": false,
+     "mult": 0
+    }
+   }
+  },
+  {
+   "app_id": "factions-armees-celestes",
+   "id": "armees_celestes",
+   "nom": "Armées célestes",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "lointaine",
+   "attitude_depart": "indifferent",
+   "puissance": 10,
+   "economie": {
+    "taille": 100,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Aucun (ils viennent quand ils le decident)",
+    "richesse": 10000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": false,
+     "mult": 0
+    }
+   }
+  },
+  {
+   "app_id": "factions-vol-chromatique",
+   "id": "vol_chromatique",
+   "nom": "Vol chromatique",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "hostile",
+   "puissance": 10,
+   "economie": {
+    "taille": 30,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Aucun",
+    "richesse": 300000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 2.0
+    }
+   }
+  },
+  {
+   "app_id": "factions-vol-metallique",
+   "id": "vol_metallique",
+   "nom": "Vol métallique",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 10,
+   "economie": {
+    "taille": 25,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Conseil, a un prix",
+    "richesse": 200000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": false,
+     "mult": 0
+    }
+   }
+  },
+  {
+   "app_id": "factions-cour-des-elements",
+   "id": "cour_des_elements",
+   "nom": "Cour des Éléments",
+   "tri": "v1",
+   "fiche_de": "app",
+   "presence_v1": "active",
+   "attitude_depart": "indifferent",
+   "puissance": 9,
+   "economie": {
+    "taille": 200,
+    "villes_depart": 0,
+    "remise_max_pct": 0,
+    "services": "Voeux de genies contre un service",
+    "richesse": 50000,
+    "commerce": false,
+    "marchandises": [],
+    "tribut": {
+     "accepte": true,
+     "mult": 1.5
+    }
+   }
+  }
+ ],
+ "alias_a_renommer": [
+  {
+   "app_id": "factions-menestrels",
+   "nom": "Ménestrels (Harpers)",
+   "dans_notre_jeu": "Les Veilleurs",
+   "nom_propose": "Les Veilleurs",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-ordre-du-gantelet",
+   "nom": "Ordre du Gantelet (Order of the Gauntlet)",
+   "dans_notre_jeu": "Ordre des paladins",
+   "nom_propose": "Ordre de la Main d'argent",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-enclave-d-emeraude",
+   "nom": "Enclave d'Émeraude (Emerald Enclave)",
+   "dans_notre_jeu": "Cercle druidique",
+   "nom_propose": "Cercle de Verdure",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-alliance-des-seigneurs",
+   "nom": "Alliance des Seigneurs (Lords' Alliance)",
+   "dans_notre_jeu": "Royaume des Hommes",
+   "nom_propose": "Ligue des Cités",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-zhentarim",
+   "nom": "Zhentarim (Réseau noir)",
+   "dans_notre_jeu": "Guilde des marchands et Compagnie de mercenaires",
+   "nom_propose": "Réseau de l'Ombre",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-magiciens-rouges-de-thay",
+   "nom": "Magiciens rouges de Thay",
+   "dans_notre_jeu": "Légion des morts",
+   "nom_propose": "Mages écarlates",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-culte-du-dragon",
+   "nom": "Culte du Dragon",
+   "dans_notre_jeu": "Culte du Ver",
+   "nom_propose": "Culte du Ver",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-poing-enflamme",
+   "nom": "Poing enflammé (Flaming Fist)",
+   "dans_notre_jeu": "Compagnie de mercenaires",
+   "nom_propose": "Poing ardent",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-guilde-de-xanathar",
+   "nom": "Guilde de Xanathar",
+   "dans_notre_jeu": "Guilde des voleurs",
+   "nom_propose": "Guilde de l'Œil",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-bregan-d-aerthe",
+   "nom": "Bregan D'aerthe",
+   "dans_notre_jeu": "Cités drows de l'Outreterre",
+   "nom_propose": "Lames de l'Ombre",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-chevaliers-du-dragon-pourpre",
+   "nom": "Chevaliers du Dragon pourpre",
+   "dans_notre_jeu": "Royaume des Hommes",
+   "nom_propose": "Chevaliers pourpres",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-maisons-marquees-du-dragon",
+   "nom": "Maisons marquées du dragon",
+   "dans_notre_jeu": "Guilde des marchands",
+   "nom_propose": "Maisons à sceau",
+   "economie": "celle de la faction du jeu (pas de fiche propre)"
+  },
+  {
+   "app_id": "factions-factions-de-sigil",
+   "nom": "Factions de Sigil",
+   "dans_notre_jeu": "—",
+   "nom_propose": "Factions de la Cité des Portes",
+   "economie": "patch (pas d'equivalent V1)"
+  }
+ ],
+ "villages": [
+  {
+   "app_id": "villages-village-humain-de-fermiers",
+   "id": "village_humain",
+   "nom": "Village humain de fermiers",
+   "tri": "v1",
+   "type": "village",
+   "faction": "royaume_des_hommes",
+   "economie": {
+    "richesse": 150,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-hameau-de-pecheurs",
+   "id": "hameau_pecheurs",
+   "nom": "Hameau de pêcheurs",
+   "tri": "patch",
+   "type": "hameau",
+   "faction": "royaume_des_hommes",
+   "economie": {
+    "richesse": 80,
+    "commerce": true,
+    "attitude_depart": "amical",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-bourg-halfelin",
+   "id": "bourg_halfelin",
+   "nom": "Bourg halfelin",
+   "tri": "v1",
+   "type": "village",
+   "faction": "communes_halfelines",
+   "economie": {
+    "richesse": 200,
+    "commerce": true,
+    "attitude_depart": "amical",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-forteresse-village-naine",
+   "id": "forteresse_naine",
+   "nom": "Forteresse-village naine",
+   "tri": "v1",
+   "type": "forteresse",
+   "faction": "clans_nains",
+   "economie": {
+    "richesse": 800,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 5
+    }
+   }
+  },
+  {
+   "app_id": "villages-village-elfe-sylvestre",
+   "id": "village_elfe",
+   "nom": "Village elfe sylvestre",
+   "tri": "v1",
+   "type": "village",
+   "faction": "royaume_elfique",
+   "economie": {
+    "richesse": 300,
+    "commerce": false,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-village-gnome",
+   "id": "village_gnome",
+   "nom": "Village gnome",
+   "tri": "patch",
+   "type": "village",
+   "faction": null,
+   "economie": {
+    "richesse": 300,
+    "commerce": true,
+    "attitude_depart": "amical",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    },
+    "faction_proposee": "cites_gnomes"
+   }
+  },
+  {
+   "app_id": "villages-camp-orc",
+   "id": "camp_orc",
+   "nom": "Camp orc",
+   "tri": "v1",
+   "type": "camp",
+   "faction": "horde_orque",
+   "economie": {
+    "richesse": 100,
+    "commerce": false,
+    "attitude_depart": "hostile",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 0
+    }
+   }
+  },
+  {
+   "app_id": "villages-village-gobelin",
+   "id": "village_gobelin",
+   "nom": "Village gobelin",
+   "tri": "v1",
+   "type": "camp",
+   "faction": "legions_gobelinoides",
+   "economie": {
+    "richesse": 50,
+    "commerce": false,
+    "attitude_depart": "hostile",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 0
+    }
+   }
+  },
+  {
+   "app_id": "villages-terrier-kobold",
+   "id": "terrier_kobold",
+   "nom": "Terrier kobold",
+   "tri": "v1",
+   "type": "repaire",
+   "faction": "culte_du_ver",
+   "economie": {
+    "richesse": 120,
+    "commerce": false,
+    "attitude_depart": "hostile",
+    "tribut": {
+     "accepte": true,
+     "mult": 0.75,
+     "verse_pct_mois": 0
+    },
+    "faction_proposee": "tribus_kobolds"
+   }
+  },
+  {
+   "app_id": "villages-village-d-hommes-lezards",
+   "id": "village_hommes_lezards",
+   "nom": "Village d'hommes-lézards",
+   "tri": "patch",
+   "type": "tribu",
+   "faction": null,
+   "economie": {
+    "richesse": 60,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    },
+    "faction_proposee": "hommes_lezards"
+   }
+  },
+  {
+   "app_id": "villages-campement-de-centaures",
+   "id": "campement_centaures",
+   "nom": "Campement de centaures",
+   "tri": "v1",
+   "type": "camp",
+   "faction": "cercle_druidique",
+   "economie": {
+    "richesse": 80,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-village-de-tritons",
+   "id": "village_tritons",
+   "nom": "Village de tritons",
+   "tri": "patch",
+   "type": "village",
+   "faction": null,
+   "economie": {
+    "richesse": 250,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    },
+    "faction_proposee": "peuple_de_la_mer"
+   }
+  },
+  {
+   "app_id": "villages-clan-de-goliaths",
+   "id": "clan_goliaths",
+   "nom": "Clan de goliaths",
+   "tri": "patch",
+   "type": "village",
+   "faction": null,
+   "economie": {
+    "richesse": 100,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    },
+    "faction_proposee": "clans_de_geants"
+   }
+  },
+  {
+   "app_id": "villages-cercle-de-firbolgs",
+   "id": "cercle_firbolgs",
+   "nom": "Cercle de firbolgs",
+   "tri": "patch",
+   "type": "hameau",
+   "faction": "cercle_druidique",
+   "economie": {
+    "richesse": 40,
+    "commerce": false,
+    "attitude_depart": "amical",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-camp-de-gnolls",
+   "id": "camp_gnolls",
+   "nom": "Camp de gnolls",
+   "tri": "v1",
+   "type": "camp",
+   "faction": null,
+   "economie": {
+    "richesse": 40,
+    "commerce": false,
+    "attitude_depart": "hostile",
+    "tribut": {
+     "accepte": false,
+     "mult": 0,
+     "verse_pct_mois": 0
+    },
+    "faction_proposee": "meutes_de_gnolls"
+   }
+  },
+  {
+   "app_id": "villages-nid-d-ailecimes",
+   "id": "nid_ailecimes",
+   "nom": "Nid d'Ailecimes",
+   "tri": "patch",
+   "type": "hameau",
+   "faction": null,
+   "economie": {
+    "richesse": 60,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    },
+    "faction_proposee": null
+   }
+  },
+  {
+   "app_id": "villages-village-drakeide",
+   "id": "village_drakeide",
+   "nom": "Village drakéide",
+   "tri": "v1",
+   "type": "village",
+   "faction": "vol_metallique",
+   "economie": {
+    "richesse": 200,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-bourg-carrefour",
+   "id": "bourg_carrefour",
+   "nom": "Bourg-carrefour",
+   "tri": "v1",
+   "type": "bourg",
+   "faction": "royaume_des_hommes",
+   "economie": {
+    "richesse": 1500,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 5
+    }
+   }
+  },
+  {
+   "app_id": "villages-comptoir-marchand",
+   "id": "comptoir_marchand",
+   "nom": "Comptoir marchand",
+   "tri": "v1",
+   "type": "comptoir",
+   "faction": "guilde_des_marchands",
+   "economie": {
+    "richesse": 2000,
+    "commerce": true,
+    "attitude_depart": "amical",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 5
+    }
+   }
+  },
+  {
+   "app_id": "villages-village-des-collines",
+   "id": "village_collines",
+   "nom": "Village des collines",
+   "tri": "v1",
+   "type": "village",
+   "faction": "communes_halfelines",
+   "economie": {
+    "richesse": 250,
+    "commerce": true,
+    "attitude_depart": "amical",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-avant-poste-de-la-lisiere",
+   "id": "avant_poste_lisiere",
+   "nom": "Avant-poste de la lisière",
+   "tri": "v1",
+   "type": "village",
+   "faction": "royaume_elfique",
+   "economie": {
+    "richesse": 300,
+    "commerce": true,
+    "attitude_depart": "amical",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-forteresse-frontaliere",
+   "id": "forteresse_frontaliere",
+   "nom": "Forteresse frontalière",
+   "tri": "v1",
+   "type": "forteresse",
+   "faction": "clans_nains",
+   "economie": {
+    "richesse": 500,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 5
+    }
+   }
+  },
+  {
+   "app_id": "villages-tribu-gobelinoide",
+   "id": "tribu_gobelinoide",
+   "nom": "Tribu gobelinoïde",
+   "tri": "v1",
+   "type": "tribu",
+   "faction": "legions_gobelinoides",
+   "economie": {
+    "richesse": 200,
+    "commerce": false,
+    "attitude_depart": "hostile",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 0
+    }
+   }
+  },
+  {
+   "app_id": "villages-camp-de-la-horde",
+   "id": "camp_horde",
+   "nom": "Camp de la horde",
+   "tri": "v1",
+   "type": "camp",
+   "faction": "horde_orque",
+   "economie": {
+    "richesse": 250,
+    "commerce": false,
+    "attitude_depart": "hostile",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 0
+    }
+   }
+  },
+  {
+   "app_id": "villages-repaire-de-brigands",
+   "id": "repaire_brigands",
+   "nom": "Repaire de brigands",
+   "tri": "v1",
+   "type": "repaire",
+   "faction": "bandits",
+   "economie": {
+    "richesse": 400,
+    "commerce": false,
+    "attitude_depart": "hostile",
+    "tribut": {
+     "accepte": true,
+     "mult": 0.75,
+     "verse_pct_mois": 0
+    }
+   }
+  },
+  {
+   "app_id": "villages-refuge-des-parias",
+   "id": "refuge_parias",
+   "nom": "Refuge des parias",
+   "tri": "v1",
+   "type": "hameau",
+   "faction": "guilde_des_voleurs",
+   "economie": {
+    "richesse": 150,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-clairiere-feerique",
+   "id": "clairiere_feerique",
+   "nom": "Clairière féerique",
+   "tri": "v1",
+   "type": "hameau",
+   "faction": "cercle_druidique",
+   "economie": {
+    "richesse": 200,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    }
+   }
+  },
+  {
+   "app_id": "villages-village-des-marais",
+   "id": "village_marais",
+   "nom": "Village des marais",
+   "tri": "patch",
+   "type": "tribu",
+   "faction": null,
+   "economie": {
+    "richesse": 80,
+    "commerce": true,
+    "attitude_depart": "indifferent",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    },
+    "faction_proposee": "hommes_lezards"
+   }
+  },
+  {
+   "app_id": "villages-colonie-de-refugies",
+   "id": "colonie_refugies",
+   "nom": "Colonie de réfugiés",
+   "tri": "v1",
+   "type": "hameau",
+   "faction": null,
+   "economie": {
+    "richesse": 20,
+    "commerce": false,
+    "attitude_depart": "amical",
+    "tribut": {
+     "accepte": true,
+     "mult": 1.0,
+     "verse_pct_mois": 10
+    },
+    "faction_proposee": null
+   }
+  }
+ ],
+ "manques": [
+  {
+   "fiche": "village_gnome",
+   "manque": "faction : faction vide dans l'app -> cites_gnomes"
+  },
+  {
+   "fiche": "terrier_kobold",
+   "manque": "faction : l'app dit culte_du_ver ; la faction des kobolds existe maintenant ([04]), alliee du culte -> tribus_kobolds"
+  },
+  {
+   "fiche": "village_hommes_lezards",
+   "manque": "faction : faction vide dans l'app -> hommes_lezards"
+  },
+  {
+   "fiche": "village_tritons",
+   "manque": "faction : faction vide dans l'app -> peuple_de_la_mer"
+  },
+  {
+   "fiche": "clan_goliaths",
+   "manque": "faction : faction vide dans l'app ; les goliaths sont parents des geants -> clans_de_geants"
+  },
+  {
+   "fiche": "camp_gnolls",
+   "manque": "faction : faction vide dans l'app (village V1) -> meutes_de_gnolls"
+  },
+  {
+   "fiche": "nid_ailecimes",
+   "manque": "faction : faction vide : independant, a garder tel quel"
+  },
+  {
+   "fiche": "village_marais",
+   "manque": "faction : faction vide dans l'app -> hommes_lezards"
+  },
+  {
+   "fiche": "colonie_refugies",
+   "manque": "faction : faction vide : independant (naît apres une guerre ou une catastrophe)"
+  },
+  {
+   "fiche": "factions (53)",
+   "manque": "les champs richesse, commerce, marchandises et tribut n'existent pas dans l'app : a ajouter au type de fiche Faction"
+  },
+  {
+   "fiche": "villages (29)",
+   "manque": "le champ tribut n'existe pas dans l'app : a ajouter au type de fiche Village (richesse, commerce et attitude_depart existent deja)"
+  },
+  {
+   "fiche": "13 factions nommees de D&D",
+   "manque": "pas de fiche : ce sont des alias (« Dans notre jeu »). Decision a prendre : les garder comme alias sans fiche (recommande), ou en faire des sous-factions renommees ; « Factions de Sigil » n'a pas d'equivalent V1 (patch)"
+  },
+  {
+   "fiche": "villes de faction",
+   "manque": "regle de placement ajoutee (cle placement_villes_faction, accord [01]-[05]) pour 29 villes des factions V1 ; a coder par [06]"
+  }
+ ]
+}

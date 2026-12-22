@@ -1,0 +1,184 @@
+{
+ "statut": "Regles de 5.5 (doc [05]) ; formule de [02] du 7 dec. (Provisoire) ; garnison et D2 Valides.",
+ "constantes": {
+  "chance_base": 0.1,
+  "chance_par_1000_po": 0.01,
+  "chance_max": 0.5,
+  "raid_x_P": 0.5,
+  "k": 1.6,
+  "facteur_x": 1.3,
+  "murs": {
+   "aucun": 1.0,
+   "palissade": 2.0,
+   "muraille": 3.5,
+   "chateau": 4.0,
+   "fort": 3.5
+  },
+  "vision_tours": 2,
+  "vision_tours_tour_de_guet": 3,
+  "tribut_po_par_point": 2,
+  "perdu_po_par_point": 4,
+  "perdu_pct_tresor": 0.1,
+  "perdu_pct_stocks": 0.1,
+  "perdu_soldats_points": 0.5,
+  "perdu_habitants": 0.02,
+  "perdu_prosperite_x": 0.5,
+  "perdu_prosperite_jours": 30,
+  "reparation_pct": 0.25,
+  "pillage_hors_murs": {
+   "batiments": "1 + 1 par 2 000 points",
+   "arret_jours": 7,
+   "reparation_pct": 0.1,
+   "travailleurs_tues_pct": 0.1
+  },
+  "repousse_soldats_perte": "10 % / r des points, les plus faibles d'abord",
+  "groupes_par_camp_max_avant_masse": 20
+ },
+ "algorithme": [
+  "1. Fin de mois, apres la reproduction : tirer u ; raid si u < min(0,5 ; 0,10 + 0,01 x floor(tresor / 1 000)).",
+  "2. Source (seed) : faction hostile proche ponderee par son agressivite, ou village PNJ hostile a 12 cases ou moins (5.9), sinon la zone la plus proche (6 cases du territoire au plus) avec des groupes agressifs ou territoriaux.",
+  "3. Composer le raid : prendre des groupes de la source jusqu'a P(jour) / 2 points (XP D&D, multiplicateur plafonne a x2) ; s'il en manque, le raid est plus faible. Retirer ces groupes de leur zone.",
+  "4. Approche : le raid part du bord de sa zone vers la ville a la vitesse d'un groupe ; visible 2 tours avant (3 avec une tour de guet). Le joueur peut intercepter (combat sur la carte), rentrer les travailleurs, payer le tribut (2 po par point), ou laisser faire.",
+  "5. Chemin hors des murs : piller 1 batiment de production + 1 par 2 000 points (stock perdu, arret 7 jours, reparation 10 %, 10 % des travailleurs tues s'ils ne sont pas rentres). Une patrouille sur le chemin combat d'abord, sans murs.",
+  "6. Arrivee : si un heros du joueur est en ville, combat joue sur le plan de ville (D2). Sinon defense calculee : r = (compagnons + soldats x murs) / raid, p = x^1,6 / (1 + x^1,6), x = 1,3 r ; tirer u < p.",
+  "7. Repousse : attaquants morts ou en fuite, retires du compteur de leur zone, tresor D&D laisse ; soldats -10 % / r de leurs points, + points de promotion.",
+  "8. Perdu : or pris = 4 po par point + 10 % du tresor restant (jamais plus que le tresor) ; -10 % de chaque stock ; soldats -50 % des points ; habitants -2 % ; 1 batiment endommage (reparation 25 %) ; prosperite x 0,5 pendant 30 jours. Les survivants du raid rentrent dans leur zone.",
+  "9. Constructions isolees : meme tirage du mois, chance 5 % + 5 % par groupe agressif ou territorial de la zone (50 % au plus), attaquant = groupe le plus fort, defense calculee avec les murs de la construction (5.2)."
+ ],
+ "tests": [
+  {
+   "fn": "puissance_ref",
+   "jour": 30,
+   "attendu": 490.0
+  },
+  {
+   "fn": "puissance_ref",
+   "jour": 120,
+   "attendu": 2471.1
+  },
+  {
+   "fn": "puissance_ref",
+   "jour": 300,
+   "attendu": 7200.0
+  },
+  {
+   "fn": "puissance_ref",
+   "jour": 750,
+   "attendu": 16823.4
+  },
+  {
+   "fn": "puissance_ref",
+   "jour": 1200,
+   "attendu": 26000.0
+  },
+  {
+   "fn": "chance_raid",
+   "tresor": 0,
+   "attendu": 0.1
+  },
+  {
+   "fn": "chance_raid",
+   "tresor": 999,
+   "attendu": 0.1
+  },
+  {
+   "fn": "chance_raid",
+   "tresor": 1000,
+   "attendu": 0.11
+  },
+  {
+   "fn": "chance_raid",
+   "tresor": 12500,
+   "attendu": 0.22
+  },
+  {
+   "fn": "chance_raid",
+   "tresor": 60000,
+   "attendu": 0.5
+  },
+  {
+   "fn": "p_victoire",
+   "r": 0.25,
+   "attendu": 0.1421
+  },
+  {
+   "fn": "p_victoire",
+   "r": 0.5,
+   "attendu": 0.3342
+  },
+  {
+   "fn": "p_victoire",
+   "r": 1.0,
+   "attendu": 0.6034
+  },
+  {
+   "fn": "p_victoire",
+   "r": 1.5,
+   "attendu": 0.7443
+  },
+  {
+   "fn": "p_victoire",
+   "r": 2.0,
+   "attendu": 0.8218
+  },
+  {
+   "fn": "p_victoire",
+   "r": 3.0,
+   "attendu": 0.8982
+  },
+  {
+   "fn": "defense_calculee",
+   "compagnons": 0,
+   "soldats": 3600,
+   "murs": "palissade",
+   "raid": 3600,
+   "attendu_r": 2.0,
+   "attendu_p": 0.8218
+  },
+  {
+   "fn": "defense_calculee",
+   "compagnons": 0,
+   "soldats": 1800,
+   "murs": "aucun",
+   "raid": 3600,
+   "attendu_r": 0.5,
+   "attendu_p": 0.3342
+  },
+  {
+   "fn": "defense_calculee",
+   "compagnons": 500,
+   "soldats": 2000,
+   "murs": "muraille",
+   "raid": 13000,
+   "attendu_r": 0.5769,
+   "attendu_p": 0.3869
+  },
+  {
+   "fn": "defense_calculee",
+   "compagnons": 0,
+   "soldats": 9000,
+   "murs": "chateau",
+   "raid": 13000,
+   "attendu_r": 2.7692,
+   "attendu_p": 0.8859
+  },
+  {
+   "fn": "raid_perdu_or",
+   "raid": 3600,
+   "tresor": 20000,
+   "attendu": 14960.0
+  },
+  {
+   "fn": "raid_perdu_or",
+   "raid": 3600,
+   "tresor": 5000,
+   "attendu": 5000
+  },
+  {
+   "fn": "raid_perdu_or",
+   "raid": 13000,
+   "tresor": 200000,
+   "attendu": 66800.0
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+
+== 2 héros, retours en ville 1 sortie sur 4 (300 parties) ==
+jour   niveau  (10 % - 90 %)  L_norm  rapport  anneau  défaites  jours perdus
+   30    12.1  ( 11.0 -  13.4)    13.0    0.94      2       2.5       2.7
+   60    15.5  ( 14.4 -  16.7)    18.3    0.85      2       5.2       6.1
+  120    20.6  ( 19.8 -  21.6)    25.9    0.80      2       7.0       8.2
+  180    25.5  ( 24.1 -  27.1)    31.7    0.80      3      12.0      14.1
+  300    33.6  ( 32.0 -  34.9)    40.9    0.82      4      18.0      21.2
+  500    43.7  ( 42.2 -  44.9)    52.8    0.83      5      29.1      34.4
+  750    53.4  ( 51.8 -  54.5)    64.7    0.83      6      42.2      49.9
+ 1000    62.1  ( 60.4 -  63.4)    74.7    0.83      7      54.9      64.9
+ 1200    68.2  ( 66.3 -  69.7)    81.9    0.83      7      67.2      79.3
+  entrée anneau  2 : jour     25, niveau  11.2 (100%)
+  entrée anneau  3 : jour    129, niveau  21.3 (100%)
+  entrée anneau  4 : jour    269, niveau  31.3 (100%)
+  entrée anneau  5 : jour    447, niveau  41.3 (100%)
+  entrée anneau  6 : jour    689, niveau  51.2 (100%)
+  entrée anneau  7 : jour    975, niveau  61.2 (100%)
+  entrée anneau  8 : jour   1171, niveau  71.2 (1%)
+  stock restant au jour 1200 (médiane) : [18.0, 60.0, 100.0, 150.0, 195.0, 238.0, 240.0, 325.0, 365.0, 410.0]
+
+== 2 héros, intendant, aucun retour (300 parties) ==
+jour   niveau  (10 % - 90 %)  L_norm  rapport  anneau  défaites  jours perdus
+   30    12.1  ( 11.0 -  13.2)    13.0    0.93      2       2.4       2.7
+   60    15.8  ( 14.7 -  17.0)    18.3    0.86      2       5.5       6.5
+  120    21.3  ( 20.4 -  22.8)    25.9    0.82      2       7.5       8.9
+  180    26.9  ( 25.3 -  28.4)    31.7    0.85      3      12.9      15.3
+  300    35.9  ( 34.4 -  37.5)    40.9    0.88      4      21.4      25.3
+  500    47.3  ( 45.7 -  48.9)    52.8    0.89      5      35.4      41.9
+  750    59.0  ( 57.4 -  60.9)    64.7    0.91      6      51.5      61.0
+ 1000    69.8  ( 68.0 -  71.4)    74.7    0.93      7      68.7      81.3
+ 1200    77.1  ( 75.3 -  78.8)    81.9    0.94      8      85.8     101.4
+  entrée anneau  2 : jour     25, niveau  11.2 (100%)
+  entrée anneau  3 : jour    121, niveau  21.2 (100%)
+  entrée anneau  4 : jour    233, niveau  31.3 (100%)
+  entrée anneau  5 : jour    385, niveau  41.2 (100%)
+  entrée anneau  6 : jour    577, niveau  51.2 (100%)
+  entrée anneau  7 : jour    797, niveau  61.2 (100%)
+  entrée anneau  8 : jour   1033, niveau  71.2 (100%)
+  stock restant au jour 1200 (médiane) : [22.0, 60.0, 100.0, 150.0, 195.0, 240.0, 214.0, 285.0, 365.0, 410.0]
+
+== 3 héros, retours en ville 1 sortie sur 4 (300 parties) ==
+jour   niveau  (10 % - 90 %)  L_norm  rapport  anneau  défaites  jours perdus
+   30    11.6  ( 10.5 -  12.2)    13.0    0.89      2       0.9       0.9
+   60    14.9  ( 14.2 -  15.6)    18.3    0.81      2       1.6       1.9
+  120    19.1  ( 18.6 -  19.7)    25.9    0.74      2       2.1       2.6
+  180    23.0  ( 22.0 -  23.9)    31.7    0.73      3       2.7       3.2
+  300    29.8  ( 29.0 -  30.6)    40.9    0.73      3       4.1       4.8
+  500    39.0  ( 38.1 -  39.8)    52.8    0.74      4       6.6       7.8
+  750    47.7  ( 46.9 -  48.5)    64.7    0.74      5      10.2      12.0
+ 1000    55.0  ( 54.2 -  55.8)    74.7    0.74      6      13.6      16.0
+ 1200    60.3  ( 59.5 -  61.2)    81.9    0.74      6      14.9      17.6
+  entrée anneau  2 : jour     25, niveau   9.9 (100%)
+  entrée anneau  3 : jour    165, niveau  21.2 (100%)
+  entrée anneau  4 : jour    331, niveau  31.2 (100%)
+  entrée anneau  5 : jour    563, niveau  41.2 (100%)
+  entrée anneau  6 : jour    873, niveau  51.1 (100%)
+  entrée anneau  7 : jour   1185, niveau  61.1 (8%)
+  stock restant au jour 1200 (médiane) : [19.0, 60.0, 100.0, 150.0, 176.0, 185.0, 280.0, 325.0, 365.0, 410.0]
+
+== 3 héros, intendant, aucun retour (300 parties) ==
+jour   niveau  (10 % - 90 %)  L_norm  rapport  anneau  défaites  jours perdus
+   30    11.6  ( 10.6 -  12.3)    13.0    0.90      2       0.8       0.9
+   60    15.3  ( 14.6 -  15.9)    18.3    0.83      2       1.7       2.1
+  120    19.8  ( 19.3 -  20.3)    25.9    0.77      2       2.1       2.5
+  180    24.1  ( 23.3 -  24.9)    31.7    0.76      3       3.2       3.8
+  300    31.6  ( 30.8 -  32.7)    40.9    0.77      4       4.7       5.5
+  500    42.1  ( 41.1 -  43.1)    52.8    0.80      5       7.9       9.3
+  750    52.1  ( 51.1 -  53.1)    64.7    0.80      6      11.8      13.9
+ 1000    61.1  ( 60.3 -  62.1)    74.7    0.82      6      15.7      18.5
+ 1200    68.1  ( 67.0 -  69.0)    81.9    0.83      7      20.1      23.7
+  entrée anneau  2 : jour     25, niveau   9.8 (100%)
+  entrée anneau  3 : jour    149, niveau  21.2 (100%)
+  entrée anneau  4 : jour    297, niveau  31.2 (100%)
+  entrée anneau  5 : jour    485, niveau  41.2 (100%)
+  entrée anneau  6 : jour    729, niveau  51.1 (100%)
+  entrée anneau  7 : jour   1001, niveau  61.1 (100%)
+  stock restant au jour 1200 (médiane) : [22.0, 60.0, 100.0, 150.0, 194.0, 203.0, 194.0, 325.0, 365.0, 410.0]

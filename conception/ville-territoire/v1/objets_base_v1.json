@@ -1,0 +1,1763 @@
+{
+ "statut": "Propose ([05], 10 dec.) : objets de base V1 sans fiche propre, valeurs D&D (SRD 2014). Les fiches de famille de l'app gardent leur exemple (armure de cuir, chemise de mailles, cotte de mailles, bouclier, potion de soins).",
+ "champs_en_plus": "dex_max (None = Dex complet, 2 = max 2, 0 = sans Dex) et force_requise (0 = aucune) pour les armures ; famille_app = id de la fiche de famille",
+ "objets": [
+  {
+   "id": "equipement-armure_matelassee",
+   "nom": "Armure matelassée",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "armure_cuir",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 11,
+    "dex_max": null,
+    "force_requise": 0,
+    "categorie": "armure",
+    "charges": 0,
+    "competence": "",
+    "description": "Armure matelassée D&D : CA 11 + Dex complet, désavantage en Discrétion.",
+    "duree": 0,
+    "effet": "",
+    "empilable": 1,
+    "emplacement": "torse",
+    "enchantement": 0,
+    "id": "armure_matelassee",
+    "licence": "srd",
+    "materiau": "tissus",
+    "nom": "Armure matelassée",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": -5
+    },
+    "poids": 4,
+    "prerequis": "maîtrise des armures légères",
+    "prix": 5,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "legere",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-armure_de_cuir_cloute",
+   "nom": "Armure de cuir clouté",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "armure_cuir",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 12,
+    "dex_max": null,
+    "force_requise": 0,
+    "categorie": "armure",
+    "charges": 0,
+    "competence": "",
+    "description": "Armure de cuir clouté D&D : CA 12 + Dex complet.",
+    "duree": 0,
+    "effet": "",
+    "empilable": 1,
+    "emplacement": "torse",
+    "enchantement": 0,
+    "id": "armure_de_cuir_cloute",
+    "licence": "srd",
+    "materiau": "cuir_fourrure_peau",
+    "nom": "Armure de cuir clouté",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 6.5,
+    "prerequis": "maîtrise des armures légères",
+    "prix": 45,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "legere",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-armure_de_peau",
+   "nom": "Armure de peau",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "armures_intermediaires",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 12,
+    "dex_max": 2,
+    "force_requise": 0,
+    "categorie": "armure",
+    "charges": 0,
+    "competence": "",
+    "description": "Armure de peau D&D : CA 12 + Dex (max 2).",
+    "duree": 0,
+    "effet": "",
+    "empilable": 1,
+    "emplacement": "torse",
+    "enchantement": 0,
+    "id": "armure_de_peau",
+    "licence": "srd",
+    "materiau": "cuir_fourrure_peau",
+    "nom": "Armure de peau",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 6,
+    "prerequis": "maîtrise des armures intermédiaires",
+    "prix": 10,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "intermediaire",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-armure_d_ecailles",
+   "nom": "Armure d'écailles",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "armures_intermediaires",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 14,
+    "dex_max": 2,
+    "force_requise": 0,
+    "categorie": "armure",
+    "charges": 0,
+    "competence": "",
+    "description": "Armure d'écailles D&D : CA 14 + Dex (max 2), désavantage en Discrétion.",
+    "duree": 0,
+    "effet": "",
+    "empilable": 1,
+    "emplacement": "torse",
+    "enchantement": 0,
+    "id": "armure_d_ecailles",
+    "licence": "srd",
+    "materiau": "acier",
+    "nom": "Armure d'écailles",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": -5
+    },
+    "poids": 22.5,
+    "prerequis": "maîtrise des armures intermédiaires",
+    "prix": 50,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "intermediaire",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-cuirasse",
+   "nom": "Cuirasse",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "armures_intermediaires",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 14,
+    "dex_max": 2,
+    "force_requise": 0,
+    "categorie": "armure",
+    "charges": 0,
+    "competence": "",
+    "description": "Cuirasse D&D : CA 14 + Dex (max 2).",
+    "duree": 0,
+    "effet": "",
+    "empilable": 1,
+    "emplacement": "torse",
+    "enchantement": 0,
+    "id": "cuirasse",
+    "licence": "srd",
+    "materiau": "acier",
+    "nom": "Cuirasse",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 10,
+    "prerequis": "maîtrise des armures intermédiaires",
+    "prix": 400,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "intermediaire",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-demi_plate",
+   "nom": "Demi-plate",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "armures_intermediaires",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 15,
+    "dex_max": 2,
+    "force_requise": 0,
+    "categorie": "armure",
+    "charges": 0,
+    "competence": "",
+    "description": "Demi-plate D&D : CA 15 + Dex (max 2), désavantage en Discrétion.",
+    "duree": 0,
+    "effet": "",
+    "empilable": 1,
+    "emplacement": "torse",
+    "enchantement": 0,
+    "id": "demi_plate",
+    "licence": "srd",
+    "materiau": "acier",
+    "nom": "Demi-plate",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": -5
+    },
+    "poids": 20,
+    "prerequis": "maîtrise des armures intermédiaires",
+    "prix": 750,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "intermediaire",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-broigne",
+   "nom": "Broigne",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "armures_lourdes",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 14,
+    "dex_max": 0,
+    "force_requise": 0,
+    "categorie": "armure",
+    "charges": 0,
+    "competence": "",
+    "description": "Broigne D&D : CA 14 sans Dex, désavantage en Discrétion.",
+    "duree": 0,
+    "effet": "",
+    "empilable": 1,
+    "emplacement": "torse",
+    "enchantement": 0,
+    "id": "broigne",
+    "licence": "srd",
+    "materiau": "acier",
+    "nom": "Broigne",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": -5
+    },
+    "poids": 20,
+    "prerequis": "maîtrise des armures lourdes",
+    "prix": 30,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "lourde",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-clibanion",
+   "nom": "Clibanion",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "armures_lourdes",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 17,
+    "dex_max": 0,
+    "force_requise": 15,
+    "categorie": "armure",
+    "charges": 0,
+    "competence": "",
+    "description": "Clibanion D&D : CA 17 sans Dex, désavantage en Discrétion, Force 15 requise (sinon −2 cases de déplacement).",
+    "duree": 0,
+    "effet": "",
+    "empilable": 1,
+    "emplacement": "torse",
+    "enchantement": 0,
+    "id": "clibanion",
+    "licence": "srd",
+    "materiau": "acier",
+    "nom": "Clibanion",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": -5
+    },
+    "poids": 30,
+    "prerequis": "maîtrise des armures lourdes, Force 15",
+    "prix": 200,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "lourde",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-harnois",
+   "nom": "Harnois",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "armures_lourdes",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 18,
+    "dex_max": 0,
+    "force_requise": 15,
+    "categorie": "armure",
+    "charges": 0,
+    "competence": "",
+    "description": "Harnois D&D : CA 18 sans Dex, désavantage en Discrétion, Force 15 requise (sinon −2 cases de déplacement).",
+    "duree": 0,
+    "effet": "",
+    "empilable": 1,
+    "emplacement": "torse",
+    "enchantement": 0,
+    "id": "harnois",
+    "licence": "srd",
+    "materiau": "acier",
+    "nom": "Harnois",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": -5
+    },
+    "poids": 32.5,
+    "prerequis": "maîtrise des armures lourdes, Force 15",
+    "prix": 1500,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "lourde",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-20_fleches",
+   "nom": "20 flèches",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "consommables",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "munition",
+    "charges": 0,
+    "competence": "",
+    "description": "Munitions d'arc",
+    "duree": 0,
+    "effet": "Munitions d'arc",
+    "empilable": 20,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "20_fleches",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "20 flèches",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 0.5,
+    "prerequis": "",
+    "prix": 1,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-20_carreaux",
+   "nom": "20 carreaux",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "consommables",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "munition",
+    "charges": 0,
+    "competence": "",
+    "description": "Munitions d'arbalète",
+    "duree": 0,
+    "effet": "Munitions d'arbalète",
+    "empilable": 20,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "20_carreaux",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "20 carreaux",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 0.75,
+    "prerequis": "",
+    "prix": 1,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-20_billes_de_fronde",
+   "nom": "20 billes de fronde",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "consommables",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "munition",
+    "charges": 0,
+    "competence": "",
+    "description": "Munitions de fronde",
+    "duree": 0,
+    "effet": "Munitions de fronde",
+    "empilable": 20,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "20_billes_de_fronde",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "20 billes de fronde",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 0.75,
+    "prerequis": "",
+    "prix": 0.04,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-ration_1_jour",
+   "nom": "Ration (1 jour)",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "consommables",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "consommable",
+    "charges": 0,
+    "competence": "",
+    "description": "Nourriture d'une journée ; 1 nourriture du stock = 1 ration",
+    "duree": 0,
+    "effet": "Nourriture d'une journée ; 1 nourriture du stock = 1 ration",
+    "empilable": 10,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "ration_1_jour",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Ration (1 jour)",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 1,
+    "prerequis": "",
+    "prix": 0.5,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-antitoxine",
+   "nom": "Antitoxine",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "consommables",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "consommable",
+    "charges": 1,
+    "competence": "",
+    "description": "Avantage aux jets de sauvegarde contre le poison pendant 1 heure",
+    "duree": 0,
+    "effet": "Avantage aux jets de sauvegarde contre le poison pendant 1 heure",
+    "empilable": 5,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "antitoxine",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Antitoxine",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 0,
+    "prerequis": "",
+    "prix": 50,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-eau_benite_flasque",
+   "nom": "Eau bénite (flasque)",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "consommables",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "consommable",
+    "charges": 1,
+    "competence": "",
+    "description": "2d6 dégâts radiants à un fiélon ou un mort-vivant",
+    "duree": 0,
+    "effet": "2d6 dégâts radiants à un fiélon ou un mort-vivant",
+    "empilable": 5,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "eau_benite_flasque",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Eau bénite (flasque)",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 0.5,
+    "prerequis": "",
+    "prix": 25,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-feu_alchimique_flasque",
+   "nom": "Feu alchimique (flasque)",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "consommables",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "consommable",
+    "charges": 1,
+    "competence": "",
+    "description": "1d4 dégâts de feu par tour jusqu'à extinction (DD 10)",
+    "duree": 0,
+    "effet": "1d4 dégâts de feu par tour jusqu'à extinction (DD 10)",
+    "empilable": 5,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "feu_alchimique_flasque",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Feu alchimique (flasque)",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 0.5,
+    "prerequis": "",
+    "prix": 50,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-huile_flasque",
+   "nom": "Huile (flasque)",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "consommables",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "consommable",
+    "charges": 1,
+    "competence": "",
+    "description": "Lanterne 6 heures, ou 5 dégâts de feu si enflammée au sol",
+    "duree": 0,
+    "effet": "Lanterne 6 heures, ou 5 dégâts de feu si enflammée au sol",
+    "empilable": 10,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "huile_flasque",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Huile (flasque)",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 0.5,
+    "prerequis": "",
+    "prix": 0.1,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-torche",
+   "nom": "Torche",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Lumière vive 6 m pendant 1 heure",
+    "duree": 0,
+    "effet": "Lumière vive 6 m pendant 1 heure",
+    "empilable": 10,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "torche",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Torche",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 0.5,
+    "prerequis": "",
+    "prix": 0.01,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-lanterne_a_capuchon",
+   "nom": "Lanterne à capuchon",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Lumière vive 9 m, 6 heures par flasque d'huile",
+    "duree": 0,
+    "effet": "Lumière vive 9 m, 6 heures par flasque d'huile",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "lanterne_a_capuchon",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Lanterne à capuchon",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 1,
+    "prerequis": "",
+    "prix": 5,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-corde_de_chanvre_15_m",
+   "nom": "Corde de chanvre (15 m)",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Escalade, liens",
+    "duree": 0,
+    "effet": "Escalade, liens",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "corde_de_chanvre_15_m",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Corde de chanvre (15 m)",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 5,
+    "prerequis": "",
+    "prix": 1,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-corde_de_soie_15_m",
+   "nom": "Corde de soie (15 m)",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Escalade, liens",
+    "duree": 0,
+    "effet": "Escalade, liens",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "corde_de_soie_15_m",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Corde de soie (15 m)",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 2.5,
+    "prerequis": "",
+    "prix": 10,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-grappin",
+   "nom": "Grappin",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Escalade",
+    "duree": 0,
+    "effet": "Escalade",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "grappin",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Grappin",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 2,
+    "prerequis": "",
+    "prix": 2,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-pied_de_biche",
+   "nom": "Pied-de-biche",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Avantage aux tests de Force pour forcer",
+    "duree": 0,
+    "effet": "Avantage aux tests de Force pour forcer",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "pied_de_biche",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Pied-de-biche",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 2.5,
+    "prerequis": "",
+    "prix": 2,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-kit_de_soins",
+   "nom": "Kit de soins",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 10,
+    "competence": "",
+    "description": "Stabilise une créature à 0 PV sans test de Médecine",
+    "duree": 0,
+    "effet": "Stabilise une créature à 0 PV sans test de Médecine",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "kit_de_soins",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Kit de soins",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 1.5,
+    "prerequis": "",
+    "prix": 5,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-kit_d_escalade",
+   "nom": "Kit d'escalade",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Ne tombe pas de plus de 7,5 m",
+    "duree": 0,
+    "effet": "Ne tombe pas de plus de 7,5 m",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "kit_d_escalade",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Kit d'escalade",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 6,
+    "prerequis": "",
+    "prix": 25,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-besace",
+   "nom": "Besace",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Sac : 12 emplacements (un seul sac par heros)",
+    "duree": 0,
+    "effet": "Sac : 12 emplacements (un seul sac par heros)",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "besace",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Besace",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 1,
+    "prerequis": "",
+    "prix": 1,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-sac_a_dos",
+   "nom": "Sac à dos",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Sac : 20 emplacements (un seul sac par heros)",
+    "duree": 0,
+    "effet": "Sac : 20 emplacements (un seul sac par heros)",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "sac_a_dos",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Sac à dos",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 2.5,
+    "prerequis": "",
+    "prix": 2,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-grand_sac_de_voyage",
+   "nom": "Grand sac de voyage",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Sac : 28 emplacements ; marchand de Bourg ou plus",
+    "duree": 0,
+    "effet": "Sac : 28 emplacements ; marchand de Bourg ou plus",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "grand_sac_de_voyage",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Grand sac de voyage",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 4,
+    "prerequis": "",
+    "prix": 25,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-sac_de_couchage",
+   "nom": "Sac de couchage",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Repos en camp",
+    "duree": 0,
+    "effet": "Repos en camp",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "sac_de_couchage",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Sac de couchage",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 3.5,
+    "prerequis": "",
+    "prix": 1,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-tente_2_places",
+   "nom": "Tente (2 places)",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Repos en camp",
+    "duree": 0,
+    "effet": "Repos en camp",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "tente_2_places",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Tente (2 places)",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 10,
+    "prerequis": "",
+    "prix": 2,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-outre",
+   "nom": "Outre",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Eau d'une journée",
+    "duree": 0,
+    "effet": "Eau d'une journée",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "outre",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Outre",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 2.5,
+    "prerequis": "",
+    "prix": 0.2,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-carquois",
+   "nom": "Carquois",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Contient 20 flèches",
+    "duree": 0,
+    "effet": "Contient 20 flèches",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "carquois",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Carquois",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 0.5,
+    "prerequis": "",
+    "prix": 1,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-outils_d_herboriste",
+   "nom": "Outils d'herboriste",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Récolte d'herbes, potion de soins au camp (5.7)",
+    "duree": 0,
+    "effet": "Récolte d'herbes, potion de soins au camp (5.7)",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "outils_d_herboriste",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Outils d'herboriste",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 1.5,
+    "prerequis": "",
+    "prix": 5,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-outils_de_forgeron",
+   "nom": "Outils de forgeron",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Fabriquer et réparer le métal (5.7)",
+    "duree": 0,
+    "effet": "Fabriquer et réparer le métal (5.7)",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "outils_de_forgeron",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Outils de forgeron",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 4,
+    "prerequis": "",
+    "prix": 20,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-outils_de_menuisier",
+   "nom": "Outils de menuisier",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Fabriquer le bois (5.7)",
+    "duree": 0,
+    "effet": "Fabriquer le bois (5.7)",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "outils_de_menuisier",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Outils de menuisier",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 3,
+    "prerequis": "",
+    "prix": 8,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-outils_d_alchimiste",
+   "nom": "Outils d'alchimiste",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Fabriquer les potions (5.7)",
+    "duree": 0,
+    "effet": "Fabriquer les potions (5.7)",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "outils_d_alchimiste",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Outils d'alchimiste",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 4,
+    "prerequis": "",
+    "prix": 50,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  },
+  {
+   "id": "equipement-outils_de_tanneur",
+   "nom": "Outils de tanneur",
+   "sous_categorie": "Équipement",
+   "licence": "srd",
+   "tri": "v1",
+   "famille_app": "outils_et_kits",
+   "catalogue": {
+    "Statut": "[SRD]",
+    "Proposé par": "[05], 10 déc."
+   },
+   "fiche": {
+    "bonus": {
+     "charisme": 0,
+     "constitution": 0,
+     "dexterite": 0,
+     "force": 0,
+     "intelligence": 0,
+     "sagesse": 0
+    },
+    "ca": 0,
+    "categorie": "outil",
+    "charges": 0,
+    "competence": "",
+    "description": "Fabriquer le cuir (5.7)",
+    "duree": 0,
+    "effet": "Fabriquer le cuir (5.7)",
+    "empilable": 1,
+    "emplacement": "sac",
+    "enchantement": 0,
+    "id": "outils_de_tanneur",
+    "licence": "srd",
+    "materiau": "",
+    "nom": "Outils de tanneur",
+    "penalites": {
+     "deplacement": 0,
+     "discretion": 0
+    },
+    "poids": 2.5,
+    "prerequis": "",
+    "prix": 5,
+    "rarete": "commune",
+    "rechargeable": false,
+    "type_armure": "",
+    "version": "v1"
+   }
+  }
+ ]
+}

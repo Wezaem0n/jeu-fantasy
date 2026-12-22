@@ -1,0 +1,229 @@
+{
+ "id": "le_mariage_trahi",
+ "nom": "Le mariage trahi",
+ "tri": "V1",
+ "chance_pct": 25,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": false,
+  "finale": false
+ },
+ "role_joueur": null,
+ "roles": {
+  "VILLE_A": {
+   "type": "ville",
+   "choix": "une ville PNJ à 40 cases ou moins de la capitale"
+  },
+  "VILLE_B": {
+   "type": "ville",
+   "choix": "une ville PNJ à 25 cases ou moins de VILLE_A, d'une autre faction"
+  },
+  "TRAITRE": {
+   "type": "pnj",
+   "filtre": "conseiller",
+   "choix": "conseiller de VILLE_A, caché jusqu'à la fin de l'enquête"
+  },
+  "MARIEE": {
+   "type": "pnj",
+   "choix": "fille du chef de VILLE_A"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "mariage_princier",
+   "type": "fond",
+   "texte": "{VILLE_A} et {VILLE_B} scellent une alliance par un mariage.",
+   "effets": [
+    {
+     "op": "prix",
+     "lieux": [
+      "{VILLE_A}"
+     ],
+     "facteur": 0.9,
+     "jours": 30
+    }
+   ],
+   "quete": {
+    "type": "escorter",
+    "taille": "petite",
+    "titre": "La mariée",
+    "cible": {
+     "pnj": "{MARIEE}",
+     "de": "{VILLE_A}",
+     "vers": "{VILLE_B}"
+    },
+    "texte": "Menez la mariée jusqu'à son époux."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 2,
+   "evenement": "mort_d_un_chef",
+   "type": "fond",
+   "texte": "Le chef de {VILLE_B} meurt ; on accuse {VILLE_A}.",
+   "effets": [
+    {
+     "op": "changer_chef",
+     "lieu": "{VILLE_B}"
+    },
+    {
+     "op": "attitude",
+     "lieu": "{VILLE_B}",
+     "valeur": "Hostile",
+     "note": "envers {VILLE_A}"
+    }
+   ],
+   "quete": {
+    "type": "enqueter",
+    "taille": "majeure",
+    "titre": "Le vrai coupable",
+    "cible": {
+     "indices": 4,
+     "revele": "{TRAITRE}",
+     "condition": "{TRAITRE} est démasqué avant l'étape 3"
+    },
+    "texte": "Ce n'est pas nous. Prouvez-le."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 4,
+   "evenement": "guerre_entre_villes",
+   "type": "fort",
+   "si": {
+    "non": {
+     "quete": {
+      "etape": 2,
+      "issue": "reussie"
+     }
+    }
+   },
+   "sinon": "pas de guerre : l'alliance est sauvée",
+   "texte": "{VILLE_B} déclare la guerre à {VILLE_A}.",
+   "effets": [
+    {
+     "op": "route",
+     "entre": [
+      "{VILLE_A}",
+      "{VILLE_B}"
+     ],
+     "etat": "coupee"
+    },
+    {
+     "op": "prix",
+     "rayon_autour": "{VILLE_A}",
+     "rayon": 25,
+     "facteur": 1.2,
+     "jusqu_a": "fin"
+    },
+    {
+     "op": "guerre",
+     "attaquant": "{VILLE_B}",
+     "defenseur": "{VILLE_A}",
+     "jour": "jour de l'étape + 14",
+     "force": "etape"
+    }
+   ],
+   "quete": {
+    "type": "parler",
+    "taille": "moyenne",
+    "titre": "Avant la bataille",
+    "cible": {
+     "pnj": "chef de {VILLE_B}",
+     "test": {
+      "competence": "persuasion",
+      "dd": 15,
+      "avantage": "si l'enquête a trouvé au moins 2 indices"
+     },
+     "condition": "avant le jour de la bataille"
+    },
+    "texte": "Il reste quelques jours pour empêcher le sang de couler."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 3 + 14 jours (jour de la bataille)",
+ "fins": [
+  {
+   "id": "guerre_fratricide",
+   "nom": "Guerre fratricide",
+   "defaut": true,
+   "condition": {
+    "tous": [
+     {
+      "non": {
+       "quete": {
+        "etape": 2,
+        "issue": "reussie"
+       }
+      }
+     },
+     {
+      "non": {
+       "quete": {
+        "etape": 3,
+        "issue": "reussie"
+       }
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "habitants",
+     "lieu": "perdant de la guerre (calcul de [05])",
+     "pct": -30
+    }
+   ],
+   "reputation": {},
+   "texte": "La guerre se règle par le calcul ; le perdant perd 30 % d'habitants."
+  },
+  {
+   "id": "alliance_sauvee",
+   "nom": "Alliance sauvée",
+   "defaut": false,
+   "condition": {
+    "un_de": [
+     {
+      "quete": {
+       "etape": 2,
+       "issue": "reussie"
+      }
+     },
+     {
+      "quete": {
+       "etape": 3,
+       "issue": "reussie"
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "route",
+     "entre": [
+      "{VILLE_A}",
+      "{VILLE_B}"
+     ],
+     "etat": "ouverte"
+    },
+    {
+     "op": "prix",
+     "lieux": [
+      "{VILLE_A}",
+      "{VILLE_B}"
+     ],
+     "facteur": 0.95,
+     "permanent": true
+    }
+   ],
+   "reputation": {
+    "{VILLE_A}": 2,
+    "{VILLE_B}": 2
+   },
+   "texte": "{VILLE_A} et {VILLE_B} deviennent alliées."
+  }
+ ]
+}

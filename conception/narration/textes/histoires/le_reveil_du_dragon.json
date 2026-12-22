@@ -1,0 +1,115 @@
+{
+ "titre": "Le réveil du dragon",
+ "intro": "Des kobolds pillent {VILLAGE}. Ils ne volent que l'or.",
+ "finale": {
+  "_regle": "Textes de la version finale (Validé : finale à chances égales, jour 1 200, 1,25 × P(1200)). annonce = rumeur 90 jours avant le temps fort ; intro, rumeurs et journal remplacent ceux de l'étape « fort » ; veille = ligne du rapport de l'aube la veille ; fins = remplacent celles de l'histoire ; apres = ligne du journal le lendemain de la fin.",
+  "annonce": "Les bergers des montagnes disent que la terre tremble la nuit, et qu'une chaleur monte des vieilles cavernes.",
+  "intro": "{DRAGON} s'est réveillé, plus vieux et plus terrible que dans les légendes. Les kobolds chantent son nom au pied de {MONTAGNE}.",
+  "rumeur_30j": "On a vu {DRAGON} voler au-dessus de {VILLAGE}. Dans un mois, dit-on, il réclamera tout ce qui brille dans la région.",
+  "rumeur_7j": "Le ciel est rouge au-dessus de {MONTAGNE}. {DRAGON} prendra son envol dans sept jours.",
+  "journal": "{DRAGON} fond sur la région. Les toits brûlent, et le ciel lui appartient.",
+  "veille": "Demain, {DRAGON} vole. Les gens cachent leur or et leurs enfants.",
+  "fins": {
+   "le_tribut": {
+    "journal": "{DRAGON} règne sur la région.",
+    "epilogue": "Chaque mois, l'or des villes monte vers {MONTAGNE}. Les rois paient et se taisent. Un jour, peut-être, quelqu'un osera monter là-haut."
+   },
+   "dragon_mort": {
+    "journal": "{DRAGON} est mort.",
+    "epilogue": "Le plus grand dragon de l'âge est tombé. Son trésor est à vous, et son crâne ornera la grande salle de votre ville."
+   }
+  },
+  "apres": "Le monde ne connaîtra plus de menace aussi grande. Ce qui reste à faire, c'est à vous de le choisir."
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {VILLAGE}, on se plaint de petits voleurs à écailles.",
+   "journal": "Des kobolds pillent {VILLAGE}.",
+   "quete": {
+    "offre": "Ces petites bêtes ne volent pas pour elles. Suivez-les et trouvez leur maître.",
+    "accepter": "Ils partent vers les montagnes.",
+    "refuser": "Alors ils reviendront.",
+    "rappel": "Suivre les kobolds jusqu'à leur repaire.",
+    "reussite": "Ils viennent de {MONTAGNE}. Quelque chose de grand y dort.",
+    "echec": "Leur piste s'est perdue."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": "La montagne de {MONTAGNE} tremble. Les vieux parlent d'un dragon endormi.",
+   "rumeur_7j": "La montagne fume. Les kobolds chantent.",
+   "journal": "{DRAGON} est sorti de {MONTAGNE}. Il exige un tribut.",
+   "quete": {
+    "offre": "Payer, fuir ou combattre. Il attend notre réponse avant la prochaine lune.",
+    "accepter": "Que les dieux soient avec vous.",
+    "refuser": "Alors nous paierons.",
+    "rappel": "Répondre à {DRAGON}.",
+    "reussite": "{DRAGON} est mort !",
+    "echec": "{DRAGON} a brûlé une partie du village."
+   },
+   "choix": [
+    {
+     "option": "Payer",
+     "texte": "Le village paie le tribut."
+    },
+    {
+     "option": "Évacuer",
+     "texte": "Le village fuit ; une partie des habitants ne revient pas."
+    },
+    {
+     "option": "Combattre",
+     "texte": "Nous ne paierons pas."
+    }
+   ],
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": null,
+   "rumeur_7j": "Les villes voisines réunissent une prime.",
+   "journal": "Les villes offrent une prime pour la tête de {DRAGON}.",
+   "quete": {
+    "offre": "Tuez-le, et le trésor du repaire est à vous en plus de la prime.",
+    "accepter": "Bonne chance. Vous en aurez besoin.",
+    "refuser": "Alors il continuera à prendre notre or.",
+    "rappel": "Tuer {DRAGON}.",
+    "reussite": "{DRAGON} est mort. La prime est à vous.",
+    "echec": "{DRAGON} règne toujours."
+   },
+   "choix": null,
+   "si_sautee": "{DRAGON} est déjà mort."
+  },
+  {
+   "n": 4,
+   "rumeur_30j": null,
+   "rumeur_7j": "Des familles fuient les flammes.",
+   "journal": "Les réfugiés des villages brûlés arrivent.",
+   "quete": {
+    "offre": "Ils ont fui les flammes. Logez-les.",
+    "accepter": "Merci.",
+    "refuser": "Alors ils dormiront dehors.",
+    "rappel": "Loger les réfugiés.",
+    "reussite": "Les réfugiés ont un toit.",
+    "echec": "Les réfugiés ont froid et faim."
+   },
+   "choix": null,
+   "si_sautee": null
+  }
+ ],
+ "fins": {
+  "le_tribut": {
+   "journal": "{DRAGON} règne sur la région.",
+   "epilogue": "Chaque mois, une part de l'or des villes proches monte vers {MONTAGNE}, votre capitale comprise si elle est assez près."
+  },
+  "dragon_mort": {
+   "journal": "{DRAGON} est mort.",
+   "epilogue": "Le trésor de {MONTAGNE} est libre et les kobolds n'ont plus de maître. Les villes voisines vous doivent beaucoup."
+  }
+ },
+ "id": "le_reveil_du_dragon",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/le_reveil_du_dragon.json, plus {heros}."
+}

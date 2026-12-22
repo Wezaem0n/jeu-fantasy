@@ -1,0 +1,1622 @@
+{
+ "statut": "Propose ([05], 10 dec.) : fiches completes des 42 batiments de l'app, au format a coller dans le champ fiche",
+ "manques": [
+  {
+   "nom": "Feu de camp",
+   "niveau": "Campement",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : repos",
+    "materiaux"
+   ]
+  },
+  {
+   "nom": "Maison",
+   "niveau": "Campement",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Ferme",
+   "niveau": "Campement",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Cabane de chasseur",
+   "niveau": "Campement",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Camp de bûcherons",
+   "niveau": "Campement",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Palissade",
+   "niveau": "Campement",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : inflammable"
+   ]
+  },
+  {
+   "nom": "Maison commune",
+   "niveau": "Hameau",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Scierie",
+   "niveau": "Hameau",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Carrière",
+   "niveau": "Hameau",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Tannerie",
+   "niveau": "Hameau",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Entrepôt",
+   "niveau": "Hameau",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Sanctuaire",
+   "niveau": "Hameau",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : services, personnel"
+   ]
+  },
+  {
+   "nom": "Tour de guet",
+   "niveau": "Hameau",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : portee_cases, alerte_raid_tours"
+   ]
+  },
+  {
+   "nom": "Salle du village",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Quartier d'habitation",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Moulin",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : portee"
+   ]
+  },
+  {
+   "nom": "Mine",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : filon"
+   ]
+  },
+  {
+   "nom": "Forge",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : reparation"
+   ]
+  },
+  {
+   "nom": "Marché",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : service_prosperite, stock_marchand"
+   ]
+  },
+  {
+   "nom": "Auberge",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : service_prosperite, pnj_attires_par_semaine, rumeurs_par_semaine, chambre_po_nuit"
+   ]
+  },
+  {
+   "nom": "Écurie",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : montures_logees, prix_montures_po, fourrage_po_jour_par_monture, cavalerie"
+   ]
+  },
+  {
+   "nom": "Caserne",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : recrues_par_semaine, recrutables, prime, solde"
+   ]
+  },
+  {
+   "nom": "Petit temple",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : service_prosperite, services, personnel"
+   ]
+  },
+  {
+   "nom": "Muraille de pierre",
+   "niveau": "Village",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : service_prosperite"
+   ]
+  },
+  {
+   "nom": "Hôtel de ville",
+   "niveau": "Bourg",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Quartier urbain",
+   "niveau": "Bourg",
+   "tri": "patch",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)"
+   ]
+  },
+  {
+   "nom": "Guilde",
+   "niveau": "Bourg",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : qualite_superieure, artisans_max"
+   ]
+  },
+  {
+   "nom": "Comptoir commercial",
+   "niveau": "Bourg",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : contrats_escorte"
+   ]
+  },
+  {
+   "nom": "Pavillon de chasse",
+   "niveau": "Bourg",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : apprivoisement, peaux_rares_pct"
+   ]
+  },
+  {
+   "nom": "Port",
+   "niveau": "Bourg",
+   "tri": "patch",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "patch : cote et commerce par mer"
+   ]
+  },
+  {
+   "nom": "Alchimiste",
+   "niveau": "Bourg",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : recettes"
+   ]
+  },
+  {
+   "nom": "Bibliothèque",
+   "niveau": "Bourg",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : identification_po, revele_par_mois, rituels"
+   ]
+  },
+  {
+   "nom": "Fort ou avant-poste",
+   "niveau": "Bourg",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : regles"
+   ]
+  },
+  {
+   "nom": "Tour de mage",
+   "niveau": "Bourg",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : vente, identification_po, recrutables, recrues_par_mois"
+   ]
+  },
+  {
+   "nom": "Donjon ou petit château",
+   "niveau": "Ville",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : recrutables, recrues_par_mois"
+   ]
+  },
+  {
+   "nom": "Manoir",
+   "niveau": "Ville",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : service_prosperite, recrutables, candidats_par_mois, attitude_factions"
+   ]
+  },
+  {
+   "nom": "Grand temple",
+   "niveau": "Ville",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : services, recrutables, candidats_par_mois, resurrection_qui, patch"
+   ]
+  },
+  {
+   "nom": "Abbaye",
+   "niveau": "Ville",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : identification_po, recrutables, candidats_par_mois, patch"
+   ]
+  },
+  {
+   "nom": "Arène",
+   "niveau": "Ville",
+   "tri": "patch",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "patch"
+   ]
+  },
+  {
+   "nom": "Académie de magie",
+   "niveau": "Ville",
+   "tri": "v1",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : vente, fabrique"
+   ]
+  },
+  {
+   "nom": "Palais ou grand château",
+   "niveau": "Cite",
+   "tri": "patch",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "effet non chiffre : vente, fabrique"
+   ]
+  },
+  {
+   "nom": "Merveilles",
+   "niveau": "Cite",
+   "tri": "patch",
+   "manquait": [
+    "fiche vide dans l'app (seulement la ligne du catalogue)",
+    "materiaux",
+    "a concevoir apres la V1"
+   ]
+  }
+ ],
+ "fiches": [
+  {
+   "app_id": "batiments-feu-de-camp",
+   "fiche": {
+    "id": "feu-de-camp",
+    "nom": "Feu de camp",
+    "niveau": 1,
+    "categorie": "Centre",
+    "tri": "v1",
+    "prix_po": 0,
+    "par_case": false,
+    "or_po": 0.0,
+    "materiaux": {
+     "bois": 0
+    },
+    "duree_jours": 0,
+    "entretien_po_jour": 0.0,
+    "il_faut": "—",
+    "parcelles": 4,
+    "effets": {
+     "centre": 1,
+     "stockage": 100,
+     "repos": "repos long gratuit pour les heros"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-maison",
+   "fiche": {
+    "id": "maison",
+    "nom": "Maison",
+    "niveau": 1,
+    "categorie": "Habitat",
+    "tri": "v1",
+    "prix_po": 50,
+    "par_case": false,
+    "or_po": 25.0,
+    "materiaux": {
+     "bois": 25
+    },
+    "duree_jours": 5,
+    "entretien_po_jour": 0.0,
+    "il_faut": "—",
+    "parcelles": 1,
+    "effets": {
+     "loge": 5
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-ferme",
+   "fiche": {
+    "id": "ferme",
+    "nom": "Ferme",
+    "niveau": 1,
+    "categorie": "Nourriture",
+    "tri": "v1",
+    "prix_po": 100,
+    "par_case": false,
+    "or_po": 50.0,
+    "materiaux": {
+     "bois": 50
+    },
+    "duree_jours": 10,
+    "entretien_po_jour": 0.5,
+    "il_faut": "Case de plaine ou de prairie",
+    "parcelles": 0,
+    "effets": {
+     "travailleurs_max": 20,
+     "production": {
+      "nourriture": 10
+     }
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-cabane-de-chasseur",
+   "fiche": {
+    "id": "cabane-de-chasseur",
+    "nom": "Cabane de chasseur",
+    "niveau": 1,
+    "categorie": "Nourriture",
+    "tri": "v1",
+    "prix_po": 50,
+    "par_case": false,
+    "or_po": 25.0,
+    "materiaux": {
+     "bois": 25
+    },
+    "duree_jours": 5,
+    "entretien_po_jour": 0.1,
+    "il_faut": "Case de forêt ou de prairie",
+    "parcelles": 0,
+    "effets": {
+     "travailleurs_max": 5,
+     "production": {
+      "nourriture": 4,
+      "peau": 1
+     }
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-camp-de-bucherons",
+   "fiche": {
+    "id": "camp-de-bucherons",
+    "nom": "Camp de bûcherons",
+    "niveau": 1,
+    "categorie": "Production",
+    "tri": "v1",
+    "prix_po": 50,
+    "par_case": false,
+    "or_po": 25.0,
+    "materiaux": {
+     "bois": 25
+    },
+    "duree_jours": 5,
+    "entretien_po_jour": 0.1,
+    "il_faut": "Case de forêt",
+    "parcelles": 0,
+    "effets": {
+     "travailleurs_max": 10,
+     "production": {
+      "bois": 1
+     }
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-palissade",
+   "fiche": {
+    "id": "palissade",
+    "nom": "Palissade",
+    "niveau": 1,
+    "categorie": "Défense",
+    "tri": "v1",
+    "prix_po": 100,
+    "par_case": true,
+    "or_po": 50.0,
+    "materiaux": {
+     "bois": 50
+    },
+    "duree_jours": 10,
+    "entretien_po_jour": 0.0,
+    "il_faut": "—",
+    "parcelles": 0,
+    "effets": {
+     "murs": 2.0,
+     "inflammable": "un raid perdu endommage la palissade (reparation 25 % de son prix)"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-maison-commune",
+   "fiche": {
+    "id": "maison-commune",
+    "nom": "Maison commune",
+    "niveau": 2,
+    "categorie": "Centre",
+    "tri": "v1",
+    "prix_po": 250,
+    "par_case": false,
+    "or_po": 125.0,
+    "materiaux": {
+     "bois": 125
+    },
+    "duree_jours": 10,
+    "entretien_po_jour": 0.5,
+    "il_faut": "20 habitants, une ferme",
+    "parcelles": 4,
+    "effets": {
+     "centre": 2,
+     "stockage": 250
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-scierie",
+   "fiche": {
+    "id": "scierie",
+    "nom": "Scierie",
+    "niveau": 2,
+    "categorie": "Production",
+    "tri": "v1",
+    "prix_po": 100,
+    "par_case": false,
+    "or_po": 50.0,
+    "materiaux": {
+     "bois": 50
+    },
+    "duree_jours": 10,
+    "entretien_po_jour": 0.5,
+    "il_faut": "Camp de bûcherons",
+    "parcelles": 0,
+    "effets": {
+     "travailleurs_max": 10,
+     "production": {
+      "bois": 2
+     }
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-carriere",
+   "fiche": {
+    "id": "carriere",
+    "nom": "Carrière",
+    "niveau": 2,
+    "categorie": "Production",
+    "tri": "v1",
+    "prix_po": 150,
+    "par_case": false,
+    "or_po": 75.0,
+    "materiaux": {
+     "bois": 75
+    },
+    "duree_jours": 15,
+    "entretien_po_jour": 0.5,
+    "il_faut": "Case de colline ou de montagne",
+    "parcelles": 0,
+    "effets": {
+     "travailleurs_max": 10,
+     "production": {
+      "pierre": 2
+     }
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-tannerie",
+   "fiche": {
+    "id": "tannerie",
+    "nom": "Tannerie",
+    "niveau": 2,
+    "categorie": "Production",
+    "tri": "v1",
+    "prix_po": 150,
+    "par_case": false,
+    "or_po": 75.0,
+    "materiaux": {
+     "bois": 75
+    },
+    "duree_jours": 10,
+    "entretien_po_jour": 0.5,
+    "il_faut": "Cabane de chasseur",
+    "parcelles": 1,
+    "effets": {
+     "travailleurs_max": 5,
+     "conversion": {
+      "entree": {
+       "peau": 2
+      },
+      "sortie": {
+       "cuir": 1
+      },
+      "par_travailleur": 1
+     }
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-entrepot",
+   "fiche": {
+    "id": "entrepot",
+    "nom": "Entrepôt",
+    "niveau": 2,
+    "categorie": "Stockage",
+    "tri": "v1",
+    "prix_po": 200,
+    "par_case": false,
+    "or_po": 100.0,
+    "materiaux": {
+     "bois": 100
+    },
+    "duree_jours": 10,
+    "entretien_po_jour": 0.1,
+    "il_faut": "—",
+    "parcelles": 1,
+    "effets": {
+     "stockage_plus": 500
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-sanctuaire",
+   "fiche": {
+    "id": "sanctuaire",
+    "nom": "Sanctuaire",
+    "niveau": 2,
+    "categorie": "Foi",
+    "tri": "v1",
+    "prix_po": 100,
+    "par_case": false,
+    "or_po": 50.0,
+    "materiaux": {
+     "bois": 25,
+     "pierre": 25
+    },
+    "duree_jours": 10,
+    "entretien_po_jour": 0.1,
+    "il_faut": "—",
+    "parcelles": 1,
+    "effets": {
+     "soins": "legers",
+     "pnj": [
+      "acolyte"
+     ],
+     "services": {
+      "soins des blessures (sort niv. 1)": 10,
+      "retirer empoisonne ou malade": 10
+     },
+     "personnel": {
+      "acolyte": 1
+     }
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-tour-de-guet",
+   "fiche": {
+    "id": "tour-de-guet",
+    "nom": "Tour de guet",
+    "niveau": 2,
+    "categorie": "Défense",
+    "tri": "v1",
+    "prix_po": 200,
+    "par_case": false,
+    "or_po": 100.0,
+    "materiaux": {
+     "bois": 100
+    },
+    "duree_jours": 15,
+    "entretien_po_jour": 0.1,
+    "il_faut": "—",
+    "parcelles": 1,
+    "effets": {
+     "vision_cases": 3,
+     "alerte_tours_plus": 1,
+     "portee_cases": 3,
+     "alerte_raid_tours": 3
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-salle-du-village",
+   "fiche": {
+    "id": "salle-du-village",
+    "nom": "Salle du village",
+    "niveau": 3,
+    "categorie": "Centre",
+    "tri": "v1",
+    "prix_po": 1000,
+    "par_case": false,
+    "or_po": 500.0,
+    "materiaux": {
+     "bois": 250,
+     "pierre": 250
+    },
+    "duree_jours": 30,
+    "entretien_po_jour": 2.0,
+    "il_faut": "100 habitants, une scierie et une carrière",
+    "parcelles": 4,
+    "effets": {
+     "centre": 3,
+     "stockage": 1000
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-quartier-d-habitation",
+   "fiche": {
+    "id": "quartier-d-habitation",
+    "nom": "Quartier d'habitation",
+    "niveau": 3,
+    "categorie": "Habitat",
+    "tri": "v1",
+    "prix_po": 1000,
+    "par_case": false,
+    "or_po": 500.0,
+    "materiaux": {
+     "bois": 250,
+     "pierre": 250
+    },
+    "duree_jours": 30,
+    "entretien_po_jour": 1.0,
+    "il_faut": "—",
+    "parcelles": 1,
+    "effets": {
+     "loge": 100
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-moulin",
+   "fiche": {
+    "id": "moulin",
+    "nom": "Moulin",
+    "niveau": 3,
+    "categorie": "Nourriture",
+    "tri": "v1",
+    "prix_po": 300,
+    "par_case": false,
+    "or_po": 150.0,
+    "materiaux": {
+     "bois": 75,
+     "pierre": 75
+    },
+    "duree_jours": 20,
+    "entretien_po_jour": 1.0,
+    "il_faut": "Une ferme",
+    "parcelles": 0,
+    "effets": {
+     "bonus_fermes_voisines_pct": 20,
+     "portee": "fermes sur une case voisine"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-mine",
+   "fiche": {
+    "id": "mine",
+    "nom": "Mine",
+    "niveau": 3,
+    "categorie": "Production",
+    "tri": "v1",
+    "prix_po": 300,
+    "par_case": false,
+    "or_po": 150.0,
+    "materiaux": {
+     "bois": 45,
+     "pierre": 60,
+     "fer": 22
+    },
+    "duree_jours": 20,
+    "entretien_po_jour": 1.0,
+    "il_faut": "Case avec un filon",
+    "parcelles": 0,
+    "effets": {
+     "travailleurs_max": 10,
+     "production": {
+      "filon": 1
+     },
+     "filon": "fer 1 / argent 1 / or 1 / gemmes 1 unite par travailleur ; valeur : fer 2, argent 5, or 50, gemmes 25 po l'unite"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-forge",
+   "fiche": {
+    "id": "forge",
+    "nom": "Forge",
+    "niveau": 3,
+    "categorie": "Artisanat",
+    "tri": "v1",
+    "prix_po": 500,
+    "par_case": false,
+    "or_po": 250.0,
+    "materiaux": {
+     "bois": 75,
+     "pierre": 100,
+     "fer": 38
+    },
+    "duree_jours": 20,
+    "entretien_po_jour": 2.0,
+    "il_faut": "Une mine ou un entrepôt",
+    "parcelles": 1,
+    "effets": {
+     "artisans_max": 5,
+     "fabrique": [
+      "armes",
+      "armures_metal",
+      "reparation"
+     ],
+     "reparation": "1 cran d'etat en 1 jour pour 10 % du prix de l'objet"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-marche",
+   "fiche": {
+    "id": "marche",
+    "nom": "Marché",
+    "niveau": 3,
+    "categorie": "Commerce",
+    "tri": "v1",
+    "prix_po": 500,
+    "par_case": false,
+    "or_po": 250.0,
+    "materiaux": {
+     "bois": 125,
+     "pierre": 125
+    },
+    "duree_jours": 20,
+    "entretien_po_jour": 2.0,
+    "il_faut": "—",
+    "parcelles": 1,
+    "effets": {
+     "service": true,
+     "bourse_marchand": 500,
+     "caravanes": 1,
+     "service_prosperite": 0.1,
+     "stock_marchand": "equipement de base (5.8), retire chaque semaine"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-auberge",
+   "fiche": {
+    "id": "auberge",
+    "nom": "Auberge",
+    "niveau": 3,
+    "categorie": "Commerce",
+    "tri": "v1",
+    "prix_po": 1000,
+    "par_case": false,
+    "or_po": 500.0,
+    "materiaux": {
+     "bois": 250,
+     "pierre": 250
+    },
+    "duree_jours": 30,
+    "entretien_po_jour": 5.0,
+    "il_faut": "—",
+    "parcelles": 1,
+    "effets": {
+     "service": true,
+     "recrute": [
+      "compagnons"
+     ],
+     "rumeurs": true,
+     "service_prosperite": 0.1,
+     "pnj_attires_par_semaine": "1 PNJ du pool (le plus proche a 40 cases ou moins), Valide le 15 dec. ; remplace les 1d3 candidats et R2 (nomade_v1.json, pool_pnj)",
+     "rumeurs_par_semaine": 1,
+     "chambre_po_nuit": 0.5
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-ecurie",
+   "fiche": {
+    "id": "ecurie",
+    "nom": "Écurie",
+    "niveau": 3,
+    "categorie": "Militaire",
+    "tri": "v1",
+    "prix_po": 500,
+    "par_case": false,
+    "or_po": 250.0,
+    "materiaux": {
+     "bois": 250
+    },
+    "duree_jours": 20,
+    "entretien_po_jour": 1.0,
+    "il_faut": "—",
+    "parcelles": 1,
+    "effets": {
+     "recrute": [
+      "montures",
+      "cavalerie"
+     ],
+     "montures_logees": 10,
+     "prix_montures_po": {
+      "poney": 30,
+      "cheval de selle": 75,
+      "cheval de guerre": 400
+     },
+     "fourrage_po_jour_par_monture": 0.05,
+     "cavalerie": "une unite montee se deplace x1,5 sur la carte"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-caserne",
+   "fiche": {
+    "id": "caserne",
+    "nom": "Caserne",
+    "niveau": 3,
+    "categorie": "Militaire",
+    "tri": "v1",
+    "prix_po": 2000,
+    "par_case": false,
+    "or_po": 1000.0,
+    "materiaux": {
+     "bois": 300,
+     "pierre": 400,
+     "fer": 150
+    },
+    "duree_jours": 40,
+    "entretien_po_jour": 5.0,
+    "il_faut": "Une forge",
+    "parcelles": 1,
+    "effets": {
+     "recrute": [
+      "garde",
+      "eclaireur",
+      "brute"
+     ],
+     "recrues_par_semaine": "1d6, prises parmi les habitants sans travail",
+     "recrutables": {
+      "garde": 0.125,
+      "eclaireur": 0.5,
+      "brute": 0.5
+     },
+     "prime": "10 jours de solde",
+     "solde": "max(0,5 ; min(0,02 x XP ; 1,7 x 1,06^(5 x FP))) po par jour (Propose [03], 10 dec. ; garde FP 1/8 : 0,5 po)"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-petit-temple",
+   "fiche": {
+    "id": "petit-temple",
+    "nom": "Petit temple",
+    "niveau": 3,
+    "categorie": "Foi",
+    "tri": "v1",
+    "prix_po": 1000,
+    "par_case": false,
+    "or_po": 500.0,
+    "materiaux": {
+     "bois": 100,
+     "pierre": 400
+    },
+    "duree_jours": 30,
+    "entretien_po_jour": 1.0,
+    "il_faut": "Sanctuaire",
+    "parcelles": 1,
+    "effets": {
+     "service": true,
+     "sorts_niveau_max": 2,
+     "prix_sort_po": [
+      10,
+      50
+     ],
+     "pnj": [
+      "pretre"
+     ],
+     "service_prosperite": 0.1,
+     "services": {
+      "sort de niveau 1": 10,
+      "sort de niveau 2": 50
+     },
+     "personnel": {
+      "pretre": 1
+     }
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-muraille-de-pierre",
+   "fiche": {
+    "id": "muraille-de-pierre",
+    "nom": "Muraille de pierre",
+    "niveau": 3,
+    "categorie": "Défense",
+    "tri": "v1",
+    "prix_po": 1000,
+    "par_case": true,
+    "or_po": 500.0,
+    "materiaux": {
+     "pierre": 500
+    },
+    "duree_jours": 30,
+    "entretien_po_jour": 1.0,
+    "il_faut": "Palissade, carrière",
+    "parcelles": 0,
+    "effets": {
+     "service": true,
+     "murs": 3.5,
+     "service_prosperite": 0.1
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-hotel-de-ville",
+   "fiche": {
+    "id": "hotel-de-ville",
+    "nom": "Hôtel de ville",
+    "niveau": 4,
+    "categorie": "Centre",
+    "tri": "v1",
+    "prix_po": 5000,
+    "par_case": false,
+    "or_po": 2500.0,
+    "materiaux": {
+     "bois": 500,
+     "pierre": 2000
+    },
+    "duree_jours": 60,
+    "entretien_po_jour": 5.0,
+    "il_faut": "1 000 habitants, un marché et une muraille",
+    "parcelles": 4,
+    "effets": {
+     "centre": 4,
+     "stockage": 5000
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-quartier-urbain",
+   "fiche": {
+    "id": "quartier-urbain",
+    "nom": "Quartier urbain",
+    "niveau": 4,
+    "categorie": "Habitat",
+    "tri": "patch",
+    "prix_po": 5000,
+    "par_case": false,
+    "or_po": 2500.0,
+    "materiaux": {
+     "bois": 500,
+     "pierre": 2000
+    },
+    "duree_jours": 60,
+    "entretien_po_jour": 5.0,
+    "il_faut": "Quartier d'habitation",
+    "parcelles": 1,
+    "effets": {
+     "loge": 1000
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-guilde",
+   "fiche": {
+    "id": "guilde",
+    "nom": "Guilde",
+    "niveau": 4,
+    "categorie": "Artisanat",
+    "tri": "v1",
+    "prix_po": 5000,
+    "par_case": false,
+    "or_po": 2500.0,
+    "materiaux": {
+     "bois": 750,
+     "pierre": 1000,
+     "fer": 375
+    },
+    "duree_jours": 60,
+    "entretien_po_jour": 5.0,
+    "il_faut": "Forge",
+    "parcelles": 1,
+    "effets": {
+     "qualite_superieure": "duree x2, test d'artisanat DD 15, vendu x1,5",
+     "artisans_max": 3,
+     "fabrique": [
+      "cuir",
+      "bois",
+      "bijoux"
+     ]
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-comptoir-commercial",
+   "fiche": {
+    "id": "comptoir-commercial",
+    "nom": "Comptoir commercial",
+    "niveau": 4,
+    "categorie": "Commerce",
+    "tri": "v1",
+    "prix_po": 5000,
+    "par_case": false,
+    "or_po": 2500.0,
+    "materiaux": {
+     "bois": 1250,
+     "pierre": 1250
+    },
+    "duree_jours": 60,
+    "entretien_po_jour": 10.0,
+    "il_faut": "Marché",
+    "parcelles": 1,
+    "effets": {
+     "bourse_marchand": 2000,
+     "caravanes": 2,
+     "contrats_escorte": "une unite peut escorter une caravane PNJ : 2 po par soldat et par jour"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-pavillon-de-chasse",
+   "fiche": {
+    "id": "pavillon-de-chasse",
+    "nom": "Pavillon de chasse",
+    "niveau": 4,
+    "categorie": "Nourriture",
+    "tri": "v1",
+    "prix_po": 5000,
+    "par_case": false,
+    "or_po": 2500.0,
+    "materiaux": {
+     "bois": 1250,
+     "pierre": 1250
+    },
+    "duree_jours": 60,
+    "entretien_po_jour": 1.0,
+    "il_faut": "Cabane de chasseur",
+    "parcelles": 0,
+    "effets": {
+     "travailleurs_max": 5,
+     "production": {
+      "nourriture": 6,
+      "peau": 2
+     },
+     "apprivoisement": "une bete capturee de FP <= niveau du heros / 10 se dresse en 7 jours pour 25 po x FP",
+     "peaux_rares_pct": 10
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-port",
+   "fiche": {
+    "id": "port",
+    "nom": "Port",
+    "niveau": 4,
+    "categorie": "Commerce",
+    "tri": "patch",
+    "prix_po": 3000,
+    "par_case": false,
+    "or_po": 1500.0,
+    "materiaux": {
+     "bois": 750,
+     "pierre": 750
+    },
+    "duree_jours": 45,
+    "entretien_po_jour": 5.0,
+    "il_faut": "Case de côte",
+    "parcelles": 0,
+    "effets": {
+     "production": {
+      "nourriture": 8
+     },
+     "travailleurs_max": 10,
+     "caravanes": 1
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-alchimiste",
+   "fiche": {
+    "id": "alchimiste",
+    "nom": "Alchimiste",
+    "niveau": 4,
+    "categorie": "Magie",
+    "tri": "v1",
+    "prix_po": 2000,
+    "par_case": false,
+    "or_po": 1000.0,
+    "materiaux": {
+     "bois": 500,
+     "pierre": 500
+    },
+    "duree_jours": 40,
+    "entretien_po_jour": 2.0,
+    "il_faut": "Marché",
+    "parcelles": 1,
+    "effets": {
+     "artisans_max": 3,
+     "fabrique": [
+      "potions"
+     ],
+     "recettes": "potions de fabrication_v1.json et objets_magiques_v1.json (potions)"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-bibliotheque",
+   "fiche": {
+    "id": "bibliotheque",
+    "nom": "Bibliothèque",
+    "niveau": 4,
+    "categorie": "Magie",
+    "tri": "v1",
+    "prix_po": 2000,
+    "par_case": false,
+    "or_po": 1000.0,
+    "materiaux": {
+     "bois": 200,
+     "pierre": 800
+    },
+    "duree_jours": 40,
+    "entretien_po_jour": 2.0,
+    "il_faut": "—",
+    "parcelles": 1,
+    "effets": {
+     "rituels": "sorts rituels des heros sans consommer d'emplacement",
+     "pnj": [
+      "erudit"
+     ],
+     "identification_po": 20,
+     "revele_par_mois": "1 repaire ou individu nomme dans les 2 anneaux autour de la ville"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-fort-ou-avant-poste",
+   "fiche": {
+    "id": "fort-ou-avant-poste",
+    "nom": "Fort ou avant-poste",
+    "niveau": 4,
+    "categorie": "Militaire",
+    "tri": "v1",
+    "prix_po": 15000,
+    "par_case": false,
+    "or_po": 7500.0,
+    "materiaux": {
+     "bois": 2250,
+     "pierre": 3000,
+     "fer": 1125
+    },
+    "duree_jours": 100,
+    "entretien_po_jour": 50.0,
+    "il_faut": "Caserne",
+    "parcelles": 0,
+    "effets": {
+     "murs": 3.5,
+     "garnison": true,
+     "tient_zone": true,
+     "regles": "5.2 : tient une zone, garnison, attaques detournees vers lui a 3 cases"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-tour-de-mage",
+   "fiche": {
+    "id": "tour-de-mage",
+    "nom": "Tour de mage",
+    "niveau": 4,
+    "categorie": "Magie",
+    "tri": "v1",
+    "prix_po": 15000,
+    "par_case": false,
+    "or_po": 7500.0,
+    "materiaux": {
+     "bois": 1500,
+     "pierre": 6000
+    },
+    "duree_jours": 100,
+    "entretien_po_jour": 25.0,
+    "il_faut": "Bibliothèque",
+    "parcelles": 1,
+    "effets": {
+     "artisans_max": 2,
+     "fabrique": [
+      "magique_commun",
+      "magique_peu_commun"
+     ],
+     "recrute": [
+      "mage"
+     ],
+     "vente": "1d4 communs et 1d4 peu communs par mois (objets_magiques_v1.json)",
+     "identification_po": 20,
+     "recrutables": {
+      "mage": 6
+     },
+     "recrues_par_mois": 1
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-donjon-ou-petit-chateau",
+   "fiche": {
+    "id": "donjon-ou-petit-chateau",
+    "nom": "Donjon ou petit château",
+    "niveau": 5,
+    "categorie": "Centre",
+    "tri": "v1",
+    "prix_po": 10000,
+    "par_case": false,
+    "or_po": 5000.0,
+    "materiaux": {
+     "pierre": 5000
+    },
+    "duree_jours": 300,
+    "entretien_po_jour": 100.0,
+    "il_faut": "6 000 habitants, une guilde et un petit temple",
+    "parcelles": 4,
+    "effets": {
+     "centre": 5,
+     "stockage": 20000,
+     "murs": 4.0,
+     "recrute": [
+      "chevalier"
+     ],
+     "recrutables": {
+      "chevalier": 3
+     },
+     "recrues_par_mois": "1d4"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-manoir",
+   "fiche": {
+    "id": "manoir",
+    "nom": "Manoir",
+    "niveau": 5,
+    "categorie": "Prestige",
+    "tri": "v1",
+    "prix_po": 5000,
+    "par_case": false,
+    "or_po": 2500.0,
+    "materiaux": {
+     "bois": 500,
+     "pierre": 2000
+    },
+    "duree_jours": 150,
+    "entretien_po_jour": 10.0,
+    "il_faut": "—",
+    "parcelles": 1,
+    "effets": {
+     "prestige": true,
+     "recrute": [
+      "heros_noble"
+     ],
+     "service_prosperite": 0.1,
+     "recrutables": {
+      "noble (compagnon, classe V1 avec l'historique noble)": "selon [03]"
+     },
+     "candidats_par_mois": 1,
+     "attitude_factions": "+5 avec les factions non hostiles"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-grand-temple",
+   "fiche": {
+    "id": "grand-temple",
+    "nom": "Grand temple",
+    "niveau": 5,
+    "categorie": "Foi",
+    "tri": "v1",
+    "prix_po": 10000,
+    "par_case": false,
+    "or_po": 5000.0,
+    "materiaux": {
+     "bois": 1000,
+     "pierre": 4000
+    },
+    "duree_jours": 400,
+    "entretien_po_jour": 25.0,
+    "il_faut": "Petit temple",
+    "parcelles": 1,
+    "effets": {
+     "service": true,
+     "resurrection": true,
+     "recrute": [
+      "clerc"
+     ],
+     "services": {
+      "rappel a la vie (diamant compris)": {
+       "formule": "500 + 5 x N^2",
+       "N": "niveau du heros",
+       "regle": "R13",
+       "statut": "Valide (Alexandre, 15 dec., point 8b) ; code par [06]"
+      },
+      "restauration superieure (diamant compris)": 350,
+      "resurrection (diamant compris)": {
+       "formule": "2000 + 10 x N^2",
+       "N": "niveau du heros",
+       "statut": "Propose ([05], 10 dec.)"
+      }
+     },
+     "recrutables": {
+      "clerc (compagnon)": "selon [03]"
+     },
+     "candidats_par_mois": 1,
+     "resurrection_qui": "D-1214 (Valide) : ressuscite seulement si le joueur a fonde son culte ; un fidele d'une religion existante doit trouver un grand temple de sa religion (religions_v1.json)",
+     "patch": "paladin (classe du patch)"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-abbaye",
+   "fiche": {
+    "id": "abbaye",
+    "nom": "Abbaye",
+    "niveau": 5,
+    "categorie": "Foi",
+    "tri": "v1",
+    "prix_po": 10000,
+    "par_case": false,
+    "or_po": 5000.0,
+    "materiaux": {
+     "bois": 1000,
+     "pierre": 4000
+    },
+    "duree_jours": 400,
+    "entretien_po_jour": 20.0,
+    "il_faut": "Petit temple",
+    "parcelles": 1,
+    "effets": {
+     "service": true,
+     "recrute": [
+      "clerc",
+      "roublard"
+     ],
+     "rituels": true,
+     "identification_po": 20,
+     "recrutables": {
+      "clerc ou roublard (compagnon)": "selon [03]"
+     },
+     "candidats_par_mois": 1,
+     "patch": "moine (classe du patch)"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-arene",
+   "fiche": {
+    "id": "arene",
+    "nom": "Arène",
+    "niveau": 5,
+    "categorie": "Militaire",
+    "tri": "patch",
+    "prix_po": 2000,
+    "par_case": false,
+    "or_po": 1000.0,
+    "materiaux": {
+     "bois": 200,
+     "pierre": 800
+    },
+    "duree_jours": 100,
+    "entretien_po_jour": 10.0,
+    "il_faut": "Caserne",
+    "parcelles": 0,
+    "effets": {
+     "recrute": [
+      "gladiateur"
+     ],
+     "entrainement": true
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-academie-de-magie",
+   "fiche": {
+    "id": "academie-de-magie",
+    "nom": "Académie de magie",
+    "niveau": 5,
+    "categorie": "Magie",
+    "tri": "v1",
+    "prix_po": 5000,
+    "par_case": false,
+    "or_po": 2500.0,
+    "materiaux": {
+     "bois": 500,
+     "pierre": 2000
+    },
+    "duree_jours": 150,
+    "entretien_po_jour": 25.0,
+    "il_faut": "Tour de mage",
+    "parcelles": 1,
+    "effets": {
+     "artisans_max": 2,
+     "fabrique": "rares ; tres rares si la carte fin de partie le retient (20 000 po, 125 jours)",
+     "vente": "1d2 rares et 1d2 tres rares par mois (Valide par Alexandre le 14 dec., drapeau option_academie_tres_rares_active)"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-palais-ou-grand-chateau",
+   "fiche": {
+    "id": "palais-ou-grand-chateau",
+    "nom": "Palais ou grand château",
+    "niveau": 6,
+    "categorie": "Centre",
+    "tri": "patch",
+    "prix_po": 100000,
+    "par_case": false,
+    "or_po": 50000.0,
+    "materiaux": {
+     "pierre": 50000
+    },
+    "duree_jours": 600,
+    "entretien_po_jour": 400.0,
+    "il_faut": "25 000 habitants, un grand temple ou une abbaye",
+    "parcelles": 4,
+    "effets": {
+     "centre": 6,
+     "vente": "1 tres rare par mois",
+     "fabrique": "legendaires si la carte fin de partie le retient (100 000 po, 250 jours)"
+    },
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  },
+  {
+   "app_id": "batiments-merveilles",
+   "fiche": {
+    "id": "merveilles",
+    "nom": "Merveilles",
+    "niveau": 6,
+    "categorie": "Prestige",
+    "tri": "patch",
+    "prix_po": 0,
+    "par_case": false,
+    "or_po": 0.0,
+    "materiaux": {
+     "bois": 0,
+     "pierre": 0
+    },
+    "duree_jours": 0,
+    "entretien_po_jour": null,
+    "il_faut": "Palais",
+    "parcelles": 1,
+    "effets": {},
+    "statut": "Catalogue (prix, duree, entretien) ; effets chiffres Proposes par [05] le 10 dec."
+   }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+Relancé le 15 déc. après les corrections du moteur de référence. La jauge inclut déjà FACTEUR_XP_JAUGE (troll, ettin, géant des collines × 1,3) : les facteurs ci-dessous sont des restes, et près de 1 il n'y a rien à changer.
+Ajustement sur 180 cases (400 combats chacune) : défaite = 1 / (1 + exp(1.35 + 4.64 ln jauge))
+monstre          facteur XP  (min-max sur 12 cases)
+ours                   1.20  (0.75-1.70)
+geant_pierre           1.19  (0.91-1.69)
+geant_collines         1.08  (0.77-1.40)
+troll                  1.07  (0.70-1.68)
+loup_garou             1.07  (0.74-1.93)
+ettin                  1.06  (0.71-1.68)
+hibours                1.04  (0.63-1.62)
+ogre                   0.95  (0.66-1.17)
+veteran                0.92  (0.54-1.66)
+manticore              0.86  (0.48-1.30)

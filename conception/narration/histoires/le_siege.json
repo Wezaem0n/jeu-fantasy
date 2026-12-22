@@ -1,0 +1,262 @@
+{
+ "id": "le_siege",
+ "nom": "Le siège",
+ "tri": "V1",
+ "chance_pct": 50,
+ "mois_min": 1,
+ "occupe": {
+  "fenetre_1": false,
+  "fenetres_2_5": "stricte",
+  "finale": false
+ },
+ "role_joueur": "VILLE",
+ "roles": {
+  "ASSAILLANT": {
+   "type": "faction",
+   "choix": "une faction agressive (horde_orque, legions_gobelinoides, bandits, ou un peuple en guerre) voisine de VILLE"
+  },
+  "VILLE": {
+   "type": "ville",
+   "choix": "une ville à 40 cases ou moins de la capitale ; la capitale du joueur si l'histoire est en fenêtre"
+  },
+  "CAPITAINE": {
+   "type": "pnj",
+   "filtre": "capitaine",
+   "choix": "chef de la garde de VILLE"
+  }
+ },
+ "etapes": [
+  {
+   "n": 1,
+   "delai_mois": 0,
+   "evenement": "raid_pillards",
+   "type": "menace",
+   "texte": "Les éclaireurs de {ASSAILLANT} pillent une construction isolée de {VILLE}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "ECLAIREURS",
+     "faction": "{ASSAILLANT}",
+     "force": "etape",
+     "ou": "à 6-10 cases de {VILLE}",
+     "repaire": false
+    },
+    {
+     "op": "attaque",
+     "attaquant": "ECLAIREURS",
+     "cible": "construction isolée de {VILLE} la plus éloignée",
+     "jour": "jour de l'étape"
+    }
+   ],
+   "quete": {
+    "type": "chasser",
+    "taille": "moyenne",
+    "titre": "Les éclaireurs",
+    "cible": {
+     "groupe": "ECLAIREURS"
+    },
+    "texte": "Ils mesurent nos murs. Qu'aucun ne rentre faire son rapport."
+   }
+  },
+  {
+   "n": 2,
+   "delai_mois": 2,
+   "evenement": "siege_ville",
+   "type": "fort",
+   "texte": "{ASSAILLANT} met le siège devant {VILLE}.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "ARMEE",
+     "faction": "{ASSAILLANT}",
+     "force": "etape",
+     "ou": "autour de {VILLE} (cases à 2-3 cases)",
+     "repaire": false
+    },
+    {
+     "op": "route",
+     "entre": [
+      "{VILLE}",
+      "toutes"
+     ],
+     "etat": "coupee"
+    },
+    {
+     "op": "nourriture",
+     "lieu": "{VILLE}",
+     "facteur": 0.5,
+     "jusqu_a": "levée du siège"
+    }
+   ],
+   "quete": {
+    "type": "livrer|defendre",
+    "taille": "majeure",
+    "titre": "Le convoi de vivres | Briser le siège",
+    "cible": [
+     {
+      "ressource": "nourriture",
+      "quantite": "10 jours de consommation de {VILLE}",
+      "vers": "{VILLE}",
+      "embuscade": "ARMEE (un groupe)"
+     },
+     {
+      "groupe": "ARMEE",
+      "condition": "l'armée est détruite ou en fuite"
+     }
+    ],
+    "texte": "Les greniers se vident | Il faut frapper le camp avant que la ville ne cède."
+   }
+  },
+  {
+   "n": 3,
+   "delai_mois": 4,
+   "evenement": "famine",
+   "type": "fond",
+   "si": {
+    "groupe_vivant": {
+     "role": "ARMEE"
+    }
+   },
+   "sinon": "pas de famine : le siège est levé",
+   "texte": "La faim gagne {VILLE}.",
+   "effets": [
+    {
+     "op": "journal",
+     "texte": "1 habitant non nourri sur 10 part chaque jour (règle de la ville)."
+    }
+   ],
+   "quete": {
+    "type": "livrer",
+    "taille": "moyenne",
+    "titre": "Du grain pour {VILLE}",
+    "cible": {
+     "ressource": "nourriture",
+     "quantite": "5 jours de consommation de {VILLE}",
+     "vers": "{VILLE}"
+    },
+    "texte": "Chaque sac compte."
+   }
+  },
+  {
+   "n": 4,
+   "delai_mois": 5,
+   "evenement": "usurpateur",
+   "type": "menace",
+   "si": {
+    "tous": [
+     {
+      "groupe_vivant": {
+       "role": "ARMEE"
+      }
+     },
+     {
+      "compteur": {
+       "espece": "prospérité de {VILLE}",
+       "zone": "{VILLE}",
+       "op": "<=",
+       "valeur": 0.5
+      }
+     }
+    ]
+   },
+   "sinon": "pas de complot",
+   "texte": "{CAPITAINE} prépare la trahison.",
+   "effets": [
+    {
+     "op": "poser_groupe",
+     "role": "CONJURES",
+     "espece": "PNJ combattants (garde)",
+     "force": "etape",
+     "ou": "{VILLE}",
+     "repaire": false
+    }
+   ],
+   "quete": {
+    "type": "enqueter",
+    "taille": "moyenne",
+    "titre": "Le complot de {CAPITAINE}",
+    "cible": {
+     "indices": 3,
+     "revele": "CONJURES",
+     "condition": "complot révélé avant le jour de l'étape + 14 : {CAPITAINE} est arrêté"
+    },
+    "texte": "Quelqu'un parle de rendre la ville. Trouvez qui."
+   }
+  }
+ ],
+ "fin_evaluee": "étape 2 + 90 jours, ou plus tôt si l'armée est détruite ou si {CAPITAINE} ouvre les portes (étape 4 + 14 jours)",
+ "fins": [
+  {
+   "id": "ville_se_rend",
+   "nom": "{VILLE} se rend",
+   "defaut": true,
+   "condition": {
+    "un_de": [
+     {
+      "duree": {
+       "depuis_etape": 2,
+       "jours_min": 90
+      }
+     },
+     {
+      "quete": {
+       "etape": 4,
+       "issue": "echouee"
+      }
+     }
+    ]
+   },
+   "consequences": [
+    {
+     "op": "faction_lieu",
+     "lieu": "{VILLE}",
+     "faction": "{ASSAILLANT}",
+     "si": "lieu PNJ"
+    },
+    {
+     "op": "tribut",
+     "beneficiaire": "{ASSAILLANT}",
+     "lieux": [
+      "{VILLE}"
+     ],
+     "po_par_point": 2,
+     "si": "capitale du joueur ; sinon la ville est pillée (règle des raids de [05])"
+    }
+   ],
+   "reputation": {},
+   "texte": "{VILLE} se rend."
+  },
+  {
+   "id": "siege_leve",
+   "nom": "Le siège est levé",
+   "defaut": false,
+   "condition": {
+    "non": {
+     "groupe_vivant": {
+      "role": "ARMEE"
+     }
+    }
+   },
+   "consequences": [
+    {
+     "op": "route",
+     "entre": [
+      "{VILLE}",
+      "toutes"
+     ],
+     "etat": "ouverte"
+    },
+    {
+     "op": "attitude",
+     "lieu": "{VILLE}",
+     "valeur": "Allié"
+    }
+   ],
+   "reputation": {
+    "{VILLE}": 3,
+    "{ASSAILLANT}": -3
+   },
+   "texte": "{VILLE} devient alliée ; {ASSAILLANT} recule."
+  }
+ ]
+}

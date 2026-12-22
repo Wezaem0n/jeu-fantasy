@@ -1,0 +1,44 @@
+{
+ "_regle": "R11, inventaire J1 (Provisoire, fil [03]) : bourse commune, équipement porté par personnage, sac par personnage, coffre de ville, butin laissé sur la case 30 jours. Les identifiants d'objets sont ceux des fiches de l'app (export/fiches-app.json). Un objet unique (magique, nommé) a un uid ; les objets identiques s'empilent par quantité.",
+ "_schema": {
+  "bourse": "or commun du groupe en pc (entier) ; affichage en po, pa, pc ; pas de poids des pièces (Règles du jeu, Monnaie)",
+  "personnages[].equipe": "emplacements : armure, bouclier, main_principale, seconde_main, munitions, cape, amulette, anneau_1, anneau_2 ; valeur = uid d'objet ou null. Une arme à deux mains occupe main_principale et bloque seconde_main et bouclier.",
+  "personnages[].harmonises": "liste d'uid, 3 au plus (D&D) ; s'harmoniser = repos court avec l'objet",
+  "personnages[].sac": "liste de piles {fiche, quantite} ou d'objets uniques {uid} ; charge = somme des poids (kg) de l'équipé et du sac",
+  "personnages[].capacite_kg": "Force × 7,5 + bonus d'étape Portage ; au-delà : surchargé, 1 case par action de marche au lieu de 2 (proposition, à [01])",
+  "objets": "table des objets uniques : uid -> {fiche, charges, harmonisation_requise, identifie, note}",
+  "coffre_ville": "piles et uid, sans limite en J1 (l'entrepôt de [05] fixera la limite)",
+  "butin_au_sol": "par case : {case, jour_depose, piles, uid, or_pc} ; repris en entier par une action sur la case ; effacé au jour_depose + 30, à l'aube",
+  "part": "compagnon à la part : 10 % de l'or de chaque butin (arrondi en dessous au pc) versé à part ; 10 % du prix quand un objet du butin est vendu"
+ },
+ "_partage_apres_combat": [
+  "1. L'or du butin va dans la bourse, moins la part des compagnons à la part.",
+  "2. L'écran liste les objets ; le joueur glisse chacun vers un sac, l'équipement d'un personnage, ou le laisse au sol.",
+  "3. Un objet qui ferait dépasser la capacité est accepté mais rend le porteur surchargé ; le jeu le signale.",
+  "4. Ce qui reste au sol devient butin_au_sol sur la case du combat.",
+  "5. Après J1 : un compagnon qui « veut » un objet magique de sa classe perd 5 d'affinité s'il va à un autre."
+ ],
+ "exemple": {
+  "bourse": 50000,
+  "personnages": [
+   {"id": "heros", "capacite_kg": 120,
+    "equipe": {"armure": "o1", "bouclier": "o2", "main_principale": "o3", "seconde_main": null, "munitions": null, "cape": null, "amulette": null, "anneau_1": null, "anneau_2": null},
+    "harmonises": [],
+    "sac": [{"fiche": "equipement-ration", "quantite": 5}, {"fiche": "equipement-corde-de-chanvre", "quantite": 1}]},
+   {"id": "compagnon-1", "capacite_kg": 75,
+    "equipe": {"armure": null, "bouclier": null, "main_principale": "o4", "seconde_main": null, "munitions": null, "cape": null, "amulette": null, "anneau_1": null, "anneau_2": null},
+    "harmonises": [],
+    "sac": [{"uid": "o5"}]}
+  ],
+  "objets": {
+   "o1": {"fiche": "armes-cotte-de-mailles", "charges": null, "harmonisation_requise": false, "identifie": true},
+   "o2": {"fiche": "armes-bouclier", "charges": null, "harmonisation_requise": false, "identifie": true},
+   "o3": {"fiche": "armes-epee-longue", "charges": null, "harmonisation_requise": false, "identifie": true},
+   "o4": {"fiche": "armes-baton", "charges": null, "harmonisation_requise": false, "identifie": true},
+   "o5": {"fiche": "equipement-grimoire", "charges": null, "harmonisation_requise": false, "identifie": true, "note": "sorts : projectile-magique, sommeil, bouclier, mains-brulantes, vague-tonnante"}
+  },
+  "coffre_ville": [],
+  "butin_au_sol": [{"case": [12, 7], "jour_depose": 3, "piles": [{"fiche": "armes-cimeterre", "quantite": 2}], "uid": [], "or_pc": 0}]
+ },
+ "_note_ids": "Les fiches de l'exemple sont indicatives : [06] prend les identifiants exacts de l'export."
+}

@@ -1,0 +1,36 @@
+Cas                  Heros   Rencontre                    XP aj. victoire   mort PV restants
+Salle 1              G D&D1  gobelin 1                        50      98%   0.8%         87%
+Salle 1              G D&D1  gobelin 2                       150      79%   7.7%         79%
+Salle 1              G D&D1  gobelin 3                       300      56%  17.2%         77%
+Salle 1              M D&D1  gobelin 1                        50      84%   6.4%         83%
+Salle 1              M D&D1  gobelin 2                       150      58%  19.9%         71%
+Salle 1              C D&D1  gobelin 1                        50      66%  13.0%         66%
+Salle 1              C D&D1  gobelin 2                       150      28%  27.9%         53%
+Salle 1              R D&D1  gobelin 1                        50      76%   8.9%         70%
+Salle 1              R D&D1  gobelin 2                       150      40%  25.6%         66%
+Salle 1 blesse 50%   G D&D1  gobelin 1                        50      88%   4.5%         83%
+Chef                 G D&D1  chef_gobelin 1                  200      56%  18.2%         74%
+Chef                 G D&D1  chef_gobelin 1 + gobelin 1      375      31%  26.7%         68%
+Chef                 G D&D1  chef_gobelin 1 + gobelin 2      600      15%  37.6%         64%
+Chef                 M D&D1  chef_gobelin 1                  200       7%  45.2%         54%
+Chef                 C D&D1  chef_gobelin 1                  200       4%  47.2%         42%
+Chef                 R D&D1  chef_gobelin 1                  200       6%  46.0%         48%
+Chef                 G D&D2  chef_gobelin 1                  200      88%   5.4%         70%
+Chef                 G D&D2  chef_gobelin 1 + gobelin 1      375      69%  13.0%         67%
+Chef                 G D&D2  chef_gobelin 1 + gobelin 2      600      48%  22.3%         61%
+Chef                 M D&D2  chef_gobelin 1                  200      13%  40.8%         48%
+Chef                 R D&D2  chef_gobelin 1                  200      10%  40.9%         42%
+Chef blesse 50%      G D&D2  chef_gobelin 1                  200      80%   7.7%         64%
+Reference            G D&D1  loup 1                           50      92%   3.1%         92%
+Reference            G D&D2  gobelin 2                       150      98%   0.8%         77%
+
+Variante proposee : chef de bande leger (CA 15, 16 PV = 4d6+2, 1 attaque +4 1d8+2, arc court, Fuite agile, chef ; FP 1/2, 100 XP)
+G 1 [('chef_leger', 1)] 88% 3.8% 84%
+G 1 [('chef_leger', 1), ('gobelin', 1)] 63% 13.8% 77%
+G 2 [('chef_leger', 1)] 99% 0.6% 83%
+G 2 [('chef_leger', 1), ('gobelin', 1)] 92% 3.2% 75%
+M 1 [('chef_leger', 1)] 28% 36.0% 60%
+R 1 [('chef_leger', 1)] 32% 27.8% 49%
+C 1 [('chef_leger', 1)] 35% 28.1% 56%
+
+Note : l'IA des heros dans le sim est simple (surtout Clerc et Roublard) ; lire les chiffres comme des ordres de grandeur. 1000 combats par cas.

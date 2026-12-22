@@ -1,0 +1,101 @@
+{
+ "titre": "Le siège",
+ "intro": "Des éclaireurs de {ASSAILLANT} ont été vus près de {VILLE}.",
+ "etapes": [
+  {
+   "n": 1,
+   "rumeur_30j": null,
+   "rumeur_7j": "Les fermiers de {VILLE} ont vu des cavaliers inconnus.",
+   "journal": "Des éclaireurs de {ASSAILLANT} ont pillé une ferme isolée de {VILLE}.",
+   "quete": {
+    "offre": "Ils mesurent nos murs. Qu'aucun d'eux ne rentre faire son rapport.",
+    "accepter": "Bonne chasse.",
+    "refuser": "Alors ils sauront tout de nous.",
+    "rappel": "Chasser les éclaireurs de {ASSAILLANT}.",
+    "reussite": "Les éclaireurs ne rentreront pas.",
+    "echec": "Les éclaireurs sont repartis avec ce qu'ils voulaient savoir."
+   },
+   "choix": null,
+   "si_sautee": null
+  },
+  {
+   "n": 2,
+   "rumeur_30j": "Les marchands quittent {VILLE} : on dit qu'un siège se prépare.",
+   "rumeur_7j": "Une armée de {ASSAILLANT} marche vers {VILLE}.",
+   "journal": "{ASSAILLANT} met le siège devant {VILLE}. Les routes sont coupées.",
+   "quete": [
+    {
+     "offre": "Les greniers se vident. Un convoi de vivres pourrait nous sauver, s'il passe les lignes.",
+     "accepter": "Passez par le nord, c'est là qu'ils sont le moins nombreux.",
+     "refuser": "Alors nous aurons faim.",
+     "rappel": "Faire entrer un convoi de vivres dans {VILLE}.",
+     "reussite": "Le convoi est entré. On tiendra.",
+     "echec": "Le convoi a été pris."
+    },
+    {
+     "offre": "Il faut frapper leur camp avant que la ville ne cède.",
+     "accepter": "Les portes s'ouvriront pour votre sortie.",
+     "refuser": "Alors nous attendrons.",
+     "rappel": "Briser le siège de {VILLE}.",
+     "reussite": "Le siège est brisé !",
+     "echec": "Ils tiennent toujours le camp."
+    }
+   ],
+   "choix": [
+    {
+     "option": "Ravitailler",
+     "texte": "D'abord nourrir la ville."
+    },
+    {
+     "option": "Briser le siège",
+     "texte": "Frapper leur camp."
+    }
+   ],
+   "si_sautee": null
+  },
+  {
+   "n": 3,
+   "rumeur_30j": null,
+   "rumeur_7j": "À {VILLE}, le pain coûte une fortune.",
+   "journal": "La famine frappe {VILLE}.",
+   "quete": {
+    "offre": "Chaque sac de grain sauve une famille. Apportez ce que vous pouvez.",
+    "accepter": "Merci.",
+    "refuser": "Alors les plus faibles partiront.",
+    "rappel": "Livrer du grain à {VILLE}.",
+    "reussite": "Le grain est distribué.",
+    "echec": "Le grain n'est pas venu."
+   },
+   "choix": null,
+   "si_sautee": "Le siège est levé : la famine est évitée."
+  },
+  {
+   "n": 4,
+   "rumeur_30j": null,
+   "rumeur_7j": "On murmure que la garde de {VILLE} veut rendre la ville.",
+   "journal": "{CAPITAINE} prépare la trahison.",
+   "quete": {
+    "offre": "Quelqu'un parle de rendre la ville. Trouvez qui, avant qu'il n'ouvre les portes.",
+    "accepter": "Ne faites confiance à personne.",
+    "refuser": "Alors que les dieux nous gardent.",
+    "rappel": "Révéler le complot de {CAPITAINE}.",
+    "reussite": "{CAPITAINE} est arrêté.",
+    "echec": "{CAPITAINE} a ouvert les portes."
+   },
+   "choix": null,
+   "si_sautee": "La garde reste loyale."
+  }
+ ],
+ "fins": {
+  "ville_se_rend": {
+   "journal": "{VILLE} se rend à {ASSAILLANT}.",
+   "epilogue": "{VILLE} a ouvert ses portes. Ceux qui l'ont assiégée la gouvernent désormais."
+  },
+  "siege_leve": {
+   "journal": "Le siège de {VILLE} est levé.",
+   "epilogue": "{ASSAILLANT} a reculé. {VILLE} vous considère comme un allié, et ses routes sont rouvertes."
+  }
+ },
+ "id": "le_siege",
+ "_regle": "Textes jouables, Proposé (fil [04]). Marqueurs = rôles de histoires/le_siege.json, plus {heros}."
+}

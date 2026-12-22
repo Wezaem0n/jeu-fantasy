@@ -1,0 +1,1124 @@
+{
+ "suivi": {
+  "_etat": {
+   "etape": "Tranche jouable J1 et moteur de combat",
+   "etape_id": "J-J1",
+   "etat_general": "Conception avancée, code actif, fil technique en pause",
+   "etat": "La conception continue dans les fils [01] à [05]. Le code avance par petites PR fusionnées dans main (29 PR, 348 tests verts au dernier relevé). Le fil technique [06] est en pause depuis le 14 décembre à 6 h 56 à ta demande, et plusieurs choix de la Progression attendent ton arbitrage.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "_prs": {
+   "liste": [
+    {
+     "n": 1,
+     "t": "Prototype de carte hexagonale : biomes, héros et caméra",
+     "fusion": "2026-12-01"
+    },
+    {
+     "n": 2,
+     "t": "Socle de J1 : hasard, fiches de l'app, horloge, sauvegarde, création du héros et moteur de combat",
+     "fusion": "2026-12-01"
+    },
+    {
+     "n": 3,
+     "t": "J1 : progression des héros et sauvegarde continue",
+     "fusion": "2026-12-09"
+    },
+    {
+     "n": 4,
+     "t": "Plan de combat selon le type de case",
+     "fusion": "2026-12-09"
+    },
+    {
+     "n": 5,
+     "t": "Donjon : portes, couloirs, fosses ; Bouclier, Sommeil et grimoire du Magicien",
+     "fusion": "2026-12-09"
+    },
+    {
+     "n": 6,
+     "t": "Armure de mage, écran du repos long, concentration et réveil",
+     "fusion": "2026-12-10"
+    },
+    {
+     "n": 7,
+     "t": "Écarts relevés par [01] et jauge R15 de [03]",
+     "fusion": "2026-12-10"
+    },
+    {
+     "n": 8,
+     "t": "Combat aux rangs 5 et 10 : Attaque supplémentaire, grimoire, sorts à jet d'attaque",
+     "fusion": "2026-12-10"
+    },
+    {
+     "n": 9,
+     "t": "Inventaire R11 et dons de palier",
+     "fusion": "2026-12-10"
+    },
+    {
+     "n": 10,
+     "t": "Écrans Inventaire et Dons de palier",
+     "fusion": "2026-12-10"
+    },
+    {
+     "n": 11,
+     "t": "Objets de base et trésor de [05]",
+     "fusion": "2026-12-10"
+    },
+    {
+     "n": 12,
+     "t": "Compagnons à la solde ou à la part",
+     "fusion": "2026-12-10"
+    },
+    {
+     "n": 13,
+     "t": "Roublard V1 et recettes de capacités de [02]",
+     "fusion": "2026-12-10"
+    },
+    {
+     "n": 14,
+     "t": "Clerc, Rôdeur et Occultiste V1 : soins et renforts de sort",
+     "fusion": "2026-12-10"
+    },
+    {
+     "n": 15,
+     "t": "Repos : PV, dés de vie et charges (écarts E1 à E3)",
+     "fusion": "2026-12-10"
+    },
+    {
+     "n": 16,
+     "t": "Rations, épuisement et XP de combat ×2 (écarts E4 et E5)",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 17,
+     "t": "Marche : attendre et garder ses points devant une case trop chère",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 18,
+     "t": "Vision, lieux cachés, Explorer et Fourrager (écarts E6 et E9)",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 19,
+     "t": "Errants, agressifs de jour et repos interrompu (écart E7)",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 20,
+     "t": "Niveau normal du jour et conseil d'entrée d'anneau",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 21,
+     "t": "Classes en D&D 2024 jusqu'au niveau D&D 10",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 22,
+     "t": "Trésor chiffré et objets magiques de [05]",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 23,
+     "t": "Import de l'export du 14 décembre (capacités 2024)",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 24,
+     "t": "Cas de test de progression de [03]",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 25,
+     "t": "Banc d'essai des combats de test de [02]",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 26,
+     "t": "Pouvoirs des monstres de [02]",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 27,
+     "t": "Combats de test de [02] : archers, Marque du chasseur, allonge",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 28,
+     "t": "Profils d'IA des monstres de [02]",
+     "fusion": "2026-12-14"
+    },
+    {
+     "n": 29,
+     "t": "Options de la Progression de [03] en drapeaux A, B ou C",
+     "fusion": "2026-12-14"
+    }
+   ],
+   "releve": "2026-12-14",
+   "derniere": "2026-12-14",
+   "tests": "348",
+   "branche": "main",
+   "resume": "29 PR fusionnées dans main ; 348 tests verts annoncés par [06] après les PR #27 et #28.",
+   "note": "Les dates de fusion et la liste viennent de GitHub (relevé du 14 décembre). Le nombre de tests vient des comptes rendus de [06] : il n'a pas été relancé ici. La PR #29 n'annonce pas de nouveau total."
+  },
+  "J-CONCEPTION": {
+   "type": "jalon",
+   "ordre": 1,
+   "titre": "Règles et conception",
+   "resume": "Règles, contenu et choix de la V1, répartis entre les fils [00] à [05].",
+   "fil": "00",
+   "dev": "encours",
+   "importance": 1,
+   "source": "Étapes du projet (app) et document Règles du jeu, révision 218",
+   "url": "https://claude.ai/artifact/28Z5TEfvSDwXYQ7WGh1kPm",
+   "lien": "regles",
+   "detail": "Conception en cours : sur 278 règles relevées dans le document de référence, 83 sont Validées. Ce jalon suit le travail de conception, pas le code.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "J-CARTE": {
+   "type": "jalon",
+   "ordre": 2,
+   "titre": "Prototype de carte et déplacements",
+   "resume": "Carte hexagonale, biomes, héros et caméra.",
+   "fil": "06",
+   "dev": "termine",
+   "importance": 2,
+   "source": "PR #1 fusionnée le 1er décembre",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/1",
+   "preuves": [
+    {
+     "l": "PR #1 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/1"
+    }
+   ],
+   "lien": "dev",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "J-J1": {
+   "type": "jalon",
+   "ordre": 3,
+   "titre": "Tranche jouable J1",
+   "resume": "Carte 30×30, un héros, un donjon, une quête, sauvegarde.",
+   "fil": "06",
+   "dev": "averifier",
+   "importance": 1,
+   "rang": null,
+   "source": "PR #2 et #3 ([06]) ; Étapes du projet",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/3",
+   "preuves": [
+    {
+     "l": "PR #2 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/2"
+    },
+    {
+     "l": "PR #3 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/3"
+    }
+   ],
+   "qualite": "averifier",
+   "lien": "dev",
+   "detail": "Les PR #2 et #3 annoncent les 9 étapes de J1, la quête de [04] et une sauvegarde testée sur une partie complète (9 décembre). Aucun message ne déclare J1 terminée et la case reste décochée dans les étapes du projet : statut à confirmer.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "J-COMBAT": {
+   "type": "jalon",
+   "ordre": 4,
+   "titre": "Combat au tour par tour",
+   "resume": "Moteur, écran minimal, sorts, capacités, lumière, pouvoirs des monstres.",
+   "fil": "06",
+   "dev": "encours",
+   "importance": 1,
+   "source": "PR #2, #4 à #8, #13, #14, #25 à #28",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/28",
+   "preuves": [
+    {
+     "l": "PR #2 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/2"
+    },
+    {
+     "l": "PR #4 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/4"
+    },
+    {
+     "l": "PR #8 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/8"
+    },
+    {
+     "l": "PR #14 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/14"
+    },
+    {
+     "l": "PR #26 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/26"
+    },
+    {
+     "l": "PR #28 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/28"
+    }
+   ],
+   "lien": "dev",
+   "detail": "Moteur et écran minimal en place ; sorts et capacités des 6 classes V1 de base ; banc d'essai des 33 combats de test de [02] (8 dans la tolérance au dernier relevé). Beaucoup de valeurs restent Provisoires.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "J-PERSOS": {
+   "type": "jalon",
+   "ordre": 5,
+   "titre": "Personnages, progression et inventaire",
+   "resume": "Progression, inventaire R11, dons de palier, classes D&D 2024.",
+   "fil": "06",
+   "dev": "encours",
+   "importance": 2,
+   "source": "PR #3, #9, #10, #21, #24, #29",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/29",
+   "preuves": [
+    {
+     "l": "PR #9 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/9"
+    },
+    {
+     "l": "PR #10 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/10"
+    },
+    {
+     "l": "PR #21 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/21"
+    },
+    {
+     "l": "PR #24 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/24"
+    },
+    {
+     "l": "PR #29 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/29"
+    }
+   ],
+   "lien": "dev",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "J-IA": {
+   "type": "jalon",
+   "ordre": 6,
+   "titre": "IA des monstres",
+   "resume": "Profils de [02] : achever, rôle, cibles, moral, repli.",
+   "fil": "06",
+   "dev": "encours",
+   "importance": 2,
+   "source": "PR #28 fusionnée le 14 décembre",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/28",
+   "preuves": [
+    {
+     "l": "PR #28 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/28"
+    }
+   ],
+   "lien": "dev",
+   "detail": "Reste à coder dans les profils : engagement, poursuite, protection, reddition, repaire, suite d'une victoire.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "J-VILLE": {
+   "type": "jalon",
+   "ordre": 7,
+   "titre": "Ville et base",
+   "resume": "Bâtiments, fabrication, raids, commerce de la ville V1.",
+   "fil": "06",
+   "dev": "afaire",
+   "importance": 2,
+   "source": "File de [06] (PR #9) ; marchand et compagnons déjà codés (PR #11, #12)",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/12",
+   "preuves": [
+    {
+     "l": "PR #11 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/11"
+    },
+    {
+     "l": "PR #12 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/12"
+    }
+   ],
+   "lien": "dev",
+   "detail": "La ville V1 de [05] est dans la file de [06]. Seuls le marchand, le trésor et les compagnons sont codés.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "J-CONTENU": {
+   "type": "jalon",
+   "ordre": 8,
+   "titre": "Contenu du jeu",
+   "resume": "Saisir les données à partir des fiches.",
+   "fil": "06",
+   "dev": "encours",
+   "importance": 3,
+   "qualite": "nonverifie",
+   "source": "PR #2 (importeur des fiches) et #23 (import du 14 décembre)",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/23",
+   "preuves": [
+    {
+     "l": "PR #2 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/2"
+    },
+    {
+     "l": "PR #23 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/23"
+    }
+   ],
+   "lien": "dev",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "J-GRAPH": {
+   "type": "jalon",
+   "ordre": 9,
+   "titre": "Graphismes et son",
+   "resume": "Sprites, tuiles, interface, musique et effets.",
+   "dev": "afaire",
+   "importance": 3,
+   "source": "Étapes du projet (app)",
+   "lien": "projet",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "J-MODES": {
+   "type": "jalon",
+   "ordre": 10,
+   "titre": "Modes de jeu",
+   "resume": "D'abord le solo avec quêtes, puis le 1 contre 1.",
+   "dev": "afaire",
+   "importance": 3,
+   "source": "Étapes du projet (app)",
+   "lien": "projet",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "J-SORTIE": {
+   "type": "jalon",
+   "ordre": 11,
+   "titre": "Tests, équilibrage et sortie",
+   "resume": "Régler les valeurs, sortir, suivre en patchs.",
+   "dev": "afaire",
+   "importance": 3,
+   "source": "Étapes du projet (app)",
+   "lien": "projet",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "T-06-MESURE": {
+   "type": "tache",
+   "titre": "Mesurer les 33 combats de test avec les profils d'IA",
+   "resume": "Arrêtée à 11 sur 33, rapport des écarts pour [02].",
+   "fil": "06",
+   "dev": "bloque",
+   "importance": 1,
+   "rang": 1,
+   "source": "[06], 14 décembre 6 h 56 : en pause à la demande d'Alexandre",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGTXzE3yq79btbyURmgHgJDz",
+   "detail": "Bloquée par la pause du fil [06]. Les réponses de [02] (fin de rang, paquetages, T05 à T07, T21, T24, T29) attendent ce nouveau passage.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "T-02-ECARTS": {
+   "type": "tache",
+   "titre": "Analyser les écarts des combats de test",
+   "resume": "T05 à T07, T21, T24 (minimum de dégâts), T29.",
+   "fil": "02",
+   "dev": "bloque",
+   "importance": 1,
+   "deps": [
+    "T-06-MESURE"
+   ],
+   "source": "[02] → [06], 14 décembre 6 h 03",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGHDDmyuyLXqg3Dtf8M1UmyM",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "T-06-AFFINITE": {
+   "type": "tache",
+   "titre": "Affinité des compagnons",
+   "resume": "Code et 7 tests sur la branche, suite complète et fusion à faire.",
+   "fil": "06",
+   "dev": "encours",
+   "importance": 2,
+   "rang": 3,
+   "source": "[06], 14 décembre 6 h 56",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGTXzE3yq79btbyURmgHgJDz",
+   "detail": "En pause. Non fusionnée : ne pas la compter comme terminée.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "T-06-FILE": {
+   "type": "tache",
+   "titre": "Suite de la file technique",
+   "resume": "Bonus de solde, voyages et saisons, écrans de fin de journée et de montée de niveau, ville V1.",
+   "fil": "06",
+   "dev": "afaire",
+   "importance": 2,
+   "source": "[06], 14 décembre 6 h 56",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGTXzE3yq79btbyURmgHgJDz",
+   "deps": [
+    "T-06-AFFINITE"
+   ],
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "T-06-PROFILS": {
+   "type": "tache",
+   "titre": "Compléter les profils d'IA",
+   "resume": "Engagement, poursuite, protection, reddition, repaire, après victoire.",
+   "fil": "06",
+   "dev": "afaire",
+   "importance": 2,
+   "source": "[06] → [00], 14 décembre 6 h 35",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkG7JEDaVWvyaPcNPPZXqDRrw",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "T-03-DRAPEAUX": {
+   "type": "tache",
+   "titre": "Coder les 11 points ouverts de la Progression en options A, B ou C",
+   "resume": "Option A par défaut, une lettre à changer quand tu tranches.",
+   "fil": "06",
+   "dev": "termine",
+   "importance": 2,
+   "source": "PR #29 fusionnée le 14 décembre",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/29",
+   "preuves": [
+    {
+     "l": "PR #29 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/29"
+    }
+   ],
+   "regle": "propose",
+   "provisoire": true,
+   "detail": "Codés : courbe, sources d'XP, XP selon la difficulté, arrivée des compagnons, prix de résurrection, prime, dons de palier, murs. Restent à faire : niveaux B et C, jauge, histoires.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "T-03-RESTE": {
+   "type": "tache",
+   "titre": "Progression : niveaux B et C, jauge, histoires",
+   "resume": "Points 1, 5 et 6 : drapeau lu seulement.",
+   "fil": "06",
+   "dev": "afaire",
+   "importance": 3,
+   "deps": [
+    "T-03-DRAPEAUX"
+   ],
+   "source": "[06] → [00], 14 décembre 6 h 48",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkG7JEDaVWvyaPcNPPZXqDRrw",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "T-00-REPORT": {
+   "type": "tache",
+   "titre": "Reporter les dernières décisions dans les documents",
+   "resume": "Tâche de [00] ; D3 attendait ta réponse au 1er décembre.",
+   "fil": "00",
+   "dev": "averifier",
+   "importance": 2,
+   "rang": 2,
+   "qualite": "averifier",
+   "source": "Étapes du projet (app), note du 1er décembre",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkG7JEDaVWvyaPcNPPZXqDRrw",
+   "detail": "L'état de D3 depuis le 1er décembre n'a pas été retrouvé dans les messages relus. Le fil [00] est arrêté (limite d'usage atteinte le 14 décembre à 3 h 28).",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "D-1201-D1": {
+   "type": "decision",
+   "titre": "Difficulté : Héroïque par défaut, Récit en option",
+   "fil": "00",
+   "regle": "valide",
+   "date": "2026-12-01",
+   "source": "Étapes du projet : D1 tranchée le 1er décembre",
+   "lien": "regles",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "D-1201-D2": {
+   "type": "decision",
+   "titre": "Grille de combat en carrés",
+   "fil": "00",
+   "regle": "valide",
+   "date": "2026-12-01",
+   "source": "Étapes du projet : D2 tranchée le 1er décembre",
+   "lien": "regles",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "D-1201-D4": {
+   "type": "decision",
+   "titre": "12 monstres D4 à choisir, en V1",
+   "fil": "05",
+   "regle": "valide",
+   "date": "2026-12-01",
+   "source": "Étapes du projet et Règles du jeu (« Validé (D4, 1er décembre) »)",
+   "url": "https://claude.ai/artifact/28Z5TEfvSDwXYQ7WGh1kPm",
+   "lien": "regles",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "D-1209-FUSION": {
+   "type": "decision",
+   "titre": "Les PR sont fusionnées sans attendre ta relecture",
+   "fil": "06",
+   "regle": "valide",
+   "date": "2026-12-09",
+   "source": "Étapes du projet : accord d'Alexandre du 9 décembre",
+   "lien": "dev",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "D-Q1-CASE": {
+   "type": "decision",
+   "titre": "Devant une case trop chère, le groupe attend et garde ses points",
+   "fil": "01",
+   "regle": "valide",
+   "date": "2026-12-13",
+   "source": "[01], 14 décembre 1 h 07 : « J'ai reporté ta décision sur Q1 »",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGK2MiHXuUiSpjHAgA2gQGcq",
+   "preuves": [
+    {
+     "l": "PR #17 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/17"
+    }
+   ],
+   "qualite": "nonverifie",
+   "detail": "Date exacte de ta réponse non retrouvée : avant le 14 décembre. Codée dans la PR #17.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "D-2024": {
+   "type": "decision",
+   "titre": "Classes V1 en D&D 2024",
+   "fil": "03",
+   "regle": "valide",
+   "date": "2026-12-13",
+   "source": "[03], 14 décembre 1 h 09 : « comme tu l'as choisi »",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGFV73gWSB7r6mAqMVNfkXNw",
+   "preuves": [
+    {
+     "l": "PR #21 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/21"
+    }
+   ],
+   "qualite": "nonverifie",
+   "detail": "Le choix est le tien ; les tables qui en découlent (100 niveaux, écran de montée de niveau) restent Provisoires.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "D-REPOS": {
+   "type": "decision",
+   "titre": "Repos joué action par action, repos interrompu",
+   "fil": "01",
+   "regle": "valide",
+   "date": "2026-12-13",
+   "source": "Étapes du projet (PR #18 et #19, « Validé »)",
+   "preuves": [
+    {
+     "l": "PR #19 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/19"
+    }
+   ],
+   "qualite": "nonverifie",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "D-VIE": {
+   "type": "decision",
+   "titre": "Une seule vie pour le héros",
+   "fil": "03",
+   "regle": "valide",
+   "date": "2026-12-01",
+   "source": "Étapes du projet ([03] : « une seule vie Validée »)",
+   "qualite": "nonverifie",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "D-1214-PAUSE": {
+   "type": "decision",
+   "titre": "Mettre le fil technique [06] en pause",
+   "fil": "06",
+   "regle": "valide",
+   "date": "2026-12-14",
+   "source": "Ton message « pause » dans [06], 14 décembre 6 h 56",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGTXzE3yq79btbyURmgHgJDz",
+   "deps": [],
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "Q-01-XP2": {
+   "type": "question",
+   "arbitrage": true,
+   "titre": "Doubler l'XP de combat en gardant le partage ?",
+   "resume": "Recommandé par [01] ; ×2 est déjà codé en Provisoire.",
+   "fil": "01",
+   "regle": "propose",
+   "provisoire": true,
+   "importance": 1,
+   "etat": "ouvert",
+   "source": "[01], 14 décembre 1 h 07 (Q2)",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGK2MiHXuUiSpjHAgA2gQGcq",
+   "preuves": [
+    {
+     "l": "PR #16 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/16"
+    }
+   ],
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "Q-03-PLAFOND": {
+   "type": "question",
+   "arbitrage": true,
+   "titre": "Comment plafonner la V1 plus bas ?",
+   "resume": "3 lectures préparées ; [03] recommande de limiter les sorts au niveau 5.",
+   "fil": "03",
+   "regle": "propose",
+   "importance": 1,
+   "etat": "ouvert",
+   "source": "[03], 14 décembre 1 h 09 ; carte posée par [00]",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGFV73gWSB7r6mAqMVNfkXNw",
+   "detail": "Les sorts sont déjà plafonnés au niveau 5 dans le code, en Provisoire (PR #24).",
+   "preuves": [
+    {
+     "l": "PR #24 fusionnée",
+     "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/24"
+    }
+   ],
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "Q-03-OPTIONS": {
+   "type": "question",
+   "arbitrage": true,
+   "titre": "Trancher les 11 points ouverts de la Progression",
+   "resume": "Option A appliquée par défaut, rien n'est Validé.",
+   "fil": "03",
+   "regle": "propose",
+   "provisoire": true,
+   "importance": 2,
+   "etat": "ouvert",
+   "source": "[06] → [00], 14 décembre 6 h 48",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkG7JEDaVWvyaPcNPPZXqDRrw",
+   "deps": [
+    "T-03-DRAPEAUX"
+   ],
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "Q-04-FINALE": {
+   "type": "question",
+   "arbitrage": true,
+   "titre": "Fenêtres de tension et finale",
+   "resume": "Fenêtres élargies et finale à chances égales entre les 3 invasions V1.",
+   "fil": "04",
+   "regle": "adecider",
+   "importance": 2,
+   "etat": "ouvert",
+   "source": "[04], 14 décembre 1 h 02 ; Règles du jeu (seule règle « À décider »)",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGTSmiFm3Be37njvQMrk6v3M",
+   "detail": "Le document signale aussi que La faille est citée comme finale possible alors qu'elle n'est pas une invasion V1.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "Q-00-D3": {
+   "type": "question",
+   "arbitrage": true,
+   "titre": "Décision D3 du plan directeur",
+   "resume": "En attente au 1er décembre ; état actuel non retrouvé.",
+   "fil": "00",
+   "regle": "adecider",
+   "importance": 3,
+   "etat": "ouvert",
+   "qualite": "averifier",
+   "source": "Étapes du projet, note du 1er décembre",
+   "url": "https://claude.ai/artifact/PugfctUAQ7wnxeGPpZPeKz",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "Q-STATUT-PROV": {
+   "type": "question",
+   "arbitrage": true,
+   "titre": "Que devient le statut « Provisoire » ?",
+   "resume": "21 règles du document l'utilisent, mais il n'est pas dans tes 4 statuts.",
+   "fil": "principal",
+   "regle": "adecider",
+   "importance": 2,
+   "etat": "ouvert",
+   "qualite": "aarbitrer",
+   "source": "Document Règles du jeu (révision 218) et ta consigne du 14 décembre",
+   "url": "https://claude.ai/artifact/28Z5TEfvSDwXYQ7WGh1kPm",
+   "infos": [
+    {
+     "texte": "Statuts des règles : Validé, D&D, Proposé, À décider.",
+     "source": "Ta consigne de refonte de l'app",
+     "date": "2026-12-14"
+    },
+    {
+     "texte": "« Provisoire » sert pour une valeur codée en attendant ta décision ; 21 règles le portent, mais la légende du document ne le définit pas.",
+     "source": "Règles du jeu, révision 218 ; fiches de lancement des fils",
+     "date": "2026-11-30"
+    }
+   ],
+   "detail": "En attendant ton choix, l'app affiche ces règles en « Proposé » avec la mention « provisoire ».",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "Q-05-MARCHAND": {
+   "type": "question",
+   "titre": "Le commerce ne coûte ni ordre ni action",
+   "resume": "Partout où il y a un marchand ; stock renouvelé chaque semaine.",
+   "fil": "05",
+   "regle": "propose",
+   "importance": 3,
+   "etat": "ouvert",
+   "source": "[05] et [01], 14 décembre 1 h 04",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGB7C2ig87gyjFUTvbwSa4HY",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "Q-04-TEXTES": {
+   "type": "question",
+   "titre": "Textes des compagnons, des 11 conseils et des événements économiques",
+   "resume": "Proposés, transmis à [00].",
+   "fil": "04",
+   "regle": "propose",
+   "importance": 3,
+   "etat": "ouvert",
+   "source": "[04], 14 décembre 1 h 02",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkGTSmiFm3Be37njvQMrk6v3M",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14",
+   "qualite": "verifie"
+  },
+  "A-REGLES-COPIE": {
+   "type": "alerte",
+   "a_type": "ancien",
+   "titre": "La copie des règles de l'app était en retard sur le document",
+   "fil": "principal",
+   "importance": 1,
+   "etat": "resolu",
+   "qualite": "remplace",
+   "source": "Comparaison du 14 décembre",
+   "url": "https://claude.ai/artifact/28Z5TEfvSDwXYQ7WGh1kPm",
+   "infos": [
+    {
+     "texte": "Copie dans l'app : 213 règles, 15 parties, 4 statuts.",
+     "source": "App de suivi",
+     "date": "2026-12-07"
+    },
+    {
+     "texte": "Document Règles du jeu : 278 règles relevées dans 22 parties, dont 21 « Provisoire », mentions jusqu'au 14 décembre.",
+     "source": "Règles du jeu, révision 218",
+     "date": "2026-12-14"
+    }
+   ],
+   "resolution": "Le document fait foi. Remplacé le 14 décembre par un relevé daté ; l'ancienne copie reste consultable en archive.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "A-J1": {
+   "type": "alerte",
+   "a_type": "non_confirme",
+   "titre": "La tranche J1 est-elle terminée ?",
+   "fil": "06",
+   "importance": 1,
+   "etat": "ouvert",
+   "qualite": "averifier",
+   "deps": [
+    "J-J1"
+   ],
+   "infos": [
+    {
+     "texte": "Tâche « Tranche jouable J1 » non cochée.",
+     "source": "Étapes du projet (app)",
+     "date": "2026-12-01"
+    },
+    {
+     "texte": "Les 9 étapes de J1, la quête et une sauvegarde testée sur une partie complète sont annoncées.",
+     "source": "PR #3 ([06])",
+     "date": "2026-12-09"
+    }
+   ],
+   "source": "Étapes du projet et PR #3",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/3",
+   "resolution": "Aucune source ne déclare J1 terminée : statut « À vérifier » en attendant [06].",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "A-ETAPES": {
+   "type": "alerte",
+   "a_type": "ancien",
+   "titre": "Les tâches de l'étape « Mécaniques » ne suivent plus le code",
+   "fil": "06",
+   "importance": 2,
+   "etat": "ouvert",
+   "qualite": "obsolete",
+   "infos": [
+    {
+     "texte": "Personnages et inventaire, IA des monstres : non cochés ; combat : « sorts du joueur à venir ».",
+     "source": "Étapes du projet (app)",
+     "date": "2026-12-01"
+    },
+    {
+     "texte": "Inventaire R11, sorts des classes V1 et profils d'IA fusionnés.",
+     "source": "PR #9, #13, #14, #28",
+     "date": "2026-12-14"
+    }
+   ],
+   "source": "Étapes du projet et GitHub",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/28",
+   "resolution": "Les jalons du suivi remplacent cette liste ; elle reste visible dans Projet, vue d'origine.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "A-ENCOURS": {
+   "type": "alerte",
+   "a_type": "ancien",
+   "titre": "Le texte « En ce moment » date du 30 novembre",
+   "fil": "principal",
+   "importance": 3,
+   "etat": "resolu",
+   "qualite": "obsolete",
+   "infos": [
+    {
+     "texte": "« Le prototype de carte attend le Push. »",
+     "source": "App, page Avancement",
+     "date": "2026-11-30"
+    },
+    {
+     "texte": "Prototype fusionné dans main.",
+     "source": "PR #1",
+     "date": "2026-12-01"
+    }
+   ],
+   "source": "App et GitHub",
+   "url": "https://github.com/Wezaem0n/jeu-fantasy/pull/1",
+   "resolution": "Remplacé par la Synthèse ; le texte reste visible avec la mention « ancien ».",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "A-POURCENT": {
+   "type": "alerte",
+   "a_type": "verification",
+   "titre": "Pourcentage global d'avancement retiré",
+   "fil": "principal",
+   "importance": 2,
+   "etat": "resolu",
+   "qualite": "remplace",
+   "infos": [
+    {
+     "texte": "« Projet avancé à X % » : moyenne des 6 étapes, une tâche en cours comptant pour moitié.",
+     "source": "App, avant refonte",
+     "date": "2026-12-14"
+    }
+   ],
+   "source": "Ta consigne du 14 décembre",
+   "resolution": "Remplacé par trois mesures séparées et explicites : règles par statut, jalons par avancement, contenu par priorité.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "A-STATUT-PROV": {
+   "type": "alerte",
+   "a_type": "contradiction",
+   "titre": "Statut « Provisoire » hors des 4 statuts de règle",
+   "fil": "principal",
+   "importance": 2,
+   "etat": "ouvert",
+   "qualite": "aarbitrer",
+   "deps": [
+    "Q-STATUT-PROV"
+   ],
+   "source": "Règles du jeu et ta consigne",
+   "url": "https://claude.ai/artifact/28Z5TEfvSDwXYQ7WGh1kPm",
+   "resolution": "À arbitrer : voir la question correspondante.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "A-SOURCES": {
+   "type": "alerte",
+   "a_type": "source_manquante",
+   "titre": "Historiques des fils relus en partie seulement",
+   "fil": "principal",
+   "importance": 3,
+   "etat": "ouvert",
+   "qualite": "averifier",
+   "source": "Refonte du 14 décembre",
+   "detail": "Pour cette refonte : derniers messages des fils [00] à [06], document Règles du jeu, dépôt GitHub. Le chat principal et les historiques complets n'ont pas été relus : les décisions marquées « non vérifié récemment » peuvent avoir une date approximative.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "A-MALEFICE": {
+   "type": "alerte",
+   "a_type": "verification",
+   "titre": "L'Occultiste n'a plus Maléfice",
+   "fil": "02",
+   "importance": 3,
+   "etat": "ouvert",
+   "qualite": "averifier",
+   "source": "[06] → [00], 14 décembre 6 h 35",
+   "url": "https://claude.ai/code/project/chan_01XPvmBLVvKTkbu4gG7CShkG?thread=cmsg_01XPvmBLVvKTkbu4gG7CShkG7JEDaVWvyaPcNPPZXqDRrw",
+   "infos": [
+    {
+     "texte": "Les combats de test de [02] donnent Maléfice à l'Occultiste dès le niveau 1.",
+     "source": "[02] → [06]",
+     "date": "2026-12-14"
+    },
+    {
+     "texte": "Le sort est hors SRD (licence WotC), absent du catalogue, retiré du kit.",
+     "source": "[06]",
+     "date": "2026-12-14"
+    }
+   ],
+   "resolution": "Question posée par [06] à [02]. Pas encore de réponse relue.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "A-REGLES-FINALE": {
+   "type": "alerte",
+   "a_type": "contradiction",
+   "titre": "La faille citée comme finale possible",
+   "fil": "04",
+   "importance": 3,
+   "etat": "ouvert",
+   "qualite": "aarbitrer",
+   "deps": [
+    "Q-04-FINALE"
+   ],
+   "source": "Règles du jeu, partie « Les fenêtres de tension »",
+   "url": "https://claude.ai/artifact/28Z5TEfvSDwXYQ7WGh1kPm",
+   "resolution": "Signalé par le document lui-même ; dépend de ta réponse sur la finale.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  },
+  "A-MAJ": {
+   "type": "alerte",
+   "a_type": "ancien",
+   "titre": "« Mis à jour le 30 novembre (soir) » dans les repères du projet",
+   "fil": "principal",
+   "importance": 3,
+   "etat": "resolu",
+   "qualite": "obsolete",
+   "source": "App, page Avancement",
+   "resolution": "La date de mise à jour du suivi est maintenant affichée en tête de la Synthèse.",
+   "maj": "2026-12-14T06:45:00Z",
+   "verif": "2026-12-14"
+  }
+ },
+ "journal": [
+  {
+   "t": "2026-12-14T06:45:00Z",
+   "ref": "",
+   "titre": "Refonte de l'app : 7 rubriques, Synthèse, suivi et historique",
+   "avant": "Avancement, Règles, Catalogue, Fiches",
+   "apres": "Synthèse, Projet, Règles et décisions, Catalogue, Atelier, Développement, Historique et qualité",
+   "source": "Fil « Refondre l'app de suivi du jeu »",
+   "par": "claude"
+  },
+  {
+   "t": "2026-12-14T07:29:00Z",
+   "ref": "A-REGLES-COPIE",
+   "titre": "Règles : relevé du document (révision 218) à la place de la copie du 7 décembre",
+   "avant": "213 règles",
+   "apres": "278 règles",
+   "source": "Règles du jeu",
+   "par": "claude"
+  },
+  {
+   "t": "2026-12-14T07:28:00Z",
+   "ref": "A-POURCENT",
+   "titre": "Pourcentage global d'avancement retiré",
+   "avant": "Projet avancé à X %",
+   "apres": "3 mesures séparées",
+   "source": "Consigne du 14 décembre",
+   "par": "claude"
+  },
+  {
+   "t": "2026-12-14T06:56:00Z",
+   "ref": "D-1214-PAUSE",
+   "titre": "Fil [06] mis en pause",
+   "avant": "En cours",
+   "apres": "En pause",
+   "source": "Message d'Alexandre dans [06]",
+   "par": "claude"
+  },
+  {
+   "t": "2026-12-14T05:48:46Z",
+   "ref": "T-03-DRAPEAUX",
+   "titre": "PR #29 fusionnée : 11 points de la Progression en options A, B ou C",
+   "avant": "À faire",
+   "apres": "Terminé",
+   "source": "GitHub",
+   "par": "claude"
+  },
+  {
+   "t": "2026-12-14T05:34:35Z",
+   "ref": "J-IA",
+   "titre": "PR #28 fusionnée : profils d'IA des monstres",
+   "avant": "À faire",
+   "apres": "En cours",
+   "source": "GitHub",
+   "par": "claude"
+  },
+  {
+   "t": "2026-12-14T05:24:31Z",
+   "ref": "J-COMBAT",
+   "titre": "PR #27 fusionnée : archers, Marque du chasseur, allonge (348 tests)",
+   "avant": "",
+   "apres": "",
+   "source": "GitHub et [06]",
+   "par": "claude"
+  },
+  {
+   "t": "2026-12-14T01:07:00Z",
+   "ref": "D-Q1-CASE",
+   "titre": "Q1 reportée : le groupe attend devant une case trop chère",
+   "avant": "Proposé",
+   "apres": "Validé",
+   "source": "[01]",
+   "par": "claude"
+  },
+  {
+   "t": "2026-12-14T01:09:00Z",
+   "ref": "D-2024",
+   "titre": "Classes V1 passées en D&D 2024",
+   "avant": "",
+   "apres": "Validé (choix), tables Provisoires",
+   "source": "[03]",
+   "par": "claude"
+  }
+ ]
+}

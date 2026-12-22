@@ -1,0 +1,215 @@
+{
+ "_regle": "Dons de palier (Provisoire, fil [03], 9 décembre) : au niveau 10, 20, ..., 100, le héros choisit 1 don dans la liste de son palier. Chaque don donne +1 à une caractéristique (plafond 20, sauf Nom immortel) et un petit effet. Les effets restent dans l'échelle D&D : jamais d'attaque en plus, pas de dégâts bruts. Un don déjà pris ne se reprend pas. Changer un don de palier : le service payant prévu par la Progression (20 po × palier²).",
+ "paliers": [
+  {
+   "niveau": 10,
+   "titre": "Novice",
+   "dons": [
+    {
+     "nom": "Endurci",
+     "caracteristique": "+1 Constitution",
+     "effet": "+1 PV max par rang atteint, et à chaque rang suivant"
+    },
+    {
+     "nom": "Vif",
+     "caracteristique": "+1 Dextérité",
+     "effet": "+1 à l'initiative"
+    },
+    {
+     "nom": "Studieux",
+     "caracteristique": "+1 Intelligence ou Sagesse",
+     "effet": "maîtrise d'une compétence"
+    }
+   ]
+  },
+  {
+   "niveau": 20,
+   "titre": "Aguerri",
+   "dons": [
+    {
+     "nom": "Marcheur",
+     "caracteristique": "+1 Constitution",
+     "effet": "avantage aux sauvegardes contre l'épuisement"
+    },
+    {
+     "nom": "Œil exercé",
+     "caracteristique": "+1 Sagesse",
+     "effet": "+2 en Perception passive (le plafond de l'étape reste +5 au total)"
+    },
+    {
+     "nom": "Main sûre",
+     "caracteristique": "+1 Force ou Dextérité",
+     "effet": "dégainer, rengainer ou recharger une arme sans action"
+    }
+   ]
+  },
+  {
+   "niveau": 30,
+   "titre": "Héros local",
+   "dons": [
+    {
+     "nom": "Figure locale",
+     "caracteristique": "+1 Charisme",
+     "effet": "+10 % de réputation gagnée auprès de la faction de sa capitale"
+    },
+    {
+     "nom": "Récupération",
+     "caracteristique": "+1 Constitution",
+     "effet": "1 fois par repos court, dépenser un dé de vie en action bonus"
+    },
+    {
+     "nom": "Tacticien",
+     "caracteristique": "+1 Intelligence",
+     "effet": "les alliés à 9 m ou moins gagnent +1 à l'initiative"
+    }
+   ]
+  },
+  {
+   "niveau": 40,
+   "titre": "Champion",
+   "dons": [
+    {
+     "nom": "Garde du champion",
+     "caracteristique": "+1 Force ou Constitution",
+     "effet": "réaction, 1 fois par repos court : réduire les dégâts d'un coup de 1d6 + maîtrise"
+    },
+    {
+     "nom": "Esprit d'acier",
+     "caracteristique": "+1 Sagesse ou Charisme",
+     "effet": "avantage aux sauvegardes contre l'effroi"
+    },
+    {
+     "nom": "Pas léger",
+     "caracteristique": "+1 Dextérité",
+     "effet": "+1,5 m de déplacement sur le plan"
+    }
+   ]
+  },
+  {
+   "niveau": 50,
+   "titre": "Héros du royaume",
+   "dons": [
+    {
+     "nom": "Renommée",
+     "caracteristique": "+1 Charisme",
+     "effet": "prime des candidats d'auberge −10 %"
+    },
+    {
+     "nom": "Résolution",
+     "caracteristique": "+1 au choix",
+     "effet": "maîtrise d'un jet de sauvegarde de plus"
+    },
+    {
+     "nom": "Vétéran des donjons",
+     "caracteristique": "+1 Sagesse ou Intelligence",
+     "effet": "avantage pour repérer les pièges et les portes secrètes"
+    }
+   ]
+  },
+  {
+   "niveau": 60,
+   "titre": "Maître",
+   "dons": [
+    {
+     "nom": "Frappe de maître",
+     "caracteristique": "+1 Force ou Dextérité",
+     "effet": "1 fois par tour, relancer un dé de dégâts d'arme qui fait 1 ou 2"
+    },
+    {
+     "nom": "Concentration de maître",
+     "caracteristique": "+1 Intelligence, Sagesse ou Charisme",
+     "effet": "avantage aux sauvegardes de concentration"
+    },
+    {
+     "nom": "Commandant",
+     "caracteristique": "+1 Charisme",
+     "effet": "+5 % au moral et à la loyauté des soldats menés (s'ajoute à l'étape Commandement)"
+    }
+   ]
+  },
+  {
+   "niveau": 70,
+   "titre": "Grand maître",
+   "dons": [
+    {
+     "nom": "Inébranlable",
+     "caracteristique": "+1 Constitution",
+     "effet": "avantage aux sauvegardes contre charmé et effrayé"
+    },
+    {
+     "nom": "Économie de mana",
+     "caracteristique": "+1 caractéristique d'incantation",
+     "effet": "1 fois par repos long, un sort de niveau 1 à 3 coûte 0 mana"
+    },
+    {
+     "nom": "Insaisissable",
+     "caracteristique": "+1 Dextérité",
+     "effet": "les attaques d'opportunité contre lui ont le désavantage"
+    }
+   ]
+  },
+  {
+   "niveau": 80,
+   "titre": "Légende",
+   "dons": [
+    {
+     "nom": "Légende vivante",
+     "caracteristique": "+1 Charisme",
+     "effet": "les ennemis font leur test de moral avec désavantage"
+    },
+    {
+     "nom": "Corps de légende",
+     "caracteristique": "+1 Force ou Constitution",
+     "effet": "+1 dé de vie"
+    },
+    {
+     "nom": "Savoir des légendes",
+     "caracteristique": "+1 Intelligence",
+     "effet": "identifier un objet magique pendant un repos court, sans sort"
+    }
+   ]
+  },
+  {
+   "niveau": 90,
+   "titre": "Mythe",
+   "dons": [
+    {
+     "nom": "Peau de mythe",
+     "caracteristique": "+1 au choix",
+     "effet": "résistance à un type de dégâts choisi une fois pour toutes"
+    },
+    {
+     "nom": "Présence mythique",
+     "caracteristique": "+1 Charisme",
+     "effet": "avantage aux tests pour négocier avec une faction"
+    },
+    {
+     "nom": "Endurance mythique",
+     "caracteristique": "+1 Constitution",
+     "effet": "un repos moyen rend aussi la moitié des dés de vie"
+    }
+   ]
+  },
+  {
+   "niveau": 100,
+   "titre": "Immortel",
+   "dons": [
+    {
+     "nom": "Nom immortel",
+     "caracteristique": "+1 au choix",
+     "effet": "+1 à une caractéristique, dont le plafond passe de 20 à 22"
+    },
+    {
+     "nom": "Nom gravé",
+     "caracteristique": "+1 Charisme",
+     "effet": "+1 rang de réputation auprès d'une faction choisie"
+    },
+    {
+     "nom": "Dernier rempart",
+     "caracteristique": "+1 Constitution",
+     "effet": "1 fois par repos long, réduire à 0 les dégâts d'un coup qui l'aurait fait tomber"
+    }
+   ]
+  }
+ ]
+}

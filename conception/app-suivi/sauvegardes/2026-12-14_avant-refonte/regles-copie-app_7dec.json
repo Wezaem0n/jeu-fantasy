@@ -1,0 +1,1147 @@
+{
+ "doc": "https://claude.ai/artifact/28Z5TEfvSDwXYQ7WGh1kPm",
+ "maj": "7 décembre 2026",
+ "s": [
+  {
+   "t": "La boucle de jeu",
+   "l": "Une partie alterne la ville, l'exploration de la carte et des combats tactiques au tour par tour, comme un mélange de Civilization et de D&D.",
+   "loop": [
+    "Ville : construire, recruter, acheter",
+    "Carte du monde : 1 tour = 1 jour en solo",
+    "Rencontre : monstre, faction ou quête",
+    "Combat tactique : tours de 6 s, règles D&D",
+    "Butin et XP : or, objets, expérience",
+    "Repos et niveau : nuit au camp, niveau gagné"
+   ],
+   "r": [
+    [
+     "Chaque contenu doit trouver sa place dans au moins une de ces 6 étapes.",
+     "p"
+    ],
+    [
+     "En arrière-plan, chaque mois de jeu : les monstres se reproduisent s'il en reste au moins 2, jamais de respawn.",
+     "v"
+    ]
+   ]
+  },
+  {
+   "t": "Le monde, la carte et le temps",
+   "l": "Le monde est en couches : la carte du monde, puis un plan détaillé pour chaque case où l'on entre. Il y a deux échelles de temps : le tour de carte et le tour de combat de 6 secondes.",
+   "r": [
+    [
+     "Monde en couches. Couche 1 : la carte du monde en cases hexagonales, où chaque structure (donjon, ville, ruine, lieu magique…) occupe une case. Couche 2 : quand un héros entre dans une structure, un nouveau plan se crée pour cette case.",
+     "v"
+    ],
+    [
+     "Le plan d'une case est tiré de la seed et de la position de la case : il est toujours le même. Ce qui s'y passe (monstres tués, coffres ouverts) est gardé en mémoire.",
+     "p"
+    ],
+    [
+     "Sur un plan, 1 case = 1,5 m : une vitesse de 30 pieds donne 6 cases par tour de combat.",
+     "v"
+    ],
+    [
+     "Un combat dans une structure se joue sur son plan.",
+     "v"
+    ],
+    [
+     "Un combat en pleine nature se joue aussi sur un plan créé pour la case, à partir de son biome.",
+     "v"
+    ],
+    [
+     "Un tour de carte dure 1 jour en solo et en Survie entre amis, 1 semaine en 1 contre 1 ; les chiffres de D&D ne changent pas.",
+     "v",
+     "30 novembre"
+    ],
+    [
+     "Terrain difficile (forêt dense, marais, neige, gravats) : une case coûte 2 cases de déplacement.",
+     "d"
+    ],
+    [
+     "Le biome et le terrain donnent l'avantage ou le désavantage (brouillard, obscurité, hauteur, couvert). Chaque fiche Environnement dit lesquels.",
+     "v"
+    ],
+    [
+     "Abri : demi-abri +2 à la CA, abri aux trois quarts +5.",
+     "d"
+    ],
+    [
+     "1 case du monde = 3 km. Un héros à pied fait jusqu'à 24 km par jour : 8 cases par tour, 2 par action de marche (plus lent que D&D).",
+     "v"
+    ],
+    [
+     "1 jour = 4 actions d'environ 3 h (6 h à 19 h), puis une soirée et une nuit incluses ; l'action sert d'unité pour convertir les durées de D&D.",
+     "p",
+     "Provisoire (E1), fil [01]"
+    ],
+    [
+     "La nuit ne rend ni PV, ni mana, ni charges ; elle évite seulement l'épuisement.",
+     "p",
+     "Provisoire (E1)"
+    ],
+    [
+     "Une rencontre (combat, fuite, discussion) consomme l'action en cours ; un combat de nuit ne coûte aucune action.",
+     "p",
+     "Provisoire (E1)"
+    ],
+    [
+     "Durées de D&D : jusqu'à 1 h = fin de l'action ; 2 à 8 h = crépuscule ; 24 h = même action le lendemain ; « 1 fois par jour » = rechargé à l'aube.",
+     "p",
+     "Provisoire (E1)"
+    ],
+    [
+     "Chaque sort porte sa durée en jeu (fin de l'action, crépuscule, lendemain, N jours ou permanente) au lieu du plafond de 600 tours ; incantations d'1 h ou plus = 1 action. Visible dans les fiches des sorts.",
+     "p",
+     "fil [01] ; 3 sorts à vérifier"
+    ],
+    [
+     "Ordre des mises à jour : action, crépuscule, nuit, aube (recharges, ville, quêtes, sauvegarde), fin de mois. La ville n'avance qu'à l'aube.",
+     "p",
+     "fil [01]"
+    ],
+    [
+     "Actions non jouées = repos (1 action : court ; 2 ou 3 : moyen). Allures 1,5 / 2 / 2,5 points par action ; marche forcée Con DD 13.",
+     "p",
+     "fil [01]"
+    ],
+    [
+     "Vision 2 cases ; brouillard en 3 états ; lieux cachés DD 10 à 25.",
+     "p",
+     "fil [01]"
+    ],
+    [
+     "Chaque rencontre est un groupe réel posé sur sa zone : 2/3 dans des structures de 3 à 6 salles, 1/3 errants.",
+     "p",
+     "fils [01] et [05]"
+    ],
+    [
+     "1 ration par jour au crépuscule (manque : D&D) ; fourrager : 1 action, Survie DD 20 − 5 × nourriture de la case.",
+     "p",
+     "fil [01]"
+    ],
+    [
+     "Carte V1 : hexagone de rayon 60, 10 anneaux de 6 cases ; zones = même biome et même anneau, 15 à 40 cases.",
+     "p",
+     "fil [01]"
+    ],
+    [
+     "Jour et nuit en V1, météo après.",
+     "p",
+     "fil [01]"
+    ]
+   ]
+  },
+  {
+   "t": "Un tour de combat",
+   "l": "Chacun joue à son tour, dans un ordre tiré au début : un déplacement, une action et parfois une action bonus.",
+   "r": [
+    [
+     "Initiative : 1d20 + modificateur de Dextérité au début du combat, ordre fixe jusqu'à la fin.",
+     "d"
+    ],
+    [
+     "Surprise : une créature qui n'a pas vu venir l'attaque ne joue pas son premier tour.",
+     "d"
+    ],
+    [
+     "À son tour : se déplacer jusqu'à sa vitesse (en plusieurs fois), une action (attaquer, lancer un sort, foncer, se désengager, esquiver, aider, se cacher, utiliser un objet), une action bonus si une capacité le permet.",
+     "d"
+    ],
+    [
+     "Une réaction par round, hors de son tour : surtout l'attaque d'opportunité quand un ennemi quitte une case voisine sans se désengager.",
+     "d"
+    ],
+    [
+     "Pas de pause pour récupérer en combat : on récupère avec les repos, qui se prennent en actions du tour de carte.",
+     "p"
+    ],
+    [
+     "Fin du combat : un camp n'a plus personne debout, ou il fuit en sortant du plan.",
+     "p"
+    ],
+    [
+     "Un round = 6 secondes ; 10 rounds = 1 minute (durée des sorts).",
+     "d"
+    ],
+    [
+     "Toute action = coût + ciblage + résolution + briques + durée ; 10 briques (dégâts, soin, état, modificateur, déplacement forcé, invocation, zone persistante, déclencheur, ressource, dissipation). Un sort est une fiche, jamais du code.",
+     "p",
+     "fil [02]"
+    ],
+    [
+     "Plan en cases carrées de 1,5 m, diagonales 1-2-1 ; la carte du monde reste en hexagones.",
+     "v",
+     "décision du 1er décembre"
+    ],
+    [
+     "Abri par les coins (+2, +5, total), lumière vive, faible, ténèbres, grandes créatures sur 2 × 2 à 4 × 4 cases.",
+     "d",
+     "fil [02]"
+    ],
+    [
+     "Hauteur : avantage à distance contre une cible au moins 3 m plus bas ; chute 1d6 par 3 m.",
+     "p",
+     "principe validé, chiffres fil [02]"
+    ],
+    [
+     "Rencontre en 6 étapes ; parler, payer ou fuir jusqu'au premier coup ; monstres identiques sur un seul jet d'initiative.",
+     "p",
+     "fil [02]"
+    ],
+    [
+     "Réactions : fenêtre seulement si elle change le résultat ; réglage Toujours, Demander, Jamais.",
+     "p",
+     "fil [02]"
+    ],
+    [
+     "Sur tout plan joué : 4 personnages + 4 unités + invocations. Ordre risqué refusé 25 % (tendu) ou 50 % (brisé). Une seule catégorie « compagnon » ; le monstre lié obéit selon sa loyauté ; les invocations ne comptent pas et ne prennent pas d'XP.",
+     "p",
+     "fil [02]"
+    ],
+    [
+     "IA : coups notés avec les mêmes % que le joueur, 7 profils, finesse selon l'Intelligence. Moral : Sagesse DD 10, échec = fuite ou reddition. Monstre enfui : moitié de son XP, l'autre à sa mort.",
+     "p",
+     "fil [02]"
+    ],
+    [
+     "Tir et abri : le % d'un coup compte l'abri de la cible, alliés du tireur compris (demi-abri, +2). Le tireur cherche la case où sa cible est le moins abritée, sans contact ennemi ; un tir à travers un allié ne le blesse jamais.",
+     "p",
+     "fil [02], 2.7"
+    ],
+    [
+     "Combat joué sur le plan dès qu'un héros du joueur est présent ; calculé quand seuls des soldats ou des PNJ se battent (expéditions, armées, défense sans héros). La Puissance n'est qu'une estimation.",
+     "v",
+     "D2, 1er décembre"
+    ],
+    [
+     "Combat calculé = même moteur sans joueur ; 20 essais avant une rencontre donnent une bande (favorable, incertain, défavorable, risque de mort) ; bouton Résoudre.",
+     "p",
+     "fil [02] ; D2 tranchée le 1er décembre"
+    ],
+    [
+     "Combats de masse par piles, manches de 1 round (pertes = nombre × % de toucher × attaques × dégâts moyens ÷ PV moyens), moral à la première perte puis à 50 %, murs = abri ; les héros jouent le combat décisif. Écart de 5 points avec le moteur jusqu'à 20 unités par camp.",
+     "p",
+     "fil [02], V1 ; recalé le 7 décembre, Provisoire"
+    ],
+    [
+     "Donjon de J1 : 1 gobelin dans la première salle, un « chef de bande gobelin léger » (FP ½, nouvelle fiche) au fond.",
+     "p",
+     "fil [02], J1"
+    ],
+    [
+     "Combat sans héros : le moteur joue seul jusqu'à 20 unités par camp, au-delà combat de masse. Compagnons en Mort rare ; soldats tombés : moitié blessés, moitié morts après une victoire, tous perdus après une défaite. Expédition avec limite de pertes (25 %, 50 % ou jusqu'au bout) et repli. Un héros à 1 action peut rentrer jouer une défense.",
+     "p",
+     "Provisoire, fil [02], 2.10 ; principe D2 Validé"
+    ],
+    [
+     "Lumière, vue et hauteur : torche à une main ; pas de discrétion en lumière vive ; on ne voit que ce que voient ses unités, l'IA entend les bruits. 1 niveau de hauteur = 2 cases de portée ; saut d'un niveau : 1d6 et à terre. Se faufiler : N − 1 cases pour une créature de N × N.",
+     "p",
+     "Provisoire sauf D&D, fil [02], 2.3"
+    ],
+    [
+     "Murs en défense : palissade ×2, muraille ×3,5, château ×4 (non mesuré), fort = muraille ; moral des défenseurs avec avantage derrière des murs. Simulations : raid repoussé avec p = (1,3 × r × m)^1,6 / (1 + (1,3 × r × m)^1,6).",
+     "p",
+     "Provisoire, fils [02] et [05] (avant ×1,25 / ×1,5 / ×2)"
+    ]
+   ]
+  },
+  {
+   "t": "Réussir une action",
+   "l": "Toute action incertaine se règle par la même formule, et le jeu affiche le pourcentage avant qu'on choisisse : Chance = (21 − Défense + Bonus) × 5 %.",
+   "r": [
+    [
+     "Défense : la CA pour une attaque, le DD pour une sauvegarde ou une compétence.",
+     "v"
+    ],
+    [
+     "Bonus = modificateur (caractéristique − 10) ÷ 2 arrondi vers le bas, + maîtrise si le personnage est formé : +2 du niveau 1 au 20, +3 dès 21, +4 dès 41, +5 dès 61, +6 dès 81.",
+     "v"
+    ],
+    [
+     "Jamais moins de 1 %, jamais plus de 99 %.",
+     "v"
+    ],
+    [
+     "Coup critique : 5 % des coups qui touchent ; il double les dés de l'arme, pas le bonus.",
+     "v"
+    ],
+    [
+     "Avantage et désavantage selon le terrain et la situation : deux tirages, on garde le meilleur ou le pire (50 % devient 75 % ou 25 %). Les deux ensemble s'annulent.",
+     "v"
+    ],
+    [
+     "Dégâts = dés de l'arme + modificateur. Minimum selon la qualité : médiocre 1, ordinaire moitié du max − 1, supérieure moitié du max + 1.",
+     "v"
+    ],
+    [
+     "DD d'un sort = 8 + maîtrise + modificateur d'incantation.",
+     "d"
+    ],
+    [
+     "Résistance ÷ 2, vulnérabilité × 2, immunité 0, sur les 13 types de dégâts de D&D.",
+     "d"
+    ],
+    [
+     "États (aveuglé, empoisonné, à terre…) : effets des fiches État du catalogue.",
+     "d"
+    ]
+   ]
+  },
+  {
+   "t": "Les créatures",
+   "l": "Héros, gens ordinaires et monstres ont les chiffres de D&D, et deux créatures de la même espèce ne sont jamais tout à fait identiques.",
+   "r": [
+    [
+     "Échelle de D&D : héros niveaux 1 à 100 (un rang de 5 niveaux = un niveau D&D, le contenu D&D reste intact), monstres FP 0 à 30, caractéristiques 1 à 30. L'écart humain / dragon est celui de D&D.",
+     "v",
+     "dernière décision"
+    ],
+    [
+     "Gens ordinaires : caractéristiques à 3d6 (3 à 18, moyenne 10,5).",
+     "v"
+    ],
+    [
+     "Héros : 4d6 en gardant les 3 meilleurs (moyenne 12), puis le bonus d'espèce.",
+     "v"
+    ],
+    [
+     "À la création, la seed tire 3 séries de 6 valeurs (4d6) ; le joueur en garde une et place les valeurs où il veut, sans relance.",
+     "p",
+     "fil [03] R10, fil [06]"
+    ],
+    [
+     "Monstres : caractéristiques de leur fiche D&D ±2.",
+     "v"
+    ],
+    [
+     "PV en dés de vie (loup 2d8+2, soit 4 à 18). Héros : dé au maximum au niveau 1, puis un tirage par niveau.",
+     "v"
+    ],
+    [
+     "±10 % pour ce que D&D ne fait pas varier (prix, CA, production, quantités, biomes). Taille, déplacement et règles d'espèce ou de classe restent fixes.",
+     "v"
+    ],
+    [
+     "Anomalies : 1 % des entités, avec contrepartie obligatoire. 1 sur 1 000 est une « anomalie bénie », sans contrepartie.",
+     "v"
+    ]
+   ]
+  },
+  {
+   "t": "Le monde et les populations de monstres",
+   "l": "Le monde est tiré une fois au début de la partie et les monstres ne réapparaissent jamais : une espèce ne revient que si elle se reproduit.",
+   "r": [
+    [
+     "Toutes les créatures sont créées au début à partir d'une seed. La même seed donne exactement le même monde.",
+     "v"
+    ],
+    [
+     "Pas de respawn : un monstre tué est mort pour de bon.",
+     "v"
+    ],
+    [
+     "Un compteur par espèce et par zone, gardé en variable.",
+     "v"
+    ],
+    [
+     "Une zone = un biome, ou un morceau d'un grand biome (plusieurs cases), pour que les apparitions ne soient pas fixes. Une carte contient plusieurs biomes qui peuvent se répéter, avec une apparition pondérée.",
+     "v",
+     "30 novembre"
+    ],
+    [
+     "Reproduction seulement s'il reste au moins 2 individus dans la zone ; avec 1 ou 0, l'espèce disparaît de la zone.",
+     "v"
+    ],
+    [
+     "Le calcul ne tourne pas pendant qu'on joue : mise à jour d'un coup à la fin de chaque mois de jeu.",
+     "v"
+    ],
+    [
+     "Un taux de reproduction par espèce (rapide pour les rats, très lent pour les dragons) et un plafond par zone.",
+     "v",
+     "chiffres à régler en testant"
+    ],
+    [
+     "Un monstre apprivoisé sort de la population de sa zone et devient une unité du joueur. S'il casse le lien (loyauté à 0), il redevient sauvage là où il est.",
+     "p",
+     "fil Liens"
+    ],
+    [
+     "Morts-vivants, élémentaires, créatures artificielles, fiélons et célestes ne se reproduisent pas : ils viennent d'une source (nécromancien, portail, faille). Source détruite, plus rien ne vient.",
+     "p"
+    ],
+    [
+     "Pas de migration entre zones en V1.",
+     "p"
+    ],
+    [
+     "Modèle à 5 niveaux : individu (anonyme, ou nommé pour les rares et boss), groupe posé sur une case (repaire ou errant), rencontre = un groupe, zone, source. Le compteur par espèce et par zone = somme des groupes.",
+     "p",
+     "fil [05]"
+    ],
+    [
+     "Groupes : taille de la fiche, jusqu'à 2 fois dès l'anneau 4, 8 créatures au plus ; groupe composé (chef + escorte d'une autre espèce) ; FP d'au moins p − 1 dans l'anneau p.",
+     "p",
+     "fil [05]"
+    ],
+    [
+     "Création : 3 à 8 espèces par zone, chacune à 80 % de son plafond ; stock de départ des anneaux 1 à 3 : 22, 60 et 100 groupes.",
+     "p",
+     "fil [05]"
+    ],
+    [
+     "Reproduction mensuelle : taux × N × (1 − N ÷ plafond) ; taux 30 % (FP ½ et moins), 15 % (1-2), 8 % (3-5), 4 % (6-10), très lent au-delà. Un individu nommé seul ne se reproduit pas.",
+     "p",
+     "fil [05], taux provisoires"
+    ],
+    [
+     "Source : fournée de 25 % de son lot de départ par mois tant que son maître vit ; tuer le maître ou purifier le lieu l'arrête.",
+     "p",
+     "fil [05]"
+    ],
+    [
+     "Monstres des histoires : individus nommés posés dès la création, qui peuvent vieillir d'un âge.",
+     "p",
+     "fil [05]"
+    ],
+    [
+     "Premiers groupes autour de la ville : aucun à 1 case ; à 2 ou 3 cases, une seule créature de FP ¼ ou moins ; de 4 à 6 cases, la moitié des groupes ont 2 ou 3 créatures de FP ¼ au plus (2 loups, 3 gobelins) ; pas d'araignée géante à moins de 4 cases.",
+     "p",
+     "fils [02] et [05] ; corrigé le 7 décembre"
+    ],
+    [
+     "Agressivité (chance qu'un groupe vienne à la rencontre, de nuit comme de jour) : 0, 25, 50 ou 100 % sur chacune des 83 fiches de monstres V1, selon leur comportement : agressif 100 (bêtes, monstruosités, morts-vivants, fiélons, vases) ou 50 (pillards réfléchis) ; meute 50 ; territorial, embuscade ou prudent 25 ; passif ou fuyard 0 ; plantes, créatures artificielles et célestes 0.",
+     "p",
+     "fil [01], 7 décembre"
+    ],
+    [
+     "Rencontres par biome : les fiches Environnement des 6 biomes V1 listent le bestiaire V1, les 12 monstres D4 (anneaux 9 et 10) et des variantes, 4 âges par dragon et des profils de PNJ (commun si FP < 5, élite si FP < 11, seul si FP ≥ 6). La règle N ≥ 2 porte sur la reproduction : un élite seul se pose mais ne se reproduit pas. Stock d'un anneau réparti au prorata des cases des zones.",
+     "p",
+     "fil [05], 7 décembre ; codé par [06] (PR #3)"
+    ],
+    [
+     "Anneaux 9 et 10 : 12 monstres de FP 12 à 20 du lot Patch passent en V1, 2 par biome : dragon d'airain et ver pourpre (plaines), jotun et rakshasa (forêt tempérée), qilin et dragon d'or (forêt ancienne), titan et androsphinx (collines), géant des tempêtes et dragon d'argent (montagnes), seigneur momie et dracoliche (ruines).",
+     "v",
+     "D4, 1er décembre"
+    ],
+    [
+     "Les 12 monstres de D4 sont au rang élite ; la dracoliche est à la fois dragon et mort-vivant (sans reproduction : Provisoire). Biome, groupe et âges des dragons proposés par [05] restent Provisoires.",
+     "v",
+     "1er décembre"
+    ],
+    [
+     "Idée pour après la V1 : des monstres uniques nommés, chacun avec son histoire et ses règles propres, façon Shangri-La Frontier. Aucun travail avant la V1.",
+     "p",
+     "idée d'Alexandre, après la V1"
+    ]
+   ]
+  },
+  {
+   "t": "Le monde vivant",
+   "l": "La seed crée aussi des villes et des événements qui avancent seuls en arrière-plan : la même histoire de départ donne un résultat différent à chaque seed.",
+   "r": [
+    [
+     "La seed crée des villes non jouées (avec leur faction) et un calendrier d'événements, par exemple deux villes qui se font la guerre au tour X.",
+     "v"
+    ],
+    [
+     "Jusqu'au tour X, chaque ville se développe avec les mêmes règles que celle du joueur, selon le hasard de la seed.",
+     "v"
+    ],
+    [
+     "Au tour X, l'événement a lieu avec ce que chaque camp est devenu : le résultat change d'une seed à l'autre.",
+     "v"
+    ],
+    [
+     "Ce sont des variables calculées d'un coup (une fois par mois de jeu), pas une simulation en direct. Un combat entre deux villes non jouées se résout par le calcul.",
+     "p"
+    ],
+    [
+     "Le joueur peut s'en mêler (aider un camp, commercer, piller, arrêter la guerre). S'il est sur place, le combat se joue sur un plan avec les règles normales.",
+     "p"
+    ],
+    [
+     "Événements récurrents sur le même principe : guerres, alliances, famines, invasions, failles, mort d'un chef. Chacun a une cause et une conséquence sur la carte.",
+     "p"
+    ],
+    [
+     "Villes et factions : celles du fil Liens et factions. Leurs relations de départ évoluent avec les événements ; agressivité et diplomatie (sur 10) donnent les chances de guerre ou de paix.",
+     "p"
+    ],
+    [
+     "Un grand catalogue d'événements : selon la seed, certains apparaissent à un tour et à un endroit tirés au hasard. Deux seeds, deux histoires.",
+     "v"
+    ],
+    [
+     "Les villages peuvent être de n'importe quelle espèce : une seule (gobelins, nains, hommes-lézards) ou plusieurs mélangées.",
+     "v"
+    ],
+    [
+     "Fiche Événement : participants, biomes, tour de départ, déclencheur, effet sur la carte, rareté.",
+     "p"
+    ],
+    [
+     "Fiche Village : espèces et leur part, biome, taille de départ, faction, bâtiments. Il se développe ensuite comme une ville.",
+     "p"
+    ],
+    [
+     "Un village peut mélanger toutes les espèces ; si deux peuples y sont hostiles ou en guerre, il perd en stabilité et peut se révolter. Entre peuples alliés ou en paix, aucun malus.",
+     "p",
+     "fil Liens"
+    ],
+    [
+     "Un événement ou un village doit changer quelque chose au jeu (carte, prix, monstres, quêtes, factions).",
+     "p"
+    ]
+   ]
+  },
+  {
+   "t": "Mana, énergie et repos",
+   "l": "Les sorts se paient en mana, les capacités martiales gardent leurs charges de D&D, et tout se recharge au repos.",
+   "doc": [
+    "Classes, énergie et mana",
+    "https://claude.ai/artifact/4Exd9rBycrcxQrue8GRVXj"
+   ],
+   "r": [
+    [
+     "Mana = points de sort de D&D. Coût : niveau 0 gratuit, 1 = 2, 2 = 3, 3 = 5, 4 = 6, 5 = 7, 6 = 9, 7 = 10, 8 = 11, 9 = 13.",
+     "v"
+    ],
+    [
+     "Sorts de niveau 6 à 9 : une fois par repos long. Un seul sort à concentration à la fois.",
+     "d"
+    ],
+    [
+     "Capacités martiales : charges de D&D (« Rage 2/3 »). Seuls le Moine (ki) et l'Ensorceleur (sorcellerie) ont une barre d'énergie.",
+     "v",
+     "fil Classes"
+    ],
+    [
+     "Un tour de carte compte 4 actions (se déplacer, explorer, construire, fabriquer, se reposer…). Les repos se mesurent en actions.",
+     "v"
+    ],
+    [
+     "Repos court = 1 action : dés de vie, ki, mana de l'Occultiste, charges « repos court ».",
+     "v"
+    ],
+    [
+     "Repos moyen = 2 actions (une demi-journée). Pas dans D&D.",
+     "v"
+    ],
+    [
+     "Effets du repos moyen : ceux du repos court, plus la moitié de la mana (l'Occultiste en entier), le ki en entier, la moitié de la sorcellerie et la moitié des charges « repos long » (arrondi en dessous).",
+     "p",
+     "fil Classes"
+    ],
+    [
+     "Repos long = 4 actions (un tour complet), au camp ou en ville : tout revient, plus la moitié des dés de vie.",
+     "v"
+    ],
+    [
+     "Un combat pendant un repos l'interrompt : rien n'est récupéré.",
+     "d"
+    ],
+    [
+     "Monstres : pas d'énergie, mais des recharges (« Recharge 5–6 » = 33 % par tour) ou des utilisations par jour.",
+     "d"
+    ]
+   ]
+  },
+  {
+   "t": "La progression des héros",
+   "l": "Un héros monte du niveau 1 au 100 en combattant partout sur la carte, sans plafond lié à la ville. Un rang de 5 niveaux vaut un niveau D&D. Détail : Progression des héros, conception et calculs.",
+   "r": [
+    [
+     "100 niveaux de jeu. Rang = ⌈niveau / 5⌉ (20 rangs), palier = ⌈niveau / 10⌉ (10 paliers). Le rang n correspond au niveau D&D n.",
+     "v",
+     "dernière décision"
+    ],
+    [
+     "Niveau de rang (1, 6, 11, …, 96) : tout le contenu D&D du niveau n, appliqué au prochain repos long.",
+     "p"
+    ],
+    [
+     "Chaque niveau donne 1/5 des PV et du mana du rang ; à la fin d'un rang, on a exactement les chiffres du niveau D&D.",
+     "p"
+    ],
+    [
+     "Niveau d'étape : 1 point dans le catalogue d'étapes (hors combat, plafonné). Niveau de palier (10, 20, …, 100) : un demi-don et un titre, de Novice à Immortel.",
+     "p"
+    ],
+    [
+     "À chaque niveau D&D : PV (dé de vie + Constitution), un dé de vie, les capacités de la classe, plus de mana.",
+     "v",
+     "fil Classes"
+    ],
+    [
+     "Améliorations de caractéristiques aux niveaux 16, 36, 56, 76 et 91 (Guerrier aussi 26 et 66, Roublard 46), ou un don.",
+     "v",
+     "converti sur 100 niveaux"
+    ],
+    [
+     "Rythme : l'aventurier actif atteint le niveau L au tour 0,12 × (L² − 1) sur 1,3 rencontre par tour, la cadence mesurée (niveau 100 vers le jour 1 200, un repère et pas un jour final). Le joueur normal va 1,5 fois moins vite.",
+     "p",
+     "cadence 1,3 : décision du 1er décembre"
+    ],
+    [
+     "Table d'XP sur 100 niveaux (7,68 millions d'XP, recalculée sur 1,3 rencontre par tour le 1er décembre), qui remplace les paliers de D&D. XP d'un monstre selon son FP, partagée, puis modifiée par la cohésion (−10 % à +10 %).",
+     "p"
+    ],
+    [
+     "Sources d'XP : monstres 50 %, quêtes 25 %, exploration 10 %, événements 10 %, ville 5 %.",
+     "p"
+    ],
+    [
+     "XP dégressive (niveau d'un monstre = 5 × FP) : 20 niveaux sous le héros ×0,5, 40 sous ×0,1, 10 au-dessus ×1,25. 10 anneaux de danger autour de la ville de départ.",
+     "p"
+    ],
+    [
+     "Recrue : arrive au niveau √(niveau moyen² − 670), XP ×3 jusqu'au niveau moyen. Soldats et monstres liés gardent leur FP (points de promotion).",
+     "p"
+    ],
+    [
+     "Entraînement facultatif pendant un repos long en ville : 20 po × palier², +10 % d'XP pendant 10 tours ou changer un point d'étape ou un don.",
+     "p"
+    ],
+    [
+     "Pas de multiclasse en V1.",
+     "p"
+    ],
+    [
+     "Fil [03] : catégories héros principal, compagnon (3 places), soldat, monstre lié, mercenaire, habitant ; « recrue » ne désigne plus un personnage à niveau.",
+     "p",
+     "fil [03], R1"
+    ],
+    [
+     "Arrivée unique des compagnons : niveau = max(√(niveau moyen² − 670), marché 0,5 à 1,0 × joueur normal) ; rattrapage ×3 sous le niveau moyen.",
+     "p",
+     "fil [03], R2-R3, touche le point 7"
+    ],
+    [
+     "XP selon la difficulté de la rencontre face au groupe (seuils D&D) : ×0,1 triviale, ×0,5 facile, ×1 moyenne ou difficile, ×1,25 mortelle.",
+     "p",
+     "fil [03], R5, remplacerait le point 4"
+    ],
+    [
+     "Une seule vie : un héros mort l'est pour de bon, sauf résurrection payée (temple, sort). Sans résurrection, le joueur recommence avec un nouveau héros dans le même monde ; les compagnons restent, comme des amis du mort, et aucun ne devient héros principal. Ils gardent leurs paires de cohésion entre eux.",
+     "v",
+     "Alexandre, 1er décembre (R12)"
+    ],
+    [
+     "Nouveau héros : il arrive à la capitale quand le joueur renonce à ressusciter le mort, ou au plus tard après les 10 jours où Rappel à la vie reste possible. Création libre (espèce, classe, 4d6), sans coût d'action ; niveau = le plus grand de la règle d'arrivée (compagnons vivants seulement) et de 20 % de l'XP du mort ; sans compagnon vivant, le plus grand de cet héritage et de 0,5 × joueur normal du jour. Repères : mort au niveau 40 → 25, au niveau 100 → 66.",
+     "p",
+     "fil [03], R13 ; codé par [06] (PR #3)"
+    ],
+    [
+     "Fuite : sortir par un bord du plan, on peut porter un allié à demi-vitesse. Garde-fous : pas d'XP, butin laissé, monstres alertés 7 jours, poursuite 1 fois sur 2 par un monstre plus rapide, quête échouée, −5 d'affinité si on abandonne un compagnon. Pas de fuite depuis la carte une fois le combat lancé.",
+     "p",
+     "fil [03], R17 ; la fuite comme mécanique est voulue par Alexandre"
+    ],
+    [
+     "Compagnon du jour 1 (J1) : recruté à l'auberge de la ville de départ par la règle d'arrivée générale, niveau 1 (17 %), 2 (78 %) ou 3 (5 %) ; prime de 50 × niveau po et salaire payés sur le trésor de 500 po ; le recrutement coûte 1 action, comme tout ordre de gouverner (Validé).",
+     "p",
+     "Provisoire, fil [03] ; codé par [06]"
+    ],
+    [
+     "Combat perdu : héros laissés pour morts ou capturés, plus de retour en ville ; cible d'au plus 1 mort par héros pour 1 000 rencontres.",
+     "p",
+     "fil [03], R14 et R16, avec [02]"
+    ],
+    [
+     "Jauge en 3 bandes : favorable = triviale ou facile ; incertaine = moyenne, difficile, ou mortelle jusqu'à 2 fois le seuil difficile (2 héros ou plus) ; défavorable au-delà, ou dès « mortelle » seul.",
+     "p",
+     "fils [03] et [02], D2 tranchée ; bandes Provisoires"
+    ],
+    [
+     "Cadence réelle : 1,25 à 1,35 rencontre par tour, pas 1,5. La table d'XP est recalculée sur 1,3 (7 678 611 XP au lieu de 8 873 053, −13,5 %) : l'aventurier actif atteint le niveau 100 vers le jour 1 200. Ce jour reste un repère, sans jour final imposé ; le joueur prend le temps qu'il veut.",
+     "v",
+     "décision du 1er décembre, révisée"
+    ],
+    [
+     "Cadence aux anneaux 9 et 10 : avec les monstres D4, 1,3 rencontre par tour tient à 5 % près si le stock est d'au moins 0,15 groupe par case (environ 365 et 410 groupes) ; à 0,10 groupe par case, elle tombe à 1,06. C'est le nombre de groupes qui compte. Vérifié par [05] : 0,197 groupe par case à l'arrivée, mais 0,09 au plus bas sous la chasse ; tenir tout le séjour demanderait 480, 525 et 400 groupes aux anneaux 9, 10 et 8. Avec le stock actuel : 1,18 rencontre par tour en fin de partie, niveau 100 vers le jour 1 260. Stock actuel gardé, le jour 1 200 n'étant qu'un repère.",
+     "p",
+     "Provisoire, fils [01] et [05], 7 décembre"
+    ]
+   ]
+  },
+  {
+   "t": "La cohésion du groupe",
+   "l": "Les héros d'un même groupe s'entendent plus ou moins bien, et ça change leurs chances en combat. Détail : onglet Liens.",
+   "r": [
+    [
+     "Il y a une cohésion entre les personnages du groupe.",
+     "v"
+    ],
+    [
+     "Chaque paire du groupe (le héros principal et ses 3 personnages secondaires, donc 6 paires) a une affinité de −100 à +100, qui part des peuples, factions et alignements.",
+     "p",
+     "fil Liens"
+    ],
+    [
+     "L'affinité bouge : combat gagné +2, sauver la vie +10, butin mal partagé −5, abandon en combat −20.",
+     "p",
+     "fil Liens"
+    ],
+    [
+     "Cohésion = moyenne des paires. Soudé (+60) : +10 % et une action coordonnée par combat. Uni (+20) : +5 %. Tendu (−20) : −5 % et refus d'ordres risqués. Brisé (−60) : −10 % et 10 % de chance par semaine qu'un héros secondaire parte.",
+     "p",
+     "fil Liens"
+    ],
+    [
+     "Ce bonus ou malus s'ajoute à la formule de réussite, qui reste entre 1 % et 99 %.",
+     "p"
+    ],
+    [
+     "Liens de paire : frères d'armes, protecteur, mentor et élève, rivalité, rancune.",
+     "p",
+     "fil Liens"
+    ]
+   ]
+  },
+  {
+   "t": "Blessures, mort et défaite",
+   "l": "Un héros à 0 PV tombe et lutte contre la mort comme dans D&D.",
+   "r": [
+    [
+     "Monstres et gens ordinaires meurent à 0 PV.",
+     "d"
+    ],
+    [
+     "Héros ou compagnon à 0 PV : inconscient, 55 % de réussir un jet contre la mort à chaque tour. 3 réussites : stabilisé ; 3 échecs : mort. Un soin le relève.",
+     "d"
+    ],
+    [
+     "Des dégâts qui dépassent ses PV maximum d'un coup le tuent sur place.",
+     "d"
+    ],
+    [
+     "Mort définitive sauf résurrection payée (sort de clerc, temple ou église de ville). Proposé : 500 + 5 × niveau² po, −5 % d'XP. Sans résurrection : nouveau héros (voir La progression des héros).",
+     "v",
+     "prix et −5 % : Proposé"
+    ],
+    [
+     "Blessure durable : à 0 PV, sauvegarde de Constitution DD 10 ratée = une fiche « blessure durable » du catalogue.",
+     "p"
+    ],
+    [
+     "Variante Mort rare (en test) : à 0 PV, inconscient et stable sans jet contre la mort ; chaque coup reçu à terre = 1 échec (2 sur un critique), 3 = mort ; seuls les monstres au profil « achever » frappent un héros à terre ; mort instantanée à 2 × PV max. Simulé : 0,1 rencontre mortelle pour 1 000.",
+     "p",
+     "Provisoire, fil [02] ; attend la carte létalité"
+    ],
+    [
+     "Combat perdu : les survivants rentrent en ville et perdent le butin non rapporté. Proposé par [02] et [03] à la place : aucun retour en ville, jets contre la mort jusqu'au bout, relevé à 1 PV avec 1 niveau d'épuisement, pillage ou capture selon les vainqueurs.",
+     "p",
+     "fils [02] et [03]"
+    ],
+    [
+     "Fin de partie : en solo, quand on n'a plus ni héros ni ville ; en Survie, quand tous les héros principaux meurent ; en 1 contre 1, selon l'objectif choisi (perdre sa capitale = Domination).",
+     "v"
+    ],
+    [
+     "Idée pour après la V1 : une religion par faction, chaque dieu avec de gros avantages compensés par des malus ; la religion permet de ressusciter contre les matériaux qu'elle demande (or ou autre selon le dieu).",
+     "p",
+     "idée d'Alexandre, après la V1"
+    ]
+   ]
+  },
+  {
+   "t": "Ressources, économie et ville",
+   "l": "Tout a un prix en pièces de D&D, et la ville produit des ressources sur les cases de la carte.",
+   "doc": [
+    "Économie du jeu",
+    "https://claude.ai/artifact/NctF8rsY4mRPePozPxCv4R"
+   ],
+   "r": [
+    [
+     "Ressources, prix, salaires et objets de D&D, ±10 % selon la ville.",
+     "v"
+    ],
+    [
+     "Prix réaliste selon le lieu : transport (poids × cases × 0,04 pc × terrain, ×2 en terrain difficile, × danger du trajet), puis type de lieu, espèce et faction.",
+     "v",
+     "fil Économie"
+    ],
+    [
+     "Monnaie : pc, pa, po, pp (1 po = 10 pa = 100 pc, 1 pp = 10 po). Pas d'électrum ni de poids des pièces en V1.",
+     "v",
+     "fil Économie"
+    ],
+    [
+     "Revente selon l'état : neuf 75 %, bon 50 %, usé 30 %, abîmé 10 %, cassé 5 %. Marchandises et gemmes à pleine valeur locale.",
+     "v",
+     "fil Économie"
+    ],
+    [
+     "6 ressources de base (nourriture, bois, pierre, fer, cuir, or), plus les rares.",
+     "v",
+     "fil Économie"
+    ],
+    [
+     "Habitants sans salaire, impôt de 1 pa par jour. Bâtiments payés moitié or, moitié matériaux.",
+     "v",
+     "fil Économie"
+    ],
+    [
+     "Compagnons à la solde ou à la part du butin, selon le compagnon.",
+     "v",
+     "fil Économie"
+    ],
+    [
+     "Butin des tables de trésor de D&D. Sans respawn, l'or des monstres est limité : la ville et le commerce prennent le relais.",
+     "p"
+    ],
+    [
+     "La ville se construit bâtiment par bâtiment (or, matériaux, temps, entretien). Catalogue des bâtiments et progression : fil Économie.",
+     "v"
+    ],
+    [
+     "Un bâtiment doit servir à une règle : produire, recruter, soigner, fabriquer, défendre ou débloquer. Sinon il n'entre pas.",
+     "p"
+    ],
+    [
+     "Compagnon de niveau N : prime = le plus grand de 50 × N et 5 × N² po, salaire 3 × 1,06^N po par jour (Validé le 1er décembre, à la place de 2 + 0,1 × N²).",
+     "v",
+     "fil Économie, révisé par [05]"
+    ],
+    [
+     "Territoire de la ville : rayon 1 (Campement, Hameau) à 5 (Cité) ; plan en parcelles de 3 × 3 à 12 × 12.",
+     "p",
+     "fil [05]"
+    ],
+    [
+     "Fermes, camps, carrières, mines sur une case du territoire du bon terrain, un par case ; rendement selon la case ; mine sur un filon ; rien sur une case occupée par des monstres.",
+     "p",
+     "fil [05]"
+    ],
+    [
+     "Murs payés par case de la carte enclose ; hors des murs, un raid pille directement.",
+     "p",
+     "fil [05]"
+    ],
+    [
+     "Arrivées à l'aube = attraction (2, 5, 15, 20, 25, 30 par jour) × prospérité, avec surplus de nourriture et logements libres. Impôts bas 5 pc, moyen 1 pa, haut 2 pa. Famine : 1 sur 10 part par jour. Nourriture stockée ×10.",
+     "p",
+     "fil [05], chiffres provisoires"
+    ],
+    [
+     "Passer un niveau : le centre se lance dès le niveau précédent, le niveau passe quand tout est là ; pas d'ouvriers en plus sur les centres (sinon Cité au jour 1 779).",
+     "p",
+     "fil [05], corrige le catalogue"
+    ],
+    [
+     "Une seule ville en V1, plus les constructions isolées et le Fort.",
+     "p",
+     "fil [05], tâche 5.3"
+    ],
+    [
+     "Ville de départ de J1 : campement, feu de camp, 2 maisons, ferme, 10 habitants, 500 po, plus un marchand de passage et un sanctuaire.",
+     "p",
+     "provisoire"
+    ],
+    [
+     "Marchand de J1 : prix D&D ±10 % chaque semaine × lieu (hameau) ; bourse de 500 po remise chaque semaine ; stock d'équipement de base renouvelé ; marchandage en V1.",
+     "p",
+     "fil [05], 5.8"
+    ],
+    [
+     "Table de trésor V1 ([05], 10 déc.) : V = po par XP de l'anneau × XP bruts du groupe (groupe moyen = 24, 238, 641, 4 625 po selon le palier) ; individuel 25 % de V (rien sur bêtes et sources) ; amas du repaire 112,5 % de V (150 % bêtes) ; tirage × 2d6/7 ; gemmes et objets d'art 30 % puis 50 % ; objets magiques 25/40/50/60 % par amas, revente 50 % avec tour de mage ou académie ; nommés V × 2 + 1 objet magique. Option « objets plutôt qu'or » éteinte en attendant la fin de partie. 35 objets de base SRD ajoutés à l'export (9 armures, 26 objets d'aventure).",
+     "p",
+     "tresor_v1.json, objets_base_v1.json"
+    ],
+    [
+     "Caravane de luxe : environ 800 po par jour dès le jour 150 environ.",
+     "v",
+     "1er décembre, fil [05], 5.10"
+    ],
+    [
+     "Constructions isolées : bâtiments de case, tour de guet, comptoir et fort, hors du territoire à 12 cases au plus, 0 à 8 selon le niveau de la ville. 1 ordre, prix ×1,5 ; convoi tous les 7 jours. Attaque en fin de mois (5 % + 5 % par groupe agressif proche, 5 % en zone nettoyée) ; environ 14 % de production perdue par mois.",
+     "p",
+     "fil [05], 5.2 ; prix, convoi et pertes Provisoires"
+    ],
+    [
+     "Villes PNJ, une règle par mois : croissance, richesse (0,3 po par habitant), soldats selon la population, colonies au plafond ; un village hostile attaque ses voisins et peut être la source des raids contre le joueur ; commerce et recrutement si l'attitude le permet.",
+     "p",
+     "fil [05], 5.9 ; chiffres Provisoires, attitude : fil [04]"
+    ],
+    [
+     "Fabrication : artisans de la ville (forge 5, alchimiste 3…), 1 ordre par objet ; un héros peut fabriquer (5 po de travail par jour) ; matériaux à moitié prix × multiplicateur ; qualité supérieure avec une guilde. Objets magiques selon D&D (à revérifier). Récolte 1 fois par semaine et par case ; dépecer = 10 % de l'XP en po.",
+     "p",
+     "fil [05], 5.7 ; durées, réparation et dépeçage Provisoires"
+    ],
+    [
+     "Viser le jour 1 200 (un repère) : château, palais et bâtiments de Ville et de Cité à 1/5 de leur prix, palais en 600 jours. Cité au jour 1 216 pour le Bâtisseur, 1 421 Équilibré, 1 701 Marchand, 2 216 Aventurier (limités par les habitants).",
+     "v",
+     "décision du 1er décembre, révisée"
+    ],
+    [
+     "Fin de partie : tous les styles finissent avec trop d'or (0,8 à 2,5 M po au jour 1 200). Proposé : objets très rares à l'académie (20 000 po, 125 jours) et légendaires au palais (100 000 po, 250 jours) en V1 ; tribut = le plus grand de 2 po par point et 5 % du trésor ; aux paliers 3 et 4, récompenses en objets plutôt qu'en or.",
+     "a",
+     "Proposé par [05] le 7 décembre, à décider par Alexandre"
+    ],
+    [
+     "Prix des matériaux : bois 1 po, pierre 1 po, fer 2 po l'unité, revendus à 50 % ; un travailleur produit par jour 1,5 bois, 2 pierres ou 0,5 fer. Moitié matériaux d'un chantier : moitié bois, moitié pierre (palissade en bois, muraille et château en pierre). En J1, tout se paie en or.",
+     "p",
+     "fil [05], 7 décembre"
+    ],
+    [
+     "Marchand de J1 codé : les matériaux suivent aussi la variation et le facteur matière du hameau (fer à 1,80 po au jour 1) ; stock hebdomadaire de 1d10 × max(10, habitants ÷ 2) unités de chaque matériau ; un objet racheté se revend au prix du neuf × état ÷ 75 %, plafonné au prix du neuf ; en J1, le trésor de la ville sert de bourse au groupe ; le sac du groupe attend l'inventaire R11.",
+     "p",
+     "Provisoire, fils [06] et [05], 7 décembre"
+    ],
+    [
+     "Solde des soldats : max(2, 1,7 × 1,06^(5 × FP)) po par jour (garde 2 po, FP 3 4 po, FP 10 31 po, FP 20 577 po). Les soldats restent la Puissance la moins chère : ils ne montent pas de niveau.",
+     "p",
+     "Provisoire, fil [03], 7 décembre"
+    ]
+   ]
+  },
+  {
+   "t": "Aventure, ville et menaces",
+   "l": "La ville avance avec le temps, les héros avec les actions, et chacun accélère l'autre. Le fil rouge : devenir assez fort pour régler la menace suivante, par la solution de son choix.",
+   "r": [
+    [
+     "Aucun plafond de niveau lié à la ville. L'entraînement en ville est un bonus facultatif.",
+     "v"
+    ],
+    [
+     "Gouverner sur place : 1 action = 1 ordre (chantier, impôts, recrutement, expédition), seulement quand le héros principal est dans sa ville.",
+     "v"
+    ],
+    [
+     "Intendant en l'absence du héros : Novice (chantiers 25 % plus lents, 2 po par jour), Confirmé (15 %, 10 po), Maître (5 %, 50 po).",
+     "p",
+     "principe validé"
+    ],
+    [
+     "Expédition : 1 ordre envoie un compagnon ou des soldats vers un site connu (3 à 7 jours). Réussite = Puissance envoyée / menace du site. Réussie : 50 % de l'XP et du butin.",
+     "p",
+     "principe validé"
+    ],
+    [
+     "Chantiers raccourcis : Ville 300 jours, Cité 600 jours (800 jusqu'au 1er décembre), pour que la Cité arrive vers le jour 1 200 avec le niveau 100.",
+     "v",
+     "30 novembre, palais révisé le 1er décembre"
+    ],
+    [
+     "Grandes menaces calées sur le joueur normal (0,8 à 1,25 fois sa Puissance du jour), jours ±20 % selon la seed : bandits et loups, orcs, trolls ou géants, jeune dragon, dragon adulte, événement de fin.",
+     "p",
+     "monstres à choisir dans la V1"
+    ],
+    [
+     "Chaque menace accepte 4 solutions : combattre, défendre, payer, négocier. Face à la prochaine, 4 barres de préparation.",
+     "p",
+     "principe validé"
+    ],
+    [
+     "Puissance en points sur l'échelle des budgets d'XP de D&D : héros selon leur niveau, créatures selon leur FP, murs ×1,25 à ×2 en défense.",
+     "p"
+    ],
+    [
+     "Raids : chaque mois, 10 % de chance plus 1 % par tranche de 1 000 po dans le trésor (50 % au plus).",
+     "p"
+    ],
+    [
+     "Origine d'un raid : groupes réels de la carte, faction hostile ou zone agressive la plus proche, jusqu'à P/2. Visible 2 tours avant (3 avec tour de guet) ; intercepter, rentrer les travailleurs, tribut ou défense.",
+     "p",
+     "fil [05], 5.5"
+    ],
+    [
+     "Hors des murs : 1 bâtiment pillé + 1 par 2 000 points (7 jours d'arrêt, réparation 10 %), 10 % des travailleurs dehors tués.",
+     "p",
+     "Provisoire, fil [05], 5.5"
+    ],
+    [
+     "Défense calculée : r = (héros + soldats et liés × murs) / raid, chance r³/(1+r³) affichée. Repoussé : trésor, promotions ; perdu : 4 po par point + 10 % du trésor, stocks, soldats −50 %, prospérité ×0,5.",
+     "p",
+     "Provisoire, fil [05], à recaler avec [02] (D2 : sans héros, défense calculée)"
+    ],
+    [
+     "Soldats sur la carte : unités de 8 avec pion (garnison, fort ×1,5, patrouille, escorte), 1 ordre par affectation. Garnison conseillée = raid du jour (2 à 19 vétérans).",
+     "p",
+     "fil [05], 5.5"
+    ],
+    [
+     "Garnison au moins égale au raid du jour pour tous les styles (2 vétérans au jour 120, 19 au jour 1 200, 7 à 74 po par jour) : raids repoussés 82 % (Aventurier) à 93 % (Bâtisseur), au lieu de 3 % et 20 % pour l'Aventurier et le Marchand avec les soldats prévus.",
+     "v",
+     "décision du 1er décembre"
+    ],
+    [
+     "Dans un donjon, seuls les héros, les compagnons et 4 unités entrent. Les armées servent aux événements et à la défense.",
+     "p"
+    ],
+    [
+     "Quêtes modulaires : 11 types d'objectif, 3 tailles ; XP, or et renommée selon les points de menace ; délai = 2 × (aller-retour + jours de l'objectif), de 7 à 60 jours ; échec et réussite partielle. Tableau de la ville : environ 1,4 quête moyenne acceptée par mois. Récompenses : étape 2T, temps fort 5T + 1 objet, finale 20T + 1 objet au-dessus.",
+     "p",
+     "fils [04] et [05], 7 décembre"
+    ],
+    [
+     "Quête de J1 « Les gobelins du tertre aux ronces » : 3 à 6 salles, chef de bande gobelin léger, un captif 1 fois sur 2 (compagnon gratuit possible). Donneur marchand ou prêtre, Perspicacité DD 10, Persuasion DD 12 (prime ×1,25). XP de quête = une part (0,10, 0,25 ou 0,50 du niveau) calculée au retour, sur le niveau du héros à ce moment : 45 XP seul, 24 par héros en duo. Affichée « conseillé : 2 personnages ».",
+     "p",
+     "fils [04] et [03], J1 ; XP de quête Provisoire"
+    ],
+    [
+     "Histoires en jeu : 5 fenêtres de tension et une finale, courbe gelée après la finale ; chaque étape touche le joueur (menace, ville, prix, quêtes, factions, carte) ; sans intervention, fin par défaut et −1 chez la faction du lieu. Factions de −50 à +50 : alliés à +10, chasseurs de primes à −10 (Provisoire).",
+     "p",
+     "fil [04], remplacements de rôles Provisoires"
+    ],
+    [
+     "Fenêtres élargies (les histoires qui peuvent grandir entrent dans les fenêtres 2 à 5) et finale à chances égales entre horde, dragon et nécromancien ; La faille est triée Patch, donc hors finale V1.",
+     "a",
+     "fil [04], carte posée à Alexandre"
+    ]
+   ]
+  },
+  {
+   "t": "Modes de jeu",
+   "l": "Trois modes avec les mêmes règles : Monde ouvert d'abord (solo avec quêtes), puis Survie entre amis et 1 contre 1.",
+   "r": [
+    [
+     "Le solo avec quêtes en V1, les autres modes ensuite.",
+     "v"
+    ],
+    [
+     "Trois modes : Monde ouvert (1 joueur, 1 jour par tour, sans limite), Survie entre amis (2 à 4 joueurs, 1 jour par tour, tours en même temps), 1 contre 1 (1 semaine par tour, 1 à 2 heures).",
+     "v"
+    ],
+    [
+     "Pas de durée fixe pour un tour : chrono en option, comme dans Civilization.",
+     "v",
+     "30 novembre"
+    ],
+    [
+     "1 contre 1 : tours en même temps sans durée fixe (chrono en option), carte miroir, même seed, même ville et même or. Même hasard des prix : encore proposé.",
+     "v",
+     "30 novembre"
+    ],
+    [
+     "1 contre 1 : k = 7 sur les actions des héros (XP, butin, récolte) ; la production de la ville n'est pas multipliée une 2e fois.",
+     "p"
+    ],
+    [
+     "Objectifs du 1 contre 1 au lancement : duel à mort, course à l'artefact, domination, le plus puissant, et 1 contre 1 contre le boss (en conception). « Chasse au monstre » est retirée.",
+     "v",
+     "30 novembre"
+    ],
+    [
+     "Survie entre amis : stock de monstres ×N, menaces ×N en nombre de monstres (jamais en FP), XP partagée entre les héros présents.",
+     "p",
+     "principe validé"
+    ],
+    [
+     "1 héros principal au départ, puis jusqu'à 3 personnages secondaires recrutés : 4 membres au maximum.",
+     "v"
+    ]
+   ]
+  },
+  {
+   "t": "La seed et la sauvegarde",
+   "l": "Le hasard est reproductible : la même seed redonne la même carte et les mêmes tirages, et recharger ne relance jamais les dés.",
+   "r": [
+    [
+     "Seed sur 40 bits, affichée en code de 8 caractères ; on peut taper un code, un nombre ou un mot.",
+     "p",
+     "fil [06]"
+    ],
+    [
+     "Tirage = seed + domaine + contexte : génération sans mémoire (carte, plans, donjons), flux de jeu par contexte (combat, butin, prix, quête, mois) dont l'état est sauvegardé.",
+     "p",
+     "fil [06]"
+    ],
+    [
+     "Hasard du moteur interdit dans le code de jeu ; version du hasard gardée dans la sauvegarde.",
+     "p",
+     "fil [06]"
+    ],
+    [
+     "Sauvegarde = seed + différences + état complet de ce qui change, réécrite en continu (chaque action, chaque round, en quittant).",
+     "p",
+     "fil [06]"
+    ],
+    [
+     "Mode de sauvegarde choisi au lancement : Héroïque par défaut (une seule sauvegarde automatique, sans rechargement) ou Récit en option (retour à l'aube d'un des 3 derniers jours).",
+     "v",
+     "D1, 1er décembre"
+    ],
+    [
+     "Interface : coût en actions affiché avant le clic, chance en % avant chaque test, regarder ne fait pas avancer le monde, pause possible à tout moment.",
+     "p",
+     "fil [06]"
+    ],
+    [
+     "Nouvelle partie en 5 étapes (mode de jeu, seed, sauvegarde, héros, résumé) ; le monde ne dépend jamais du héros. Une seule difficulté en J1 et V1.",
+     "p",
+     "fil [06]"
+    ],
+    [
+     "Fin de partie solo : abandon = défaite ; victoire = finale du jour 1 200 repoussée, puis continuer ou terminer ; pas de score, un bilan et une chronique.",
+     "p",
+     "fil [06]"
+    ],
+    [
+     "Pas de niveau tutoriel : des conseils une seule fois, sans effet sur les règles ni la seed ; la partie commence en ville à l'aube du jour 1.",
+     "p",
+     "fil [06]"
+    ]
+   ]
+  }
+ ],
+ "links": [
+  [
+   "Classes, énergie et mana",
+   "https://claude.ai/artifact/4Exd9rBycrcxQrue8GRVXj",
+   "12 classes, mana, charges, repos",
+   "Réglé : 4 actions par tour, repos court 1 action, moyen 2, long 4. Le fil Classes a aligné ses charges."
+  ],
+  [
+   "Économie du jeu",
+   "https://claude.ai/artifact/NctF8rsY4mRPePozPxCv4R",
+   "prix, ressources, ville, bâtiments, recrutement, durée d'un tour",
+   "Catalogue des bâtiments : chaque bâtiment sert à une règle. L'or des monstres est limité (pas de respawn)."
+  ],
+  [
+   "Liens et factions (en cours)",
+   "",
+   "relations, réputation, factions, monstres liés, villes du monde vivant",
+   "Villes et événements du monde vivant. Un monstre apprivoisé compte-t-il dans la population de sa zone ? Une faction peut-elle protéger une espèce ?"
+  ]
+ ],
+ "test": [
+  "À quelle règle sert-il ? Combat, déplacement, progression, repos, économie, ville ou populations.",
+  "Ses chiffres viennent-ils de D&D ? Sinon, il est marqué Provisoire.",
+  "Rentre-t-il dans sa fiche du catalogue ? Un nouveau champ demande d'abord une règle ici.",
+  "Respecte-t-il l'échelle ? 1 à 30, niveaux 1 à 20, FP 0 à 30, jamais plus de 99 %.",
+  "Comment se recharge-t-il ? Mana, charges ou recharge, et à quel repos.",
+  "D'où vient-il et peut-il disparaître ? Un monstre se reproduit (2 minimum) ou vient d'une source.",
+  "Marche-t-il en solo et en 1 contre 1, avec la même seed ?"
+ ],
+ "q": [
+  [
+   "Combien de héros au départ ?",
+   "1, puis jusqu'à 3 recrues (4 au maximum)."
+  ],
+  [
+   "Où se joue un combat hors des structures ?",
+   "Sur un plan créé pour la case à partir de son biome."
+  ],
+  [
+   "Comment caser le repos court ?",
+   "4 actions par tour : repos court 1, moyen 2, long 4."
+  ],
+  [
+   "Mort d'un héros ?",
+   "Définitive sauf résurrection payée."
+  ],
+  [
+   "Fin de partie ?",
+   "Solo : plus de héros ni de ville. 1 contre 1 : selon l'objectif choisi (capitale perdue = Domination)."
+  ],
+  [
+   "Reproduction ?",
+   "Une fois par mois, taux par espèce, plafond par zone."
+  ],
+  [
+   "Taille d'une case du monde ?",
+   "3 km, soit 8 cases par jour à pied."
+  ]
+ ]
+}

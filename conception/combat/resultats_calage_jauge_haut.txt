@@ -1,0 +1,123 @@
+=== Niveau D&D 5 (jeu 21 a 25), Mort rare ===
+heros seul (G ou M)
+  triviale     4 rencontres  victoire   96% (84%-100%)  mort/heros  0.00%
+  facile       6 rencontres  victoire   94% (64%-100%)  mort/heros  0.00%
+  moyenne      2 rencontres  victoire   61% (24%-99%)  mort/heros  0.00%
+  difficile   16 rencontres  victoire   80% (2%-100%)  mort/heros  0.09%
+  mortelle    16 rencontres  victoire   50% (0%-91%)  mort/heros  0.22%
+duo G+M
+  triviale     5 rencontres  victoire  100% (100%-100%)  mort/heros  0.00%
+  facile       4 rencontres  victoire  100% (100%-100%)  mort/heros  0.00%
+  moyenne      5 rencontres  victoire  100% (99%-100%)  mort/heros  0.00%
+  difficile    4 rencontres  victoire   99% (96%-100%)  mort/heros  0.00%
+  mortelle    10 rencontres  victoire   92% (68%-100%)  mort/heros  0.07%
+groupe de 4
+  triviale    11 rencontres  victoire  100% (100%-100%)  mort/heros  0.00%
+  facile      11 rencontres  victoire  100% (100%-100%)  mort/heros  0.00%
+  moyenne      8 rencontres  victoire  100% (100%-100%)  mort/heros  0.02%
+  difficile    7 rencontres  victoire  100% (100%-100%)  mort/heros  0.02%
+  mortelle    18 rencontres  victoire   97% (77%-100%)  mort/heros  0.07%
+=== Niveau D&D 10 (jeu 46 a 50), Mort rare ===
+heros seul (G ou M)
+  facile       6 rencontres  victoire   75% (32%-100%)  mort/heros  0.00%
+  moyenne      4 rencontres  victoire   76% (4%-100%)  mort/heros  0.00%
+  difficile    4 rencontres  victoire   42% (0%-84%)  mort/heros  0.62%
+  mortelle    26 rencontres  victoire   67% (0%-100%)  mort/heros  0.08%
+duo G+M
+  triviale     3 rencontres  victoire  100% (100%-100%)  mort/heros  0.00%
+  facile       2 rencontres  victoire  100% (100%-100%)  mort/heros  0.00%
+  moyenne      5 rencontres  victoire  100% (98%-100%)  mort/heros  0.00%
+  difficile    5 rencontres  victoire   97% (86%-100%)  mort/heros  0.00%
+  mortelle    10 rencontres  victoire   92% (59%-100%)  mort/heros  0.00%
+groupe de 4
+  triviale     6 rencontres  victoire  100% (100%-100%)  mort/heros  0.00%
+  facile       8 rencontres  victoire  100% (100%-100%)  mort/heros  0.00%
+  moyenne      8 rencontres  victoire  100% (100%-100%)  mort/heros  0.00%
+  difficile    9 rencontres  victoire  100% (100%-100%)  mort/heros  0.00%
+  mortelle    18 rencontres  victoire   92% (43%-100%)  mort/heros  0.02%
+Ecarts notables (favorable attendu mais victoire < 90 %, ou mortelle mais victoire > 60 %) :
+  G     D&D5 ours x3  mortelle  q=2.00 victoire  83% mort 0.00%
+  G     D&D5 ogre x2  mortelle  q=2.40 victoire  82% mort 0.00%
+  G     D&D5 veteran x2  mortelle  q=3.73 victoire  70% mort 0.00%
+  G     D&D5 ettin x1  mortelle  q=2.20 victoire  61% mort 0.00%
+  G     D&D10 ogre x3  mortelle  q=1.78 victoire  99% mort 0.00%
+  G     D&D10 ogre x4  mortelle  q=2.37 victoire  90% mort 0.00%
+  G     D&D10 hibours x2  mortelle  q=1.47 victoire 100% mort 0.00%
+  G     D&D10 hibours x3  mortelle  q=2.76 victoire  86% mort 0.00%
+  G     D&D10 veteran x2  mortelle  q=1.47 victoire 100% mort 0.00%
+  G     D&D10 veteran x3  mortelle  q=2.76 victoire  98% mort 0.00%
+  G     D&D10 veteran x4  mortelle  q=3.68 victoire  80% mort 0.00%
+  G     D&D10 ettin x2  mortelle  q=2.32 victoire  80% mort 0.00%
+  M     D&D5 worg x1  triviale  q=0.20 victoire  84% mort 0.00%
+  M     D&D5 ours x1  facile    q=0.40 victoire  64% mort 0.00%
+  M     D&D5 ours x3  mortelle  q=2.00 victoire  91% mort 0.00%
+  M     D&D5 ours x4  mortelle  q=2.67 victoire  87% mort 0.00%
+  M     D&D5 veteran x2  mortelle  q=3.73 victoire  68% mort 0.00%
+  M     D&D10 ogre x1  facile    q=0.36 victoire  70% mort 0.00%
+  M     D&D10 ogre x3  mortelle  q=1.78 victoire  96% mort 0.00%
+  M     D&D10 ogre x4  mortelle  q=2.37 victoire  85% mort 0.00%
+  M     D&D10 hibours x1  facile    q=0.55 victoire  32% mort 0.00%
+  M     D&D10 hibours x2  mortelle  q=1.47 victoire  96% mort 0.00%
+  M     D&D10 hibours x3  mortelle  q=2.76 victoire  94% mort 0.00%
+  M     D&D10 hibours x4  mortelle  q=3.68 victoire  82% mort 0.00%
+  M     D&D10 veteran x1  facile    q=0.55 victoire  50% mort 0.00%
+  M     D&D10 veteran x2  mortelle  q=1.47 victoire  98% mort 0.00%
+  M     D&D10 veteran x3  mortelle  q=2.76 victoire  97% mort 0.00%
+  M     D&D10 veteran x4  mortelle  q=3.68 victoire  94% mort 0.00%
+  M     D&D10 ettin x2  mortelle  q=2.32 victoire  69% mort 0.00%
+  GM    D&D5 ogre x3  mortelle  q=2.25 victoire 100% mort 0.00%
+  GM    D&D5 ogre x4  mortelle  q=3.00 victoire  96% mort 0.00%
+  GM    D&D5 hibours x2  mortelle  q=1.87 victoire  97% mort 0.00%
+  GM    D&D5 hibours x3  mortelle  q=3.50 victoire  98% mort 0.00%
+  GM    D&D5 manticore x2  mortelle  q=1.87 victoire 100% mort 0.00%
+  GM    D&D5 manticore x3  mortelle  q=3.50 victoire  96% mort 0.00%
+  GM    D&D5 veteran x2  mortelle  q=1.87 victoire 100% mort 0.00%
+  GM    D&D5 veteran x3  mortelle  q=3.50 victoire 100% mort 0.00%
+  GM    D&D5 ettin x2  mortelle  q=2.93 victoire  68% mort 0.00%
+  GM    D&D5 troll x1  mortelle  q=1.80 victoire  70% mort 0.75%
+  GM    D&D10 hibours x4  mortelle  q=1.84 victoire 100% mort 0.00%
+  GM    D&D10 veteran x4  mortelle  q=1.84 victoire 100% mort 0.00%
+  GM    D&D10 ettin x3  mortelle  q=2.17 victoire 100% mort 0.00%
+  GM    D&D10 ettin x4  mortelle  q=2.89 victoire  98% mort 0.00%
+  GM    D&D10 troll x2  mortelle  q=1.89 victoire 100% mort 0.00%
+  GM    D&D10 troll x3  mortelle  q=3.55 victoire 100% mort 0.00%
+  GM    D&D10 geant_collines x2  mortelle  q=1.89 victoire  94% mort 0.00%
+  GM    D&D10 geant_collines x3  mortelle  q=3.55 victoire  84% mort 0.00%
+  GM    D&D10 jeune_dragon_vert x1  mortelle  q=1.54 victoire  85% mort 0.00%
+  GMCR  D&D5 ogre x5  mortelle  q=1.50 victoire 100% mort 0.00%
+  GMCR  D&D5 ogre x6  mortelle  q=1.80 victoire  98% mort 0.00%
+  GMCR  D&D5 ogre x7  mortelle  q=2.62 victoire 100% mort 0.00%
+  GMCR  D&D5 ogre x8  mortelle  q=3.00 victoire  95% mort 0.00%
+  GMCR  D&D5 hibours x4  mortelle  q=1.87 victoire 100% mort 0.00%
+  GMCR  D&D5 hibours x5  mortelle  q=2.33 victoire 100% mort 0.00%
+  GMCR  D&D5 hibours x6  mortelle  q=2.80 victoire  96% mort 0.00%
+  GMCR  D&D5 manticore x4  mortelle  q=1.87 victoire 100% mort 0.00%
+  GMCR  D&D5 manticore x5  mortelle  q=2.33 victoire  98% mort 0.25%
+  GMCR  D&D5 manticore x6  mortelle  q=2.80 victoire  98% mort 0.38%
+  GMCR  D&D5 veteran x4  mortelle  q=1.87 victoire 100% mort 0.00%
+  GMCR  D&D5 veteran x5  mortelle  q=2.33 victoire 100% mort 0.00%
+  GMCR  D&D5 veteran x6  mortelle  q=2.80 victoire 100% mort 0.00%
+  GMCR  D&D5 ettin x3  mortelle  q=2.20 victoire  98% mort 0.00%
+  GMCR  D&D5 ettin x4  mortelle  q=2.93 victoire  91% mort 0.00%
+  GMCR  D&D5 ettin x5  mortelle  q=3.67 victoire  77% mort 0.00%
+  GMCR  D&D5 troll x2  mortelle  q=1.80 victoire 100% mort 0.12%
+  GMCR  D&D5 troll x3  mortelle  q=3.60 victoire  98% mort 0.50%
+  GMCR  D&D10 hibours x7  mortelle  q=1.61 victoire 100% mort 0.00%
+  GMCR  D&D10 hibours x8  mortelle  q=1.84 victoire 100% mort 0.00%
+  GMCR  D&D10 veteran x7  mortelle  q=1.61 victoire 100% mort 0.00%
+  GMCR  D&D10 veteran x8  mortelle  q=1.84 victoire 100% mort 0.00%
+  GMCR  D&D10 ettin x6  mortelle  q=1.74 victoire 100% mort 0.00%
+  GMCR  D&D10 ettin x7  mortelle  q=2.53 victoire 100% mort 0.00%
+  GMCR  D&D10 ettin x8  mortelle  q=2.89 victoire  99% mort 0.00%
+  GMCR  D&D10 troll x4  mortelle  q=1.89 victoire 100% mort 0.00%
+  GMCR  D&D10 troll x5  mortelle  q=2.37 victoire 100% mort 0.12%
+  GMCR  D&D10 troll x6  mortelle  q=2.84 victoire 100% mort 0.00%
+  GMCR  D&D10 geant_collines x4  mortelle  q=1.89 victoire  98% mort 0.00%
+  GMCR  D&D10 geant_collines x5  mortelle  q=2.37 victoire  96% mort 0.00%
+  GMCR  D&D10 geant_collines x6  mortelle  q=2.84 victoire  82% mort 0.00%
+  GMCR  D&D10 geant_pierre x3  mortelle  q=2.29 victoire  96% mort 0.00%
+  GMCR  D&D10 geant_pierre x4  mortelle  q=3.05 victoire  72% mort 0.00%
+  GMCR  D&D10 jeune_dragon_vert x2  mortelle  q=1.54 victoire 100% mort 0.12%
+  GMCR  D&D10 jeune_dragon_vert x3  mortelle  q=3.08 victoire  70% mort 0.12%
+
+Limites : chaque combat commence avec toutes les ressources (mana, charges) ; kits de heros simplifies (pas d objets magiques, IA simple) ; monstres sans pouvoirs speciaux sauf regeneration du troll et souffle du dragon. A lire comme victoire par combat isole, pas sur une journee.

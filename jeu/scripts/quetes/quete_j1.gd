@@ -105,6 +105,26 @@ static func _case_du_site(r: FluxHasard, carte: CarteMonde, case_ville: Vector2i
 	return liste[r.entier(0, liste.size() - 1)]
 
 
+## La case où se tient le donneur : la ville du joueur, ou pour un nomade le village PNJ
+## le plus proche du départ (Alexandre, 22 déc., Validé). ville = null : pas de ville.
+static func case_du_donneur(quete: Dictionary, ville: Ville) -> Variant:
+	if quete.has("case_donneur"):
+		var c: Array = quete["case_donneur"]
+		return Vector2i(int(c[0]), int(c[1]))
+	return ville.case_ville if ville else null
+
+
+## Le lieu PNJ non hostile (village ou plaque tournante) le plus proche de la case, ou {}.
+static func village_le_plus_proche(carte: CarteMonde, depuis: Vector2i) -> Dictionary:
+	var meilleur: Dictionary = {}
+	for lieu: Dictionary in carte.etablissements.lieux:
+		if bool(lieu["hostile"]) or not ["village", "plaque_tournante"].has(str(lieu["genre"])):
+			continue
+		if meilleur.is_empty() or CarteMonde.distance(lieu["case"], depuis) < CarteMonde.distance(meilleur["case"], depuis):
+			meilleur = lieu
+	return meilleur
+
+
 static func case_du_site(quete: Dictionary) -> Vector2i:
 	var c: Array = quete["site"]["case"]
 	return Vector2i(int(c[0]), int(c[1]))
@@ -178,6 +198,8 @@ static func depuis_dict(d: Dictionary) -> Dictionary:
 	q["chef_enfui"] = bool(q.get("chef_enfui", false))
 	q["pillage_a_venir"] = bool(q.get("pillage_a_venir", false))
 	q["salles_faites"] = (q.get("salles_faites", []) as Array).map(func(s: Variant) -> int: return int(s))
+	if q.has("case_donneur"):
+		q["case_donneur"] = [int(q["case_donneur"][0]), int(q["case_donneur"][1])]
 	var site: Dictionary = q["site"]
 	site["case"] = [int(site["case"][0]), int(site["case"][1])]
 	site["distance"] = int(site["distance"])

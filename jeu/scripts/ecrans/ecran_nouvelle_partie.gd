@@ -172,9 +172,28 @@ func _rafraichir() -> void:
 
 
 func _commencer() -> void:
+	# Créer le monde prend quelques secondes : on le dit avant de commencer.
+	_bouton_commencer.disabled = true
+	var voile := ColorRect.new()
+	voile.color = Color(0.05, 0.05, 0.08, 0.92)
+	voile.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var texte := Label.new()
+	texte.text = "Création du monde… (quelques secondes)"
+	texte.add_theme_font_size_override("font_size", 26)
+	texte.set_anchors_preset(Control.PRESET_CENTER)
+	texte.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	texte.grow_vertical = Control.GROW_DIRECTION_BOTH
+	voile.add_child(texte)
+	add_child(voile)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	var partie := modele.lancer()
 	if partie:
 		partie_lancee.emit(partie)
+	else:
+		voile.queue_free()
+		_raison.text = "La partie n'a pas pu être créée : %s" % modele.raison()
+		_bouton_commencer.disabled = false
 
 
 func _titre(texte: String, taille: int) -> Label:

@@ -383,6 +383,15 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 		partie.candidats_auberge = Auberge.tirer_candidats(depart.seed_partie, VILLE_DE_DEPART, 1, heros.niveau,
 			catalogue_du_jeu, partie.reglages)
 		PoolPnj.donner_m(partie.candidats_auberge, depart.seed_partie, partie.reglages)
+	else:
+		# Le nomade a aussi la quête du jour 1, donnée par le marchand ou le prêtre du village
+		# PNJ le plus proche ; le site est posé autour de ce village (Validé le 22 déc.).
+		var village := QueteJ1.village_le_plus_proche(partie.monde(), Vector2i.ZERO)
+		if not village.is_empty():
+			var q := QueteJ1.generer(depart.seed_partie, partie.monde(), village["case"], partie.reglages)
+			q["case_donneur"] = [village["case"].x, village["case"].y]
+			q["lieu_donneur"] = str(village["nom"])
+			partie.quetes.append(q)
 	partie.pnj_pool = PoolPnj.depart(depart.seed_partie, partie.monde(), catalogue_du_jeu, partie.reglages)
 	# La case de départ et ses environs sont connus (Vision, [01]).
 	var autour := int(partie.reglages.valeur("vision.connu_autour_de_la_ville", 2))

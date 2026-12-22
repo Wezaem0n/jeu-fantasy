@@ -390,8 +390,11 @@ func lignes_des_quetes() -> Array[String]:
 	for q in partie.quetes:
 		var texte := "%s : %s, prime %d po" % [q["titre"], statuts.get(str(q["statut"]), str(q["statut"])), int(q["or_po"])]
 		if str(q["statut"]) == "acceptee":
-			texte += ", avant le jour %d. %s : à %d cases de la ville." % [int(q["echeance"]),
-				_majuscule(str(q["site"].get("nom", "le site"))), int(q["site"].get("distance", 0))]
+			texte += ", avant le jour %d. %s : à %d cases %s." % [int(q["echeance"]),
+				_majuscule(str(q["site"].get("nom", "le site"))), int(q["site"].get("distance", 0)),
+				"de " + str(q["lieu_donneur"]) if q.has("lieu_donneur") else "de la ville"]
+		if q.has("lieu_donneur") and ["offerte", "objectif_rempli"].has(str(q["statut"])):
+			texte += " Donneur : %s." % str(q["lieu_donneur"])
 		if str(q["statut"]) == "offerte":
 			texte += " (à accepter avant le jour %d)" % int(q["accepter_avant"])
 		lignes.append(texte)
@@ -450,7 +453,7 @@ func texte_evenement(nom: StringName, d: Dictionary) -> String:
 		&"test_de_dialogue":
 			return "%s : %s." % [str(d.get("sujet", "")).capitalize(), "réussi" if bool(d.get("reussi", false)) else "raté"]
 		&"site_nettoye":
-			return "Le site est nettoyé : il reste à rendre la quête en ville."
+			return "Le site est nettoyé : il reste à rendre la quête au donneur."
 		&"quete_reussie":
 			return "Quête réussie : %d po, %d XP." % [int(d.get("or_po", 0)), int(d.get("xp", 0))]
 		&"quete_echouee":

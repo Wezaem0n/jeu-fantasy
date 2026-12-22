@@ -55,5 +55,9 @@ func test_l_ecran_se_construit_et_lance_la_partie() -> void:
 	ecran._champ_nom.text_changed.emit("Aldric")
 	assert_false(ecran._bouton_commencer.disabled)
 	ecran._bouton_commencer.pressed.emit()
+	# Le monde se crée après l'écran « Création du monde… » (deux images plus tard).
+	await wait_for_signal(ecran.partie_lancee, 30)
 	assert_eq(lancees.size(), 1)
+	if lancees.is_empty():
+		return
 	assert_eq((lancees[0] as Partie).heros_principal().nom, "Aldric")

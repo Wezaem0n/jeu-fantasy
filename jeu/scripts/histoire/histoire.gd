@@ -37,7 +37,7 @@ var quetes: Array[Dictionary] = []
 ## Ce qui s'est passé, pour la page « L'intrigue » : [{jour, genre, id, cause, texte}].
 ## Genres : annonce, issue, finale, veille, raid, fin.
 var journal: Array[Dictionary] = []
-## {etat, vagues: [ids de groupes]} ; états : attente, annoncee, raid, victoire, defaite.
+## {etat, vagues: [ids des groupes encore debout], nb_vagues (au départ), points, pertes (pillage)} ; états : attente, annoncee, raid, victoire, defaite.
 var finale: Dictionary = {"etat": "attente", "vagues": []}
 
 static var _contenus: Dictionary = {}
@@ -276,6 +276,9 @@ func intrigue(jour: int) -> Dictionary:
 		"traitre": str(roles["TRAITRE_NOM"]) if faits.has("traitre_pris") or faits.has("traitre_enfui") else "",
 		"finale": finale["etat"],
 		"jours_avant_la_finale": maxi(0, jour_de_la_finale() - jour) if annoncee else -1,
+		"nb_vagues": int(finale.get("nb_vagues", 0)),
+		"vagues_restantes": (finale["vagues"] as Array).size(),
+		"pertes": finale.get("pertes", {}),
 		"force": force() if annoncee else -1.0,
 		"mot_force": mot_de_la_force() if annoncee else "",
 		"raisons": raisons() if annoncee else ([] as Array[String]),

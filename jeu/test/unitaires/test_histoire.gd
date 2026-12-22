@@ -44,6 +44,14 @@ func _ouvrir(partie: Partie, id: String, faits: Array = ["chef_connu", "camp_con
 	return QuetesHistoire.de(partie.histoire, id)
 
 
+func _ajouter_un_compagnon(partie: Partie) -> void:
+	var compagnon := CreationHeros.creer({"nom": "Brune", "espece": "especes-humain", "classe": "classes-guerrier",
+		"serie": 0, "placement": [0, 1, 2, 3, 4, 5]}, 77, catalogue)
+	compagnon.identifiant = "brune"
+	compagnon.role = &"compagnon"
+	partie.groupe.append(compagnon)
+
+
 ## Le groupe tombe comme si le combat avait cette issue (le moteur de combat est testé ailleurs).
 func _combat(partie: Partie, numero: int, issue: String) -> void:
 	partie.noter_combat(numero, issue)
@@ -190,6 +198,7 @@ func test_le_nomade_defend_le_village_de_sa_quete() -> void:
 	_aube(partie, 30)
 	_aube(partie, 31)
 	assert_eq(partie.histoire.finale["etat"], "defaite")
+	assert_eq(partie.histoire.intrigue(31)["pertes"], {}, "ce village n'est pas à lui")
 	assert_false(partie.est_terminee())
 
 
@@ -205,7 +214,8 @@ func test_30_jours_sans_rien_faire_puis_rejeu() -> void:
 			assert_eq(_relue(partie).empreinte(), partie.empreinte(), "sauvegarde du jour %d" % partie.horloge.jour)
 	assert_eq(partie.histoire.finale["etat"], "defaite")
 	assert_true(partie.histoire.faits.has("allie_vexe"), "un choix sans réponse vaut non")
-	assert_false(partie.villes.has(Partie.VILLE_DE_DEPART), "la ville est tombée")
+	assert_true(partie.villes.has(Partie.VILLE_DE_DEPART), "la ville est pillée, mais gardée")
+	assert_false((partie.histoire.finale["pertes"] as Dictionary).is_empty())
 	assert_false(partie.est_terminee(), "un héros vit encore")
 	assert_ne(FinaleHistoire.epilogue(partie.histoire), "")
 	for nom in ["histoire_annonce", "histoire_issue", "histoire_finale", "histoire_veille", "histoire_raid", "histoire_fin"]:
@@ -405,7 +415,7 @@ func test_les_refugies() -> void:
 	h._declencher(partie, h.evenement("refugies"), 12)
 	assert_eq(h.choix_en_attente().size(), 1)
 	partie.ville.stocks["nourriture"] = 10
-	assert_string_contains(partie.executer(OrdreChoixHistoire.new("refugies", true)), "20 de nourriture")
+	assert_string_contains(partie.executer(OrdreChoixHistoire.new("refugies", true)), "20 vivres")
 	partie.ville.stocks["nourriture"] = 50
 	var habitants := partie.ville.habitants
 	assert_eq(partie.executer(OrdreChoixHistoire.new("refugies", true)), "")
@@ -418,6 +428,7 @@ func test_les_refugies() -> void:
 
 func test_la_finale_gagnee() -> void:
 	var partie := _partie()
+	_ajouter_un_compagnon(partie)
 	var h := partie.histoire
 	_aube(partie, 23)
 	assert_eq(h.finale["etat"], "annoncee")
@@ -428,6 +439,8 @@ func test_la_finale_gagnee() -> void:
 	assert_eq(vagues.size(), 3)
 	for numero: int in vagues:
 		assert_eq(partie.rencontre_en_attente, numero, "les vagues se suivent")
+		assert_eq(h.intrigue(30)["nb_vagues"], 3)
+		assert_eq(h.intrigue(30)["vagues_restantes"], 3 - vagues.find(numero))
 		assert_eq(OrdreCombattre.contre_groupe(numero).verifier(partie), "")
 		assert_eq(OrdreCombattre.contre_groupe(numero).actions(partie), 1)
 		if numero == vagues.back():
@@ -444,13 +457,58 @@ func test_la_finale_gagnee() -> void:
 	assert_eq(h.journal.size(), entrees, "l'histoire est finie")
 
 
-func test_la_finale_perdue_en_fuyant() -> void:
+func test_la_horde_pille_la_ville_puis_repart() -> void:
 	var partie := _partie()
+	partie.tresor_pc = 10001
+	partie.ville.stocks.merge({"nourriture": 101, "bois": 20, "pierre": 1, "fer": 0}, true)
+	partie.ville.batiments.append({"id": &"batiments-ferme", "case": Vector2i(1, 0)})
+	var batiments := partie.ville.batiments.size()
+	var habitants := partie.ville.habitants
+	var annonce := {}
+	partie.bus.evenement.connect(func(nom: StringName, d: Dictionary) -> void:
+		if nom == &"histoire_fin":
+			annonce.merge(d))
 	_aube(partie, 30)
 	_combat(partie, partie.histoire.finale["vagues"][0], "heros_fuient")
 	assert_eq(partie.histoire.finale["etat"], "defaite")
-	assert_false(partie.villes.has(Partie.VILLE_DE_DEPART))
+	assert_true(partie.villes.has(Partie.VILLE_DE_DEPART), "la ville reste au joueur")
 	assert_false(partie.est_terminee())
+	assert_eq(partie.tresor_pc, 5001, "la moitié de l'or")
+	assert_eq(partie.ville.stocks["nourriture"], 51)
+	assert_eq(partie.ville.stocks["bois"], 10)
+	assert_eq(partie.ville.stocks["pierre"], 1)
+	assert_eq(partie.ville.habitants, habitants)
+	assert_eq(partie.ville.batiments.size(), batiments, "abîmés, pas détruits")
+	var arretes := func() -> int: return partie.ville.batiments.filter(func(b: Dictionary) -> bool: return b.has("arret")).size()
+	assert_eq(arretes.call(), 1, "une ferme sur deux")
+	var pertes := {"or_pc": 5000, "stocks": {"nourriture": 50, "bois": 10}, "batiments": ["batiments-ferme"], "jours": 3}
+	assert_eq(annonce["pertes"], pertes)
+	assert_eq(partie.histoire.intrigue(30)["pertes"], pertes)
+	assert_eq(_relue(partie).empreinte(), partie.empreinte())
+	assert_eq(_relue(partie).histoire.intrigue(30)["pertes"], pertes)
+	for i in 3:
+		assert_eq(arretes.call(), 1)
+		partie.tresor_pc = partie.ville.aube(partie.tresor_pc, partie.reglages, partie.monde(), catalogue)
+	assert_eq(arretes.call(), 0, "la ferme reprend après 3 aubes")
+
+
+func test_un_tresor_en_dette_n_est_pas_pille() -> void:
+	var partie := _partie()
+	partie.tresor_pc = -300
+	_aube(partie, 30)
+	_combat(partie, partie.histoire.finale["vagues"][0], "defaite")
+	assert_eq(partie.tresor_pc, -300)
+
+
+func test_le_budget_de_la_finale_suit_la_force_et_les_heros() -> void:
+	var partie := _partie()
+	assert_eq(GroupesHistoire.vagues_de_la_finale(partie).size(), 1, "un héros seul : une vague")
+	var seul := GroupesHistoire.budget_de_la_finale(partie, 1.0)
+	assert_lt(GroupesHistoire.budget_de_la_finale(partie, 0.6), seul)
+	assert_gt(GroupesHistoire.budget_de_la_finale(partie, 1.55), seul * 1.55, "la force pèse plus que sa valeur")
+	_ajouter_un_compagnon(partie)
+	assert_eq(GroupesHistoire.vagues_de_la_finale(partie).size(), 3)
+	assert_gt(GroupesHistoire.budget_de_la_finale(partie, 1.0), seul * 2.0)
 
 
 func test_un_vrai_combat_de_la_finale() -> void:

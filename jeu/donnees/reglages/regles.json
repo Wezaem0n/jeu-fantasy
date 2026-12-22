@@ -593,7 +593,7 @@
     "_en_attente": "Avec effet en jeu : courbe, sources d'XP, XP selon la difficulté, arrivée des compagnons, résurrection, prime, gains entre rangs (C retire les dons de palier, B attend les dons D&D), murs (multiplicateur prêt pour les raids). Lus seulement, sans effet pour l'instant : niveaux B et C (refonte de l'échelle), jauge (écran à venir), histoires ([04])."
   },
   "histoire": {
-    "_regle": "Mode histoire, un grand méchant dans chaque partie, en commençant par « La horde en 30 jours » : Validé (Alexandre, 22 déc.). Tous les chiffres et détails sont Proposés (fil [04], donnees/histoires/horde_30j.json ; force à caler avec [02]). « des_nouvelles_parties » : l'histoire donnée aux nouvelles parties ; vide tant que les écrans de l'histoire n'existent pas, sinon la horde attaquerait sans que le joueur soit prévenu ; mettre « la_horde_30j » pour l'activer. Proposé (provisoire), lectures du moteur : une quête commence à l'annonce ; échéance = jour + délai, allongée au temps de marche + 1 jour, au plus tard la veille de la finale ; la traque n'arrive que si les héros peuvent rentrer à temps (« a_portee ») ; un choix sans réponse après « delai_choix_jours » vaut non ; Persuasion ratée au clan rebelle : il reste à battre les envoyés, et de même la garde au festin ; la mine est un seul combat, pas encore un site à salles ; récompenses = « quetes.tailles ». Un groupe vise « part_difficile » × le seuil difficile du groupe du joueur ce jour-là. Finale : vagues sur la case de la ville, une action chacune, part × force de l'histoire, le chef dans la dernière ; fuir, perdre ou laisser une vague à l'aube suivante = la ville tombe.",
+    "_regle": "Mode histoire, un grand méchant dans chaque partie, en commençant par « La horde en 30 jours » : Validé (Alexandre, 22 déc.). Tous les chiffres et détails sont Proposés (fil [04], donnees/histoires/horde_30j.json ; force à caler avec [02]). « des_nouvelles_parties » : l'histoire donnée aux nouvelles parties ; vide tant que les écrans de l'histoire n'existent pas, sinon la horde attaquerait sans que le joueur soit prévenu ; mettre « la_horde_30j » pour l'activer. Proposé (provisoire), lectures du moteur : une quête commence à l'annonce ; échéance = jour + délai, allongée au temps de marche + 1 jour, au plus tard la veille de la finale ; la traque n'arrive que si les héros peuvent rentrer à temps (« a_portee ») ; un choix sans réponse après « delai_choix_jours » vaut non ; Persuasion ratée au clan rebelle : il reste à battre les envoyés, et de même la garde au festin ; la mine est un seul combat, pas encore un site à salles ; récompenses = « quetes.tailles ». Un groupe vise « part_difficile » × le seuil difficile du groupe du joueur ce jour-là. Finale : vagues sur la case de la ville, une action chacune, le chef dans la dernière. Budget d'XP = budget 2024 des héros vivants × « part_du_budget » (1, 2, 3, 4 héros et plus) × force puissance « exposant_de_la_force », partagé selon « vagues » (1 héros, puis 2 et plus) ; cibles de [02] : 97, 80 et 35 % de victoires à force 0,6, 1,0 et 1,55. Fuir, perdre ou laisser une vague à l'aube suivante = défaite : ville pillée, mais gardée, Validé (Alexandre, 22 déc.) : la horde vole une partie de l'or et des réserves, abîme des bâtiments, puis repart ; parts et durée de « pillage » Proposées. Un bâtiment abîmé ne produit plus pendant « jours_arret » jours. Un nomade ne perd rien.",
     "des_nouvelles_parties": "",
     "delai_choix_jours": 3,
     "lieux": {
@@ -622,7 +622,10 @@
       "faiblesse": {"delai_jours": 6, "part_difficile": 0.7}
     },
     "finale": {
-      "vagues": [0.7, 0.7, 1.0],
+      "vagues": [[1.0], [0.29, 0.29, 0.42]],
+      "part_du_budget": [0.4, 0.68, 1.25, 1.55],
+      "exposant_de_la_force": 1.7,
+      "pillage": {"part_or": 0.5, "part_reserves": 0.5, "part_batiments": 0.5, "jours_arret": 3},
       "chefs": ["monstres-chef-orc-leger", "monstres-chef-orc", "monstres-chef-orc-aguerri", "monstres-chef-orc-redoutable"]
     }
   }

@@ -131,8 +131,8 @@
     "attaques": [
      {
       "nom": "Hache à deux mains",
-      "min": 8,
-      "max": 32,
+      "min": 12,
+      "max": 40,
       "portee": 1,
       "type_degats": "tranchant"
      },

@@ -34,7 +34,7 @@ func verifier(partie: Partie) -> String:
 		var effets: Dictionary = partie.histoire.evenement(evenement)["issues"]["gagne"]["effets"]
 		var cout := -int(effets.get("nourriture", 0))
 		if int(partie.ville.stocks.get("nourriture", 0)) < cout:
-			return "Il faut %d de nourriture en réserve." % cout
+			return "Il te faut %d vivres en réserve." % cout
 	return ""
 
 

@@ -44,9 +44,19 @@ static func image(chemin: String) -> Texture2D:
 ## Le nom du portrait d'un combattant, "" s'il n'en a pas encore.
 static func nom_du_portrait(c: Combattant) -> String:
 	if c.personnage:
-		var propre: String = PORTRAITS_D_ESPECE.get("%s/%s" % [c.personnage.espece, c.personnage.classe], "")
-		return propre if not propre.is_empty() else PORTRAITS_DES_CLASSES.get(c.personnage.classe, "")
+		return nom_du_portrait_de(c.personnage)
 	return PORTRAITS_DES_MONSTRES.get(c.fiche_id, "")
+
+
+## Le nom du portrait d'un personnage (héros ou compagnon), "" s'il n'en a pas encore.
+static func nom_du_portrait_de(p: Personnage) -> String:
+	var propre: String = PORTRAITS_D_ESPECE.get("%s/%s" % [p.espece, p.classe], "")
+	return propre if not propre.is_empty() else PORTRAITS_DES_CLASSES.get(p.classe, "")
+
+
+static func portrait_de(p: Personnage) -> Texture2D:
+	var nom := nom_du_portrait_de(p)
+	return image("pions/" + nom) if not nom.is_empty() else null
 
 
 static func portrait(c: Combattant) -> Texture2D:

@@ -15,8 +15,16 @@ func _draw() -> void:
 	var police := ThemeDB.fallback_font
 
 	for case_carte: Vector2i in atteignables:
-		var coins := GrilleHex.coins(GrilleHex.case_vers_pixel(case_carte), GrilleHex.TAILLE * 0.92)
-		draw_colored_polygon(coins, Color(1, 1, 1, 0.22))
+		var centre := GrilleHex.case_vers_pixel(case_carte)
+		draw_colored_polygon(GrilleHex.coins(centre), Color(0.9, 0.96, 1.0, 0.16))
+		# Un trait seulement au bord de la zone.
+		var coins := GrilleHex.coins(centre)
+		for i in 6:
+			var a := coins[i]
+			var b := coins[(i + 1) % 6]
+			var voisine := GrilleHex.pixel_vers_case(centre + ((a + b) / 2.0 - centre) * 2.0)
+			if not atteignables.has(voisine):
+				draw_line(a, b, Color(0.95, 0.98, 1.0, 0.85), 2.0, true)
 
 	if not chemin.is_empty():
 		var precedent: Vector2 = GrilleHex.case_vers_pixel(chemin[0])

@@ -162,7 +162,7 @@ Aujourd'hui : Fondations = solides ; Intégration = seulement dans les tests ; J
 | C2 | Matrice des champs de fiche par catégorie (déclaré / importé / utilisé / testé), en commençant par Biome, Monstre, Sort | B3 | tableau dans § 7 ; chaque champ « déclaré non utilisé » est marqué Réservé ou À retirer |
 | C3 | Accélérer la suite de tests (repérer les 5 scripts les plus lents, cache du catalogue) et ajouter une commande « tests rapides » | — | suite rapide < 2 min pour le cycle courant ; suite complète avant fusion |
 | C4 | Découper `combat.gd` par responsabilité (actions, sorts, IA, réactions) sans changer le comportement | B1 ; pas pendant un chantier combat | aucun fichier > 1 000 lignes dans `combat/` ; mêmes résultats de calibrage [02] |
-| C5 | Réintégrer les correctifs stables dans l'app (si option « l'app fait foi » retenue) ou marquer l'app « lecture » pour ces champs | B3 | `donnees/correctifs/` ne contient plus que l'en-cours |
+| C5 | Recopier dans l'app les chiffres codés (correctifs) et y marquer ces champs « lecture, source : dépôt » (dépôt fait foi, décision du 22 déc.) | B3 | l'app affiche les mêmes chiffres que le jeu pour toute fiche V1 |
 
 ### D. Développements futurs (gardés, pas maintenant)
 Religions et règle « sans religion » ; épuisement et écarts moyens de [01] ; 8 cas de calibrage (Boule de feu, Esprits gardiens, haut niveau) ; sim P12 sans la Cité ; météo ; diplomatie ; factions actives ; Cité (Patch) ; modes Survie et 1 contre 1 ; graphismes, sons, plugins Dialogic, Beehave, Phantom Camera (installés, non utilisés).
@@ -181,7 +181,7 @@ Fusionner les deux jeux de fonctions hexagonales en un seul fichier ; corriger l
 | Donnée | Source qui fait foi aujourd'hui | Copie dans le jeu | Remarque |
 |---|---|---|---|
 | Liste des fiches, tri V1, textes | App de suivi (artifact) → `export/fiches-app.json` | `jeu/donnees/app/fiches-app.json` (identique au 21 déc.) → `.tres` par `ImporteurFiches` | Ne pas modifier les `.tres` à la main (réimport) |
-| Chiffres de combat des sorts, monstres 2024, capacités, objets magiques | Scripts de [02] et [05] (dossier partagé) | `jeu/donnees/correctifs/*.json` (priment sur l'app) | **Écart app ↔ jeu (P2)** — à trancher (B3) |
+| Chiffres de combat des sorts, monstres 2024, capacités, objets magiques | **Le dépôt** (`jeu/donnees/correctifs/*.json`), produit par les scripts de [02] et [05] | priment sur l'app | Décidé le 22 déc. : le dépôt fait foi pour tout ce qui est codé ; l'app sert au tri et à l'affichage, on y recopie les chiffres codés (C5) |
 | Réglages des règles (statut par règle) | Doc Règles du jeu + décisions d'Alexandre | `jeu/donnees/reglages/regles.json` (blocs `_regle`) | Seul endroit lu par le code |
 | Autres réglages (table XP, trésor, villages, affinités, options) | JSON des fils dans le dossier partagé | `jeu/donnees/reglages/*.json` | Copies parfois adaptées, parfois en retard (P3) |
 | Biomes `.tres` | aucune (hérités du prototype de novembre) | `jeu/donnees/biomes/*.tres` | **Sans effet sur une partie** (P5) |
@@ -227,7 +227,7 @@ Une tâche suspendue est consignée au § 5 avant de changer de direction. Pas d
 ## 10. Questions qui attendent un arbitrage
 
 1. ~~Priorité : geler les nouvelles règles et le nouveau contenu jusqu'à l'écran de partie (B1) ?~~ Tranché le 22 déc. : oui, écran de partie d'abord.
-2. Source qui fait foi pour les chiffres déjà codés (correctifs) : le dépôt ou l'app ?
+2. ~~Source qui fait foi pour les chiffres déjà codés~~ Tranché le 22 déc. : le dépôt fait foi pour ce qui est codé.
 3. Versionner le travail de conception du dossier partagé dans Git ?
 4. Les 5 cartes ouvertes de [00] (voir § 5).
 5. Défaite immédiate ou à l'aube (A3).

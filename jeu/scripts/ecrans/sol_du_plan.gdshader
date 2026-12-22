@@ -2,7 +2,7 @@ shader_type canvas_item;
 // Le sol d'un combat : une texture continue sous toute la grille, et des bords
 // irréguliers entre l'herbe, la terre et l'eau. « masque » a un pixel par case :
 // rouge = eau, vert = eau profonde (avec rouge) ou hautes herbes (sans), bleu = terre
-// nue, alpha = mur.
+// nue, alpha = mur. « masque_ronces » : les broussailles.
 
 uniform sampler2D sol : source_color, repeat_enable, filter_linear_mipmap;
 uniform sampler2D terre : source_color, repeat_enable, filter_linear_mipmap;
@@ -10,8 +10,10 @@ uniform sampler2D eau : source_color, repeat_enable, filter_linear_mipmap;
 uniform sampler2D eau_profonde : source_color, repeat_enable, filter_linear_mipmap;
 uniform sampler2D roche : source_color, repeat_enable, filter_linear_mipmap;
 uniform sampler2D hautes_herbes : source_color, repeat_enable, filter_linear_mipmap;
+uniform sampler2D ronces : source_color, repeat_enable, filter_linear_mipmap;
 uniform sampler2D bruit : repeat_enable, filter_linear_mipmap;
 uniform sampler2D masque : repeat_disable, filter_linear;
+uniform sampler2D masque_ronces : repeat_disable, filter_linear;
 uniform vec2 cases = vec2(30.0);
 // Combien de cases couvre une répétition de la texture du sol.
 uniform float cases_par_motif = 14.0;
@@ -43,6 +45,14 @@ void fragment() {
 	onde = mix(onde, texture(eau_profonde, p / 14.0).rgb, smoothstep(0.25, 0.7, m.g));
 	onde += 0.16 * (1.0 - smoothstep(0.5, 0.6, m.r));
 	c = mix(c, onde, dans_l_eau);
+
+	// Broussailles : un fourré plus haut que l'herbe, au bord sombre et avec son ombre.
+	vec2 bord_flou = (fin.br - 0.5) * 0.9;
+	float r_ombre = texture(masque_ronces, (p - vec2(0.17, 0.24) + bord_flou) / cases).r + (fin.g - 0.5) * 0.3;
+	c *= 1.0 - 0.5 * smoothstep(0.35, 0.6, r_ombre) * nature;
+	float r = texture(masque_ronces, (p + bord_flou) / cases).r + (fin.g - 0.5) * 0.3;
+	vec3 fourre = texture(ronces, p / 11.0).rgb * (0.95 + 0.4 * large.b) * mix(0.55, 1.15, smoothstep(0.44, 0.62, r));
+	c = mix(c, fourre, smoothstep(0.42, 0.48, r) * nature);
 
 	// Les murs : dessus sombre, arête claire, ombre portée vers le bas à droite.
 	float ombre = texture(masque, (p - vec2(0.28, 0.36)) / cases).a;

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjbs7wo7tc08q"
-path="res://.godot/imported/broussailles.png-c06592e37244d213c68ba1fdfd9de192.ctex"
+uid="uid://bwnssmt161uij"
+path="res://.godot/imported/sapin.png-c130e2b15b68d31f16bb69e2e8b94322.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/combat/decors/broussailles.png"
-dest_files=["res://.godot/imported/broussailles.png-c06592e37244d213c68ba1fdfd9de192.ctex"]
+source_file="res://images/combat/decors/sapin.png"
+dest_files=["res://.godot/imported/sapin.png-c130e2b15b68d31f16bb69e2e8b94322.ctex"]
 
 [params]
 

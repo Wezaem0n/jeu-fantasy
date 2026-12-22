@@ -80,10 +80,11 @@ func test_les_images_annoncees_existent() -> void:
 		+ ImagesCombat.PORTRAITS_DES_MONSTRES.values() + ["fond_heros", "fond_monstres", "anneau_heros", "anneau_monstres", "ombre"]
 	for nom: String in noms:
 		assert_not_null(ImagesCombat.image("pions/" + nom), nom)
-	for nom: String in ImagesCombat.SOLS.values() + ["terre", "eau", "eau_profonde", "roche", "hautes_herbes", "bruit"]:
+	for nom: String in ImagesCombat.SOLS.values() + ["terre", "eau", "eau_profonde", "roche", "hautes_herbes", "ronces", "bruit"]:
 		assert_not_null(ImagesCombat.image("sols/" + nom), nom)
-	for recette: Array in PlanDeCombat.IMAGES_DECOR.values():
-		assert_not_null(ImagesCombat.image("decors/" + recette[0]), recette[0])
+	for recette: Array in PlanDeCombat.IMAGES_DECOR.values() + PlanDeCombat.IMAGES_DECOR_DONJON.values():
+		for nom: String in recette[0]:
+			assert_not_null(ImagesCombat.image("decors/" + nom), nom)
 	for id: StringName in ImagesCombat.PORTRAITS_DES_MONSTRES:
 		assert_not_null(catalogue.fiche(id), "fiche %s" % id)
 

@@ -1,0 +1,41 @@
+{
+ "_source": "Fil « Refondre l'interface et l'accueil du joueur », /mnt/project-files/interface/sources/creation_a.py (22 déc.).",
+ "_statut": "Provisoire : l'aubergiste, son portrait et ses répliques attendent la relecture de [04].",
+ "portrait": "marchand",
+ "creation": {
+  "classe": {
+   "classes-guerrier": "« Un guerrier ! Parfait, la dernière porte n'a pas tenu. »",
+   "classes-magicien": "« Un magicien ? D'accord, mais tu ne touches pas aux bougies. »",
+   "classes-roublard": "« Une roublarde… Je recompte mes cuillères, c'est l'habitude. »",
+   "classes-clerc": "« Une clerc ! Les soins sont offerts, la bière non. »",
+   "classes-rodeur": "« Un rôdeur. Le loup dort dehors, merci. »",
+   "classes-occultiste-warlock": "« Un pacte, tu dis ? Ici, on règle en pièces d'or. »"
+  },
+  "peuple": {
+   "especes-humain": "« Un humain. Il en passe dix par jour, et neuf me doivent de l'argent. »",
+   "especes-nain": "« Un nain ! Attention à la poutre… Ah non, ça passe. »"
+  },
+  "des": {
+   "avant": "« Vas-y, lance. Et pas de triche, je compte les dés. »",
+   "_paliers": "Somme des six valeurs du lancer gardé : la réplique du plus haut palier atteint.",
+   "paliers": [
+    [
+     74,
+     "« Rappelle-moi de ne jamais jouer contre toi. »"
+    ],
+    [
+     66,
+     "« Correct. J'ai vu pire, et ils sont revenus vivants. »"
+    ],
+    [
+     0,
+     "« Aïe. Le courage, ça compte aussi. »"
+    ]
+   ]
+  },
+  "depart": {
+   "ville": "« Ta ville est petite, mais elle a une excellente auberge. La mienne. »",
+   "nomade": "« Sur les routes ? Prends une couverture. Et une deuxième. »"
+  }
+ }
+}

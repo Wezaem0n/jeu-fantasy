@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://btnwngndy26kf"
-path="res://.godot/imported/AlegreyaSans-Regular.ttf-4745b492baf072dd9b23864fe215c805.fontdata"
+uid="uid://dw053drp6vw4y"
+path="res://.godot/imported/CaveatBrush.ttf-71f95c0708808c40ee3bb22e53455789.fontdata"
 
 [deps]
 
-source_file="res://polices/AlegreyaSans-Regular.ttf"
-dest_files=["res://.godot/imported/AlegreyaSans-Regular.ttf-4745b492baf072dd9b23864fe215c805.fontdata"]
+source_file="res://polices/CaveatBrush.ttf"
+dest_files=["res://.godot/imported/CaveatBrush.ttf-71f95c0708808c40ee3bb22e53455789.fontdata"]
 
 [params]
 

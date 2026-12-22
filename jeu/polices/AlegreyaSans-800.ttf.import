@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://b40d75m3o8b73"
-path="res://.godot/imported/GrenzeGotisch.ttf-2c07173b176910a1dedf2f7115d8906e.fontdata"
+uid="uid://bk2eevw3pebgd"
+path="res://.godot/imported/AlegreyaSans-800.ttf-1674cc6913b383b37d4544833706816f.fontdata"
 
 [deps]
 
-source_file="res://polices/GrenzeGotisch.ttf"
-dest_files=["res://.godot/imported/GrenzeGotisch.ttf-2c07173b176910a1dedf2f7115d8906e.fontdata"]
+source_file="res://polices/AlegreyaSans-800.ttf"
+dest_files=["res://.godot/imported/AlegreyaSans-800.ttf-1674cc6913b383b37d4544833706816f.fontdata"]
 
 [params]
 

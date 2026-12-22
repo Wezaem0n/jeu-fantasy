@@ -95,3 +95,28 @@ func test_l_ecran_se_construit_et_lance_la_partie() -> void:
 	if lancees.is_empty():
 		return
 	assert_eq((lancees[0] as Partie).heros_principal().nom, "Aldric")
+
+
+func test_l_aubergiste_commente_chaque_etape() -> void:
+	for classe in CreationHeros.CLASSES_J1:
+		assert_ne(TextesPriseEnMain.replique_creation(0, classe, &"especes-humain", -1, false), "", String(classe))
+	for espece in CreationHeros.ESPECES_J1:
+		assert_ne(TextesPriseEnMain.replique_creation(1, &"classes-guerrier", espece, -1, false), "", String(espece))
+	var avant := TextesPriseEnMain.replique_creation(2, &"classes-guerrier", &"especes-humain", -1, false)
+	var bas := TextesPriseEnMain.replique_creation(2, &"classes-guerrier", &"especes-humain", 50, false)
+	var haut := TextesPriseEnMain.replique_creation(2, &"classes-guerrier", &"especes-humain", 80, false)
+	assert_ne(avant, "")
+	assert_ne(bas, "")
+	assert_ne(bas, haut, "un beau lancer n'a pas la même réplique qu'un mauvais")
+	assert_ne(TextesPriseEnMain.replique_creation(3, &"classes-guerrier", &"especes-humain", 70, true),
+		TextesPriseEnMain.replique_creation(3, &"classes-guerrier", &"especes-humain", 70, false))
+
+
+func test_le_style_taverne_trouve_ses_images_et_ses_polices() -> void:
+	for nom in ThemeJeu.CADRES:
+		assert_true(ThemeJeu.cadre_image(nom) is StyleBoxTexture, nom)
+	for chemin in [ThemeJeu.POLICE_TITRE, ThemeJeu.POLICE_CHIFFRES, ThemeJeu.POLICE_TEXTE, ThemeJeu.POLICE_GRAS,
+			ThemeJeu.POLICE_TRES_GRAS, ThemeJeu.POLICE_ITALIQUE, ThemeJeu.POLICE_MANUSCRITE, ThemeJeu.IMAGE_TABLE]:
+		assert_true(ResourceLoader.exists(chemin), chemin)
+	for buste in EcranNouvellePartie.BUSTES.values() + ["nain", "marchand"]:
+		assert_not_null(ThemeJeu.texture_buste(buste), buste)

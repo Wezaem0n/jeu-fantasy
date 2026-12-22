@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bpg4yk5deldwq"
-path="res://.godot/imported/AlegreyaSans-Bold.ttf-028424ceb925c6dbf9f84ff8701b3b04.fontdata"
+uid="uid://stoue7xa2u6v"
+path="res://.godot/imported/Almendra-700.ttf-bfde1d15baf750d158a8251dc962bf02.fontdata"
 
 [deps]
 
-source_file="res://polices/AlegreyaSans-Bold.ttf"
-dest_files=["res://.godot/imported/AlegreyaSans-Bold.ttf-028424ceb925c6dbf9f84ff8701b3b04.fontdata"]
+source_file="res://polices/Almendra-700.ttf"
+dest_files=["res://.godot/imported/Almendra-700.ttf-bfde1d15baf750d158a8251dc962bf02.fontdata"]
 
 [params]
 

@@ -20,16 +20,15 @@ func _ready() -> void:
 ## Un écran plein qui ne montre qu'un texte (chargement ou erreur).
 func _ecran_message(texte: String) -> Control:
 	var ecran := Control.new()
-	var fond := ColorRect.new()
-	fond.color = ThemeJeu.FOND
-	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
-	ecran.add_child(fond)
+	ecran.add_child(ThemeJeu.fond())
 	var centre := CenterContainer.new()
 	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ecran.add_child(centre)
 	var label := Label.new()
 	label.text = texte
-	label.add_theme_font_size_override("font_size", 24)
+	label.add_theme_font_override("font", ThemeJeu.police_titre())
+	label.add_theme_font_size_override("font_size", 44)
+	label.add_theme_color_override("font_color", ThemeJeu.TITRE_SUR_BOIS)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	centre.add_child(label)
 	return ecran
@@ -48,17 +47,14 @@ func _remplacer(ecran: Node) -> void:
 func montrer_menu() -> void:
 	var menu := Control.new()
 	menu.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var fond := ColorRect.new()
-	fond.color = ThemeJeu.FOND
-	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
-	menu.add_child(fond)
+	menu.add_child(ThemeJeu.fond())
 	var centre := CenterContainer.new()
 	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
 	menu.add_child(centre)
 	var colonne := VBoxContainer.new()
 	colonne.add_theme_constant_override("separation", 14)
 	centre.add_child(colonne)
-	var titre := ThemeJeu.titre("Jeu Fantasy", 64)
+	var titre := ThemeJeu.titre("Jeu Fantasy", 96)
 	titre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	colonne.add_child(titre)
 	var derniere := ModelePartie.derniere_partie()
@@ -69,8 +65,8 @@ func montrer_menu() -> void:
 
 
 func _bouton(parent: Node, texte: String, action: Callable) -> Button:
-	var b := ThemeJeu.bouton_principal(texte, 20) if parent.get_child_count() == 1 else ThemeJeu.bouton(texte, 18)
-	b.custom_minimum_size = Vector2(320, 50)
+	var b := ThemeJeu.bouton_principal(texte, 28) if parent.get_child_count() == 1 else ThemeJeu.bouton(texte, 22)
+	b.custom_minimum_size = Vector2(360, 64 if parent.get_child_count() == 1 else 54)
 	b.pressed.connect(action)
 	parent.add_child(b)
 	return b
@@ -79,10 +75,6 @@ func _bouton(parent: Node, texte: String, action: Callable) -> Button:
 func montrer_nouvelle_partie() -> void:
 	var ecran := EcranNouvellePartie.new()
 	ecran.modele = ModeleNouvellePartie.new(catalogue)
-	var fond := ColorRect.new()
-	fond.color = ThemeJeu.FOND
-	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
-	ecran.add_child(fond)
 	ecran.partie_lancee.connect(func(partie: Partie) -> void: jouer(ModelePartie.nouvelle(partie)))
 	ecran.retour.connect(montrer_menu)
 	_remplacer(ecran)

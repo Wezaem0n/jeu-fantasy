@@ -27,6 +27,9 @@ const FOSSE := &"fosse"           ## fosse : difficile ; y entrer fait tomber (1
 ## Demi-angle d'un cône D&D : largeur au bout = longueur, soit atan(1/2).
 const DEMI_ANGLE_CONE := 26.57
 
+## Type de case d'une salle de donjon (type_case).
+const SALLE_DE_DONJON := "Salle de donjon"
+
 var largeur: int = 30
 var hauteur: int = 30
 ## Case -> type de décor (constantes ci-dessus). Les cases absentes sont libres.
@@ -36,6 +39,9 @@ var decor: Dictionary = {}
 var couvert: Dictionary = {}
 ## Sources de lumière fixes du plan (torches murales) : [{case, vive, faible}].
 var lumieres: Array[Dictionary] = []
+## Type de case décrit par [02] d'où vient le plan (« Prairie », « Forêt dense »…), pour
+## l'affichage seulement.
+var type_case: String = ""
 ## Écart de départ entre les camps imposé par le plan (salle de donjon), ou -1.
 var ecart_de_depart: int = -1
 var _cache_abri: Dictionary = {}

@@ -2,10 +2,15 @@ class_name PlanDeCombat
 extends Control
 ## Le plan d'un combat joué : grille carrée de 1,5 m (Validé), décor, combattants, cases
 ## où le héros actif peut aller. Il ne décide rien : il signale la case cliquée ou survolée.
+##
+## Habillage : un sol continu (SolDuPlan, en dessous), des décors posés avec leur ombre,
+## des pions à portrait. Toute la lumière vient d'en haut à gauche, comme sur les images.
+## La vue se cadre seule sur les combattants ; molette = zoom, clic droit glissé = bouger.
 
 signal case_cliquee(case_plan: Vector2i)
 signal case_survolee(case_plan: Vector2i)
 
+## Sans image, une case de décor garde une couleur unie.
 const COULEURS_DECOR := {
 	&"mur": Color(0.22, 0.2, 0.2), &"rocher": Color(0.38, 0.35, 0.32), &"muret": Color(0.55, 0.45, 0.32),
 	&"broussailles": Color(0.3, 0.45, 0.25), &"difficile": Color(0.5, 0.47, 0.42),
@@ -13,14 +18,31 @@ const COULEURS_DECOR := {
 	&"eau": Color(0.45, 0.62, 0.8), &"eau_profonde": Color(0.22, 0.38, 0.62),
 	&"fosse": Color(0.08, 0.06, 0.05),
 }
-const FOND := Color(0.78, 0.74, 0.62)
-const TRAIT := Color(0, 0, 0, 0.12)
-const ACCESSIBLE := Color(0.25, 0.55, 0.95, 0.28)
-const HEROS := Color(0.2, 0.42, 0.85)
-const MONSTRES := Color(0.78, 0.22, 0.2)
-const ACTIF := Color(1.0, 0.82, 0.1)
-const OMBRE := Color(0.05, 0.05, 0.15, 0.35)
-const NOIR := Color(0.02, 0.02, 0.06, 0.82)
+## Décor → [image, taille en cases, nombre par case]. Eau, murs et hautes herbes sont peints dans le sol.
+const IMAGES_DECOR := {
+	&"arbre": ["arbre", 1.4, 1], &"rocher": ["rocher", 1.08, 1], &"muret": ["rocher", 0.52, 3],
+	&"broussailles": ["broussailles", 1.15, 1],
+	&"difficile": ["gravats", 1.0, 1], &"fosse": ["fosse", 1.0, 1],
+}
+## Dans un donjon, le même décor est une autre chose (colonne, caisse), si son image existe.
+const IMAGES_DECOR_DONJON := {&"rocher": ["colonne", 1.0, 1], &"muret": ["caisse", 0.92, 1]}
+const PEINTS_DANS_LE_SOL: Array[StringName] = [GrilleCarree.MUR, GrilleCarree.EAU, GrilleCarree.EAU_PROFONDE,
+	GrilleCarree.HAUTES_HERBES]
+const TRAIT := Color(0, 0, 0, 0.13)
+const ACCESSIBLE := Color(0.75, 0.88, 1.0, 0.14)
+const BORD_ACCESSIBLE := Color(0.88, 0.95, 1.0, 0.75)
+const ZONE := Color(1.0, 0.45, 0.1, 0.35)
+const HEROS := Color(0.26, 0.44, 0.69)
+const MONSTRES := Color(0.66, 0.23, 0.18)
+const ACTIF := Color(1.0, 0.84, 0.35)
+const OMBRE := Color(0.03, 0.04, 0.14, 0.4)
+const NOIR := Color(0.01, 0.01, 0.05, 0.86)
+const DECALAGE_OMBRE := Vector2(0.09, 0.12)
+const ZOOM_MAX := 4.0
+## Le cadrage automatique ne grossit pas plus que cela.
+const ZOOM_AUTO_MAX := 2.5
+## Cases gardées visibles autour des combattants.
+const MARGE_CADRE := 3
 
 var combat: Combat
 ## Les cases où le héros actif peut aller ({case: …}, Combat.cases_accessibles).
@@ -28,99 +50,369 @@ var accessibles: Dictionary = {}
 var survolee: Vector2i = Vector2i(-1, -1)
 ## Les cases que toucherait le sort choisi, lancé vers la case survolée.
 var zone_apercu: Array[Vector2i] = []
+var zoom: float = 1.0
+## Position du coin du plan dans le contrôle, en pixels.
+var origine: Vector2 = Vector2.ZERO
+
+var _sol: ColorRect
+var _voile: ImageTexture
+var _grille_peinte: GrilleCarree
+var _grille_posee: GrilleCarree
+var _poses: Array[Dictionary] = []
+var _vue_choisie: bool = false
+
+
+func _init() -> void:
+	clip_contents = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_sol = ColorRect.new()
+	_sol.show_behind_parent = true
+	_sol.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sol.visible = false
+	add_child(_sol)
+	resized.connect(cadrer)
+
+
+# --- Vue -------------------------------------------------------------------------------
+
+func _cote() -> Vector2i:
+	var g := combat.grille as GrilleCarree if combat else null
+	return Vector2i(g.largeur, g.hauteur) if g else Vector2i(30, 30)
 
 
 func taille_de_case() -> float:
-	if combat == null:
-		return 16.0
-	var g := combat.grille as GrilleCarree
-	var largeur := g.largeur if g else 30
-	var hauteur := g.hauteur if g else 30
-	return maxf(6.0, floorf(minf(size.x / largeur, size.y / hauteur)))
+	var cote := _cote()
+	return maxf(6.0, floorf(maxf(6.0, minf(size.x / cote.x, size.y / cote.y)) * zoom))
 
 
 func case_sous(point: Vector2) -> Vector2i:
+	return Vector2i(((point - origine) / taille_de_case()).floor())
+
+
+## Le milieu d'une case, en pixels dans le contrôle.
+func centre_de(case_plan: Vector2i) -> Vector2:
+	return origine + (Vector2(case_plan) + Vector2(0.5, 0.5)) * taille_de_case()
+
+
+func _visibles() -> Array[Combattant]:
+	var liste: Array[Combattant] = []
+	for c in combat.combattants:
+		if not c.sorti and not c.mort and not c.rendu:
+			liste.append(c)
+	return liste
+
+
+## Cadre la vue sur tous les combattants encore en jeu.
+func cadrer() -> void:
+	_vue_choisie = false
+	if combat == null:
+		return
+	var cote := _cote()
+	var boite := Rect2(Vector2.ZERO, Vector2(cote))
+	var presents := _visibles()
+	if not presents.is_empty():
+		boite = Rect2(Vector2(presents[0].case), Vector2.ONE * presents[0].taille)
+		for c in presents:
+			boite = boite.merge(Rect2(Vector2(c.case), Vector2.ONE * c.taille))
+		boite = boite.grow(MARGE_CADRE)
+	zoom = 1.0
+	var base := taille_de_case()
+	zoom = clampf(minf(size.x / boite.size.x, size.y / boite.size.y) / base, 1.0, ZOOM_AUTO_MAX)
+	origine = size / 2.0 - boite.get_center() * taille_de_case()
+	_borner()
+
+
+## Grossit ou réduit en gardant la même case sous le point donné.
+func zoomer(facteur: float, point: Vector2) -> void:
+	var avant := (point - origine) / taille_de_case()
+	zoom = clampf(zoom * facteur, 1.0, ZOOM_MAX)
+	origine = point - avant * taille_de_case()
+	_vue_choisie = true
+	_borner()
+
+
+func _borner() -> void:
+	var plan := Vector2(_cote()) * taille_de_case()
+	for axe in 2:
+		if plan[axe] <= size[axe]:
+			origine[axe] = (size[axe] - plan[axe]) / 2.0
+		else:
+			origine[axe] = clampf(origine[axe], size[axe] - plan[axe], 0.0)
+	origine = origine.round()
+	_sol.position = origine
+	_sol.size = plan
+	queue_redraw()
+
+
+## À appeler quand le combat a avancé : lumière, sol et cadrage à jour.
+func rafraichir() -> void:
+	if combat == null:
+		return
+	_peindre_le_sol()
+	_peindre_le_voile()
 	var t := taille_de_case()
-	return Vector2i(floori(point.x / t), floori(point.y / t))
+	var dehors := _visibles().any(func(c: Combattant) -> bool:
+		return not Rect2(Vector2.ZERO, size).encloses(Rect2(origine + Vector2(c.case) * t, Vector2.ONE * c.taille * t)))
+	if _sol.size == Vector2.ZERO or (dehors and not _vue_choisie):
+		cadrer()
+	queue_redraw()
 
 
 func _gui_input(event: InputEvent) -> void:
 	if combat == null:
 		return
 	if event is InputEventMouseMotion:
+		if event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+			origine += event.relative
+			_vue_choisie = true
+			_borner()
 		var c := case_sous(event.position)
 		if c != survolee:
 			survolee = c
 			case_survolee.emit(c)
 			queue_redraw()
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var c := case_sous(event.position)
-		if combat.grille.contient(c):
-			case_cliquee.emit(c)
+	elif event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_LEFT:
+				var c := case_sous(event.position)
+				if combat.grille.contient(c):
+					case_cliquee.emit(c)
+			MOUSE_BUTTON_WHEEL_UP:
+				zoomer(1.15, event.position)
+				accept_event()
+			MOUSE_BUTTON_WHEEL_DOWN:
+				zoomer(1.0 / 1.15, event.position)
+				accept_event()
 
+
+# --- Sol et lumière --------------------------------------------------------------------
+
+## Prépare le sol une fois par plan : le masque dit où sont l'eau, les hautes herbes,
+## la terre nue et les murs.
+func _peindre_le_sol() -> void:
+	var g := combat.grille as GrilleCarree
+	if g == null or g == _grille_peinte:
+		return
+	_grille_peinte = g
+	var texture_sol := ImagesCombat.sol(g.type_case)
+	_sol.visible = texture_sol != null
+	if texture_sol == null:
+		return
+	var masque := Image.create_empty(g.largeur, g.hauteur, false, Image.FORMAT_RGBA8)
+	for c: Vector2i in g.decor:
+		if not g.contient(c):
+			continue
+		var couleur := Color(0, 0, 0, 0)
+		match g.decor[c]:
+			GrilleCarree.EAU: couleur.r = 1.0
+			GrilleCarree.EAU_PROFONDE:
+				couleur.r = 1.0
+				couleur.g = 1.0
+			GrilleCarree.HAUTES_HERBES: couleur.g = 1.0
+			GrilleCarree.MUR: couleur.a = 1.0
+			GrilleCarree.ARBRE, GrilleCarree.DIFFICILE: couleur.b = 0.9
+			GrilleCarree.ROCHER, GrilleCarree.MURET, GrilleCarree.BROUSSAILLES: couleur.b = 0.6
+		masque.set_pixelv(c, couleur)
+	var donjon := g.type_case == GrilleCarree.SALLE_DE_DONJON
+	var matiere := ShaderMaterial.new()
+	matiere.shader = preload("res://scripts/ecrans/sol_du_plan.gdshader")
+	matiere.set_shader_parameter("sol", texture_sol)
+	for nom in ["terre", "eau", "eau_profonde", "roche", "hautes_herbes", "bruit"]:
+		matiere.set_shader_parameter(nom, ImagesCombat.image("sols/" + nom))
+	matiere.set_shader_parameter("masque", ImageTexture.create_from_image(masque))
+	matiere.set_shader_parameter("cases", Vector2(g.largeur, g.hauteur))
+	matiere.set_shader_parameter("cases_par_motif", 4.0 if donjon else 14.0)
+	matiere.set_shader_parameter("nature", 0.0 if donjon else 1.0)
+	_sol.material = matiere
+
+
+## Ce que voit le camp du joueur ([02] 2.3) : l'obscurité en noir, la lumière faible en ombre.
+func _peindre_le_voile() -> void:
+	_voile = null
+	if combat.tout_en_vive():
+		return
+	var cote := _cote()
+	var voile := Image.create_empty(cote.x, cote.y, false, Image.FORMAT_RGBA8)
+	var yeux := combat.combattants.filter(func(x: Combattant) -> bool: return x.camp == Combattant.JOUEUR and x.est_debout())
+	for x in cote.x:
+		for y in cote.y:
+			var vue := Combat.OBSCURITE
+			for o: Combattant in yeux:
+				vue = maxi(vue, combat.lumiere_vue(o, Vector2i(x, y)))
+				if vue == Combat.VIVE:
+					break
+			voile.set_pixel(x, y, Color(OMBRE, 0.0) if vue == Combat.VIVE else OMBRE if vue == Combat.FAIBLE else NOIR)
+	_voile = ImageTexture.create_from_image(voile)
+
+
+# --- Dessin ----------------------------------------------------------------------------
 
 func _draw() -> void:
 	if combat == null:
 		return
+	# Le sol est un enfant dessiné derrière ; sans texture, un fond uni.
+	if not _sol.visible:
+		draw_rect(Rect2(origine, Vector2(_cote()) * taille_de_case()), Color(0.78, 0.74, 0.62))
 	var t := taille_de_case()
-	var g := combat.grille as GrilleCarree
-	var largeur := g.largeur if g else 30
-	var hauteur := g.hauteur if g else 30
-	draw_rect(Rect2(Vector2.ZERO, Vector2(largeur, hauteur) * t), FOND)
-	if g:
-		for case_decor: Vector2i in g.decor:
-			draw_rect(Rect2(Vector2(case_decor) * t, Vector2(t, t)), COULEURS_DECOR.get(g.decor[case_decor], Color.GRAY))
-	# Ce que voit le camp du joueur ([02] 2.3) : l'obscurité en noir, la lumière faible en ombre.
-	if not combat.tout_en_vive():
-		var yeux := combat.combattants.filter(func(x: Combattant) -> bool: return x.camp == Combattant.JOUEUR and x.est_debout())
-		for x in largeur:
-			for y in hauteur:
-				var vue := Combat.OBSCURITE
-				for o: Combattant in yeux:
-					vue = maxi(vue, combat.lumiere_vue(o, Vector2i(x, y)))
-					if vue == Combat.VIVE:
-						break
-				if vue < Combat.VIVE:
-					draw_rect(Rect2(Vector2(x, y) * t, Vector2(t, t)), OMBRE if vue == Combat.FAIBLE else NOIR)
-	for case_ok: Vector2i in accessibles:
-		draw_rect(Rect2(Vector2(case_ok) * t, Vector2(t, t)), ACCESSIBLE)
-	for case_zone in zone_apercu:
-		draw_rect(Rect2(Vector2(case_zone) * t, Vector2(t, t)), Color(1.0, 0.45, 0.1, 0.35))
-	for x in largeur + 1:
-		draw_line(Vector2(x * t, 0), Vector2(x * t, hauteur * t), TRAIT)
-	for y in hauteur + 1:
-		draw_line(Vector2(0, y * t), Vector2(largeur * t, y * t), TRAIT)
-	if combat.grille.contient(survolee):
-		draw_rect(Rect2(Vector2(survolee) * t, Vector2(t, t)), Color(1, 1, 1, 0.5), false, 2.0)
-	var police := get_theme_default_font()
+	draw_set_transform(origine)
+	_dessiner_la_grille(t)
+	_dessiner_les_decors(t)
+	if _voile:
+		draw_texture_rect(_voile, Rect2(Vector2.ZERO, Vector2(_cote()) * t), false)
+	_dessiner_les_cases(t)
 	for c in combat.combattants:
-		if c.sorti:
+		if not c.sorti:
+			_dessiner_le_pion(c, t)
+	draw_set_transform(Vector2.ZERO)
+
+
+func _dessiner_la_grille(t: float) -> void:
+	var cote := _cote()
+	for x in cote.x + 1:
+		draw_line(Vector2(x * t, 0), Vector2(x * t, cote.y * t), TRAIT)
+	for y in cote.y + 1:
+		draw_line(Vector2(0, y * t), Vector2(cote.x * t, y * t), TRAIT)
+
+
+## Une petite variation d'aspect propre à chaque case, entre 0 et 1 (toujours la même).
+static func _variation(c: Vector2i, cle: int) -> float:
+	return float(absi(hash(Vector3i(c.x, c.y, cle))) % 1000) / 1000.0
+
+
+## Les décors posés, du fond vers l'avant : [{type, case, texture, centre, taille, clarte…}].
+func _poser_les_decors(g: GrilleCarree) -> Array[Dictionary]:
+	var donjon := g.type_case == GrilleCarree.SALLE_DE_DONJON
+	var poses: Array[Dictionary] = []
+	for c: Vector2i in g.decor:
+		var type_decor: StringName = g.decor[c]
+		if type_decor in PEINTS_DANS_LE_SOL and _sol.visible:
 			continue
-		var rect := Rect2(Vector2(c.case) * t, Vector2(c.taille, c.taille) * t)
-		var centre := rect.get_center()
-		var rayon := rect.size.x * 0.42
-		var couleur := HEROS if c.camp == Combattant.JOUEUR else MONSTRES
-		if c.mort or c.rendu:
-			draw_line(rect.position + Vector2(4, 4), rect.end - Vector2(4, 4), Color(0.2, 0.2, 0.2), 2.0)
-			draw_line(Vector2(rect.end.x - 4, rect.position.y + 4), Vector2(rect.position.x + 4, rect.end.y - 4), Color(0.2, 0.2, 0.2), 2.0)
+		var recette: Array = IMAGES_DECOR.get(type_decor, [])
+		if donjon and IMAGES_DECOR_DONJON.has(type_decor) \
+				and ImagesCombat.image("decors/" + str(IMAGES_DECOR_DONJON[type_decor][0])):
+			recette = IMAGES_DECOR_DONJON[type_decor]
+		var texture: Texture2D = ImagesCombat.image("decors/" + str(recette[0])) if not recette.is_empty() else null
+		if texture == null:
+			poses.append({"texture": null, "case": c, "centre": Vector2(c), "haut": false,
+				"couleur": COULEURS_DECOR.get(type_decor, Color.GRAY)})
 			continue
-		if c.pv <= 0:
-			couleur = couleur.darkened(0.55)
-		# Un ennemi que personne ne voit : on l'entend, il reste un jeton estompé.
-		if c.camp != Combattant.JOUEUR and not combat.camp_voit(Combattant.JOUEUR, c):
-			couleur.a = 0.35
-		elif c.cache > 0:
-			couleur.a = 0.6
-		draw_circle(centre, rayon, couleur)
-		if c.torche:
-			draw_circle(rect.position + Vector2(rect.size.x * 0.85, rect.size.y * 0.15), maxf(2.0, t * 0.12), Color(1.0, 0.6, 0.1))
-		if c == combat.acteur():
-			draw_arc(centre, rayon + 2.0, 0, TAU, 32, ACTIF, 3.0)
+		var nombre: int = recette[2]
+		for i in nombre:
+			var v := _variation(c, i * 4)
+			var centre := Vector2(c) + Vector2(0.5, 0.5)
+			if nombre > 1:
+				centre += Vector2.from_angle(TAU * (i + v * 0.6) / nombre) * 0.26
+			elif type_decor != GrilleCarree.FOSSE and not donjon:
+				centre += Vector2(v - 0.5, _variation(c, i * 4 + 1) - 0.5) * 0.2
+			var fixe := type_decor == GrilleCarree.FOSSE or donjon
+			var echelle := 1.0 if fixe else 0.86 + 0.28 * _variation(c, i * 4 + 2)
+			var clarte := 1.0 if fixe else 0.86 + 0.18 * _variation(c, i * 4 + 3)
+			poses.append({"texture": texture, "centre": centre, "taille": float(recette[1]) * echelle,
+				"clarte": clarte, "haut": type_decor == GrilleCarree.ARBRE, "creux": type_decor == GrilleCarree.FOSSE})
+	poses.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if a["haut"] != b["haut"]:
+			return b["haut"]
+		return a["centre"].y < b["centre"].y)
+	return poses
+
+
+func _dessiner_les_decors(t: float) -> void:
+	var g := combat.grille as GrilleCarree
+	if g == null:
+		return
+	if g != _grille_posee:
+		_grille_posee = g
+		_poses = _poser_les_decors(g)
+	for p in _poses:
+		if p["texture"] == null:
+			draw_rect(Rect2(Vector2(p["case"]) * t, Vector2(t, t)), p["couleur"])
+	for p in _poses:
+		if p["texture"] == null or p["creux"]:
+			continue
+		var cadre := _cadre(p, t)
+		cadre.position += DECALAGE_OMBRE * t * (1.7 if p["haut"] else 0.8) * p["taille"]
+		draw_texture_rect(p["texture"], cadre, false, Color(0, 0, 0, 0.32))
+	for p in _poses:
+		if p["texture"]:
+			var k: float = p["clarte"]
+			draw_texture_rect(p["texture"], _cadre(p, t), false, Color(k, k, k))
+
+
+static func _cadre(pose: Dictionary, t: float) -> Rect2:
+	var cote: float = pose["taille"] * t
+	return Rect2(pose["centre"] * t - Vector2(cote, cote) / 2.0, Vector2(cote, cote))
+
+
+func _dessiner_les_cases(t: float) -> void:
+	for c: Vector2i in accessibles:
+		var coin := Vector2(c) * t
+		draw_rect(Rect2(coin, Vector2(t, t)), ACCESSIBLE)
+		# Un trait seulement au bord de la zone.
+		var cotes := {Vector2i.UP: [Vector2.ZERO, Vector2(t, 0)], Vector2i.DOWN: [Vector2(0, t), Vector2(t, t)],
+			Vector2i.LEFT: [Vector2.ZERO, Vector2(0, t)], Vector2i.RIGHT: [Vector2(t, 0), Vector2(t, t)]}
+		for sens: Vector2i in cotes:
+			if not accessibles.has(c + sens):
+				draw_line(coin + cotes[sens][0], coin + cotes[sens][1], BORD_ACCESSIBLE, maxf(1.0, t * 0.035))
+	for c in zone_apercu:
+		draw_rect(Rect2(Vector2(c) * t, Vector2(t, t)), ZONE)
+	if combat.grille.contient(survolee):
+		draw_rect(Rect2(Vector2(survolee) * t, Vector2(t, t)), Color(1, 1, 1, 0.6), false, 2.0)
+
+
+func _dessiner_le_pion(c: Combattant, t: float) -> void:
+	var rect := Rect2(Vector2(c.case) * t, Vector2(c.taille, c.taille) * t)
+	var centre := rect.get_center()
+	var cote := rect.size.x * 0.98
+	var disque := Rect2(centre - Vector2(cote, cote) / 2.0, Vector2(cote, cote))
+	var a_terre := c.mort or c.rendu
+	var teinte := Color.WHITE
+	if a_terre:
+		teinte = Color(0.4, 0.4, 0.42, 0.7)
+	elif c.pv <= 0:
+		teinte = Color(0.5, 0.5, 0.55)
+	# Un ennemi que personne ne voit : on l'entend, il reste un jeton estompé.
+	elif c.camp != Combattant.JOUEUR and not combat.camp_voit(Combattant.JOUEUR, c):
+		teinte.a = 0.4
+	elif c.cache > 0:
+		teinte.a = 0.65
+	var camp := "heros" if c.camp == Combattant.JOUEUR else "monstres"
+	var fond := ImagesCombat.image("pions/fond_" + camp)
+	var anneau := ImagesCombat.image("pions/anneau_" + camp)
+	var ombre := ImagesCombat.image("pions/ombre")
+	if ombre and not a_terre:
+		var sous := disque.grow(cote * 0.1)
+		sous.position += DECALAGE_OMBRE * cote * 0.8
+		draw_texture_rect(ombre, sous, false, Color(1, 1, 1, 0.6 * teinte.a))
+	if c == combat.acteur() and not a_terre:
+		draw_circle(centre, cote * 0.55, Color(ACTIF, 0.35), true, -1.0, true)
+		draw_arc(centre, cote * 0.52, 0, TAU, 64, ACTIF, maxf(2.0, t * 0.05), true)
+	if fond:
+		draw_texture_rect(fond, disque, false, teinte)
+	else:
+		draw_circle(centre, cote * 0.45, (HEROS if camp == "heros" else MONSTRES) * teinte, true, -1.0, true)
+	var portrait := ImagesCombat.portrait(c)
+	if portrait:
+		draw_texture_rect(portrait, disque, false, teinte)
+	else:
+		var police := get_theme_default_font()
+		var taille_police := int(maxf(8.0, rect.size.x * 0.5))
 		var initiale := c.nom.substr(0, 1).to_upper()
-		var taille_police := int(maxf(8.0, t * 0.5))
-		draw_string(police, centre + Vector2(-t * 0.18, t * 0.18), initiale, HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police, Color.WHITE)
-		# Barre de PV sous le jeton.
-		var part := clampf(float(c.pv) / maxf(1.0, c.pv_max), 0.0, 1.0)
-		var barre := Rect2(rect.position + Vector2(2, rect.size.y - 4), Vector2(rect.size.x - 4, 3))
-		draw_rect(barre, Color(0, 0, 0, 0.5))
-		draw_rect(Rect2(barre.position, Vector2(barre.size.x * part, barre.size.y)), Color(0.3, 0.85, 0.35))
+		var largeur := police.get_string_size(initiale, HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police).x
+		draw_string(police, centre + Vector2(-largeur / 2.0, taille_police * 0.36), initiale,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police, teinte)
+	if anneau:
+		draw_texture_rect(anneau, disque, false, teinte)
+	if a_terre:
+		var bras := rect.size * 0.28
+		for sens in [Vector2(1, 1), Vector2(1, -1)]:
+			draw_line(centre - bras * sens, centre + bras * sens, Color(0.1, 0.08, 0.08, 0.85), maxf(2.0, t * 0.07), true)
+		return
+	if c.torche:
+		draw_circle(rect.position + rect.size * Vector2(0.85, 0.15), maxf(2.0, t * 0.09), Color(1.0, 0.6, 0.1), true, -1.0, true)
+	# Barre de PV au bas du pion.
+	var part := clampf(float(c.pv) / maxf(1.0, c.pv_max), 0.0, 1.0)
+	var epaisseur := maxf(3.0, t * 0.09)
+	var barre := Rect2(rect.position + Vector2(rect.size.x * 0.14, rect.size.y - epaisseur - 1.0), Vector2(rect.size.x * 0.72, epaisseur))
+	draw_rect(barre.grow(1.0), Color(0.08, 0.06, 0.06, 0.9))
+	var couleur_pv := Color(0.42, 0.72, 0.3) if part > 0.5 else Color(0.87, 0.65, 0.22) if part > 0.25 else Color(0.8, 0.26, 0.2)
+	draw_rect(Rect2(barre.position, Vector2(barre.size.x * part, barre.size.y)), couleur_pv)

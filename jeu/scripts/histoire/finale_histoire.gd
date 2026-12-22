@@ -66,10 +66,9 @@ static func finir(h: Histoire, partie: Partie, etat: String, jour: int) -> void:
 	for numero: int in h.finale["vagues"]:
 		h.retirer_groupe(partie, numero)
 	(h.finale["vagues"] as Array).clear()
-	var textes: Dictionary = h.contenu["finale"]["fins"][etat]
 	if etat == "defaite" and _base_est_la_ville(h, partie):
 		h.finale["pertes"] = _piller(h, partie)
-	h.noter(partie, jour, "fin", ID, h.variante(ID, etat, textes["journal"]), "",
+	h.noter(partie, jour, "fin", ID, h.variante(ID, etat, _textes_de_fin(h, "journal")), "",
 		{"etat": etat, "epilogue": epilogue(h), "pertes": h.finale.get("pertes", {})})
 	if etat == "victoire":
 		h.recompenser(partie, "majeure", int(h.finale.get("points", 0)))
@@ -97,4 +96,12 @@ static func _piller(h: Histoire, partie: Partie) -> Dictionary:
 static func epilogue(h: Histoire) -> String:
 	if not h.est_finie():
 		return ""
-	return h.variante(ID, "epilogue", h.contenu["finale"]["fins"][h.finale["etat"]]["epilogue"])
+	return h.variante(ID, "epilogue", _textes_de_fin(h, "epilogue"))
+
+
+## Les textes de cette fin (« journal » ou « epilogue »). Une défaite sans « pertes » est celle
+## d'un nomade : la base pillée n'était pas à lui, il a ses propres textes.
+static func _textes_de_fin(h: Histoire, champ: String) -> Array:
+	var fin: Dictionary = h.contenu["finale"]["fins"][h.finale["etat"]]
+	var pour_nomade: bool = h.finale["etat"] == "defaite" and not h.finale.has("pertes")
+	return fin[champ + "_nomade"] if pour_nomade and fin.has(champ + "_nomade") else fin[champ]

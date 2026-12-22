@@ -57,7 +57,7 @@ static func noms(seed_partie: int, contenu: Dictionary, cles: Array, donneur: St
 
 
 static func textes_des_lieux(ville: String, village: String) -> Dictionary:
-	return {"VILLE": ville, "VILLE_M": TexteHistoire.majuscule(ville), "VILLAGE": village,
+	return {"VILLE": ville, "VILLE_M": TexteHistoire.majuscule(ville), "DE_VILLE": TexteHistoire.de(ville), "VILLAGE": village,
 		"DE_VILLAGE": TexteHistoire.de(village),
 		"ROUTE": "la route " + TexteHistoire.de(village)}
 

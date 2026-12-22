@@ -81,7 +81,7 @@ Mise à jour le 22 déc. (PR 51, 52 et 55) : la scène principale est **`scenes/
 - **Sauvegarde** : clé `histoire`, facultative. Les anciennes sauvegardes se relisent (format inchangé) et restent sans histoire.
 - **Variantes** : chaque ressource du méchant a deux événements possibles (convoi ou mine, émissaire ou festin, clans ou duel) ; la seed n'en garde qu'un (champ `groupe`).
 - **Défaite** (Alexandre, 22 déc., Validé) : la horde pille la ville puis repart, le joueur garde sa ville. Moitié de l'or et des réserves, une ferme ou un autre bâtiment de production sur deux arrêté 3 jours (Proposé). Pertes dans l'annonce `histoire_fin` et `intrigue()["pertes"]`.
-- **Limites** : un seul méchant (dragon et nécromancien ensuite) ; le camp est vide avant l'événement « faiblesse » ; la mine est un seul combat, pas encore un site à salles ; un nomade perdant ne perd rien (le village pillé n'est pas à lui) ; les 4 fiches de chef orc et la difficulté sont à valider par [02].
+- **Limites** : un seul méchant (dragon et nécromancien ensuite) ; le camp est vide avant l'événement « faiblesse » ; la mine est un seul combat, pas encore un site à salles ; un nomade perdant ne perd rien (le village pillé n'est pas à lui) ; la finale est calée et acceptée par [02] au niveau 13 seulement (Proposé) : mesurée à 200 essais, elle est trop dure à force 1,0 pour un héros seul de niveau 5 (40 %) et pour 4 héros de niveau 9 (56 %), à régler avant d'allumer l'histoire.
 
 ### Écrans existants mais isolés (pas reliés entre eux)
 Nouvelle partie, Combat (minimal), Inventaire, Dons de palier, Repos long, Plan de combat. Chacun fonctionne seul (tests de modèle ou d'écran) ; aucun enchaînement entre eux.

@@ -89,7 +89,7 @@
   },
   "VILLE": {
    "type": "lieu",
-   "choix": "la ville du joueur ; elle n'a pas de nom, on écrit « la capitale ». Pour un nomade : le village PNJ de sa quête du jour 1. VILLE_M = même texte avec une majuscule (début de phrase)"
+   "choix": "la ville du joueur ; elle n'a pas de nom, on écrit « la capitale ». Pour un nomade : le village PNJ de sa quête du jour 1. VILLE_M = même texte avec une majuscule (début de phrase) ; DE_VILLE = forme contractée. Pour un nomade, la finale utilise journal_nomade et epilogue_nomade en cas de défaite (le village n'est pas à lui)"
   },
   "pnj_possibles": {
    "_regle": "pool PNJ de la ville (ou du village du nomade) ; ALLIE parmi ceux marqués allie, TRAITRE parmi les autres restants ; nom, fonction avec article, genre (m/f)",
@@ -145,7 +145,7 @@
    ]
   }
  },
- "marqueurs": "{CHEF} {CHEF_IL} {CHEF_ILM} {CHEF_E} {CAMP} {A_CAMP} {TRAITRE_ILM} {ALLIE} {ALLIE_NOM} {ALLIE_IL} {ALLIE_E} {TRAITRE} {TRAITRE_NOM} {TRAITRE_IL} {TRAITRE_E} {VILLAGE} {ROUTE} {SITE} {A_SITE} {DE_SITE} {DE_CAMP} {DE_VILLAGE} {VILLE} {VILLE_M} {jours} ; les noms viennent avec leur article ; A_/DE_ = forme contractée",
+ "marqueurs": "{CHEF} {CHEF_IL} {CHEF_ILM} {CHEF_E} {CAMP} {A_CAMP} {TRAITRE_ILM} {ALLIE} {ALLIE_NOM} {ALLIE_IL} {ALLIE_E} {TRAITRE} {TRAITRE_NOM} {TRAITRE_IL} {TRAITRE_E} {VILLAGE} {ROUTE} {SITE} {A_SITE} {DE_SITE} {DE_CAMP} {DE_VILLAGE} {VILLE} {VILLE_M} {DE_VILLE} {jours} ; les noms viennent avec leur article ; A_/DE_ = forme contractée",
  "plan_du_mechant": {
   "but": "prendre {VILLE}",
   "ressources": [
@@ -946,6 +946,14 @@
     "journal": [
      "La horde a franchi les murs de {VILLE}.",
      "{VILLE_M} est pillée, mais elle tient encore debout."
+    ],
+    "journal_nomade": [
+     "La horde a pillé {VILLE}.",
+     "{VILLE_M} est pillé, mais ses habitants sont vivants."
+    ],
+    "epilogue_nomade": [
+     "La horde emporte les réserves {DE_VILLE} et repart vers les collines. Les villageois te regardent sans rien dire : tu n'avais rien à perdre, eux si. Ce chapitre est perdu.",
+     "Au matin, la horde a disparu avec le butin {DE_VILLE}. Tu n'as toujours pas de ville, et désormais une dette envers ces gens. Ce chapitre est perdu, mais rien n'est fini."
     ],
     "epilogue": [
      "La horde emporte ton or et tes réserves, puis repart vers les collines. {VILLE_M} est meurtrie, mais elle est toujours à toi. Ce chapitre est perdu.",

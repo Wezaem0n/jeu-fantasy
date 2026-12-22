@@ -199,6 +199,9 @@ func test_le_nomade_defend_le_village_de_sa_quete() -> void:
 	_aube(partie, 31)
 	assert_eq(partie.histoire.finale["etat"], "defaite")
 	assert_eq(partie.histoire.intrigue(31)["pertes"], {}, "ce village n'est pas à lui")
+	var textes: Array = partie.histoire.contenu["finale"]["fins"]["defaite"]["epilogue_nomade"].map(partie.histoire.remplir)
+	assert_true(textes.has(FinaleHistoire.epilogue(partie.histoire)), "les textes d'un héros sans ville")
+	assert_eq(FinaleHistoire.epilogue(_relue(partie).histoire), FinaleHistoire.epilogue(partie.histoire))
 	assert_false(partie.est_terminee())
 
 
@@ -483,6 +486,8 @@ func test_la_horde_pille_la_ville_puis_repart() -> void:
 	assert_eq(arretes.call(), 1, "une ferme sur deux")
 	var pertes := {"or_pc": 5000, "stocks": {"nourriture": 50, "bois": 10}, "batiments": ["batiments-ferme"], "jours": 3}
 	assert_eq(annonce["pertes"], pertes)
+	assert_string_contains(annonce["epilogue"], "Ce chapitre est perdu")
+	assert_false(str(annonce["epilogue"]).contains("village"), "les textes d'un héros qui a sa ville")
 	assert_eq(partie.histoire.intrigue(30)["pertes"], pertes)
 	assert_eq(_relue(partie).empreinte(), partie.empreinte())
 	assert_eq(_relue(partie).histoire.intrigue(30)["pertes"], pertes)

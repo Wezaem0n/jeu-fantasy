@@ -192,6 +192,7 @@ func _rafraichir() -> void:
 	_surbrillance.atteignables = en_offset
 	_surbrillance.chemin = []
 	_surbrillance.queue_redraw()
+	_survol.text = ""
 	_calque.rafraichir()
 	# Une rencontre s'ouvre d'elle-même sur le plan de combat.
 	if _ecran_ouvert == null and modele.combat_a_jouer() != null:
@@ -232,10 +233,11 @@ func _case_sous_la_souris() -> Vector2i:
 
 
 func _survoler(c: Vector2i) -> void:
-	_survol.text = modele.description_case(c)
 	var offset := GrilleHex.axial_vers_case(c)
-	if offset == _surbrillance.case_survolee:
+	if offset == _surbrillance.case_survolee and not _survol.text.is_empty():
 		return
+	# Seulement quand la souris change de case : la description parcourt les groupes.
+	_survol.text = modele.description_case(c)
 	_surbrillance.case_survolee = offset if modele.partie.monde().contient(c) else Vector2i(-1, -1)
 	var chemin: Array[Vector2i] = []
 	for pas in OrdreMarcher.chemin_dans(_atteignables, c):

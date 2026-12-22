@@ -145,7 +145,7 @@
    ]
   }
  },
- "marqueurs": "{CHEF} {CHEF_IL} {CHEF_ILM} {CHEF_E} {CAMP} {A_CAMP} {TRAITRE_ILM} {ALLIE} {ALLIE_NOM} {ALLIE_IL} {ALLIE_E} {TRAITRE} {TRAITRE_NOM} {TRAITRE_IL} {TRAITRE_E} {VILLAGE} {ROUTE} {SITE} {A_SITE} {DE_SITE} {DE_CAMP} {DE_VILLAGE} {VILLE} {VILLE_M} {DE_VILLE} {jours} ; les noms viennent avec leur article ; A_/DE_ = forme contractée",
+ "marqueurs": "{CHEF} {CHEF_IL} {CHEF_ILM} {CHEF_E} {CAMP} {A_CAMP} {TRAITRE_ILM} {ALLIE} {ALLIE_NOM} {ALLIE_IL} {ALLIE_E} {TRAITRE} {TRAITRE_NOM} {TRAITRE_IL} {TRAITRE_E} {VILLAGE} {ROUTE} {SITE} {A_SITE} {DE_SITE} {DE_CAMP} {DE_VILLAGE} {VILLE} {VILLE_M} {DE_VILLE} {A_VILLE} {jours} ; les noms viennent avec leur article ; A_/DE_ = forme contractée",
  "plan_du_mechant": {
   "but": "prendre {VILLE}",
   "ressources": [
@@ -937,7 +937,7 @@
      "La horde est brisée. {CHEF} ne se relèvera pas."
     ],
     "epilogue": [
-     "{VILLE_M} est sauvée. On chantera longtemps cette bataille, et ton nom avec elle. Le premier chapitre est terminé.",
+     "La horde est brisée devant {VILLE}. On chantera longtemps cette bataille, et ton nom avec elle. Le premier chapitre est terminé.",
      "Les clans rentrent chez eux, chacun pour soi. {VILLE_M} fête ses défenseurs. Le premier chapitre est terminé."
     ]
    },
@@ -949,7 +949,7 @@
     ],
     "journal_nomade": [
      "La horde a pillé {VILLE}.",
-     "{VILLE_M} est pillé, mais ses habitants sont vivants."
+     "La horde a tout pris dans les réserves {DE_VILLE}, mais ses habitants sont vivants."
     ],
     "epilogue_nomade": [
      "La horde emporte les réserves {DE_VILLE} et repart vers les collines. Les villageois te regardent sans rien dire : tu n'avais rien à perdre, eux si. Ce chapitre est perdu.",

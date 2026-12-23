@@ -326,6 +326,9 @@ func actions_rapides() -> Array[Dictionary]:
 			"%d %% de chances, sans action" % OrdreConvaincre.chance(partie, a_convaincre), "action_echanger"))
 		liste.append(_rapide(_action("Payer pour qu'ils partent", OrdreConvaincre.new(id_q, true)),
 			"%d po, sans action" % int(a_convaincre["payer_po"]), "action_echanger"))
+	if not partie.raid.is_empty() and not bool(partie.raid.get("en_ville", false)):
+		var tribut := _action("Payer le tribut : %d po" % Raids.tribut_po(partie), OrdrePayerTribut.new())
+		liste.append(_rapide(tribut, "Le raid de %s (%d points) repart" % [str(partie.raid["source"]), int(partie.raid["points"])], "action_echanger"))
 	liste.append(_rapide(_action("Explorer ici", OrdreExplorer.new()), "1 action, cherche des lieux", "action_explorer"))
 	liste.append(_rapide(_action("Repos court", OrdreSeReposer.new(&"court")), "1 action, soigne un peu", "action_repos_court"))
 	liste.append(_rapide(_ecran("Repos long", "repos_long"), "La journée entière, rend tout", "action_repos_long"))
@@ -717,6 +720,24 @@ func texte_evenement(nom: StringName, d: Dictionary) -> String:
 			if str(d.get("nom", "")) == "":
 				return "Un captif est libéré : il rejoint l'auberge."
 			return "%s est libre%s. Il reste à le ramener." % [_majuscule(str(d["nom"])), " et rejoindra l'auberge" if bool(d.get("compagnon", false)) else ""]
+		&"raid_annonce":
+			return "Un raid de %s approche : %d points, aux portes de la ville à l'aube du jour %d. Défense : %d %% de chances de le repousser. Interceptez-le, payez le tribut (%d po) ou laissez faire." % [
+				str(d.get("source", "monstres")), int(d.get("points", 0)), int(d.get("arrivee", 0)), int(d.get("chance", 0)), int(d.get("tribut_po", 0))]
+		&"ville_perdue":
+			return "La ville est perdue. Tant qu'un héros vit, l'aventure continue : un feu de camp peut fonder une ville ailleurs."
+		&"raid_arrive":
+			return "Le raid entre dans la ville : défendez-la !"
+		&"raid_fini":
+			match str(d.get("issue", "")):
+				"tribut":
+					return "Tribut payé (%d po) : le raid repart." % int(d.get("or_po", 0))
+				"repousse":
+					return "Le raid est intercepté et défait." if bool(d.get("intercepte", false)) else "Le raid est repoussé."
+				"perdu":
+					var texte := "La ville a été pillée : %d po, 10 %% des réserves, %d habitant%s ; prospérité réduite pendant 30 jours." % [
+						int(d.get("or_po", 0)), int(d.get("habitants", 0)), "s" if int(d.get("habitants", 0)) > 1 else ""]
+					return texte + (" La ville est rasée." if bool(d.get("rasee", false)) else "")
+			return "Raid terminé."
 		&"voyage_arrive":
 			return "Arrivée à %s. Il reste à rentrer se faire payer." % str(d.get("nom", "destination"))
 		&"achat":

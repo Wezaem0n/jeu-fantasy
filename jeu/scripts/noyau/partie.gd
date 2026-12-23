@@ -118,6 +118,10 @@ var lieux_trouves: Dictionary = {}
 ## Les lieux à explorer (LieuxAExplorer) : id du site -> {entre, salles, xp, vide_le,
 ## repeuple, occupation, type, nom}.
 var lieux_etat: Dictionary = {}
+## Le raid en cours sur la ville (Raids) : {groupes, points, source, annonce_le, arrivee,
+## case, en_ville}, ou {} ; et l'historique des raids : [{jour, issue, source, points, …}].
+var raid: Dictionary = {}
+var raids_historique: Array = []
 ## Les sites de repaire de la population posée (LieuxAExplorer.sites), pas sauvegardé.
 var _lieux_cache: Dictionary = {}
 ## Fourrage (une fois par case et par jour) et exploration (une fois par case et par mois),
@@ -247,6 +251,9 @@ func noter_combat(id_groupe: int, issue: String) -> void:
 	if id_groupe < 0 or id_groupe >= population().groupes.size():
 		return
 	var cible: Dictionary = population().groupes[id_groupe]
+	if cible.has("raid"):
+		Raids.apres_combat(self, cible, issue)
+		return
 	if histoire and cible.has("histoire"):
 		histoire.apres_combat(self, cible, issue)
 		return
@@ -744,6 +751,8 @@ func vers_dict() -> Dictionary:
 		"groupes_vus": groupes_vus.duplicate(true),
 		"lieux_trouves": lieux_trouves.duplicate(),
 		"lieux_etat": lieux_etat.duplicate(true),
+		"raid": raid.duplicate(true),
+		"raids_historique": raids_historique.duplicate(true),
 		"cases_fouillees": cases_fouillees.duplicate(),
 		"cases_explorees": cases_explorees.duplicate(),
 		"anneaux_prets": anneaux_prets.keys(),
@@ -841,6 +850,16 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	var trouves: Dictionary = donnees.get("lieux_trouves", {})
 	for id: Variant in trouves:
 		partie.lieux_trouves[str(id)] = int(trouves[id])
+	var lu_raid: Dictionary = donnees.get("raid", {})
+	if not lu_raid.is_empty():
+		partie.raid = {"groupes": (lu_raid.get("groupes", []) as Array).map(func(g: Variant) -> int: return int(g)),
+			"points": int(lu_raid.get("points", 0)), "source": str(lu_raid.get("source", "")),
+			"annonce_le": int(lu_raid.get("annonce_le", 0)), "arrivee": int(lu_raid.get("arrivee", 0)),
+			"case": [int(lu_raid["case"][0]), int(lu_raid["case"][1])], "en_ville": bool(lu_raid.get("en_ville", false))}
+	partie.raids_historique = JSON.parse_string(JSON.stringify(donnees.get("raids_historique", [])))
+	for h: Dictionary in partie.raids_historique:
+		h["jour"] = int(h.get("jour", 0))
+		h["points"] = int(h.get("points", 0))
 	var etats: Dictionary = donnees.get("lieux_etat", {})
 	for id: Variant in etats:
 		var e: Dictionary = etats[id]
@@ -1236,6 +1255,7 @@ func _sur_aube(jour: int) -> void:
 	if histoire:
 		histoire.aube(self, jour)
 	_effacer_le_vieux_butin(jour)
+	Raids.aube(self, jour)
 	# La ville n'avance qu'à l'aube ([01]) ; elle a disparu si elle est perdue.
 	if ville and villes.has(VILLE_DE_DEPART):
 		tresor_pc = ville.aube(tresor_pc, reglages, monde(), catalogue)
@@ -1337,6 +1357,7 @@ func _sur_fin_de_mois(mois: int) -> void:
 	# mises à jour soient toujours les mêmes, quel que soit le moment où on la regarde.
 	var bilan := population().mise_a_jour_du_mois(monde(), catalogue, reglages, mois, LieuxAExplorer.sites_fermes(self))
 	bus.annoncer(&"population_mise_a_jour", bilan.merged({"mois": mois}))
+	Raids.fin_de_mois(self, mois)
 	_pnj_du_mois(mois)
 	bus.annoncer(&"fin_de_mois", {"mois": mois})
 

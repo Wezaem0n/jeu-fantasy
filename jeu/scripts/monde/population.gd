@@ -647,7 +647,7 @@ static func effectif(groupe: Dictionary) -> int:
 ## site, ni posé par une histoire (elle le déplace elle-même), ni en embuscade sur la route
 ## d'une escorte, et pas encore vaincu.
 static func est_errant(groupe: Dictionary) -> bool:
-	return not groupe.has("site") and not groupe.has("histoire") and not groupe.has("embuscade") \
+	return not groupe.has("site") and not groupe.has("histoire") and not groupe.has("embuscade") and not groupe.has("raid") \
 		and not bool(groupe["repaire"]) and effectif(groupe) > 0
 
 
@@ -698,6 +698,8 @@ func vers_dict() -> Dictionary:
 			texte["histoire"] = groupe["histoire"]
 		if groupe.has("embuscade"):
 			texte["embuscade"] = groupe["embuscade"]
+		if groupe.has("raid"):
+			texte["raid"] = true
 		liste.append(texte)
 	var plafonds_texte: Dictionary = {}
 	for zone: int in plafonds:
@@ -737,6 +739,8 @@ static func depuis_dict(donnees: Dictionary) -> Population:
 			groupe["histoire"] = str(g["histoire"])
 		if g.has("embuscade"):
 			groupe["embuscade"] = str(g["embuscade"])
+		if g.has("raid"):
+			groupe["raid"] = true
 		population.groupes.append(groupe)
 	var plafonds_lus: Dictionary = donnees.get("plafonds", {})
 	for zone: String in plafonds_lus:

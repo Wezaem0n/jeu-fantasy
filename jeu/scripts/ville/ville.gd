@@ -26,6 +26,8 @@ var habitants: int = 0
 var arrivees_en_attente: float = 0.0
 var taux_impots: StringName = &"moyen"
 var prosperite: float = 1.0
+## Aubes qui restent à la prospérité réduite de moitié après un raid perdu (Raids).
+var pillage_jours: int = 0
 var stocks: Dictionary = {}
 ## Les bâtiments finis : [{id, case}], case = SANS_CASE pour une parcelle.
 var batiments: Array[Dictionary] = []
@@ -206,6 +208,9 @@ func aube(tresor: int, reglages: Reglages, carte: CarteMonde, catalogue: Catalog
 	# 3. Arrivées : attraction × prospérité, avec un surplus de nourriture et des logements libres.
 	var production_nourriture := float(produit.get("nourriture", 0.0))
 	prosperite = _prosperite(production_nourriture, mangeurs, reglages)
+	if pillage_jours > 0:
+		prosperite *= float(reglages.valeur("raids.perdu_prosperite_x", 0.5))
+		pillage_jours -= 1
 	var libres := logements(reglages) - habitants
 	if production_nourriture > mangeurs and libres > 0 and manque == 0:
 		arrivees_en_attente += float(reglages.valeur("ville.attraction_par_jour", {}).get(String(niveau), 2)) * prosperite
@@ -295,6 +300,7 @@ func vers_dict() -> Dictionary:
 	return {
 		"niveau": String(niveau), "case": [case_ville.x, case_ville.y], "habitants": habitants,
 		"arrivees_en_attente": arrivees_en_attente, "taux_impots": String(taux_impots), "prosperite": prosperite,
+		"pillage_jours": pillage_jours,
 		"stocks": stocks.duplicate(),
 		"batiments": batiments.map(func(b: Dictionary) -> Dictionary:
 			var texte := {"id": String(b["id"]), "case": [b["case"].x, b["case"].y]}
@@ -315,6 +321,7 @@ static func depuis_dict(donnees: Dictionary) -> Ville:
 	ville.arrivees_en_attente = float(donnees.get("arrivees_en_attente", 0.0))
 	ville.taux_impots = StringName(str(donnees.get("taux_impots", "moyen")))
 	ville.prosperite = float(donnees.get("prosperite", 1.0))
+	ville.pillage_jours = int(donnees.get("pillage_jours", 0))
 	var stocks_lus: Dictionary = donnees.get("stocks", {})
 	for r in RESSOURCES:
 		ville.stocks[r] = int(stocks_lus.get(r, 0))

@@ -85,9 +85,7 @@ func composition(partie: Partie) -> Array:
 	var ids: Array = membres.keys()
 	ids.sort()
 	for id: StringName in ids:
-		# Une variante (âge de dragon, profil de PNJ) se bat avec les chiffres de sa fiche
-		# en attendant les siennes (Proposé, provisoire).
-		liste.append({"fiche": String(Population.fiche_de(id)), "variante": Population.variante_de(id), "nombre": int(membres[id])})
+		liste.append({"fiche": String(Population.fiche_de_combat(id, partie.catalogue)), "variante": Population.variante_de(id), "nombre": int(membres[id])})
 	return liste
 
 
@@ -188,7 +186,7 @@ func appliquer(partie: Partie) -> void:
 			if c.camp == Combattant.MONSTRES and (c.mort or c.rendu):
 				var membres: Dictionary = partie.population().groupes[groupe]["membres"]
 				for id: StringName in membres.keys():
-					if Population.fiche_de(id) == c.fiche_id and int(membres[id]) > 0:
+					if Population.fiche_de_combat(id, partie.catalogue) == c.fiche_id and int(membres[id]) > 0:
 						partie.population().retirer(groupe, id, 1)
 						break
 		partie.rencontre_en_attente = -1
@@ -368,7 +366,7 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 		for p in survivants:
 			var gain := roundi(part * mult_cohesion * (1.1 if partie.affinites.est_eleve(p, presents) else 1.0))
 			if bool(partie.reglages.valeur("progression.rattrapage_x3", true)):
-				gain = Progression.xp_creditee(p.xp, part, xp_moyenne)
+				gain = Progression.xp_creditee(p.xp, gain, xp_moyenne)
 			partie.donner_xp(p, gain)
 	# Combat gagné : +2 d'affinité entre les présents restés debout (3 fois par jour, [03]).
 	if str(bilan["issue"]) in ["victoire", "monstres_fuient"]:

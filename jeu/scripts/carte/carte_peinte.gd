@@ -14,6 +14,7 @@ const SOLS: Array[String] = ["prairie", "foret", "colline", "roche", "terre", "h
 const DESSINS: Array[String] = ["chene", "sapin", "arbre_clair", "rocher_mousse", "rocher", "colonne",
 	"tertre", "montagne", "montagne_double", "pic", "village", "bourg", "ville", "capitale", "repaire", "mine"]
 const COTE_ATLAS := 4
+const NOMBRES_PAR_DECOR := 12
 
 ## Type de case de la fiche Biome → [couche de sol, teinte, décors, nombre, taille en rayons
 ## d'hexagone]. Répéter un décor le rend plus fréquent.
@@ -64,7 +65,10 @@ var _garnies: Dictionary = {}
 var _visibles: Dictionary = {}
 ## Les cases d'un lieu ou d'un site : pas d'arbre devant.
 var _lieux_occupes: Dictionary = {}
-var _poses: Array[Dictionary] = []
+## Les décors posés, triés du fond vers l'avant : le pied de chacun (sa hauteur), et ses 12
+## nombres dans le MultiMesh (transformation puis données), dans le même ordre.
+var _pieds := PackedFloat32Array()
+var _tampon := PackedFloat32Array()
 ## Case → points des rivières et des routes qui la traversent : rien n'y pousse.
 var _passages: Dictionary = {}
 
@@ -95,7 +99,8 @@ func afficher(monde: CarteMonde) -> void:
 	_monde = monde
 	_garnies.clear()
 	_visibles.clear()
-	_poses.clear()
+	_pieds.clear()
+	_tampon.clear()
 	_lieux_occupes.clear()
 	_passages.clear()
 	var mini_case := Vector2i(1 << 20, 1 << 20)
@@ -306,9 +311,11 @@ static func _variation(c: Vector2i, cle: int) -> float:
 	return float(absi(hash(Vector3i(c.x, c.y, cle))) % 1000) / 1000.0
 
 
-## Pose les décors des cases données, puis refait le MultiMesh trié du fond vers l'avant.
+## Pose les décors des cases données. Les nouveaux se glissent à leur place parmi ceux déjà
+## posés : un pas ne recalcule pas les décors de toute la carte connue.
 func _garnir(cases: Array[Vector2i]) -> void:
 	var t := GrilleHex.TAILLE
+	var nouveaux: Array[Dictionary] = []
 	for c in cases:
 		_garnies[c] = true
 		if _lieux_occupes.has(c):
@@ -323,25 +330,49 @@ func _garnir(cases: Array[Vector2i]) -> void:
 			if _sur_un_passage(c, pied):
 				continue
 			var dessin: String = choix[int(_variation(c, i * 5 + 2) * choix.size())]
-			_poses.append({"pied": pied, "dessin": DESSINS.find(dessin),
+			nouveaux.append({"pied": pied, "dessin": DESSINS.find(dessin),
 				"cote": float(aspect[4]) * t * lerpf(0.85, 1.15, _variation(c, i * 5 + 3)),
 				"clarte": lerpf(0.86, 1.06, _variation(c, i * 5 + 4))})
-	_poses.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["pied"].y < b["pied"].y)
-	var maille := QuadMesh.new()
-	maille.size = Vector2(1, -1)
-	var multi := MultiMesh.new()
-	multi.transform_format = MultiMesh.TRANSFORM_2D
-	multi.use_custom_data = true
-	multi.mesh = maille
-	multi.instance_count = _poses.size()
-	for i in _poses.size():
-		var p := _poses[i]
-		var cote: float = p["cote"]
+	if nouveaux.is_empty():
+		return
+	nouveaux.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["pied"].y < b["pied"].y)
+	var pieds := PackedFloat32Array()
+	var tampon := PackedFloat32Array()
+	var copies := 0
+	for p in nouveaux:
 		var pied: Vector2 = p["pied"]
-		multi.set_instance_transform_2d(i, Transform2D(Vector2(cote, 0), Vector2(0, cote), pied - Vector2(0, cote * 0.46)))
-		var d: int = p["dessin"]
-		multi.set_instance_custom_data(i, Color(d % COTE_ATLAS, d / COTE_ATLAS, p["clarte"], 0))
-	_decors.multimesh = multi
+		var place := _pieds.bsearch(pied.y, false)
+		if place > copies:
+			pieds.append_array(_pieds.slice(copies, place))
+			tampon.append_array(_tampon.slice(copies * NOMBRES_PAR_DECOR, place * NOMBRES_PAR_DECOR))
+			copies = place
+		pieds.append(pied.y)
+		tampon.append_array(_nombres_du_decor(p))
+	pieds.append_array(_pieds.slice(copies))
+	tampon.append_array(_tampon.slice(copies * NOMBRES_PAR_DECOR))
+	_pieds = pieds
+	_tampon = tampon
+	var multi := _decors.multimesh
+	if multi == null:
+		var maille := QuadMesh.new()
+		maille.size = Vector2(1, -1)
+		multi = MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_2D
+		multi.use_custom_data = true
+		multi.mesh = maille
+		_decors.multimesh = multi
+	multi.instance_count = _pieds.size()
+	multi.buffer = _tampon
+
+
+## Un décor tel que MultiMesh.buffer l'attend : 8 nombres de transformation (deux lignes
+## x, y, 0, origine), puis 4 de données (place dans l'atlas, clarté).
+static func _nombres_du_decor(p: Dictionary) -> PackedFloat32Array:
+	var cote: float = p["cote"]
+	var pied: Vector2 = p["pied"]
+	var d: int = p["dessin"]
+	return PackedFloat32Array([cote, 0, 0, pied.x, 0, cote, 0, pied.y - cote * 0.46,
+		d % COTE_ATLAS, d / COTE_ATLAS, p["clarte"], 0])
 
 
 ## Le genre de dessin d'un repaire, d'après le nom du site (« la vieille mine »…).

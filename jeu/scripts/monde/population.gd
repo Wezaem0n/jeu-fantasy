@@ -22,8 +22,8 @@ extends RefCounted
 ## Proposé (provisoire) (fil [06]) :
 ## - espèces, tailles de groupe et variantes viennent du champ « rencontres » des fiches
 ##   Biome de l'app (Proposé, [05]) ; le rang donné par la fiche fait foi ;
-## - le moteur de combat joue une variante avec les chiffres de sa fiche (un dragonnet
-##   rouge se bat comme le dragon de la fiche) en attendant leurs fiches ;
+## - le moteur de combat joue une variante avec sa propre fiche (fiche_de_combat) ;
+##   seul un âge ou un profil sans fiche (le dragon adulte) prend celle de sa famille ;
 ## - les individus rares et boss (nommés) ne sont pas posés ici : ils viendront avec
 ##   les histoires ;
 ## - « petit groupe » près de la ville = 2 ou 3 créatures de FP ¼ ou moins (2 loups,
@@ -162,6 +162,18 @@ static func fiche_de(id: StringName) -> StringName:
 ## La variante d'une espèce posée (« jeune »), ou "".
 static func variante_de(id: StringName) -> String:
 	return String(id).get_slice("#", 1) if "#" in String(id) else ""
+
+
+## La fiche avec laquelle une espèce posée se bat et se nomme : celle de sa variante
+## (donnees/correctifs/variantes_rencontres.json : un bandit a les PV d'un bandit, pas ceux
+## du vétéran de la fiche mère), sinon sa fiche.
+static func fiche_de_combat(id: StringName, catalogue: Catalogue) -> StringName:
+	var mere := fiche_de(id)
+	var variante := variante_de(id)
+	if variante.is_empty():
+		return mere
+	var propre := StringName("%s-%s" % [String(mere).trim_suffix("-"), variante.replace(" ", "-")])
+	return propre if catalogue.a(propre) else mere
 
 
 ## Le stock d'un anneau réparti au prorata des cases (plus forts restes, ordre fixe).

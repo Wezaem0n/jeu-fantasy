@@ -130,3 +130,14 @@ func test_le_style_taverne_trouve_ses_images_et_ses_polices() -> void:
 	assert_not_null(ThemeJeu.texture_objet("epee_longue"))
 	assert_eq(TextesPriseEnMain.humeur_creation(2, 80), "accueillant")
 	assert_eq(TextesPriseEnMain.humeur_creation(2, 50), "hilare")
+
+
+## La police du jeu sert partout, même sous un parent qui n'est pas un Control : sinon les
+## textes s'élargissent et les boutons du bas sortent de l'écran.
+func test_la_police_du_jeu_passe_les_parents_sans_theme() -> void:
+	ThemeJeu.poser_partout()
+	var parent := Node.new()
+	add_child_autofree(parent)
+	var texte := Label.new()
+	parent.add_child(texte)
+	assert_eq(texte.get_theme_font("font"), ThemeJeu.theme().get_font("font", "Label") if ThemeJeu.theme().has_font("font", "Label") else ThemeJeu.theme().default_font)

@@ -204,7 +204,8 @@ func groupes_visibles() -> Array[Dictionary]:
 	for c in Vision.cases_visibles(partie):
 		visibles[c] = true
 	for g in partie.population().groupes:
-		if Population.effectif(g) > 0 and visibles.has(g["case"]) and not Vision.groupe_cache(partie, g):
+		# La case d'abord : presque tous les groupes de la carte sont hors de vue.
+		if visibles.has(g["case"]) and Population.effectif(g) > 0 and not Vision.groupe_cache(partie, g):
 			liste.append(g)
 	return liste
 
@@ -214,7 +215,7 @@ func nom_du_groupe(g: Dictionary) -> String:
 	var ids: Array = g["membres"].keys()
 	ids.sort()
 	for id: StringName in ids:
-		var fiche := Population.fiche_de(id)
+		var fiche := Population.fiche_de_combat(id, catalogue)
 		var nom := catalogue.fiche(fiche).nom if catalogue.a(fiche) else String(fiche)
 		morceaux.append("%d %s" % [int(g["membres"][id]), nom])
 	return ", ".join(morceaux)

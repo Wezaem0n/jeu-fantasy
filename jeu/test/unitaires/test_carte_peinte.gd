@@ -59,12 +59,13 @@ func test_les_decors_ne_trahissent_pas_les_cases_inconnues() -> void:
 	var peinte := _peinte()
 	var visibles := Vision.cases_visibles(partie)
 	peinte.mettre_a_jour({}, visibles)
-	var avant := peinte._poses.size()
+	var avant := peinte._pieds.size()
 	assert_eq(peinte._garnies.size(), visibles.size(), "seulement les cases vues")
 	peinte.mettre_a_jour({}, visibles)
-	assert_eq(peinte._poses.size(), avant, "une case n'est garnie qu'une fois")
-	for p in peinte._poses:
-		var c := GrilleHex.case_vers_axial(GrilleHex.pixel_vers_case(p["pied"]))
+	assert_eq(peinte._pieds.size(), avant, "une case n'est garnie qu'une fois")
+	for i in peinte._pieds.size():
+		var pied := Vector2(peinte._tampon[i * CartePeinte.NOMBRES_PAR_DECOR + 3], peinte._pieds[i])
+		var c := GrilleHex.case_vers_axial(GrilleHex.pixel_vers_case(pied))
 		assert_true(visibles.any(func(v: Vector2i) -> bool: return CarteMonde.distance(v, c) <= 1))
 
 
@@ -84,3 +85,22 @@ func test_chaque_repaire_de_quete_a_son_dessin() -> void:
 	assert_eq(CartePeinte.genre_du_repaire("la grotte du Vallon"), "repaire")
 	for genre in CartePeinte.REPAIRES:
 		assert_true(CartePeinte.LIEUX.has(genre), genre)
+
+
+func test_un_pas_de_plus_pose_les_decors_a_leur_place() -> void:
+	# Case par case ou d'un coup : les mêmes décors, du fond vers l'avant.
+	var d_un_coup := _peinte()
+	var pas_a_pas := _peinte()
+	var connues := {}
+	for c in partie.monde().cases_autour(Vector2i.ZERO, 6):
+		connues[c] = true
+		pas_a_pas.mettre_a_jour(connues, [] as Array[Vector2i])
+	d_un_coup.mettre_a_jour(connues, [] as Array[Vector2i])
+	assert_gt(d_un_coup._pieds.size(), 50)
+	assert_eq(pas_a_pas._pieds, d_un_coup._pieds)
+	var trie := d_un_coup._pieds.duplicate()
+	trie.sort()
+	assert_eq(d_un_coup._pieds, trie, "du fond vers l'avant")
+	var multi := pas_a_pas._decors.multimesh
+	assert_eq(multi.instance_count, pas_a_pas._pieds.size())
+	assert_eq(multi.buffer.size(), pas_a_pas._pieds.size() * CartePeinte.NOMBRES_PAR_DECOR)

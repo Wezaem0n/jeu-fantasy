@@ -164,3 +164,50 @@ func test_l_ecran_de_partie_s_ouvre_en_ville_et_ses_lieux_jouent() -> void:
 	assert_eq(e._dialogue_ouvert.get("genre", ""), "journal")
 	e._choisir_onglet("carte")
 	assert_true(e._dialogue_ouvert.is_empty())
+
+
+## La carte ne travaille que quand on la voit : ni sous la ville, ni sous un écran plein.
+func test_la_carte_couverte_ne_se_dessine_pas() -> void:
+	var e := EcranPartie.new()
+	add_child_autofree(e)
+	e.ouvrir(_modele())
+	assert_eq(e._vue, "ville")
+	assert_false(e._monde.visible, "cachée sous la ville")
+	assert_eq(e._monde.process_mode, Node.PROCESS_MODE_DISABLED)
+	e._vue = "carte"
+	e._rafraichir()
+	assert_true(e._monde.visible)
+	assert_eq(e._monde.process_mode, Node.PROCESS_MODE_INHERIT)
+	await wait_process_frames(3)
+	assert_false(e._camera.is_processing_internal(), "la caméra immobile ne fait pas redessiner la carte")
+	e._ouvrir("inventaire")
+	assert_false(e._monde.visible, "cachée sous le sac")
+	assert_false(e._interface.visible)
+	e._fermer()
+	assert_true(e._monde.visible)
+	assert_true(e._interface.visible)
+	# Une feuille de l'histoire laisse voir la partie derrière son voile, sans qu'elle bouge.
+	e._poser(Control.new(), false, false)
+	assert_true(e._monde.visible)
+	assert_true(e._interface.visible)
+	assert_eq(e._monde.process_mode, Node.PROCESS_MODE_DISABLED)
+	e._fermer()
+	assert_eq(e._monde.process_mode, Node.PROCESS_MODE_INHERIT)
+
+
+## Le champ de bataille a sa place dès l'ouverture, sans attendre un changement de taille.
+func test_le_combat_ouvert_depuis_la_carte_montre_son_plan() -> void:
+	var m := _modele()
+	var p := m.partie
+	var numero := p.population().ajouter_groupe(p.monde().zone_de(p.position), p.position, {&"monstres-gobelin": 1})
+	p.rencontre_en_attente = numero
+	var e := EcranPartie.new()
+	add_child_autofree(e)
+	e.ouvrir(m)
+	e._ouvrir_combat(OrdreCombattre.contre_groupe(numero))
+	await wait_process_frames(2)
+	var combat: EcranCombat = e._ecran_ouvert.get_child(0)
+	assert_gt(combat.plan.size.x, 600.0)
+	assert_gt(combat.plan.size.y, 300.0)
+	for c in combat.joue.combat.combattants:
+		assert_true(Rect2(Vector2.ZERO, combat.plan.size).has_point(combat.plan.centre_de(c.case)), "%s est visible" % c.nom)

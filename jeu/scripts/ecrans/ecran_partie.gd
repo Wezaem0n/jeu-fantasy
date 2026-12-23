@@ -34,6 +34,8 @@ const DECOR_VILLE := "res://images/interface/taverne/decors/ville.jpg"
 
 var modele: ModelePartie
 
+## La carte et tout ce qui est posé dessus (caméra comprise).
+var _monde: Node2D
 var _carte: Carte
 var _calque: CalquePartie
 var _surbrillance: Surbrillance
@@ -42,6 +44,8 @@ var _camera: CameraCarte
 var _calque_ecrans: CanvasLayer
 ## L'écran ouvert par-dessus (combat, inventaire…), ou null.
 var _ecran_ouvert: Control
+## Faux pour une feuille posée sur un voile (histoire) : la partie se voit derrière.
+var _ecran_couvrant: bool = true
 ## Les cases atteignables de la prochaine action (coordonnées axiales).
 var _atteignables: Dictionary = {}
 
@@ -92,18 +96,18 @@ func ouvrir(modele_de_partie: ModelePartie) -> void:
 
 
 func _construire() -> void:
-	var monde := Node2D.new()
-	add_child(monde)
+	_monde = Node2D.new()
+	add_child(_monde)
 	_carte = Carte.new()
-	monde.add_child(_carte)
+	_monde.add_child(_carte)
 	_calque = CalquePartie.new()
-	monde.add_child(_calque)
+	_monde.add_child(_calque)
 	_surbrillance = Surbrillance.new()
-	monde.add_child(_surbrillance)
+	_monde.add_child(_surbrillance)
 	_pion = Heros.new()
-	monde.add_child(_pion)
+	_monde.add_child(_pion)
 	_camera = CameraCarte.new()
-	monde.add_child(_camera)
+	_monde.add_child(_camera)
 	_camera.make_current()
 	_camera.zoom = Vector2(1.0, 1.0)
 
@@ -301,6 +305,15 @@ func _construire_ville() -> Control:
 
 # --- Affichage -------------------------------------------------------------------------
 
+## Sous la ville ou un écran plein, la carte ne se voit pas : elle ne se dessine plus et
+## la caméra ne bouge plus. Pareil pour l'interface de la carte sous un écran plein.
+func _cacher_ce_qui_est_couvert() -> void:
+	var couvert := _ecran_ouvert != null and _ecran_couvrant
+	_monde.visible = not couvert and _vue == "carte"
+	_monde.process_mode = Node.PROCESS_MODE_INHERIT if _monde.visible and _ecran_ouvert == null else Node.PROCESS_MODE_DISABLED
+	_interface.visible = not couvert
+
+
 func _rafraichir() -> void:
 	var partie := modele.partie
 	var chef := partie.heros_principal()
@@ -314,6 +327,7 @@ func _rafraichir() -> void:
 	_rafraichir_groupe()
 	_rafraichir_onglets()
 	_rafraichir_ville()
+	_cacher_ce_qui_est_couvert()
 	_texte_message.text = modele.message
 	_message.visible = not modele.message.is_empty()
 	var finir := modele.action_finir_journee()
@@ -982,7 +996,7 @@ func _ouvrir_histoire(quoi: Dictionary) -> void:
 		return
 	_fermer_dialogue(false)
 	var e := EcranHistoire.new()
-	_poser(e)
+	_poser(e, false, false)
 	e.ouvrir(modele, quoi)
 	e.ferme.connect(_fermer)
 	e.montrer.connect(func(c: Vector2i) -> void:
@@ -1005,7 +1019,7 @@ func _ouvrir_combat(ordre: OrdreCombattre) -> void:
 		modele.combat_termine(o))
 
 
-func _poser(ecran: Control, avec_annuler: bool = false) -> void:
+func _poser(ecran: Control, avec_annuler: bool = false, couvrant: bool = true) -> void:
 	_fermer_sans_rafraichir()
 	if _bulle:
 		_bulle.queue_free()
@@ -1026,12 +1040,15 @@ func _poser(ecran: Control, avec_annuler: bool = false) -> void:
 		annuler.pressed.connect(_fermer)
 		fond.add_child(annuler)
 	_ecran_ouvert = fond
+	_ecran_couvrant = couvrant
+	_cacher_ce_qui_est_couvert()
 
 
 func _fermer_sans_rafraichir() -> void:
 	if _ecran_ouvert:
 		_ecran_ouvert.queue_free()
 		_ecran_ouvert = null
+		_cacher_ce_qui_est_couvert()
 
 
 func _fermer() -> void:

@@ -128,3 +128,18 @@ func test_la_ferme_de_depart_jamais_sur_l_eau_ni_sur_un_pic() -> void:
 		for b in ville.batiments:
 			if b["case"] != Ville.SANS_CASE:
 				assert_false(exclus.has(carte.cases[b["case"]]["type"]), "seed %d : %s" % [seed_carte, b["id"]])
+
+
+## Sans terrain qui convient, le refus dit lequel il faut au lieu de demander une case.
+func test_un_batiment_sans_terrain_dit_ce_qu_il_faut() -> void:
+	var partie := _partie()
+	partie.tresor_pc = 1000000
+	var ordre := OrdreConstruire.new(&"batiments-camp-de-bucherons")
+	var libre := partie.ville.meilleure_case_libre(&"batiments-camp-de-bucherons", partie.reglages, partie.monde(), partie.population())
+	if libre != Ville.SANS_CASE:
+		assert_eq(ordre.verifier(partie), "Choisissez une case du territoire.")
+		# Toutes les cases prises : plus aucune ne convient.
+		for c in CarteMonde.cases_de_l_hexagone(partie.ville.rayon(partie.reglages)):
+			partie.ville.batiments.append({"id": &"batiments-ferme", "case": c + partie.ville.case_ville})
+	assert_string_contains(ordre.verifier(partie), "il faut : ")
+	assert_string_contains(ordre.verifier(partie), "Forêt")

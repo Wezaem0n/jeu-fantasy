@@ -89,17 +89,24 @@ func _ready() -> void:
 		combat_termine.connect(func(o: OrdreCombattre) -> void: partie.executer(o))
 
 
+## Le plan prend tout l'écran au-dessus de la barre du héros.
+func _placer_le_plan() -> void:
+	plan.size = Vector2(size.x, maxf(0.0, size.y - 160.0))
+
+
 func _construire() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(ThemeJeu.fond())
 	plan = PlanDeCombat.new()
 	# Le plan prend tout l'écran au-dessus de la barre (taille posée à chaque redimension :
 	# pas d'ancres, pour qu'on puisse aussi lui donner une taille à la main).
-	resized.connect(func() -> void: plan.size = Vector2(size.x, maxf(0.0, size.y - 160.0)))
+	resized.connect(_placer_le_plan)
 	plan.mouse_filter = Control.MOUSE_FILTER_STOP
 	plan.case_cliquee.connect(_cliquer)
 	plan.case_survolee.connect(_survoler)
 	add_child(plan)
+	# L'écran a souvent déjà sa taille à ce moment : « resized » ne viendra plus.
+	_placer_le_plan()
 
 	# En haut à gauche : le tour et qui joue.
 	var feuille := ThemeJeu.boite()
@@ -242,7 +249,8 @@ func _construire_barre() -> Control:
 	milieu.add_child(_disponibles)
 	var defilement := ScrollContainer.new()
 	defilement.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	# Un lanceur de sorts a plus d'actions que de place : la barre de défilement le montre.
+	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	defilement.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_actions = ThemeJeu.ligne(6)
 	defilement.add_child(_actions)
@@ -526,7 +534,7 @@ func _rafraichir_barre(c: Combattant) -> void:
 				_rafraichir())
 	for s in joue.sorts_jouables():
 		var id_sort: String = s["id"]
-		_jeton_action("combat_sort", "%s (%d mana)" % [s["nom"], s["cout"]], sort_choisi == id_sort, s["possible"],
+		_jeton_action("combat_sort", str(s["nom"]) + (" (%d mana)" % s["cout"] if int(s["cout"]) > 0 else ""), sort_choisi == id_sort, s["possible"],
 			func() -> void:
 				sort_choisi = "" if sort_choisi == id_sort else id_sort
 				manoeuvre_choisie = {}
@@ -563,7 +571,7 @@ func _jeton_action(icone: String, nom: String, choisi: bool, possible: bool, act
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var centre := CenterContainer.new()
 	centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	centre.add_child(ThemeJeu.jeton_icone(icone, 70, choisi))
+	centre.add_child(ThemeJeu.jeton_icone(icone, 54, choisi))
 	c.add_child(centre)
 	var l := ThemeJeu.texte(nom, 16, ThemeJeu.CHOISI if choisi else ThemeJeu.SUR_BOIS, choisi)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

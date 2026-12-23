@@ -6,6 +6,8 @@ extends Node2D
 ## le « coût de déplacement » de son terrain (voir la fiche du biome).
 
 signal deplacement_termine
+## Le personnage 3D vient d'avancer pendant sa marche (la caméra le suit).
+signal a_avance
 
 @export var nom_affiche: String = "Héros"
 @export var points_mouvement_max: int = 6
@@ -19,6 +21,12 @@ signal deplacement_termine
 var portrait: Texture2D:
 	set(valeur):
 		portrait = valeur
+		queue_redraw()
+
+## La planche du personnage 3D ; sans elle, le pion rond.
+var planche: Texture2D:
+	set(valeur):
+		planche = valeur
 		queue_redraw()
 
 ## Dans une ville ou un repaire, le pion se range à côté du dessin au lieu de le cacher.
@@ -36,17 +44,73 @@ var selectionne: bool = false:
 		queue_redraw()
 
 
+## Marche du personnage 3D : les points qui restent à atteindre, le temps écoulé, la direction.
+const VITESSE_DE_MARCHE := 150.0
+var _points: PackedVector2Array = []
+var _temps: float = 0.0
+var _ligne: int = Personnage3D.SUD
+
+
 func _ready() -> void:
+	set_process(false)
 	points_mouvement = points_mouvement_max
 
 
 func placer(case_carte: Vector2i) -> void:
+	# Rafraîchir l'écran pendant la marche ne la coupe pas.
+	if est_en_marche() and case_carte == case_actuelle:
+		return
+	_arreter()
 	case_actuelle = case_carte
 	position = GrilleHex.case_vers_pixel(case_carte)
 
 
 func nouveau_tour() -> void:
 	points_mouvement = points_mouvement_max
+
+
+func est_en_marche() -> bool:
+	return not _points.is_empty()
+
+
+## Montre le trajet déjà fait dans la partie : du point de départ (sauf s'il marche encore)
+## jusqu'à la dernière case. Seulement de l'affichage.
+func montrer_la_marche(depart: Vector2, cases: Array[Vector2i]) -> void:
+	if planche == null or cases.is_empty():
+		return
+	if not est_en_marche():
+		position = depart
+		_temps = 0.0
+	for c in cases:
+		_points.append(GrilleHex.case_vers_pixel(c))
+	case_actuelle = cases[-1]
+	set_process(true)
+	queue_redraw()
+
+
+func _process(delta: float) -> void:
+	_temps += delta
+	var reste := VITESSE_DE_MARCHE * delta
+	while reste > 0.0 and est_en_marche():
+		var vers := _points[0] - position
+		if not vers.is_zero_approx():
+			_ligne = Personnage3D.direction(vers)
+		if vers.length() > reste:
+			position += vers.normalized() * reste
+			break
+		reste -= vers.length()
+		position = _points[0]
+		_points.remove_at(0)
+	if not est_en_marche():
+		_arreter()
+	queue_redraw()
+	a_avance.emit()
+
+
+func _arreter() -> void:
+	_points.clear()
+	set_process(false)
+	queue_redraw()
 
 
 ## Avance le long du chemin, une case après l'autre, en payant chaque case.
@@ -76,6 +140,11 @@ func _draw() -> void:
 	var t := GrilleHex.TAILLE
 	if selectionne:
 		draw_arc(Vector2.ZERO, t * 0.62, 0, TAU, 32, Color(1, 0.9, 0.3), 3.0)
+	if planche:
+		var pieds := Vector2(-t * 0.55, t * 0.75) if dans_un_lieu and not est_en_marche() else Vector2(0, t * 0.3)
+		Personnage3D.dessiner_socle(self, pieds, t * 0.36, Color(0.45, 0.68, 0.95))
+		Personnage3D.dessiner(self, planche, pieds, t * 1.6, Personnage3D.image_a("marche" if est_en_marche() else "repos", _temps), _ligne)
+		return
 	if portrait:
 		CalquePartie.dessiner_pion(self, Vector2(-t * 0.5, t * 0.55) if dans_un_lieu else Vector2.ZERO, t * (0.95 if dans_un_lieu else 1.25), "heros", portrait, nom_affiche)
 		return

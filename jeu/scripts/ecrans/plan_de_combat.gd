@@ -9,6 +9,7 @@ extends Control
 
 signal case_cliquee(case_plan: Vector2i)
 signal case_survolee(case_plan: Vector2i)
+signal animations_finies
 
 ## Sans image, une case de décor garde une couleur unie.
 const COULEURS_DECOR := {
@@ -45,7 +46,11 @@ const ZOOM_AUTO_MAX := 2.5
 ## Cases gardées visibles autour des combattants.
 const MARGE_CADRE := 3
 
-var combat: Combat
+## Le combat montré ; ses événements (coups, pas, chutes) sont rejoués à l'écran par la scène.
+var combat: Combat:
+	set(valeur):
+		combat = valeur
+		scene.suivre(valeur)
 ## Les cases où le héros actif peut aller ({case: …}, Combat.cases_accessibles).
 var accessibles: Dictionary = {}
 var survolee: Vector2i = Vector2i(-1, -1)
@@ -55,7 +60,12 @@ var zoom: float = 1.0
 ## Position du coin du plan dans le contrôle, en pixels.
 var origine: Vector2 = Vector2.ZERO
 
+## Ce que montrent les pions pendant que les coups et les pas se rejouent.
+var scene := SceneDeCombat.new()
+
 var _sol: ColorRect
+## Les pions, sur leur propre calque : les animer ne redessine ni la grille ni les décors.
+var _pions: Control
 var _voile: ImageTexture
 var _grille_peinte: GrilleCarree
 var _grille_posee: GrilleCarree
@@ -71,6 +81,12 @@ func _init() -> void:
 	_sol.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_sol.visible = false
 	add_child(_sol)
+	_pions = Control.new()
+	_pions.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_pions.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pions.draw.connect(_dessiner_les_pions)
+	add_child(_pions)
+	set_process(false)
 	resized.connect(cadrer)
 
 
@@ -156,7 +172,24 @@ func rafraichir() -> void:
 		return not Rect2(Vector2.ZERO, size).encloses(Rect2(origine + Vector2(c.case) * t, Vector2.ONE * c.taille * t)))
 	if _sol.size == Vector2.ZERO or (dehors and not _vue_choisie):
 		cadrer()
+	scene.commencer()
+	set_process(scene.est_animee())
 	queue_redraw()
+
+
+func _process(delta: float) -> void:
+	scene.avancer(delta)
+	_pions.queue_redraw()
+	if not scene.est_animee():
+		set_process(false)
+		animations_finies.emit()
+
+
+## Passe les animations en cours : les pions prennent tout de suite leur vraie place.
+func passer_les_animations() -> void:
+	if scene.est_animee():
+		scene.passer()
+		_pions.queue_redraw()
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -264,10 +297,8 @@ func _draw() -> void:
 	if _voile:
 		draw_texture_rect(_voile, Rect2(Vector2.ZERO, Vector2(_cote()) * t), false)
 	_dessiner_les_cases(t)
-	for c in combat.combattants:
-		if not c.sorti:
-			_dessiner_le_pion(c, t)
 	draw_set_transform(Vector2.ZERO)
+	_pions.queue_redraw()
 
 
 func _dessiner_la_grille(t: float) -> void:
@@ -365,22 +396,67 @@ func _dessiner_les_cases(t: float) -> void:
 		draw_rect(Rect2(Vector2(survolee) * t, Vector2(t, t)), Color(1, 1, 1, 0.6), false, 2.0)
 
 
+func _dessiner_les_pions() -> void:
+	if combat == null:
+		return
+	var t := taille_de_case()
+	var presents := combat.combattants.filter(func(c: Combattant) -> bool: return not c.sorti)
+	# Du fond vers l'avant : un personnage debout cache un peu la case derrière lui.
+	presents.sort_custom(func(a: Combattant, b: Combattant) -> bool: return scene.place(a).y < scene.place(b).y)
+	for c: Combattant in presents:
+		_dessiner_le_pion(c, t)
+	_dessiner_le_tir(t)
+	for texte in scene.textes:
+		var police := get_theme_default_font()
+		var taille_police := int(maxf(14.0, t * 0.5))
+		var point: Vector2 = origine + (texte["place"] + Vector2(0.62, -0.55 - 0.7 * texte["part"])) * t
+		var opacite := 1.0 - clampf((texte["part"] - 0.6) / 0.4, 0.0, 1.0)
+		_pions.draw_string_outline(police, point, texte["texte"], HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police, 6, Color(0.1, 0.05, 0.04, opacite))
+		_pions.draw_string(police, point, texte["texte"], HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police, Color(1.0, 0.86, 0.62, opacite))
+
+
+## Une flèche, ou une boule de lumière pour un lanceur de sorts.
+func _dessiner_le_tir(t: float) -> void:
+	if scene.tir.is_empty() or scene.tir["part"] <= 0.0:
+		return
+	var hauteur := Vector2(0, -0.35)
+	var de: Vector2 = scene.tir["de"] + hauteur
+	var vers: Vector2 = scene.tir["vers"]
+	var tete := origine + de.lerp(vers, scene.tir["part"]) * t
+	var sens := (vers - de).normalized() * t
+	if scene.tir["magie"]:
+		for k in 5:
+			_pions.draw_circle(tete - sens * 0.2 * k, t * (0.3 - 0.045 * k), Color(1.0, 0.55, 0.16, 0.28), true, -1.0, true)
+		_pions.draw_circle(tete, t * 0.14, Color(1.0, 0.93, 0.7), true, -1.0, true)
+	else:
+		_pions.draw_line(tete - sens * 0.7, tete, Color(0.16, 0.1, 0.06), maxf(2.0, t * 0.07), true)
+		_pions.draw_line(tete - sens * 0.12, tete, Color(0.85, 0.87, 0.9), maxf(2.5, t * 0.1), true)
+
+
 func _dessiner_le_pion(c: Combattant, t: float) -> void:
-	var rect := Rect2(Vector2(c.case) * t, Vector2(c.taille, c.taille) * t)
+	var rect := Rect2(origine + scene.place(c) * t, Vector2(c.taille, c.taille) * t)
 	var centre := rect.get_center()
 	var cote := rect.size.x * 0.98
 	var disque := Rect2(centre - Vector2(cote, cote) / 2.0, Vector2(cote, cote))
-	var a_terre := c.mort or c.rendu
+	var pv := scene.pv(c)
+	var a_terre := scene.est_mort(c) or c.rendu
 	var teinte := Color.WHITE
 	if a_terre:
 		teinte = Color(0.4, 0.4, 0.42, 0.7)
-	elif c.pv <= 0:
+	elif pv <= 0:
 		teinte = Color(0.5, 0.5, 0.55)
 	# Un ennemi que personne ne voit : on l'entend, il reste un jeton estompé.
 	elif c.camp != Combattant.JOUEUR and not combat.camp_voit(Combattant.JOUEUR, c):
 		teinte.a = 0.4
 	elif c.cache > 0:
 		teinte.a = 0.65
+	var planche := Personnage3D.planche_de(c.personnage)
+	if planche:
+		_dessiner_le_personnage(c, planche, rect, teinte, a_terre)
+		if a_terre:
+			return
+		_dessiner_la_vie(c, rect, t, pv)
+		return
 	var camp := "heros" if c.camp == Combattant.JOUEUR else "monstres"
 	var fond := ImagesCombat.image("pions/fond_" + camp)
 	var anneau := ImagesCombat.image("pions/anneau_" + camp)
@@ -388,37 +464,53 @@ func _dessiner_le_pion(c: Combattant, t: float) -> void:
 	if ombre and not a_terre:
 		var sous := disque.grow(cote * 0.1)
 		sous.position += DECALAGE_OMBRE * cote * 0.8
-		draw_texture_rect(ombre, sous, false, Color(1, 1, 1, 0.6 * teinte.a))
-	if c == combat.acteur() and not a_terre:
-		draw_circle(centre, cote * 0.55, Color(ACTIF, 0.35), true, -1.0, true)
-		draw_arc(centre, cote * 0.52, 0, TAU, 64, ACTIF, maxf(2.0, t * 0.05), true)
+		_pions.draw_texture_rect(ombre, sous, false, Color(1, 1, 1, 0.6 * teinte.a))
+	if c == combat.acteur() and not a_terre and not scene.est_animee():
+		_pions.draw_circle(centre, cote * 0.55, Color(ACTIF, 0.35), true, -1.0, true)
+		_pions.draw_arc(centre, cote * 0.52, 0, TAU, 64, ACTIF, maxf(2.0, t * 0.05), true)
 	if fond:
-		draw_texture_rect(fond, disque, false, teinte)
+		_pions.draw_texture_rect(fond, disque, false, teinte)
 	else:
-		draw_circle(centre, cote * 0.45, (HEROS if camp == "heros" else MONSTRES) * teinte, true, -1.0, true)
+		_pions.draw_circle(centre, cote * 0.45, (HEROS if camp == "heros" else MONSTRES) * teinte, true, -1.0, true)
 	var portrait := ImagesCombat.portrait(c)
 	if portrait:
-		draw_texture_rect(portrait, disque, false, teinte)
+		_pions.draw_texture_rect(portrait, disque, false, teinte)
 	else:
 		var police := get_theme_default_font()
 		var taille_police := int(maxf(8.0, rect.size.x * 0.5))
 		var initiale := c.nom.substr(0, 1).to_upper()
 		var largeur := police.get_string_size(initiale, HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police).x
-		draw_string(police, centre + Vector2(-largeur / 2.0, taille_police * 0.36), initiale,
+		_pions.draw_string(police, centre + Vector2(-largeur / 2.0, taille_police * 0.36), initiale,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police, teinte)
 	if anneau:
-		draw_texture_rect(anneau, disque, false, teinte)
+		_pions.draw_texture_rect(anneau, disque, false, teinte)
 	if a_terre:
 		var bras := rect.size * 0.28
 		for sens in [Vector2(1, 1), Vector2(1, -1)]:
-			draw_line(centre - bras * sens, centre + bras * sens, Color(0.1, 0.08, 0.08, 0.85), maxf(2.0, t * 0.07), true)
+			_pions.draw_line(centre - bras * sens, centre + bras * sens, Color(0.1, 0.08, 0.08, 0.85), maxf(2.0, t * 0.07), true)
 		return
+	_dessiner_la_vie(c, rect, t, pv)
+
+
+func _dessiner_le_personnage(c: Combattant, planche: Texture2D, rect: Rect2, teinte: Color, a_terre: bool) -> void:
+	var cote := rect.size.x
+	var pieds := rect.position + rect.size * Vector2(0.5, 0.66)
+	if not a_terre:
+		var actif := c == combat.acteur() and not scene.est_animee()
+		if actif:
+			Personnage3D.dessiner_socle(_pions, pieds, cote * 0.5, ACTIF, teinte.a)
+		else:
+			Personnage3D.dessiner_socle(_pions, pieds, cote * 0.42, Color(0.45, 0.68, 0.95) if c.camp == Combattant.JOUEUR else Color(0.85, 0.3, 0.22), teinte.a)
+	Personnage3D.dessiner(_pions, planche, pieds, cote * 1.9, scene.image(c), scene.ligne(c), teinte)
+
+
+## La torche s'il en porte une, et la barre de PV au bas du pion.
+func _dessiner_la_vie(c: Combattant, rect: Rect2, t: float, pv: int) -> void:
 	if c.torche:
-		draw_circle(rect.position + rect.size * Vector2(0.85, 0.15), maxf(2.0, t * 0.09), Color(1.0, 0.6, 0.1), true, -1.0, true)
-	# Barre de PV au bas du pion.
-	var part := clampf(float(c.pv) / maxf(1.0, c.pv_max), 0.0, 1.0)
+		_pions.draw_circle(rect.position + rect.size * Vector2(0.85, 0.15), maxf(2.0, t * 0.09), Color(1.0, 0.6, 0.1), true, -1.0, true)
+	var part := clampf(float(pv) / maxf(1.0, c.pv_max), 0.0, 1.0)
 	var epaisseur := maxf(3.0, t * 0.09)
 	var barre := Rect2(rect.position + Vector2(rect.size.x * 0.14, rect.size.y - epaisseur - 1.0), Vector2(rect.size.x * 0.72, epaisseur))
-	draw_rect(barre.grow(1.0), Color(0.08, 0.06, 0.06, 0.9))
+	_pions.draw_rect(barre.grow(1.0), Color(0.08, 0.06, 0.06, 0.9))
 	var couleur_pv := Color(0.42, 0.72, 0.3) if part > 0.5 else Color(0.87, 0.65, 0.22) if part > 0.25 else Color(0.8, 0.26, 0.2)
-	draw_rect(Rect2(barre.position, Vector2(barre.size.x * part, barre.size.y)), couleur_pv)
+	_pions.draw_rect(Rect2(barre.position, Vector2(barre.size.x * part, barre.size.y)), couleur_pv)

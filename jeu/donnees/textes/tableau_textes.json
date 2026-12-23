@@ -345,7 +345,7 @@
     },
     {
      "titre": "La grande traque",
-     "offre": "Les seigneurs du pays offrent {or} pièces d'or pour la peau {de_lieu_cible} : {espece}, [celui|celle|ceux] qu'on nomme le fléau des routes.",
+     "offre": "Les seigneurs du pays offrent {or} pièces d'or à qui abattra {espece}, près {de_lieu_cible} : [celui|celle|ceux] qu'on nomme le fléau des routes.",
      "details": "[Il ne sort|Elle ne sort|Ils ne sortent] qu'au crépuscule et [regagne son|regagnent leur] repaire avant l'aube.",
      "accepter": "La traque commence.",
      "refuser": "Alors la prime ira à un autre.",
@@ -441,12 +441,12 @@
    "majeure": [
     {
      "titre": "{objet}",
-     "offre": "{objet} ne doit pas rester entre les mains {de_lieu_cible} : {espece} s'en [sert|servent] pour asseoir [son|leur] pouvoir sur toute la région. Rapportez-le, et vous serez récompensé comme un prince.",
-     "details": "Leur chef le porte sur lui. Il faudra l'abattre pour le reprendre.",
+     "offre": "{objet} ne doit pas rester {a_lieu_cible} : {espece} s'en [sert|servent] pour asseoir [son|leur] pouvoir sur toute la région. Rapportez-le, et vous serez récompensé comme un prince.",
+     "details": "[Il le porte sur lui|Elle le porte sur elle|Leur chef le porte sur lui]. Il faudra l'abattre pour le reprendre.",
      "accepter": "Le sort du pays est entre vos mains.",
      "refuser": "Alors [son|leur] pouvoir grandira encore.",
      "rappel": "Reprendre {objet} {a_lieu_cible}. Il reste {jours} jours.",
-     "reussite": "Vous l'avez ! Leur pouvoir est brisé. Voici {or} pièces d'or.",
+     "reussite": "Vous l'avez ! [Son|Leur] pouvoir est brisé. Voici {or} pièces d'or.",
      "partielle": null,
      "echec": "{objet} reste entre [ses|leurs] mains, et [son|leur] ombre s'étend sur la région."
     },
@@ -906,7 +906,7 @@
    "petite": [
     {
      "titre": "Jeter un œil {a_lieu_cible}",
-     "offre": "Personne n'est allé voir {a_lieu_cible} depuis des années. Allez-y et dites-moi ce qu'il y a.",
+     "offre": "Personne n'est allé voir {lieu_cible} depuis des années. Allez-y et dites-moi ce qu'il y a.",
      "details": "Les anciens racontent qu'il y avait un poste de garde là-bas.",
      "accepter": "Revenez me raconter.",
      "refuser": "Ce sera pour une autre fois.",
@@ -1018,7 +1018,7 @@
      "accepter": "Parlez d'abord. Le reste ensuite.",
      "refuser": "Alors je laisserai faire les plus brutaux.",
      "rappel": "Convaincre {espece} de partir. Il reste {jours} jours.",
-     "reussite": "Partis sans un coup ? Bravo. Voici {or} pièces d'or.",
+     "reussite": "[Parti|Partie|Partis] sans un coup ? Bravo. Voici {or} pièces d'or.",
      "partielle": "Vous avez dû vous battre. Ça marche aussi, mais la moitié seulement.",
      "echec": "Les palabres ont échoué, et [il se sent menacé|elle se sent menacée|ils se sentent menacés]."
     },
@@ -1238,7 +1238,7 @@
     },
     {
      "titre": "Bâtir pour demain",
-     "offre": "Pensons à demain : il nous faudrait {batiment}. J'en paie la moitié.",
+     "offre": "Pensons à demain : {batiment} rendrait bien service. J'en paie la moitié.",
      "details": "Le meilleur emplacement est déjà repéré.",
      "accepter": "Construisons.",
      "refuser": "Demain attendra.",
@@ -1273,7 +1273,7 @@
     },
     {
      "titre": "Bâtir pour demain",
-     "offre": "Pensons à demain : il nous faudrait {batiment}. J'en paie la moitié.",
+     "offre": "Pensons à demain : {batiment} rendrait bien service. J'en paie la moitié.",
      "details": "Le meilleur emplacement est déjà repéré.",
      "accepter": "Construisons.",
      "refuser": "Demain attendra.",
@@ -1308,7 +1308,7 @@
     },
     {
      "titre": "Bâtir pour demain",
-     "offre": "Pensons à demain : il nous faudrait {batiment}. J'en paie la moitié.",
+     "offre": "Pensons à demain : {batiment} rendrait bien service. J'en paie la moitié.",
      "details": "Le meilleur emplacement est déjà repéré.",
      "accepter": "Construisons.",
      "refuser": "Demain attendra.",
@@ -1328,27 +1328,6 @@
      "partielle": null,
      "echec": "Le chantier est abandonné."
     }
-   ]
-  }
- },
- "conseil_anneau": {
-  "_regle": "Proposé ([04] d'après [01], conseil_anneau.md, 10 déc.). Rien pour l'anneau 1. Le conseil n'interdit rien et ne change pas le délai.",
-  "anneau": "anneau de la cible = plafond(distance / 6), au moins 1 ; l'offre porte « anneau »",
-  "ligne_offre": "Lieu : anneau {anneau} · conseillé : niveau {conseil} à {n} héros",
-  "couleur_ligne": "verte si le niveau du groupe atteint le conseil, orange s'il lui manque 3 niveaux ou moins, rouge sinon (mêmes couleurs que la carte)",
-  "marqueurs": {
-   "anneau": "numéro de l'anneau de la cible",
-   "conseil": "niveau conseillé pour la taille du groupe (regles.json « conseil_anneau »)",
-   "n": "nombre de héros et compagnons du groupe",
-   "a_nombre": "« seul » (1), « à deux », « à trois », « à quatre », puis « à {n} »"
-  },
-  "phrase_donneur": {
-   "quand": "le conseil n'est pas atteint ; dite juste après l'offre",
-   "choix": "flux « dialogue », id de l'offre, « conseil_anneau »",
-   "phrases": [
-    "La route passe par des terres que je ne traverserais pas {a_nombre}.",
-    "Prenez du monde avec vous, ou revenez plus aguerris.",
-    "Ceux qui y sont allés trop tôt sont revenus les mains vides, quand ils sont revenus."
    ]
   }
  }

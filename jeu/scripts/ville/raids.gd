@@ -17,6 +17,10 @@ class_name Raids
 ## 5. Perdu : 4 po par point + 10 % du reste du trésor, −10 % de chaque réserve, −2 % des
 ##    habitants, 1 bâtiment arrêté, prospérité × 0,5 pendant 30 jours ; la ville est rasée si
 ##    r < 0,25, ou au deuxième raid perdu en 30 jours (Partie.perdre_ville).
+## Garnison (soldats_v1 de [05], Proposé) : chaque Poste de garde recrute 1d4 gardes par
+## semaine parmi les habitants sans travail, 10 au plus par poste, pour une prime de 10 jours
+## de solde ; solde payée à l'aube. Garde-fous de [05] : pas de raid avant le jour 60, le raid
+## ne dépasse jamais P(jour) / 2, pas de ville rasée avant le niveau Village.
 ## Nomade : jamais de raid (N2, Validé).
 
 const DOMAINE := "raids"
@@ -80,10 +84,47 @@ static func milice(partie: Partie) -> int:
 	return partie.ville.habitants / int(_r(partie, "habitants_par_garde", 10)) * int(_r(partie, "points_par_garde", 25))
 
 
-## La défense calculée : (milice + soldats) × murs + compagnons (pas encore de soldats ni
-## de compagnons gardés en ville).
+## Les points des soldats (XP D&D de leur fiche, [02]) : les gardes.
+static func soldats(partie: Partie) -> int:
+	return partie.ville.gardes * int(_r(partie, "points_par_garde", 25))
+
+
+## La défense calculée : (milice + soldats) × murs + compagnons (pas encore de compagnons
+## gardés en ville).
 static func defense(partie: Partie) -> float:
-	return milice(partie) * mult_mur(partie)
+	return (milice(partie) + soldats(partie)) * mult_mur(partie)
+
+
+## Recrutement du premier jour de la semaine et solde du jour, à l'aube.
+static func garnison_a_l_aube(partie: Partie, jour: int) -> void:
+	if partie.ville == null or not partie.villes.has(Partie.VILLE_DE_DEPART):
+		return
+	var v := partie.ville
+	var solde_pc := roundi(float(_r(partie, "solde_garde_po", 0.5)) * 100.0)
+	# La solde : un garde qu'on ne peut pas payer s'en va.
+	while v.gardes > 0 and partie.tresor_pc < v.gardes * solde_pc:
+		v.gardes -= 1
+		partie.bus.annoncer(&"garde_parti", {"jour": jour})
+	partie.tresor_pc -= v.gardes * solde_pc
+	if (jour - 1) % 7 != 0:
+		return
+	var postes := v.nombre(&"batiments-poste-de-garde")
+	if postes == 0:
+		return
+	var capacite := postes * int(v.spec(&"batiments-poste-de-garde", partie.reglages).get("capacite_soldats", 10))
+	var sans_travail := v.habitants - v.gardes - int(v.dernier_bilan.get("travailleurs", 0))
+	var flux := Hasard.flux(partie.hasard.seed_partie, DOMAINE, [jour, "recrues"])
+	var prime_pc := solde_pc * int(_r(partie, "prime_jours_de_solde", 10))
+	var venus := 0
+	for i in postes:
+		var n := mini(flux.de(4), mini(capacite - v.gardes, sans_travail - venus))
+		while n > 0 and partie.tresor_pc >= prime_pc:
+			partie.tresor_pc -= prime_pc
+			v.gardes += 1
+			venus += 1
+			n -= 1
+	if venus > 0:
+		partie.bus.annoncer(&"gardes_recrutes", {"jour": jour, "nombre": venus, "total": v.gardes})
 
 
 ## L'or pris par un raid perdu, en po : 4 po par point + 10 % de ce qui reste, jamais plus
@@ -119,6 +160,8 @@ static func fin_de_mois(partie: Partie, mois: int) -> void:
 	if not actif(partie) or not partie.raid.is_empty():
 		return
 	var jour := partie.horloge.jour
+	if jour < int(_r(partie, "pas_de_raid_avant_jour", 60)):
+		return
 	var flux := Hasard.flux(partie.hasard.seed_partie, DOMAINE, [mois, "tirage"])
 	if flux.reel() >= chance_raid(partie, partie.tresor_pc / 100):
 		return
@@ -139,10 +182,12 @@ static func fin_de_mois(partie: Partie, mois: int) -> void:
 	var pris: Array = []
 	var points := 0.0
 	for g: Dictionary in proches:
-		if points >= voulu:
-			break
+		# Le raid ne dépasse jamais P(jour) / 2 ([05]) : un groupe de trop reste chez lui.
+		var p := TableauQuetes.points_du_groupe(g, partie.catalogue)
+		if points + p > voulu:
+			continue
 		pris.append(int(g["id"]))
-		points += TableauQuetes.points_du_groupe(g, partie.catalogue)
+		points += p
 	if pris.is_empty():
 		return
 	var g0: Dictionary = partie.population().groupes[int(pris[0])]
@@ -257,7 +302,9 @@ static func perdre(partie: Partie, points: float, r: float) -> void:
 	partie.ville.pillage_jours = int(_r(partie, "perdu_prosperite_jours", 30))
 	var recent := partie.raids_historique.any(func(h: Dictionary) -> bool:
 		return str(h["issue"]) == "perdu" and jour - int(h["jour"]) <= int(_r(partie, "jours_entre_deux_pertes", 30)))
-	var rasee := r < float(_r(partie, "r_ville_rasee", 0.25)) or recent
+	var niveaux: Array = _r(partie, "niveaux", ["campement", "hameau", "village", "bourg", "ville", "cite"])
+	var assez_grande := niveaux.find(String(partie.ville.niveau)) >= niveaux.find(str(_r(partie, "pas_de_ville_rasee_avant", "village")))
+	var rasee := assez_grande and (r < float(_r(partie, "r_ville_rasee", 0.25)) or recent)
 	_noter(partie, "perdu", {"or_po": or_po, "stocks": pille["stocks"], "batiments": pille["batiments"],
 		"habitants": partis, "rasee": rasee})
 	_disperser(partie)

@@ -526,12 +526,18 @@ func _sections_de_la_ville() -> Array[Dictionary]:
 		var case_visee := Ville.SANS_CASE
 		if spec.has("biomes"):
 			case_visee = partie.ville.meilleure_case_libre(StringName(id), partie.reglages, partie.monde(), partie.population())
-		ville.append(_action("Construire %s (%d po, 1 action)" % [nom_objet(id), int(spec.get("prix_po", 0))],
+		var materiaux := ""
+		for r: String in (spec.get("materiaux", {}) as Dictionary):
+			materiaux += ", %d %s" % [int(spec["materiaux"][r]), r]
+		ville.append(_action("Construire %s (%d po%s, 1 action)" % [str(spec.get("nom", nom_objet(id))), int(spec.get("prix_po", 0)), materiaux],
 			OrdreConstruire.new(StringName(id), case_visee)))
 	for taux: StringName in [&"bas", &"moyen", &"haut"]:
 		if partie.ville.taux_impots != taux:
 			ville.append(_action("Impôts %s (1 action)" % taux, OrdreChangerImpots.new(taux)))
-	liste.append({"id": "gouverner", "titre": "Gouverner (%d habitants)" % partie.ville.habitants, "actions": ville})
+	var titre_gouverner := "Gouverner (%d habitants)" % partie.ville.habitants
+	if partie.ville.gardes > 0:
+		titre_gouverner = "Gouverner (%d habitants, dont %d gardes)" % [partie.ville.habitants, partie.ville.gardes]
+	liste.append({"id": "gouverner", "titre": titre_gouverner, "actions": ville})
 	var auberge: Array = []
 	for i in partie.candidats_auberge.size():
 		var c: Dictionary = partie.candidats_auberge[i]

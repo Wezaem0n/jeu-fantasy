@@ -76,7 +76,7 @@ func est_en_marche() -> bool:
 ## Montre le trajet déjà fait dans la partie : du point de départ (sauf s'il marche encore)
 ## jusqu'à la dernière case. Seulement de l'affichage.
 func montrer_la_marche(depart: Vector2, cases: Array[Vector2i]) -> void:
-	if planche == null or cases.is_empty():
+	if planche == null or cases.is_empty() or ThemeJeu.animations_reduites:
 		return
 	if not est_en_marche():
 		position = depart

@@ -46,9 +46,10 @@ func est_animee() -> bool:
 		or _montres.values().any(func(m: Dictionary) -> bool: return m["geste"] != "repos")
 
 
-## À appeler quand le combat a avancé. Trop d'événements d'un coup : on passe.
+## À appeler quand le combat a avancé. Animations réduites (paramètres) ou trop
+## d'événements d'un coup : on passe.
 func commencer() -> void:
-	if _file.size() > EVENEMENTS_MAX:
+	if ThemeJeu.animations_reduites or _file.size() > EVENEMENTS_MAX:
 		passer()
 	elif not est_animee():
 		_recaler()

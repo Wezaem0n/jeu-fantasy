@@ -102,6 +102,13 @@ Mise à jour le 22 déc. (PR 51, 52 et 55) : la scène principale est **`scenes/
 - **Défaite** (Alexandre, 22 déc., Validé) : la horde pille la ville puis repart, le joueur garde sa ville. Moitié de l'or et des réserves, une ferme ou un autre bâtiment de production sur deux arrêté 3 jours (Proposé). Pertes dans l'annonce `histoire_fin` et `intrigue()["pertes"]`.
 - **Limites** : un seul méchant (dragon et nécromancien ensuite) ; le camp est vide avant l'événement « faiblesse » ; la mine est un seul combat, pas encore un site à salles ; un nomade perdant ne perd rien (le village pillé n'est pas à lui) ; la finale (Proposé, réglage accepté par [02]) est calée sur les niveaux attendus au jour 30 d'après [01] : 13 seul ou à deux, 12 à trois, 11 à quatre ; pour qui joue peu (niveau 8), elle reste trop dure dans une partie moyenne (68 % seul, environ 58 % à quatre), accepté par [02] à condition que les écrans montrent la jauge avant la finale.
 
+### Personnages 3D animés (essai du 23 déc., style à juger par Alexandre)
+- **Principe** : les modèles 3D sont photographiés d'avance sous 8 angles (`outils/rendre_personnages_cli.gd`), avec un habillage peint et un trait d'encre ; le jeu n'affiche que des images (`images/personnages/`), aucun calcul 3D. Lecture des planches : `Personnage3D`.
+- **Fait** : Guerrier et Magicien, au repos, en marche, en attaque, touchés, au sol. Marche sur la carte (`Heros.montrer_la_marche`) ; en combat, `SceneDeCombat` rejoue les événements de `Combat.evenement` (un clic les passe, « animations réduites » les coupe). Sans planche, le pion rond reste : autres classes et tous les monstres.
+- **Modèles** : KayKit Adventurers 1.0, CC0 (jeu vendu permis, crédit non obligatoire), dans `modeles_3d/`, hors du jeu exporté.
+- **Coût** : rien ne se redessine au repos ; environ 19 Mo de mémoire graphique par personnage. Pas encore mesuré sur le PC d'Alexandre.
+- **Limites** : le Guerrier fait le même geste à l'épée quand il tire ou lance ; l'espèce ne change pas le modèle.
+
 ### Écrans existants mais isolés (pas reliés entre eux)
 Nouvelle partie, Combat (minimal), Inventaire, Dons de palier, Repos long, Plan de combat. Chacun fonctionne seul (tests de modèle ou d'écran) ; aucun enchaînement entre eux.
 

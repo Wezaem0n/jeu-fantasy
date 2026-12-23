@@ -190,6 +190,8 @@ func passer_les_animations() -> void:
 	if scene.est_animee():
 		scene.passer()
 		_pions.queue_redraw()
+		set_process(false)
+		animations_finies.emit()
 
 
 func _gui_input(event: InputEvent) -> void:

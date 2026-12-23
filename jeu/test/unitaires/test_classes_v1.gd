@@ -44,7 +44,7 @@ func test_les_classes_jouables() -> void:
 		var c := Combattant.depuis_personnage(p, catalogue, partie.reglages)
 		assert_gt(c.attaques.size(), 0, classe)
 	var clerc := Combattant.depuis_personnage(_partie("classes-clerc").groupe[0], catalogue, Reglages.charger())
-	assert_eq(clerc.sorts.size(), 5)
+	assert_eq(clerc.sorts.size(), 7, "5 de départ + Fléau et Injonction (23 déc.)")
 	assert_eq(clerc.carac_incantation, "sagesse")
 	var occultiste := Combattant.depuis_personnage(_partie("classes-occultiste-warlock").groupe[0], catalogue, Reglages.charger())
 	assert_true(occultiste.attaques.any(func(a: Dictionary) -> bool: return a["nom"] == "Décharge occulte"))

@@ -33,6 +33,7 @@ static func types() -> Dictionary:
 		&"parler_histoire": OrdreParlerHistoire,
 		&"choisir_religion": OrdreChoisirReligion,
 		&"leguer": OrdreLeguer,
+		&"convaincre": OrdreConvaincre,
 	}
 
 

@@ -303,6 +303,13 @@ func actions_rapides() -> Array[Dictionary]:
 	if not choix.is_empty():
 		liste.append(_rapide({"texte": "Répondre", "ecran": "histoire_choix", "raison": ""},
 			"%s, avant le jour %d" % [str(choix[0]["titre"]), int(choix[0]["echeance"])], "action_don"))
+	var a_convaincre := TableauQuetes.a_convaincre_ici(partie)
+	if not a_convaincre.is_empty():
+		var id_q := str(a_convaincre["id"])
+		liste.append(_rapide(_action("Convaincre", OrdreConvaincre.new(id_q)),
+			"%d %% de chances, sans action" % OrdreConvaincre.chance(partie, a_convaincre), "action_echanger"))
+		liste.append(_rapide(_action("Payer pour qu'ils partent", OrdreConvaincre.new(id_q, true)),
+			"%d po, sans action" % int(a_convaincre["payer_po"]), "action_echanger"))
 	liste.append(_rapide(_action("Explorer ici", OrdreExplorer.new()), "1 action, cherche des lieux", "action_explorer"))
 	liste.append(_rapide(_action("Repos court", OrdreSeReposer.new(&"court")), "1 action, soigne un peu", "action_repos_court"))
 	liste.append(_rapide(_ecran("Repos long", "repos_long"), "La journée entière, rend tout", "action_repos_long"))
@@ -706,6 +713,10 @@ func texte_evenement(nom: StringName, d: Dictionary) -> String:
 			return "La ville est fondée."
 		&"dernier_heros":
 			return "Il ne reste qu'un héros."
+		&"lieu_explore":
+			return "%s : exploré. Il reste à rentrer." % _majuscule(str(d.get("nom", "Le lieu")))
+		&"groupe_convaincu":
+			return "Le groupe accepte de partir."
 		&"tableau_neuf":
 			return "Nouvelle semaine : %d offre%s au tableau de la ville." % [int(d.get("offres", 0)), "s" if int(d.get("offres", 0)) > 1 else ""]
 		&"heritage":

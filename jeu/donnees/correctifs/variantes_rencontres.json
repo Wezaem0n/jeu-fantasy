@@ -1,6 +1,6 @@
 {
  "fil": "« Vérifier tout le code du jeu », pour les groupes posés sur la carte (Population)",
- "statut": "Proposé : chiffres du SRD 5.2 (D&D 2024), à relire par [02]. Chaque variante posée d'après son FP se bat avec ses propres chiffres au lieu de ceux de sa fiche mère",
+ "statut": "Proposé : chiffres du SRD 5.2 (D&D 2024), relus par [02] le 23 déc.. Chaque variante posée d'après son FP se bat avec ses propres chiffres au lieu de ceux de sa fiche mère",
  "source": "SRD 5.2, licence CC-BY-4.0",
  "variantes": [
   {
@@ -1036,13 +1036,13 @@
       "carac": "intelligence",
       "dd": 14,
       "sorts": [
-       "sorts-armure-du-mage",
+       "sorts-armure-de-mage",
        "sorts-detection-de-la-magie",
        "sorts-boule-de-feu",
        "sorts-invisibilite",
        "sorts-cone-de-froid",
        "sorts-vol",
-       "sorts-foulee-brumeuse",
+       "sorts-pas-brumeux",
        "sorts-bouclier",
        "sorts-contresort",
        "sorts-eclair"
@@ -1128,13 +1128,13 @@
       "carac": "intelligence",
       "dd": 17,
       "sorts": [
-       "sorts-armure-du-mage",
+       "sorts-armure-de-mage",
        "sorts-detection-de-la-magie",
        "sorts-boule-de-feu",
        "sorts-invisibilite",
        "sorts-cone-de-froid",
        "sorts-vol",
-       "sorts-foulee-brumeuse",
+       "sorts-pas-brumeux",
        "sorts-bouclier",
        "sorts-contresort",
        "sorts-eclair"
@@ -1259,7 +1259,7 @@
     },
     "attaques": [
      {
-      "nom": "Lame du pacte",
+      "nom": "Lame de pacte",
       "bonus": 4,
       "portee": 1,
       "des": "1d8+2",
@@ -1541,7 +1541,7 @@
     },
     "attaques": [
      {
-      "nom": "Bâton de lianes",
+      "nom": "Bâton-lierre",
       "bonus": 5,
       "portee": 1,
       "des": "1d8+3",
@@ -1556,7 +1556,7 @@
       }
      },
      {
-      "nom": "Feu follet verdoyant",
+      "nom": "Éclat verdoyant",
       "bonus": 5,
       "portee": 18,
       "portee_longue": 18,
@@ -1580,7 +1580,7 @@
     "parametres": {
      "capacites-multiattaque": {
       "nombre": 2,
-      "attaques": "2 attaques, Bâton de lianes ou Feu follet verdoyant"
+      "attaques": "2 attaques, Bâton-lierre ou Éclat verdoyant"
      },
      "capacites-sorts-innes": {
       "carac": "sagesse",
@@ -2451,7 +2451,7 @@
       "sorts": [
        "sorts-changement-de-forme",
        "sorts-detection-de-la-magie",
-       "sorts-rayon-tracant",
+       "sorts-eclair-tracant",
        "sorts-colonne-de-flamme",
        "sorts-zone-de-verite"
       ]

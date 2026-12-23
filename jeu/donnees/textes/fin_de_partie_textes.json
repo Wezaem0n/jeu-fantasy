@@ -1,5 +1,5 @@
 {
- "_regle": "Écran de défaite (fil [04], Proposé). S'ouvre à l'aube qui suit la mort du dernier héros, quand plus aucune résurrection n'est possible (aucun héros vivant pour porter un corps). Aucun coût, aucune action ensuite : la sauvegarde est close. Une variante tirée par le flux « textes », « fin_de_partie ».",
+ "_regle": "Écran de défaite (fil [04], Proposé). S'ouvre dès la mort du dernier héros : plus aucune résurrection n'est possible (aucun héros vivant pour porter un corps). « Dès la mort » au lieu de « à l'aube qui suit » : choix du 23 déc., Proposé, à confirmer par Alexandre. Aucun coût, aucune action ensuite : la sauvegarde est close. Une variante tirée par le flux « textes », « fin_de_partie ».",
  "marqueurs": {
   "heros": "nom du héros principal",
   "dernier": "nom du dernier héros mort",

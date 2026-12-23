@@ -94,7 +94,7 @@ Nouvelle partie, Combat (minimal), Inventaire, Dons de palier, Repos long, Plan 
 | Règle « héros sans religion » (Héritage + Esprit libre, Validé 15 déc.) | Non commencée : les héros n'ont pas encore de religion dans le jeu. |
 | Choix de religion des héros | Absent. |
 | Soins du poison et de la maladie au temple | Non faits : le jeu ne garde ni poison ni maladie hors combat. |
-| Défaite « à l'aube » | Écart connu : la défaite arrive tout de suite, le texte de [04] la place à l'aube. |
+| Défaite | Dès la mort du dernier héros (code et texte alignés en PR 72 ; choix du 23 déc., Proposé, à confirmer par Alexandre). |
 | `cite_v1` | Seulement dans les données, pas dans le moteur (Cité passée au Patch le 15 déc.). |
 | Épuisement et autres « écarts moyens » de [01] | Spécifiés (`temps-actions/ecarts_moyens_spec.md`), non codés. |
 | 8 cas du calibrage [02] | En attente de Boule de feu, Esprits gardiens et héros de haut niveau dans le moteur. |
@@ -147,7 +147,7 @@ Gravité : Critique (empêche d'avancer), Élevée, Moyenne, Faible.
 | [03] | Décisions du 15 déc. reportées dans le doc [03]. | Points 3.4 ouverts (2, 3b, 4, 5, 6, 8b, 9b, 10, 11) ; R15 ; chiffres du pool PNJ ; plafond ; solde et cadences ; r ; licences ; létalité. | Alexandre, [05] (pool), [01] (r) | `progression-groupe/points_ouverts_3-4.md` et `reglages_defaut.json`. |
 | [04] | Textes « sans religion » Validés, [05] et [06] prévenus. | Relire histoires et tableau pour retirer R12/R13 ; mise en page du doc [04]. | Réponse de [06] sur l'écran de défaite | Doc [04], section « Règles envoyées à [00], fichiers et scripts ». |
 | [05] | Nomade, religions, auberges et temples, sacs. | Valider le reste du nomade ; règles Proposées (rumeurs, économie, factions, événements, marchand, résurrection 2 000 + 10N²) ; sim P12 à relancer sans la Cité. | Carte nomade de [00] | `python3 -I gen_v1l.py` après la carte, puis sim P12. |
-| [06] | B1 et B2 faits (PR 51), mode d'emploi et .exe (PR 52), écran gris corrigé, écran de chargement et quête du jour 1 du nomade (PR 55). Fluidité (PR 59), écran de création en 4 étapes d'après les maquettes (PR 61), style taverne sur menu, création, partie et combat, images d'Alexandre branchées (PR 62, 63, 65, 66), écran du sac (PR 67). Suite complète : 410/410 le 22 déc. | Écrans de la horde ; règle « sans religion » ; textes de [04] à brancher après le gel (dialogue_j1, tableau_textes, sauvetage et compagnons) ; défaite à l'aube ; `cite_v1`. | Choix de religion ; retour d'Alexandre sur l'essai du .exe et de F5 | `jeu/scripts/ecrans/modele_partie.gd` (`texte_evenement`) pour le journal ; captures dans `/mnt/project-files/ecran-partie/`. |
+| [06] | B1 et B2 faits (PR 51), mode d'emploi et .exe (PR 52), écran gris corrigé, écran de chargement et quête du jour 1 du nomade (PR 55). Fluidité (PR 59), écran de création en 4 étapes d'après les maquettes (PR 61), style taverne sur menu, création, partie et combat, images d'Alexandre branchées (PR 62, 63, 65, 66), écran du sac (PR 67), écrans de l'histoire (PR 71), résidus R13 et défaite alignée (PR 72). Suite complète : 442/442 le 23 déc. | Écrans de la horde ; règle « sans religion » ; textes de [04] à brancher après le gel (dialogue_j1, tableau_textes, sauvetage et compagnons) ; `cite_v1`. | Choix de religion ; retour d'Alexandre sur l'essai du .exe et de F5 | `jeu/scripts/ecrans/modele_partie.gd` (`texte_evenement`) pour le journal ; captures dans `/mnt/project-files/ecran-partie/`. |
 
 ---
 
@@ -161,7 +161,7 @@ Aujourd'hui : Fondations = solides ; Intégration = seulement dans les tests ; J
 |---|---|---|---|---|---|---|
 | A1 | Reporter les 5 cartes ouvertes de [00] (règles, app, `regles.json`) | décisions attendues | Alexandre | Règles du jeu, app, `regles.json`, `nomade_v1.json` | statuts à jour partout, aucun écart app ↔ `regles.json` | `test_nomade`, `test_services_des_lieux` |
 | A2 | Retirer les résidus R13 | fait (PR 72) | — | `affinites.gd`, `creation_heros.gd`, `auberge.gd`, `affinite_compagnons.json` | plus aucune mention d'héritier hors historique ; JSON identique à la source | `test_affinites`, `test_fin_de_partie` |
-| A3 | Défaite à l'aube (aligner code et texte de [04]) | écart connu | décision : code ou texte | `partie.gd`, `fin_de_partie_textes.json` | un seul comportement, documenté | `test_fin_de_partie` |
+| A3 | Défaite dès la mort du dernier héros (code et texte alignés) | fait (PR 72, Proposé) | décision : code ou texte | `partie.gd`, `fin_de_partie_textes.json` | un seul comportement, documenté | `test_fin_de_partie` |
 
 ### B. Corrections prioritaires (fondations)
 | # | Objectif | État | Dépend de | Fichiers | Terminé quand | Tests |
@@ -246,7 +246,7 @@ Une tâche suspendue est consignée au § 5 avant de changer de direction. Pas d
 2. ~~Source qui fait foi pour les chiffres déjà codés~~ Tranché le 22 déc. : le dépôt fait foi pour ce qui est codé.
 3. ~~Versionner le travail de conception~~ Tranché le 22 déc. : oui, dans `conception/` (originaux laissés en place).
 4. Les 5 cartes ouvertes de [00] (voir § 5).
-5. Défaite immédiate ou à l'aube (A3).
+5. ~~Défaite immédiate ou à l'aube (A3)~~ : immédiate, Proposé (PR 72), à confirmer par Alexandre.
 
 ---
 

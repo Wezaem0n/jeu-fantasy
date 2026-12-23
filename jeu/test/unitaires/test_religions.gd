@@ -153,3 +153,12 @@ func test_esprit_libre_en_combat() -> void:
 	partie.religion = "eglise_de_la_lumiere"
 	var autre := OrdreCombattre.new([{"fiche": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru", "nombre": 1}]).preparer_combat(partie)
 	assert_false(autre.heros()[0].esprit_libre)
+
+
+func test_avec_ville_on_choisit_aussi_au_grand_temple() -> void:
+	var partie := _partie()
+	assert_ne(Religions.raison_de_choisir(partie), "", "en ville, sans Petit temple")
+	assert_false(Religions.choix_possibles(partie).has(Religions.CULTE), "le culte demande un Petit temple")
+	partie.position = _temple(partie, "eglise_de_la_lumiere")["case"]
+	assert_eq(partie.executer(OrdreChoisirReligion.new("eglise_de_la_lumiere")), "")
+	assert_eq(partie.religion, "eglise_de_la_lumiere")

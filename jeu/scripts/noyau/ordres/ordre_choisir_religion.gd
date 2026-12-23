@@ -1,8 +1,8 @@
 class_name OrdreChoisirReligion
 extends Ordre
 ## Le groupe choisit sa religion (Religions) : une religion découverte, ou le culte du
-## joueur, qu'il nomme. Avec ville, au premier Petit temple bâti, sans action (Validé) ;
-## nomade, dans un grand temple, 1 action (Proposé). Le choix vaut pour tout le groupe et
+## joueur, qu'il nomme. Au premier Petit temple bâti de sa ville, sans action (Validé) ;
+## dans un grand temple, avec ou sans ville, 1 action (Proposé). Le choix vaut pour tout le groupe et
 ## ne se reprend pas (Proposé). Il retire Héritage et Esprit libre aussitôt.
 
 var religion: String = ""
@@ -28,7 +28,7 @@ func charger_parametres(donnees: Dictionary) -> void:
 
 
 func _actions(partie: Partie) -> int:
-	return int(partie.reglages.valeur("religion.actions_pour_choisir_nomade", 1)) if partie.est_nomade() else 0
+	return 0 if Religions.au_petit_temple(partie) else int(partie.reglages.valeur("religion.actions_au_grand_temple", 1))
 
 
 func verifier(partie: Partie) -> String:

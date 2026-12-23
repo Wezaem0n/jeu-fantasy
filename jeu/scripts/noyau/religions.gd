@@ -125,28 +125,30 @@ static func temple_ici(partie: Partie) -> Dictionary:
 
 
 ## « » si le joueur peut choisir sa religion maintenant, sinon la raison. Avec ville : au
-## premier Petit temple bâti (Validé). Nomade : dans un grand temple (Proposé).
+## premier Petit temple bâti (Validé). Dans un grand temple, avec ou sans ville, 1 action
+## (Proposé : le nomade n'a pas de Petit temple, et le Petit temple n'est pas encore
+## constructible en ville).
 static func raison_de_choisir(partie: Partie) -> String:
 	if partie.religion != SANS:
 		return "Ton groupe a déjà choisi : %s." % nom(partie, partie.religion)
-	if partie.est_nomade():
-		if temple_sur(partie, partie.position).is_empty():
-			return "Sans ville, on choisit sa religion dans un grand temple."
+	if not temple_sur(partie, partie.position).is_empty() or au_petit_temple(partie):
 		return ""
-	if partie.ville == null or partie.ville.nombre(&"batiments-petit-temple") == 0:
-		return "On choisit sa religion au premier Petit temple bâti."
-	return ""
+	return "On choisit sa religion dans un grand temple, ou au premier Petit temple de sa ville."
 
 
-## Les choix possibles maintenant : les religions découvertes (nomade : celle du temple
-## où il est, au moins) puis le culte du joueur (avec ville seulement : il lui faut bâtir).
+## Vrai si le groupe est dans sa ville et qu'elle a un Petit temple.
+static func au_petit_temple(partie: Partie) -> bool:
+	return partie.ville != null and partie.en_ville() and partie.ville.nombre(&"batiments-petit-temple") > 0
+
+
+## Les choix possibles maintenant : les religions découvertes (au moins celle du grand
+## temple où il est), et le culte du joueur au Petit temple de sa ville.
 static func choix_possibles(partie: Partie) -> Array[String]:
 	var liste := decouvertes(partie)
-	if partie.est_nomade():
-		var ici := temple_sur(partie, partie.position)
-		if not ici.is_empty() and not liste.has(str(ici["religion"])):
-			liste.append(str(ici["religion"]))
-	else:
+	var ici := temple_sur(partie, partie.position)
+	if not ici.is_empty() and not liste.has(str(ici["religion"])):
+		liste.append(str(ici["religion"]))
+	if au_petit_temple(partie):
 		liste.append(CULTE)
 	return liste
 

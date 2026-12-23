@@ -560,7 +560,7 @@ func actions_de_religion() -> Array:
 				var chef := partie.heros_principal()
 				culte = "Culte de %s" % (chef.nom if chef else "la ville")
 				nom = "Fonder ton culte (%s)" % culte
-			actions.append(_action("Suivre : %s%s" % [nom, " (1 action)" if partie.est_nomade() else ""],
+			actions.append(_action("Suivre : %s%s" % [nom, "" if Religions.au_petit_temple(partie) else " (1 action)"],
 				OrdreChoisirReligion.new(religion, culte)))
 	return actions
 

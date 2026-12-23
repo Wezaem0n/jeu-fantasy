@@ -1,0 +1,3279 @@
+{
+ "fil": "« Vérifier tout le code du jeu », pour les groupes posés sur la carte (Population)",
+ "statut": "Proposé : chiffres du SRD 5.2 (D&D 2024), à relire par [02]. Chaque variante posée d'après son FP se bat avec ses propres chiffres au lieu de ceux de sa fiche mère",
+ "source": "SRD 5.2, licence CC-BY-4.0",
+ "variantes": [
+  {
+   "from": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "id": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-garde",
+   "nom": "Garde",
+   "data": {
+    "nom": "Garde",
+    "variante": "garde",
+    "variante_de": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+    "fp": "1/8",
+    "xp_donnee": 25,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Garde (SRD 5.2, D&D 2024, « Guard »).",
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 16,
+     "des_de_vie": "2d8+2",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 11
+    },
+    "caracteristiques": {
+     "force": 13,
+     "dexterite": 12,
+     "constitution": 12,
+     "intelligence": 10,
+     "sagesse": 11,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 1,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Lance",
+      "bonus": 3,
+      "portee": 1,
+      "portee_distance": 4,
+      "portee_longue": 12,
+      "des": "1d6+1",
+      "min": 2,
+      "max": 7,
+      "type_degats": "perforant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "capacites": [],
+    "parametres": {}
+   }
+  },
+  {
+   "from": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "id": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-bandit",
+   "nom": "Bandit",
+   "data": {
+    "nom": "Bandit",
+    "variante": "bandit",
+    "variante_de": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+    "fp": "1/8",
+    "xp_donnee": 25,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Bandit (SRD 5.2, D&D 2024, « Bandit »).",
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 12,
+     "des_de_vie": "2d8+2",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 11
+    },
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 12,
+     "constitution": 12,
+     "intelligence": 10,
+     "sagesse": 10,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Cimeterre",
+      "bonus": 3,
+      "portee": 1,
+      "des": "1d6+1",
+      "min": 2,
+      "max": 7,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Arbalète légère",
+      "bonus": 3,
+      "portee": 16,
+      "portee_longue": 64,
+      "des": "1d8+1",
+      "min": 2,
+      "max": 9,
+      "type_degats": "perforant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "capacites": [],
+    "parametres": {}
+   }
+  },
+  {
+   "from": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "id": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-chef-bandit",
+   "nom": "Chef bandit",
+   "data": {
+    "nom": "Chef bandit",
+    "variante": "chef bandit",
+    "variante_de": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Chef bandit (SRD 5.2, D&D 2024, « Bandit Captain »).",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 15,
+     "des_de_vie": "8d8+16",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 52
+    },
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 16,
+     "constitution": 14,
+     "intelligence": 14,
+     "sagesse": 11,
+     "charisme": 14
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 5,
+     "constitution": 2,
+     "intelligence": 2,
+     "sagesse": 2,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Cimeterre",
+      "bonus": 5,
+      "portee": 1,
+      "des": "1d6+3",
+      "min": 4,
+      "max": 9,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Pistolet",
+      "bonus": 5,
+      "portee": 6,
+      "portee_longue": 18,
+      "des": "1d10+3",
+      "min": 4,
+      "max": 13,
+      "type_degats": "perforant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-parade"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 attaques, Cimeterre ou Pistolet"
+     },
+     "capacites-parade": {
+      "bonus": 2
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "id": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-chevalier",
+   "nom": "Chevalier",
+   "data": {
+    "nom": "Chevalier",
+    "variante": "chevalier",
+    "variante_de": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+    "fp": "3",
+    "xp_donnee": 700,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Chevalier (SRD 5.2, D&D 2024, « Knight »).",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 18,
+     "des_de_vie": "8d8+16",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 52
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 11,
+     "constitution": 14,
+     "intelligence": 11,
+     "sagesse": 11,
+     "charisme": 15
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 0,
+     "constitution": 4,
+     "intelligence": 0,
+     "sagesse": 2,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée à deux mains",
+      "bonus": 5,
+      "portee": 1,
+      "des": "2d6+3",
+      "min": 5,
+      "max": 15,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "radiant"
+      }
+     },
+     {
+      "nom": "Arbalète lourde",
+      "bonus": 2,
+      "portee": 20,
+      "portee_longue": 80,
+      "des": "2d10",
+      "min": 2,
+      "max": 20,
+      "type_degats": "perforant",
+      "degats_plus": {
+       "des": "1d8",
+       "min": 1,
+       "max": 8,
+       "type_degats": "radiant"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-parade"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 attaques, Épée à deux mains ou Arbalète lourde"
+     },
+     "capacites-parade": {
+      "bonus": 2
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "id": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-veteran",
+   "nom": "Vétéran",
+   "data": {
+    "nom": "Vétéran",
+    "variante": "veteran",
+    "variante_de": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+    "fp": "3",
+    "xp_donnee": 700,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Vétéran (SRD 5.2, D&D 2024, « Warrior Veteran »).",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 17,
+     "des_de_vie": "10d8+20",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 65
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 13,
+     "constitution": 14,
+     "intelligence": 10,
+     "sagesse": 11,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 2,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée à deux mains",
+      "bonus": 5,
+      "portee": 1,
+      "des": "2d6+3",
+      "min": 5,
+      "max": 15,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Arbalète lourde",
+      "bonus": 3,
+      "portee": 20,
+      "portee_longue": 80,
+      "des": "2d10+1",
+      "min": 3,
+      "max": 21,
+      "type_degats": "perforant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-parade"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 attaques, Épée à deux mains ou Arbalète lourde"
+     },
+     "capacites-parade": {
+      "bonus": 2
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "id": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-gladiateur",
+   "nom": "Gladiateur",
+   "data": {
+    "nom": "Gladiateur",
+    "variante": "gladiateur",
+    "variante_de": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+    "fp": "5",
+    "xp_donnee": 1800,
+    "rang": "elite",
+    "taille": 1,
+    "description": "Gladiateur (SRD 5.2, D&D 2024, « Gladiator »). Coup de bouclier pas encore joué.",
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 16,
+     "des_de_vie": "15d8+45",
+     "energie_max": 0,
+     "initiative": 5,
+     "pv_max": 112
+    },
+    "caracteristiques": {
+     "force": 18,
+     "dexterite": 15,
+     "constitution": 16,
+     "intelligence": 10,
+     "sagesse": 12,
+     "charisme": 15
+    },
+    "jets_de_sauvegarde": {
+     "force": 7,
+     "dexterite": 5,
+     "constitution": 6,
+     "intelligence": 0,
+     "sagesse": 4,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Lance",
+      "bonus": 7,
+      "portee": 1,
+      "portee_distance": 4,
+      "portee_longue": 12,
+      "des": "2d6+4",
+      "min": 6,
+      "max": 16,
+      "type_degats": "perforant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 11
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-parade"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "3 Lances"
+     },
+     "capacites-parade": {
+      "bonus": 3
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+   "id": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-berserker",
+   "nom": "Berserker",
+   "data": {
+    "nom": "Berserker",
+    "variante": "berserker",
+    "variante_de": "monstres-pnj-combattants-garde-bandit-chef-bandit-chevalier-",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Berserker (SRD 5.2, D&D 2024, « Berserker »). Frénésie (avantage sous la moitié des PV) pas encore jouée.",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "9d8+27",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 67
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 12,
+     "constitution": 17,
+     "intelligence": 9,
+     "sagesse": 11,
+     "charisme": 9
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 1,
+     "constitution": 3,
+     "intelligence": -1,
+     "sagesse": 0,
+     "charisme": -1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Hache à deux mains",
+      "bonus": 5,
+      "portee": 1,
+      "des": "1d12+3",
+      "min": 4,
+      "max": 15,
+      "type_degats": "tranchant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "capacites": [],
+    "parametres": {}
+   }
+  },
+  {
+   "from": "monstres-pnj-civils-noble-roturier",
+   "id": "monstres-pnj-civils-noble-roturier-noble",
+   "nom": "Noble",
+   "data": {
+    "nom": "Noble",
+    "variante": "noble",
+    "variante_de": "monstres-pnj-civils-noble-roturier",
+    "fp": "1/8",
+    "xp_donnee": 25,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Noble (SRD 5.2, D&D 2024, « Noble »).",
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 15,
+     "des_de_vie": "2d8",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 9
+    },
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 12,
+     "constitution": 11,
+     "intelligence": 12,
+     "sagesse": 14,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 1,
+     "constitution": 0,
+     "intelligence": 1,
+     "sagesse": 2,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Rapière",
+      "bonus": 3,
+      "portee": 1,
+      "des": "1d8+1",
+      "min": 2,
+      "max": 9,
+      "type_degats": "perforant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "capacites": [
+     "capacites-parade"
+    ],
+    "parametres": {
+     "capacites-parade": {
+      "bonus": 2
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-civils-noble-roturier",
+   "id": "monstres-pnj-civils-noble-roturier-roturier",
+   "nom": "Roturier",
+   "data": {
+    "nom": "Roturier",
+    "variante": "roturier",
+    "variante_de": "monstres-pnj-civils-noble-roturier",
+    "fp": "0",
+    "xp_donnee": 10,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Roturier (SRD 5.2, D&D 2024, « Commoner »).",
+    "stats_combat": {
+     "bonus_attaque": 2,
+     "ca": 10,
+     "des_de_vie": "1d8",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 4
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 10,
+     "constitution": 10,
+     "intelligence": 10,
+     "sagesse": 10,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 0,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Gourdin",
+      "bonus": 2,
+      "portee": 1,
+      "des": "1d4",
+      "min": 1,
+      "max": 4,
+      "type_degats": "contondant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "capacites": [],
+    "parametres": {}
+   }
+  },
+  {
+   "from": "monstres-pnj-discrets-eclaireur-espion-assassin",
+   "id": "monstres-pnj-discrets-eclaireur-espion-assassin-eclaireur",
+   "nom": "Éclaireur",
+   "data": {
+    "nom": "Éclaireur",
+    "variante": "eclaireur",
+    "variante_de": "monstres-pnj-discrets-eclaireur-espion-assassin",
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Éclaireur (SRD 5.2, D&D 2024, « Scout »).",
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 13,
+     "des_de_vie": "3d8+3",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 16
+    },
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 14,
+     "constitution": 12,
+     "intelligence": 11,
+     "sagesse": 13,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": 0,
+     "sagesse": 1,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée courte",
+      "bonus": 4,
+      "portee": 1,
+      "des": "1d6+2",
+      "min": 3,
+      "max": 8,
+      "type_degats": "perforant"
+     },
+     {
+      "nom": "Arc long",
+      "bonus": 4,
+      "portee": 30,
+      "portee_longue": 120,
+      "des": "1d8+2",
+      "min": 3,
+      "max": 10,
+      "type_degats": "perforant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 15
+    },
+    "capacites": [
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 attaques, Épée courte ou Arc long"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-discrets-eclaireur-espion-assassin",
+   "id": "monstres-pnj-discrets-eclaireur-espion-assassin-espion",
+   "nom": "Espion",
+   "data": {
+    "nom": "Espion",
+    "variante": "espion",
+    "variante_de": "monstres-pnj-discrets-eclaireur-espion-assassin",
+    "fp": "1",
+    "xp_donnee": 200,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Espion (SRD 5.2, D&D 2024, « Spy »).",
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 12,
+     "des_de_vie": "6d8",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 27
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 15,
+     "constitution": 10,
+     "intelligence": 12,
+     "sagesse": 14,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": 1,
+     "sagesse": 2,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée courte",
+      "bonus": 4,
+      "portee": 1,
+      "des": "1d6+2",
+      "min": 3,
+      "max": 8,
+      "type_degats": "perforant",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     },
+     {
+      "nom": "Arbalète de poing",
+      "bonus": 4,
+      "portee": 6,
+      "portee_longue": 24,
+      "des": "1d6+2",
+      "min": 3,
+      "max": 8,
+      "type_degats": "perforant",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 16
+    },
+    "capacites": [
+     "capacites-ruse"
+    ],
+    "parametres": {}
+   }
+  },
+  {
+   "from": "monstres-pnj-discrets-eclaireur-espion-assassin",
+   "id": "monstres-pnj-discrets-eclaireur-espion-assassin-assassin",
+   "nom": "Assassin",
+   "data": {
+    "nom": "Assassin",
+    "variante": "assassin",
+    "variante_de": "monstres-pnj-discrets-eclaireur-espion-assassin",
+    "fp": "8",
+    "xp_donnee": 3900,
+    "rang": "elite",
+    "taille": 1,
+    "description": "Assassin (SRD 5.2, D&D 2024, « Assassin »). Esquive totale et état Empoisonné pas encore joués.",
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 16,
+     "des_de_vie": "15d8+30",
+     "energie_max": 0,
+     "initiative": 10,
+     "pv_max": 97
+    },
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 18,
+     "constitution": 14,
+     "intelligence": 16,
+     "sagesse": 11,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 7,
+     "constitution": 2,
+     "intelligence": 6,
+     "sagesse": 0,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Épée courte",
+      "bonus": 7,
+      "portee": 1,
+      "des": "1d6+4",
+      "min": 5,
+      "max": 10,
+      "type_degats": "perforant",
+      "degats_plus": {
+       "des": "5d6",
+       "min": 5,
+       "max": 30,
+       "type_degats": "poison"
+      }
+     },
+     {
+      "nom": "Arbalète légère",
+      "bonus": 7,
+      "portee": 16,
+      "portee_longue": 64,
+      "des": "1d8+4",
+      "min": 5,
+      "max": 12,
+      "type_degats": "perforant",
+      "degats_plus": {
+       "des": "6d6",
+       "min": 6,
+       "max": 36,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 16
+    },
+    "capacites": [
+     "capacites-ruse",
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "3 attaques, Épée courte ou Arbalète légère"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-mages-mage-archimage",
+   "id": "monstres-pnj-mages-mage-archimage-mage",
+   "nom": "Mage",
+   "data": {
+    "nom": "Mage",
+    "variante": "mage",
+    "variante_de": "monstres-pnj-mages-mage-archimage",
+    "fp": "6",
+    "xp_donnee": 2300,
+    "rang": "elite",
+    "taille": 1,
+    "description": "Mage (SRD 5.2, D&D 2024, « Mage »).",
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 15,
+     "des_de_vie": "18d8",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 81
+    },
+    "caracteristiques": {
+     "force": 9,
+     "dexterite": 14,
+     "constitution": 11,
+     "intelligence": 17,
+     "sagesse": 12,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": -1,
+     "dexterite": 2,
+     "constitution": 0,
+     "intelligence": 6,
+     "sagesse": 4,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Jaillissement arcanique",
+      "bonus": 6,
+      "portee": 1,
+      "portee_distance": 24,
+      "portee_longue": 24,
+      "des": "3d8+3",
+      "min": 6,
+      "max": 27,
+      "type_degats": "force"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 14
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "3 Jaillissements arcaniques"
+     },
+     "capacites-sorts-innes": {
+      "carac": "intelligence",
+      "dd": 14,
+      "sorts": [
+       "sorts-armure-du-mage",
+       "sorts-detection-de-la-magie",
+       "sorts-boule-de-feu",
+       "sorts-invisibilite",
+       "sorts-cone-de-froid",
+       "sorts-vol",
+       "sorts-foulee-brumeuse",
+       "sorts-bouclier",
+       "sorts-contresort",
+       "sorts-eclair"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-mages-mage-archimage",
+   "id": "monstres-pnj-mages-mage-archimage-archimage",
+   "nom": "Archimage",
+   "data": {
+    "nom": "Archimage",
+    "variante": "archimage",
+    "variante_de": "monstres-pnj-mages-mage-archimage",
+    "fp": "12",
+    "xp_donnee": 8000,
+    "rang": "elite",
+    "taille": 1,
+    "description": "Archimage (SRD 5.2, D&D 2024, « Archmage »).",
+    "stats_combat": {
+     "bonus_attaque": 9,
+     "ca": 17,
+     "des_de_vie": "31d8+31",
+     "energie_max": 0,
+     "initiative": 7,
+     "pv_max": 170
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 14,
+     "constitution": 12,
+     "intelligence": 20,
+     "sagesse": 15,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": 9,
+     "sagesse": 6,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Jaillissement arcanique",
+      "bonus": 9,
+      "portee": 1,
+      "portee_distance": 30,
+      "portee_longue": 30,
+      "des": "4d10+5",
+      "min": 9,
+      "max": 45,
+      "type_degats": "force"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 16
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-sorts-innes",
+     "capacites-resistance-a-la-magie"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 4,
+      "attaques": "4 Jaillissements arcaniques"
+     },
+     "capacites-sorts-innes": {
+      "carac": "intelligence",
+      "dd": 17,
+      "sorts": [
+       "sorts-armure-du-mage",
+       "sorts-detection-de-la-magie",
+       "sorts-boule-de-feu",
+       "sorts-invisibilite",
+       "sorts-cone-de-froid",
+       "sorts-vol",
+       "sorts-foulee-brumeuse",
+       "sorts-bouclier",
+       "sorts-contresort",
+       "sorts-eclair"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+   "id": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru-cultiste",
+   "nom": "Cultiste",
+   "data": {
+    "nom": "Cultiste",
+    "variante": "cultiste",
+    "variante_de": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+    "fp": "1/8",
+    "xp_donnee": 25,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Cultiste (SRD 5.2, D&D 2024, « Cultist »).",
+    "stats_combat": {
+     "bonus_attaque": 3,
+     "ca": 12,
+     "des_de_vie": "2d8",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 9
+    },
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 12,
+     "constitution": 10,
+     "intelligence": 10,
+     "sagesse": 11,
+     "charisme": 10
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 1,
+     "constitution": 0,
+     "intelligence": 0,
+     "sagesse": 2,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Serpe rituelle",
+      "bonus": 3,
+      "portee": 1,
+      "des": "1d4+1",
+      "min": 2,
+      "max": 5,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "1",
+       "min": 1,
+       "max": 1,
+       "type_degats": "necrotique"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 10
+    },
+    "capacites": [],
+    "parametres": {}
+   }
+  },
+  {
+   "from": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+   "id": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru-fanatique",
+   "nom": "Fanatique",
+   "data": {
+    "nom": "Fanatique",
+    "variante": "fanatique",
+    "variante_de": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Fanatique (SRD 5.2, D&D 2024, « Cultist Fanatic »).",
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 13,
+     "des_de_vie": "8d8+8",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 44
+    },
+    "caracteristiques": {
+     "force": 11,
+     "dexterite": 14,
+     "constitution": 12,
+     "intelligence": 10,
+     "sagesse": 14,
+     "charisme": 13
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": 0,
+     "sagesse": 4,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Lame du pacte",
+      "bonus": 4,
+      "portee": 1,
+      "des": "1d8+2",
+      "min": 3,
+      "max": 10,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "necrotique"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "capacites": [
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-sorts-innes": {
+      "carac": "sagesse",
+      "dd": 12,
+      "sorts": [
+       "sorts-lumiere",
+       "sorts-thaumaturgie",
+       "sorts-injonction",
+       "sorts-immobilisation-de-personne",
+       "sorts-arme-spirituelle"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+   "id": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru-acolyte",
+   "nom": "Acolyte",
+   "data": {
+    "nom": "Acolyte",
+    "variante": "acolyte",
+    "variante_de": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+    "fp": "1/4",
+    "xp_donnee": 50,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Acolyte (SRD 5.2, D&D 2024, « Priest Acolyte »).",
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 13,
+     "des_de_vie": "2d8+2",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 11
+    },
+    "caracteristiques": {
+     "force": 14,
+     "dexterite": 10,
+     "constitution": 12,
+     "intelligence": 10,
+     "sagesse": 14,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 0,
+     "constitution": 1,
+     "intelligence": 0,
+     "sagesse": 2,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Masse d’armes",
+      "bonus": 4,
+      "portee": 1,
+      "des": "1d6+2",
+      "min": 3,
+      "max": 8,
+      "type_degats": "contondant",
+      "degats_plus": {
+       "des": "1d4",
+       "min": 1,
+       "max": 4,
+       "type_degats": "radiant"
+      }
+     },
+     {
+      "nom": "Flamme radiante",
+      "bonus": 4,
+      "portee": 12,
+      "portee_longue": 12,
+      "des": "2d6",
+      "min": 2,
+      "max": 12,
+      "type_degats": "radiant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 12
+    },
+    "capacites": [
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-sorts-innes": {
+      "carac": "sagesse",
+      "dd": 12,
+      "sorts": [
+       "sorts-lumiere",
+       "sorts-thaumaturgie",
+       "sorts-benediction",
+       "sorts-mot-de-guerison",
+       "sorts-sanctuaire"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+   "id": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru-pretre",
+   "nom": "Prêtre",
+   "data": {
+    "nom": "Prêtre",
+    "variante": "pretre",
+    "variante_de": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Prêtre (SRD 5.2, D&D 2024, « Priest »).",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "7d8+7",
+     "energie_max": 0,
+     "initiative": 0,
+     "pv_max": 38
+    },
+    "caracteristiques": {
+     "force": 16,
+     "dexterite": 10,
+     "constitution": 12,
+     "intelligence": 13,
+     "sagesse": 16,
+     "charisme": 13
+    },
+    "jets_de_sauvegarde": {
+     "force": 3,
+     "dexterite": 0,
+     "constitution": 1,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Masse d’armes",
+      "bonus": 5,
+      "portee": 1,
+      "des": "1d6+3",
+      "min": 4,
+      "max": 9,
+      "type_degats": "contondant",
+      "degats_plus": {
+       "des": "2d4",
+       "min": 2,
+       "max": 8,
+       "type_degats": "radiant"
+      }
+     },
+     {
+      "nom": "Flamme radiante",
+      "bonus": 5,
+      "portee": 12,
+      "portee_longue": 12,
+      "des": "2d10",
+      "min": 2,
+      "max": 20,
+      "type_degats": "radiant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 15
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 attaques, Masse d’armes ou Flamme radiante"
+     },
+     "capacites-sorts-innes": {
+      "carac": "sagesse",
+      "dd": 13,
+      "sorts": [
+       "sorts-lumiere",
+       "sorts-thaumaturgie",
+       "sorts-esprits-gardiens",
+       "sorts-benediction",
+       "sorts-dissipation-de-la-magie",
+       "sorts-mot-de-guerison",
+       "sorts-restauration-partielle"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+   "id": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru-druide",
+   "nom": "Druide",
+   "data": {
+    "nom": "Druide",
+    "variante": "druide",
+    "variante_de": "monstres-pnj-religieux-cultiste-fanatique-acolyte-pretre-dru",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Druide (SRD 5.2, D&D 2024, « Druid »).",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "8d8+8",
+     "energie_max": 0,
+     "initiative": 1,
+     "pv_max": 44
+    },
+    "caracteristiques": {
+     "force": 10,
+     "dexterite": 12,
+     "constitution": 13,
+     "intelligence": 12,
+     "sagesse": 16,
+     "charisme": 11
+    },
+    "jets_de_sauvegarde": {
+     "force": 0,
+     "dexterite": 1,
+     "constitution": 1,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 0
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 0,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Bâton de lianes",
+      "bonus": 5,
+      "portee": 1,
+      "des": "1d8+3",
+      "min": 4,
+      "max": 11,
+      "type_degats": "contondant",
+      "degats_plus": {
+       "des": "1d4",
+       "min": 1,
+       "max": 4,
+       "type_degats": "poison"
+      }
+     },
+     {
+      "nom": "Feu follet verdoyant",
+      "bonus": 5,
+      "portee": 18,
+      "portee_longue": 18,
+      "des": "3d6",
+      "min": 3,
+      "max": 18,
+      "type_degats": "radiant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 0,
+     "perception_passive": 15
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-sorts-innes"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 attaques, Bâton de lianes ou Feu follet verdoyant"
+     },
+     "capacites-sorts-innes": {
+      "carac": "sagesse",
+      "dd": 13,
+      "sorts": [
+       "sorts-druidisme",
+       "sorts-enchevetrement",
+       "sorts-vague-tonnante",
+       "sorts-rayon-de-lune"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-d-airain",
+   "id": "monstres-dragon-d-airain-dragonnet",
+   "nom": "Dragonnet d'airain",
+   "data": {
+    "nom": "Dragonnet d'airain",
+    "variante": "dragonnet",
+    "variante_de": "monstres-dragon-d-airain",
+    "fp": "1",
+    "xp_donnee": 200,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Dragonnet d'airain (SRD 5.2, D&D 2024, « Brass Dragon Wyrmling »). Souffle secondaire pas encore joué.",
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 15,
+     "des_de_vie": "4d8+4",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 10,
+     "constitution": 13,
+     "intelligence": 10,
+     "sagesse": 11,
+     "charisme": 13
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 2,
+     "constitution": 1,
+     "intelligence": 0,
+     "sagesse": 2,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 3
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 4,
+      "portee": 1,
+      "des": "1d10+2",
+      "min": 3,
+      "max": 12,
+      "type_degats": "tranchant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14,
+     "vision_aveugle": 2
+    },
+    "capacites": [
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "ligne",
+      "taille": 4,
+      "stat": "dexterite",
+      "dd": 11,
+      "des": {
+       "nombre": 4,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-d-airain",
+   "id": "monstres-dragon-d-airain-jeune",
+   "nom": "Jeune dragon d'airain",
+   "data": {
+    "nom": "Jeune dragon d'airain",
+    "variante": "jeune",
+    "variante_de": "monstres-dragon-d-airain",
+    "fp": "6",
+    "xp_donnee": 2300,
+    "rang": "elite",
+    "taille": 2,
+    "description": "Jeune dragon d'airain (SRD 5.2, D&D 2024, « Young Brass Dragon »). Souffle secondaire pas encore joué.",
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 17,
+     "des_de_vie": "13d10+39",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 110
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 10,
+     "constitution": 17,
+     "intelligence": 12,
+     "sagesse": 11,
+     "charisme": 15
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 3,
+     "constitution": 3,
+     "intelligence": 1,
+     "sagesse": 3,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 4
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 7,
+      "portee": 2,
+      "des": "2d10+4",
+      "min": 6,
+      "max": 24,
+      "type_degats": "tranchant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 16,
+     "vision_aveugle": 6
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "ligne",
+      "taille": 8,
+      "stat": "dexterite",
+      "dd": 14,
+      "des": {
+       "nombre": 11,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     },
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "3 Saignées"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-d-airain",
+   "id": "monstres-dragon-d-airain-ancien",
+   "nom": "Ancien dragon d'airain",
+   "data": {
+    "nom": "Ancien dragon d'airain",
+    "variante": "ancien",
+    "variante_de": "monstres-dragon-d-airain",
+    "fp": "20",
+    "xp_donnee": 25000,
+    "rang": "elite",
+    "taille": 4,
+    "description": "Ancien dragon d'airain (SRD 5.2, D&D 2024, « Ancient Brass Dragon »).",
+    "stats_combat": {
+     "bonus_attaque": 14,
+     "ca": 20,
+     "des_de_vie": "19d20+133",
+     "energie_max": 0,
+     "initiative": 12,
+     "pv_max": 332
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 10,
+     "constitution": 25,
+     "intelligence": 16,
+     "sagesse": 15,
+     "charisme": 22
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 6,
+     "constitution": 7,
+     "intelligence": 3,
+     "sagesse": 8,
+     "charisme": 6
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 8
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 14,
+      "portee": 3,
+      "des": "2d10+8",
+      "min": 10,
+      "max": 28,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "2d6",
+       "min": 2,
+       "max": 12,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 24,
+     "vision_aveugle": 12
+    },
+    "parametres": {
+     "capacites-actions-legendaires": {
+      "antre": 4.0,
+      "nombre": 3.0,
+      "options": [
+       "Assaut incisif",
+       "Lumière aveuglante (rayon ardent)",
+       "Sables brûlants (6d8 feu, demi-vitesse, Dex DD 16)"
+      ]
+     },
+     "capacites-multiattaque": {
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+      "nombre": 3.0
+     },
+     "capacites-resistance-legendaire": {
+      "antre": 4.0,
+      "par_jour": 3.0
+     },
+     "capacites-sorts-innes": {
+      "carac": "charisme",
+      "dd": 20,
+      "sorts": [
+       "sorts-changement-de-forme",
+       "sorts-communication-avec-les-animaux",
+       "sorts-detection-de-la-magie",
+       "sorts-illusion-mineure",
+       "sorts-rayon-ardent",
+       "sorts-controle-du-climat",
+       "sorts-detection-des-pensees"
+      ]
+     },
+     "capacites-souffle": {
+      "forme": "ligne",
+      "taille": 18,
+      "stat": "dexterite",
+      "dd": 21,
+      "des": {
+       "nombre": 13,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     },
+     "capacites-souffle~2": {
+      "dd": 21,
+      "des": null,
+      "forme": "cone",
+      "stat": "constitution",
+      "taille": 18,
+      "type": null,
+      "variante": "Souffle soporifique : Neutralisé puis Inconscient 10 min au 2e échec, sans recharge"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-d-argent",
+   "id": "monstres-dragon-d-argent-dragonnet",
+   "nom": "Dragonnet d'argent",
+   "data": {
+    "nom": "Dragonnet d'argent",
+    "variante": "dragonnet",
+    "variante_de": "monstres-dragon-d-argent",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Dragonnet d'argent (SRD 5.2, D&D 2024, « Silver Dragon Wyrmling »). Souffle secondaire pas encore joué.",
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 17,
+     "des_de_vie": "6d8+18",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 45
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 10,
+     "constitution": 17,
+     "intelligence": 12,
+     "sagesse": 11,
+     "charisme": 15
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 2,
+     "constitution": 3,
+     "intelligence": 1,
+     "sagesse": 2,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 6,
+      "portee": 1,
+      "des": "1d10+4",
+      "min": 5,
+      "max": 14,
+      "type_degats": "perforant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14,
+     "vision_aveugle": 2
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 3,
+      "stat": "constitution",
+      "dd": 13,
+      "des": {
+       "nombre": 4,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "froid",
+      "variante": null
+     },
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Saignées"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-d-argent",
+   "id": "monstres-dragon-d-argent-jeune",
+   "nom": "Jeune dragon d'argent",
+   "data": {
+    "nom": "Jeune dragon d'argent",
+    "variante": "jeune",
+    "variante_de": "monstres-dragon-d-argent",
+    "fp": "9",
+    "xp_donnee": 5000,
+    "rang": "elite",
+    "taille": 2,
+    "description": "Jeune dragon d'argent (SRD 5.2, D&D 2024, « Young Silver Dragon »). Souffle secondaire pas encore joué.",
+    "stats_combat": {
+     "bonus_attaque": 10,
+     "ca": 18,
+     "des_de_vie": "16d10+80",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 168
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 10,
+     "constitution": 21,
+     "intelligence": 14,
+     "sagesse": 11,
+     "charisme": 19
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 4,
+     "constitution": 5,
+     "intelligence": 2,
+     "sagesse": 4,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 10,
+      "portee": 2,
+      "des": "2d8+6",
+      "min": 8,
+      "max": 22,
+      "type_degats": "tranchant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 18,
+     "vision_aveugle": 6
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 6,
+      "stat": "constitution",
+      "dd": 17,
+      "des": {
+       "nombre": 11,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "froid",
+      "variante": null
+     },
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "3 Saignées"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-d-argent",
+   "id": "monstres-dragon-d-argent-ancien",
+   "nom": "Ancien dragon d'argent",
+   "data": {
+    "nom": "Ancien dragon d'argent",
+    "variante": "ancien",
+    "variante_de": "monstres-dragon-d-argent",
+    "fp": "23",
+    "xp_donnee": 50000,
+    "rang": "elite",
+    "taille": 4,
+    "description": "Ancien dragon d'argent (SRD 5.2, D&D 2024, « Ancient Silver Dragon »).",
+    "stats_combat": {
+     "bonus_attaque": 17,
+     "ca": 22,
+     "des_de_vie": "24d20+216",
+     "energie_max": 0,
+     "initiative": 14,
+     "pv_max": 468
+    },
+    "caracteristiques": {
+     "force": 30,
+     "dexterite": 10,
+     "constitution": 29,
+     "intelligence": 18,
+     "sagesse": 15,
+     "charisme": 26
+    },
+    "jets_de_sauvegarde": {
+     "force": 10,
+     "dexterite": 7,
+     "constitution": 9,
+     "intelligence": 4,
+     "sagesse": 9,
+     "charisme": 8
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 17,
+      "portee": 3,
+      "des": "2d8+10",
+      "min": 12,
+      "max": 26,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "2d8",
+       "min": 2,
+       "max": 16,
+       "type_degats": "froid"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 26,
+     "vision_aveugle": 12
+    },
+    "parametres": {
+     "capacites-actions-legendaires": {
+      "antre": 4.0,
+      "nombre": 3.0,
+      "options": [
+       "Assaut incisif",
+       "On ne bouge plus (immobilisation de monstre)",
+       "Rafale gelée (ligne 12 cases, 4d6 froid, recul 6 cases, Dex DD 19)"
+      ]
+     },
+     "capacites-multiattaque": {
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+      "nombre": 3.0
+     },
+     "capacites-resistance-legendaire": {
+      "antre": 4.0,
+      "par_jour": 3.0
+     },
+     "capacites-sorts-innes": {
+      "carac": "charisme",
+      "dd": 23,
+      "sorts": [
+       "sorts-changement-de-forme",
+       "sorts-couteau-de-glace",
+       "sorts-detection-de-la-magie",
+       "sorts-immobilisation-de-monstre",
+       "sorts-tempete-de-grele",
+       "sorts-zone-de-verite"
+      ]
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 18,
+      "stat": "constitution",
+      "dd": 24,
+      "des": {
+       "nombre": 15,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "froid",
+      "variante": null
+     },
+     "capacites-souffle~2": {
+      "dd": 24,
+      "des": null,
+      "forme": "cone",
+      "stat": "constitution",
+      "taille": 18,
+      "type": null,
+      "variante": "Souffle paralysant : Neutralisé puis Paralysé au 2e échec, sans recharge, remplace une Saignée"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-d-or",
+   "id": "monstres-dragon-d-or-dragonnet",
+   "nom": "Dragonnet d'or",
+   "data": {
+    "nom": "Dragonnet d'or",
+    "variante": "dragonnet",
+    "variante_de": "monstres-dragon-d-or",
+    "fp": "3",
+    "xp_donnee": 700,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Dragonnet d'or (SRD 5.2, D&D 2024, « Gold Dragon Wyrmling »). Souffle secondaire pas encore joué.",
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 17,
+     "des_de_vie": "8d8+24",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 60
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 14,
+     "constitution": 17,
+     "intelligence": 14,
+     "sagesse": 11,
+     "charisme": 16
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 4,
+     "constitution": 3,
+     "intelligence": 2,
+     "sagesse": 2,
+     "charisme": 3
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 6,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 6,
+      "portee": 1,
+      "des": "1d10+4",
+      "min": 5,
+      "max": 14,
+      "type_degats": "tranchant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14,
+     "vision_aveugle": 2
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 3,
+      "stat": "dexterite",
+      "dd": 13,
+      "des": {
+       "nombre": 4,
+       "faces": 10,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     },
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Saignées"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-d-or",
+   "id": "monstres-dragon-d-or-jeune",
+   "nom": "Jeune dragon d'or",
+   "data": {
+    "nom": "Jeune dragon d'or",
+    "variante": "jeune",
+    "variante_de": "monstres-dragon-d-or",
+    "fp": "10",
+    "xp_donnee": 5900,
+    "rang": "elite",
+    "taille": 2,
+    "description": "Jeune dragon d'or (SRD 5.2, D&D 2024, « Young Gold Dragon »). Souffle secondaire pas encore joué.",
+    "stats_combat": {
+     "bonus_attaque": 10,
+     "ca": 18,
+     "des_de_vie": "17d10+85",
+     "energie_max": 0,
+     "initiative": 6,
+     "pv_max": 178
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 14,
+     "constitution": 21,
+     "intelligence": 16,
+     "sagesse": 13,
+     "charisme": 20
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 6,
+     "constitution": 5,
+     "intelligence": 3,
+     "sagesse": 5,
+     "charisme": 5
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 8,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 10,
+      "portee": 2,
+      "des": "2d10+6",
+      "min": 8,
+      "max": 26,
+      "type_degats": "tranchant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 19,
+     "vision_aveugle": 6
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 6,
+      "stat": "dexterite",
+      "dd": 17,
+      "des": {
+       "nombre": 10,
+       "faces": 10,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     },
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "3 Saignées"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-d-or",
+   "id": "monstres-dragon-d-or-ancien",
+   "nom": "Ancien dragon d'or",
+   "data": {
+    "nom": "Ancien dragon d'or",
+    "variante": "ancien",
+    "variante_de": "monstres-dragon-d-or",
+    "fp": "24",
+    "xp_donnee": 62000,
+    "rang": "elite",
+    "taille": 4,
+    "description": "Ancien dragon d'or (SRD 5.2, D&D 2024, « Ancient Gold Dragon »).",
+    "stats_combat": {
+     "bonus_attaque": 17,
+     "ca": 22,
+     "des_de_vie": "28d20+252",
+     "energie_max": 0,
+     "initiative": 16,
+     "pv_max": 546
+    },
+    "caracteristiques": {
+     "force": 30,
+     "dexterite": 14,
+     "constitution": 29,
+     "intelligence": 18,
+     "sagesse": 17,
+     "charisme": 28
+    },
+    "jets_de_sauvegarde": {
+     "force": 10,
+     "dexterite": 9,
+     "constitution": 9,
+     "intelligence": 4,
+     "sagesse": 10,
+     "charisme": 9
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 8,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 17,
+      "portee": 3,
+      "des": "2d8+10",
+      "min": 12,
+      "max": 26,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "2d8",
+       "min": 2,
+       "max": 16,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 27,
+     "vision_aveugle": 12
+    },
+    "parametres": {
+     "capacites-actions-legendaires": {
+      "antre": 4.0,
+      "nombre": 3.0,
+      "options": [
+       "Assaut incisif",
+       "Bannissement (3d6 force, Neutralisé, Cha DD 21)",
+       "Lumière traçante (rayon traçant)"
+      ]
+     },
+     "capacites-multiattaque": {
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+      "nombre": 3.0
+     },
+     "capacites-resistance-legendaire": {
+      "antre": 4.0,
+      "par_jour": 3.0
+     },
+     "capacites-sorts-innes": {
+      "carac": "charisme",
+      "dd": 24,
+      "sorts": [
+       "sorts-changement-de-forme",
+       "sorts-detection-de-la-magie",
+       "sorts-rayon-tracant",
+       "sorts-colonne-de-flamme",
+       "sorts-zone-de-verite"
+      ]
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 18,
+      "stat": "dexterite",
+      "dd": 24,
+      "des": {
+       "nombre": 13,
+       "faces": 10,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     },
+     "capacites-souffle~2": {
+      "dd": 24,
+      "des": null,
+      "forme": "cone",
+      "stat": "force",
+      "taille": 18,
+      "type": null,
+      "variante": "Souffle affaiblissant : Désavantage en Force et -1d6 aux dégâts, sans recharge, remplace une Saignée"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-de-cuivre",
+   "id": "monstres-dragon-de-cuivre-dragonnet",
+   "nom": "Dragonnet de cuivre",
+   "data": {
+    "nom": "Dragonnet de cuivre",
+    "variante": "dragonnet",
+    "variante_de": "monstres-dragon-de-cuivre",
+    "fp": "1",
+    "xp_donnee": 200,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Dragonnet de cuivre (SRD 5.2, D&D 2024, « Copper Dragon Wyrmling »). Souffle secondaire pas encore joué.",
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 16,
+     "des_de_vie": "4d8+4",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 22
+    },
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 12,
+     "constitution": 13,
+     "intelligence": 14,
+     "sagesse": 11,
+     "charisme": 13
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 3,
+     "constitution": 1,
+     "intelligence": 2,
+     "sagesse": 2,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 4,
+      "portee": 1,
+      "des": "1d10+2",
+      "min": 3,
+      "max": 12,
+      "type_degats": "tranchant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14,
+     "vision_aveugle": 2
+    },
+    "capacites": [
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "ligne",
+      "taille": 4,
+      "stat": "dexterite",
+      "dd": 11,
+      "des": {
+       "nombre": 4,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "acide",
+      "variante": null
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-de-cuivre",
+   "id": "monstres-dragon-de-cuivre-jeune",
+   "nom": "Jeune dragon de cuivre",
+   "data": {
+    "nom": "Jeune dragon de cuivre",
+    "variante": "jeune",
+    "variante_de": "monstres-dragon-de-cuivre",
+    "fp": "7",
+    "xp_donnee": 2900,
+    "rang": "elite",
+    "taille": 2,
+    "description": "Jeune dragon de cuivre (SRD 5.2, D&D 2024, « Young Copper Dragon »). Souffle secondaire pas encore joué.",
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 17,
+     "des_de_vie": "14d10+42",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 119
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 12,
+     "constitution": 17,
+     "intelligence": 16,
+     "sagesse": 13,
+     "charisme": 15
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 4,
+     "constitution": 3,
+     "intelligence": 3,
+     "sagesse": 4,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 7,
+      "portee": 2,
+      "des": "2d10+4",
+      "min": 6,
+      "max": 24,
+      "type_degats": "tranchant"
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 17,
+     "vision_aveugle": 6
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "ligne",
+      "taille": 8,
+      "stat": "dexterite",
+      "dd": 14,
+      "des": {
+       "nombre": 9,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "acide",
+      "variante": null
+     },
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "3 Saignées"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-de-cuivre",
+   "id": "monstres-dragon-de-cuivre-ancien",
+   "nom": "Ancien dragon de cuivre",
+   "data": {
+    "nom": "Ancien dragon de cuivre",
+    "variante": "ancien",
+    "variante_de": "monstres-dragon-de-cuivre",
+    "fp": "21",
+    "xp_donnee": 33000,
+    "rang": "rare",
+    "taille": 4,
+    "description": "Ancien dragon de cuivre (SRD 5.2, D&D 2024, « Ancient Copper Dragon »).",
+    "stats_combat": {
+     "bonus_attaque": 15,
+     "ca": 21,
+     "des_de_vie": "21d20+147",
+     "energie_max": 0,
+     "initiative": 15,
+     "pv_max": 367
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 12,
+     "constitution": 25,
+     "intelligence": 20,
+     "sagesse": 17,
+     "charisme": 22
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 8,
+     "constitution": 7,
+     "intelligence": 5,
+     "sagesse": 10,
+     "charisme": 6
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 15,
+      "portee": 3,
+      "des": "2d10+8",
+      "min": 10,
+      "max": 28,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "2d8",
+       "min": 2,
+       "max": 16,
+       "type_degats": "acide"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 27,
+     "vision_aveugle": 12
+    },
+    "parametres": {
+     "capacites-actions-legendaires": {
+      "antre": 4.0,
+      "nombre": 3.0,
+      "options": [
+       "Assaut incisif",
+       "Décharge mentale (épine mentale)",
+       "Gloussement magique (7d6 psychiques, -1d6 aux tests, Cha DD 17)"
+      ]
+     },
+     "capacites-multiattaque": {
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+      "nombre": 3.0
+     },
+     "capacites-resistance-legendaire": {
+      "antre": 4.0,
+      "par_jour": 3.0
+     },
+     "capacites-sorts-innes": {
+      "carac": "charisme",
+      "dd": 21,
+      "sorts": [
+       "sorts-changement-de-forme",
+       "sorts-detection-de-la-magie",
+       "sorts-epine-mentale",
+       "sorts-illusion-mineure",
+       "sorts-image-majeure",
+       "sorts-restauration-supreme"
+      ]
+     },
+     "capacites-souffle": {
+      "forme": "ligne",
+      "taille": 18,
+      "stat": "dexterite",
+      "dd": 22,
+      "des": {
+       "nombre": 14,
+       "faces": 8,
+       "bonus": 0
+      },
+      "type": "acide",
+      "variante": null
+     },
+     "capacites-souffle~2": {
+      "dd": 22,
+      "des": null,
+      "forme": "cone",
+      "stat": "constitution",
+      "taille": 18,
+      "type": null,
+      "variante": "Souffle ralentissant : demi-vitesse, pas de réaction, action ou action bonus, sans recharge"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-rouge",
+   "id": "monstres-dragon-rouge-dragonnet",
+   "nom": "Dragonnet rouge",
+   "data": {
+    "nom": "Dragonnet rouge",
+    "variante": "dragonnet",
+    "variante_de": "monstres-dragon-rouge",
+    "fp": "4",
+    "xp_donnee": 1100,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Dragonnet rouge (SRD 5.2, D&D 2024, « Red Dragon Wyrmling »).",
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 17,
+     "des_de_vie": "10d8+30",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 75
+    },
+    "caracteristiques": {
+     "force": 19,
+     "dexterite": 10,
+     "constitution": 17,
+     "intelligence": 12,
+     "sagesse": 11,
+     "charisme": 15
+    },
+    "jets_de_sauvegarde": {
+     "force": 4,
+     "dexterite": 2,
+     "constitution": 3,
+     "intelligence": 1,
+     "sagesse": 2,
+     "charisme": 2
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 0,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 6,
+      "portee": 1,
+      "des": "1d10+4",
+      "min": 5,
+      "max": 14,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14,
+     "vision_aveugle": 2
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 3,
+      "stat": "dexterite",
+      "dd": 13,
+      "des": {
+       "nombre": 7,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     },
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Saignées"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-rouge",
+   "id": "monstres-dragon-rouge-jeune",
+   "nom": "Jeune dragon rouge",
+   "data": {
+    "nom": "Jeune dragon rouge",
+    "variante": "jeune",
+    "variante_de": "monstres-dragon-rouge",
+    "fp": "10",
+    "xp_donnee": 5900,
+    "rang": "elite",
+    "taille": 2,
+    "description": "Jeune dragon rouge (SRD 5.2, D&D 2024, « Young Red Dragon »).",
+    "stats_combat": {
+     "bonus_attaque": 10,
+     "ca": 18,
+     "des_de_vie": "17d10+85",
+     "energie_max": 0,
+     "initiative": 4,
+     "pv_max": 178
+    },
+    "caracteristiques": {
+     "force": 23,
+     "dexterite": 10,
+     "constitution": 21,
+     "intelligence": 14,
+     "sagesse": 11,
+     "charisme": 19
+    },
+    "jets_de_sauvegarde": {
+     "force": 6,
+     "dexterite": 4,
+     "constitution": 5,
+     "intelligence": 2,
+     "sagesse": 4,
+     "charisme": 4
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 10,
+      "portee": 2,
+      "des": "2d6+6",
+      "min": 8,
+      "max": 18,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 18,
+     "vision_aveugle": 6
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 6,
+      "stat": "dexterite",
+      "dd": 17,
+      "des": {
+       "nombre": 16,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     },
+     "capacites-multiattaque": {
+      "nombre": 3,
+      "attaques": "3 Saignées"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-rouge",
+   "id": "monstres-dragon-rouge-ancien",
+   "nom": "Ancien dragon rouge",
+   "data": {
+    "nom": "Ancien dragon rouge",
+    "variante": "ancien",
+    "variante_de": "monstres-dragon-rouge",
+    "fp": "24",
+    "xp_donnee": 62000,
+    "rang": "boss",
+    "taille": 4,
+    "description": "Ancien dragon rouge (SRD 5.2, D&D 2024, « Ancient Red Dragon »).",
+    "stats_combat": {
+     "bonus_attaque": 17,
+     "ca": 22,
+     "des_de_vie": "26d20+234",
+     "energie_max": 0,
+     "initiative": 14,
+     "pv_max": 507
+    },
+    "caracteristiques": {
+     "force": 30,
+     "dexterite": 10,
+     "constitution": 29,
+     "intelligence": 18,
+     "sagesse": 15,
+     "charisme": 27
+    },
+    "jets_de_sauvegarde": {
+     "force": 10,
+     "dexterite": 7,
+     "constitution": 9,
+     "intelligence": 4,
+     "sagesse": 9,
+     "charisme": 8
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 0,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 17,
+      "portee": 3,
+      "des": "2d8+10",
+      "min": 12,
+      "max": 26,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "3d6",
+       "min": 3,
+       "max": 18,
+       "type_degats": "feu"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 26,
+     "vision_aveugle": 12
+    },
+    "parametres": {
+     "capacites-actions-legendaires": {
+      "antre": 4.0,
+      "nombre": 3.0,
+      "options": [
+       "Assaut incisif (demi-vitesse + Saignée)",
+       "Autorité naturelle (injonction)",
+       "Rayons ignés (rayon ardent)"
+      ]
+     },
+     "capacites-multiattaque": {
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+      "nombre": 3.0
+     },
+     "capacites-resistance-legendaire": {
+      "antre": 4.0,
+      "par_jour": 3.0
+     },
+     "capacites-sorts-innes": {
+      "carac": "charisme",
+      "dd": 23,
+      "sorts": [
+       "sorts-detection-de-la-magie",
+       "sorts-injonction",
+       "sorts-rayon-ardent",
+       "sorts-boule-de-feu"
+      ]
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 18,
+      "stat": "dexterite",
+      "dd": 24,
+      "des": {
+       "nombre": 26,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-vert",
+   "id": "monstres-dragon-vert-dragonnet",
+   "nom": "Dragonnet vert",
+   "data": {
+    "nom": "Dragonnet vert",
+    "variante": "dragonnet",
+    "variante_de": "monstres-dragon-vert",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "commun",
+    "taille": 1,
+    "description": "Dragonnet vert (SRD 5.2, D&D 2024, « Green Dragon Wyrmling »).",
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 17,
+     "des_de_vie": "7d8+7",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 38
+    },
+    "caracteristiques": {
+     "force": 15,
+     "dexterite": 12,
+     "constitution": 13,
+     "intelligence": 14,
+     "sagesse": 11,
+     "charisme": 13
+    },
+    "jets_de_sauvegarde": {
+     "force": 2,
+     "dexterite": 3,
+     "constitution": 1,
+     "intelligence": 2,
+     "sagesse": 2,
+     "charisme": 1
+    },
+    "mouvement": {
+     "marche": 6,
+     "nage": 6,
+     "vol": 12,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 4,
+      "portee": 1,
+      "des": "1d10+2",
+      "min": 3,
+      "max": 12,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "1d6",
+       "min": 1,
+       "max": 6,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 12,
+     "perception_passive": 14,
+     "vision_aveugle": 2
+    },
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 3,
+      "stat": "constitution",
+      "dd": 11,
+      "des": {
+       "nombre": 6,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "poison",
+      "variante": null
+     },
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Saignées"
+     }
+    }
+   }
+  },
+  {
+   "from": "monstres-dragon-vert",
+   "id": "monstres-dragon-vert-ancien",
+   "nom": "Ancien dragon vert",
+   "data": {
+    "nom": "Ancien dragon vert",
+    "variante": "ancien",
+    "variante_de": "monstres-dragon-vert",
+    "fp": "22",
+    "xp_donnee": 41000,
+    "rang": "rare",
+    "taille": 4,
+    "description": "Ancien dragon vert (SRD 5.2, D&D 2024, « Ancient Green Dragon »).",
+    "stats_combat": {
+     "bonus_attaque": 15,
+     "ca": 21,
+     "des_de_vie": "23d20+161",
+     "energie_max": 0,
+     "initiative": 15,
+     "pv_max": 402
+    },
+    "caracteristiques": {
+     "force": 27,
+     "dexterite": 12,
+     "constitution": 25,
+     "intelligence": 20,
+     "sagesse": 17,
+     "charisme": 22
+    },
+    "jets_de_sauvegarde": {
+     "force": 8,
+     "dexterite": 8,
+     "constitution": 7,
+     "intelligence": 5,
+     "sagesse": 10,
+     "charisme": 6
+    },
+    "mouvement": {
+     "marche": 8,
+     "nage": 8,
+     "vol": 16,
+     "fouissement": 0
+    },
+    "attaques": [
+     {
+      "nom": "Saignée",
+      "bonus": 15,
+      "portee": 3,
+      "des": "2d8+8",
+      "min": 10,
+      "max": 24,
+      "type_degats": "tranchant",
+      "degats_plus": {
+       "des": "3d6",
+       "min": 3,
+       "max": 18,
+       "type_degats": "poison"
+      }
+     }
+    ],
+    "competences": "",
+    "sens": {
+     "odorat": 0,
+     "vision": 12,
+     "vision_nuit": 24,
+     "perception_passive": 27,
+     "vision_aveugle": 12
+    },
+    "parametres": {
+     "capacites-actions-legendaires": {
+      "antre": 4.0,
+      "nombre": 3.0,
+      "options": [
+       "Assaut incisif",
+       "Invasion mentale (épine mentale)",
+       "Miasmes nocifs (sphère 4 cases, 2d6 poison, -2 CA, Con DD 17)"
+      ]
+     },
+     "capacites-multiattaque": {
+      "attaques": "3 Saignées (une peut être remplacée par un sort ou le souffle secondaire)",
+      "nombre": 3.0
+     },
+     "capacites-resistance-legendaire": {
+      "antre": 4.0,
+      "par_jour": 3.0
+     },
+     "capacites-sorts-innes": {
+      "carac": "charisme",
+      "dd": 21,
+      "sorts": [
+       "sorts-detection-de-la-magie",
+       "sorts-epine-mentale",
+       "sorts-quete"
+      ]
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 18,
+      "stat": "constitution",
+      "dd": 22,
+      "des": {
+       "nombre": 22,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "poison",
+      "variante": null
+     }
+    }
+   }
+  }
+ ]
+}

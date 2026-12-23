@@ -2060,7 +2060,7 @@ func _tester_moral(camp: StringName, raison: String) -> void:
 		meilleur = maxi(meilleur, c.bonus_sauvegarde("sagesse"))
 	var dd := int(reglages.valeur("combat.dd_moral", 10))
 	var premier := vivants[0] as Combattant
-	var avantage := premier.avantage_moral if not ProfilsIA.de(premier.fiche_id).is_empty() \
+	var avantage := premier.avantage_moral if not ProfilsIA.du_combattant(premier).is_empty() \
 		else (-1 if premier.profil in ["passif", "fuyard"] else 0)
 	if flux.reussite(RegleReussite.chance(meilleur, dd, avantage)):
 		_noter("Le moral des monstres tient (%s)." % cle)

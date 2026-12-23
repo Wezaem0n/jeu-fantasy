@@ -58,7 +58,12 @@ func verifier(partie: Partie) -> String:
 		return "Toutes les places de chantier sont prises."
 	if spec.has("biomes"):
 		if case_visee == Ville.SANS_CASE:
-			return "Choisissez une case du territoire."
+			if ville.meilleure_case_libre(batiment, partie.reglages, partie.monde(), partie.population()) != Ville.SANS_CASE:
+				return "Choisissez une case du territoire."
+			var terrains: Array[String] = []
+			for id: String in spec["biomes"]:
+				terrains.append(partie.catalogue.fiche(StringName(id)).nom)
+			return "Aucune case libre du territoire ne convient (il faut : %s)." % ", ".join(terrains)
 		raison = ville.raison_case(batiment, case_visee, partie.reglages, partie.monde(), partie.population())
 		if not raison.is_empty():
 			return raison

@@ -213,7 +213,7 @@ func nom_du_groupe(g: Dictionary) -> String:
 	var ids: Array = g["membres"].keys()
 	ids.sort()
 	for id: StringName in ids:
-		var fiche := Population.fiche_de(id)
+		var fiche := Population.fiche_de_combat(id, catalogue)
 		var nom := catalogue.fiche(fiche).nom if catalogue.a(fiche) else String(fiche)
 		morceaux.append("%d %s" % [int(g["membres"][id]), nom])
 	return ", ".join(morceaux)

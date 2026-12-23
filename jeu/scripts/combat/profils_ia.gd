@@ -27,9 +27,15 @@ static func de(id_fiche: StringName) -> Dictionary:
 	return {}
 
 
+## Le profil d'un combattant : le sien, sinon celui de sa famille (bandit, dragonnet…).
+static func du_combattant(c: Combattant) -> Dictionary:
+	var profil := de(c.fiche_id)
+	return profil if not profil.is_empty() or c.fiche_mere == &"" else de(c.fiche_mere)
+
+
 ## Pose le profil sur le combattant (monstre).
 static func appliquer(c: Combattant) -> void:
-	var profil := de(c.fiche_id)
+	var profil := du_combattant(c)
 	if profil.is_empty():
 		return
 	c.profil = str(profil.get("profil", c.profil))

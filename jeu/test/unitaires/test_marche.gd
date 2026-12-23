@@ -172,3 +172,22 @@ func test_une_case_trop_chere_fait_attendre_en_gardant_les_points() -> void:
 			assert_eq(partie.points_de_marche, 0)
 			return
 	pending("pas de case de coût 2 sur cette carte")
+
+
+## Le chemin cherché tout droit vers le but (A*) coûte autant que le meilleur de tous.
+func test_le_chemin_tout_droit_n_est_jamais_plus_cher() -> void:
+	var partie := _partie()
+	for cible: Vector2i in [Vector2i(6, 0), Vector2i(-9, 4), Vector2i(3, 14), Vector2i(12, -20)]:
+		var large := OrdreMarcher.cases_atteignables(partie, 1000000)
+		var chemin := OrdreMarcher.chemin_vers(partie, cible)
+		assert_eq(chemin.is_empty(), not large.has(cible) or cible == partie.position, str(cible))
+		if chemin.is_empty():
+			continue
+		assert_eq(chemin[-1], cible)
+		var cout := 0
+		var precedente := partie.position
+		for c in chemin:
+			assert_eq(CarteMonde.distance(precedente, c), 1, "cases voisines")
+			cout += partie.monde().cout(c)
+			precedente = c
+		assert_eq(cout, int(large[cible]["cout"]), "coût vers %s" % cible)

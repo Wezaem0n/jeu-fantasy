@@ -164,3 +164,25 @@ func test_l_ecran_de_partie_s_ouvre_en_ville_et_ses_lieux_jouent() -> void:
 	assert_eq(e._dialogue_ouvert.get("genre", ""), "journal")
 	e._choisir_onglet("carte")
 	assert_true(e._dialogue_ouvert.is_empty())
+
+
+## La carte ne travaille que quand on la voit : ni sous la ville, ni sous un écran plein.
+func test_la_carte_couverte_ne_se_dessine_pas() -> void:
+	var e := EcranPartie.new()
+	add_child_autofree(e)
+	e.ouvrir(_modele())
+	assert_eq(e._vue, "ville")
+	assert_false(e._monde.visible, "cachée sous la ville")
+	assert_eq(e._monde.process_mode, Node.PROCESS_MODE_DISABLED)
+	e._vue = "carte"
+	e._rafraichir()
+	assert_true(e._monde.visible)
+	assert_eq(e._monde.process_mode, Node.PROCESS_MODE_INHERIT)
+	await wait_process_frames(3)
+	assert_false(e._camera.is_processing_internal(), "la caméra immobile ne fait pas redessiner la carte")
+	e._ouvrir("inventaire")
+	assert_false(e._monde.visible, "cachée sous le sac")
+	assert_false(e._interface.visible)
+	e._fermer()
+	assert_true(e._monde.visible)
+	assert_true(e._interface.visible)

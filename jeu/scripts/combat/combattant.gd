@@ -21,6 +21,8 @@ var est_personnage: bool = false
 var personnage: Personnage
 ## Fiche d'origine : les monstres d'une même fiche partagent leur jet d'initiative.
 var fiche_id: StringName = &""
+## Pour une variante (bandit, dragonnet…), la fiche de sa famille : profil d'IA et portrait.
+var fiche_mere: StringName = &""
 var niveau: int = 1
 var maitrise: int = 2
 
@@ -280,6 +282,7 @@ static func depuis_monstre(fiche: FicheData, numero: int, catalogue: Catalogue) 
 	c.nom = fiche.nom if numero <= 1 else "%s %d" % [fiche.nom, numero]
 	c.camp = MONSTRES
 	c.fiche_id = fiche.identifiant
+	c.fiche_mere = StringName(str(fiche.valeur("variante_de", "")))
 	var stats: Dictionary = fiche.valeur("stats_combat", {})
 	c.pv_max = maxi(1, int(stats.get("pv_max", 1)))
 	c.pv_max_fiche = c.pv_max

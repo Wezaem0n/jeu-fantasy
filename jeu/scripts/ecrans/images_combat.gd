@@ -45,7 +45,7 @@ static func image(chemin: String) -> Texture2D:
 static func nom_du_portrait(c: Combattant) -> String:
 	if c.personnage:
 		return nom_du_portrait_de(c.personnage)
-	return PORTRAITS_DES_MONSTRES.get(c.fiche_id, "")
+	return PORTRAITS_DES_MONSTRES.get(c.fiche_id, PORTRAITS_DES_MONSTRES.get(c.fiche_mere, ""))
 
 
 ## Le nom du portrait d'un personnage (héros ou compagnon), "" s'il n'en a pas encore.

@@ -142,6 +142,9 @@ func lieu_ici_texte() -> String:
 	for q in partie.quetes:
 		if QueteJ1.case_du_site(q) == partie.position and partie.lieux_trouves.has(str(q["site"]["id"])):
 			return "Le groupe est devant %s." % str(q["site"].get("nom", "le site"))
+	var site := LieuxAExplorer.site_trouve_ici(partie)
+	if not site.is_empty():
+		return "Le groupe est devant : %s." % LieuxAExplorer.infobulle(partie, site)
 	return "Le groupe est en pleine nature."
 
 
@@ -189,6 +192,9 @@ func description_case(c: Vector2i) -> String:
 			texte += "  ·  %s%s" % [str(lieu["nom"]), " (hostile)" if lieu["hostile"] else ""]
 	if partie.ville and c == partie.ville.case_ville:
 		texte += "  ·  votre ville"
+	var site := LieuxAExplorer.site_sur(partie, c) if LieuxAExplorer.actif(partie) else {}
+	if not site.is_empty() and LieuxAExplorer.trouve(partie, site):
+		texte += "  ·  " + LieuxAExplorer.infobulle(partie, site)
 	for g in groupes_visibles():
 		if g["case"] == c:
 			texte += "  ·  " + nom_du_groupe(g)
@@ -227,6 +233,7 @@ func sites_trouves() -> Array[Vector2i]:
 	for q in partie.quetes:
 		if partie.lieux_trouves.has(str(q["site"]["id"])):
 			liste.append(QueteJ1.case_du_site(q))
+	liste.append_array(LieuxAExplorer.cases_trouvees(partie))
 	return liste
 
 
@@ -291,10 +298,19 @@ static func _cases(n: int) -> String:
 func actions_rapides() -> Array[Dictionary]:
 	var liste: Array[Dictionary] = []
 	var ici := combat_possible_ici()
+	var site := LieuxAExplorer.site_trouve_ici(partie)
+	if not site.is_empty() and LieuxAExplorer.raison_d_entrer(partie, site).is_empty():
+		liste.append(_rapide(_action("Entrer : " + LieuxAExplorer.nom(partie, site), OrdreEntrerLieu.new(str(site["id"]))),
+			"Sans action ; gare aux pièges", "action_combat"))
 	if ici:
 		var g := _groupe(ici.groupe)
-		liste.append(_rapide({"texte": "Attaquer", "ecran": "attaquer", "raison": ""},
-			nom_du_groupe(g) if not g.is_empty() else "des monstres", "action_combat"))
+		var salle := salle_du_lieu(g)
+		if not salle.is_empty():
+			liste.append(_rapide({"texte": "Explorer : salle %d sur %d" % [int(salle["numero"]), int(salle["total"])], "ecran": "attaquer", "raison": ""},
+				"%s, 1 action" % nom_du_groupe(g), "action_combat"))
+		else:
+			liste.append(_rapide({"texte": "Attaquer", "ecran": "attaquer", "raison": ""},
+				nom_du_groupe(g) if not g.is_empty() else "des monstres", "action_combat"))
 	var parler := ModeleHistoire.a_parler(partie)
 	if not parler.is_empty():
 		liste.append(_rapide({"texte": "Parler", "ecran": "histoire_parler", "raison": ""},
@@ -320,6 +336,14 @@ func actions_rapides() -> Array[Dictionary]:
 	return liste
 
 
+## {numero, total} de la salle d'un lieu à explorer pour ce groupe, ou {}.
+func salle_du_lieu(g: Dictionary) -> Dictionary:
+	if g.is_empty() or not LieuxAExplorer.actif(partie) or not LieuxAExplorer.est_du_lieu(g):
+		return {}
+	var site := LieuxAExplorer.site_du_groupe(partie, g)
+	return {} if site.is_empty() else LieuxAExplorer.numero_de_salle(partie, site)
+
+
 func _rapide(action: Dictionary, detail: String, icone: String) -> Dictionary:
 	action["detail"] = detail
 	action["icone"] = icone
@@ -337,7 +361,11 @@ func section_attaquer() -> Dictionary:
 	if ici == null:
 		return {"id": "attaquer", "titre": "Attaquer", "actions": []}
 	var g := _groupe(ici.groupe)
-	return {"id": "attaquer", "titre": "Attaquer : " + (nom_du_groupe(g) if not g.is_empty() else "des monstres"),
+	var salle := salle_du_lieu(g)
+	var titre := "Attaquer : " + (nom_du_groupe(g) if not g.is_empty() else "des monstres")
+	if not salle.is_empty():
+		titre = "Salle %d sur %d : %s" % [int(salle["numero"]), int(salle["total"]), nom_du_groupe(g)]
+	return {"id": "attaquer", "titre": titre,
 		"actions": [{"texte": "Combattre sur le plan", "ecran": "combat_ici", "raison": ""},
 			_action("Laisser l'IA résoudre le combat", ici)]}
 
@@ -715,6 +743,16 @@ func texte_evenement(nom: StringName, d: Dictionary) -> String:
 			return "Il ne reste qu'un héros."
 		&"lieu_explore":
 			return "%s : exploré. Il reste à rentrer." % _majuscule(str(d.get("nom", "Le lieu")))
+		&"lieu_entre":
+			var piege: Dictionary = d.get("piege", {})
+			var texte := "Vous entrez : %s (%d salle%s)." % [str(d.get("nom", "le lieu")), int(d.get("salles", 0)), "s" if int(d.get("salles", 0)) > 1 else ""]
+			if bool(piege.get("evite", false)):
+				texte += " Un piège ! Vous le repérez à temps."
+			elif bool(piege.get("declenche", false)) and str(piege.get("heros", "")) != "":
+				texte += " Un piège ! %s perd %d PV%s." % [str(piege["heros"]), int(piege.get("degats", 0)), " (à moitié esquivé)" if bool(piege.get("sauve", false)) else ""]
+			return texte
+		&"lieu_vide":
+			return "%s est vidé : l'amas est à vous." % str(d.get("nom", "Le lieu"))
 		&"groupe_convaincu":
 			return "Le groupe accepte de partir."
 		&"tableau_neuf":

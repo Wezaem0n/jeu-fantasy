@@ -102,8 +102,13 @@ static func pour_case(seed_partie: int, case_carte: Vector2i, type_case: String,
 ## large qui mène au bord du plan (on peut fuir par là) ; colonnes, caisses, gravats et
 ## fosses ; ténèbres, sauf 1 salle habitée sur 2 éclairée par deux torches murales.
 ## Même site, même salle, même plan (flux « plan »).
-static func salle_de_donjon(seed_partie: int, case_site: Vector2i, salle: int, reglages: Reglages) -> GrilleCarree:
-	var regle: Dictionary = reglages.valeur("plan.salle_de_donjon", {})
+## bornes : côtés min et max (lieux à explorer, selon l'anneau) ; zéro = ceux des réglages.
+static func salle_de_donjon(seed_partie: int, case_site: Vector2i, salle: int, reglages: Reglages,
+		bornes: Vector2i = Vector2i.ZERO) -> GrilleCarree:
+	var regle: Dictionary = (reglages.valeur("plan.salle_de_donjon", {}) as Dictionary).duplicate()
+	if bornes != Vector2i.ZERO:
+		regle["cote_min"] = bornes.x
+		regle["cote_max"] = bornes.y
 	var cote := int(reglages.valeur("plan.taille", 30))
 	var grille := GrilleCarree.new(cote, cote)
 	grille.type_case = GrilleCarree.SALLE_DE_DONJON

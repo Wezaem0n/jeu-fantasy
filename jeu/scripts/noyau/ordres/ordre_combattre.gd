@@ -109,6 +109,9 @@ func verifier(partie: Partie) -> String:
 			var raison_site := QueteJ1.raison_combat(quete, cible)
 			if not raison_site.is_empty():
 				return raison_site
+		var raison_lieu := LieuxAExplorer.raison_combat(partie, cible)
+		if not raison_lieu.is_empty():
+			return raison_lieu
 	var liste_monstres := composition(partie)
 	if liste_monstres.is_empty():
 		return "Aucun monstre dans la rencontre."
@@ -181,6 +184,7 @@ func appliquer(partie: Partie) -> void:
 	journal_du_combat = combat.journal
 	_rendre_a_la_partie(partie, heros)
 	var amas := false
+	var xp_amas := -1
 	if groupe >= 0:
 		for c in combat.combattants:
 			if c.camp == Combattant.MONSTRES and (c.mort or c.rendu):
@@ -193,18 +197,21 @@ func appliquer(partie: Partie) -> void:
 		partie.rencontre_par_approche = false
 		partie.noter_combat(groupe, str(bilan["issue"]))
 		var g: Dictionary = partie.population().groupes[groupe]
-		amas = bool(g.get("repaire", false)) and Population.effectif(g) == 0
+		# Lieu à explorer : l'amas de tout le site, quand la dernière salle tombe.
+		xp_amas = LieuxAExplorer.apres_combat(partie, g)
+		amas = xp_amas > 0 if xp_amas >= 0 else bool(g.get("repaire", false)) and Population.effectif(g) == 0
 	partie.bus.annoncer(&"combat_fini", {"rencontre": numero, "issue": bilan["issue"], "xp": xp_du_combat,
 		"morts": bilan["morts"], "jour": partie.horloge.jour, "groupe": groupe})
 	if cout > 0:
 		partie.horloge.terminer_actions(cout)
 	if str(bilan["issue"]) in ["victoire", "monstres_fuient"]:
-		_ramasser_le_butin(partie, combat, numero, amas)
+		_ramasser_le_butin(partie, combat, numero, amas, xp_amas)
 
 
 ## Le butin du terrain gagné : l'or va à la bourse, les objets restent au sol, « frais »
 ## (partage sans action) jusqu'à la fin de l'action suivante (R11 de [03]).
-func _ramasser_le_butin(partie: Partie, combat: Combat, numero: int, amas: bool) -> void:
+## xp_amas : les XP de l'amas d'un lieu à explorer (tout le site), -1 = ceux du combat.
+func _ramasser_le_butin(partie: Partie, combat: Combat, numero: int, amas: bool, xp_amas: int = -1) -> void:
 	var objets := OrdreCombattre.butin(combat, partie.catalogue)
 	var or_pc := 0
 	if Tresor.actif():
@@ -219,6 +226,8 @@ func _ramasser_le_butin(partie: Partie, combat: Combat, numero: int, amas: bool)
 			xp_groupe += xp
 			monstres.append({"xp": xp, "type": c.type_creature, "rang": str(fiche.valeur("rang", "")) if fiche else "",
 				"tombe": c.mort or c.rendu})
+		if xp_amas >= 0:
+			xp_groupe = xp_amas
 		var tresor := Tresor.tirer(Hasard.flux(partie.hasard.seed_partie, "butin", [numero]), monstres, anneau, amas, xp_groupe)
 		or_pc = int(tresor["or_pc"])
 		for o: Dictionary in tresor["objets"]:

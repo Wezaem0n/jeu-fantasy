@@ -115,6 +115,11 @@ var groupe_en_combat: int = -1
 var cases_connues: Dictionary = {}
 var groupes_vus: Dictionary = {}
 var lieux_trouves: Dictionary = {}
+## Les lieux à explorer (LieuxAExplorer) : id du site -> {entre, salles, xp, vide_le,
+## repeuple, occupation, type, nom}.
+var lieux_etat: Dictionary = {}
+## Les sites de repaire de la population posée (LieuxAExplorer.sites), pas sauvegardé.
+var _lieux_cache: Dictionary = {}
 ## Fourrage (une fois par case et par jour) et exploration (une fois par case et par mois),
 ## écart E9 : « x,y » -> jour ou mois.
 ## Vrai quand la rencontre en attente vient d'un groupe qui s'est approché (E7) : le
@@ -144,6 +149,10 @@ static func plan_par_defaut(partie: Partie, _numero: int) -> GrillePlan:
 	if partie.lancement == null or not partie.monde().contient(partie.position):
 		return GrilleCarree.new(30, 30)
 	var id := partie.groupe_en_combat
+	if id >= 0 and id < partie.population().groupes.size():
+		var plan_lieu := LieuxAExplorer.plan_du_combat(partie, partie.population().groupes[id])
+		if plan_lieu:
+			return plan_lieu
 	if id >= 0 and id < partie.population().groupes.size() and partie.population().groupes[id].has("site"):
 		var site: Dictionary = partie.population().groupes[id]
 		return GenerateurPlan.salle_de_donjon(partie.hasard.seed_partie, site["case"], int(site.get("salle", 0)), partie.reglages)
@@ -195,7 +204,8 @@ func peut_gouverner() -> String:
 func eclairage_du_combat(id_groupe: int) -> Dictionary:
 	var niveaux := {"obscurite": Combat.OBSCURITE, "faible": Combat.FAIBLE, "vive": Combat.VIVE}
 	var moment := "jour"
-	if id_groupe >= 0 and id_groupe < population().groupes.size() and population().groupes[id_groupe].has("site"):
+	if id_groupe >= 0 and id_groupe < population().groupes.size() and (population().groupes[id_groupe].has("site")
+			or LieuxAExplorer.en_salle(self, population().groupes[id_groupe])):
 		moment = "donjon"
 	elif combat_de_nuit:
 		moment = "nuit"
@@ -727,6 +737,7 @@ func vers_dict() -> Dictionary:
 		"cases_connues": cases_connues.keys().map(func(c: Vector2i) -> Array: return [c.x, c.y]),
 		"groupes_vus": groupes_vus.duplicate(true),
 		"lieux_trouves": lieux_trouves.duplicate(),
+		"lieux_etat": lieux_etat.duplicate(true),
 		"cases_fouillees": cases_fouillees.duplicate(),
 		"cases_explorees": cases_explorees.duplicate(),
 		"anneaux_prets": anneaux_prets.keys(),
@@ -824,6 +835,13 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	var trouves: Dictionary = donnees.get("lieux_trouves", {})
 	for id: Variant in trouves:
 		partie.lieux_trouves[str(id)] = int(trouves[id])
+	var etats: Dictionary = donnees.get("lieux_etat", {})
+	for id: Variant in etats:
+		var e: Dictionary = etats[id]
+		partie.lieux_etat[str(id)] = {"entre": bool(e.get("entre", false)),
+			"salles": (e.get("salles", []) as Array).map(func(g: Variant) -> int: return int(g)),
+			"xp": int(e.get("xp", 0)), "vide_le": int(e.get("vide_le", 0)), "repeuple": bool(e.get("repeuple", false)),
+			"occupation": int(e.get("occupation", 0)), "type": str(e.get("type", "")), "nom": str(e.get("nom", ""))}
 	for a: Variant in donnees.get("anneaux_prets", []):
 		partie.anneaux_prets[int(a)] = true
 	for a: Variant in donnees.get("anneaux_sans_avertir", []):
@@ -1182,6 +1200,7 @@ func voir() -> void:
 			bus.annoncer(&"grand_temple_vu", {"id": str(t["id"]), "religion": str(t["religion"]),
 				"case": [t["case"].x, t["case"].y]})
 	TableauQuetes.apres_deplacement(self)
+	LieuxAExplorer.apres_deplacement(self)
 	var perception := Vision.meilleure_perception_passive(self)
 	for lieu in Vision.lieux_caches(self):
 		if not lieux_trouves.has(lieu["id"]) and CarteMonde.distance(lieu["case"], position) <= 1 and perception >= int(lieu["dd"]):
@@ -1310,7 +1329,7 @@ func _noter_affinite(a: Personnage, b: Personnage, delta: int) -> void:
 func _sur_fin_de_mois(mois: int) -> void:
 	# La population est posée au plus tard à la première fin de mois, pour que ses
 	# mises à jour soient toujours les mêmes, quel que soit le moment où on la regarde.
-	var bilan := population().mise_a_jour_du_mois(monde(), catalogue, reglages, mois)
+	var bilan := population().mise_a_jour_du_mois(monde(), catalogue, reglages, mois, LieuxAExplorer.sites_fermes(self))
 	bus.annoncer(&"population_mise_a_jour", bilan.merged({"mois": mois}))
 	_pnj_du_mois(mois)
 	bus.annoncer(&"fin_de_mois", {"mois": mois})

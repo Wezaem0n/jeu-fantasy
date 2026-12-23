@@ -142,6 +142,10 @@ func _rond(icone: String, couleur: Color, taille: float = 96.0) -> Control:
 	return j
 
 
+static func _majuscule(texte: String) -> String:
+	return texte.substr(0, 1).to_upper() + texte.substr(1)
+
+
 func _groupe(numero: int) -> Dictionary:
 	var groupes := modele.partie.population().groupes
 	return groupes[numero] if numero >= 0 and numero < groupes.size() and Population.effectif(groupes[numero]) > 0 else {}
@@ -233,10 +237,14 @@ func _intrigue() -> void:
 		var jour := ThemeJeu.texte("Jour %d" % int(e["jour"]), 16, ThemeJeu.MAL, true)
 		jour.custom_minimum_size.x = 64
 		le.add_child(jour)
-		var texte := ("Parce que %s, " % str(e["cause"]) if not str(e["cause"]).is_empty() else "") + str(e["texte"])
-		var p := ThemeJeu.paragraphe(texte, 16, ThemeJeu.TEXTE)
+		# La cause, courte comme un titre, puis l'annonce telle quelle ([04]).
+		var cp2 := ThemeJeu.colonne(0)
+		if not str(e["cause"]).is_empty():
+			cp2.add_child(ThemeJeu.texte(_majuscule(str(e["cause"])) + ".", 15, ThemeJeu.BIEN, true))
+		var p := ThemeJeu.paragraphe(str(e["texte"]), 16, ThemeJeu.TEXTE)
 		p.custom_minimum_size.x = 600
-		le.add_child(p)
+		cp2.add_child(p)
+		le.add_child(cp2)
 		cp.add_child(le)
 	pourquoi.add_child(cp)
 	bas.add_child(pourquoi)
@@ -298,7 +306,7 @@ func _evenement(id_ev: String) -> void:
 	var annonce := _annonce_de(id_ev)
 	var cause := str(annonce.get("cause", ""))
 	if not cause.is_empty():
-		_contenu.add_child(ThemeJeu.texte("Parce que " + cause, 17, ThemeJeu.BIEN, true))
+		_contenu.add_child(ThemeJeu.texte(_majuscule(cause), 17, ThemeJeu.BIEN, true))
 	_entete(ModeleHistoire.titre_evenement(partie, id_ev), str(annonce.get("texte", "")))
 	if c.is_empty():
 		# Déjà répondu : l'issue.
@@ -336,7 +344,7 @@ func _annonce(id_ev: String) -> void:
 	var h := partie.histoire
 	var annonce := _annonce_de(id_ev)
 	if not str(annonce.get("cause", "")).is_empty():
-		_contenu.add_child(ThemeJeu.texte("Parce que " + str(annonce["cause"]), 17, ThemeJeu.BIEN, true))
+		_contenu.add_child(ThemeJeu.texte(_majuscule(str(annonce["cause"])), 17, ThemeJeu.BIEN, true))
 	var q := QuetesHistoire.de(h, id_ev)
 	var coin := "Dernier jour : %d" % int(q["echeance"]) if not q.is_empty() else ""
 	_entete(ModeleHistoire.titre_evenement(partie, id_ev), str(annonce.get("texte", "")), coin)
@@ -563,7 +571,11 @@ func _fin() -> void:
 	var victoire := etat == "victoire"
 	var rond := _rond("res_defense" if victoire else "combat_capacite", ThemeJeu.BIEN if victoire else ThemeJeu.MAL, 100)
 	_contenu.add_child(rond)
-	var sous := ThemeJeu.texte(h.remplir("La horde de {CHEF}, jour %d" % partie.horloge.jour), 17, ThemeJeu.TEXTE_DOUX)
+	var jour_fin := h.jour_de_la_finale()
+	for e: Dictionary in h.journal:
+		if str(e["genre"]) == "fin":
+			jour_fin = int(e["jour"])
+	var sous := ThemeJeu.texte(h.remplir("La horde de {CHEF}, jour %d" % jour_fin), 17, ThemeJeu.TEXTE_DOUX)
 	sous.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_contenu.add_child(sous)
 	var cle := "victoire" if victoire else "defaite" if not pertes.is_empty() else "defaite_nomade"
@@ -581,8 +593,11 @@ func _fin() -> void:
 			morceaux.append(Marchand.en_pieces(int(pertes["or_pc"])))
 		for s: String in (pertes.get("stocks", {}) as Dictionary):
 			morceaux.append("%d %s" % [int(pertes["stocks"][s]), "vivres" if s == "nourriture" else s])
-		for b in (pertes.get("batiments", []) as Array):
-			morceaux.append("%s abîmé%s" % [str(b), ", arrêté %d jours" % int(pertes.get("jours", 0)) if int(pertes.get("jours", 0)) > 0 else ""])
+		var abimes: Array = pertes.get("batiments", [])
+		if not abimes.is_empty():
+			var jours_arret := int(pertes.get("jours", 0))
+			morceaux.append("bâtiments abîmés : %s%s" % [", ".join(abimes.map(func(b: Variant) -> String: return str(b))),
+				" (arrêt %d jours)" % jours_arret if jours_arret > 0 else ""])
 		lp.add_child(ThemeJeu.texte(", ".join(morceaux), 18, ThemeJeu.TEXTE, true))
 		_contenu.add_child(lp)
 	var raisons := ModeleHistoire.raisons_triees(partie)

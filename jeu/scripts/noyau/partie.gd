@@ -164,7 +164,8 @@ func population() -> Population:
 		_population = Population.creer(monde(), catalogue, reglages)
 		# Les salles des sites de quête rejoignent la population dès qu'elle est posée.
 		for q in quetes:
-			QueteJ1.placer_le_site(q, _population, monde())
+			if not TableauQuetes.est_du_tableau(q):
+				QueteJ1.placer_le_site(q, _population, monde())
 	return _population
 
 
@@ -224,6 +225,9 @@ func quete_du_groupe(groupe_monstres: Dictionary) -> Dictionary:
 	for q in quetes:
 		if str(groupe_monstres.get("site", "")) == str(q["site"]["id"]):
 			return q
+		if TableauQuetes.est_du_tableau(q) and q["statut"] in ["offerte", "acceptee"] \
+				and (q["cibles"] as Array).has(int(groupe_monstres.get("id", -1))):
+			return q
 	return {}
 
 
@@ -238,6 +242,9 @@ func noter_combat(id_groupe: int, issue: String) -> void:
 		return
 	var q := quete_du_groupe(cible)
 	if q.is_empty() or q["statut"] not in ["offerte", "acceptee"]:
+		return
+	if TableauQuetes.est_du_tableau(q):
+		TableauQuetes.apres_combat(self, q, cible, issue)
 		return
 	var salle := int(cible["salle"])
 	if issue == "victoire" or issue == "monstres_fuient":
@@ -269,7 +276,8 @@ func _liberer_le_captif(q: Dictionary) -> void:
 func echouer_quete(q: Dictionary, cause: String) -> void:
 	q["statut"] = "echouee"
 	q["cause_echec"] = cause
-	q["pillage_a_venir"] = true
+	# Une quête du tableau ne pille pas encore (Provisoire : pillage et renfort de [04] à venir).
+	q["pillage_a_venir"] = not TableauQuetes.est_du_tableau(q)
 	var faction := str(q["donneur"].get("faction", ""))
 	renommee[faction] = int(renommee.get(faction, 0)) + int(reglages.valeur("quetes.renommee_echec", -1))
 	bus.annoncer(&"quete_echouee", {"quete": q["id"], "cause": cause})
@@ -415,6 +423,9 @@ static func lancer(depart: Lancement, catalogue_du_jeu: Catalogue) -> Partie:
 			partie.cases_connues[c] = true
 	if depart.histoire != &"":
 		partie.histoire = Histoire.lancer(depart.histoire, partie)
+	# Le tableau de la capitale du jour 1 (TableauQuetes, [04]), après l'histoire : il lit
+	# la population et ne vise pas ses groupes.
+	TableauQuetes.nouvelle_semaine(partie, 1)
 	return partie
 
 
@@ -1193,6 +1204,9 @@ func _sur_aube(jour: int) -> void:
 	if _population:
 		deplacer_errants(jour)
 	_quetes_a_l_aube(jour)
+	if _population:
+		TableauQuetes.suivre_les_cibles(self)
+	TableauQuetes.nouvelle_semaine(self, jour)
 	if histoire:
 		histoire.aube(self, jour)
 	_effacer_le_vieux_butin(jour)

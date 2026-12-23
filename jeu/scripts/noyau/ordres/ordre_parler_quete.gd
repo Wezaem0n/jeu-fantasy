@@ -51,6 +51,9 @@ func verifier(partie: Partie) -> String:
 				return "Cette quête n'est plus offerte."
 			if partie.horloge.jour > int(q["accepter_avant"]):
 				return "Le donneur a trouvé quelqu'un d'autre."
+			var max_actives := int(partie.reglages.valeur("quetes.tableau.quetes_actives_max", 5))
+			if TableauQuetes.actives(partie) >= max_actives:
+				return "Tu as déjà %d quêtes en cours." % max_actives
 		"details", "negocier":
 			if q["statut"] != "offerte":
 				return "On ne discute plus : la quête est %s." % q["statut"]
@@ -71,7 +74,9 @@ func appliquer(partie: Partie) -> void:
 		"accepter":
 			q["echeance"] = partie.horloge.jour + int(q["delai_jours"])
 			q["statut"] = "acceptee"
-			if QueteJ1.salles_habitees(q).all(func(s: int) -> bool: return (q["salles_faites"] as Array).has(s)):
+			var deja := TableauQuetes.objectif_rempli(partie, q) if TableauQuetes.est_du_tableau(q) \
+				else QueteJ1.salles_habitees(q).all(func(s: int) -> bool: return (q["salles_faites"] as Array).has(s))
+			if deja:
 				q["statut"] = "objectif_rempli"
 			partie.bus.annoncer(&"quete_acceptee", {"quete": quete, "echeance": q["echeance"]})
 		"details", "negocier":

@@ -200,6 +200,8 @@ static func depuis_dict(d: Dictionary) -> Dictionary:
 	q["salles_faites"] = (q.get("salles_faites", []) as Array).map(func(s: Variant) -> int: return int(s))
 	if q.has("case_donneur"):
 		q["case_donneur"] = [int(q["case_donneur"][0]), int(q["case_donneur"][1])]
+	if q.has("cibles"):
+		q["cibles"] = (q["cibles"] as Array).map(func(g: Variant) -> int: return int(g))
 	var site: Dictionary = q["site"]
 	site["case"] = [int(site["case"][0]), int(site["case"][1])]
 	site["distance"] = int(site["distance"])
@@ -209,6 +211,8 @@ static func depuis_dict(d: Dictionary) -> Dictionary:
 		var s := salle.duplicate(true)
 		s["salle"] = int(s["salle"])
 		s["groupe"] = (s.get("groupe", []) as Array).map(func(l: Array) -> Array: return [str(l[0]), int(l[1])])
+		if s.has("groupe_id"):
+			s["groupe_id"] = int(s["groupe_id"])
 		salles.append(s)
 	site["salles"] = salles
 	return q

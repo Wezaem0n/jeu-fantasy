@@ -75,11 +75,5 @@
    }
   ]
  },
- "combat": {
-  "_source": "Maquette Combat du fil de l'interface (sources/Combat.dc.html), 22 déc. Provisoire.",
-  "titre": "Ton tour, en deux gestes",
-  "texte": "1. Déplace-toi dans la zone claire.\n2. Choisis une action en bas, puis une cible.\nDans l'ordre que tu veux. Regarde la jauge, et tape fort !",
-  "humeur": "moqueur"
- },
  "_humeurs": "Bustes de l'aubergiste (images/interface/taverne/aubergiste/) : moqueur par défaut ; hilare : mauvais jet, blague ; inquiet : mise en garde ; accueillant : bienvenue, bon jet (fil de l'interface, 22 déc.)."
 }

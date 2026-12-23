@@ -60,6 +60,10 @@ var _places: Label
 var _sources: HBoxContainer
 var _grille: GridContainer
 var _detail: Control
+var _visite: VisiteGuidee
+## Les zones de la visite guidée.
+var _feuille_porte: Control
+var _plateau_sac: Control
 
 
 func ouvrir(partie_en_cours: Partie) -> void:
@@ -68,6 +72,12 @@ func ouvrir(partie_en_cours: Partie) -> void:
 	if not _construit:
 		_construire()
 	_rafraichir()
+	if _visite == null:
+		_visite = VisiteGuidee.proposer(self, "sac", {
+			"porte": func() -> Rect2: return VisiteGuidee.zone_des([_feuille_porte]),
+			"chiffres": func() -> Rect2: return VisiteGuidee.zone_des([_chiffres]),
+			"sac": func() -> Rect2: return VisiteGuidee.zone_des([_plateau_sac]),
+			"detail": func() -> Rect2: return VisiteGuidee.zone_des([_detail])})
 
 
 ## Donne un ordre à la partie et rafraîchit l'écran. Renvoie la raison d'un refus, ou "".
@@ -194,6 +204,7 @@ func _construire_porte() -> void:
 	feuille.position = Vector2(276, 112)
 	feuille.size = Vector2(590, 740)
 	add_child(feuille)
+	_feuille_porte = feuille
 	_titre_porte = ThemeJeu.titre("", 30, ThemeJeu.BIEN)
 	_titre_porte.position = Vector2(24, 16)
 	feuille.add_child(_titre_porte)
@@ -249,6 +260,7 @@ func _construire_sac() -> void:
 	plateau.size = Vector2(660, 470)
 	plateau.custom_minimum_size = Vector2(660, 470)
 	add_child(plateau)
+	_plateau_sac = plateau
 	var c := ThemeJeu.colonne(12)
 	(p[1] as Control).add_child(c)
 	var entete := ThemeJeu.ligne(12)
@@ -389,6 +401,9 @@ func _chiffre(valeur: String, nom: String, detail: String) -> Control:
 	d.custom_minimum_size.x = 150
 	c.add_child(d)
 	boite.add_child(c)
+	var mot: String = {"Points de vie": "PV"}.get(nom, nom)
+	if not TextesPriseEnMain.infobulle(mot).is_empty():
+		TextesPriseEnMain.expliquer(boite, mot)
 	return boite
 
 

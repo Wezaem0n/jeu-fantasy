@@ -37,6 +37,14 @@ Jeu réellement lancé et joué (souris simulée, parties de 30 à 40 jours, sau
 - Reste connu : la sauvegarde après chaque ordre prend environ 35 ms (surtout la population), gardée telle quelle par sécurité.
 - **Textes et écrans relus le 23 déc.** (1600x900, 1280x1024, 1024x768) : la description d'un peuple défile dans sa carte (`ThemeJeu.defilement_de_carte`) ; Repos long et Dons sont habillés (`ThemeJeu.feuille_pleine`) ; jusqu'à 8 héros tiennent à gauche des onglets et dans l'inventaire ; en ville, les étiquettes suivent le décor et la bulle de l'aubergiste ne cache rien ; un bouton grisé reste lisible ; en combat, les attaques se grisent quand l'action est jouée.
 
+### Tutoriel et paramètres (23 déc., demande d'Alexandre ; textes Provisoires, relecture [04])
+- **Paramètres** : `scripts/ecrans/reglages_joueur.gd` (`ReglagesJoueur`, à ne pas confondre avec `Reglages`, les chiffres des règles). Ils suivent le joueur dans `user://reglages.cfg`, jamais dans une sauvegarde : plein écran (aussi F11), images par seconde, synchronisation verticale, animations réduites, vitesse et zoom de la carte, confirmation de fin de journée, conseils, dix touches à choisir. Rien n'est écrit tant que `Jeu` n'a pas appelé `charger()` (tests compris). Un nouveau paramètre = une ligne dans `DEFAUTS` et une dans `EcranParametres.PARAMETRES`. Pas de volume : le jeu n'a encore aucun son.
+- **Écran** : `ecran_parametres.gd` (onglets Paramètres, Touches, Aide), ouvert du menu, de la pause (`menu_pause.gd`, bouton Menu ou Échap) et du combat (« ? » ou Échap).
+- **Visites guidées** : `visite_guidee.gd` assombrit l'écran et éclaire une zone. Cinq visites, une seule fois chacune : interface, carte, chiffres du héros (onglet Groupe), sac, combat. Une visite = une liste d'étapes dans `donnees/textes/tutoriel_textes.json`, dont chaque « zone » est donnée par l'écran. « Revoir le tutoriel » dans les paramètres les remet toutes. En ville, les bulles de l'aubergiste prennent la suite comme avant.
+- **Livret et info-bulles** : même fichier. `TextesPriseEnMain.expliquer(controle, mot)` pose l'explication d'un mot au survol. Les info-bulles du tutoriel passent avant celles de `prise_en_main_textes.json` (qui disent « vous »).
+- **Onglet Groupe** : une fiche par héros (PV, défense, mana, niveau, XP, six caractéristiques).
+- Tests : `test_tutoriel_et_parametres` (15). Suite complète : 529 tests le 23 déc.
+
 ### Travail hors Git (dossier partagé `/mnt/project-files/`)
 Depuis le 22 déc. (décision d'Alexandre), une copie versionnée en est gardée dans `conception/` (voir `conception/LISEZMOI.md`, copie par `sh conception/synchroniser.sh`). Les originaux restent dans le dossier partagé.
 

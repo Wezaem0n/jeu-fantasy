@@ -25,9 +25,6 @@ const ACTIONS_COMMUNES := {
 }
 const ALLIES := Color("#4a7fb5")
 
-## L'aide du premier combat n'est montrée qu'une fois par lancement du jeu.
-static var aide_lue := false
-
 var joue: CombatJoue
 ## Index de l'attaque choisie pour le héros actif (-1 : la meilleure qui porte).
 var attaque_choisie: int = -1
@@ -53,7 +50,9 @@ var _message: PanelContainer
 var _texte_message: Label
 var _journal: PanelContainer
 var _texte_journal: RichTextLabel
-var _aide: Control
+var _visite: VisiteGuidee
+var _parametres: EcranParametres
+var _defilement_actions: Control
 var _bouton_finir: Button
 var _bouton_ia_tour: Button
 var _bouton_ia_tout: Button
@@ -73,7 +72,60 @@ func ouvrir(partie: Partie, ordre: OrdreCombattre) -> String:
 		_construire()
 	plan.combat = joue.combat
 	_rafraichir()
+	_proposer_la_visite()
 	return ""
+
+
+## La visite guidée du premier combat, au tour d'un héros.
+func _proposer_la_visite() -> void:
+	if _visite != null or joue.combat.est_fini() or joue.heros_actif() == null:
+		return
+	_visite = VisiteGuidee.proposer(self, "combat", {
+		"ordre": func() -> Rect2: return VisiteGuidee.zone_des(_ordre.get_children()),
+		"heros": _zone_du_heros,
+		"barre": func() -> Rect2: return VisiteGuidee.zone_des([_portrait, _nom, _details]),
+		"actions": func() -> Rect2: return VisiteGuidee.zone_des([_disponibles, _defilement_actions]),
+		"finir": func() -> Rect2: return VisiteGuidee.zone_des([_bouton_finir]),
+		"ordinateur": func() -> Rect2: return VisiteGuidee.zone_des([_bouton_ia_tour, _bouton_ia_tout])})
+
+
+## Le héros qui joue et les cases autour, sur le plan.
+func _zone_du_heros() -> Rect2:
+	var c := joue.heros_actif()
+	if c == null:
+		return Rect2()
+	var cote := plan.taille_de_case() * 5.0
+	return Rect2(plan.global_position + plan.centre_de(c.case) - Vector2(cote, cote) / 2.0, Vector2(cote, cote)) \
+		.intersection(plan.get_global_rect())
+
+
+## Le livret (page du combat) et les paramètres, par-dessus le combat.
+func _ouvrir_l_aide(onglet: String = "aide") -> void:
+	if _parametres:
+		return
+	_parametres = EcranParametres.new()
+	_parametres.z_index = 30
+	add_child(_parametres)
+	_parametres.ouvrir(onglet, "Le combat")
+	_parametres.ferme.connect(func() -> void:
+		_parametres.queue_free()
+		_parametres = null
+		_proposer_la_visite())
+
+
+## Échap annule le sort ou la manœuvre choisie, sinon ouvre les paramètres.
+func _unhandled_key_input(event: InputEvent) -> void:
+	var touche := event as InputEventKey
+	if joue == null or not touche.pressed or touche.echo or touche.keycode != KEY_ESCAPE:
+		return
+	get_viewport().set_input_as_handled()
+	if sort_choisi.is_empty() and manoeuvre_choisie.is_empty():
+		_ouvrir_l_aide("parametres")
+		return
+	sort_choisi = ""
+	manoeuvre_choisie = {}
+	plan.zone_apercu = []
+	_rafraichir()
 
 
 func _ready() -> void:
@@ -149,7 +201,10 @@ func _construire() -> void:
 	_bouton_ia_tout = _bouton_haut(droite, "Finir avec l'ordinateur", "combat_ordinateur", func() -> void:
 		joue.finir_avec_l_ia()
 		_rafraichir())
-	_bouton_haut(droite, "Journal", "onglet_journal", func() -> void: _journal.visible = not _journal.visible)
+	_bouton_haut(droite, "", "onglet_journal", func() -> void: _journal.visible = not _journal.visible).tooltip_text = "Journal du combat"
+	var aide := _bouton_haut(droite, "?", "", _ouvrir_l_aide)
+	aide.custom_minimum_size.x = 48
+	aide.tooltip_text = "L'aide du combat"
 	add_child(droite)
 
 	_journal = ThemeJeu.boite()
@@ -202,15 +257,13 @@ func _construire() -> void:
 	add_child(_message)
 
 	add_child(_construire_barre())
-	if not aide_lue:
-		_aide = _bulle_d_aide()
-		add_child(_aide)
 	_construire_fin()
 
 
 func _bouton_haut(parent: Control, texte: String, icone: String, action: Callable) -> Button:
 	var b := ThemeJeu.bouton(texte, 18)
-	b.icon = ThemeJeu.texture_icone(icone)
+	if not icone.is_empty():
+		b.icon = ThemeJeu.texture_icone(icone)
 	b.add_theme_constant_override("icon_max_width", 24)
 	b.pressed.connect(action)
 	parent.add_child(b)
@@ -239,13 +292,16 @@ func _construire_barre() -> Control:
 	_vie.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	heros.add_child(_vie)
 	_pv = ThemeJeu.texte("", 18, ThemeJeu.SUR_BOIS, true)
+	TextesPriseEnMain.expliquer(_pv, "PV")
 	heros.add_child(_pv)
 	_details = ThemeJeu.texte("", 17, ThemeJeu.SUR_BOIS_DOUX)
+	TextesPriseEnMain.expliquer(_details, "Défense")
 	heros.add_child(_details)
 	ligne.add_child(heros)
 	var milieu := ThemeJeu.colonne(4)
 	milieu.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_disponibles = ThemeJeu.texte("", 17, ThemeJeu.SUR_BOIS)
+	TextesPriseEnMain.expliquer(_disponibles, "Action bonus")
 	milieu.add_child(_disponibles)
 	var defilement := ScrollContainer.new()
 	defilement.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -254,6 +310,7 @@ func _construire_barre() -> Control:
 	defilement.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_actions = ThemeJeu.ligne(6)
 	defilement.add_child(_actions)
+	_defilement_actions = defilement
 	milieu.add_child(defilement)
 	ligne.add_child(milieu)
 	_bouton_finir = ThemeJeu.bouton_principal("Finir le tour", 30)
@@ -264,36 +321,6 @@ func _construire_barre() -> Control:
 	_bouton_finir.pressed.connect(func() -> void: _jouer(joue.finir_tour()))
 	ligne.add_child(_bouton_finir)
 	return barre
-
-
-func _bulle_d_aide() -> Control:
-	var textes: Dictionary = TextesPriseEnMain.aubergiste().get("combat", {})
-	var feuille := ThemeJeu.boite()
-	feuille.position = Vector2(24, 130)
-	feuille.custom_minimum_size.x = 430
-	var l := ThemeJeu.ligne(8)
-	var c := ThemeJeu.colonne(6)
-	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	c.add_child(ThemeJeu.titre(str(textes.get("titre", "")), 28, ThemeJeu.TEXTE))
-	var t := ThemeJeu.paragraphe(str(textes.get("texte", "")), 22, ThemeJeu.TEXTE)
-	t.add_theme_font_override("font", ThemeJeu.police_manuscrite())
-	c.add_child(t)
-	var compris := ThemeJeu.bouton("Compris", 18)
-	compris.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	compris.pressed.connect(func() -> void:
-		aide_lue = true
-		feuille.queue_free())
-	c.add_child(compris)
-	l.add_child(c)
-	var buste := TextureRect.new()
-	buste.texture = ThemeJeu.texture_aubergiste(str(textes.get("humeur", "moqueur")))
-	buste.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	buste.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	buste.custom_minimum_size = Vector2(90, 90)
-	buste.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	l.add_child(buste)
-	feuille.add_child(l)
-	return feuille
 
 
 ## La fin du combat : une feuille au centre, le bilan et « Valider ».
@@ -457,8 +484,6 @@ func _rafraichir() -> void:
 	_voile_fin.visible = combat.est_fini()
 	if combat.est_fini():
 		_cible.visible = false
-		if _aide:
-			_aide.visible = false
 		var bilan := combat.bilan()
 		_titre_fin.text = ISSUES.get(str(bilan["issue"]), str(bilan["issue"]))
 		var morts := (bilan["morts"] as Array).size()

@@ -1,0 +1,409 @@
+{
+ "_regle": "Tutoriel, livret d'aide et info-bulles (fil « Créer le tuto et les réglages », 23 déc., Provisoire, relecture [04]). Ces textes décrivent le jeu tel qu'il est codé et ne changent aucune règle. {touche:sac} est remplacé par la touche choisie par le joueur, {deplacement} par les quatre touches de la carte. Les info-bulles d'ici passent avant celles de prise_en_main_textes.json (qui disent « vous »).",
+ "visites": {
+  "interface": [
+   {
+    "titre": "Bienvenue, l'ami !",
+    "texte": "Je te montre la maison en deux minutes. « Passer » si tu connais déjà.",
+    "humeur": "accueillant"
+   },
+   {
+    "zone": "jour",
+    "titre": "Ta journée",
+    "texte": "Chaque soleil est une action, et tu en as 4 par jour. Marcher, explorer ou faire un repos court en coûte une.",
+    "humeur": "moqueur"
+   },
+   {
+    "zone": "ressources",
+    "titre": "L'or et les vivres",
+    "texte": "L'or paie tout. Hors de la ville, chaque héros mange une ration par soir : sans vivres, il s'épuise.",
+    "humeur": "inquiet"
+   },
+   {
+    "zone": "groupe",
+    "titre": "Ton groupe",
+    "texte": "La barre verte, c'est la vie (les PV). Si elle est basse, repose-toi avant de te battre.",
+    "humeur": "inquiet"
+   },
+   {
+    "zone": "onglets",
+    "titre": "Tes écrans",
+    "texte": "Ville ({touche:ville}), Carte ({touche:carte}), Groupe ({touche:groupe}), Sac ({touche:sac}) et Journal ({touche:journal}). Dans Groupe, je t'explique les chiffres de ton héros.",
+    "humeur": "accueillant"
+   },
+   {
+    "zone": "finir",
+    "titre": "Finir la journée",
+    "texte": "Plus d'actions ? Finis la journée. Les actions que tu n'as pas jouées servent à te reposer.",
+    "humeur": "accueillant"
+   },
+   {
+    "zone": "menu",
+    "titre": "Besoin d'aide ?",
+    "texte": "Dans le menu (ou avec Échap), tu trouves les paramètres, les touches et tout ce que je viens de dire.",
+    "humeur": "moqueur"
+   }
+  ],
+  "carte": [
+   {
+    "zone": "pion",
+    "titre": "C'est toi, là",
+    "texte": "Clique sur une case pour y aller. Tout ce qui est dans le contour blanc se rejoint en une seule action.",
+    "humeur": "accueillant"
+   },
+   {
+    "titre": "Regarde autour de toi",
+    "texte": "Molette pour zoomer, clic droit glissé ou {deplacement} pour bouger la carte. {touche:recentrer} te ramène sur ton groupe. Passe la souris sur une case pour savoir ce qu'il y a.",
+    "humeur": "moqueur"
+   },
+   {
+    "zone": "rapides",
+    "titre": "Ce que tu peux faire ici",
+    "texte": "Explorer cherche des lieux cachés. Le repos court soigne un peu, le repos long prend la journée et rend tout. Si un bouton est gris, la raison est écrite dessous.",
+    "humeur": "accueillant"
+   },
+   {
+    "zone": "quete",
+    "titre": "Où aller ?",
+    "texte": "Ton objectif est toujours ici. Pour une quête, tu vois aussi le dernier jour et la récompense.",
+    "humeur": "accueillant"
+   }
+  ],
+  "heros": [
+   {
+    "zone": "caracteristiques",
+    "titre": "Les six caractéristiques",
+    "texte": "10, c'est un humain ordinaire. Le petit nombre à côté est le bonus : il s'ajoute au dé à 20 faces (d20) quand le héros tente quelque chose.",
+    "humeur": "accueillant"
+   },
+   {
+    "zone": "chiffres",
+    "titre": "Vie, défense et le reste",
+    "texte": "Un ennemi te touche si son d20, plus son bonus, atteint ta défense. Le mana paie les sorts. L'XP fait monter de niveau.",
+    "humeur": "moqueur"
+   },
+   {
+    "zone": "explications",
+    "titre": "Un trou de mémoire ?",
+    "texte": "Laisse la souris sur un chiffre pour savoir ce qu'il veut dire, ou ouvre mon livret ici.",
+    "humeur": "accueillant"
+   }
+  ],
+  "sac": [
+   {
+    "zone": "porte",
+    "titre": "Ce que ton héros porte",
+    "texte": "Seul ce qui est ici sert au combat. Une arme dans le sac ne tape personne !",
+    "humeur": "hilare"
+   },
+   {
+    "zone": "chiffres",
+    "titre": "Le résultat",
+    "texte": "Change d'arme ou d'armure, et regarde bouger la défense et les dégâts.",
+    "humeur": "accueillant"
+   },
+   {
+    "zone": "sac",
+    "titre": "Le sac",
+    "texte": "Chaque objet prend de la place. Clique dessus pour le choisir.",
+    "humeur": "moqueur"
+   },
+   {
+    "zone": "detail",
+    "titre": "L'objet choisi",
+    "texte": "Ici, tu le portes, tu le donnes à un compagnon ou tu le laisses.",
+    "humeur": "accueillant"
+   }
+  ],
+  "combat": [
+   {
+    "titre": "Ton tour, en deux gestes",
+    "texte": "Déplace-toi, et joue une action. Dans l'ordre que tu veux !",
+    "humeur": "moqueur"
+   },
+   {
+    "zone": "ordre",
+    "titre": "Qui joue quand",
+    "texte": "Le plus à gauche joue maintenant. Un anneau rouge, c'est un ennemi. Un anneau bleu, un ami.",
+    "humeur": "accueillant"
+   },
+   {
+    "zone": "heros",
+    "titre": "Le terrain",
+    "texte": "Ton héros est ici. Clique dans le contour blanc pour le déplacer, ou sur un ennemi pour l'attaquer. Laisse la souris sur un ennemi : tu vois tes chances de le toucher.",
+    "humeur": "accueillant"
+   },
+   {
+    "zone": "barre",
+    "titre": "Ton héros",
+    "texte": "Sa vie, son mana s'il lance des sorts, ses cases de déplacement et sa défense.",
+    "humeur": "accueillant"
+   },
+   {
+    "zone": "actions",
+    "titre": "Tes actions",
+    "texte": "Choisis une attaque, un sort ou une ruse, puis la cible. Une « action bonus » se joue en plus de ton action.",
+    "humeur": "moqueur"
+   },
+   {
+    "zone": "finir",
+    "titre": "Fini ?",
+    "texte": "Quand tu n'as plus rien à faire, finis ton tour. Les ennemis jouent, et ça revient à toi.",
+    "humeur": "inquiet"
+   },
+   {
+    "zone": "ordinateur",
+    "titre": "Un coup de main ?",
+    "texte": "L'ordinateur peut jouer un tour ou tout le combat à ta place. Le « ? » rouvre mes explications.",
+    "humeur": "hilare"
+   }
+  ]
+ },
+ "conseils": {
+  "marcher": "À toi ! Clique sur une case dans le contour blanc pour y marcher. Une action fait avancer de deux cases en terrain facile.",
+  "entrer": "Tu es devant un lieu. Clique sur l'onglet Ville, en bas, pour voir ce que tu peux y faire.",
+  "repos": "Blessé ? Un repos court prend 1 action et soigne un peu. Un repos long prend la journée et rend tout.",
+  "retour": "C'est fait ! Retourne voir celui qui t'a donné la quête pour toucher la prime."
+ },
+ "infobulles": {
+  "Force": "Frapper fort au corps à corps, pousser, agripper.",
+  "Dextérité": "Viser à l'arc, éviter les coups, jouer tôt dans le combat.",
+  "Constitution": "Plus de points de vie, et mieux résister au poison et à la faim.",
+  "Intelligence": "La puissance des sorts du Magicien.",
+  "Sagesse": "Remarquer ce qui est caché. La puissance des sorts du Clerc et du Rôdeur.",
+  "Charisme": "Convaincre les gens. La puissance des sorts de l'Occultiste.",
+  "Bonus": "S'ajoute au d20 quand le héros tente quelque chose. 10 donne +0, 12 donne +1, 14 donne +2…",
+  "Défense": "Aussi appelée classe d'armure (CA). Un ennemi te touche si son d20, plus son bonus, atteint ce nombre.",
+  "PV": "Points de vie. À 0, le héros tombe à terre, inconscient.",
+  "Action": "Ce que tu fais à ton tour : attaquer, lancer un sort, aider…",
+  "Réaction": "Un geste hors de ton tour, déclenché par un événement, une fois par tour.",
+  "Déplacement": "Le nombre de cases que le héros peut parcourir à son tour de combat.",
+  "Journée": "4 actions par jour. Les actions non jouées servent au repos.",
+  "Camp caché": "Pas de feu : les monstres doivent te chercher, mais un combat de nuit se fait dans le noir.",
+  "Camp avec feu": "Le feu éclaire un combat de nuit, mais les monstres proches te trouvent à coup sûr.",
+  "Jauge": "Tes chances avant un combat : favorable, incertain ou défavorable. C'est une estimation.",
+  "À terre": "Un héros à 0 PV ne peut plus agir et risque de mourir. Soigne-le, ou finis vite le combat.",
+  "Épuisement": "La fatigue, de 0 à 6. Chaque niveau enlève 2 aux jets de d20 et 1 case de déplacement. À 6, le héros meurt. Mange et fais un repos long.",
+  "Donneur": "Celui qui te confie la quête. Reviens le voir pour toucher la prime.",
+  "Compagnon": "Un héros recruté qui te suit et se bat avec toi.",
+  "Gouverner": "Donner des ordres à la ville : impôts, chantiers. Il faut être en ville.",
+  "Or": "Le trésor commun du groupe et de la ville. 1 pièce d'or (po) vaut 10 pièces d'argent ou 100 pièces de cuivre.",
+  "Vivres": "Les rations que porte le groupe. Hors de la ville, chaque héros en mange une par soir.",
+  "CA": "Classe d'armure : c'est la défense. Plus elle est haute, plus il est dur de toucher le héros."
+ },
+ "commandes_souris": [
+  [
+   "Marcher, attaquer, choisir",
+   "Clic gauche"
+  ],
+  [
+   "Zoomer",
+   "Molette"
+  ],
+  [
+   "Bouger la carte ou le champ de bataille",
+   "Clic droit glissé"
+  ],
+  [
+   "Savoir ce que c'est",
+   "Laisser la souris dessus"
+  ]
+ ],
+ "livret": [
+  {
+   "titre": "La journée",
+   "intro": "« Quatre soleils, quatre actions. Après, il fait noir. »",
+   "entrees": [
+    [
+     "Marcher",
+     "Clique sur une case de la carte. Une action donne 2 points de marche : 2 cases en terrain facile, moins en forêt ou en montagne.",
+     "onglet_carte"
+    ],
+    [
+     "Explorer ici",
+     "1 action. Cherche les lieux cachés autour de toi.",
+     "action_explorer"
+    ],
+    [
+     "Repos court",
+     "1 action. Rend une partie de la vie. L'Occultiste retrouve aussi son mana.",
+     "action_repos_court"
+    ],
+    [
+     "Repos long",
+     "Toute la journée. Rend toute la vie et tout le mana.",
+     "action_repos_long"
+    ],
+    [
+     "Camp de nuit",
+     "Caché, les monstres doivent te trouver. Avec un feu, ils te voient de loin, mais tu te bats dans la lumière.",
+     "action_camp"
+    ],
+    [
+     "Finir la journée",
+     "Les actions non jouées reposent le groupe : une seule compte comme un repos court, les quatre comme un repos long.",
+     "action_finir_journee"
+    ],
+    [
+     "Les vivres",
+     "Une ration par héros et par soir hors de la ville. En ville, l'auberge nourrit le groupe.",
+     "res_vivres"
+    ]
+   ]
+  },
+  {
+   "titre": "Les chiffres du héros",
+   "intro": "« Des muscles, de la tête ou du charme. Rarement les trois. »",
+   "entrees": [
+    [
+     "Force",
+     "@",
+     "carac_force"
+    ],
+    [
+     "Dextérité",
+     "@",
+     "carac_dexterite"
+    ],
+    [
+     "Constitution",
+     "@",
+     "carac_constitution"
+    ],
+    [
+     "Intelligence",
+     "@",
+     "carac_intelligence"
+    ],
+    [
+     "Sagesse",
+     "@",
+     "carac_sagesse"
+    ],
+    [
+     "Charisme",
+     "@",
+     "carac_charisme"
+    ],
+    [
+     "Le bonus",
+     "@Bonus",
+     "de_20"
+    ],
+    [
+     "PV",
+     "@",
+     "res_vie"
+    ],
+    [
+     "Défense",
+     "@",
+     "res_defense"
+    ],
+    [
+     "Mana",
+     "@",
+     "combat_sort"
+    ],
+    [
+     "Déplacement",
+     "@",
+     "combat_foncer"
+    ],
+    [
+     "Niveau",
+     "@",
+     "action_don"
+    ],
+    [
+     "XP",
+     "@",
+     "action_don"
+    ]
+   ]
+  },
+  {
+   "titre": "Le combat",
+   "intro": "« Bouge, tape, recommence. »",
+   "entrees": [
+    [
+     "À ton tour",
+     "Tu peux te déplacer, jouer une action et parfois une action bonus, dans l'ordre que tu veux.",
+     "combat_finir_tour"
+    ],
+    [
+     "Attaquer",
+     "Clique sur un ennemi. Un arc tire de loin, une épée demande d'être à côté.",
+     "combat_epee"
+    ],
+    [
+     "Lancer un sort",
+     "Choisis le sort en bas, puis la case. La zone touchée s'allume.",
+     "combat_sort"
+    ],
+    [
+     "Esquiver",
+     "Jusqu'à ton prochain tour, les ennemis te touchent plus difficilement.",
+     "combat_esquiver"
+    ],
+    [
+     "Se désengager",
+     "Quitter un ennemi lui donne un coup gratuit. Désengage-toi d'abord pour l'éviter.",
+     "combat_degager"
+    ],
+    [
+     "Foncer",
+     "Ton déplacement est doublé pour ce tour.",
+     "combat_foncer"
+    ],
+    [
+     "À terre",
+     "@",
+     "combat_reveiller"
+    ],
+    [
+     "L'ordinateur",
+     "Il peut jouer un tour ou tout le combat à ta place.",
+     "combat_ordinateur"
+    ]
+   ]
+  },
+  {
+   "titre": "La ville et les quêtes",
+   "intro": "« Ta ville est petite, mais la bière est bonne. »",
+   "entrees": [
+    [
+     "Marchand",
+     "Il propose des quêtes, vend et achète. Lui parler ne coûte pas d'action.",
+     "lieu_marchand"
+    ],
+    [
+     "Auberge",
+     "On y recrute des compagnons. À plusieurs, on revient plus souvent vivant.",
+     "lieu_auberge"
+    ],
+    [
+     "Feu de camp",
+     "C'est là que tu gouvernes : impôts et constructions.",
+     "lieu_feu"
+    ],
+    [
+     "Une quête",
+     "Accepte-la, fais ce qu'elle demande avant le dernier jour, puis reviens voir le donneur pour la prime.",
+     "action_montrer"
+    ],
+    [
+     "Le journal",
+     "Tout ce qui s'est passé, et ce qu'on sait de la horde.",
+     "onglet_journal"
+    ]
+   ]
+  },
+  {
+   "titre": "Les mots du jeu",
+   "intro": "« Si tu ne comprends pas un mot, il est sûrement ici. »",
+   "mots": true,
+   "entrees": []
+  }
+ ]
+}

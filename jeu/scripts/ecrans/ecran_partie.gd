@@ -10,6 +10,8 @@ extends Node
 ## Il affiche ModelePartie et lui transmet les clics ; les écrans de combat, d'inventaire,
 ## de repos long, de dons et le bilan s'ouvrent par-dessus. Tout l'habillage vient de ThemeJeu.
 ##
+## Clavier : les touches de ReglagesJoueur (onglets, revenir sur le groupe) ; Échap ferme ce
+## qui est ouvert, sinon ouvre le menu de pause.
 ## Souris : clic gauche sur une case pour y marcher (une action ; recliquer pour
 ## continuer), clic droit glissé ou flèches pour bouger la carte, molette pour zoomer.
 
@@ -75,8 +77,18 @@ var _dialogue: Control
 var _dialogue_ouvert: Dictionary = {}
 ## « carte » ou « ville ».
 var _vue: String = "carte"
-## Les bulles d'aide déjà lues (« Compris » ou action faite).
-var _bulles_lues: Dictionary = {}
+## La visite guidée en cours, au-dessus de tout, ou null. Les conseils déjà lus sont dans
+## ReglagesJoueur : ils suivent le joueur d'une partie à l'autre.
+var _visite: VisiteGuidee
+var _calque_visite: CanvasLayer
+## Vrai si Échap peut fermer l'écran ouvert (sac, dons, repos long ; pas un combat).
+var _echap_ferme: bool = false
+## Les zones que montrent les visites.
+var _zone_jour: Control
+var _bouton_menu: Button
+var _zone_caracteristiques: Control
+var _zone_chiffres: Control
+var _bouton_explications: Button
 var _depart: Vector2i
 
 
@@ -151,7 +163,7 @@ func _construire() -> void:
 	_bouton_finir.offset_right = -24
 	_bouton_finir.offset_top = -100
 	_bouton_finir.offset_bottom = -28
-	_bouton_finir.pressed.connect(func() -> void: _jouer_action(modele.action_finir_journee()))
+	_bouton_finir.pressed.connect(_finir_la_journee)
 	_interface.add_child(_bouton_finir)
 	_message = ThemeJeu.etiquette()
 	_message.anchor_left = 0.5
@@ -174,6 +186,9 @@ func _construire() -> void:
 	_calque_ecrans = CanvasLayer.new()
 	_calque_ecrans.layer = 2
 	add_child(_calque_ecrans)
+	_calque_visite = CanvasLayer.new()
+	_calque_visite.layer = 3
+	add_child(_calque_visite)
 
 
 ## Le bandeau en bois du haut : jour et moment, soleils des actions, or, vivres, menu.
@@ -184,6 +199,10 @@ func _construire_bandeau() -> Control:
 	bandeau.custom_minimum_size.y = 74
 	var ligne := ThemeJeu.ligne(18)
 	bandeau.add_child(ligne)
+	_zone_jour = ThemeJeu.ligne(18)
+	_zone_jour.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	TextesPriseEnMain.expliquer(_zone_jour, "Journée")
+	ligne.add_child(_zone_jour)
 	# « Jour 1, matin » : le chiffre en Bree Serif (le 1 d'Almendra ressemble à un I).
 	var jour := ThemeJeu.ligne(0)
 	jour.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -192,31 +211,31 @@ func _construire_bandeau() -> Control:
 	jour.add_child(_jour_numero)
 	_jour = ThemeJeu.titre("", 36)
 	jour.add_child(_jour)
-	ligne.add_child(jour)
+	_zone_jour.add_child(jour)
 	_soleils = ThemeJeu.ligne(4)
 	_soleils.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ligne.add_child(_soleils)
+	_zone_jour.add_child(_soleils)
 	_reste = ThemeJeu.texte("", 19, ThemeJeu.SUR_BOIS)
 	_reste.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ligne.add_child(_reste)
+	_zone_jour.add_child(_reste)
 	var espace := Control.new()
 	espace.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ligne.add_child(espace)
-	_or = _ressource(ligne, "res_or", "Le trésor de ta ville")
-	_vivres = _ressource(ligne, "res_vivres", "Les rations que porte le groupe : une par héros et par soir hors de la ville")
+	_or = _ressource(ligne, "res_or", "Or")
+	_vivres = _ressource(ligne, "res_vivres", "Vivres")
 	var menu := ThemeJeu.bouton("Menu", 20)
 	menu.custom_minimum_size.x = 100
 	menu.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	menu.pressed.connect(func() -> void: retour_au_menu.emit())
+	menu.pressed.connect(_ouvrir.bind("pause"))
+	_bouton_menu = menu
 	ligne.add_child(menu)
 	return bandeau
 
 
-func _ressource(parent: Control, icone: String, aide: String) -> Label:
+func _ressource(parent: Control, icone: String, mot: String) -> Label:
 	var l := ThemeJeu.ligne(6)
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	l.tooltip_text = aide
-	l.mouse_filter = Control.MOUSE_FILTER_PASS
+	TextesPriseEnMain.expliquer(l, mot)
 	var ic := ThemeJeu.icone(icone, 28, ThemeJeu.CHOISI)
 	if ic:
 		l.add_child(ic)
@@ -244,7 +263,7 @@ func _construire_onglets() -> Control:
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		b.custom_minimum_size = Vector2(80, 104)
-		b.tooltip_text = o[1]
+		b.tooltip_text = _aide_de_l_onglet(o)
 		b.pressed.connect(_choisir_onglet.bind(o[0]))
 		var c := ThemeJeu.colonne(0)
 		c.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -263,6 +282,11 @@ func _construire_onglets() -> Control:
 		ligne.add_child(b)
 		_onglets[o[0]] = b
 	return ligne
+
+
+## « Sac (I) » : le nom de l'onglet et sa touche.
+func _aide_de_l_onglet(o: Array) -> String:
+	return "%s (%s)" % [o[1], ReglagesJoueur.nom_de_touche(ReglagesJoueur.touche(o[0]))]
 
 
 ## La ville : le décor plein écran et une étiquette par lieu.
@@ -355,7 +379,7 @@ func _rafraichir() -> void:
 	_info.visible = false
 	_calque.rafraichir()
 	if partie.position != _depart:
-		_bulles_lues["marcher"] = true
+		ReglagesJoueur.marquer_lu("marcher")
 	# Le dialogue ouvert suit la partie (un achat retire l'objet de la liste…).
 	# La succession et l'héritage réglés, leur dialogue se ferme de lui-même.
 	var genre_ouvert := str(_dialogue_ouvert.get("genre", ""))
@@ -376,6 +400,47 @@ func _rafraichir() -> void:
 		_ouvrir_dialogue({"genre": "chef"})
 	elif not partie.chef_a_choisir and not partie.heritage_a_choisir.is_empty() and _dialogue_ouvert.get("genre", "") != "heritage":
 		_ouvrir_dialogue({"genre": "heritage"})
+	else:
+		_proposer_la_visite()
+
+
+# --- Visites guidées --------------------------------------------------------------------
+
+## La prochaine visite à faire ici : l'interface d'abord, puis la carte la première fois
+## qu'on la voit, et les chiffres du héros à la première ouverture de l'onglet Groupe.
+func _proposer_la_visite() -> void:
+	if _visite != null or _ecran_ouvert != null:
+		return
+	if not _dialogue_ouvert.is_empty():
+		if str(_dialogue_ouvert.get("genre", "")) == "groupe":
+			_visite = VisiteGuidee.proposer(_calque_visite, "heros", {
+				"caracteristiques": func() -> Rect2: return VisiteGuidee.zone_des([_zone_caracteristiques]),
+				"chiffres": func() -> Rect2: return VisiteGuidee.zone_des([_zone_chiffres]),
+				"explications": func() -> Rect2: return VisiteGuidee.zone_des([_bouton_explications])})
+	else:
+		_visite = VisiteGuidee.proposer(_calque_visite, "interface", {
+			"jour": func() -> Rect2: return VisiteGuidee.zone_des([_zone_jour]),
+			"ressources": func() -> Rect2: return VisiteGuidee.zone_des([_or.get_parent(), _vivres.get_parent()]),
+			"groupe": func() -> Rect2: return VisiteGuidee.zone_des(_groupe.get_children()),
+			"onglets": func() -> Rect2: return VisiteGuidee.zone_des(_onglets.values()),
+			"finir": func() -> Rect2: return VisiteGuidee.zone_des([_bouton_finir]),
+			"menu": func() -> Rect2: return VisiteGuidee.zone_des([_bouton_menu])})
+		if _visite == null and _vue == "carte":
+			_visite = VisiteGuidee.proposer(_calque_visite, "carte", {
+				"pion": _zone_du_pion,
+				"rapides": func() -> Rect2: return VisiteGuidee.zone_des(_rapides.get_children()),
+				"quete": func() -> Rect2: return VisiteGuidee.zone_des([_quete])})
+	if _visite:
+		_visite.finie.connect(func() -> void:
+			_visite = null
+			_rafraichir())
+		_rafraichir_bulle()
+
+
+## Le groupe et les cases autour, à l'écran.
+func _zone_du_pion() -> Rect2:
+	var centre := _pion.get_global_transform_with_canvas().origin
+	return Rect2(centre - Vector2(150, 130), Vector2(300, 260))
 
 
 func _rafraichir_bandeau() -> void:
@@ -569,7 +634,9 @@ func _rafraichir_onglets() -> void:
 	var ville: Button = _onglets["ville"]
 	var lieu := modele.lieu_ici()
 	ville.disabled = not partie.en_ville() and lieu.is_empty()
-	ville.tooltip_text = "Ville" if partie.en_ville() else str(lieu.get("nom", "Ville")) if not lieu.is_empty() \
+	for o: Array in ONGLETS:
+		(_onglets[o[0]] as Button).tooltip_text = _aide_de_l_onglet(o)
+	ville.tooltip_text = _aide_de_l_onglet(ONGLETS[0]) if partie.en_ville() else str(lieu.get("nom", "Ville")) if not lieu.is_empty() \
 		else "Ta ville est loin : marche jusqu'à elle."
 	ville.modulate.a = 0.55 if ville.disabled else 1.0
 
@@ -629,12 +696,12 @@ func _lieu_guide_en_ville() -> String:
 # --- Bulles d'aide ------------------------------------------------------------------------
 
 ## Une bulle à la fois : en ville, l'aubergiste montre le prochain lieu ; sur la carte,
-## les conseils de [04] (marcher, se reposer, rendre la quête) tant qu'ils ne sont pas lus.
+## les conseils (marcher, entrer, se reposer, rendre la quête) tant qu'ils ne sont pas lus.
 func _rafraichir_bulle() -> void:
 	if _bulle:
 		_bulle.queue_free()
 		_bulle = null
-	if _ecran_ouvert != null or not _dialogue_ouvert.is_empty():
+	if _visite != null or _ecran_ouvert != null or not _dialogue_ouvert.is_empty() or not bool(ReglagesJoueur.valeur("conseils")):
 		return
 	if _vue == "ville":
 		var lieu := _lieu_guide_en_ville()
@@ -650,10 +717,7 @@ func _rafraichir_bulle() -> void:
 	var id := _bulle_de_la_carte()
 	if id.is_empty():
 		return
-	var texte := ""
-	for b: Dictionary in TextesPriseEnMain.bulles():
-		if str(b.get("id", "")) == id:
-			texte = str(b.get("texte", ""))
+	var texte := TextesPriseEnMain.conseil(id)
 	if texte.is_empty():
 		return
 	_bulle = _bulle_conseil(id, texte)
@@ -692,10 +756,12 @@ func _bulle_de_la_carte() -> String:
 		candidates.append("retour")
 	if partie.groupe.any(func(p: Personnage) -> bool: return not p.mort and p.pv < p.pv_max):
 		candidates.append("repos")
+	if not partie.en_ville() and not modele.lieu_ici().is_empty():
+		candidates.append("entrer")
 	if partie.position == _depart:
 		candidates.append("marcher")
 	for id in candidates:
-		if not _bulles_lues.has(id):
+		if ReglagesJoueur.a_lire(id):
 			return id
 	return ""
 
@@ -739,7 +805,7 @@ func _bulle_conseil(id: String, texte: String) -> Control:
 	var compris := ThemeJeu.bouton("Compris", 18)
 	compris.size_flags_horizontal = Control.SIZE_SHRINK_END
 	compris.pressed.connect(func() -> void:
-		_bulles_lues[id] = true
+		ReglagesJoueur.marquer_lu(id)
 		_rafraichir_bulle())
 	c.add_child(compris)
 	feuille.add_child(c)
@@ -751,12 +817,20 @@ func _bulle_conseil(id: String, texte: String) -> Control:
 func _jouer_action(action: Dictionary) -> void:
 	if action.has("ordre"):
 		if action["ordre"] is OrdreSeReposer:
-			_bulles_lues["repos"] = true
+			ReglagesJoueur.marquer_lu("repos")
 		modele.donner(action["ordre"])
 	elif str(action["ecran"]) == "attaquer":
 		_ouvrir_dialogue({"genre": "attaquer"})
 	else:
 		_ouvrir(str(action["ecran"]))
+
+
+## Finir la journée ; s'il reste des actions, on demande d'abord (paramètre du joueur).
+func _finir_la_journee() -> void:
+	if modele.partie.horloge.actions_restantes() > 0 and bool(ReglagesJoueur.valeur("confirmer_fin_journee")):
+		_ouvrir_dialogue({"genre": "finir"})
+	else:
+		_jouer_action(modele.action_finir_journee())
 
 
 func _choisir_onglet(nom: String) -> void:
@@ -848,6 +922,9 @@ func _ouvrir_dialogue(quoi: Dictionary) -> void:
 		"journal":
 			titre = "Journal"
 			icone = "onglet_journal"
+		"finir":
+			titre = "Finir la journée ?"
+			icone = "action_finir_journee"
 	var voile := ColorRect.new()
 	voile.color = ThemeJeu.VOILE
 	voile.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -886,6 +963,9 @@ func _ouvrir_dialogue(quoi: Dictionary) -> void:
 			_contenu_groupe(corps)
 		"journal":
 			_contenu_journal(corps, defilement)
+		"finir":
+			defilement.custom_minimum_size.y = 170
+			_contenu_finir(corps)
 		_:
 			var rien := true
 			for s in sections:
@@ -903,6 +983,31 @@ func _ouvrir_dialogue(quoi: Dictionary) -> void:
 		_bulle.queue_free()
 		_bulle = null
 	_rafraichir_onglets()
+	if genre == "groupe":
+		_proposer_la_visite()
+
+
+func _contenu_finir(corps: VBoxContainer) -> void:
+	var n := modele.partie.horloge.actions_restantes()
+	corps.add_child(ThemeJeu.paragraphe("Il te reste %s aujourd'hui. Si tu finis maintenant, le groupe s'en sert pour se reposer." \
+		% ("1 action" if n == 1 else "%d actions" % n), 21, ThemeJeu.TEXTE))
+	var l := ThemeJeu.ligne(14)
+	var oui := ThemeJeu.bouton_principal("Finir la journée", 24)
+	oui.custom_minimum_size.x = 260
+	oui.pressed.connect(func() -> void:
+		_fermer_dialogue(false)
+		_jouer_action(modele.action_finir_journee()))
+	l.add_child(oui)
+	var non := ThemeJeu.bouton("Continuer la journée", 20)
+	non.pressed.connect(_fermer_dialogue)
+	l.add_child(non)
+	var jamais := ThemeJeu.bouton("Finir, et ne plus demander", 20)
+	jamais.pressed.connect(func() -> void:
+		ReglagesJoueur.regler("confirmer_fin_journee", false)
+		_fermer_dialogue(false)
+		_jouer_action(modele.action_finir_journee()))
+	l.add_child(jamais)
+	corps.add_child(l)
 
 
 func _titre_de_section(s: Dictionary) -> String:
@@ -934,21 +1039,83 @@ func _ligne_d_action(action: Dictionary) -> Control:
 
 
 func _contenu_groupe(corps: VBoxContainer) -> void:
-	var lignes := modele.lignes_du_groupe()
+	var aide := ThemeJeu.bouton("Que veulent dire ces chiffres ?", 18)
+	aide.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	aide.pressed.connect(func() -> void: _ouvrir_parametres("aide", "Les chiffres du héros"))
+	corps.add_child(aide)
+	_bouton_explications = aide
 	for i in modele.partie.groupe.size():
-		var p: Personnage = modele.partie.groupe[i]
-		var l := ThemeJeu.ligne(14)
-		l.add_child(ThemeJeu.medaillon(ImagesCombat.portrait_de(p), 64, ThemeJeu.CHOISI))
-		var t := ThemeJeu.paragraphe(lignes[i] if i < lignes.size() else p.nom, 20, ThemeJeu.TEXTE)
-		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		l.add_child(t)
-		corps.add_child(l)
+		var fiche := _fiche_du_heros(modele.partie.groupe[i])
+		corps.add_child(fiche["fiche"])
+		if i == 0:
+			_zone_caracteristiques = fiche["caracteristiques"]
+			_zone_chiffres = fiche["chiffres"]
 	for s: Dictionary in modele.sections():
 		if str(s.get("id", "")) != "journee":
 			continue
 		for action: Dictionary in s["actions"]:
 			if str(action.get("ecran", "")) == "dons":
 				corps.add_child(_ligne_d_action(action))
+
+
+const NOMS_CARACTERISTIQUES := {"force": "Force", "dexterite": "Dextérité", "constitution": "Constitution",
+	"intelligence": "Intelligence", "sagesse": "Sagesse", "charisme": "Charisme"}
+
+
+## La fiche d'un héros : portrait, nom, ses chiffres et ses six caractéristiques, chacun
+## expliqué au survol. Rend {fiche, chiffres, caracteristiques}.
+func _fiche_du_heros(p: Personnage) -> Dictionary:
+	var partie := modele.partie
+	var l := ThemeJeu.ligne(16)
+	var portrait := ThemeJeu.medaillon(ImagesCombat.portrait_de(p), 96, ThemeJeu.MAL if p.mort or p.pv <= 0 else ThemeJeu.CHOISI)
+	portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.add_child(portrait)
+	var c := ThemeJeu.colonne(8)
+	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.add_child(c)
+	var classe := modele.catalogue.fiche(p.classe).nom if modele.catalogue.a(p.classe) else ""
+	var etat := ", mort" if p.mort else ", à terre" if p.pv <= 0 else ""
+	c.add_child(ThemeJeu.manuscrit("%s, %s%s" % [p.nom, classe, etat], 28, ThemeJeu.TEXTE))
+	var combattant := Combattant.depuis_personnage(p, partie.catalogue, partie.reglages)
+	var chiffres := ThemeJeu.ligne(10)
+	chiffres.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	chiffres.add_child(_chiffre_du_heros("PV", "%d / %d" % [p.pv, p.pv_max], "res_vie"))
+	chiffres.add_child(_chiffre_du_heros("Défense", str(combattant.ca()), "res_defense"))
+	var reserve := Mana.reserve(p, partie.catalogue, partie.reglages)
+	if reserve > 0:
+		chiffres.add_child(_chiffre_du_heros("Mana", "%d / %d" % [Mana.disponible(p, partie.catalogue, partie.reglages), reserve], "combat_sort"))
+	chiffres.add_child(_chiffre_du_heros("Niveau", str(p.niveau), ""))
+	var suivant := Progression.xp_pour_niveau(p.niveau + 1)
+	chiffres.add_child(_chiffre_du_heros("XP", "%d / %d" % [p.xp, suivant] if suivant > p.xp else str(p.xp), ""))
+	if p.epuisement > 0:
+		chiffres.add_child(_chiffre_du_heros("Épuisement", str(p.epuisement), ""))
+	c.add_child(chiffres)
+	var caracs := ThemeJeu.ligne(10)
+	caracs.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	for id: String in Personnage.CARACTERISTIQUES:
+		caracs.add_child(_chiffre_du_heros(NOMS_CARACTERISTIQUES[id],
+			"%d (%+d)" % [int(p.caracteristiques[id]), p.modificateur(id)], "carac_" + id))
+	c.add_child(caracs)
+	return {"fiche": l, "chiffres": chiffres, "caracteristiques": caracs}
+
+
+func _chiffre_du_heros(mot: String, valeur: String, icone: String) -> Control:
+	var boite := PanelContainer.new()
+	boite.custom_minimum_size.x = 150
+	boite.add_theme_stylebox_override("panel", ThemeJeu.cadre(Color(ThemeJeu.TEXTE_DOUX, 0.12), Color.TRANSPARENT, 8, 0, 6.0))
+	TextesPriseEnMain.expliquer(boite, mot)
+	var l := ThemeJeu.ligne(8)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ic := ThemeJeu.icone(icone, 26, ThemeJeu.TITRE) if not icone.is_empty() else null
+	if ic:
+		l.add_child(ic)
+	var c := ThemeJeu.colonne(-4)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_child(ThemeJeu.chiffre(valeur, 21, ThemeJeu.TEXTE))
+	c.add_child(ThemeJeu.texte(mot, 16, ThemeJeu.TEXTE_DOUX))
+	l.add_child(c)
+	boite.add_child(l)
+	return boite
 
 
 func _contenu_journal(corps: VBoxContainer, defilement: ScrollContainer) -> void:
@@ -979,6 +1146,30 @@ func _fermer_dialogue(rafraichir: bool = true) -> void:
 
 
 # --- Carte -----------------------------------------------------------------------------
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	var touche := event as InputEventKey
+	if modele == null or not touche.pressed or touche.echo:
+		return
+	if touche.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		if _ecran_ouvert != null:
+			if _echap_ferme:
+				_fermer()
+		elif not _dialogue_ouvert.is_empty():
+			if not str(_dialogue_ouvert.get("genre", "")) in ["chef", "heritage"]:
+				_fermer_dialogue()
+		else:
+			_ouvrir("pause")
+		return
+	var action := ReglagesJoueur.action_de(touche)
+	if action.is_empty() or _ecran_ouvert != null or str(_dialogue_ouvert.get("genre", "")) in ["chef", "heritage"]:
+		return
+	if action == "recentrer" and _vue == "carte":
+		_centrer()
+	elif _onglets.has(action) and not (_onglets[action] as Button).disabled:
+		_choisir_onglet(action)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _ecran_ouvert != null or modele == null or _vue != "carte" or _dialogue != null:
@@ -1069,19 +1260,28 @@ func _ouvrir(nom: String) -> void:
 		"inventaire":
 			var e := EcranInventaire.new()
 			_poser(e)
+			_echap_ferme = true
 			e.ouvrir(modele.partie)
 			e.ferme.connect(_fermer)
 		"repos_long":
 			var e := EcranReposLong.new()
 			_poser(e, true)
+			_echap_ferme = true
 			e.ouvrir(modele.partie)
 			e.repos_termine.connect(_fermer)
-			_bulles_lues["repos"] = true
+			ReglagesJoueur.marquer_lu("repos")
 		"dons":
 			var e := EcranDons.new()
 			_poser(e)
+			_echap_ferme = true
 			e.ouvrir(modele.partie)
 			e.ferme.connect(_fermer)
+		"pause":
+			var e := MenuPause.new()
+			_poser(e, false, false)
+			e.ferme.connect(_fermer)
+			e.parametres.connect(_ouvrir_parametres)
+			e.menu_principal.connect(func() -> void: retour_au_menu.emit())
 		"bilan":
 			_poser(_ecran_bilan())
 		"histoire_intrigue":
@@ -1092,6 +1292,15 @@ func _ouvrir(nom: String) -> void:
 			var choix := ModeleHistoire.choix(modele.partie)
 			if not choix.is_empty():
 				_ouvrir_histoire({"genre": "evenement", "id": choix[0]["id"]})
+
+
+## Les paramètres, les touches ou une page du livret, par-dessus la partie.
+func _ouvrir_parametres(onglet: String, page: String = "") -> void:
+	_fermer_dialogue(false)
+	var e := EcranParametres.new()
+	_poser(e)
+	e.ouvrir(onglet, page)
+	e.ferme.connect(_fermer)
 
 
 ## Un écran de l'histoire (EcranHistoire) au-dessus de la partie.
@@ -1125,6 +1334,10 @@ func _ouvrir_combat(ordre: OrdreCombattre) -> void:
 
 func _poser(ecran: Control, avec_annuler: bool = false, couvrant: bool = true) -> void:
 	_fermer_sans_rafraichir()
+	if _visite:
+		# Interrompue par un écran : elle n'est pas lue, elle reviendra.
+		_visite.queue_free()
+		_visite = null
 	if _bulle:
 		_bulle.queue_free()
 		_bulle = null
@@ -1144,6 +1357,7 @@ func _poser(ecran: Control, avec_annuler: bool = false, couvrant: bool = true) -
 		annuler.pressed.connect(_fermer)
 		fond.add_child(annuler)
 	_ecran_ouvert = fond
+	_echap_ferme = false
 	_ecran_couvrant = couvrant
 	_cacher_ce_qui_est_couvert()
 

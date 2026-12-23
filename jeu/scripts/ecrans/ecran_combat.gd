@@ -365,7 +365,9 @@ func _survoler(case_plan: Vector2i) -> void:
 		return
 	var chance := ""
 	var note := ""
-	if c and occupant.camp != c.camp:
+	if c and occupant.camp != c.camp and not _peut_encore_attaquer(c):
+		note = "Tu as déjà joué ton action ce tour."
+	elif c and occupant.camp != c.camp:
 		var index := attaque_choisie if attaque_choisie >= 0 else joue.meilleure_attaque_contre(c, occupant)
 		if index >= 0 and joue.combat._peut_viser(c, occupant, c.attaques[index]):
 			var attaque: Dictionary = c.attaques[index]
@@ -377,6 +379,10 @@ func _survoler(case_plan: Vector2i) -> void:
 		else:
 			note = "Hors de portée : approche-toi."
 	_montrer_cible(case_plan, occupant.nom, [occupant], note, chance)
+
+
+static func _peut_encore_attaquer(c: Combattant) -> bool:
+	return c.actions > 0 or c.attaques_restantes > 0
 
 
 func _montrer_cible(case_plan: Vector2i, titre: String, qui: Array, note: String, chance: String) -> void:
@@ -523,10 +529,12 @@ func _rafraichir_barre(c: Combattant) -> void:
 		dispo.append("encore %d attaque%s" % [c.attaques_restantes, "s" if c.attaques_restantes > 1 else ""])
 	_disponibles.text = "      ".join(dispo)
 
+	# L'action jouée, les attaques se grisent comme les sorts.
+	var peut_attaquer := _peut_encore_attaquer(c)
 	for i in c.attaques.size():
 		var attaque: Dictionary = c.attaques[i]
 		var index := i
-		_jeton_action(_icone_attaque(attaque), str(attaque.get("nom", "Attaque")), i == attaque_choisie, true,
+		_jeton_action(_icone_attaque(attaque), str(attaque.get("nom", "Attaque")), i == attaque_choisie and peut_attaquer, peut_attaquer,
 			func() -> void:
 				attaque_choisie = index if attaque_choisie != index else -1
 				sort_choisi = ""

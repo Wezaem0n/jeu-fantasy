@@ -30,6 +30,8 @@ const LIEUX_DE_LA_VILLE := [
 	{"id": "marchand", "nom": "Marchand", "icone": "lieu_marchand", "ancre": Vector2(400, 668),
 		"sections": ["quetes", "marchand", "vendre"]},
 ]
+## Largeur libre à gauche des onglets, pour les fiches du groupe.
+const PLACE_DU_GROUPE := 530.0
 const DECOR_VILLE := "res://images/interface/taverne/decors/ville.jpg"
 
 var modele: ModelePartie
@@ -300,6 +302,10 @@ func _construire_ville() -> Control:
 		b.add_child(l)
 		vue.add_child(b)
 		_etiquettes_ville[lieu["id"]] = {"bouton": b, "sous": sous, "ancre": lieu["ancre"]}
+	vue.resized.connect(func() -> void:
+		if modele and _vue == "ville":
+			_placer_les_etiquettes()
+			_rafraichir_bulle())
 	return vue
 
 
@@ -480,8 +486,16 @@ func _rafraichir_rapides() -> void:
 func _rafraichir_groupe() -> void:
 	for enfant in _groupe.get_children():
 		enfant.queue_free()
+	# Jusqu'à 8 héros tiennent à gauche des onglets : à deux, de grandes fiches ; à trois ou
+	# quatre, de petites ; au-delà, le portrait, la jauge et les points de vie (le reste au survol).
+	var nombre := modele.partie.groupe.size()
+	_groupe.add_theme_constant_override("separation", 16 if nombre <= 2 else 6)
 	for p in modele.partie.groupe:
 		var fiche := ThemeJeu.etiquette()
+		if nombre > 2:
+			_petite_fiche(fiche, p, nombre)
+			_groupe.add_child(fiche)
+			continue
 		fiche.custom_minimum_size = Vector2(230, 80)
 		var l := ThemeJeu.ligne(10)
 		var anneau := ThemeJeu.MAL if p.mort or p.pv <= 0 else ThemeJeu.CHOISI
@@ -497,6 +511,44 @@ func _rafraichir_groupe() -> void:
 		fiche.add_child(l)
 		fiche.tooltip_text = _ligne_du_heros(p)
 		_groupe.add_child(fiche)
+
+
+func _petite_fiche(fiche: PanelContainer, p: Personnage, nombre: int) -> void:
+	var serree := nombre > 4
+	var tombe := p.mort or p.pv <= 0
+	var large := floorf((PLACE_DU_GROUPE - 6.0 * (nombre - 1)) / nombre)
+	fiche.custom_minimum_size = Vector2(large, 80)
+	fiche.size_flags_vertical = Control.SIZE_SHRINK_END
+	var cadre := fiche.get_theme_stylebox("panel").duplicate() as StyleBox
+	cadre.content_margin_left = 5
+	cadre.content_margin_right = 5
+	fiche.add_theme_stylebox_override("panel", cadre)
+	fiche.tooltip_text = _ligne_du_heros(p)
+	var c := ThemeJeu.colonne(2)
+	c.alignment = BoxContainer.ALIGNMENT_CENTER
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var portrait := ThemeJeu.medaillon(ImagesCombat.portrait_de(p), 40, ThemeJeu.MAL if tombe else ThemeJeu.CHOISI)
+	portrait.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var points := ThemeJeu.texte("mort" if p.mort else "à terre" if tombe else str(p.pv) if serree
+		else "%d / %d PV" % [p.pv, p.pv_max], 15, ThemeJeu.MAL if tombe else ThemeJeu.TEXTE)
+	points.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var jauge := ThemeJeu.jauge(p.pv, p.pv_max, Vector2(large - 16.0, 9))
+	if serree:
+		c.add_child(portrait)
+		c.add_child(jauge)
+		c.add_child(points)
+	else:
+		var haut := ThemeJeu.ligne(4)
+		haut.add_child(portrait)
+		var nom := ThemeJeu.manuscrit(p.nom, 20, ThemeJeu.TEXTE)
+		nom.clip_text = true
+		nom.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		haut.add_child(nom)
+		c.add_child(haut)
+		c.add_child(jauge)
+		c.add_child(points)
+	fiche.add_child(c)
 
 
 func _ligne_du_heros(p: Personnage) -> String:
@@ -543,8 +595,26 @@ func _rafraichir_ville() -> void:
 		var b: Button = _etiquettes_ville[id]["bouton"]
 		ThemeJeu.styler_carte(b, id == guide)
 		b.custom_minimum_size.x = maxf(250.0, (b.get_child(0) as Control).get_combined_minimum_size().x + 26.0)
-		var ancre: Vector2 = _etiquettes_ville[id]["ancre"]
-		b.position = Vector2(ancre.x - b.custom_minimum_size.x / 2.0, ancre.y)
+	_placer_les_etiquettes()
+
+
+## Les étiquettes suivent le décor : il couvre toute la vue, donc il grandit et se recentre
+## quand la fenêtre n'a pas la forme 16/9 pour laquelle les ancres sont notées.
+func _placer_les_etiquettes() -> void:
+	var vue := _taille_de_la_vue()
+	var decor := Vector2(1600, 900)
+	if ResourceLoader.exists(DECOR_VILLE):
+		decor = (load(DECOR_VILLE) as Texture2D).get_size()
+	var echelle := maxf(vue.x / decor.x, vue.y / decor.y) / maxf(1600.0 / decor.x, 900.0 / decor.y)
+	for id: String in _etiquettes_ville:
+		var b: Button = _etiquettes_ville[id]["bouton"]
+		var ancre: Vector2 = (_etiquettes_ville[id]["ancre"] - Vector2(800, 450)) * echelle + vue / 2.0
+		var large := b.custom_minimum_size.x
+		b.position = Vector2(clampf(ancre.x - large / 2.0, 16.0, maxf(16.0, vue.x - large - 16.0)), ancre.y)
+
+
+func _taille_de_la_vue() -> Vector2:
+	return _vue_ville.size if _vue_ville.size.x > 0.0 else Vector2(1600, 900)
 
 
 ## Le lieu de la ville que l'aubergiste montre (premiers pas), ou "".
@@ -573,9 +643,7 @@ func _rafraichir_bulle() -> void:
 			if str(b.get("lieu", "")) == lieu and not lieu.is_empty():
 				var etiquette: Button = _etiquettes_ville.get(lieu, {}).get("bouton")
 				_bulle = _bulle_aubergiste(str(b["titre"]), str(b["texte"]), str(b.get("humeur", "moqueur")))
-				_bulle.position = etiquette.position + Vector2(etiquette.custom_minimum_size.x + 36, -10)
-				if _bulle.position.x + 400 > 1580:
-					_bulle.position = etiquette.position + Vector2(-20, etiquette.custom_minimum_size.y + 24)
+				_bulle.position = _place_de_la_bulle(etiquette)
 				_interface.add_child(_bulle)
 				return
 		return
@@ -590,6 +658,31 @@ func _rafraichir_bulle() -> void:
 		return
 	_bulle = _bulle_conseil(id, texte)
 	_interface.add_child(_bulle)
+
+
+## Où poser la bulle de l'aubergiste : à droite, à gauche, au-dessus ou au-dessous du lieu,
+## la première place qui ne cache ni un autre lieu, ni la quête, ni la barre du bas.
+func _place_de_la_bulle(etiquette: Button) -> Vector2:
+	var taille := Vector2(390, 168)
+	var vue := _taille_de_la_vue()
+	var lieu := Rect2(etiquette.position, etiquette.custom_minimum_size)
+	var permis := Rect2(8, 84, vue.x - 16, vue.y - 84 - 124)
+	var pris: Array[Rect2] = [Rect2(24, 92, 372, 190)]
+	for id: String in _etiquettes_ville:
+		var b: Button = _etiquettes_ville[id]["bouton"]
+		pris.append(Rect2(b.position, b.custom_minimum_size))
+	var places: Array[Vector2] = []
+	for y: float in [-10.0, lieu.size.y - taille.y + 10.0, -taille.y]:
+		places.append(lieu.position + Vector2(lieu.size.x + 36, y))
+		places.append(lieu.position + Vector2(-taille.x - 20, y))
+	for x: float in [0.0, lieu.size.x - taille.x, -taille.x + 40.0]:
+		places.append(lieu.position + Vector2(x, lieu.size.y + 16))
+		places.append(lieu.position + Vector2(x, -taille.y - 3))
+	for place in places:
+		var r := Rect2(place, taille)
+		if permis.encloses(r) and not pris.any(func(autre: Rect2) -> bool: return autre.intersects(r)):
+			return place
+	return places[0].clamp(permis.position, permis.end - taille)
 
 
 func _bulle_de_la_carte() -> String:
@@ -825,7 +918,7 @@ func _ligne_d_action(action: Dictionary) -> Control:
 	var b := ThemeJeu.bouton(str(action["texte"]), 19)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.clip_text = true
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var raison := str(action["raison"])
 	b.disabled = not raison.is_empty()
 	b.tooltip_text = raison

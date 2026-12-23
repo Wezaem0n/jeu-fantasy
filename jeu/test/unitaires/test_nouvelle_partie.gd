@@ -141,3 +141,23 @@ func test_la_police_du_jeu_passe_les_parents_sans_theme() -> void:
 	var texte := Label.new()
 	parent.add_child(texte)
 	assert_eq(texte.get_theme_font("font"), ThemeJeu.theme().get_font("font", "Label") if ThemeJeu.theme().has_font("font", "Label") else ThemeJeu.theme().default_font)
+
+
+## Toute la description d'un peuple se lit (« Vision dans le noir » du nain) : elle tient dans
+## la carte ou elle défile, et cliquer sur le texte choisit toujours le peuple.
+func test_la_description_d_un_peuple_n_est_jamais_coupee() -> void:
+	ThemeJeu.poser_partout()
+	var ecran := EcranNouvellePartie.new()
+	ecran.modele = ModeleNouvellePartie.new(catalogue)
+	add_child_autofree(ecran)
+	ecran._aller_a(1)
+	await wait_process_frames(2)
+	var textes := ecran.find_children("*", "Label", true, false).filter(func(l: Label) -> bool:
+		return l.text == "Vision dans le noir" and not l.is_queued_for_deletion())
+	assert_eq(textes.size(), 1)
+	var parent: Node = textes[0].get_parent()
+	while parent and not parent is ScrollContainer:
+		parent = parent.get_parent()
+	assert_not_null(parent, "la description défile")
+	assert_eq((parent as ScrollContainer).mouse_filter, Control.MOUSE_FILTER_PASS, "le clic passe à la carte")
+	assert_eq((parent as ScrollContainer).vertical_scroll_mode, ScrollContainer.SCROLL_MODE_AUTO)

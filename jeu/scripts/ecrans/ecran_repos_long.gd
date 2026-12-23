@@ -3,7 +3,7 @@ extends Control
 ## Le repos long : chaque héros qui prépare ses sorts (Magicien, [03]) choisit ceux de son
 ## grimoire qu'il aura en main jusqu'au prochain repos long, puis le groupe se repose
 ## (OrdreSeReposer « long » avec les préparations). Il ne touche la partie qu'au moment de
-## se reposer ; signal repos_termine ensuite. Construit en code, sans thème.
+## se reposer ; signal repos_termine ensuite. Construit en code.
 
 signal repos_termine()
 
@@ -71,36 +71,22 @@ func _ready() -> void:
 
 func _construire() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var fond := ColorRect.new()
-	fond.color = Color(0.12, 0.12, 0.14)
-	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(fond)
-	var marges := MarginContainer.new()
-	marges.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for cote in ["left", "right", "top", "bottom"]:
-		marges.add_theme_constant_override("margin_" + cote, 24)
-	add_child(marges)
-	var colonne := VBoxContainer.new()
-	colonne.add_theme_constant_override("separation", 10)
-	marges.add_child(colonne)
-	var titre := Label.new()
-	titre.text = "Repos long"
-	titre.add_theme_font_size_override("font_size", 24)
-	colonne.add_child(titre)
-	var aide := Label.new()
-	aide.text = "Repos long : 4 actions. Le mana revient en entier. Chaque lanceur prépare les sorts de son grimoire qu'il pourra lancer jusqu'au prochain repos long ; les tours de magie restent toujours disponibles."
-	aide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	colonne.add_child(aide)
-	_liste = VBoxContainer.new()
-	_liste.add_theme_constant_override("separation", 8)
-	colonne.add_child(_liste)
-	var bouton := Button.new()
-	bouton.text = "Se reposer (4 actions)"
+	var page := ThemeJeu.feuille_pleine("Repos long")
+	add_child(page["fond"])
+	var corps: VBoxContainer = page["corps"]
+	corps.add_child(ThemeJeu.paragraphe("Le repos long prend 4 actions, toute la journée. Le mana revient en entier. "
+		+ "Chaque lanceur prépare les sorts de son grimoire qu'il pourra lancer jusqu'au prochain repos long ; "
+		+ "les tours de magie restent toujours disponibles.", 19, ThemeJeu.TEXTE))
+	corps.add_child(ThemeJeu.pointilles())
+	_liste = ThemeJeu.colonne(10)
+	corps.add_child(_liste)
+	var pied: HBoxContainer = page["pied"]
+	_message = ThemeJeu.paragraphe("", 20, ThemeJeu.CHOISI)
+	_message.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pied.add_child(_message)
+	var bouton := ThemeJeu.bouton_principal("Se reposer (4 actions)")
 	bouton.pressed.connect(func() -> void: se_reposer())
-	colonne.add_child(bouton)
-	_message = Label.new()
-	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	colonne.add_child(_message)
+	pied.add_child(bouton)
 
 
 func _rafraichir() -> void:
@@ -109,25 +95,24 @@ func _rafraichir() -> void:
 	for enfant in _liste.get_children():
 		enfant.queue_free()
 	if choix.is_empty():
-		var rien := Label.new()
-		rien.text = "Personne dans le groupe ne prépare de sorts."
-		_liste.add_child(rien)
+		_liste.add_child(ThemeJeu.paragraphe("Personne dans le groupe ne prépare de sorts.", 19, ThemeJeu.TEXTE_DOUX))
 	for id_personnage: String in choix:
 		var p := partie.membre(id_personnage)
-		var entete := Label.new()
-		entete.text = "%s : %d / %d sorts préparés" % [p.nom, (choix[id_personnage] as Array).size(), Grimoire.nombre_prepares(p, partie.reglages)]
-		_liste.add_child(entete)
+		_liste.add_child(ThemeJeu.titre("%s : %d / %d sorts préparés" % [p.nom,
+			(choix[id_personnage] as Array).size(), Grimoire.nombre_prepares(p, partie.reglages)], 28, ThemeJeu.TITRE))
 		var sorts := HFlowContainer.new()
+		sorts.add_theme_constant_override("h_separation", 10)
+		sorts.add_theme_constant_override("v_separation", 10)
 		_liste.add_child(sorts)
 		for id_sort in Grimoire.grimoire(p, partie.reglages):
-			var case_a_cocher := CheckBox.new()
+			var prepare := (choix[id_personnage] as Array).has(id_sort)
 			var fiche := partie.catalogue.fiche(StringName(id_sort)) if partie.catalogue.a(StringName(id_sort)) else null
-			case_a_cocher.text = fiche.nom if fiche else id_sort
-			case_a_cocher.button_pressed = (choix[id_personnage] as Array).has(id_sort)
-			var qui := id_personnage
-			var quoi := id_sort
-			case_a_cocher.pressed.connect(func() -> void:
-				var raison := basculer(qui, quoi)
-				if _message:
-					_message.text = raison)
-			sorts.add_child(case_a_cocher)
+			var b := ThemeJeu.bouton(fiche.nom if fiche else id_sort, 19)
+			b.toggle_mode = true
+			b.button_pressed = prepare
+			ThemeJeu.styler_carte(b, prepare)
+			for etat in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+				b.add_theme_color_override(etat, ThemeJeu.TEXTE)
+			b.custom_minimum_size = Vector2(230, 56)
+			b.pressed.connect(func() -> void: _message.text = basculer(id_personnage, id_sort))
+			sorts.add_child(b)

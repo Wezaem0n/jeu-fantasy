@@ -34,7 +34,8 @@ Jeu réellement lancé et joué (souris simulée, parties de 30 à 40 jours, sau
 - **Calculs** : `chemin_vers` en A* ; `Combat.cases_accessibles` garde son dernier résultat (le copier avant de le modifier) ; `GrilleCarree` garde les pas et les abris (poser le décor avec `poser()` avant le combat).
 - **Variantes** : un groupe « fiche#variante » se bat avec `Population.fiche_de_combat()` et `donnees/correctifs/variantes_rencontres.json` (36 fiches SRD 5.2, Proposé, relues par [02]). Avant, un bandit FP 1/8 avait les chiffres du vétéran FP 3. Pas encore joués : frénésie du berserker, coup de bouclier du gladiateur, esquive totale de l'assassin, souffles secondaires des jeunes dragons.
 - **XP** : la cohésion du groupe et l'élève comptent aussi quand le rattrapage ×3 est actif.
-- Reste connu : la sauvegarde après chaque ordre prend environ 35 ms (surtout la population), gardée telle quelle par sécurité ; les écrans Repos long et Dons sont encore sans habillage.
+- Reste connu : la sauvegarde après chaque ordre prend environ 35 ms (surtout la population), gardée telle quelle par sécurité.
+- **Textes et écrans relus le 23 déc.** (1600x900, 1280x1024, 1024x768) : la description d'un peuple défile dans sa carte (`ThemeJeu.defilement_de_carte`) ; Repos long et Dons sont habillés (`ThemeJeu.feuille_pleine`) ; jusqu'à 8 héros tiennent à gauche des onglets et dans l'inventaire ; en ville, les étiquettes suivent le décor et la bulle de l'aubergiste ne cache rien ; un bouton grisé reste lisible ; en combat, les attaques se grisent quand l'action est jouée.
 
 ### Travail hors Git (dossier partagé `/mnt/project-files/`)
 Depuis le 22 déc. (décision d'Alexandre), une copie versionnée en est gardée dans `conception/` (voir `conception/LISEZMOI.md`, copie par `sh conception/synchroniser.sh`). Les originaux restent dans le dossier partagé.

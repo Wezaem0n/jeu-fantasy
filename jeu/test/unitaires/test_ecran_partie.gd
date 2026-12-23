@@ -211,3 +211,49 @@ func test_le_combat_ouvert_depuis_la_carte_montre_son_plan() -> void:
 	assert_gt(combat.plan.size.y, 300.0)
 	for c in combat.joue.combat.combattants:
 		assert_true(Rect2(Vector2.ZERO, combat.plan.size).has_point(combat.plan.centre_de(c.case)), "%s est visible" % c.nom)
+
+
+## L'action jouée, les jetons d'attaque se grisent et le survol le dit.
+func test_les_attaques_se_grisent_quand_l_action_est_jouee() -> void:
+	var c := Combattant.new()
+	c.actions = 1
+	c.attaques_restantes = 0
+	assert_true(EcranCombat._peut_encore_attaquer(c))
+	c.actions = 0
+	assert_false(EcranCombat._peut_encore_attaquer(c))
+	c.attaques_restantes = 1
+	assert_true(EcranCombat._peut_encore_attaquer(c), "il reste une attaque de l'action")
+
+
+## Jusqu'à 8 héros : leurs fiches restent à gauche des onglets.
+func test_les_fiches_du_groupe_ne_passent_pas_sous_les_onglets() -> void:
+	ThemeJeu.poser_partout()
+	var m := _modele()
+	var e := EcranPartie.new()
+	add_child_autofree(e)
+	e.ouvrir(m)
+	for nombre in range(1, 9):
+		while m.partie.groupe.size() < nombre:
+			m.partie.groupe.append(Personnage.depuis_dict(m.partie.groupe[0].vers_dict()))
+		e._rafraichir_groupe()
+		await wait_process_frames(2)
+		assert_eq(e._groupe.get_child_count(), nombre)
+		assert_lt(e._groupe.position.x + e._groupe.get_combined_minimum_size().x, 570.0, "%d héros" % nombre)
+
+
+## La bulle de l'aubergiste ne cache ni un lieu ni la barre du bas, quelle que soit la fenêtre.
+func test_la_bulle_de_la_ville_ne_cache_rien() -> void:
+	ThemeJeu.poser_partout()
+	var e := EcranPartie.new()
+	add_child_autofree(e)
+	e.ouvrir(_modele())
+	for vue: Vector2 in [Vector2(1600, 900), Vector2(1600, 1200), Vector2(1600, 1280), Vector2(2100, 900)]:
+		e._vue_ville.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		e._vue_ville.size = vue
+		e._placer_les_etiquettes()
+		for id: String in ["marchand", "auberge", "route"]:
+			var bulle := Rect2(e._place_de_la_bulle(e._etiquettes_ville[id]["bouton"]), Vector2(390, 168))
+			assert_lt(bulle.end.y, vue.y - 116.0, "%s %s : au-dessus des onglets" % [id, vue])
+			for autre: String in e._etiquettes_ville:
+				var b: Button = e._etiquettes_ville[autre]["bouton"]
+				assert_false(bulle.intersects(Rect2(b.position, b.custom_minimum_size)), "%s %s cache %s" % [id, vue, autre])

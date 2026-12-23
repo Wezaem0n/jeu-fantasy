@@ -429,6 +429,10 @@ func _rafraichir() -> void:
 	_tour.text = str(combat.round)
 	_qui.text = ("C'est à %s de jouer" % c.nom if c else "Les autres jouent…") \
 		+ {"nuit": ", de nuit", "donjon": ", sous terre"}.get(combat.moment, "")
+	# La finale de l'histoire : « Vague 2 sur 3 » sous le tour.
+	var vague := ModeleHistoire.vague_en_cours(joue.partie)
+	if vague > 0:
+		_qui.text += "\nVague %d sur %d" % [vague, int(joue.partie.histoire.finale.get("nb_vagues", vague))]
 	_rafraichir_ordre()
 	_rafraichir_barre(c)
 	_rafraichir_description(c)

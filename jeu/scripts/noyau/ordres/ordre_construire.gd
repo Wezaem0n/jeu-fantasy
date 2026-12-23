@@ -73,6 +73,9 @@ func verifier(partie: Partie) -> String:
 			return "La palissade enclôt une case du territoire."
 		if ville.enclos.has(c) or ville.chantiers.any(func(ch: Dictionary) -> bool: return ch["id"] == batiment and ch["case"] == c):
 			return "Cette case est déjà enclose."
+	for r: String in (spec.get("materiaux", {}) as Dictionary):
+		if int(ville.stocks.get(r, 0)) < int(spec["materiaux"][r]):
+			return "Il faut %d %s dans les réserves (il y en a %d)." % [int(spec["materiaux"][r]), r, int(ville.stocks.get(r, 0))]
 	if partie.tresor_pc < prix_pc(partie):
 		return "Il faut %d po, le trésor n'en a que %d." % [prix_pc(partie) / 100, partie.tresor_pc / 100]
 	return ""
@@ -80,6 +83,9 @@ func verifier(partie: Partie) -> String:
 
 func appliquer(partie: Partie) -> void:
 	partie.tresor_pc -= prix_pc(partie)
+	var spec := partie.ville.spec(batiment, partie.reglages)
+	for r: String in (spec.get("materiaux", {}) as Dictionary):
+		partie.ville.stocks[r] = int(partie.ville.stocks.get(r, 0)) - int(spec["materiaux"][r])
 	var c := case_du_chantier(partie)
 	partie.ville.lancer_chantier(batiment, c, partie.reglages)
 	partie.bus.annoncer(&"chantier_lance", {"batiment": String(batiment), "case": [c.x, c.y], "jour": partie.horloge.jour})

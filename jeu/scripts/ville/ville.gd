@@ -28,6 +28,9 @@ var taux_impots: StringName = &"moyen"
 var prosperite: float = 1.0
 ## Aubes qui restent à la prospérité réduite de moitié après un raid perdu (Raids).
 var pillage_jours: int = 0
+## Les gardes de la garnison (soldats_v1 de [05], Proposé) : ils ne travaillent plus mais
+## mangent comme des habitants (ils en font partie).
+var gardes: int = 0
 var stocks: Dictionary = {}
 ## Les bâtiments finis : [{id, case}], case = SANS_CASE pour une parcelle.
 var batiments: Array[Dictionary] = []
@@ -250,7 +253,7 @@ func aube(tresor: int, reglages: Reglages, carte: CarteMonde, catalogue: Catalog
 ## Les travailleurs vont d'abord à la nourriture, jusqu'à 10 % de surplus, puis aux autres
 ## bâtiments de production dans l'ordre où ils ont été construits. {produit, travailleurs}.
 func _repartir_le_travail(reglages: Reglages, carte: CarteMonde, catalogue: Catalogue) -> Dictionary:
-	var dispo := habitants
+	var dispo := maxi(0, habitants - gardes)
 	var produit: Dictionary = {}
 	var cible := ceilf(habitants * (1.0 + float(reglages.valeur("ville.surplus_de_nourriture_vise", 0.1))))
 	var producteurs := batiments.filter(func(b: Dictionary) -> bool:
@@ -301,6 +304,7 @@ func vers_dict() -> Dictionary:
 		"niveau": String(niveau), "case": [case_ville.x, case_ville.y], "habitants": habitants,
 		"arrivees_en_attente": arrivees_en_attente, "taux_impots": String(taux_impots), "prosperite": prosperite,
 		"pillage_jours": pillage_jours,
+		"gardes": gardes,
 		"stocks": stocks.duplicate(),
 		"batiments": batiments.map(func(b: Dictionary) -> Dictionary:
 			var texte := {"id": String(b["id"]), "case": [b["case"].x, b["case"].y]}
@@ -322,6 +326,7 @@ static func depuis_dict(donnees: Dictionary) -> Ville:
 	ville.taux_impots = StringName(str(donnees.get("taux_impots", "moyen")))
 	ville.prosperite = float(donnees.get("prosperite", 1.0))
 	ville.pillage_jours = int(donnees.get("pillage_jours", 0))
+	ville.gardes = int(donnees.get("gardes", 0))
 	var stocks_lus: Dictionary = donnees.get("stocks", {})
 	for r in RESSOURCES:
 		ville.stocks[r] = int(stocks_lus.get(r, 0))

@@ -18,10 +18,7 @@ func _partie(nomade := false) -> Partie:
 	var l := Lancement.new(SEED, {"nom": "Aldric", "espece": "especes-humain", "classe": "classes-guerrier",
 		"serie": 0, "placement": [0, 1, 2, 3, 4, 5]})
 	l.nomade = nomade
-	var partie := Partie.lancer(l, catalogue)
-	# Les raids sont codés mais éteints dans regles.json : on les allume pour les tester.
-	(partie.reglages._donnees["raids"] as Dictionary)["actif"] = true
-	return partie
+	return Partie.lancer(l, catalogue)
 
 
 func test_les_cas_de_05() -> void:
@@ -56,6 +53,7 @@ func test_r24_milice_et_palissade() -> void:
 ## Un raid posé à la main : les groupes errants les plus proches.
 func _raid(partie: Partie) -> void:
 	partie.tresor_pc = 60000 * 100
+	partie.horloge.jour = maxi(partie.horloge.jour, 61)
 	for mois in range(1, 40):
 		Raids.fin_de_mois(partie, mois)
 		if not partie.raid.is_empty():
@@ -122,6 +120,7 @@ func test_un_heros_en_ville_le_combat_se_joue() -> void:
 func test_r25_ville_rasee_si_r_sous_un_quart() -> void:
 	var partie := _partie()
 	_raid(partie)
+	partie.ville.niveau = &"village"
 	Raids.perdre(partie, 500.0, 0.2)
 	assert_false(partie.villes.has(Partie.VILLE_DE_DEPART), "perdre_ville")
 	assert_false(partie.est_terminee(), "la partie continue tant qu'un héros vit")
@@ -132,6 +131,7 @@ func test_r26_deux_raids_perdus_en_30_jours() -> void:
 	partie.raids_historique.append({"jour": 300, "issue": "perdu", "source": "", "points": 0})
 	partie.horloge.jour = 320
 	_raid(partie)
+	partie.ville.niveau = &"village"
 	Raids.perdre(partie, 100.0, 1.0)
 	assert_false(partie.villes.has(Partie.VILLE_DE_DEPART))
 
@@ -158,11 +158,62 @@ func test_r27_nomade_pas_de_raid() -> void:
 	assert_true(partie.raid.is_empty())
 
 
-func test_eteints_par_defaut() -> void:
-	var l := Lancement.new(SEED, {"nom": "Aldric", "espece": "especes-humain", "classe": "classes-guerrier",
-		"serie": 0, "placement": [0, 1, 2, 3, 4, 5]})
-	var partie := Partie.lancer(l, catalogue)
+func test_pas_de_raid_avant_le_jour_60() -> void:
+	var partie := _partie()
 	partie.tresor_pc = 60000 * 100
+	partie.horloge.jour = 59
 	for mois in range(1, 40):
 		Raids.fin_de_mois(partie, mois)
-	assert_true(partie.raid.is_empty(), "regles.json : raids.actif = false")
+	assert_true(partie.raid.is_empty())
+
+
+func test_le_raid_ne_depasse_pas_p_sur_2() -> void:
+	for jour in [61, 181]:
+		var partie := _partie()
+		partie.horloge.jour = jour
+		_raid(partie)
+		assert_true(float(partie.raid["points"]) <= Raids.puissance_ref(jour) / 2.0 + 0.001)
+
+
+func test_campement_pille_sans_etre_rase() -> void:
+	var partie := _partie()
+	_raid(partie)
+	assert_eq(partie.ville.niveau, &"campement")
+	Raids.perdre(partie, 500.0, 0.05)
+	assert_true(partie.villes.has(Partie.VILLE_DE_DEPART), "avant le niveau Village, un raid perdu pille")
+	assert_eq(str(partie.raids_historique.back()["issue"]), "perdu")
+
+
+func test_poste_de_garde_recrute_et_paie() -> void:
+	var partie := _partie()
+	partie.tresor_pc = 1000 * 100
+	partie.ville.habitants = 40
+	partie.ville.batiments.append({"id": &"batiments-poste-de-garde", "case": Ville.SANS_CASE})
+	var defense0 := Raids.defense(partie)
+	Raids.garnison_a_l_aube(partie, 8)
+	assert_between(partie.ville.gardes, 1, 4, "1d4 gardes la première semaine")
+	assert_almost_eq(Raids.defense(partie), defense0 + partie.ville.gardes * 25.0, 0.001)
+	var tresor := partie.tresor_pc
+	Raids.garnison_a_l_aube(partie, 9)
+	assert_eq(tresor - partie.tresor_pc, partie.ville.gardes * 50, "0,5 po par garde et par jour")
+	for semaine in range(2, 8):
+		Raids.garnison_a_l_aube(partie, 1 + 7 * semaine)
+	assert_true(partie.ville.gardes <= 10, "10 gardes au plus par poste")
+	partie.tresor_pc = 0
+	Raids.garnison_a_l_aube(partie, 60)
+	assert_eq(partie.ville.gardes, 0, "sans solde, les gardes s'en vont")
+
+
+func test_construire_le_poste_de_garde() -> void:
+	var partie := _partie()
+	partie.position = partie.ville.case_ville
+	partie.ville.stocks["bois"] = 10
+	var ordre := OrdreConstruire.new(&"batiments-poste-de-garde", Ville.SANS_CASE)
+	assert_string_contains(ordre.verifier(partie), "bois")
+	partie.ville.stocks["bois"] = 80
+	assert_eq(partie.executer(ordre), "")
+	assert_eq(int(partie.ville.stocks["bois"]), 5)
+
+
+func test_allumes_par_defaut() -> void:
+	assert_true(bool(Reglages.charger().valeur("raids.actif", false)))

@@ -1255,6 +1255,7 @@ func _sur_aube(jour: int) -> void:
 	if histoire:
 		histoire.aube(self, jour)
 	_effacer_le_vieux_butin(jour)
+	Raids.garnison_a_l_aube(self, jour)
 	Raids.aube(self, jour)
 	# La ville n'avance qu'à l'aube ([01]) ; elle a disparu si elle est perdue.
 	if ville and villes.has(VILLE_DE_DEPART):

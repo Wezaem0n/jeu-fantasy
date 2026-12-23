@@ -5,8 +5,7 @@ extends RefCounted
 ## par paire, clé = les deux identifiants triés. La loyauté d'un compagnon est son
 ## affinité avec le héros principal (copiée dans Personnage.affinite).
 ##
-## Codé ici : valeur de départ (peuples, Charisme du héros principal, famille du mort,
-## tirage ± 5), événements de la partie (combat gagné, veillée, résurrection, salaire
+## Codé ici : valeur de départ (peuples, Charisme du héros principal, tirage ± 5), événements de la partie (combat gagné, veillée, résurrection, salaire
 ## impayé, cadeau), cohésion et ses paliers, XP selon la cohésion, Mentor et élève,
 ## départ à −100. Les effets en combat (réussite, initiative, liens de paire) et les
 ## ordres risqués viendront avec le combat.
@@ -76,9 +75,8 @@ static func relation(peuple_a: String, peuple_b: String) -> String:
 
 
 ## La valeur de départ d'une nouvelle paire ([03] « depart ») : peuples, Charisme du
-## héros principal (+5 × modificateur, paires avec lui seulement), famille du mort,
-## tirage ± 5 par la seed.
-static func depart(a: Personnage, b: Personnage, seed_partie: int, famille: int = 0) -> int:
+## héros principal (+5 × modificateur, paires avec lui seulement), tirage ± 5 par la seed.
+static func depart(a: Personnage, b: Personnage, seed_partie: int) -> int:
 	var d: Dictionary = donnees().get("depart", {})
 	var total := 0
 	var pa := str(PEUPLES.get(a.espece, ""))
@@ -89,22 +87,16 @@ static func depart(a: Personnage, b: Personnage, seed_partie: int, famille: int 
 		var h: Personnage = duo[0]
 		if h.role == &"heros_principal":
 			total += 5 * h.modificateur("charisme")
-	total += famille
 	total += Hasard.flux(seed_partie, DOMAINE, [cle(a.identifiant, b.identifiant)]).entier(-5, 5)
 	return clampi(total, MIN, MAX)
 
 
-## Un membre arrive : une paire avec chaque autre membre vivant. « mort » est le héros
-## mort quand le nouveau héros est de sa famille (R13) : +10 avec chaque compagnon qui
-## avait une paire positive avec lui.
-func accueillir(nouveau: Personnage, groupe: Array[Personnage], seed_partie: int, mort: Personnage = null) -> void:
+## Un membre arrive : une paire avec chaque autre membre vivant.
+func accueillir(nouveau: Personnage, groupe: Array[Personnage], seed_partie: int) -> void:
 	for autre in groupe:
 		if autre == nouveau or autre.mort:
 			continue
-		var famille := 0
-		if mort and valeur(mort.identifiant, autre.identifiant) > 0:
-			famille = 10
-		paires[cle(nouveau.identifiant, autre.identifiant)] = depart(nouveau, autre, seed_partie, famille)
+		paires[cle(nouveau.identifiant, autre.identifiant)] = depart(nouveau, autre, seed_partie)
 
 
 ## Un membre quitte le groupe pour de bon : ses paires sont effacées.

@@ -350,8 +350,7 @@ func _annonce(id_ev: String) -> void:
 	_entete(ModeleHistoire.titre_evenement(partie, id_ev), str(annonce.get("texte", "")), coin)
 	if not q.is_empty():
 		_contenu.add_child(ThemeJeu.paragraphe(str(q["offre"]), 19, ThemeJeu.TEXTE))
-		_contenu.add_child(ThemeJeu.texte(str((ModeleHistoire.textes().get("etapes", {}) as Dictionary).get(str(q["etape"]), "")),
-			19, ThemeJeu.TITRE, true))
+		_contenu.add_child(ThemeJeu.texte(ModeleHistoire.etape(partie, str(q["etape"])), 19, ThemeJeu.TITRE, true))
 	var l := ThemeJeu.ligne(12)
 	l.alignment = BoxContainer.ALIGNMENT_END
 	if not q.is_empty() and q["statut"] == "en_cours":
@@ -519,7 +518,7 @@ func _finale() -> void:
 		deux.add_child(cc)
 	_contenu.add_child(deux)
 	var bas := ThemeJeu.ligne(12)
-	var regle := ThemeJeu.paragraphe(str(textes.get("regle", "")), 17, ThemeJeu.TEXTE_DOUX)
+	var regle := ThemeJeu.paragraphe(ModeleHistoire.texte(partie, "finale", "regle"), 17, ThemeJeu.TEXTE_DOUX)
 	regle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bas.add_child(regle)
 	_bouton(bas, "Voir l'intrigue", ouvrir.bind(modele, {"genre": "intrigue"}))
@@ -555,7 +554,7 @@ func _vague() -> void:
 		ligne.add_child(carte)
 	_contenu.add_child(ligne)
 	var bas := ThemeJeu.ligne(12)
-	var regle := ThemeJeu.paragraphe(str((ModeleHistoire.textes().get("finale", {}) as Dictionary).get("regle", "")), 17, ThemeJeu.TEXTE)
+	var regle := ThemeJeu.paragraphe(ModeleHistoire.texte(partie, "finale", "regle"), 17, ThemeJeu.TEXTE)
 	regle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bas.add_child(regle)
 	_fermer_bouton(bas, "Se battre", true)
@@ -609,6 +608,6 @@ func _fin() -> void:
 			_contenu.add_child(ThemeJeu.texte("• " + r, 17, ThemeJeu.MAL))
 	var b := _fermer_bouton(_contenu, "Continuer la partie", true)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var suite := ThemeJeu.texte(str(textes.get("suite", "")), 16, ThemeJeu.TEXTE_DOUX)
+	var suite := ThemeJeu.texte(ModeleHistoire.texte(partie, "fin", "suite"), 16, ThemeJeu.TEXTE_DOUX)
 	suite.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_contenu.add_child(suite)

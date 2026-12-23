@@ -1,6 +1,6 @@
 {
  "_source": "Maquettes Intrigue, Événement, Enquête, Clan rebelle, Vague, Finale et Fin du fil de l'interface (22 déc.), écrites par [06] pour les écrans de l'histoire.",
- "_statut": "Provisoire : titres et petites phrases des écrans, à relire par [04]. Les textes de l'histoire elle-même restent dans donnees/histoires/horde_30j.json.",
+ "_statut": "Provisoire, relu par [04] le 23 déc. : titres et petites phrases des écrans. Les textes de l'histoire elle-même restent dans donnees/histoires/horde_30j.json.",
  "evenements": {
   "indice": "Des traces de la horde",
   "alliance": "Une alliance",
@@ -8,33 +8,66 @@
   "sort_du_traitre": "Le sort du traître"
  },
  "ressources": {
-  "armes": {"titre": "Des armes", "icone": "combat_epee"},
-  "allies": {"titre": "Des alliés", "icone": "onglet_groupe"},
-  "unite": {"titre": "Des clans unis", "icone": "lieu_village"}
+  "armes": {
+   "titre": "Des armes",
+   "icone": "combat_epee"
+  },
+  "allies": {
+   "titre": "Des alliés",
+   "icone": "onglet_groupe"
+  },
+  "unite": {
+   "titre": "Des clans unis",
+   "icone": "lieu_village"
+  }
  },
- "etats_ressource": {"obtenue": "Obtenu", "dejouee": "Déjoué", "inconnue": "Inconnu"},
+ "etats_ressource": {
+  "obtenue": "Il les a",
+  "dejouee": "Plan déjoué",
+  "inconnue": "On ne sait pas"
+ },
  "etapes": {
   "vaincre": "Bats le groupe qui t'attend.",
   "arriver": "Mène le convoi jusqu'au village.",
   "observer": "Approche du camp pour l'observer.",
-  "revenir": "Rentre à la base avec ce que tu as vu.",
+  "revenir": "Rentre en ville avec ce que tu as vu.",
   "convaincre": "Va sur place et parle-leur.",
-  "enqueter": "Interroge les témoins, puis accuse quelqu'un."
+  "enqueter": "Interroge les témoins, puis accuse quelqu'un.",
+  "revenir_nomade": "Va raconter à {ALLIE_NOM} ce que tu as vu."
  },
  "temoins": {
-  "donneur": {"nom": "Le marchand", "role": "Il connaît tout le monde", "buste": "marchand"},
-  "allie": {"nom": "{ALLIE_NOM}", "role": "Ton allié", "icone": "onglet_groupe"},
-  "garde": {"nom": "Un garde", "role": "De la porte nord", "icone": "res_defense"}
+  "donneur": {
+   "nom": "Le marchand",
+   "role": "Il connaît tout le monde",
+   "buste": "marchand",
+   "_": "Le nom suit le vrai donneur du J1 (RolesHistoire.FONCTION_DU_DONNEUR) ; buste par donneur dans « bustes »",
+   "bustes": {
+    "pnj-marchand": "marchand",
+    "pnj-pretre": "clerc"
+   }
+  },
+  "allie": {
+   "nom": "{ALLIE_NOM}",
+   "role": "Ton allié{ALLIE_E}",
+   "icone": "onglet_groupe"
+  },
+  "garde": {
+   "nom": "Un garde",
+   "role": "De la porte nord",
+   "icone": "res_defense"
+  }
  },
  "finale": {
   "titre": "La horde de {CHEF} est en marche",
   "vagues": "%d vagues à battre le jour %d. {CHEF} mène la dernière.",
-  "regle": "Ta ville tient si tu bats toutes les vagues avant l'aube. Si tu fuis ou si tu perds, la horde la pille, mais tu la gardes."
+  "regle": "Ta ville tient si tu bats toutes les vagues avant l'aube. Si tu fuis ou si tu perds, la horde la pille, mais tu la gardes.",
+  "regle_nomade": "Le village tient si tu bats toutes les vagues avant l'aube. Sinon, la horde le pille et repart."
  },
  "fin": {
   "victoire": "La horde est brisée",
   "defaite": "{VILLE_M} est pillée",
-  "defaite_nomade": "La horde a pillé le village",
-  "suite": "Ta ville et tes héros restent. Le monde continue."
+  "defaite_nomade": "La horde a pillé {VILLE}",
+  "suite": "Ta ville et tes héros restent. Le monde continue.",
+  "suite_nomade": "Tes héros restent. Le monde continue."
  }
 }

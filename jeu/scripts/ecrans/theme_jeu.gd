@@ -109,7 +109,15 @@ static var _theme: Theme
 static var _ressources := {}
 
 
-## Le thème de toute la fenêtre (posé une fois par Jeu sur la fenêtre principale).
+## Pose le thème partout. Un thème posé sur la fenêtre s'arrête au premier parent qui n'est
+## pas un Control (Jeu, EcranPartie, les CanvasLayer) : les textes sans police à eux
+## prenaient celle de Godot, plus large, et les écrans débordaient. Le thème par défaut de
+## Godot, lui, sert à tout ce qui n'en a pas d'autre.
+static func poser_partout() -> void:
+	ThemeDB.get_default_theme().merge_with(theme())
+
+
+## Le thème du jeu (posé une fois par Jeu, voir poser_partout).
 ## Par défaut on est sur le bois : textes clairs, boutons en bois.
 static func theme() -> Theme:
 	if _theme:

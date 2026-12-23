@@ -368,7 +368,7 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 		for p in survivants:
 			var gain := roundi(part * mult_cohesion * (1.1 if partie.affinites.est_eleve(p, presents) else 1.0))
 			if bool(partie.reglages.valeur("progression.rattrapage_x3", true)):
-				gain = Progression.xp_creditee(p.xp, part, xp_moyenne)
+				gain = Progression.xp_creditee(p.xp, gain, xp_moyenne)
 			partie.donner_xp(p, gain)
 	# Combat gagné : +2 d'affinité entre les présents restés debout (3 fois par jour, [03]).
 	if str(bilan["issue"]) in ["victoire", "monstres_fuient"]:

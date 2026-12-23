@@ -43,6 +43,17 @@ func est_diagonale(_de: Vector2i, _vers: Vector2i) -> bool:
 	return false
 
 
+## Tous les pas permis depuis la case à une créature d'une case : [état suivant, coût], où
+## l'état est Vector3i(x, y, parité des diagonales déjà faites). Même ordre que voisins().
+func pas_depuis(case: Vector2i, parite: int) -> Array:
+	var liste: Array = []
+	for voisin in voisins(case):
+		var cout := cout_du_pas(case, voisin, parite)
+		if cout >= 0:
+			liste.append([Vector3i(voisin.x, voisin.y, (parite + int(est_diagonale(case, voisin))) % 2), cout])
+	return liste
+
+
 ## Vrai si on voit la case b depuis la case a.
 func ligne_de_vue(_a: Vector2i, _b: Vector2i) -> bool:
 	push_error("GrillePlan.ligne_de_vue() à définir par la grille retenue")

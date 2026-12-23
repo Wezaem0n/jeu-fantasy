@@ -40,6 +40,9 @@ var index_tour: int = -1
 var issue: String = ""
 var journal: Array[String] = []
 var _moral_teste: Dictionary = {}
+## Le dernier résultat de cases_accessibles, et la situation où il a été calculé.
+var _accessibles: Dictionary = {}
+var _accessibles_pour: Array = []
 ## Les sorts que l'IA d'un héros ne lance qu'une fois par combat ([02], 15 déc. : Sommeil).
 const SORTS_UNE_FOIS: Array[StringName] = [&"sorts-sommeil"]
 var _deja_lances: Dictionary = {}
@@ -1151,8 +1154,20 @@ func ennemis_debout_au_contact(c: Combattant) -> Array[Combattant]:
 
 ## Coût de déplacement de chaque case qu'on peut atteindre ce tour (et le chemin).
 ## On traverse un allié sans s'y arrêter ; on ne traverse pas un ennemi.
+## Le dernier résultat est gardé tant que personne ne bouge : l'IA choisit sa case, puis
+## deplacer() redemande la même chose. Il est partagé : le copier avant de le modifier.
 func cases_accessibles(c: Combattant, budget: int = -1) -> Dictionary:
 	var maximum := c.deplacement if budget < 0 else budget
+	var situation := [c, maximum]
+	for autre in combattants:
+		situation.append(Vector3i(autre.case.x, autre.case.y, autre.taille) if autre.est_present() else null)
+	if situation != _accessibles_pour:
+		_accessibles = _calculer_les_accessibles(c, maximum)
+		_accessibles_pour = situation
+	return _accessibles
+
+
+func _calculer_les_accessibles(c: Combattant, maximum: int) -> Dictionary:
 	var occupees := {}
 	for autre in combattants:
 		if autre.est_present() and autre != c:
@@ -1160,7 +1175,9 @@ func cases_accessibles(c: Combattant, budget: int = -1) -> Dictionary:
 				occupees[case_autre] = autre
 	# Dijkstra par seaux (les coûts sont de petits entiers) ; l'état garde la parité
 	# des diagonales déjà faites, pour les grilles où elle change le coût du pas.
-	var depart := [c.case, 0]
+	# Un état tient dans un Vector3i (case, parité) : bien plus vite retrouvé qu'un tableau.
+	var depart := Vector3i(c.case.x, c.case.y, 0)
+	var petit := c.taille <= 1
 	var couts := {depart: 0}
 	var precedent := {}
 	var seaux: Array = [[depart]]
@@ -1169,28 +1186,40 @@ func cases_accessibles(c: Combattant, budget: int = -1) -> Dictionary:
 		var seau: Array = seaux[cout_courant]
 		var i := 0
 		while i < seau.size():
-			var etat: Array = seau[i]
+			var etat: Vector3i = seau[i]
 			i += 1
 			if couts[etat] != cout_courant:
 				continue
-			var case: Vector2i = etat[0]
+			var case := Vector2i(etat.x, etat.y)
+			if petit:
+				# Le cas courant (créature d'une case) : les pas sont déjà connus de la grille.
+				for pas: Array in grille.pas_depuis(case, etat.z):
+					var arrivee: Vector3i = pas[0]
+					var cout_total: int = cout_courant + int(pas[1])
+					if cout_total > maximum or (couts.has(arrivee) and cout_total >= couts[arrivee]) \
+							or _barre_la_route(occupees.get(Vector2i(arrivee.x, arrivee.y)), c):
+						continue
+					couts[arrivee] = cout_total
+					precedent[arrivee] = etat
+					while seaux.size() <= cout_total:
+						seaux.append([])
+					seaux[cout_total].append(arrivee)
+				continue
 			for voisin in grille.voisins(case):
-				var cout_pas := _cout_du_pas(c, case, voisin, etat[1])
+				var cout_pas := _cout_du_pas(c, case, voisin, etat.z)
 				if cout_pas < 0:
-					continue
-				# On traverse un allié ; un ennemi seulement s'il a 2 tailles d'écart (D&D).
-				var bloque := false
-				for case_voisine in empreinte(voisin, c.taille):
-					var occupe: Combattant = occupees.get(case_voisine)
-					if occupe and occupe.camp != c.camp and absi(occupe.taille - c.taille) < 2:
-						bloque = true
-						break
-				if bloque:
 					continue
 				var total: int = cout_courant + cout_pas
 				if total > maximum:
 					continue
-				var suivant := [voisin, (etat[1] + int(grille.est_diagonale(case, voisin))) % 2]
+				var bloque := false
+				for case_voisine in empreinte(voisin, c.taille):
+					if _barre_la_route(occupees.get(case_voisine), c):
+						bloque = true
+						break
+				if bloque:
+					continue
+				var suivant := Vector3i(voisin.x, voisin.y, (etat.z + int(grille.est_diagonale(case, voisin))) % 2)
 				if not couts.has(suivant) or total < couts[suivant]:
 					couts[suivant] = total
 					precedent[suivant] = etat
@@ -1199,21 +1228,27 @@ func cases_accessibles(c: Combattant, budget: int = -1) -> Dictionary:
 					seaux[total].append(suivant)
 		cout_courant += 1
 	var resultat := {}
-	for etat: Array in couts:
-		var case: Vector2i = etat[0]
-		if empreinte(case, c.taille).any(func(x: Vector2i) -> bool: return occupees.has(x)):
+	for etat: Vector3i in couts:
+		var case := Vector2i(etat.x, etat.y)
+		if occupees.has(case) if petit else empreinte(case, c.taille).any(func(x: Vector2i) -> bool: return occupees.has(x)):
 			continue
 		if not resultat.has(case) or couts[etat] < resultat[case]["cout"]:
 			resultat[case] = {"cout": couts[etat], "etat": etat}
 	for case: Vector2i in resultat:
 		var chemin: Array[Vector2i] = []
-		var courant: Array = resultat[case]["etat"]
+		var courant: Vector3i = resultat[case]["etat"]
 		while precedent.has(courant):
-			chemin.push_front(courant[0])
+			chemin.append(Vector2i(courant.x, courant.y))
 			courant = precedent[courant]
+		chemin.reverse()
 		resultat[case]["chemin"] = chemin
 		resultat[case].erase("etat")
 	return resultat
+
+
+## On traverse un allié ; un ennemi seulement s'il a 2 tailles d'écart (D&D).
+static func _barre_la_route(occupant_: Combattant, c: Combattant) -> bool:
+	return occupant_ != null and occupant_.camp != c.camp and absi(occupant_.taille - c.taille) < 2
 
 
 static func _avant(a: Vector2i, b: Vector2i) -> bool:
@@ -2645,7 +2680,7 @@ func _ia_fuir(c: Combattant) -> void:
 ## à portée et sans se mettre au contact d'un ennemi ; à égalité, la case qui l'abrite
 ## le mieux, puis la plus proche ([02] 2.7, Proposé). Rester sur place compte.
 func _degager_la_ligne(c: Combattant, cible: Combattant, portee: int) -> void:
-	var accessibles := cases_accessibles(c)
+	var accessibles := cases_accessibles(c).duplicate()
 	accessibles[c.case] = {"cout": 0}
 	var meilleure := c.case
 	var meilleur_score := Vector3i(1000000, 0, 0)
@@ -2691,11 +2726,11 @@ func _s_approcher(c: Combattant, cible: Combattant, portee: int) -> void:
 	var meilleure := c.case
 	var meilleure_distance := distance_entre(c, cible)
 	var meilleur_cout := 0
+	var meilleure_bonne := meilleure_distance <= portee and _voit(meilleure, c.taille, c, cible)
 	for case: Vector2i in accessibles:
 		var d := _distance_empreintes(case, c.taille, cible.case, cible.taille)
 		var cout: int = accessibles[case]["cout"]
 		var bonne := d <= portee and _voit(case, c.taille, c, cible)
-		var meilleure_bonne := meilleure_distance <= portee and _voit(meilleure, c.taille, c, cible)
 		var mieux := false
 		if bonne != meilleure_bonne:
 			mieux = bonne
@@ -2707,6 +2742,7 @@ func _s_approcher(c: Combattant, cible: Combattant, portee: int) -> void:
 			meilleure = case
 			meilleure_distance = d
 			meilleur_cout = cout
+			meilleure_bonne = bonne
 	deplacer(c, meilleure)
 
 

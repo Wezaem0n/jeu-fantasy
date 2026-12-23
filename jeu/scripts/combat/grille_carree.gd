@@ -45,6 +45,8 @@ var type_case: String = ""
 ## Écart de départ entre les camps imposé par le plan (salle de donjon), ou -1.
 var ecart_de_depart: int = -1
 var _cache_abri: Dictionary = {}
+## Vector3i(x, y, parité) -> pas permis (pas_depuis) : le décor ne bouge pas pendant un combat.
+var _cache_pas: Dictionary = {}
 
 
 func _init(largeur_plan: int = 30, hauteur_plan: int = 30) -> void:
@@ -55,6 +57,7 @@ func _init(largeur_plan: int = 30, hauteur_plan: int = 30) -> void:
 func poser(case: Vector2i, type_decor: StringName) -> void:
 	decor[case] = type_decor
 	_cache_abri.clear()
+	_cache_pas.clear()
 
 
 func contient(case: Vector2i) -> bool:
@@ -109,6 +112,13 @@ func cout_du_pas(de: Vector2i, vers: Vector2i, diagonales_faites: int) -> int:
 	return cout * 2 if est_difficile(vers) else cout
 
 
+func pas_depuis(case: Vector2i, parite: int) -> Array:
+	var cle := Vector3i(case.x, case.y, parite)
+	if not _cache_pas.has(cle):
+		_cache_pas[cle] = super(case, parite)
+	return _cache_pas[cle]
+
+
 func ligne_de_vue(a: Vector2i, b: Vector2i) -> bool:
 	return abri(a, b) < ABRI_TOTAL
 
@@ -120,15 +130,23 @@ func abri(a: Vector2i, b: Vector2i) -> int:
 	var cle := Vector4i(a.x, a.y, b.x, b.y)
 	if _cache_abri.has(cle):
 		return _cache_abri[cle]
+	# Seul le décor entre les deux cases (et la case juste à côté, pour une ligne qui longe
+	# un mur) peut gêner : inutile d'examiner tout le plan à chaque ligne de vue.
 	var obstacles: Array[Vector2i] = []
 	var murets: Array[Vector2i] = []
-	for case: Vector2i in decor:
-		if case == a or case == b:
-			continue
-		if _bloque_la_vue(case):
-			obstacles.append(case)
-		elif decor[case] == MURET:
-			murets.append(case)
+	for y in range(mini(a.y, b.y) - 1, maxi(a.y, b.y) + 2):
+		for x in range(mini(a.x, b.x) - 1, maxi(a.x, b.x) + 2):
+			var case := Vector2i(x, y)
+			var type_decor: StringName = decor.get(case, &"")
+			if type_decor == &"" or case == a or case == b:
+				continue
+			if type_decor == MUR or type_decor == ROCHER or type_decor == ARBRE:
+				obstacles.append(case)
+			elif type_decor == MURET:
+				murets.append(case)
+	if obstacles.is_empty() and murets.is_empty():
+		_cache_abri[cle] = 0
+		return 0
 	var meilleur := ABRI_TOTAL
 	for coin_a in _coins(a):
 		var bloquees := 0

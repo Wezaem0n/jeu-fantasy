@@ -202,7 +202,8 @@ func groupes_visibles() -> Array[Dictionary]:
 	for c in Vision.cases_visibles(partie):
 		visibles[c] = true
 	for g in partie.population().groupes:
-		if Population.effectif(g) > 0 and visibles.has(g["case"]) and not Vision.groupe_cache(partie, g):
+		# La case d'abord : presque tous les groupes de la carte sont hors de vue.
+		if visibles.has(g["case"]) and Population.effectif(g) > 0 and not Vision.groupe_cache(partie, g):
 			liste.append(g)
 	return liste
 

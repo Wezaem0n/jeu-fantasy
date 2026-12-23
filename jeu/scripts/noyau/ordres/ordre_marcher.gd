@@ -132,12 +132,18 @@ static func case_franchissable(partie: Partie, c: Vector2i) -> bool:
 ## (Dijkstra, coûts de CarteMonde.cout) : case -> {cout, depuis}. La case du groupe en fait partie.
 ## C'est la seule règle de déplacement : l'écran de la carte l'utilise pour sa surbrillance (B2).
 ## Avec une cible, la recherche s'arrête dès qu'elle est sûre de son chemin. « depuis » : une
-## autre case de départ que celle du groupe (lieux et trajets d'une histoire).
-static func cases_atteignables(partie: Partie, budget: int, cible: Variant = null, depuis: Variant = null) -> Dictionary:
+## autre case de départ que celle du groupe (lieux et trajets d'une histoire). « tout_droit » :
+## avec une cible, regarde d'abord les cases qui s'en rapprochent (A*) ; le chemin trouvé
+## coûte pareil, mais une cible lointaine ne fait plus parcourir toute la carte.
+static func cases_atteignables(partie: Partie, budget: int, cible: Variant = null, depuis: Variant = null,
+		tout_droit: bool = false) -> Dictionary:
 	var depart: Vector2i = partie.position if depuis == null else depuis
 	var resultat := {depart: {"cout": 0, "depuis": depart}}
 	var tas := TasMin.new()
 	var ordre := 0
+	# Lus une fois : la recherche peut parcourir des milliers de cases.
+	var monde := partie.monde()
+	var infranchissables: Array = partie.reglages.valeur("marche.types_infranchissables", [])
 	tas.pousser(0, ordre, depart)
 	while not tas.vide():
 		var ici := tas.retirer()
@@ -145,14 +151,15 @@ static func cases_atteignables(partie: Partie, budget: int, cible: Variant = nul
 			break
 		var cout_ici := int(resultat[ici]["cout"])
 		for v in CarteMonde.voisines(ici):
-			if not case_franchissable(partie, v):
+			if not monde.contient(v) or infranchissables.has(str(monde.cases[v].get("type", ""))):
 				continue
-			var cout := cout_ici + partie.monde().cout(v)
+			var cout := cout_ici + monde.cout(v)
 			if cout > budget or (resultat.has(v) and int(resultat[v]["cout"]) <= cout):
 				continue
 			resultat[v] = {"cout": cout, "depuis": ici}
 			ordre += 1
-			tas.pousser(cout, ordre, v)
+			# Une case coûte au moins 1 : la distance ne dépasse jamais ce qui reste à payer.
+			tas.pousser(cout + (CarteMonde.distance(v, cible) if tout_droit else 0), ordre, v)
 	return resultat
 
 
@@ -173,7 +180,7 @@ static func chemin_dans(atteignables: Dictionary, cible: Vector2i) -> Array[Vect
 static func chemin_vers(partie: Partie, cible: Vector2i, budget_max: int = 240) -> Array[Vector2i]:
 	if cible == partie.position or not case_franchissable(partie, cible):
 		return []
-	return chemin_dans(cases_atteignables(partie, budget_max, cible), cible)
+	return chemin_dans(cases_atteignables(partie, budget_max, cible, null, true), cible)
 
 
 ## Les points de marche de la prochaine action : ceux qui restent plus ceux d'une action.

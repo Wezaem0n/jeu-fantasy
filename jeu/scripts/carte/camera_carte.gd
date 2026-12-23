@@ -26,6 +26,11 @@ func centrer_sur(point: Vector2) -> void:
 
 
 func _process(delta: float) -> void:
+	# Une Camera2D recale la vue à chaque image, même immobile : Godot croit alors que
+	# l'image a changé et redessine toute la carte sans arrêt. Sans lissage, ce travail ne
+	# sert à rien : la vue se recale déjà quand la position ou le zoom change. Fait ici et
+	# pas dans _ready, car make_current() le remet en marche.
+	set_process_internal(false)
 	var direction := Vector2.ZERO
 	# « physical » = la position de la touche sur le clavier : la touche W d'un
 	# clavier anglais est la touche Z d'un clavier français. Ça marche donc pour les deux.

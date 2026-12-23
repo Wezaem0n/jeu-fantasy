@@ -8,8 +8,8 @@ var _ecran: Node
 
 
 func _ready() -> void:
-	# Tout l'habillage vient de ThemeJeu, posé une fois sur la fenêtre.
-	get_window().theme = ThemeJeu.theme()
+	# Tout l'habillage vient de ThemeJeu, posé une fois.
+	ThemeJeu.poser_partout()
 	catalogue = Catalogue.depuis_dossier()
 	if catalogue.nombre() == 0:
 		_remplacer(_ecran_message("Les données du jeu sont introuvables (aucune fiche chargée).\nRelance le jeu ; si l'écran revient, signale-le."))

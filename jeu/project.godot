@@ -13,8 +13,8 @@ config_version=5
 config/name="Jeu"
 run/main_scene="res://scenes/jeu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
 run/low_processor_mode=true
+config/icon="res://icon.svg"
 
 [display]
 

@@ -38,16 +38,108 @@ static func objectif_de_depart(nomade: bool) -> Dictionary:
 	return (donnees().get("objectifs_depart", {}) as Dictionary).get("nomade" if nomade else "ville", {})
 
 
-static func bulles() -> Array:
-	return (donnees().get("tutoriel", {}) as Dictionary).get("bulles", [])
-
-
+## L'explication d'un mot de règle, ou "".
 static func infobulle(mot: String) -> String:
-	return str((donnees().get("infobulles", {}) as Dictionary).get(mot, ""))
+	return str(infobulles().get(mot, ""))
+
+
+## Tous les mots expliqués : ceux de [04], puis ceux du tutoriel, qui priment.
+static func infobulles() -> Dictionary:
+	var toutes: Dictionary = (donnees().get("infobulles", {}) as Dictionary).duplicate()
+	toutes.merge(tutoriel().get("infobulles", {}), true)
+	toutes.erase("_regle")
+	return toutes
+
+
+## Pose l'explication d'un mot au survol d'un contrôle.
+static func expliquer(c: Control, mot: String) -> void:
+	c.tooltip_text = "%s : %s" % [mot, en_lignes(infobulle(mot))]
+	if c.mouse_filter == Control.MOUSE_FILTER_IGNORE:
+		c.mouse_filter = Control.MOUSE_FILTER_PASS
+
+
+## Coupe un texte en lignes : les info-bulles de Godot ne passent pas à la ligne seules.
+static func en_lignes(texte: String, largeur: int = 60) -> String:
+	var lignes: PackedStringArray = [""]
+	for mot in texte.split(" ", false):
+		var derniere := lignes[lignes.size() - 1]
+		if derniere.length() + mot.length() + 1 > largeur:
+			lignes.append(mot)
+		else:
+			lignes[lignes.size() - 1] = mot if derniere.is_empty() else derniere + " " + mot
+	return "\n".join(lignes)
 
 
 static func conseils_de_chargement() -> Array:
 	return donnees().get("conseils_chargement", [])
+
+
+# --- Le tutoriel (provisoire, fil « Créer le tuto et les réglages ») ------------------------
+
+const CHEMIN_TUTORIEL := "res://donnees/textes/tutoriel_textes.json"
+
+static var _tutoriel: Dictionary = {}
+
+
+static func tutoriel() -> Dictionary:
+	if _tutoriel.is_empty():
+		var fichier := FileAccess.open(CHEMIN_TUTORIEL, FileAccess.READ)
+		if fichier:
+			var lu: Variant = JSON.parse_string(fichier.get_as_text())
+			_tutoriel = lu if lu is Dictionary else {}
+	return _tutoriel
+
+
+## Les étapes d'une visite guidée : [{zone?, titre, texte, humeur}].
+static func visite(id: String) -> Array:
+	return (tutoriel().get("visites", {}) as Dictionary).get(id, [])
+
+
+## Le conseil d'une ligne montré sur la carte (« marcher », « entrer », « repos », « retour »).
+static func conseil(id: String) -> String:
+	return str((tutoriel().get("conseils", {}) as Dictionary).get(id, ""))
+
+
+static func commandes_souris() -> Array:
+	return tutoriel().get("commandes_souris", [])
+
+
+## Les pages du livret d'aide : [{titre, intro, entrees: [[mot, texte, icône?]]}].
+## Un texte « @ » (ou « @Mot ») reprend l'info-bulle ; « mots » liste toutes les info-bulles.
+static func livret() -> Array:
+	var pages: Array = []
+	for source: Dictionary in tutoriel().get("livret", []):
+		var page := {"titre": source["titre"], "intro": source.get("intro", ""), "entrees": []}
+		for e: Array in source.get("entrees", []):
+			var ligne := e.duplicate()
+			if str(e[1]).begins_with("@"):
+				var mot := str(e[1]).substr(1)
+				ligne[1] = infobulle(mot if not mot.is_empty() else str(e[0]))
+			(page["entrees"] as Array).append(ligne)
+		if bool(source.get("mots", false)):
+			var tous := infobulles()
+			var mots := tous.keys()
+			mots.sort_custom(func(a: String, b: String) -> bool: return _pour_trier(a) < _pour_trier(b))
+			for mot: String in mots:
+				(page["entrees"] as Array).append([mot, str(tous[mot])])
+		pages.append(page)
+	return pages
+
+
+## Sans accents, pour ranger « Épuisement » à E et « À terre » à A.
+static func _pour_trier(mot: String) -> String:
+	return mot.to_lower().replace("é", "e").replace("è", "e").replace("à", "a").replace("ê", "e")
+
+
+## Remplace {touche:sac} et {deplacement} par les touches du joueur.
+static func avec_les_touches(texte: String) -> String:
+	var resultat := texte
+	for action: String in ReglagesJoueur.TOUCHES:
+		resultat = resultat.replace("{touche:%s}" % action, ReglagesJoueur.nom_de_touche(ReglagesJoueur.touche(action)))
+	var fleches := ""
+	for action: String in ["haut", "gauche", "bas", "droite"]:
+		fleches += ReglagesJoueur.nom_de_touche(ReglagesJoueur.touche(action))
+	return resultat.replace("{deplacement}", fleches)
 
 
 # --- L'aubergiste (provisoire, fil de l'interface) ------------------------------------------

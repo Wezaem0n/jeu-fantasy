@@ -130,8 +130,11 @@ func test_meme_seed_meme_population() -> void:
 
 
 func test_la_population_suit_la_sauvegarde() -> void:
-	var partie := Partie.lancer(Lancement.new(SEED, {"nom": "Aldric", "espece": "especes-humain",
-		"classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), catalogue)
+	# Un nomade n'a pas de tableau de quêtes : sa population n'est posée qu'au premier besoin.
+	var lancement := Lancement.new(SEED, {"nom": "Aldric", "espece": "especes-humain",
+		"classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]})
+	lancement.nomade = true
+	var partie := Partie.lancer(lancement, catalogue)
 	assert_false(partie.vers_dict().has("population"), "pas écrite tant qu'elle n'est pas posée")
 	var groupe: Dictionary = partie.population().groupes[0]
 	partie.population().retirer(groupe["id"], (groupe["membres"] as Dictionary).keys()[0], 1)

@@ -28,7 +28,8 @@ func test_la_quete_du_jour_1() -> void:
 	var captifs := 0
 	for s in range(1, 41):
 		var partie := _partie(s)
-		assert_eq(partie.quetes.size(), 1)
+		assert_eq(partie.quetes.filter(func(x: Dictionary) -> bool: return not TableauQuetes.est_du_tableau(x)).size(), 1,
+			"une seule quête du jour 1 (le tableau de la ville est à part)")
 		var q := partie.quetes[0]
 		var salles: Array = q["site"]["salles"]
 		nombres[salles.size()] = true

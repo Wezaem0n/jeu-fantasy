@@ -1,0 +1,1355 @@
+{
+ "_regle": "Textes jouables du tableau de la ville (Proposé, fil [04]). Une variante par offre ; le code remplit les marqueurs puis met une majuscule au premier caractère de chaque texte. Un donneur Hostile ne propose rien (4.5) : seule son accroche est dite.",
+ "choix_variante": "flux « quete », id de l'offre, « texte »",
+ "marqueurs": {
+  "donneur": "le donneur, avec son article (« le marchand », « le chef du village »)",
+  "lieu": "le lieu du donneur, avec son article s'il en a un (« la capitale », « Bourg halfelin »)",
+  "lieu_cible": "le nom du lieu de la cible, avec son article (« la vieille tour »)",
+  "de_lieu_cible": "le même, précédé de « de » contracté (« de la vieille tour », « du gué des saules »)",
+  "a_lieu_cible": "le même, précédé de « à » contracté (« à la vieille tour », « au gué des saules »)",
+  "espece": "le groupe visé, avec son nombre ou son article (« 3 worgs », « un ogre », « une bande de gobelours »)",
+  "objet": "l'objet à rapporter, avec son article (« le sceau du bailli »)",
+  "captif": "la personne à sauver, avec son article (« le fils du meunier »)",
+  "pnj": "le PNJ ou le convoi à escorter, avec son article (« un colporteur et sa mule »)",
+  "destination": "le village d'arrivée (« Bourg-carrefour »)",
+  "ressource": "la ressource à livrer, sans article (« bois », « nourriture »)",
+  "quantite": "la quantité à livrer (nombre)",
+  "batiment": "le bâtiment à bâtir, avec son article (« une palissade », « trois maisons pour des réfugiés »)",
+  "jours": "le nombre de jours (délai de la quête, ou jours avant le raid pour Défendre)",
+  "or": "la récompense en pièces d'or (nombre)",
+  "mefait": "le méfait de l'enquête, sans majuscule (« le grain du moulin est volé »)"
+ },
+ "accords": "« [singulier|pluriel] » ou « [masculin singulier|féminin singulier|pluriel] » : accord avec {espece}. Le code choisit la forme : pluriel si le groupe a 2 créatures ou plus (toujours pour Nettoyer et pour une offre sans groupe), sinon masculin ou féminin selon le nom de l'espèce.",
+ "champs": {
+  "titre": "titre au tableau",
+  "offre": "ce que dit le donneur",
+  "details": "révélé par Perspicacité réussie",
+  "accepter": "réponse quand le joueur accepte",
+  "refuser": "réponse quand il refuse",
+  "rappel": "ligne du journal pendant la quête",
+  "reussite": "retour chez le donneur",
+  "partielle": "réussite partielle (null si le type n'en a pas)",
+  "echec": "ligne du journal à l'échec"
+ },
+ "accroches": {
+  "pnj-marchand": {
+   "Amical": [
+    "Ah, mon ami ! J'ai justement quelque chose pour vous.",
+    "Toujours un plaisir de vous voir. Les affaires vont bien ?",
+    "Vous tombez bien, j'ai besoin de quelqu'un de confiance."
+   ],
+   "Indifférent": [
+    "Vous cherchez du travail ? J'en ai, si le prix vous convient.",
+    "Bonjour. Je n'ai pas beaucoup de temps, mais j'ai une offre.",
+    "Le tableau n'a rien d'intéressant ? Moi, peut-être."
+   ],
+   "Hostile": [
+    "Je ne fais pas affaire avec vous.",
+    "Passez votre chemin.",
+    "Je n'ai rien pour vous. Rien du tout."
+   ]
+  },
+  "pnj-pretre": {
+   "Amical": [
+    "Que la lumière vous garde. J'ai besoin de votre aide.",
+    "Les dieux vous envoient, j'en suis sûr.",
+    "Entrez, entrez. Une âme a besoin de vous."
+   ],
+   "Indifférent": [
+    "Paix sur vous. Le sanctuaire a une demande.",
+    "Si vous cherchez une œuvre utile, en voici une.",
+    "Les fidèles ont besoin d'un bras armé."
+   ],
+   "Hostile": [
+    "Le sanctuaire n'a rien à vous confier.",
+    "Vos actes vous ferment cette porte.",
+    "Priez d'abord. Revenez ensuite, peut-être."
+   ]
+  },
+  "pnj-capitaine": {
+   "Amical": [
+    "Ah, vous voilà ! J'ai besoin de vos lames.",
+    "Content de vous voir. La garde a du travail pour vous.",
+    "Mes hommes vous saluent. J'ai une mission."
+   ],
+   "Indifférent": [
+    "La garde paie bien ceux qui font le travail.",
+    "Vous savez vous battre ? J'ai ce qu'il faut.",
+    "Il y a toujours à faire pour qui tient une épée."
+   ],
+   "Hostile": [
+    "Je n'ai pas confiance en vous.",
+    "La garde ne travaille pas avec n'importe qui.",
+    "Circulez."
+   ]
+  },
+  "pnj-druide": {
+   "Amical": [
+    "La forêt se souvient de vous. Elle a besoin d'aide.",
+    "Bienvenue, ami des bois.",
+    "Les bêtes et les arbres vous saluent. Écoutez."
+   ],
+   "Indifférent": [
+    "L'équilibre est menacé. Peut-être pouvez-vous aider.",
+    "La nature a ses besoins. Voici l'un d'eux.",
+    "Si vous respectez les bois, j'ai une tâche."
+   ],
+   "Hostile": [
+    "La forêt ne vous fait pas confiance. Moi non plus.",
+    "Partez. Vous avez fait assez de mal.",
+    "Je n'ai rien à vous dire."
+   ]
+  },
+  "pnj-mage": {
+   "Amical": [
+    "Ah, enfin quelqu'un d'intelligent ! J'ai un problème fascinant.",
+    "Vous arrivez à point. Mes recherches ont besoin de vous.",
+    "Asseyez-vous. Ce que j'ai à vous proposer est passionnant."
+   ],
+   "Indifférent": [
+    "L'Académie a une tâche. Elle paie, évidemment.",
+    "Vous n'êtes pas mage, mais vous pourriez être utile.",
+    "J'ai besoin de bras et de jambes. Les vôtres feront l'affaire."
+   ],
+   "Hostile": [
+    "L'Académie n'a rien à voir avec vous.",
+    "Vous gaspillez mon temps.",
+    "Non."
+   ]
+  },
+  "pnj-maitre-oeuvre": {
+   "Amical": [
+    "Ah, notre bâtisseur ! J'ai un chantier pour vous.",
+    "Content de vous voir. La ville grandit, et j'ai besoin de vous.",
+    "Vous tombez bien, les plans sont prêts."
+   ],
+   "Indifférent": [
+    "La ville a des projets. Intéressé ?",
+    "Il y a du travail, si vous voulez.",
+    "Un chantier attend quelqu'un pour le lancer."
+   ],
+   "Hostile": [
+    "Je ne confie pas mes chantiers à n'importe qui.",
+    "Pas de travail pour vous.",
+    "Allez voir ailleurs."
+   ]
+  },
+  "chef-village": {
+   "Amical": [
+    "Notre ami ! Le village a encore besoin de vous.",
+    "Entrez, vous êtes ici chez vous. Nous avons un souci.",
+    "Les villageois parlent de vous avec respect. Écoutez notre demande."
+   ],
+   "Indifférent": [
+    "Étranger, le village a un problème. Vous pourriez aider.",
+    "Si vous voulez gagner quelques pièces, nous avons de quoi faire.",
+    "Le village paie honnêtement ceux qui l'aident."
+   ],
+   "Hostile": [
+    "Vous n'êtes pas le bienvenu ici.",
+    "Le village n'a rien à vous demander.",
+    "Partez avant que les gens ne s'énervent."
+   ]
+  }
+ },
+ "types": {
+  "nettoyer": {
+   "petite": [
+    {
+     "titre": "Des squatteurs {a_lieu_cible}",
+     "offre": "On a vu {espece} s'installer {a_lieu_cible}. Rien de terrible, mais je préfère qu'ils n'y prennent pas racine. {or} pièces d'or pour vider l'endroit.",
+     "details": "Ils ne sont pas nombreux et ne se méfient pas encore. Le plus coriace dort au fond.",
+     "accepter": "Parfait. Revenez quand il n'y aura plus personne là-bas.",
+     "refuser": "Tant pis. Ils seront deux fois plus nombreux le mois prochain.",
+     "rappel": "Vider {lieu_cible} de ses occupants. Il reste {jours} jours.",
+     "reussite": "Plus personne {a_lieu_cible} ? Voici vos {or} pièces, bien gagnées.",
+     "partielle": "Le chef s'est enfui, mais le repaire est vide. Voici la moitié de la prime.",
+     "echec": "Ils sont toujours {a_lieu_cible}, et maintenant ils savent qu'on les cherche."
+    },
+    {
+     "titre": "Le ménage {de_lieu_cible}",
+     "offre": "{lieu_cible} sert de repaire à {espece}. Un coup de balai suffira, je pense.",
+     "details": "Le passage le plus étroit se trouve à l'entrée. Celui qui le tient tient le repaire.",
+     "accepter": "Bon courage. Ce n'est pas loin.",
+     "refuser": "Je trouverai bien quelqu'un d'autre.",
+     "rappel": "Nettoyer {lieu_cible}. Délai : {jours} jours.",
+     "reussite": "C'est propre ? Alors l'affaire est réglée. Voici votre dû.",
+     "partielle": "Il en manque un, le chef, mais les autres ne reviendront pas. La moitié, comme convenu.",
+     "echec": "Le repaire est toujours occupé. Je ne vous confierai plus ce genre de travail de sitôt."
+    },
+    {
+     "titre": "Une corvée {a_lieu_cible}",
+     "offre": "Rien d'héroïque : {espece} ont pris leurs quartiers {a_lieu_cible}. Délogez-les et la récompense est à vous.",
+     "details": "Ils sortent chasser au crépuscule. Le matin, vous les trouverez endormis.",
+     "accepter": "Merci. Je n'aime pas les savoir si près.",
+     "refuser": "Comme vous voudrez.",
+     "rappel": "Déloger les occupants {de_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Voilà qui me soulage. {or} pièces d'or, comptez-les.",
+     "partielle": "Le chef court encore, mais le repaire est à nous. Je vous paie la moitié.",
+     "echec": "Rien n'a changé {a_lieu_cible}. Dommage."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "Le repaire {de_lieu_cible}",
+     "offre": "{espece} ont fait {de_lieu_cible} un vrai repaire. Les voyageurs l'évitent et les fermiers dorment avec une fourche. Il faut vider cet endroit, salle après salle.",
+     "details": "Ils sont organisés : des guetteurs devant, le gros de la troupe au fond, et un chef qui ne se montre qu'en dernier.",
+     "accepter": "Prenez des torches et des bandages. Je vous attends ici.",
+     "refuser": "Je comprends. C'est un vrai danger, pas une promenade.",
+     "rappel": "Vider le repaire {de_lieu_cible}, salle après salle. Il reste {jours} jours.",
+     "reussite": "Le repaire est vide ? Toute la région vous doit une fière chandelle. Voici {or} pièces d'or.",
+     "partielle": "Le chef a filé avant la fin, mais son repaire est détruit. Je vous verse la moitié de la prime.",
+     "echec": "Le repaire tient toujours, et ses occupants se vengent sur ceux qui passent."
+    },
+    {
+     "titre": "La bande {de_lieu_cible}",
+     "offre": "Il y a {espece} retranchés {a_lieu_cible}. Ils ont déjà blessé deux bûcherons. Je paie {or} pièces d'or à qui leur fera passer l'envie de rester.",
+     "details": "Leur chef garde un butin au fond du repaire. Ce qu'il porte sera à vous en plus de la prime.",
+     "accepter": "Vous êtes courageux. Revenez entiers.",
+     "refuser": "Alors priez pour que les bûcherons s'en sortent sans vous.",
+     "rappel": "Chasser la bande retranchée {a_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "La bande n'est plus. Les bûcherons pourront retourner au bois. Voici votre récompense.",
+     "partielle": "Le chef a pris la fuite, mais il n'a plus de bande. Moitié de la prime, c'est juste.",
+     "echec": "La bande est toujours là, plus hardie que jamais."
+    },
+    {
+     "titre": "Ce qui hante {lieu_cible}",
+     "offre": "Plus personne n'ose approcher {de_lieu_cible} : {espece} y vivent, et ils sont de plus en plus nombreux. Nettoyez l'endroit avant qu'il ne déborde.",
+     "details": "Il y a plusieurs groupes, chacun dans sa salle. Ils s'entraident mal : frappez-les un par un.",
+     "accepter": "Merci. La région respirera mieux.",
+     "refuser": "Dommage. Dans un mois, il faudra une armée.",
+     "rappel": "Nettoyer {lieu_cible}. Il reste {jours} jours.",
+     "reussite": "C'est fait ? On pourra de nouveau passer par là. {or} pièces d'or, et ma gratitude.",
+     "partielle": "Le chef s'est échappé. Le reste est mort. Je vous paie la moitié.",
+     "echec": "{lieu_cible} grouille toujours de monde, et les fermes alentour en paient le prix."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "La forteresse {de_lieu_cible}",
+     "offre": "{lieu_cible} est devenu une forteresse : {espece} y tiennent garnison et rançonnent tout le pays. C'est la plus grande menace de la région. Je paie {or} pièces d'or pour qu'elle tombe.",
+     "details": "Ils ont des réserves pour des semaines et un chef qui connaît la guerre. Une attaque mal préparée se finira mal.",
+     "accepter": "Que les dieux vous gardent. Tout le pays attend de vos nouvelles.",
+     "refuser": "Je comprends. Peu de gens reviendraient de là-bas.",
+     "rappel": "Faire tomber la forteresse {de_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "La forteresse est tombée ! On en parlera longtemps. Voici {or} pièces d'or, et le pays vous doit bien plus.",
+     "partielle": "Leur chef s'est enfui, mais sa forteresse n'est plus qu'une ruine. La moitié de la prime vous revient.",
+     "echec": "La forteresse tient toujours. Les routes de la région restent sous leur coupe."
+    },
+    {
+     "titre": "Le nid de vipères",
+     "offre": "Tout ce qui menace la région part {de_lieu_cible}. {espece} s'y rassemblent, et chaque mois ils sont plus forts. Il faut frapper le nid lui-même.",
+     "details": "Le cœur du repaire est profond. Il faudra traverser plusieurs salles gardées avant d'atteindre le chef.",
+     "accepter": "Prenez tout ce qu'il vous faut. Vous ne partez pas pour une corvée.",
+     "refuser": "Alors nous attendrons qu'ils viennent à nous.",
+     "rappel": "Détruire le nid {de_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Le nid est détruit. La région va enfin souffler. Voici votre récompense : {or} pièces d'or.",
+     "partielle": "Le chef court toujours, mais il a tout perdu. Je vous dois la moitié de la prime.",
+     "echec": "Le nid est intact, et ceux qui y vivent savent maintenant qu'on veut leur peau."
+    },
+    {
+     "titre": "Le siège {de_lieu_cible}",
+     "offre": "Les seigneurs du pays ont mis à prix {lieu_cible} : {espece} y règnent en maîtres depuis trop longtemps. Celui qui videra l'endroit sera payé {or} pièces d'or et aura son nom dans les chroniques.",
+     "details": "Plusieurs bandes s'y côtoient. Si vous en laissez une debout, les autres reviendront s'y réfugier.",
+     "accepter": "Les chroniqueurs tiennent déjà leur plume prête.",
+     "refuser": "Le prix ne fera que monter. Revenez si vous changez d'avis.",
+     "rappel": "Vider {lieu_cible} de toutes ses bandes. Délai : {jours} jours.",
+     "reussite": "Plus une bande {a_lieu_cible} ! Votre nom sera chanté. Voici {or} pièces d'or.",
+     "partielle": "Leur chef a fui, mais l'endroit est libre. Vous recevez la moitié du prix.",
+     "echec": "{lieu_cible} reste aux mains des bandes. Les seigneurs du pays sont déçus."
+    }
+   ]
+  },
+  "chasser": {
+   "petite": [
+    {
+     "titre": "La chasse {de_lieu_cible}",
+     "offre": "On a vu {espece} rôder du côté {de_lieu_cible}. Pas de quoi trembler, mais je n'aime pas [le|la|les] savoir là. Une petite chasse, et l'affaire est réglée.",
+     "details": "[Il boit|Elle boit|Ils boivent] au ruisseau à l'aube. C'est le bon moment pour [le|la|les] surprendre.",
+     "accepter": "Bonne chasse.",
+     "refuser": "Comme vous voudrez. Je fermerai l'étable à double tour.",
+     "rappel": "Abattre {espece} près {de_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Plus rien ne rôde par là ? Voici vos {or} pièces d'or.",
+     "partielle": "Vous en avez eu la moitié, c'est déjà ça. Moitié de la prime.",
+     "echec": "[Il rôde|Elle rôde|Ils rôdent] toujours, et [il a|elle a|ils ont] pris de l'assurance."
+    },
+    {
+     "titre": "Des rôdeurs {a_lieu_cible}",
+     "offre": "Il y a {espece} qui [tourne|tournent] autour {de_lieu_cible} depuis quelques jours. Chassez-[le|la|les] avant qu'[il|elle|ils] ne [s'enhardisse|s'enhardisse|s'enhardissent].",
+     "details": "[Il suit|Elle suit|Ils suivent] toujours le même sentier. Une embuscade suffira.",
+     "accepter": "Merci. Soyez prudent tout de même.",
+     "refuser": "Tant pis, j'irai avec ma fourche.",
+     "rappel": "Chasser les rôdeurs {de_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "C'est réglé ? Voici votre dû, {or} pièces d'or.",
+     "partielle": "La moitié d'entre eux ne reviendra pas. Je vous paie la moitié.",
+     "echec": "Les rôdeurs ont attaqué une bergerie hier soir."
+    },
+    {
+     "titre": "Une bête de trop",
+     "offre": "{espece}, du côté {de_lieu_cible}. Ce n'est pas grand-chose, mais ça finit toujours par mordre quelqu'un.",
+     "details": "[Il ne craint|Elle ne craint|Ils ne craignent] pas le feu. Ne comptez pas sur une torche pour [le|la|les] tenir à distance.",
+     "accepter": "Revenez vite.",
+     "refuser": "D'accord. Je préviendrai les enfants de ne plus aller là-bas.",
+     "rappel": "Éliminer {espece} près {de_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Bien joué. {or} pièces d'or, comme promis.",
+     "partielle": "Le travail est à moitié fait, la prime aussi.",
+     "echec": "Quelqu'un s'est fait mordre. Si seulement vous étiez allé là-bas."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "Les traqueurs {de_lieu_cible}",
+     "offre": "{espece} [chasse|chassent] sur la route {de_lieu_cible}, et ce ne sont plus des moutons qu'[il attrape|elle attrape|ils attrapent]. Abattez-[le|la|les] avant qu'il n'y ait un mort.",
+     "details": "[Il se déplace sans bruit et frappe|Elle se déplace sans bruit et frappe|Ils se déplacent ensemble et frappent] par les flancs. Gardez vos arrières.",
+     "accepter": "Merci. Je fais dire aux voyageurs de patienter.",
+     "refuser": "Je comprends. Ce n'est pas un gibier ordinaire.",
+     "rappel": "Abattre {espece} sur la route {de_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "La route est sûre de nouveau. Voici {or} pièces d'or.",
+     "partielle": "Une partie s'est enfuie dans les bois, mais le gros de la meute est mort. Moitié de la prime.",
+     "echec": "On a trouvé un voyageur mort sur la route. [Il est|Elle est|Ils sont] toujours là."
+    },
+    {
+     "titre": "La menace {de_lieu_cible}",
+     "offre": "Depuis une semaine, {espece} [attaque|attaquent] tout ce qui passe près {de_lieu_cible}. C'est un vrai danger : allez-y préparé.",
+     "details": "[Il a|Elle a|Ils ont] une tanière non loin. Si vous la trouvez, vous [l'aurez|l'aurez|les aurez tous] d'un coup.",
+     "accepter": "Revenez entier, c'est tout ce que je demande.",
+     "refuser": "Je ne vous en veux pas.",
+     "rappel": "Éliminer la menace {de_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Vous les avez eus ! Voici votre récompense : {or} pièces d'or.",
+     "partielle": "Il en reste quelques-uns, mais ils ont compris. La moitié de la prime.",
+     "echec": "La menace grandit, et les gens commencent à partir."
+    },
+    {
+     "titre": "Prime sur {espece}",
+     "offre": "Je mets une prime sur {espece} qui [écume|écument] les environs {de_lieu_cible}. {or} pièces d'or pour le groupe entier.",
+     "details": "[Il est plus gros qu'on ne le dit. Visez juste.|Elle est plus grosse qu'on ne le dit. Visez juste.|L'un d'eux est plus gros que les autres. Abattez-le d'abord, les autres hésiteront.]",
+     "accepter": "La prime vous attend.",
+     "refuser": "Elle restera affichée pour un autre.",
+     "rappel": "Gagner la prime sur {espece}. Délai : {jours} jours.",
+     "reussite": "Prime méritée. {or} pièces d'or.",
+     "partielle": "Vous n'avez pas eu tout le groupe : la moitié de la prime.",
+     "echec": "La prime tient toujours, mais vous n'êtes plus sur le coup."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "La terreur {de_lieu_cible}",
+     "offre": "{espece} [terrorise|terrorisent] toute la région {de_lieu_cible}. Les caravanes font demi-tour, les villages ferment leurs portes. Il faut en finir, quel qu'en soit le prix.",
+     "details": "Les chasseurs envoyés jusqu'ici ne sont pas revenus. Ce n'est pas une bête qu'on traque, c'est elle qui vous traque.",
+     "accepter": "Que la chance soit avec vous. Tout le pays retient son souffle.",
+     "refuser": "Personne ne vous reprochera de refuser.",
+     "rappel": "Abattre la terreur {de_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "La terreur est morte ! Les caravanes vont revenir. Voici {or} pièces d'or.",
+     "partielle": "Vous l'avez blessée et chassée, mais elle vit encore. La moitié de la prime.",
+     "echec": "La terreur règne toujours, et elle a tué encore."
+    },
+    {
+     "titre": "La grande traque",
+     "offre": "Les seigneurs du pays offrent {or} pièces d'or pour la peau {de_lieu_cible} : {espece}, [celui|celle|ceux] qu'on nomme le fléau des routes.",
+     "details": "[Il ne sort|Elle ne sort|Ils ne sortent] qu'au crépuscule et [regagne son|regagnent leur] repaire avant l'aube.",
+     "accepter": "La traque commence.",
+     "refuser": "Alors la prime ira à un autre.",
+     "rappel": "Mener la grande traque {de_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Le fléau des routes n'est plus. Votre nom court déjà de village en village. Voici votre prime.",
+     "partielle": "Une partie a survécu et s'est terrée. La moitié de la prime.",
+     "echec": "Le fléau court toujours."
+    },
+    {
+     "titre": "Le monstre de la région",
+     "offre": "On ne parle que de cela dans les tavernes : {espece}, près {de_lieu_cible}. Je ne veux plus en entendre parler. Tuez-[le|la|les].",
+     "details": "[Il a|Elle a|Ils ont] une faiblesse : [il revient|elle revient|ils reviennent] toujours au même endroit pour se nourrir.",
+     "accepter": "Ramenez une preuve.",
+     "refuser": "La taverne continuera d'en parler.",
+     "rappel": "Tuer le monstre de la région. Délai : {jours} jours.",
+     "reussite": "Voilà une preuve qui fera taire les tavernes. {or} pièces d'or.",
+     "partielle": "Vous en avez tué une partie. Les autres ont fui. La moitié de la prime.",
+     "echec": "On en parle toujours dans les tavernes, et de plus en plus fort."
+    }
+   ]
+  },
+  "recuperer": {
+   "petite": [
+    {
+     "titre": "{objet}",
+     "offre": "{espece} [m'a|m'ont] pris {objet}. [Il est|Elle est|Ils sont] {a_lieu_cible}. Ce n'est pas un trésor, mais j'y tiens.",
+     "details": "[Il ne sait|Elle ne sait|Ils ne savent] pas ce que c'est. [Il l'a|Elle l'a|Ils l'ont] sûrement jeté dans un coin de [sa|leur] tanière.",
+     "accepter": "Merci. Rapportez-le intact, si possible.",
+     "refuser": "Tant pis. Je ferai sans.",
+     "rappel": "Rapporter {objet} depuis {lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Vous l'avez ! Voici {or} pièces d'or, avec toute ma gratitude.",
+     "partielle": null,
+     "echec": "{objet} est perdu pour de bon."
+    },
+    {
+     "titre": "Ce qu'on m'a volé",
+     "offre": "On m'a volé {objet}, et je sais qui : {espece}, {a_lieu_cible}. Allez le récupérer.",
+     "details": "Le voleur le garde sur lui. Ne le laissez pas s'enfuir.",
+     "accepter": "Je compte sur vous.",
+     "refuser": "Je comprends.",
+     "rappel": "Récupérer {objet} {a_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "C'est bien lui. Merci. Voici votre récompense.",
+     "partielle": null,
+     "echec": "Il est trop tard. {objet} a disparu."
+    },
+    {
+     "titre": "Une petite affaire",
+     "offre": "Une petite affaire : {objet} se trouve {a_lieu_cible}, gardé par {espece}. Vous y allez, vous le prenez, vous revenez.",
+     "details": "Ce n'est pas bien gardé. Une diversion suffirait.",
+     "accepter": "Simple, non ?",
+     "refuser": "Bon.",
+     "rappel": "Aller chercher {objet} {a_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Simple, comme je disais. {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Pas si simple, finalement."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "{objet}",
+     "offre": "{objet} se trouve {a_lieu_cible}, où {espece} [monte|montent] la garde. Sans cela, je suis ruiné. {or} pièces d'or à qui me le rapporte.",
+     "details": "[Il l'a caché au fond de son repaire.|Elle l'a caché au fond de son repaire.|Ils l'ont caché dans leur repaire, sans doute près de leur chef.]",
+     "accepter": "Je n'oublierai pas ce service.",
+     "refuser": "Je trouverai quelqu'un de plus téméraire.",
+     "rappel": "Rapporter {objet} depuis {lieu_cible}. Délai : {jours} jours.",
+     "reussite": "Vous m'avez sauvé. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "{objet} est perdu, et moi avec. Ne revenez pas me voir de sitôt."
+    },
+    {
+     "titre": "Repris aux voleurs",
+     "offre": "Des voleurs ont donné {objet} à {espece} en paiement. [Il le garde|Elle le garde|Ils le gardent] {a_lieu_cible}. Je le veux de retour.",
+     "details": "[Il ignore|Elle ignore|Ils ignorent] sa valeur. Si vous faites vite, [il ne l'aura|elle ne l'aura|ils ne l'auront] pas encore vendu.",
+     "accepter": "Ne traînez pas.",
+     "refuser": "Comme vous voudrez.",
+     "rappel": "Reprendre {objet} {a_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Il est là, et intact. Voici votre récompense.",
+     "partielle": null,
+     "echec": "[Il l'a|Elle l'a|Ils l'ont] vendu. Plus personne ne sait où il est."
+    },
+    {
+     "titre": "Un dépôt à reprendre",
+     "offre": "{objet} dormait en sécurité jusqu'à ce que {espece} [s'installe|s'installent] {a_lieu_cible}. Il faut le reprendre avant qu'[il|elle|ils] ne le [trouve|trouvent].",
+     "details": "Il est caché sous une dalle descellée. [Lui|Elle|Eux] ne l'[a|ont] pas encore vu.",
+     "accepter": "Faites vite et discrètement.",
+     "refuser": "Alors prions pour qu'[il|elle|ils] ne le [trouve|trouvent] pas.",
+     "rappel": "Reprendre {objet} {a_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "[Il ne l'avait|Elle ne l'avait|Ils ne l'avaient] pas trouvé ? Tant mieux. {or} pièces d'or.",
+     "partielle": null,
+     "echec": "[Il l'a|Elle l'a|Ils l'ont] trouvé. C'est perdu."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "{objet}",
+     "offre": "{objet} ne doit pas rester entre les mains {de_lieu_cible} : {espece} s'en [sert|servent] pour asseoir [son|leur] pouvoir sur toute la région. Rapportez-le, et vous serez récompensé comme un prince.",
+     "details": "Leur chef le porte sur lui. Il faudra l'abattre pour le reprendre.",
+     "accepter": "Le sort du pays est entre vos mains.",
+     "refuser": "Alors [son|leur] pouvoir grandira encore.",
+     "rappel": "Reprendre {objet} {a_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Vous l'avez ! Leur pouvoir est brisé. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "{objet} reste entre [ses|leurs] mains, et [son|leur] ombre s'étend sur la région."
+    },
+    {
+     "titre": "L'héritage perdu",
+     "offre": "{objet} appartenait aux anciens maîtres du pays. Il repose {a_lieu_cible}, sous la garde [d'|de ]{espece}. Qui le rapportera sera honoré de tous.",
+     "details": "Le chemin est piégé. Les anciens ne voulaient pas qu'on le trouve facilement.",
+     "accepter": "Revenez avec lui, ou ne revenez pas.",
+     "refuser": "L'héritage attendra encore.",
+     "rappel": "Rapporter {objet}. Délai : {jours} jours.",
+     "reussite": "L'héritage est de retour. Voici {or} pièces d'or et notre reconnaissance éternelle.",
+     "partielle": null,
+     "echec": "L'héritage est perdu, peut-être pour toujours."
+    },
+    {
+     "titre": "La relique convoitée",
+     "offre": "Tout le monde veut {objet}. {espece} [l'a pris le premier|l'a pris la première|l'ont pris les premiers] et le gardent {a_lieu_cible}. Soyez le suivant, et le dernier.",
+     "details": "D'autres sont déjà en route. Vous n'avez pas une journée à perdre.",
+     "accepter": "La course est lancée.",
+     "refuser": "Un autre l'aura.",
+     "rappel": "Rapporter {objet} avant les autres. Il reste {jours} jours.",
+     "reussite": "Vous avez gagné la course. {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Un autre l'a eu avant vous."
+    }
+   ]
+  },
+  "sauver": {
+   "petite": [
+    {
+     "titre": "Retrouver {captif}",
+     "offre": "{captif} n'est pas rentré hier soir. On l'a vu partir vers {lieu_cible}, là où [vit|vivent] {espece}. Ramenez-le.",
+     "details": "Il est vivant. [Il garde ses|Elle garde ses|Ils gardent leurs] prisonniers pour les échanger.",
+     "accepter": "Merci. Toute la famille vous attend.",
+     "refuser": "Je vais devoir y aller moi-même, alors.",
+     "rappel": "Ramener {captif} vivant depuis {lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Le voilà ! Merci, merci. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Il est trop tard pour {captif}."
+    },
+    {
+     "titre": "Une imprudence",
+     "offre": "{captif} a voulu jouer les héros {a_lieu_cible} et s'est fait prendre par {espece}. Allez le tirer de là avant qu'il ne lui arrive malheur.",
+     "details": "[Il le garde|Elle le garde|Ils le gardent] attaché près de [son|leur] feu.",
+     "accepter": "Faites vite.",
+     "refuser": "Il apprendra à ses dépens.",
+     "rappel": "Libérer {captif} {a_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "Sain et sauf, et un peu honteux. Voici votre récompense.",
+     "partielle": null,
+     "echec": "On a retrouvé ses affaires. Pas lui."
+    },
+    {
+     "titre": "Prisonnier {de_lieu_cible}",
+     "offre": "{espece} [retient|retiennent] {captif} {a_lieu_cible}. [Il demande|Elle demande|Ils demandent] une rançon que nous ne pouvons pas payer.",
+     "details": "[Il dort|Elle dort|Ils sont peu nombreux à monter la garde] la nuit.",
+     "accepter": "Merci, du fond du cœur.",
+     "refuser": "Alors nous essaierons de réunir la rançon.",
+     "rappel": "Délivrer {captif} {a_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Vous l'avez ramené sans payer un sou de rançon. {or} pièces d'or pour vous.",
+     "partielle": null,
+     "echec": "[Il a|Elle a|Ils ont] perdu patience. {captif} ne reviendra pas."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "Les prisonniers {de_lieu_cible}",
+     "offre": "{espece} [a|ont] enlevé {captif} et l'[emmène|emmènent] {a_lieu_cible}. Chaque jour compte : [il ne garde pas ses|elle ne garde pas ses|ils ne gardent pas leurs] prisonniers longtemps.",
+     "details": "[Il le garde|Elle le garde|Ils le gardent] au fond du repaire. Il faudra [l'affronter|traverser leurs lignes], puis ressortir avec lui.",
+     "accepter": "Ramenez-le vivant, c'est tout ce qui compte.",
+     "refuser": "Je prierai pour lui.",
+     "rappel": "Ramener {captif} vivant depuis {lieu_cible}. Délai : {jours} jours.",
+     "reussite": "Vivant ! Vous ne savez pas ce que cela représente pour nous. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Nous avons appris la nouvelle. {captif} est mort."
+    },
+    {
+     "titre": "Arraché aux griffes",
+     "offre": "[Il a|Elle a|Ils ont] pris {captif} sous nos yeux. {espece}, {a_lieu_cible}. Arrachez-le à [ses|leurs] griffes.",
+     "details": "Il est blessé. Prévoyez de quoi le soigner pour le chemin du retour.",
+     "accepter": "Allez-y, et vite.",
+     "refuser": "Je comprends. [Il est redoutable|Elle est redoutable|Ils sont nombreux].",
+     "rappel": "Libérer {captif} {a_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Il est là, vivant. Merci. Voici votre récompense.",
+     "partielle": null,
+     "echec": "Il n'a pas survécu à sa captivité."
+    },
+    {
+     "titre": "Celui qu'on n'attendait plus",
+     "offre": "Tout le monde croit {captif} mort. Moi, je sais qu'il est retenu {a_lieu_cible} par {espece}. Prouvez-leur qu'ils ont tort.",
+     "details": "Un chasseur l'a aperçu il y a trois jours, enchaîné mais debout.",
+     "accepter": "Je savais que je pouvais compter sur vous.",
+     "refuser": "Vous aussi, vous le croyez mort.",
+     "rappel": "Retrouver {captif} {a_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "Vous voyez ! Il était vivant. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Ils avaient raison, finalement. Il est mort."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "L'otage {de_lieu_cible}",
+     "offre": "{captif} est l'otage {de_lieu_cible}. Tant que {espece} le [tient|tiennent], aucun seigneur du pays n'ose bouger. Libérez-le, et c'est toute la région que vous délivrez.",
+     "details": "[Il le déplace|Elle le déplace|Ils le déplacent] chaque nuit. Il faut frapper vite, sans [lui|leur] laisser le temps de réagir.",
+     "accepter": "Tout dépend de vous.",
+     "refuser": "Alors la région restera à genoux.",
+     "rappel": "Libérer l'otage {de_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "L'otage est libre, et la région avec lui. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "L'otage est mort, et la peur règne sur le pays."
+    },
+    {
+     "titre": "Le sauvetage impossible",
+     "offre": "Personne n'est jamais ressorti vivant {de_lieu_cible}. Pourtant {captif} y est retenu par {espece}, et je refuse de l'abandonner.",
+     "details": "Il existe un passage oublié par l'arrière. Il est étroit, mais il est sans garde.",
+     "accepter": "Accomplissez l'impossible.",
+     "refuser": "Je ne peux pas vous en vouloir.",
+     "rappel": "Sortir {captif} vivant {de_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "Vous l'avez fait. Vraiment. Voici {or} pièces d'or, et une dette que je ne pourrai jamais rembourser.",
+     "partielle": null,
+     "echec": "C'était impossible, après tout."
+    },
+    {
+     "titre": "La captivité de {captif}",
+     "offre": "Tout le pays parle de {captif}, prisonnier {de_lieu_cible}. {espece} [exhibe sa|exhibent leur] prise comme un trophée. Effacez cet affront.",
+     "details": "[Il veut|Elle veut|Ils veulent] qu'on vienne. C'est peut-être un piège.",
+     "accepter": "Ramenez-le, et rendez-nous notre honneur.",
+     "refuser": "L'affront restera.",
+     "rappel": "Libérer {captif}. Il reste {jours} jours.",
+     "reussite": "L'affront est lavé. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "L'affront est complet : {captif} est mort."
+    }
+   ]
+  },
+  "escorter": {
+   "petite": [
+    {
+     "titre": "Jusqu'à {destination}",
+     "offre": "{pnj} doit rejoindre {destination}. La route est courte, mais on ne sait jamais.",
+     "details": "On a vu des traces sur le chemin. Rien de grave, sans doute.",
+     "accepter": "Le départ est prévu au lever du jour.",
+     "refuser": "Il partira seul, alors.",
+     "rappel": "Escorter {pnj} jusqu'à {destination}. Il reste {jours} jours.",
+     "reussite": "Bien arrivé ? Parfait. Voici {or} pièces d'or.",
+     "partielle": "Il est arrivé, mais pas sans pertes. Je vous paie la moitié.",
+     "echec": "{pnj} n'est jamais arrivé à {destination}."
+    },
+    {
+     "titre": "Un compagnon de route",
+     "offre": "{pnj} cherche quelqu'un pour l'accompagner jusqu'à {destination}. Il paie bien et parle beaucoup.",
+     "details": "Il transporte plus de valeur qu'il ne le dit.",
+     "accepter": "Bon voyage.",
+     "refuser": "Il trouvera quelqu'un d'autre.",
+     "rappel": "Accompagner {pnj} jusqu'à {destination}. Délai : {jours} jours.",
+     "reussite": "Il est arrivé, et il ne tarit pas d'éloges sur vous. Voici votre dû.",
+     "partielle": "Arrivé, mais délesté d'une partie de son chargement. La moitié.",
+     "echec": "On a retrouvé sa charrette renversée sur la route."
+    },
+    {
+     "titre": "Une promenade",
+     "offre": "Une simple promenade : {pnj} va à {destination}, et vous marchez à côté.",
+     "details": "Simple, sauf si quelqu'un l'attend en chemin.",
+     "accepter": "Merci.",
+     "refuser": "D'accord.",
+     "rappel": "Mener {pnj} à {destination}. Il reste {jours} jours.",
+     "reussite": "Une promenade, je vous l'avais dit. {or} pièces d'or.",
+     "partielle": "Pas tout à fait une promenade, finalement. La moitié.",
+     "echec": "La promenade a mal fini."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "La route de {destination}",
+     "offre": "{pnj} doit absolument atteindre {destination}. La route n'est pas sûre : on y attaque les voyageurs. Il faut quelqu'un qui sache se battre.",
+     "details": "Une embuscade est probable à mi-chemin, là où la route passe entre les rochers.",
+     "accepter": "Gardez-le en vie, c'est tout ce que je demande.",
+     "refuser": "Alors il attendra des jours meilleurs.",
+     "rappel": "Escorter {pnj} jusqu'à {destination}. Délai : {jours} jours.",
+     "reussite": "Arrivé sain et sauf malgré tout. Voici {or} pièces d'or.",
+     "partielle": "Arrivé, mais le convoi a souffert. La moitié de la récompense.",
+     "echec": "{pnj} est mort sur la route."
+    },
+    {
+     "titre": "Un voyage risqué",
+     "offre": "Je dois envoyer {pnj} à {destination}, et je n'ai pas le choix. Ceux qui ont pris la route la semaine dernière ne sont pas arrivés.",
+     "details": "Ils ont été attaqués au même endroit. Quelqu'un guette ce passage.",
+     "accepter": "Revenez me dire qu'il est arrivé.",
+     "refuser": "Je comprends votre prudence.",
+     "rappel": "Mener {pnj} à {destination}. Il reste {jours} jours.",
+     "reussite": "Il est arrivé. Je respire. Voici votre récompense.",
+     "partielle": "Il est arrivé, mais pas tout le monde. La moitié.",
+     "echec": "Le voyage s'est fini comme le précédent."
+    },
+    {
+     "titre": "Le convoi pour {destination}",
+     "offre": "Un convoi part pour {destination} avec {pnj}. Il lui faut une escorte : la route traverse des terres que plus personne ne surveille.",
+     "details": "Le convoi est lent. Il faudra le protéger sur plusieurs jours.",
+     "accepter": "Le convoi part demain.",
+     "refuser": "Il partira sans escorte.",
+     "rappel": "Escorter le convoi de {pnj} jusqu'à {destination}. Délai : {jours} jours.",
+     "reussite": "Convoi arrivé ! Voici {or} pièces d'or.",
+     "partielle": "Une partie du convoi est perdue. Je vous paie la moitié.",
+     "echec": "Le convoi a été massacré."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "L'ambassade",
+     "offre": "{pnj} porte un message dont dépend la paix de la région. Il doit atteindre {destination}, et beaucoup voudraient l'en empêcher.",
+     "details": "Ceux qui l'attendent en chemin ne sont pas de simples brigands. Ils sont payés pour cela.",
+     "accepter": "La paix de la région voyage avec vous.",
+     "refuser": "Alors la guerre est peut-être inévitable.",
+     "rappel": "Escorter {pnj} jusqu'à {destination}. Il reste {jours} jours.",
+     "reussite": "Le message est arrivé. La paix tient. Voici {or} pièces d'or.",
+     "partielle": "Il est arrivé, blessé, et le message est en partie perdu. La moitié.",
+     "echec": "{pnj} est mort, et avec lui l'espoir de paix."
+    },
+    {
+     "titre": "Le grand convoi",
+     "offre": "Le plus grand convoi de l'année part pour {destination} avec {pnj}. S'il tombe, toute la région manquera de tout cet hiver.",
+     "details": "Tous les pillards du pays le savent. Attendez-vous à plus d'une attaque.",
+     "accepter": "Que les dieux veillent sur la route.",
+     "refuser": "Le convoi partira avec ce qu'il a.",
+     "rappel": "Mener le grand convoi à {destination}. Délai : {jours} jours.",
+     "reussite": "Le convoi est arrivé entier. La région passera l'hiver. Voici {or} pièces d'or.",
+     "partielle": "Une partie du convoi est arrivée. La région souffrira, mais survivra. La moitié.",
+     "echec": "Le grand convoi est tombé. L'hiver sera terrible."
+    },
+    {
+     "titre": "Le dernier voyage",
+     "offre": "{pnj} doit rejoindre {destination} coûte que coûte. Sa tête est mise à prix, et toute la région le sait.",
+     "details": "Les chasseurs de primes sont déjà sur la route.",
+     "accepter": "Ne le quittez pas des yeux.",
+     "refuser": "Alors c'est son dernier voyage.",
+     "rappel": "Escorter {pnj} jusqu'à {destination}. Il reste {jours} jours.",
+     "reussite": "Il est en sécurité. Voici {or} pièces d'or.",
+     "partielle": "Il est arrivé, mais de justesse. La moitié.",
+     "echec": "Les chasseurs de primes ont eu {pnj}."
+    }
+   ]
+  },
+  "defendre": {
+   "petite": [
+    {
+     "titre": "Le raid dans {jours} jours",
+     "offre": "Nos éclaireurs ont vu {espece} rôder près de {lieu}. [Il frappera|Elle frappera|Ils frapperont] dans {jours} jours. Soyez là.",
+     "details": "[Il viendra|Elle viendra|Ils viendront] par le chemin du bas, la nuit.",
+     "accepter": "Merci. Je prépare les gens.",
+     "refuser": "Nous fermerons les volets et prierons.",
+     "rappel": "Repousser le raid sur {lieu} dans {jours} jours.",
+     "reussite": "Le raid est repoussé. Voici {or} pièces d'or.",
+     "partielle": "[Il est reparti|Elle est repartie|Ils sont repartis], mais avec une partie de nos réserves. La moitié.",
+     "echec": "Le raid a réussi. Une ferme a brûlé."
+    },
+    {
+     "titre": "Une nuit de garde",
+     "offre": "Dans {jours} jours, {espece} [viendra|viendront] voler nos bêtes. Montez la garde avec nous.",
+     "details": "[Il est seul|Elle est seule|Ils ne sont pas nombreux]. Une bonne défense [le|la|les] découragera.",
+     "accepter": "Une nuit, pas plus.",
+     "refuser": "Alors nous perdrons nos bêtes.",
+     "rappel": "Défendre {lieu} dans {jours} jours.",
+     "reussite": "Personne n'a rien perdu. Merci. Voici votre dû.",
+     "partielle": "[Il a|Elle a|Ils ont] pris quelques bêtes avant de fuir. La moitié.",
+     "echec": "[Il a|Elle a|Ils ont] tout pris."
+    },
+    {
+     "titre": "Des voisins indésirables",
+     "offre": "{espece} [a|ont] repéré {lieu}. [Il reviendra|Elle reviendra|Ils reviendront] dans {jours} jours, c'est sûr. Montrez-[lui|leur] qu'on ne vient pas ici impunément.",
+     "details": "[Il teste|Elle teste|Ils testent] nos défenses. Une leçon suffira.",
+     "accepter": "Merci.",
+     "refuser": "Bon.",
+     "rappel": "Repousser l'attaque sur {lieu}. Il reste {jours} jours.",
+     "reussite": "[Il a|Elle a|Ils ont] compris la leçon. {or} pièces d'or.",
+     "partielle": "Repoussés, mais pas sans dégâts. La moitié.",
+     "echec": "[Il a pillé ce qu'il voulait|Elle a pillé ce qu'elle voulait|Ils ont pillé ce qu'ils voulaient]."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "L'attaque annoncée",
+     "offre": "{espece} [prépare|préparent] une attaque sur {lieu}. Nos éclaireurs disent qu'[il sera|elle sera|ils seront] là dans {jours} jours. Il nous faut des défenseurs.",
+     "details": "[Il frappera|Elle frappera|Ils frapperont] un bâtiment hors des murs pour piller avant de fuir.",
+     "accepter": "Je fais rassembler la milice.",
+     "refuser": "Alors nous tiendrons seuls.",
+     "rappel": "Repousser l'attaque sur {lieu} dans {jours} jours.",
+     "reussite": "L'attaque est brisée ! Voici {or} pièces d'or.",
+     "partielle": "[Il a été repoussé|Elle a été repoussée|Ils ont été repoussés], mais un bâtiment a été pillé. La moitié.",
+     "echec": "L'attaque a réussi. Le bâtiment pillé sera arrêté sept jours."
+    },
+    {
+     "titre": "Tenir {lieu}",
+     "offre": "Dans {jours} jours, {espece} [va|vont] s'en prendre à {lieu}. Nous n'avons pas assez de bras pour tenir.",
+     "details": "[Il viendra|Elle viendra|Ils viendront] avec des torches. Protégez d'abord les greniers.",
+     "accepter": "Merci. Les gens dormiront mieux.",
+     "refuser": "Je comprends.",
+     "rappel": "Tenir {lieu} dans {jours} jours.",
+     "reussite": "{lieu} a tenu. Merci. Voici votre récompense.",
+     "partielle": "Nous avons tenu, mais à quel prix. La moitié.",
+     "echec": "{lieu} n'a pas tenu."
+    },
+    {
+     "titre": "Avant qu'[il|elle|ils] ne [frappe|frappent]",
+     "offre": "{espece} [campe|campent] non loin de {lieu} et [attend son|attendent leur] heure : dans {jours} jours, [il frappera|elle frappera|ils frapperont]. À moins que vous ne frappiez avant.",
+     "details": "[L'attaquer dans son|L'attaquer dans son|Les attaquer dans leur] camp avant le raid compte aussi.",
+     "accepter": "À vous de choisir le moment.",
+     "refuser": "Alors [il choisira le sien|elle choisira le sien|ils choisiront le leur].",
+     "rappel": "Empêcher l'attaque sur {lieu}. Il reste {jours} jours.",
+     "reussite": "[Il ne frappera|Elle ne frappera|Ils ne frapperont] plus. Voici {or} pièces d'or.",
+     "partielle": "[Il a frappé, mais vous l'avez chassé|Elle a frappé, mais vous l'avez chassée|Ils ont frappé, mais vous les avez chassés]. La moitié.",
+     "echec": "[Il a|Elle a|Ils ont] frappé, et nous n'étions pas prêts."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "Le grand assaut",
+     "offre": "{espece} [marche|marchent] sur {lieu}. Dans {jours} jours, [il sera|elle sera|ils seront] devant nos murs. [S'il passe|Si elle passe|S'ils passent], {lieu} tombera.",
+     "details": "Leur chef veut faire de {lieu} un exemple pour toute la région.",
+     "accepter": "Tout le monde se prépare. Prenez la tête de la défense.",
+     "refuser": "Alors nous nous battrons sans vous.",
+     "rappel": "Repousser le grand assaut sur {lieu} dans {jours} jours.",
+     "reussite": "{lieu} a tenu face au grand assaut ! Voici {or} pièces d'or.",
+     "partielle": "[Il a été repoussé|Elle a été repoussée|Ils ont été repoussés], mais une partie de {lieu} a brûlé. La moitié.",
+     "echec": "Le grand assaut a réussi. {lieu} panse ses plaies."
+    },
+    {
+     "titre": "Les murs de {lieu}",
+     "offre": "{espece} [approche|approchent] de {lieu}. Il reste {jours} jours pour préparer les murs.",
+     "details": "[Il a la force d'un bélier|Elle a la force d'un bélier|Ils ont des béliers]. Les portes ne tiendront pas longtemps.",
+     "accepter": "Aux murs !",
+     "refuser": "Alors priez pour les portes.",
+     "rappel": "Défendre les murs de {lieu}. Il reste {jours} jours.",
+     "reussite": "Les murs ont tenu ! Voici votre récompense.",
+     "partielle": "Les portes ont cédé, mais nous avons repoussé l'ennemi. La moitié.",
+     "echec": "Les murs n'ont pas tenu."
+    },
+    {
+     "titre": "Le dernier rempart",
+     "offre": "Si {lieu} tombe, plus rien n'arrêtera {espece} dans la région. [Il sera|Elle sera|Ils seront] là dans {jours} jours.",
+     "details": "Les villages alentour comptent sur {lieu}. Ils enverront peut-être des renforts.",
+     "accepter": "Le sort de la région se joue ici.",
+     "refuser": "Alors c'est la fin.",
+     "rappel": "Tenir {lieu}, le dernier rempart. Il reste {jours} jours.",
+     "reussite": "Le rempart tient. La région est sauve. Voici {or} pièces d'or.",
+     "partielle": "Le rempart tient, à peine. La moitié.",
+     "echec": "Le rempart est tombé."
+    }
+   ]
+  },
+  "enqueter": {
+   "petite": [
+    {
+     "titre": "Un mystère à {lieu}",
+     "offre": "Voilà : {mefait}. Personne ne sait pourquoi. Trouvez qui fait cela.",
+     "details": "Les traces mènent vers les champs. Ce n'est pas un voisin, j'en suis sûr.",
+     "accepter": "Merci. Posez vos questions à qui vous voulez.",
+     "refuser": "Le mystère restera entier.",
+     "rappel": "Découvrir pourquoi {mefait}. Il reste {jours} jours.",
+     "reussite": "Vous avez trouvé ! Voici {or} pièces d'or. Il ne reste plus qu'à s'en occuper.",
+     "partielle": null,
+     "echec": "Le coupable a encore frappé, et nous ne savons toujours pas qui c'est."
+    },
+    {
+     "titre": "Des soupçons",
+     "offre": "{mefait}, et les gens commencent à s'accuser entre eux. Trouvez la vérité avant que ça ne tourne mal.",
+     "details": "Ce n'est pas l'œuvre d'un habitant. Quelque chose vient de dehors.",
+     "accepter": "La vérité, rien que la vérité.",
+     "refuser": "Alors les accusations continueront.",
+     "rappel": "Trouver qui est derrière tout cela. Délai : {jours} jours.",
+     "reussite": "La vérité est connue, et les voisins se reparlent. Voici votre récompense.",
+     "partielle": null,
+     "echec": "Les accusations ont dégénéré, et le vrai coupable a frappé encore."
+    },
+    {
+     "titre": "Une affaire bizarre",
+     "offre": "C'est bizarre : {mefait}. Rien de grave, mais je veux comprendre.",
+     "details": "Le témoin le plus utile est sans doute celui qui parle le moins.",
+     "accepter": "Bonne enquête.",
+     "refuser": "D'accord.",
+     "rappel": "Comprendre pourquoi {mefait}. Il reste {jours} jours.",
+     "reussite": "Voilà l'explication. {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Personne ne saura jamais le fin mot de l'histoire."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "L'enquête de {lieu}",
+     "offre": "{mefait}, et cela dure depuis trop longtemps. Les gens ont peur. Trouvez le coupable et je vous paierai {or} pièces d'or.",
+     "details": "Il faudra interroger, chercher des traces et recouper. Le coupable n'est pas loin.",
+     "accepter": "Revenez avec un nom.",
+     "refuser": "La peur gagnera.",
+     "rappel": "Réunir les indices et trouver le coupable. Délai : {jours} jours.",
+     "reussite": "Nous savons enfin. Voici votre récompense, et une nouvelle mission si vous voulez en finir.",
+     "partielle": null,
+     "echec": "Le coupable a frappé encore, plus fort cette fois."
+    },
+    {
+     "titre": "Ce que cachent les ombres",
+     "offre": "{mefait}. Ce n'est pas un accident. Quelqu'un ou quelque chose est responsable.",
+     "details": "Les indices sont dispersés : un témoin en ville, des traces au-dehors, un détail que tout le monde a oublié.",
+     "accepter": "Fouillez partout.",
+     "refuser": "Les ombres garderont leur secret.",
+     "rappel": "Percer le mystère. Il reste {jours} jours.",
+     "reussite": "Le mystère est percé. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Le mystère a fait une nouvelle victime."
+    },
+    {
+     "titre": "Le coupable",
+     "offre": "Je veux un nom. {mefait}, et je ne dormirai pas tant que je ne saurai pas qui.",
+     "details": "Il frappe toujours la même nuit de la semaine.",
+     "accepter": "Trouvez-le.",
+     "refuser": "Alors je chercherai moi-même.",
+     "rappel": "Trouver le coupable. Délai : {jours} jours.",
+     "reussite": "Voilà le nom. Enfin. Voici votre dû.",
+     "partielle": null,
+     "echec": "Il a encore frappé."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "Le grand mystère",
+     "offre": "{mefait}, et pas seulement ici : toute la région en souffre. Il y a quelque chose derrière tout cela. Trouvez quoi.",
+     "details": "Les fils mènent loin. Préparez-vous à voyager et à interroger beaucoup de monde.",
+     "accepter": "La région compte sur votre esprit autant que sur votre épée.",
+     "refuser": "Alors le mal continuera de s'étendre.",
+     "rappel": "Démêler le grand mystère. Il reste {jours} jours.",
+     "reussite": "Vous avez trouvé la source du mal. Voici {or} pièces d'or. Reste à l'abattre.",
+     "partielle": null,
+     "echec": "Le mal s'étend, et nous ne savons toujours pas d'où il vient."
+    },
+    {
+     "titre": "La conspiration",
+     "offre": "{mefait}. Ce n'est pas un hasard. C'est un plan, et quelqu'un le dirige.",
+     "details": "Ils ont des complices partout. Ne faites confiance à personne.",
+     "accepter": "Soyez discret.",
+     "refuser": "Le plan suivra son cours.",
+     "rappel": "Démasquer la conspiration. Délai : {jours} jours.",
+     "reussite": "La conspiration est révélée. Voici votre récompense.",
+     "partielle": null,
+     "echec": "La conspiration a réussi son coup."
+    },
+    {
+     "titre": "La vérité, quoi qu'il en coûte",
+     "offre": "On me dit de laisser tomber. Mais {mefait}, et toute la région veut savoir pourquoi. Trouvez la vérité.",
+     "details": "Ceux qui savent ont peur de parler. Il faudra les convaincre.",
+     "accepter": "Quoi qu'il en coûte.",
+     "refuser": "Je trouverai quelqu'un qui n'a pas peur.",
+     "rappel": "Trouver la vérité. Il reste {jours} jours.",
+     "reussite": "La vérité est là, et elle fera du bruit. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "La vérité restera enterrée."
+    }
+   ]
+  },
+  "explorer": {
+   "petite": [
+    {
+     "titre": "Jeter un œil {a_lieu_cible}",
+     "offre": "Personne n'est allé voir {a_lieu_cible} depuis des années. Allez-y et dites-moi ce qu'il y a.",
+     "details": "Les anciens racontent qu'il y avait un poste de garde là-bas.",
+     "accepter": "Revenez me raconter.",
+     "refuser": "Ce sera pour une autre fois.",
+     "rappel": "Explorer {lieu_cible} et revenir. Il reste {jours} jours.",
+     "reussite": "Intéressant. Voici {or} pièces d'or pour la peine.",
+     "partielle": null,
+     "echec": "Nous ne saurons pas ce qu'il y a là-bas."
+    },
+    {
+     "titre": "Une carte à compléter",
+     "offre": "Ma carte s'arrête {a_lieu_cible}. Allez voir ce qu'il y a et je paierai.",
+     "details": "On dit qu'un sentier y mène depuis la vieille route.",
+     "accepter": "Prenez des notes.",
+     "refuser": "Ma carte restera incomplète.",
+     "rappel": "Explorer {lieu_cible}. Délai : {jours} jours.",
+     "reussite": "Ma carte s'agrandit. Merci. Voici votre dû.",
+     "partielle": null,
+     "echec": "La carte reste blanche à cet endroit."
+    },
+    {
+     "titre": "Curiosité",
+     "offre": "Je suis curieux de savoir ce qu'il y a {a_lieu_cible}. Pas vous ?",
+     "details": "La dernière personne qui y est allée est revenue avec une drôle d'histoire.",
+     "accepter": "J'attends votre récit.",
+     "refuser": "Tant pis.",
+     "rappel": "Aller voir {lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Quelle histoire ! {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Ma curiosité restera insatisfaite."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "Les terres {de_lieu_cible}",
+     "offre": "Personne n'est revenu {de_lieu_cible}. Allez voir ce qui s'y passe, et revenez me le dire.",
+     "details": "Le chemin est dangereux. Ce n'est pas la destination qui tue, c'est la route.",
+     "accepter": "Revenez, surtout.",
+     "refuser": "Je comprends.",
+     "rappel": "Explorer {lieu_cible} et revenir vivant. Délai : {jours} jours.",
+     "reussite": "Vous êtes revenu, et avec des nouvelles. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Personne ne sait toujours ce qu'il y a là-bas."
+    },
+    {
+     "titre": "Ce qui se cache {a_lieu_cible}",
+     "offre": "On voit des lumières {a_lieu_cible} la nuit. Allez voir.",
+     "details": "Les lumières bougent. Ce n'est pas un feu de camp.",
+     "accepter": "Soyez prudent.",
+     "refuser": "Les lumières continueront de briller.",
+     "rappel": "Découvrir ce qui se cache {a_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Nous savons maintenant. Voici votre récompense.",
+     "partielle": null,
+     "echec": "Les lumières sont toujours là, et nous ne savons rien."
+    },
+    {
+     "titre": "Une expédition",
+     "offre": "J'organise une expédition {a_lieu_cible}. Il me faut quelqu'un pour ouvrir la route.",
+     "details": "On dit qu'il y a des ruines anciennes.",
+     "accepter": "L'expédition part quand vous êtes prêt.",
+     "refuser": "Elle attendra.",
+     "rappel": "Ouvrir la route jusqu'{a_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "La route est ouverte. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "L'expédition est annulée."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "Au-delà des cartes",
+     "offre": "Au-delà {de_lieu_cible}, plus personne ne sait ce qu'il y a. Les anciens disaient qu'un royaume s'y trouvait. Allez voir.",
+     "details": "Le voyage est long et les terres sont sauvages. Personne n'en est revenu depuis une génération.",
+     "accepter": "Vous écrirez une nouvelle page de nos cartes.",
+     "refuser": "Alors elles resteront blanches.",
+     "rappel": "Explorer {lieu_cible}, aux confins des cartes. Il reste {jours} jours.",
+     "reussite": "Vous êtes revenu de là où personne ne revient. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Les confins gardent leur secret."
+    },
+    {
+     "titre": "Le voyage interdit",
+     "offre": "On dit qu'il est interdit d'aller {a_lieu_cible}. Je veux savoir pourquoi.",
+     "details": "Ceux qui l'ont interdit avaient peut-être de bonnes raisons.",
+     "accepter": "Je veux tout savoir.",
+     "refuser": "L'interdit restera.",
+     "rappel": "Briser l'interdit {de_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "Voilà donc la raison. Voici votre récompense.",
+     "partielle": null,
+     "echec": "L'interdit garde son secret."
+    },
+    {
+     "titre": "La grande expédition",
+     "offre": "Les seigneurs du pays financent une grande expédition {a_lieu_cible}. Ils cherchent quelqu'un pour la mener.",
+     "details": "Les seigneurs espèrent y trouver des terres à prendre.",
+     "accepter": "La gloire vous attend.",
+     "refuser": "Ils trouveront un autre chef.",
+     "rappel": "Mener la grande expédition {a_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "L'expédition est un succès. Voici {or} pièces d'or.",
+     "partielle": null,
+     "echec": "L'expédition a échoué."
+    }
+   ]
+  },
+  "parler": {
+   "petite": [
+    {
+     "titre": "Parlementer {a_lieu_cible}",
+     "offre": "{espece} [campe|campent] {a_lieu_cible}. [Il ne fait|Elle ne fait|Ils ne font] rien de mal, pas encore. Allez [le|la|les] convaincre de partir, sans bain de sang si possible.",
+     "details": "[Il a|Elle a|Ils ont] faim, voilà tout. Un peu de nourriture pourrait [le|la|les] convaincre.",
+     "accepter": "Parlez d'abord. Le reste ensuite.",
+     "refuser": "Alors je laisserai faire les plus brutaux.",
+     "rappel": "Convaincre {espece} de partir. Il reste {jours} jours.",
+     "reussite": "Partis sans un coup ? Bravo. Voici {or} pièces d'or.",
+     "partielle": "Vous avez dû vous battre. Ça marche aussi, mais la moitié seulement.",
+     "echec": "Les palabres ont échoué, et [il se sent menacé|elle se sent menacée|ils se sentent menacés]."
+    },
+    {
+     "titre": "Un malentendu",
+     "offre": "C'est un malentendu : {espece} [croit|croient] que nous voulons [son|leur] terrain {a_lieu_cible}. Expliquez-[lui|leur].",
+     "details": "[Il écoute plus qu'il ne parle|Elle écoute plus qu'elle ne parle|Ils ont un chef qui écoute plus qu'il ne parle].",
+     "accepter": "Merci.",
+     "refuser": "Le malentendu finira mal.",
+     "rappel": "Dissiper le malentendu {a_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "Le malentendu est dissipé. Voici votre dû.",
+     "partielle": "[Il est parti|Elle est partie|Ils sont partis], mais il a fallu se battre. La moitié.",
+     "echec": "Le malentendu a tourné à l'affrontement."
+    },
+    {
+     "titre": "Des mots plutôt que des lames",
+     "offre": "Je préfère des mots à des lames. {espece}, {a_lieu_cible} : faites-[le|la|les] partir.",
+     "details": "Une offre en or pourrait suffire.",
+     "accepter": "Les mots d'abord.",
+     "refuser": "Alors les lames.",
+     "rappel": "Faire partir {espece}. Il reste {jours} jours.",
+     "reussite": "Pas une goutte de sang. {or} pièces d'or.",
+     "partielle": "Le sang a coulé. La moitié.",
+     "echec": "Rien n'y a fait."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "La négociation",
+     "offre": "{espece} [s'est installé|s'est installée|se sont installés] {a_lieu_cible} et [menace|menacent] la route. Un combat coûterait cher. Négociez [son|leur] départ.",
+     "details": "[Il accepterait|Elle accepterait|Ils accepteraient] de partir contre un passage sûr vers d'autres terres, ou contre de l'or.",
+     "accepter": "Je vous fais confiance.",
+     "refuser": "Alors il faudra se battre.",
+     "rappel": "Négocier le départ {de_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "[Il est parti|Elle est partie|Ils sont partis]. Voici {or} pièces d'or.",
+     "partielle": "Il a fallu se battre. La moitié de la récompense.",
+     "echec": "Les négociations ont échoué. [Il va|Elle va|Ils vont] frapper la route."
+    },
+    {
+     "titre": "Le marché",
+     "offre": "{espece} [veut|veulent] quelque chose. Je ne sais pas quoi. Allez {a_lieu_cible} et trouvez un accord.",
+     "details": "Ce qu'[il veut vraiment, c'est être respecté|elle veut vraiment, c'est être respectée|ils veulent vraiment, c'est être respectés].",
+     "accepter": "Trouvez l'accord.",
+     "refuser": "Pas d'accord, alors.",
+     "rappel": "Trouver un accord {a_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "Un accord ! Voici votre récompense.",
+     "partielle": "Pas d'accord, mais plus de danger. La moitié.",
+     "echec": "Pas d'accord, et [il est furieux|elle est furieuse|ils sont furieux]."
+    },
+    {
+     "titre": "La parole donnée",
+     "offre": "Je veux une parole : que {espece} [quitte|quittent] {lieu_cible} et ne [revienne|reviennent] pas. Obtenez-la.",
+     "details": "[Sa|Leur] parole vaut de l'or, une fois donnée.",
+     "accepter": "Revenez avec [sa|leur] parole.",
+     "refuser": "Dommage.",
+     "rappel": "Obtenir la parole {de_lieu_cible}. Délai : {jours} jours.",
+     "reussite": "Leur parole est donnée. Voici {or} pièces d'or.",
+     "partielle": "[Il ne parlera plus, ni ne reviendra|Elle ne parlera plus, ni ne reviendra|Ils ne parleront plus, ni ne reviendront]. La moitié.",
+     "echec": "[Sa|Leur] parole est la guerre."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "La grande palabre",
+     "offre": "{espece} [campe|campent] {a_lieu_cible}, et une guerre serait un désastre pour la région. Convainquez-[le|la|les] de partir. Le sort de bien des vies en dépend.",
+     "details": "[Il cherche|Elle cherche|Leur chef cherche] un prétexte pour ne pas se battre. Donnez-le-lui.",
+     "accepter": "Les mots peuvent sauver des milliers de vies.",
+     "refuser": "Alors ce sera la guerre.",
+     "rappel": "Mener la grande palabre {a_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "La guerre est évitée. Voici {or} pièces d'or.",
+     "partielle": "La guerre a eu lieu, mais elle a été courte. La moitié.",
+     "echec": "La palabre a échoué. La guerre est là."
+    },
+    {
+     "titre": "Le traité",
+     "offre": "Il faut un traité avec {espece}, {a_lieu_cible}. Sans lui, c'est toute la région qui brûlera.",
+     "details": "[Il exigera|Elle exigera|Ils exigeront] quelque chose en échange. Soyez prêt à céder un peu.",
+     "accepter": "Allez signer la paix.",
+     "refuser": "La région brûlera.",
+     "rappel": "Obtenir le traité. Délai : {jours} jours.",
+     "reussite": "Le traité est signé. Voici votre récompense.",
+     "partielle": "Pas de traité, mais plus d'ennemi. La moitié.",
+     "echec": "Pas de traité. Le feu approche."
+    },
+    {
+     "titre": "La voix de la raison",
+     "offre": "Il faut une voix de la raison face à {espece}. [Les siens|Les leurs] veulent la guerre, les nôtres aussi. Allez {a_lieu_cible} et faites entendre la raison.",
+     "details": "[Il est prêt|Elle est prête|Leurs anciens sont prêts] à écouter.",
+     "accepter": "Soyez la voix de la raison.",
+     "refuser": "La raison se taira.",
+     "rappel": "Faire entendre la raison {a_lieu_cible}. Il reste {jours} jours.",
+     "reussite": "La raison l'emporte. Voici {or} pièces d'or.",
+     "partielle": "La raison n'a pas suffi, mais la lame oui. La moitié.",
+     "echec": "La raison a perdu."
+    }
+   ]
+  },
+  "livrer": {
+   "petite": [
+    {
+     "titre": "{quantite} unités de {ressource}",
+     "offre": "{destination} manque de {ressource}. Apportez-en {quantite} unités : le prix vous sera remboursé, plus une prime.",
+     "details": "Ils en ont besoin avant la fin de la semaine.",
+     "accepter": "Merci. Ils vous attendent.",
+     "refuser": "Ils patienteront.",
+     "rappel": "Livrer {quantite} unités de {ressource} à {destination}. Il reste {jours} jours.",
+     "reussite": "Livraison reçue. Voici {or} pièces d'or.",
+     "partielle": "Une partie seulement ? Je paie au prorata.",
+     "echec": "{destination} n'a rien reçu."
+    },
+    {
+     "titre": "Une commande",
+     "offre": "Petite commande pour {destination} : {quantite} unités de {ressource}.",
+     "details": "Ils paieront rubis sur l'ongle.",
+     "accepter": "Bonne route.",
+     "refuser": "Je trouverai un autre livreur.",
+     "rappel": "Livrer {ressource} à {destination}. Délai : {jours} jours.",
+     "reussite": "Commande livrée. Voici votre dû.",
+     "partielle": "Commande incomplète. Paiement partiel.",
+     "echec": "Commande non livrée."
+    },
+    {
+     "titre": "Un service",
+     "offre": "Rendez service à {destination} : ils ont besoin de {quantite} unités de {ressource}.",
+     "details": "C'est un village honnête. Ils s'en souviendront.",
+     "accepter": "Merci pour eux.",
+     "refuser": "Dommage pour eux.",
+     "rappel": "Apporter {ressource} à {destination}. Il reste {jours} jours.",
+     "reussite": "Service rendu. {or} pièces d'or.",
+     "partielle": "Service à moitié rendu. Paiement au prorata.",
+     "echec": "Le service n'a pas été rendu."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "Le ravitaillement de {destination}",
+     "offre": "{destination} est à court de {ressource}, et sans cela le village ne tiendra pas le mois. Il faut {quantite} unités, vite.",
+     "details": "La route est longue. Prévoyez de quoi porter la charge.",
+     "accepter": "Le village compte sur vous.",
+     "refuser": "Alors le village souffrira.",
+     "rappel": "Livrer {quantite} unités de {ressource} à {destination}. Délai : {jours} jours.",
+     "reussite": "Le village tiendra. Voici {or} pièces d'or.",
+     "partielle": "C'est mieux que rien. Paiement au prorata.",
+     "echec": "Le village a souffert du manque."
+    },
+    {
+     "titre": "La pénurie",
+     "offre": "Pénurie de {ressource} à {destination}. Je paie le prix et une belle prime pour {quantite} unités.",
+     "details": "Le marché de la ville en a, mais pas pour longtemps.",
+     "accepter": "Faites vite avant que les prix montent.",
+     "refuser": "La pénurie continuera.",
+     "rappel": "Combler la pénurie à {destination}. Il reste {jours} jours.",
+     "reussite": "Pénurie comblée. Voici votre récompense.",
+     "partielle": "Pénurie à moitié comblée. Au prorata.",
+     "echec": "La pénurie s'aggrave."
+    },
+    {
+     "titre": "Le chargement",
+     "offre": "Un gros chargement pour {destination} : {quantite} unités de {ressource}. Ce n'est pas un travail pour un enfant.",
+     "details": "Il faudra le protéger en route.",
+     "accepter": "Bon voyage.",
+     "refuser": "Il attendra.",
+     "rappel": "Livrer le chargement. Délai : {jours} jours.",
+     "reussite": "Chargement livré. {or} pièces d'or.",
+     "partielle": "Chargement en partie perdu. Au prorata.",
+     "echec": "Chargement non livré."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "Le salut de {destination}",
+     "offre": "Sans {ressource}, {destination} ne passera pas l'hiver. Il faut {quantite} unités, et toute la région se cotise pour vous payer.",
+     "details": "C'est une grosse charge. Il faudra plusieurs voyages, ou une charrette.",
+     "accepter": "Le village vous devra la vie.",
+     "refuser": "Alors l'hiver sera mortel.",
+     "rappel": "Livrer {quantite} unités de {ressource} à {destination}. Il reste {jours} jours.",
+     "reussite": "{destination} passera l'hiver. Voici {or} pièces d'or.",
+     "partielle": "Ce n'est pas assez, mais cela sauvera des vies. Au prorata.",
+     "echec": "L'hiver sera terrible à {destination}."
+    },
+    {
+     "titre": "Le grand marché",
+     "offre": "{destination} prépare un grand marché et manque de {ressource}. {quantite} unités, et votre fortune est faite.",
+     "details": "Le marché attirera des marchands de toute la région.",
+     "accepter": "Le marché vous attend.",
+     "refuser": "Le marché se fera sans vous.",
+     "rappel": "Fournir le grand marché. Délai : {jours} jours.",
+     "reussite": "Le marché est un succès. Voici votre récompense.",
+     "partielle": "Marché à moitié fourni. Au prorata.",
+     "echec": "Le marché a échoué faute de marchandise."
+    },
+    {
+     "titre": "La réserve",
+     "offre": "Il faut constituer une réserve de {ressource} à {destination} : {quantite} unités. C'est l'avenir de la région qui est en jeu.",
+     "details": "La réserve servira en cas de siège.",
+     "accepter": "Merci pour l'avenir.",
+     "refuser": "L'avenir attendra.",
+     "rappel": "Constituer la réserve. Il reste {jours} jours.",
+     "reussite": "La réserve est pleine. Voici {or} pièces d'or.",
+     "partielle": "Réserve à moitié pleine. Au prorata.",
+     "echec": "Pas de réserve."
+    }
+   ]
+  },
+  "construire": {
+   "petite": [
+    {
+     "titre": "Un chantier pour {lieu}",
+     "offre": "Il faut {batiment} à {lieu}. Chargez-vous du chantier, je paie la moitié.",
+     "details": "Les ouvriers sont prêts. Il ne manque que quelqu'un pour lancer le chantier.",
+     "accepter": "Merci. La ville vous en sera reconnaissante.",
+     "refuser": "Alors il attendra.",
+     "rappel": "Bâtir {batiment}. Il reste {jours} jours.",
+     "reussite": "Le chantier est fini. Voici les {or} pièces d'or promises.",
+     "partielle": null,
+     "echec": "Le chantier n'est pas fini. Je retire ma part."
+    },
+    {
+     "titre": "Bâtir pour demain",
+     "offre": "Pensons à demain : il nous faudrait {batiment}. J'en paie la moitié.",
+     "details": "Le meilleur emplacement est déjà repéré.",
+     "accepter": "Construisons.",
+     "refuser": "Demain attendra.",
+     "rappel": "Faire bâtir {batiment}. Délai : {jours} jours.",
+     "reussite": "Bel ouvrage. Voici ma part : {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Rien n'a été bâti."
+    },
+    {
+     "titre": "Un coup de main",
+     "offre": "Un coup de main pour {batiment} ? Je paie la moitié du prix.",
+     "details": "C'est un petit chantier, vite fini.",
+     "accepter": "Merci.",
+     "refuser": "D'accord.",
+     "rappel": "Construire {batiment}. Il reste {jours} jours.",
+     "reussite": "C'est debout ! {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Le chantier est abandonné."
+    }
+   ],
+   "moyenne": [
+    {
+     "titre": "Un chantier pour {lieu}",
+     "offre": "Il faut {batiment} à {lieu}. Chargez-vous du chantier, je paie la moitié.",
+     "details": "Les ouvriers sont prêts. Il ne manque que quelqu'un pour lancer le chantier.",
+     "accepter": "Merci. La ville vous en sera reconnaissante.",
+     "refuser": "Alors il attendra.",
+     "rappel": "Bâtir {batiment}. Il reste {jours} jours.",
+     "reussite": "Le chantier est fini. Voici les {or} pièces d'or promises.",
+     "partielle": null,
+     "echec": "Le chantier n'est pas fini. Je retire ma part."
+    },
+    {
+     "titre": "Bâtir pour demain",
+     "offre": "Pensons à demain : il nous faudrait {batiment}. J'en paie la moitié.",
+     "details": "Le meilleur emplacement est déjà repéré.",
+     "accepter": "Construisons.",
+     "refuser": "Demain attendra.",
+     "rappel": "Faire bâtir {batiment}. Délai : {jours} jours.",
+     "reussite": "Bel ouvrage. Voici ma part : {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Rien n'a été bâti."
+    },
+    {
+     "titre": "Un coup de main",
+     "offre": "Un coup de main pour {batiment} ? Je paie la moitié du prix.",
+     "details": "C'est un petit chantier, vite fini.",
+     "accepter": "Merci.",
+     "refuser": "D'accord.",
+     "rappel": "Construire {batiment}. Il reste {jours} jours.",
+     "reussite": "C'est debout ! {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Le chantier est abandonné."
+    }
+   ],
+   "majeure": [
+    {
+     "titre": "Un chantier pour {lieu}",
+     "offre": "Il faut {batiment} à {lieu}. Chargez-vous du chantier, je paie la moitié.",
+     "details": "Les ouvriers sont prêts. Il ne manque que quelqu'un pour lancer le chantier.",
+     "accepter": "Merci. La ville vous en sera reconnaissante.",
+     "refuser": "Alors il attendra.",
+     "rappel": "Bâtir {batiment}. Il reste {jours} jours.",
+     "reussite": "Le chantier est fini. Voici les {or} pièces d'or promises.",
+     "partielle": null,
+     "echec": "Le chantier n'est pas fini. Je retire ma part."
+    },
+    {
+     "titre": "Bâtir pour demain",
+     "offre": "Pensons à demain : il nous faudrait {batiment}. J'en paie la moitié.",
+     "details": "Le meilleur emplacement est déjà repéré.",
+     "accepter": "Construisons.",
+     "refuser": "Demain attendra.",
+     "rappel": "Faire bâtir {batiment}. Délai : {jours} jours.",
+     "reussite": "Bel ouvrage. Voici ma part : {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Rien n'a été bâti."
+    },
+    {
+     "titre": "Un coup de main",
+     "offre": "Un coup de main pour {batiment} ? Je paie la moitié du prix.",
+     "details": "C'est un petit chantier, vite fini.",
+     "accepter": "Merci.",
+     "refuser": "D'accord.",
+     "rappel": "Construire {batiment}. Il reste {jours} jours.",
+     "reussite": "C'est debout ! {or} pièces d'or.",
+     "partielle": null,
+     "echec": "Le chantier est abandonné."
+    }
+   ]
+  }
+ },
+ "conseil_anneau": {
+  "_regle": "Proposé ([04] d'après [01], conseil_anneau.md, 10 déc.). Rien pour l'anneau 1. Le conseil n'interdit rien et ne change pas le délai.",
+  "anneau": "anneau de la cible = plafond(distance / 6), au moins 1 ; l'offre porte « anneau »",
+  "ligne_offre": "Lieu : anneau {anneau} · conseillé : niveau {conseil} à {n} héros",
+  "couleur_ligne": "verte si le niveau du groupe atteint le conseil, orange s'il lui manque 3 niveaux ou moins, rouge sinon (mêmes couleurs que la carte)",
+  "marqueurs": {
+   "anneau": "numéro de l'anneau de la cible",
+   "conseil": "niveau conseillé pour la taille du groupe (regles.json « conseil_anneau »)",
+   "n": "nombre de héros et compagnons du groupe",
+   "a_nombre": "« seul » (1), « à deux », « à trois », « à quatre », puis « à {n} »"
+  },
+  "phrase_donneur": {
+   "quand": "le conseil n'est pas atteint ; dite juste après l'offre",
+   "choix": "flux « dialogue », id de l'offre, « conseil_anneau »",
+   "phrases": [
+    "La route passe par des terres que je ne traverserais pas {a_nombre}.",
+    "Prenez du monde avec vous, ou revenez plus aguerris.",
+    "Ceux qui y sont allés trop tôt sont revenus les mains vides, quand ils sont revenus."
+   ]
+  }
+ }
+}

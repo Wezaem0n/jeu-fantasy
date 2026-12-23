@@ -596,6 +596,8 @@ func lignes_des_quetes() -> Array[String]:
 			texte += " Donneur : %s." % str(q["lieu_donneur"])
 		if str(q["statut"]) == "offerte":
 			texte += " (à accepter avant le jour %d)" % int(q["accepter_avant"])
+			if q.has("textes") and not str(q["textes"].get("offre", "")).is_empty():
+				texte += " « %s »" % str(q["textes"]["offre"])
 		lignes.append(texte)
 	return lignes
 
@@ -704,6 +706,8 @@ func texte_evenement(nom: StringName, d: Dictionary) -> String:
 			return "La ville est fondée."
 		&"dernier_heros":
 			return "Il ne reste qu'un héros."
+		&"tableau_neuf":
+			return "Nouvelle semaine : %d offre%s au tableau de la ville." % [int(d.get("offres", 0)), "s" if int(d.get("offres", 0)) > 1 else ""]
 		&"heritage":
 			return "Héritage : chaque survivant reçoit %d XP du mort." % int(d.get("xp", 0))
 		&"objet_legue":

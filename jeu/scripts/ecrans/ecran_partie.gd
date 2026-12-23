@@ -44,6 +44,8 @@ var _camera: CameraCarte
 var _calque_ecrans: CanvasLayer
 ## L'écran ouvert par-dessus (combat, inventaire…), ou null.
 var _ecran_ouvert: Control
+## Faux pour une feuille posée sur un voile (histoire) : la partie se voit derrière.
+var _ecran_couvrant: bool = true
 ## Les cases atteignables de la prochaine action (coordonnées axiales).
 var _atteignables: Dictionary = {}
 
@@ -306,10 +308,10 @@ func _construire_ville() -> Control:
 ## Sous la ville ou un écran plein, la carte ne se voit pas : elle ne se dessine plus et
 ## la caméra ne bouge plus. Pareil pour l'interface de la carte sous un écran plein.
 func _cacher_ce_qui_est_couvert() -> void:
-	var a_decouvert := _ecran_ouvert == null and _vue == "carte"
-	_monde.visible = a_decouvert
-	_monde.process_mode = Node.PROCESS_MODE_INHERIT if a_decouvert else Node.PROCESS_MODE_DISABLED
-	_interface.visible = _ecran_ouvert == null
+	var couvert := _ecran_ouvert != null and _ecran_couvrant
+	_monde.visible = not couvert and _vue == "carte"
+	_monde.process_mode = Node.PROCESS_MODE_INHERIT if _monde.visible and _ecran_ouvert == null else Node.PROCESS_MODE_DISABLED
+	_interface.visible = not couvert
 
 
 func _rafraichir() -> void:
@@ -994,7 +996,7 @@ func _ouvrir_histoire(quoi: Dictionary) -> void:
 		return
 	_fermer_dialogue(false)
 	var e := EcranHistoire.new()
-	_poser(e)
+	_poser(e, false, false)
 	e.ouvrir(modele, quoi)
 	e.ferme.connect(_fermer)
 	e.montrer.connect(func(c: Vector2i) -> void:
@@ -1017,7 +1019,7 @@ func _ouvrir_combat(ordre: OrdreCombattre) -> void:
 		modele.combat_termine(o))
 
 
-func _poser(ecran: Control, avec_annuler: bool = false) -> void:
+func _poser(ecran: Control, avec_annuler: bool = false, couvrant: bool = true) -> void:
 	_fermer_sans_rafraichir()
 	if _bulle:
 		_bulle.queue_free()
@@ -1038,6 +1040,7 @@ func _poser(ecran: Control, avec_annuler: bool = false) -> void:
 		annuler.pressed.connect(_fermer)
 		fond.add_child(annuler)
 	_ecran_ouvert = fond
+	_ecran_couvrant = couvrant
 	_cacher_ce_qui_est_couvert()
 
 

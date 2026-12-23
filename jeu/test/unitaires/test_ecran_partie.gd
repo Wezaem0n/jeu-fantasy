@@ -186,6 +186,13 @@ func test_la_carte_couverte_ne_se_dessine_pas() -> void:
 	e._fermer()
 	assert_true(e._monde.visible)
 	assert_true(e._interface.visible)
+	# Une feuille de l'histoire laisse voir la partie derrière son voile, sans qu'elle bouge.
+	e._poser(Control.new(), false, false)
+	assert_true(e._monde.visible)
+	assert_true(e._interface.visible)
+	assert_eq(e._monde.process_mode, Node.PROCESS_MODE_DISABLED)
+	e._fermer()
+	assert_eq(e._monde.process_mode, Node.PROCESS_MODE_INHERIT)
 
 
 ## Le champ de bataille a sa place dès l'ouverture, sans attendre un changement de taille.

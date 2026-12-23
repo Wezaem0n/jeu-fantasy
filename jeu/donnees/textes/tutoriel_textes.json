@@ -1,5 +1,5 @@
 {
- "_regle": "Tutoriel, livret d'aide et info-bulles (fil « Créer le tuto et les réglages », 23 déc., Provisoire, relecture [04]). Ces textes décrivent le jeu tel qu'il est codé et ne changent aucune règle. {touche:sac} est remplacé par la touche choisie par le joueur, {deplacement} par les quatre touches de la carte. Les info-bulles d'ici passent avant celles de prise_en_main_textes.json (qui disent « vous »).",
+ "_regle": "Tutoriel, livret d'aide et info-bulles (fil « Créer le tuto et les réglages », 23 déc., Provisoire, relecture [04]). Ces textes décrivent le jeu tel qu'il est codé et ne changent aucune règle. {touche:sac} est remplacé par la touche choisie par le joueur, {deplacement} par les quatre touches de la carte. Les info-bulles d'ici passent avant celles de prise_en_main_textes.json (au « tu » elles aussi depuis le 22 déc.). Relu par [04] le 23 déc. (ton, accords, faits vérifiés dans le code), toujours Provisoire.",
  "visites": {
   "interface": [
    {
@@ -10,7 +10,7 @@
    {
     "zone": "jour",
     "titre": "Ta journée",
-    "texte": "Chaque soleil est une action, et tu en as 4 par jour. Marcher, explorer ou faire un repos court en coûte une.",
+    "texte": "Chaque soleil est une action, et tu en as 4 par jour. Marcher, explorer ou faire un repos court en coûte une. Pas de cinquième, j'ai déjà demandé.",
     "humeur": "moqueur"
    },
    {
@@ -22,7 +22,7 @@
    {
     "zone": "groupe",
     "titre": "Ton groupe",
-    "texte": "La barre verte, c'est la vie (les PV). Si elle est basse, repose-toi avant de te battre.",
+    "texte": "La barre verte, c'est la vie (les PV). Si elle est basse, repose-toi avant de te battre. Les héros morts paient mal leur note.",
     "humeur": "inquiet"
    },
    {
@@ -65,7 +65,7 @@
    {
     "zone": "quete",
     "titre": "Où aller ?",
-    "texte": "Ton objectif est toujours ici. Pour une quête, tu vois aussi le dernier jour et la récompense.",
+    "texte": "Ton objectif est toujours ici. Pour une quête, tu vois aussi le dernier jour et la récompense. Si tu te perds, ce n'est pas faute d'avoir prévenu.",
     "humeur": "accueillant"
    }
   ],
@@ -147,7 +147,7 @@
    },
    {
     "zone": "finir",
-    "titre": "Fini ?",
+    "titre": "Plus rien à jouer ?",
     "texte": "Quand tu n'as plus rien à faire, finis ton tour. Les ennemis jouent, et ça revient à toi.",
     "humeur": "inquiet"
    },
@@ -162,7 +162,7 @@
  "conseils": {
   "marcher": "À toi ! Clique sur une case dans le contour blanc pour y marcher. Une action fait avancer de deux cases en terrain facile.",
   "entrer": "Tu es devant un lieu. Clique sur l'onglet Ville, en bas, pour voir ce que tu peux y faire.",
-  "repos": "Blessé ? Un repos court prend 1 action et soigne un peu. Un repos long prend la journée et rend tout.",
+  "repos": "Mal en point ? Un repos court prend 1 action et soigne un peu. Un repos long prend la journée et rend tout.",
   "retour": "C'est fait ! Retourne voir celui qui t'a donné la quête pour toucher la prime."
  },
  "infobulles": {
@@ -174,6 +174,9 @@
   "Charisme": "Convaincre les gens. La puissance des sorts de l'Occultiste.",
   "Bonus": "S'ajoute au d20 quand le héros tente quelque chose. 10 donne +0, 12 donne +1, 14 donne +2…",
   "Défense": "Aussi appelée classe d'armure (CA). Un ennemi te touche si son d20, plus son bonus, atteint ce nombre.",
+  "Mana": "L'énergie des sorts. Chaque sort en coûte ; le repos la rend.",
+  "Niveau": "La puissance du héros. Il monte avec l'XP et donne des PV et des capacités.",
+  "XP": "L'expérience, gagnée en combattant, en explorant et en réussissant des quêtes.",
   "PV": "Points de vie. À 0, le héros tombe à terre, inconscient.",
   "Action": "Ce que tu fais à ton tour : attaquer, lancer un sort, aider…",
   "Réaction": "Un geste hors de ton tour, déclenché par un événement, une fois par tour.",
@@ -374,7 +377,7 @@
    "entrees": [
     [
      "Marchand",
-     "Il propose des quêtes, vend et achète. Lui parler ne coûte pas d'action.",
+     "Il vend, il achète et il a souvent du travail. Lui parler ne coûte pas d'action.",
      "lieu_marchand"
     ],
     [
@@ -394,7 +397,7 @@
     ],
     [
      "Le journal",
-     "Tout ce qui s'est passé, et ce qu'on sait de la horde.",
+     "Tout ce qui s'est passé, et ce qu'on sait du grand méchant de ta partie.",
      "onglet_journal"
     ]
    ]

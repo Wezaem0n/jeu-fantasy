@@ -1,5 +1,5 @@
 {
- "_regle": "Textes de prise en main (fil [04], Proposé ; plan Validé le 22 déc.). Ils décrivent l'existant sans changer de règle. Un atout marqué « a_venir » n'est pas encore codé : l'écran le cache. Les fiches suivent le dépôt (fiches especes/classes et regles.json « paquetage_j1 », main du 22 déc.).",
+ "_regle": "Textes de prise en main (fil [04], Proposé ; plan Validé le 22 déc.). Ils décrivent l'existant sans changer de règle. Ton : style A, la table de la taverne (choisi par Alexandre le 22 déc.) : l'aubergiste parle au joueur, chaleureux et un peu moqueur ; adresse au « tu » (Proposé, en attente de l'avis d'Alexandre). Un atout marqué « a_venir » n'est pas encore codé : l'écran le cache. Les fiches suivent le dépôt (fiches especes/classes et regles.json « paquetage_j1 », main du 22 déc.).",
  "especes": {
   "especes-humain": {
    "nom": "Humain",
@@ -201,58 +201,58 @@
    {
     "id": "marcher",
     "quand": "début de partie, carte affichée",
-    "texte": "Clique sur une case pour y marcher. Chaque pas coûte une action, et la journée en compte 4."
+    "texte": "Clique sur une case pour y marcher. Chaque pas coûte une action, et la journée en compte 4. Oui, 4 : tu n'es pas un cheval."
    },
    {
     "id": "entrer",
     "quand": "le groupe est sur la case d'un lieu (ville, village, site)",
-    "texte": "Vous êtes sur un lieu. Ce que vous pouvez y faire s'affiche à droite : marchand, auberge, temple, quêtes."
+    "texte": "Te voilà sur un lieu. Ce qu'on peut y faire s'affiche à droite : marchand, auberge, temple, quêtes. L'auberge est la meilleure, mais je ne suis pas objectif."
    },
    {
     "id": "quete",
     "quand": "une quête est offerte là où est le groupe",
-    "texte": "Une quête vous attend. Demandez des détails, négociez la prime, puis acceptez. Elle s'affiche à droite avec son échéance."
+    "texte": "Quelqu'un a du travail pour toi. Demande des détails, négocie la prime, puis accepte. La quête s'affiche à droite, avec son échéance."
    },
    {
     "id": "combattre",
     "quand": "première rencontre",
-    "texte": "Des monstres ! Combattez sur le plan pour tout contrôler, ou laissez l'IA résoudre le combat. La jauge vous donne vos chances."
+    "texte": "Des monstres ! Combats sur le plan pour tout contrôler, ou laisse l'IA régler ça. La jauge te donne tes chances. Écoute-la, pour une fois."
    },
    {
     "id": "repos",
     "quand": "un héros a perdu des PV ou du mana hors combat",
-    "texte": "Blessé ? Un repos court prend 1 action. Un repos long prend la journée et rend tout. Finir la journée repose aussi le groupe."
+    "texte": "Tu as une sale mine. Un repos court prend 1 action. Un repos long prend la journée et rend tout. Finir la journée repose aussi le groupe."
    },
    {
     "id": "retour",
     "quand": "le site de la quête est nettoyé",
-    "texte": "Le site est nettoyé. Retournez voir le donneur et rendez la quête pour toucher la prime et l'XP."
+    "texte": "Site nettoyé, bravo. Retourne voir le donneur et rends la quête pour toucher la prime et l'XP. Et pense à payer ta note."
    }
   ]
  },
  "objectifs_depart": {
   "_regle": "Affiché au début de la partie, dans le panneau de droite, jusqu'à ce que la quête du jour 1 soit rendue.",
   "ville": {
-   "titre": "Votre première quête",
-   "texte": "Le marchand ou le prêtre de votre ville a besoin d'aide. Parlez-lui, acceptez sa quête, nettoyez le site, puis revenez toucher la prime. Pensez à passer à l'auberge : un compagnon vous y attend."
+   "titre": "Ta première quête",
+   "texte": "Le marchand ou le prêtre de ta ville a besoin d'aide. Parle-lui, accepte sa quête, nettoie le site, puis reviens toucher la prime. Et passe à l'auberge : un compagnon t'y attend. Il ne boit presque pas."
   },
   "nomade": {
    "titre": "Sans ville, sans toit",
-   "texte": "Vous partez sans ville. Un village proche a une quête pour vous : rejoignez-le, aidez-le, et gagnez de quoi vivre. Quand vous aurez trouvé le bon endroit, allumez un feu de camp pour y fonder votre ville."
+   "texte": "Pas de ville, pas de toit, et pas d'ardoise chez moi. Un village proche a une quête pour toi : rejoins-le, aide-le, gagne de quoi vivre. Quand tu auras trouvé le bon endroit, allume un feu de camp pour y fonder ta ville."
   }
  },
  "infobulles": {
   "_regle": "Une ligne par mot de règle visible à l'écran, au survol du mot.",
-  "CA": "Classe d'armure : plus elle est haute, plus il est dur de vous toucher.",
+  "CA": "Classe d'armure : plus elle est haute, plus il est dur de te toucher.",
   "PV": "Points de vie. À 0, le héros tombe à terre, inconscient.",
   "PV temporaires": "Des PV en plus, perdus en premier. Ils ne se soignent pas et partent au repos.",
   "Mana": "L'énergie des sorts. Chaque sort en coûte ; le repos la rend.",
   "Niveau": "La puissance du héros. Il monte avec l'XP et donne des PV et des capacités.",
   "XP": "Points d'expérience, gagnés en combattant, en explorant et en réussissant des quêtes.",
-  "Action": "Ce que vous faites à votre tour : attaquer, lancer un sort, aider…",
+  "Action": "Ce que tu fais à ton tour : attaquer, lancer un sort, aider…",
   "Action bonus": "Une petite action en plus, seulement pour certaines capacités et certains sorts.",
-  "Réaction": "Une action hors de votre tour, déclenchée par un événement, une fois par tour.",
-  "Déplacement": "Le nombre de cases que vous pouvez parcourir à votre tour.",
+  "Réaction": "Une action hors de ton tour, déclenchée par un événement, une fois par tour.",
+  "Déplacement": "Le nombre de cases que tu peux parcourir à ton tour.",
   "Initiative": "L'ordre de jeu du combat. Le plus haut joue en premier.",
   "Avantage": "On lance deux d20 et on garde le meilleur.",
   "Désavantage": "On lance deux d20 et on garde le pire.",
@@ -262,32 +262,32 @@
   "Repos long": "Toute la journée : PV, mana et capacités reviennent.",
   "Journée": "4 actions de 3 heures. Les actions non jouées servent au repos.",
   "Finir la journée": "Le groupe mange, campe et se repose jusqu'à l'aube.",
-  "Camp caché": "Pas de feu : les monstres doivent vous chercher, mais un combat de nuit se fait dans le noir.",
-  "Camp avec feu": "Le feu éclaire un combat de nuit, mais les monstres proches vous trouvent à coup sûr.",
-  "Jauge": "Vos chances avant un combat : favorable, incertain ou défavorable. C'est une estimation.",
-  "À terre": "Un héros à 0 PV ne meurt presque jamais : il se relève après le combat, affaibli.",
+  "Camp caché": "Pas de feu : les monstres doivent te chercher, mais un combat de nuit se fait dans le noir.",
+  "Camp avec feu": "Le feu éclaire un combat de nuit, mais les monstres proches te trouvent à coup sûr.",
+  "Jauge": "Tes chances avant un combat : favorable, incertain ou défavorable. C'est une estimation.",
+  "À terre": "Un héros à 0 PV ne peut plus agir et risque de mourir. Soigne-le, ou finis vite le combat.",
   "Épuisement": "La fatigue s'accumule par niveaux. Chacun gêne les tests d20.",
   "Prime": "L'or promis par le donneur à la réussite de la quête.",
   "Échéance": "Le dernier jour pour réussir la quête. Après, elle échoue.",
-  "Donneur": "Celui qui vous confie la quête. Il faut revenir le voir pour la rendre.",
-  "Compagnon": "Un héros recruté qui vous suit. Il a son caractère et se souvient de vos choix.",
+  "Donneur": "Celui qui te confie la quête. Il faut revenir le voir pour la rendre.",
+  "Compagnon": "Un héros recruté qui te suit. Il a son caractère et se souvient de tes choix.",
   "Gouverner": "Donner des ordres à la ville : impôts, chantiers. Il faut être en ville."
  },
  "conseils_chargement": [
-  "Une journée a 4 actions. Une marche, une exploration ou un repos court en coûte une.",
-  "À deux, on gagne bien plus souvent qu'en solo. Passez à l'auberge recruter un compagnon.",
+  "Une journée a 4 actions. Une marche, une exploration ou un repos court en coûte une. Pas de cinquième, j'ai demandé.",
+  "À deux, on gagne bien plus souvent qu'en solo. Passe à l'auberge recruter un compagnon. Je dis ça pour toi, pas pour mes chambres.",
   "La jauge défavorable n'interdit rien, mais une défaite coûte du temps et le butin.",
-  "Un héros à 0 PV est à terre, pas mort. Il se relève après le combat.",
+  "Un héros à 0 PV est à terre, pas encore mort. Soigne-le vite : sinon, il joue sa vie aux dés.",
   "Les sorts coûtent du mana. Le repos long le rend en entier.",
-  "Le guerrier se soigne seul grâce à Second souffle. Pensez-y quand il est bas.",
+  "Le guerrier se soigne seul grâce à Second souffle. Pense-y avant qu'il tombe.",
   "Le roublard fait plus de dégâts quand un allié est à côté de sa cible.",
   "Le clerc peut relever un allié tombé avec Mot de guérison, en action bonus.",
   "Un camp avec feu éclaire la nuit, mais les monstres proches le voient à coup sûr.",
-  "Dormir à l'auberge rend la nuit sûre.",
-  "Une quête a une échéance. Regardez les jours restants dans le panneau des quêtes.",
+  "Dormir à l'auberge rend la nuit sûre. Et mes lits n'ont presque pas de puces.",
+  "Une quête a une échéance. Regarde les jours restants dans le panneau des quêtes.",
   "Demander des détails au donneur ne coûte rien et peut tout changer.",
-  "Négocier la prime peut rapporter plus, si vous savez parler.",
-  "Les marchands achètent ce que vous rapportez : videz votre sac en ville.",
-  "Plus on s'éloigne de la ville, plus les monstres sont forts."
+  "Négocier la prime peut rapporter plus, si tu sais parler.",
+  "Les marchands achètent ce que tu rapportes : vide ton sac en ville.",
+  "Plus tu t'éloignes de la ville, plus les monstres sont forts."
  ]
 }

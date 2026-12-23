@@ -719,8 +719,8 @@
     "indices": {
      "_regle": "pendant la quête, chaque PNJ interrogé dit une phrase (variante tirée) à la place de son dialogue ; si l'allié est mort, le garde dit aussi la phrase de l'allié",
      "donneur": [
-      "{TRAITRE_NOM} pose beaucoup de questions sur les murs, ces temps-ci.",
-      "J'ai vu {TRAITRE_NOM} acheter du papier et de l'encre. Pour quoi faire ?"
+      "Quelqu'un pose beaucoup de questions sur les murs, ces temps-ci. Quelqu'un qui n'est pas soldat.",
+      "Quelqu'un a acheté du papier et de l'encre en quantité. Pas un scribe : un habitué du conseil."
      ],
      "allie": [
       "Quelqu'un savait où je serais. Peu de gens le savaient.",

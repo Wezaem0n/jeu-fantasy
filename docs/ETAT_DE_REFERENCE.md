@@ -101,8 +101,8 @@ Nouvelle partie, Combat (minimal), Inventaire, Dons de palier, Repos long, Plan 
 |---|---|
 | **Écran de partie** (carte + groupe + actions + passage aux écrans) | Absent. Point bloquant pour jouer. |
 | Menu principal / enchaînement des scènes | Absent (scène principale = prototype). |
-| Règle « héros sans religion » (Héritage + Esprit libre, Validé 15 déc.) | Non commencée : les héros n'ont pas encore de religion dans le jeu. |
-| Choix de religion des héros | Absent. |
+| Règle « héros sans religion » (Héritage + Esprit libre, Validé 15 déc.) | Codée (PR 73) : Héritage (40 % de l'XP aux survivants, un objet légué, mort définitive) ; Esprit libre en combat (charme, peur, religieux ennemis). |
+| Choix de religion des héros | Codé (PR 73) : au Petit temple bâti (pas encore constructible en ville) ou, nomade, dans un grand temple (1 action). Grands temples sur la carte (capitales de l'Église, des Hommes, des nains, du Cercle ; cercle de pierres isolé), découverts quand on les voit ; résurrection seulement sur place, +50 % dans une autre religion. À venir : nommer son culte (nom donné d'office), porteur du corps, table du d100 de la réincarnation. |
 | Soins du poison et de la maladie au temple | Non faits : le jeu ne garde ni poison ni maladie hors combat. |
 | Défaite | Dès la mort du dernier héros (code et texte alignés en PR 72 ; choix du 23 déc., Proposé, à confirmer par Alexandre). |
 | `cite_v1` | Seulement dans les données, pas dans le moteur (Cité passée au Patch le 15 déc.). |
@@ -157,7 +157,7 @@ Gravité : Critique (empêche d'avancer), Élevée, Moyenne, Faible.
 | [03] | Décisions du 15 déc. reportées dans le doc [03]. | Points 3.4 ouverts (2, 3b, 4, 5, 6, 8b, 9b, 10, 11) ; R15 ; chiffres du pool PNJ ; plafond ; solde et cadences ; r ; licences ; létalité. | Alexandre, [05] (pool), [01] (r) | `progression-groupe/points_ouverts_3-4.md` et `reglages_defaut.json`. |
 | [04] | Textes « sans religion » Validés, [05] et [06] prévenus. | Relire histoires et tableau pour retirer R12/R13 ; mise en page du doc [04]. | Réponse de [06] sur l'écran de défaite | Doc [04], section « Règles envoyées à [00], fichiers et scripts ». |
 | [05] | Nomade, religions, auberges et temples, sacs. | Valider le reste du nomade ; règles Proposées (rumeurs, économie, factions, événements, marchand, résurrection 2 000 + 10N²) ; sim P12 à relancer sans la Cité. | Carte nomade de [00] | `python3 -I gen_v1l.py` après la carte, puis sim P12. |
-| [06] | B1 et B2 faits (PR 51), mode d'emploi et .exe (PR 52), écran gris corrigé, écran de chargement et quête du jour 1 du nomade (PR 55). Fluidité (PR 59), écran de création en 4 étapes d'après les maquettes (PR 61), style taverne sur menu, création, partie et combat, images d'Alexandre branchées (PR 62, 63, 65, 66), écran du sac (PR 67), écrans de l'histoire (PR 71), résidus R13 et défaite alignée (PR 72). Suite complète : 442/442 le 23 déc. | Écrans de la horde ; règle « sans religion » ; textes de [04] à brancher après le gel (dialogue_j1, tableau_textes, sauvetage et compagnons) ; `cite_v1`. | Choix de religion ; retour d'Alexandre sur l'essai du .exe et de F5 | `jeu/scripts/ecrans/modele_partie.gd` (`texte_evenement`) pour le journal ; captures dans `/mnt/project-files/ecran-partie/`. |
+| [06] | B1 et B2 faits (PR 51), mode d'emploi et .exe (PR 52), écran gris corrigé, écran de chargement et quête du jour 1 du nomade (PR 55). Fluidité (PR 59), écran de création en 4 étapes d'après les maquettes (PR 61), style taverne sur menu, création, partie et combat, images d'Alexandre branchées (PR 62, 63, 65, 66), écran du sac (PR 67), écrans de l'histoire (PR 71), résidus R13 et défaite alignée (PR 72), religions et « sans religion » (PR 73). Suite complète : 460/460 le 23 déc. | Allumer l'histoire ; textes de [04] à brancher après le gel (dialogue_j1, tableau_textes, sauvetage et compagnons) ; `cite_v1`. | Retour d'Alexandre sur l'essai du .exe et de F5 | `jeu/scripts/ecrans/modele_partie.gd` (`texte_evenement`) pour le journal ; captures dans `/mnt/project-files/ecran-partie/`. |
 
 ---
 
@@ -190,7 +190,7 @@ Aujourd'hui : Fondations = solides ; Intégration = seulement dans les tests ; J
 | C5 | Recopier dans l'app les chiffres codés (correctifs) et y marquer ces champs « lecture, source : dépôt » (dépôt fait foi, décision du 22 déc.) | B3 | l'app affiche les mêmes chiffres que le jeu pour toute fiche V1 |
 
 ### D. Développements futurs (gardés, pas maintenant)
-Religions et règle « sans religion » ; épuisement et écarts moyens de [01] ; 8 cas de calibrage (Boule de feu, Esprits gardiens, haut niveau) ; sim P12 sans la Cité ; météo ; diplomatie ; factions actives ; Cité (Patch) ; modes Survie et 1 contre 1 ; graphismes, sons, plugins Dialogic, Beehave, Phantom Camera (installés, non utilisés).
+Épuisement et écarts moyens de [01] ; 8 cas de calibrage (Boule de feu, Esprits gardiens, haut niveau) ; sim P12 sans la Cité ; météo ; diplomatie ; factions actives ; Cité (Patch) ; modes Survie et 1 contre 1 ; graphismes, sons, plugins Dialogic, Beehave, Phantom Camera (installés, non utilisés).
 
 ### E. Améliorations facultatives
 Fusionner les deux jeux de fonctions hexagonales en un seul fichier ; corriger les objets non libérés des tests ; utiliser `TasMin` dans `Carte.cases_atteignables` ; renommer `prototype_carte` une fois remplacé.

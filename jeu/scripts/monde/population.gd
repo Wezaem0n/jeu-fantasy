@@ -518,7 +518,9 @@ static func taux_mensuel(espece: Dictionary, reglages: Reglages) -> float:
 ##   lot de départ, sans le dépasser, tant que son maître vit (Proposé (provisoire) : les maîtres
 ##   ne sont pas encore posés, ils vivent tous).
 ## Renvoie {naissances, fournees, nouveaux_groupes}.
-func mise_a_jour_du_mois(carte: CarteMonde, catalogue: Catalogue, reglages: Reglages, mois: int) -> Dictionary:
+## sites_fermes : {case: true} des sites vidés encore fermés à la repousse (lieux à explorer).
+func mise_a_jour_du_mois(carte: CarteMonde, catalogue: Catalogue, reglages: Reglages, mois: int,
+		sites_fermes: Dictionary = {}) -> Dictionary:
 	var bilan := {"naissances": 0, "fournees": 0, "nouveaux_groupes": 0}
 	if mois <= dernier_mois:
 		return bilan
@@ -556,7 +558,7 @@ func mise_a_jour_du_mois(carte: CarteMonde, catalogue: Catalogue, reglages: Regl
 					continue
 				bilan["fournees"] += ajout
 			if ajout > 0:
-				bilan["nouveaux_groupes"] += _placer_naissances(carte, zone, espece, ajout, flux, reglages)
+				bilan["nouveaux_groupes"] += _placer_naissances(carte, zone, espece, ajout, flux, reglages, sites_fermes)
 	return bilan
 
 
@@ -564,7 +566,7 @@ func mise_a_jour_du_mois(carte: CarteMonde, catalogue: Catalogue, reglages: Regl
 ## nouveaux groupes (taille maximale de la fiche, doublée dès l'anneau 4). Renvoie le
 ## nombre de nouveaux groupes.
 func _placer_naissances(carte: CarteMonde, zone: Dictionary, espece: Dictionary, nombre: int,
-		flux: FluxHasard, reglages: Reglages) -> int:
+		flux: FluxHasard, reglages: Reglages, sites_fermes: Dictionary = {}) -> int:
 	var numero: int = zone["numero"]
 	var id: StringName = espece["id"]
 	var taille_max := int(reglages.valeur("population.taille_max_groupe", 8))
@@ -591,7 +593,7 @@ func _placer_naissances(carte: CarteMonde, zone: Dictionary, espece: Dictionary,
 	while reste > 0 and not cases_zone.is_empty():
 		var taille := mini(gmax, reste)
 		var en_repaire := flux.reel() < float(reglages.valeur("population.part_repaires", 2.0 / 3.0))
-		var sites_zone: Array = sites.get(numero, [])
+		var sites_zone: Array = (sites.get(numero, []) as Array).filter(func(c: Vector2i) -> bool: return not sites_fermes.has(c))
 		var case_groupe: Vector2i = sites_zone[flux.entier(0, sites_zone.size() - 1)] if en_repaire and not sites_zone.is_empty() \
 			else cases_zone[flux.entier(0, cases_zone.size() - 1)]
 		var groupe := {"id": groupes.size(), "zone": numero, "case": case_groupe,

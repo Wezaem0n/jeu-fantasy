@@ -27,6 +27,8 @@ const FAIBLE: int = 1
 const VIVE: int = 2
 
 var grille: GrillePlan
+## Les pas jusqu'à une case (Combat._pas_jusqu_a), pas sauvegardé.
+var _chemins_vers: Dictionary = {}
 ## Pouvoirs déjà utilisés par un camp ce combat (« camp|capacité » : Chant envoûtant).
 var pouvoirs_de_groupe_utilises: Dictionary = {}
 var catalogue: Catalogue
@@ -2386,7 +2388,8 @@ func _ia_pouvoir_de_zone(c: Combattant, cibles: Array) -> bool:
 			if brique.get("brique") != "zone":
 				continue
 			var forme := str(brique.get("forme", ""))
-			var taille := int(brique.get("taille", 0))
+			# Une taille vide dans la fiche (null) compte pour 0.
+			var taille := int(brique["taille"]) if brique.get("taille") is float or brique.get("taille") is int else 0
 			var touches: Array[Combattant] = []
 			if forme == "aura":
 				# Un seul chant par combat pour le groupe (Proposé (provisoire), comme sim_combat.py de [02]).
@@ -2746,13 +2749,17 @@ func _distance_aux_ennemis(c: Combattant, case: Vector2i) -> int:
 func _s_approcher(c: Combattant, cible: Combattant, portee: int) -> void:
 	var accessibles := cases_accessibles(c)
 	var meilleure := c.case
-	var meilleure_distance := distance_entre(c, cible)
+	# Hors de portée, on compte les pas du chemin, pas la ligne droite : sinon un rideau
+	# d'arbres entre les deux camps bloque tout le monde (forêt dense, fil [06]).
+	var chemins := _pas_jusqu_a(cible)
+	var meilleure_distance := _distance_d_approche(c.case, c.taille, cible, chemins)
 	var meilleur_cout := 0
 	var meilleure_bonne := meilleure_distance <= portee and _voit(meilleure, c.taille, c, cible)
 	for case: Vector2i in accessibles:
-		var d := _distance_empreintes(case, c.taille, cible.case, cible.taille)
+		var d_droite := _distance_empreintes(case, c.taille, cible.case, cible.taille)
+		var d := _distance_d_approche(case, c.taille, cible, chemins)
 		var cout: int = accessibles[case]["cout"]
-		var bonne := d <= portee and _voit(case, c.taille, c, cible)
+		var bonne := d_droite <= portee and _voit(case, c.taille, c, cible)
 		var mieux := false
 		if bonne != meilleure_bonne:
 			mieux = bonne
@@ -2766,6 +2773,38 @@ func _s_approcher(c: Combattant, cible: Combattant, portee: int) -> void:
 			meilleur_cout = cout
 			meilleure_bonne = bonne
 	deplacer(c, meilleure)
+
+
+## Les pas à faire depuis chaque case libre du plan jusqu'à la cible (une de ses cases ;
+## sans compter les créatures), gardés pour le combat : le décor ne bouge pas.
+func _pas_jusqu_a(cible: Combattant) -> Dictionary:
+	var cle := "%d,%d,%d" % [cible.case.x, cible.case.y, cible.taille]
+	if _chemins_vers.has(cle):
+		return _chemins_vers[cle]
+	var pas := {}
+	var file: Array[Vector2i] = []
+	for case in Combat.empreinte(cible.case, cible.taille):
+		pas[case] = 0
+		file.append(case)
+	var i := 0
+	while i < file.size():
+		var case: Vector2i = file[i]
+		i += 1
+		for v in grille.voisins(case):
+			if not pas.has(v) and grille.cout_du_pas(case, v, 0) > 0:
+				pas[v] = int(pas[case]) + 1
+				file.append(v)
+	_chemins_vers[cle] = pas
+	return pas
+
+
+## La distance pour s'approcher : les pas du chemin si on en connaît un (depuis la case de
+## coin pour une grande créature), sinon la ligne droite.
+func _distance_d_approche(coin: Vector2i, taille: int, cible: Combattant, chemins: Dictionary) -> int:
+	var droite := _distance_empreintes(coin, taille, cible.case, cible.taille)
+	if not chemins.has(coin):
+		return droite
+	return maxi(droite, int(chemins[coin]) - (taille - 1))
 
 
 func _plus_proche(c: Combattant, liste: Array) -> Combattant:

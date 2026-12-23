@@ -46,6 +46,12 @@ func _draw() -> void:
 		if not partie.lieux_trouves.has(str(q["site"]["id"])):
 			continue
 		lieux.append({"genre": CartePeinte.genre_du_repaire(str(q["site"]["nom"])), "case": QueteJ1.case_du_site(q), "drapeau": CartePeinte.DRAPEAU_HOSTILE})
+	if LieuxAExplorer.actif(partie):
+		for site in LieuxAExplorer.sites(partie):
+			if LieuxAExplorer.trouve(partie, site):
+				var type := LieuxAExplorer.type_de(partie, site)
+				lieux.append({"genre": "mine" if type == "mine" else "tertre" if type == "crypte" else "repaire",
+					"case": site["case"], "drapeau": CartePeinte.DRAPEAU_HOSTILE})
 	lieux.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["case"].y < b["case"].y)
 	for lieu in lieux:
 		if peinte:

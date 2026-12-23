@@ -110,7 +110,9 @@ func appliquer(partie: Partie) -> void:
 		partie.voir()
 		if partie.histoire:
 			QuetesHistoire.sur_case(partie.histoire, partie)
-		var groupes := OrdreMarcher.groupes_visibles_sur(partie, c)
+		# Les occupants d'un lieu à explorer restent dans leur repaire : on y entre exprès.
+		var groupes := OrdreMarcher.groupes_visibles_sur(partie, c).filter(func(g: Dictionary) -> bool:
+			return not (LieuxAExplorer.actif(partie) and LieuxAExplorer.est_du_lieu(g)))
 		if not groupes.is_empty():
 			partie.rencontre_en_attente = int(groupes[0]["id"])
 	partie.bus.annoncer(&"marche", {"depuis": [depart.x, depart.y], "vers": [partie.position.x, partie.position.y],

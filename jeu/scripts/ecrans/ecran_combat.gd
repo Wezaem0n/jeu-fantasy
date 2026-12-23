@@ -79,7 +79,9 @@ func ouvrir(partie: Partie, ordre: OrdreCombattre) -> String:
 func _ready() -> void:
 	if plan == null:
 		_construire()
-	if joue == null:
+	# Seulement lancé seul (scène d'essai, posé à la racine) : sinon l'écran attend ouvrir(),
+	# et une partie d'essai coûterait une seconde à chaque ouverture.
+	if joue == null and get_parent() == get_tree().root:
 		# Lancé seul (scène d'essai) : un Guerrier contre 2 gobelins.
 		var partie := Partie.lancer(Lancement.new(2024, {"nom": "Aldric", "espece": "especes-humain",
 			"classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), Catalogue.depuis_dossier())

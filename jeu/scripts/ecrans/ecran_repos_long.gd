@@ -61,7 +61,9 @@ func se_reposer() -> String:
 func _ready() -> void:
 	if _liste == null:
 		_construire()
-	if partie == null:
+	# Seulement lancé seul (scène d'essai, posé à la racine) : sinon l'écran attend ouvrir(),
+	# et une partie d'essai coûterait une seconde à chaque ouverture.
+	if partie == null and get_parent() == get_tree().root:
 		# Lancé seul (scène d'essai) : un Magicien.
 		ouvrir(Partie.lancer(Lancement.new(2024, {"nom": "Ilse", "espece": "especes-humain",
 			"classe": "classes-magicien", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), Catalogue.depuis_dossier()))

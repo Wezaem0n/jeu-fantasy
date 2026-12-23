@@ -351,6 +351,10 @@ func _rafraichir() -> void:
 	if partie.position != _depart:
 		_bulles_lues["marcher"] = true
 	# Le dialogue ouvert suit la partie (un achat retire l'objet de la liste…).
+	# La succession et l'héritage réglés, leur dialogue se ferme de lui-même.
+	var genre_ouvert := str(_dialogue_ouvert.get("genre", ""))
+	if (genre_ouvert == "chef" and not partie.chef_a_choisir) or (genre_ouvert == "heritage" and partie.heritage_a_choisir.is_empty()):
+		_fermer_dialogue(false)
 	if not _dialogue_ouvert.is_empty():
 		_ouvrir_dialogue(_dialogue_ouvert)
 	_rafraichir_bulle()
@@ -364,6 +368,8 @@ func _rafraichir() -> void:
 		_ouvrir("bilan")
 	elif partie.chef_a_choisir and _dialogue_ouvert.get("genre", "") != "chef":
 		_ouvrir_dialogue({"genre": "chef"})
+	elif not partie.chef_a_choisir and not partie.heritage_a_choisir.is_empty() and _dialogue_ouvert.get("genre", "") != "heritage":
+		_ouvrir_dialogue({"genre": "heritage"})
 
 
 func _rafraichir_bandeau() -> void:
@@ -738,6 +744,11 @@ func _ouvrir_dialogue(quoi: Dictionary) -> void:
 			icone = "onglet_groupe"
 			if par_id.has("chef"):
 				sections.append(par_id["chef"])
+		"heritage":
+			titre = "Héritage"
+			icone = "onglet_groupe"
+			if par_id.has("heritage"):
+				sections.append(par_id["heritage"])
 		"groupe":
 			titre = "Ton groupe"
 			icone = "onglet_groupe"
@@ -748,7 +759,7 @@ func _ouvrir_dialogue(quoi: Dictionary) -> void:
 	voile.color = ThemeJeu.VOILE
 	voile.set_anchors_preset(Control.PRESET_FULL_RECT)
 	voile.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and genre != "chef":
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and not genre in ["chef", "heritage"]:
 			_fermer_dialogue())
 	var feuille := ThemeJeu.boite()
 	feuille.position = Vector2(200, 150)
@@ -763,7 +774,7 @@ func _ouvrir_dialogue(quoi: Dictionary) -> void:
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	tete.add_child(t)
-	if genre != "chef":
+	if not genre in ["chef", "heritage"]:
 		var fermer := ThemeJeu.bouton("Fermer", 18)
 		fermer.custom_minimum_size.x = 110
 		fermer.size_flags_vertical = Control.SIZE_SHRINK_CENTER

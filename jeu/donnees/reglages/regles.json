@@ -1,5 +1,20 @@
 {
   "_note": "Chiffres des règles encore Proposées ou Proposé (provisoire)s, gardés hors du code pour pouvoir les changer sans toucher aux scripts. Chaque valeur cite sa règle.",
+  "religion": {
+    "_regle": "Religions de la V1 (Alexandre, 14 et 15 déc., Validé : religions_v1.json de [05], v1_religion_et_jour30.json de [03]). Validé : sans religion par défaut ; avec ville, choix au premier Petit temple bâti, parmi les religions découvertes (un grand temple vu) ou le culte du joueur ; un fidèle est ressuscité dans un grand temple trouvé, celui d'une autre religion coûte +50 % si elle est indifférente ou mieux envers lui ; le culte du joueur ressuscite dans ses propres grands temples et coûte un cran d'attitude aux deux religions, une fois ; sans religion, jamais ressuscité, mais Héritage (40 % de l'XP du mort aux survivants, un objet légué) et Esprit libre (avantage aux sauvegardes contre le charme, la peur et les sorts des clercs et paladins ennemis). Proposé (provisoire) : nomade, choix dans un grand temple visité (1 action) ; le choix vaut pour tout le groupe et ne se reprend pas ; partage égal de l'XP arrondi vers le bas, sans rattrapage ; l'objet légué va au sac du compagnon choisi, harmonisé d'office s'il reste une place ; le corps suit le groupe jusqu'au temple (pas encore de porteur) ; la réincarnation du Cercle garde l'espèce (table du d100 à venir).",
+    "religions": {
+      "eglise_de_la_lumiere": {"nom": "Église de la Lumière", "faction": "factions-eglise-de-la-lumiere",
+        "grands_temples": ["eglise_de_la_lumiere", "royaume_des_hommes", "clans_nains"]},
+      "cercle_druidique": {"nom": "Cercle druidique", "faction": "factions-cercle-druidique",
+        "grands_temples": ["cercle_druidique"], "cercle_isole": true}
+    },
+    "attitudes": ["hostile", "mefiant", "indifferent", "amical", "allie"],
+    "majoration_autre_religion": 0.5,
+    "heritage_part_xp": 0.4,
+    "cercle_isole_distance_ville_min": 12,
+    "cercle_isole_biomes": ["foret_temperee", "foret_ancienne_et_feerique", "collines"],
+    "actions_pour_choisir_nomade": 1
+  },
   "resurrection": {
     "_regle": "Alexandre, 15 déc., Validé : plus de nouveau héros ; défaite quand tous les héros sont morts ; si le héros principal meurt, le joueur choisit un compagnon vivant qui prend la tête ; les morts restent ressuscitables, jamais automatiquement. Dans les 10 jours : Rappel à la vie, 500 + 5 × N² po (option A de 8b) ; après : résurrection au grand temple, 2 000 + 10 × N² po, sans limite. Niveau × 0,975 (Proposé).",
     "delai_rappel_a_la_vie_jours": 10,

@@ -408,6 +408,9 @@ func sections() -> Array[Dictionary]:
 				chefs.append(_action("%s prend la tête" % p.nom, OrdreChoisirChef.new(p.identifiant)))
 		liste.append({"id": "chef", "titre": "Le héros principal est mort", "actions": chefs})
 		return liste
+	if not partie.heritage_a_choisir.is_empty():
+		liste.append(section_heritage())
+		return liste
 	var combat := combat_a_jouer()
 	if combat:
 		var g := _groupe(partie.rencontre_en_attente)
@@ -516,7 +519,50 @@ func _section_du_lieu(lieu: Dictionary) -> Dictionary:
 		for id: String in sorts:
 			actions.append(_action("Temple : %s (%d po)" % [id.replace("_", " ").capitalize(), int(sorts[id]["prix_po"])],
 				OrdreSoignerAuTemple.new(id)))
+	actions.append_array(actions_de_religion())
 	return {"id": "lieu", "titre": str(lieu.get("nom", "Lieu")), "actions": actions}
+
+
+## Héritage (sans religion) : léguer un objet que portait le mort à un héros vivant.
+func section_heritage() -> Dictionary:
+	var actions: Array = []
+	var mort: Personnage = null
+	for p in partie.morts:
+		if p.identifiant == str(partie.heritage_a_choisir.get("mort", "")):
+			mort = p
+	if mort:
+		for emplacement: String in Inventaire.EMPLACEMENTS:
+			var o := Inventaire.porte(mort, emplacement)
+			if not (partie.heritage_a_choisir.get("objets", []) as Array).has(str(o.get("uid", ""))):
+				continue
+			for p in partie.groupe:
+				if p.est_vivant():
+					actions.append(_action("%s pour %s" % [nom_objet(str(o["objet"])), p.nom], OrdreLeguer.new(str(o["uid"]), p.identifiant)))
+	actions.append(_action("Ne rien prendre", OrdreLeguer.new()))
+	return {"id": "heritage", "titre": "%s lègue un objet" % (mort.nom if mort else "Le mort"), "actions": actions}
+
+
+## Au grand temple : ressusciter un mort, ou choisir sa religion (nomade). En ville : la
+## religion au premier Petit temple bâti.
+func actions_de_religion() -> Array:
+	var actions: Array = []
+	if not Religions.temple_ici(partie).has("raison"):
+		for mort in partie.morts:
+			if partie.morts_definitives.has(mort.identifiant):
+				continue
+			actions.append(_action("Ressusciter %s (%d po, 1 action)" % [mort.nom, OrdreRessusciter.prix_ici(mort, partie)],
+				OrdreRessusciter.new(mort.identifiant)))
+	if Religions.raison_de_choisir(partie).is_empty():
+		for religion in Religions.choix_possibles(partie):
+			var nom := Religions.nom(partie, religion)
+			var culte := ""
+			if religion == Religions.CULTE:
+				var chef := partie.heros_principal()
+				culte = "Culte de %s" % (chef.nom if chef else "la ville")
+				nom = "Fonder ton culte (%s)" % culte
+			actions.append(_action("Suivre : %s%s" % [nom, " (1 action)" if partie.est_nomade() else ""],
+				OrdreChoisirReligion.new(religion, culte)))
+	return actions
 
 
 func _section_des_quetes() -> Dictionary:
@@ -658,6 +704,14 @@ func texte_evenement(nom: StringName, d: Dictionary) -> String:
 			return "La ville est fondée."
 		&"dernier_heros":
 			return "Il ne reste qu'un héros."
+		&"heritage":
+			return "Héritage : chaque survivant reçoit %d XP du mort." % int(d.get("xp", 0))
+		&"objet_legue":
+			return "%s reçoit %s en héritage." % [_nom_de(d.get("receveur")), nom_objet(str(d.get("objet", "")))]
+		&"grand_temple_vu":
+			return "Un grand temple en vue : %s." % Religions.nom(partie, str(d.get("religion", "")))
+		&"religion_choisie":
+			return "Ton groupe suit désormais : %s." % str(d.get("nom", ""))
 		&"histoire_annonce", &"histoire_issue", &"histoire_finale", &"histoire_veille", &"histoire_fin":
 			return str(d.get("texte", ""))
 		&"histoire_raid":

@@ -25,9 +25,9 @@ static func estimer(partie: Partie, composition: Array, numero: int, id_groupe: 
 	partie.groupe_en_combat = -1
 	var eclairage := partie.eclairage_du_combat(id_groupe)
 	for essai in ESSAIS:
-		var combat := Combat.preparer(plan, partie.groupe, composition,
+		var combat := Religions.preparer_combat(partie, Combat.preparer(plan, partie.groupe, composition,
 			Hasard.flux(partie.hasard.seed_partie, "estimation", [numero, essai]), partie.catalogue, partie.reglages, ECART_DE_DEPART,
-			eclairage)
+			eclairage))
 		var heros := combat.heros()
 		if combat.jouer_jusqu_a_la_fin() in Combat.ISSUES_VICTOIRE:
 			victoires += 1

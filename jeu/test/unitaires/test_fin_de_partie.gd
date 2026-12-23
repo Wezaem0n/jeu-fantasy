@@ -25,6 +25,14 @@ func _partie() -> Partie:
 		"serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), catalogue)
 
 
+## Un groupe fidèle de la religion d'un grand temple, posé dessus.
+func _au_temple(partie: Partie) -> void:
+	var temples := Religions.temples(partie)
+	assert_false(temples.is_empty(), "un grand temple sur la carte")
+	partie.religion = str(temples[0]["religion"])
+	partie.position = temples[0]["case"]
+
+
 func _compagnon(nom: String) -> Personnage:
 	var compagnon := Personnage.new()
 	compagnon.nom = nom
@@ -97,13 +105,14 @@ func test_resurrection_rappel_a_la_vie_puis_grand_temple() -> void:
 	var heros := partie.heros_principal()
 	partie.donner_xp(heros, Progression.xp_pour_niveau(40))
 	var niveau := heros.niveau
+	partie.religion = "eglise_de_la_lumiere"
 	assert_eq(partie.ajouter_compagnon(_compagnon("Brune")), "")
 	var brune := partie.groupe[1]
 	partie.faire_mourir(heros, "Flèche")
 	assert_eq(partie.executer(OrdreChoisirChef.new(brune.identifiant)), "")
 	assert_eq(OrdreRessusciter.prix_du_jour(heros, partie.horloge.jour, partie.reglages), 500 + 5 * 40 * 40, "Rappel à la vie dans les 10 jours")
 	assert_string_contains(partie.executer(OrdreRessusciter.new(heros.identifiant)), "grand temple", "pas au petit temple")
-	partie.grands_temples.append("grand-temple-essai")
+	_au_temple(partie)
 	assert_string_contains(partie.executer(OrdreRessusciter.new(heros.identifiant)), "po au temple")
 	for jour in 11:
 		partie.executer(OrdreFinirJournee.new())
@@ -198,9 +207,10 @@ func test_par_defaut_le_ressuscite_reprend_la_tete() -> void:
 	var heros := partie.heros_principal()
 	assert_eq(partie.ajouter_compagnon(_compagnon("Brune")), "")
 	var brune := partie.groupe[1]
+	partie.religion = "eglise_de_la_lumiere"
 	partie.faire_mourir(heros, "Flèche")
 	partie.executer(OrdreChoisirChef.new(brune.identifiant))
-	partie.grands_temples.append("grand-temple-essai")
+	_au_temple(partie)
 	partie.tresor_pc = 100000000
 	assert_eq(partie.executer(OrdreRessusciter.new(heros.identifiant)), "")
 	assert_eq(partie.heros_principal(), heros)

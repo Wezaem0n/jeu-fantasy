@@ -86,6 +86,16 @@ var histoire: Histoire
 var affinites := Affinites.new()
 ## Les grands temples connus (trouvés en explorant ou bâtis), seuls lieux de résurrection.
 var grands_temples: Array[String] = []
+## La religion du groupe (Religions) : "" = sans religion (par défaut, Validé), un id de
+## « religion.religions », ou Religions.CULTE ; le nom que le joueur donne à son culte.
+var religion: String = ""
+var nom_du_culte: String = ""
+## Les morts sans religion : leur mort est définitive (Héritage, Validé) : id -> true.
+var morts_definitives: Dictionary = {}
+## L'objet à léguer après une mort sans religion : {mort, objets: [uid]}, ou {} (OrdreLeguer).
+var heritage_a_choisir: Dictionary = {}
+## Les grands temples de la carte (Religions.temples), calculés une fois. Pas sauvegardé.
+var _temples_de_la_carte: Variant = null
 ## Crée le plan d'une rencontre : (partie, numéro) -> GrillePlan. Pas sauvegardé :
 ## c'est du code du jeu. Par défaut, un plan de pleine nature vide ; les plans tirés
 ## du biome et les salles de donjon ([02] 2.9) prendront la place.
@@ -482,11 +492,43 @@ func faire_mourir(personnage: Personnage, cause: String) -> void:
 	groupe.erase(personnage)
 	morts.append(personnage)
 	bus.annoncer(&"mort", {"identifiant": personnage.identifiant, "role": String(personnage.role), "cause": cause})
+	if Religions.esprit_libre(self):
+		_heritage(personnage)
 	if personnage.role == &"heros_principal" and not _compagnons_vivants().is_empty():
 		chef_a_choisir = true
 		bus.annoncer(&"chef_a_choisir", {"mort": personnage.identifiant,
 			"candidats": _compagnons_vivants().map(func(p: Personnage) -> String: return p.identifiant)})
 	_evaluer_fin()
+
+
+## Héritage (Alexandre, 15 déc., Validé ; détails de [03], Proposé) : sans religion, la mort
+## est définitive ; les héros vivants se partagent 40 % de l'XP du mort, à parts égales,
+## arrondi vers le bas, sans rattrapage ; le joueur choisit ensuite 1 objet qu'il portait
+## et qui le reçoit (OrdreLeguer).
+func _heritage(mort: Personnage) -> void:
+	morts_definitives[mort.identifiant] = true
+	var vivants := _vivants()
+	if vivants.is_empty():
+		return
+	var part := int(floor(float(mort.xp) * float(reglages.valeur("religion.heritage_part_xp", 0.4)) / vivants.size()))
+	for p in vivants:
+		donner_xp(p, part)
+	var objets: Array[String] = []
+	for emplacement: String in Inventaire.EMPLACEMENTS:
+		var o := Inventaire.porte(mort, emplacement)
+		if o.has("uid"):
+			objets.append(str(o["uid"]))
+	bus.annoncer(&"heritage", {"mort": mort.identifiant, "xp": part, "objets": objets.size()})
+	if not objets.is_empty():
+		heritage_a_choisir = {"mort": mort.identifiant, "objets": objets}
+
+
+func _vivants() -> Array[Personnage]:
+	var liste: Array[Personnage] = []
+	for p in groupe:
+		if p.est_vivant():
+			liste.append(p)
+	return liste
 
 
 ## Les PNJ aventuriers au changement de mois (PoolPnj) : progression, départs, arrivées.
@@ -667,6 +709,10 @@ func vers_dict() -> Dictionary:
 		"renommee": renommee.duplicate(),
 		"affinites": affinites.vers_dict(),
 		"grands_temples": grands_temples.duplicate(),
+		"religion": religion,
+		"nom_du_culte": nom_du_culte,
+		"morts_definitives": morts_definitives.keys(),
+		"heritage_a_choisir": heritage_a_choisir.duplicate(true),
 		"cases_connues": cases_connues.keys().map(func(c: Vector2i) -> Array: return [c.x, c.y]),
 		"groupes_vus": groupes_vus.duplicate(true),
 		"lieux_trouves": lieux_trouves.duplicate(),
@@ -745,6 +791,14 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 	partie.affinites = Affinites.depuis_dict(donnees.get("affinites", {}))
 	for temple: Variant in donnees.get("grands_temples", []):
 		partie.grands_temples.append(str(temple))
+	partie.religion = str(donnees.get("religion", ""))
+	partie.nom_du_culte = str(donnees.get("nom_du_culte", ""))
+	for id: Variant in donnees.get("morts_definitives", []):
+		partie.morts_definitives[str(id)] = true
+	var heritage: Dictionary = donnees.get("heritage_a_choisir", {})
+	if not heritage.is_empty():
+		partie.heritage_a_choisir = {"mort": str(heritage.get("mort", "")),
+			"objets": (heritage.get("objets", []) as Array).map(func(u: Variant) -> String: return str(u))}
 	var renommee_lue: Dictionary = donnees.get("renommee", {})
 	for faction: String in renommee_lue:
 		partie.renommee[faction] = int(renommee_lue[faction])
@@ -1110,6 +1164,12 @@ func voir() -> void:
 		groupes_vus[id] = {"case": [g["case"].x, g["case"].y], "jour": horloge.jour}
 		if nouveau:
 			bus.annoncer(&"groupe_vu", {"groupe": id, "case": [g["case"].x, g["case"].y]})
+	# Un grand temple vu fait découvrir sa religion (religions_v1 de [05] : dd_cache 0).
+	for t in Religions.temples(self):
+		if visibles.has(t["case"]) and not grands_temples.has(str(t["id"])):
+			grands_temples.append(str(t["id"]))
+			bus.annoncer(&"grand_temple_vu", {"id": str(t["id"]), "religion": str(t["religion"]),
+				"case": [t["case"].x, t["case"].y]})
 	var perception := Vision.meilleure_perception_passive(self)
 	for lieu in Vision.lieux_caches(self):
 		if not lieux_trouves.has(lieu["id"]) and CarteMonde.distance(lieu["case"], position) <= 1 and perception >= int(lieu["dd"]):

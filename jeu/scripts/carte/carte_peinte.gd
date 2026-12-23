@@ -42,11 +42,11 @@ const PAR_DEFAUT := "Prairie"
 ## Genre de lieu → [dessin, taille en rayons d'hexagone].
 const LIEUX := {"capitale": ["capitale", 3.1], "ville": ["ville", 2.8], "plaque_tournante": ["bourg", 2.7],
 	"village": ["village", 2.3], "repaire": ["repaire", 2.0], "mine": ["mine", 2.0],
-	"tertre": ["tertre", 2.0], "ma_ville": ["village", 2.6]}
+	"tertre": ["tertre", 2.0], "cercle_de_pierres": ["tertre", 2.0], "ma_ville": ["village", 2.6]}
 ## La teinte d'un lieu connu mais hors de vue.
 const HORS_DE_VUE := Color(0.66, 0.66, 0.72)
 ## Les genres de repaire : sans drapeau.
-const REPAIRES: Array[String] = ["repaire", "mine", "tertre"]
+const REPAIRES: Array[String] = ["repaire", "mine", "tertre", "cercle_de_pierres"]
 const DRAPEAU_ALLIE := Color(0.93, 0.87, 0.7)
 const DRAPEAU_HOSTILE := Color(0.72, 0.16, 0.13)
 const DRAPEAU_JOUEUR := Color(0.26, 0.48, 0.86)

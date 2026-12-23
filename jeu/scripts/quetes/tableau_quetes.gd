@@ -7,13 +7,19 @@ extends RefCounted
 ## offre reste 7 jours puis disparaît. Une offre vise toujours des groupes réels de la
 ## Population, jamais deux fois le même. Elle a la forme d'une quête du jour 1 (QueteJ1) :
 ## on la discute, l'accepte et la rend par OrdreParlerQuete, en ville.
-## Pour l'instant (Provisoire) : Nettoyer (tous les groupes d'un repaire, 2 au moins) et
-## Chasser (un groupe errant). La quête garde ses cibles dans « cibles » (ids de groupes) ;
-## elle est remplie quand plus aucune n'a de monstre (Partie.noter_combat).
+## Types codés : Nettoyer (tous les groupes d'un repaire, 2 au moins), Chasser (un groupe
+## errant), Explorer (une case jamais vue), Parler (OrdreConvaincre), Sauver (un captif
+## gardé par un groupe en repaire), Escorter (un PNJ jusqu'à un village amical, embuscade
+## à mi-route) et Livrer (une ressource des réserves de la ville à un village amical). La
+## quête garde ses cibles dans « cibles » (ids de groupes) ; une quête de combat est remplie
+## quand plus aucune n'a de monstre (Partie.noter_combat), une quête de voyage à l'arrivée.
 ##
 ## Tout tirage : flux « quete », [« tableau », jour, « capitale », n° de l'offre].
 
 const DOMAINE := "quete"
+## Les quêtes de voyage : la destination est un village, la quête se remplit à l'arrivée.
+const VOYAGES: Array[String] = ["escorter", "livrer"]
+const GARDIENS_DE_CAPTIF: Array[String] = ["humanoide", "geant", "fee", "mort_vivant"]
 const INTELLIGENTS: Array[String] = ["humanoide", "geant", "fee"]
 const SEUIL_I := {"facile": 0, "moyen": 1, "difficile": 2, "mortel": 3}
 const FEMININS: Array[String] = ["araignée", "harpie", "chimère", "banshee", "gargouille", "armure", "dryade",
@@ -104,11 +110,12 @@ static func _seuil(seuils: Array[float], regle: Array) -> float:
 	return seuils[int(SEUIL_I.get(str(regle[0]), 1))] * float(regle[1])
 
 
-static func _dans_la_bande(partie: Partie, groupes: Array, taille: String, seuils: Array[float]) -> bool:
+## facteur : le poids du risque (× 1,5 pour l'embuscade d'une escorte).
+static func _dans_la_bande(partie: Partie, groupes: Array, taille: String, seuils: Array[float], facteur := 1.0) -> bool:
 	var points := 0.0
 	var plus_fort := 0.0
 	for g: Dictionary in groupes:
-		var p := points_du_groupe(g, partie.catalogue)
+		var p := points_du_groupe(g, partie.catalogue) * facteur
 		points += p
 		plus_fort = maxf(plus_fort, p)
 	var bande: Array = (_r(partie, "bande", {}) as Dictionary).get(taille, [["facile", 1], ["moyen", 1]])
@@ -134,6 +141,18 @@ static func candidats(partie: Partie, type: String, taille: String, seuils: Arra
 					and not pris.has(int(g["id"])) and _intelligent(partie, g) \
 					and CarteMonde.distance(g["case"], ville_case) <= dmax and _dans_la_bande(partie, [g], taille, seuils):
 				liste.append([g])
+	elif type == "sauver":
+		for g in pop.groupes:
+			if bool(g["repaire"]) and not g.has("site") and not g.has("histoire") and Population.effectif(g) > 0 and not _civils(g) \
+					and not pris.has(int(g["id"])) and _gardien(partie, g) \
+					and CarteMonde.distance(g["case"], ville_case) <= dmax and _dans_la_bande(partie, [g], taille, seuils):
+				liste.append([g])
+	elif type == "escorter":
+		# L'embuscade : un groupe errant, plus faible qu'une quête de combat (points × 1,5).
+		for g in pop.groupes:
+			if Population.est_errant(g) and not _civils(g) and not pris.has(int(g["id"])) and CarteMonde.distance(g["case"], ville_case) <= dmax \
+					and _dans_la_bande(partie, [g], taille, seuils, 1.5):
+				liste.append([g])
 	elif type == "nettoyer":
 		var par_case := {}
 		for g in pop.groupes:
@@ -147,6 +166,28 @@ static func candidats(partie: Partie, type: String, taille: String, seuils: Arra
 			if gs.size() >= 2 and not gs.any(func(g: Dictionary) -> bool: return pris.has(int(g["id"]))) \
 					and _dans_la_bande(partie, gs, taille, seuils):
 				liste.append(gs)
+	return liste
+
+
+## Un groupe qui garde un captif : humanoïde, géant, fée ou mort-vivant ([04]).
+static func _gardien(partie: Partie, g: Dictionary) -> bool:
+	var id := Population.fiche_de_combat(_espece_principale(g), partie.catalogue)
+	return partie.catalogue.a(id) and GARDIENS_DE_CAPTIF.has(str(partie.catalogue.fiche(id).valeur("type_creature", "")))
+
+
+## Les villages amicaux (non hostiles) à la distance de la taille, de 4 cases au moins :
+## [{id, nom, case}], dans l'ordre de la carte.
+static func villages_amicaux(partie: Partie, taille: String) -> Array:
+	var dmax := int((_r(partie, "distance_max", {}) as Dictionary).get(taille, 16))
+	var liste: Array = []
+	var etab := partie.monde().etablissements
+	if etab == null:
+		return liste
+	for l: Dictionary in etab.lieux:
+		if str(l["genre"]) in ["village", "plaque_tournante"] and not bool(l.get("hostile", false)):
+			var d := CarteMonde.distance(l["case"], partie.ville.case_ville)
+			if d >= 4 and d <= dmax:
+				liste.append({"id": str(l["id"]), "nom": str(l["nom"]), "case": l["case"]})
 	return liste
 
 
@@ -219,6 +260,18 @@ static func generer_offre(partie: Partie, jour: int, num: int, pris: Dictionary)
 				if c != Vector2i(9999, 9999):
 					return _construire(partie, flux, jour, num, type, taille, donneur, [], niveau, c, seuils)
 				continue
+			if VOYAGES.has(type):
+				var villages := villages_amicaux(partie, taille)
+				if villages.is_empty():
+					continue
+				var dest: Dictionary = villages[flux.entier(0, villages.size() - 1)]
+				var embuscade: Array = []
+				if type == "escorter":
+					var cands_e := candidats(partie, type, taille, seuils, pris)
+					if cands_e.is_empty():
+						continue
+					embuscade = cands_e[flux.entier(0, cands_e.size() - 1)]
+				return _construire(partie, flux, jour, num, type, taille, donneur, embuscade, niveau, dest["case"], seuils, dest)
 			var cands := candidats(partie, type, taille, seuils, pris)
 			if not cands.is_empty():
 				return _construire(partie, flux, jour, num, type, taille, donneur, cands[flux.entier(0, cands.size() - 1)], niveau)
@@ -228,11 +281,11 @@ static func generer_offre(partie: Partie, jour: int, num: int, pris: Dictionary)
 
 static func _construire(partie: Partie, flux: FluxHasard, jour: int, num: int, type: String, taille: String,
 		donneur: Dictionary, groupes: Array, niveau: float, case_exploree := Vector2i.ZERO,
-		seuils: Array[float] = []) -> Dictionary:
+		seuils: Array[float] = [], destination: Dictionary = {}) -> Dictionary:
 	var id := "tab-%d-capitale-%d" % [jour, num]
 	var chiffres: Dictionary = (partie.reglages.valeur("quetes.tailles", {}) as Dictionary).get(taille, {})
 	var g0: Dictionary = groupes[0] if not groupes.is_empty() else {}
-	var case_cible: Vector2i = g0["case"] if not groupes.is_empty() else case_exploree
+	var case_cible: Vector2i = case_exploree if VOYAGES.has(type) or groupes.is_empty() else g0["case"]
 	var distance := CarteMonde.distance(case_cible, partie.ville.case_ville)
 	var points := 0.0
 	var salles: Array = []
@@ -246,13 +299,17 @@ static func _construire(partie: Partie, flux: FluxHasard, jour: int, num: int, t
 		salles.append({"salle": i + 1, "contenu": "chef" if g["chef"] != &"" else "groupe", "groupe": lignes, "groupe_id": int(g["id"])})
 		cibles.append(int(g["id"]))
 	if groupes.is_empty():
-		# Sans combat (Explorer) : les points de référence de la taille ([04]).
+		# Sans combat (Explorer, Livrer) : les points de référence de la taille ([04]).
 		points = _seuil(seuils, (_r(partie, "reference", {}) as Dictionary).get(taille, ["moyen", 1]))
+	elif type == "escorter":
+		# Le risque de perdre le PNJ compte ([04]) ; l'embuscade n'est pas une salle.
+		points *= 1.5
+		salles = []
 	var variation := float(partie.reglages.valeur("quetes.variation_or", 0.1))
 	var or_po := maxi(1, roundi(points * float(chiffres.get("or_par_point", 0.5)) * lerpf(1.0 - variation, 1.0 + variation, flux.reel())))
 	var carte := partie.monde()
 	var terrain := float(carte.cout(case_cible)) if carte.contient(case_cible) else 1.0
-	var jours_objectif := maxi(1, roundi(groupes.size() / 4.0)) if type == "nettoyer" else 1
+	var jours_objectif := maxi(1, roundi(groupes.size() / 4.0)) if type == "nettoyer" else 0 if VOYAGES.has(type) else 1
 	var aller_retour := 2 * ceili(distance * terrain / float(CarteMonde.POINTS_PAR_JOUR))
 	var delai := clampi(2 * (aller_retour + jours_objectif), int(partie.reglages.valeur("quetes.delai_min_jours", 7)),
 		int(partie.reglages.valeur("quetes.delai_max_jours", 60)))
@@ -262,15 +319,35 @@ static func _construire(partie: Partie, flux: FluxHasard, jour: int, num: int, t
 		.map(func(q: Dictionary) -> String: return str(q["site"].get("nom", "")))
 	var depart := absi(case_cible.x * 31 + case_cible.y * 17)
 	var nom_lieu := str(noms[depart % noms.size()])
-	for k in noms.size():
+	for k in (0 if VOYAGES.has(type) else noms.size()):
 		if not pris_noms.has(str(noms[(depart + k) % noms.size()])):
 			nom_lieu = str(noms[(depart + k) % noms.size()])
 			break
+	if VOYAGES.has(type):
+		nom_lieu = str(destination.get("nom", nom_lieu))
+	var extra := {}
+	if type == "parler":
+		extra = {"parler_dd": int((_r(partie, "parler_dd", {}) as Dictionary).get(taille, 13)), "payer_po": maxi(1, roundi(points * 0.5))}
+	elif type == "sauver":
+		extra = {"captif": str(flux.choisir(_r(partie, "captifs", ["un pèlerin"]))),
+			"compagnon": flux.reel() < float(_r(partie, "chance_compagnon_sauver", 0.5)), "captif_libere": false}
+	elif type == "escorter":
+		extra = {"pnj": str(flux.choisir(_r(partie, "pnj_escorte", ["un colporteur"]))), "destination": str(destination.get("id", "")),
+			"embuscade": int(g0["id"]), "arrive": false}
+	elif type == "livrer":
+		var prix: Dictionary = _r(partie, "prix_ressource_po", {"bois": 1})
+		var ressources: Array = prix.keys()
+		ressources.sort()
+		var ressource := str(flux.choisir(ressources))
+		var quantite := int((_r(partie, "livrer_quantite", {}) as Dictionary).get(taille, 20))
+		extra = {"ressource": ressource, "quantite": quantite, "remboursement_po": roundi(quantite * float(prix[ressource])),
+			"destination": str(destination.get("id", "")), "arrive": false, "charge": false}
 	var marqueurs := {"donneur": "le " + str(donneur.get("role", "donneur")), "lieu": "la capitale",
 		"lieu_cible": nom_lieu, "de_lieu_cible": _de(nom_lieu), "a_lieu_cible": _a(nom_lieu),
 		"espece": "" if groupes.is_empty() else ("des " + _pluriel(_nom_espece(partie, g0))) if type == "nettoyer" else _nom_du_groupe(partie, g0),
-		"jours": delai, "or": or_po}
-	var forme := 2 if groupes.is_empty() else _forme_accord(partie, type, groupes)
+		"jours": delai, "or": or_po, "captif": str(extra.get("captif", "")), "pnj": str(extra.get("pnj", "")),
+		"destination": nom_lieu, "ressource": str(extra.get("ressource", "")), "quantite": int(extra.get("quantite", 0))}
+	var forme := 2 if groupes.is_empty() or VOYAGES.has(type) else _forme_accord(partie, type, groupes)
 	var variantes: Array = (((textes().get("types", {}) as Dictionary).get(type, {}) as Dictionary).get(taille, []) as Array)
 	var vus := {}
 	if not variantes.is_empty():
@@ -281,9 +358,6 @@ static func _construire(partie: Partie, flux: FluxHasard, jour: int, num: int, t
 	var titre := str(vus.get("titre", "Une quête %s" % _de(nom_lieu)))
 	donneur.erase("preferes")
 	donneur["attitude"] = "amical"
-	var extra := {}
-	if type == "parler":
-		extra = {"parler_dd": int((_r(partie, "parler_dd", {}) as Dictionary).get(taille, 13)), "payer_po": maxi(1, roundi(points * 0.5))}
 	return extra.merged({
 		"id": id, "titre": titre, "type": type, "taille": taille, "donneur": donneur,
 		"site": {"id": "site-" + id, "nom": nom_lieu, "case": [case_cible.x, case_cible.y], "distance": distance,
@@ -304,8 +378,13 @@ static func _construire(partie: Partie, flux: FluxHasard, jour: int, num: int, t
 static func apres_combat(partie: Partie, q: Dictionary, groupe: Dictionary, issue: String) -> void:
 	if q["statut"] not in ["offerte", "acceptee"]:
 		return
+	if q["type"] == "escorter":
+		# L'embuscade : perdue ou fuie, le PNJ y reste ([04] : le PNJ meurt).
+		if q["statut"] == "acceptee" and issue in ["heros_fuient", "defaite"]:
+			partie.echouer_quete(q, "PNJ escorté mort")
+		return
 	if issue == "heros_fuient":
-		if q["statut"] == "acceptee" and q["type"] == "nettoyer":
+		if q["statut"] == "acceptee" and q["type"] in ["nettoyer", "sauver"]:
 			partie.echouer_quete(q, "fuite du site")
 		return
 	if issue != "victoire" and issue != "monstres_fuient":
@@ -322,6 +401,8 @@ static func apres_combat(partie: Partie, q: Dictionary, groupe: Dictionary, issu
 		if gid < partie.population().groupes.size() and Population.effectif(partie.population().groupes[gid]) > 0 \
 				and not (q["salles_faites"] as Array).has(gid):
 			restants += 1
+	if restants == 0 and q["type"] == "sauver":
+		liberer_le_captif(partie, q)
 	if restants == 0:
 		partie.bus.annoncer(&"site_nettoye", {"quete": q["id"], "site": q["site"]["id"]})
 		if q["statut"] == "acceptee":
@@ -332,6 +413,8 @@ static func apres_combat(partie: Partie, q: Dictionary, groupe: Dictionary, issu
 static func objectif_rempli(partie: Partie, q: Dictionary) -> bool:
 	if q["type"] == "explorer":
 		return bool(q.get("explore", false))
+	if VOYAGES.has(str(q["type"])):
+		return bool(q.get("arrive", false))
 	if q["type"] == "parler" and bool(q.get("convaincu", false)):
 		return true
 	for g: Variant in q["cibles"]:
@@ -342,8 +425,82 @@ static func objectif_rempli(partie: Partie, q: Dictionary) -> bool:
 	return true
 
 
+## Sauver : le gardien vaincu, le captif est libre ; une fois sur deux (tiré à l'offre), il
+## rejoint l'auberge comme candidat compagnon ([04]). Il reste à le ramener au donneur.
+static func liberer_le_captif(partie: Partie, q: Dictionary) -> void:
+	if bool(q.get("captif_libere", false)):
+		return
+	q["captif_libere"] = true
+	if bool(q.get("compagnon", false)):
+		var flux := Hasard.flux(partie.hasard.seed_partie, DOMAINE, [str(q["id"]), "captif"])
+		var captif := Auberge.creer_compagnon(flux, "captif-%s" % q["id"], 1, partie.hasard.seed_partie, partie.catalogue, partie.reglages)
+		partie.candidats_auberge.append({"personnage": captif.vers_dict(), "prime_po": 0})
+	partie.bus.annoncer(&"captif_libere", {"quete": q["id"], "nom": str(q.get("captif", "")), "compagnon": bool(q.get("compagnon", false))})
+
+
+## "" si la quête peut être acceptée maintenant ; sinon la raison (Livrer : la ressource doit
+## être dans les réserves de la ville).
+static func raison_d_accepter(partie: Partie, q: Dictionary) -> String:
+	if not est_du_tableau(q) or q["type"] != "livrer":
+		return ""
+	if partie.ville == null:
+		return "Il faut une ville pour livrer."
+	var r := str(q["ressource"])
+	if int(partie.ville.stocks.get(r, 0)) < int(q["quantite"]):
+		return "Il faut %d unités de %s dans les réserves de la ville (il y en a %d)." % [int(q["quantite"]), r, int(partie.ville.stocks.get(r, 0))]
+	return ""
+
+
+## Au moment d'accepter : Livrer charge la ressource ; Escorter pose l'embuscade à mi-route.
+static func au_depart(partie: Partie, q: Dictionary) -> void:
+	if not est_du_tableau(q):
+		return
+	if q["type"] == "livrer" and not bool(q.get("charge", false)):
+		var r := str(q["ressource"])
+		partie.ville.stocks[r] = int(partie.ville.stocks.get(r, 0)) - int(q["quantite"])
+		q["charge"] = true
+	elif q["type"] == "escorter":
+		var gid := int(q["embuscade"])
+		var g: Dictionary = partie.population().groupes[gid]
+		g["case"] = case_a_mi_route(partie, partie.ville.case_ville, QueteJ1.case_du_site(q))
+		g["embuscade"] = str(q["id"])
+
+
+## La case franchissable à mi-chemin (la plus proche de la destination parmi celles à la
+## moitié de la distance du départ).
+static func case_a_mi_route(partie: Partie, depart: Vector2i, arrivee: Vector2i) -> Vector2i:
+	var moitie := CarteMonde.distance(depart, arrivee) / 2
+	var meilleure := arrivee
+	var meilleure_d := 1 << 30
+	for c in partie.monde().cases_autour(depart, moitie):
+		if CarteMonde.distance(c, depart) != moitie or not OrdreMarcher.case_franchissable(partie, c):
+			continue
+		var d := CarteMonde.distance(c, arrivee)
+		if d < meilleure_d or (d == meilleure_d and (c.x < meilleure.x or (c.x == meilleure.x and c.y < meilleure.y))):
+			meilleure_d = d
+			meilleure = c
+	return meilleure
+
+
+## À la fin d'une quête du tableau (réussie ou échouée) : l'embuscade redevient un groupe
+## qui rôde.
+static func liberer_l_embuscade(partie: Partie, q: Dictionary) -> void:
+	if q.get("type", "") != "escorter":
+		return
+	var gid := int(q.get("embuscade", -1))
+	if gid >= 0 and gid < partie.population().groupes.size():
+		partie.population().groupes[gid].erase("embuscade")
+
+
 ## Après une marche : une case à explorer atteinte remplit sa quête (il reste à revenir).
 static func apres_deplacement(partie: Partie) -> void:
+	for q in partie.quetes:
+		if est_du_tableau(q) and VOYAGES.has(str(q["type"])) and q["statut"] == "acceptee" \
+				and not bool(q.get("arrive", false)) and QueteJ1.case_du_site(q) == partie.position:
+			q["arrive"] = true
+			q["statut"] = "objectif_rempli"
+			liberer_l_embuscade(partie, q)
+			partie.bus.annoncer(&"voyage_arrive", {"quete": q["id"], "type": q["type"], "nom": str(q["site"]["nom"])})
 	for q in partie.quetes:
 		if est_du_tableau(q) and q["type"] == "explorer" and q["statut"] in ["offerte", "acceptee"] \
 				and not bool(q.get("explore", false)) and QueteJ1.case_du_site(q) == partie.position:

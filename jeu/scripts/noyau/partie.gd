@@ -290,6 +290,12 @@ func echouer_quete(q: Dictionary, cause: String) -> void:
 	q["pillage_a_venir"] = not TableauQuetes.est_du_tableau(q)
 	var faction := str(q["donneur"].get("faction", ""))
 	renommee[faction] = int(renommee.get(faction, 0)) + int(reglages.valeur("quetes.renommee_echec", -1))
+	# Sauver ([04]) : le captif meurt, 1 habitant de moins et −1 de renommée de plus.
+	if q.get("type", "") == "sauver" and not bool(q.get("captif_libere", false)):
+		renommee[faction] = int(renommee[faction]) - 1
+		if ville and villes.has(VILLE_DE_DEPART):
+			ville.habitants = maxi(0, ville.habitants - 1)
+	TableauQuetes.liberer_l_embuscade(self, q)
 	bus.annoncer(&"quete_echouee", {"quete": q["id"], "cause": cause})
 
 

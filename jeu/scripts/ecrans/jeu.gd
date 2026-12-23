@@ -10,6 +10,7 @@ var _ecran: Node
 func _ready() -> void:
 	# Tout l'habillage vient de ThemeJeu, posé une fois.
 	ThemeJeu.poser_partout()
+	ReglagesJoueur.charger()
 	catalogue = Catalogue.depuis_dossier()
 	if catalogue.nombre() == 0:
 		_remplacer(_ecran_message("Les données du jeu sont introuvables (aucune fiche chargée).\nRelance le jeu ; si l'écran revient, signale-le."))
@@ -61,8 +62,26 @@ func montrer_menu() -> void:
 	if not derniere.is_empty():
 		_bouton(colonne, "Continuer", "menu_continuer", func() -> void: continuer(derniere))
 	_bouton(colonne, "Nouvelle partie", "menu_nouvelle", montrer_nouvelle_partie)
+	_bouton(colonne, "Paramètres", "lieu_construire", montrer_parametres.bind("parametres"))
+	_bouton(colonne, "Aide", "onglet_journal", montrer_parametres.bind("aide"))
 	_bouton(colonne, "Quitter", "menu_quitter", func() -> void: get_tree().quit())
 	_remplacer(menu)
+
+
+## Les paramètres et l'aide, ouverts depuis le menu.
+func montrer_parametres(onglet: String) -> void:
+	var ecran := EcranParametres.new()
+	ecran.ouvrir(onglet)
+	ecran.ferme.connect(montrer_menu)
+	_remplacer(ecran)
+
+
+## F11 : plein écran ou fenêtre, partout dans le jeu.
+func _input(event: InputEvent) -> void:
+	var touche := event as InputEventKey
+	if touche and touche.pressed and not touche.echo and touche.keycode == KEY_F11:
+		ReglagesJoueur.regler("plein_ecran", not bool(ReglagesJoueur.valeur("plein_ecran")))
+		get_viewport().set_input_as_handled()
 
 
 ## Le premier bouton du menu est rouge, les autres en bois.

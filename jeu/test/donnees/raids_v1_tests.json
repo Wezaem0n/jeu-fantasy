@@ -1,0 +1,136 @@
+[
+ {
+  "fn": "puissance_ref",
+  "jour": 30,
+  "attendu": 490.0
+ },
+ {
+  "fn": "puissance_ref",
+  "jour": 120,
+  "attendu": 2471.1
+ },
+ {
+  "fn": "puissance_ref",
+  "jour": 300,
+  "attendu": 7200.0
+ },
+ {
+  "fn": "puissance_ref",
+  "jour": 750,
+  "attendu": 16823.4
+ },
+ {
+  "fn": "puissance_ref",
+  "jour": 1200,
+  "attendu": 26000.0
+ },
+ {
+  "fn": "chance_raid",
+  "tresor": 0,
+  "attendu": 0.1
+ },
+ {
+  "fn": "chance_raid",
+  "tresor": 999,
+  "attendu": 0.1
+ },
+ {
+  "fn": "chance_raid",
+  "tresor": 1000,
+  "attendu": 0.11
+ },
+ {
+  "fn": "chance_raid",
+  "tresor": 12500,
+  "attendu": 0.22
+ },
+ {
+  "fn": "chance_raid",
+  "tresor": 60000,
+  "attendu": 0.5
+ },
+ {
+  "fn": "p_victoire",
+  "r": 0.25,
+  "attendu": 0.1421
+ },
+ {
+  "fn": "p_victoire",
+  "r": 0.5,
+  "attendu": 0.3342
+ },
+ {
+  "fn": "p_victoire",
+  "r": 1.0,
+  "attendu": 0.6034
+ },
+ {
+  "fn": "p_victoire",
+  "r": 1.5,
+  "attendu": 0.7443
+ },
+ {
+  "fn": "p_victoire",
+  "r": 2.0,
+  "attendu": 0.8218
+ },
+ {
+  "fn": "p_victoire",
+  "r": 3.0,
+  "attendu": 0.8982
+ },
+ {
+  "fn": "defense_calculee",
+  "compagnons": 0,
+  "soldats": 3600,
+  "murs": "palissade",
+  "raid": 3600,
+  "attendu_r": 2.0,
+  "attendu_p": 0.8218
+ },
+ {
+  "fn": "defense_calculee",
+  "compagnons": 0,
+  "soldats": 1800,
+  "murs": "aucun",
+  "raid": 3600,
+  "attendu_r": 0.5,
+  "attendu_p": 0.3342
+ },
+ {
+  "fn": "defense_calculee",
+  "compagnons": 500,
+  "soldats": 2000,
+  "murs": "muraille",
+  "raid": 13000,
+  "attendu_r": 0.5769,
+  "attendu_p": 0.3869
+ },
+ {
+  "fn": "defense_calculee",
+  "compagnons": 0,
+  "soldats": 9000,
+  "murs": "chateau",
+  "raid": 13000,
+  "attendu_r": 2.7692,
+  "attendu_p": 0.8859
+ },
+ {
+  "fn": "raid_perdu_or",
+  "raid": 3600,
+  "tresor": 20000,
+  "attendu": 14960.0
+ },
+ {
+  "fn": "raid_perdu_or",
+  "raid": 3600,
+  "tresor": 5000,
+  "attendu": 5000
+ },
+ {
+  "fn": "raid_perdu_or",
+  "raid": 13000,
+  "tresor": 200000,
+  "attendu": 66800.0
+ }
+]

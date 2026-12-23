@@ -186,3 +186,21 @@ func test_la_carte_couverte_ne_se_dessine_pas() -> void:
 	e._fermer()
 	assert_true(e._monde.visible)
 	assert_true(e._interface.visible)
+
+
+## Le champ de bataille a sa place dès l'ouverture, sans attendre un changement de taille.
+func test_le_combat_ouvert_depuis_la_carte_montre_son_plan() -> void:
+	var m := _modele()
+	var p := m.partie
+	var numero := p.population().ajouter_groupe(p.monde().zone_de(p.position), p.position, {&"monstres-gobelin": 1})
+	p.rencontre_en_attente = numero
+	var e := EcranPartie.new()
+	add_child_autofree(e)
+	e.ouvrir(m)
+	e._ouvrir_combat(OrdreCombattre.contre_groupe(numero))
+	await wait_process_frames(2)
+	var combat: EcranCombat = e._ecran_ouvert.get_child(0)
+	assert_gt(combat.plan.size.x, 600.0)
+	assert_gt(combat.plan.size.y, 300.0)
+	for c in combat.joue.combat.combattants:
+		assert_true(Rect2(Vector2.ZERO, combat.plan.size).has_point(combat.plan.centre_de(c.case)), "%s est visible" % c.nom)

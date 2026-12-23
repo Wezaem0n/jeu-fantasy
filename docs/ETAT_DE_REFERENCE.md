@@ -18,7 +18,7 @@ Mise à jour : à la fin de chaque tâche importante (étape 7 du cycle, voir §
 | PR ouvertes | aucune (avant la PR de documentation de cet audit) |
 | Fichiers modifiés non commités | aucun dans le dépôt (vérifié sur un clone frais ; [06] confirme pour son clone) |
 | Moteur | Godot 4.7 (`config/features = "4.7"`), rendu GL Compatibility |
-| Tests | **446 tests GUT, 446 réussis, 0 échec**, 59 scripts (relancés le 23 déc., Godot 4.7-stable headless, 4 scripts à la fois, environ 4 min 30). Avertissement en fin de suite : objets non libérés |
+| Tests | **447 tests GUT, 447 réussis, 0 échec**, 59 scripts (relancés le 23 déc., Godot 4.7-stable headless, 4 scripts à la fois, environ 4 min 30). Avertissement en fin de suite : objets non libérés |
 
 Commande de test (depuis `jeu/`) :
 ```
@@ -29,6 +29,7 @@ godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://test/unitaires 
 ### Vérification du code et des performances (23 déc.)
 Jeu réellement lancé et joué (souris simulée, parties de 30 à 40 jours, sauvegarde rechargée et comparée, rejeu du journal). Ce qui a été corrigé, et ce qu'il faut garder :
 - **Rien ne se redessine au repos** : menu, ville, carte, combat et écrans pleins dessinent 0 image par seconde quand rien ne bouge. `CameraCarte` coupe le travail interne de `Camera2D` ; `EcranPartie._cacher_ce_qui_est_couvert()` éteint la carte sous la ville et sous les écrans pleins. Un nouvel écran plein passe par `_poser()`.
+- **Champ de bataille** : il restait à une taille nulle (invisible) quand le combat s'ouvrait depuis la carte ; `EcranCombat._placer_le_plan()` le place dès l'ouverture.
 - **Thème** : `ThemeJeu.poser_partout()` (thème par défaut de Godot), pas sur la fenêtre, sinon les textes sous un `Node` ou un `CanvasLayer` perdent la police et débordent.
 - **Calculs** : `chemin_vers` en A* ; `Combat.cases_accessibles` garde son dernier résultat (le copier avant de le modifier) ; `GrilleCarree` garde les pas et les abris (poser le décor avec `poser()` avant le combat).
 - **Variantes** : un groupe « fiche#variante » se bat avec `Population.fiche_de_combat()` et `donnees/correctifs/variantes_rencontres.json` (36 fiches SRD 5.2, Proposé, relues par [02]). Avant, un bandit FP 1/8 avait les chiffres du vétéran FP 3. Pas encore joués : frénésie du berserker, coup de bouclier du gladiateur, esquive totale de l'assassin, souffles secondaires des jeunes dragons.

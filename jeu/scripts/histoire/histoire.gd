@@ -254,7 +254,8 @@ func noter(partie: Partie, jour: int, genre: String, id_ev: String, texte: Strin
 
 ## Ce que le joueur sait de l'intrigue, pour les écrans. Le méchant n'est nommé qu'une fois
 ## découvert ; l'état d'une ressource est « obtenue », « dejouee » ou « inconnue ».
-func intrigue(jour: int) -> Dictionary:
+## La « jauge » de la finale (JaugeFinale) regarde les héros : elle est vide sans « partie ».
+func intrigue(jour: int, partie: Partie = null) -> Dictionary:
 	var connu := faits.has("chef_connu")
 	var ressources := {}
 	for r: String in contenu["plan_du_mechant"]["ressources"]:
@@ -281,6 +282,7 @@ func intrigue(jour: int) -> Dictionary:
 		"pertes": finale.get("pertes", {}),
 		"force": force() if annoncee else -1.0,
 		"mot_force": mot_de_la_force() if annoncee else "",
+		"jauge": JaugeFinale.calculer(self, partie),
 		"raisons": raisons() if annoncee else ([] as Array[String]),
 		"choix": choix_en_attente(),
 		"quetes": quetes.filter(func(q: Dictionary) -> bool: return q["statut"] == "en_cours"),

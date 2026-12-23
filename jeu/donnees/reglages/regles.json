@@ -625,6 +625,17 @@
       "vagues": [[1.0], [0.29, 0.29, 0.42]],
       "part_du_budget": [0.4, 0.6, 1.1, 1.25],
       "exposant_de_la_force": 2.0,
+      "jauge": {
+        "_regle": "Proposé ([02], 22 déc.) : chances montrées au joueur dès l'annonce de la finale. Pourcentages de victoires simulées (100 à 200 essais par case) avec « vagues », « part_du_budget », « exposant_de_la_force » et les fiches de chef actuels : à remesurer si l'un d'eux change. Une ligne par niveau, une colonne par force.",
+        "forces": [0.6, 1.0, 1.55],
+        "par_nombre_de_heros": [
+          {"niveaux": [5, 8, 13], "chances": [[40, 40, 40], [68, 68, 48], [84, 77, 36]]},
+          {"niveaux": [5, 8, 13], "chances": [[54, 54, 52], [85, 85, 45], [94, 90, 30]]},
+          {"niveaux": [5, 8, 12], "chances": [[99, 74, 28], [99, 77, 22], [99, 81, 40]]},
+          {"niveaux": [5, 8, 11], "chances": [[99, 84, 35], [99, 74, 23], [99, 82, 43]]}
+        ],
+        "mots": [[50, "défavorable"], [80, "serré"], [101, "facile"]]
+      },
       "pillage": {"part_or": 0.5, "part_reserves": 0.5, "part_batiments": 0.5, "jours_arret": 3},
       "chefs": ["monstres-chef-orc-leger", "monstres-chef-orc", "monstres-chef-orc-aguerri", "monstres-chef-orc-redoutable"]
     }

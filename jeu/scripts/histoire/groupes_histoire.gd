@@ -11,34 +11,34 @@ const TOLERANCE: float = 0.15
 
 ## L'XP ajustée visée pour les héros vivants : part × seuil difficile.
 static func xp_cible(partie: Partie, part: float) -> float:
-	var vivants := _heros_vivants(partie)
-	return part * DifficulteRencontre.seuils_du_groupe(_niveau_moyen(vivants), maxi(1, vivants.size()))[2]
+	var vivants := heros_vivants(partie)
+	return part * DifficulteRencontre.seuils_du_groupe(niveau_moyen(vivants), maxi(1, vivants.size()))[2]
 
 
 ## Le budget d'XP de toute la finale ([02], Proposé) : budget 2024 des héros vivants × la part
 ## prévue pour leur nombre × force élevée à « exposant_de_la_force », pour que chaque quête
 ## gagnée ou perdue pèse nettement sur les chances.
 static func budget_de_la_finale(partie: Partie, force: float) -> float:
-	var vivants := _heros_vivants(partie)
+	var vivants := heros_vivants(partie)
 	var nombre := maxi(1, vivants.size())
 	var parts: Array = partie.reglages.valeur("histoire.finale.part_du_budget", [1.0])
 	var poids := pow(force, float(partie.reglages.valeur("histoire.finale.exposant_de_la_force", 1.0)))
 	return poids * float(parts[mini(nombre, parts.size()) - 1]) \
-		* DifficulteRencontre.budget_2024(_niveau_moyen(vivants), nombre)
+		* DifficulteRencontre.budget_2024(niveau_moyen(vivants), nombre)
 
 
 ## La part du budget de chaque vague, selon le nombre de héros vivants (un héros seul n'en a
 ## qu'une : il n'a pas de repos entre deux vagues).
 static func vagues_de_la_finale(partie: Partie) -> Array:
 	var par_nombre: Array = partie.reglages.valeur("histoire.finale.vagues", [[1.0]])
-	return par_nombre[mini(maxi(1, _heros_vivants(partie).size()), par_nombre.size()) - 1]
+	return par_nombre[mini(maxi(1, heros_vivants(partie).size()), par_nombre.size()) - 1]
 
 
-static func _heros_vivants(partie: Partie) -> Array:
+static func heros_vivants(partie: Partie) -> Array:
 	return partie.groupe.filter(func(p: Personnage) -> bool: return not p.mort)
 
 
-static func _niveau_moyen(heros: Array) -> float:
+static func niveau_moyen(heros: Array) -> float:
 	var niveau := 0.0
 	for p: Personnage in heros:
 		niveau += p.niveau

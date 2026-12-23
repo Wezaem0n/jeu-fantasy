@@ -516,6 +516,50 @@ func test_le_budget_de_la_finale_suit_la_force_et_les_heros() -> void:
 	assert_gt(GroupesHistoire.budget_de_la_finale(partie, 1.0), seul * 2.0)
 
 
+func test_la_jauge_previent_avant_la_finale() -> void:
+	var partie := _partie()
+	var h := partie.histoire
+	var heros := partie.heros_principal()
+	heros.niveau = 13
+	heros.pv = heros.pv_max
+	assert_eq(h.intrigue(5, partie)["jauge"], {}, "rien avant l'annonce")
+	h.evenements["convoi"] = {"jour": 3, "issue": "perd", "jour_issue": 6}
+	h.faits.assign(["chef_connu", "armes_obtenues"])
+	_aube(partie, 23)
+	assert_eq(h.intrigue(23)["jauge"], {}, "sans la partie, on ne connaît pas les héros")
+	var jauge: Dictionary = h.intrigue(23, partie)["jauge"]
+	assert_between(int(jauge["chance"]), 36, 84)
+	assert_true(["facile", "serré", "défavorable"].has(jauge["mot"]))
+	assert_string_contains(jauge["detail"], "armes")
+	heros.niveau = 5
+	var faible: Dictionary = h.intrigue(23, partie)["jauge"]
+	assert_eq(faible["chance"], 40)
+	assert_eq(faible["mot"], "défavorable")
+	assert_string_contains(faible["detail"], "expérience")
+	heros.niveau = 13
+	heros.pv_max = 20
+	heros.pv = 5
+	var blesse: Dictionary = h.intrigue(23, partie)["jauge"]
+	assert_lt(blesse["chance"], jauge["chance"])
+	assert_string_contains(blesse["detail"], "blessés")
+	var avant := partie.empreinte()
+	h.intrigue(23, partie)
+	assert_eq(partie.empreinte(), avant, "la lire ne change rien")
+	_aube(partie, 30)
+	assert_false((h.intrigue(30, partie)["jauge"] as Dictionary).is_empty())
+	_combat(partie, h.finale["vagues"][0], "victoire")
+	assert_eq(h.intrigue(30, partie)["jauge"], {}, "la bataille est finie")
+
+
+func test_la_jauge_suit_le_tableau() -> void:
+	var regle: Dictionary = _partie().reglages.valeur("histoire.finale.jauge", {})
+	assert_eq(JaugeFinale._chance_du_tableau(regle, 1, 13, 1.0), 77.0)
+	assert_eq(JaugeFinale._chance_du_tableau(regle, 4, 11, 1.55), 43.0)
+	assert_eq(JaugeFinale._chance_du_tableau(regle, 6, 40, 0.6), 99.0, "au-delà du tableau : le bord")
+	assert_eq(JaugeFinale._chance_du_tableau(regle, 1, 1, 1.0), 40.0)
+	assert_between(JaugeFinale._chance_du_tableau(regle, 3, 12, 1.2), 40.0, 81.0)
+
+
 func test_un_vrai_combat_de_la_finale() -> void:
 	var partie := _partie()
 	_aube(partie, 30)

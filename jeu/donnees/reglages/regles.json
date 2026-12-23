@@ -59,6 +59,10 @@
     "grand_temple_par_niveau_carre_po": 10,
     "facteur_niveau": 0.975
   },
+  "maitrise_des_armes": {
+    "_regle": "Bottes d'arme du SRD 5.2 (Maîtrise des armes D&D 2024 : Guerrier, Rôdeur, Roublard ; Validé avec les classes 2024 le 10 déc. ; recette capacites-maitrise-des-armes de [02]). Botte de chaque arme d'après le SRD 5.2 : les fiches de l'app ont un champ maitrise_arme qui mêle Vexation et Entaille (« coup_bas ») et appelle Éraflure « entaille », d'où cette table (Proposé (provisoire), fil [06], à reporter dans l'app). Proposé (provisoire), fil [06] : les armes en main sont les armes maîtrisées ; Entaille pas encore jouée (pas de combat à deux armes) ; le filet n'a pas de botte.",
+    "par_arme": {"armes-arbalete-de-poing": "vexation", "armes-arbalete-legere": "ralentissement", "armes-arbalete-lourde": "poussee", "armes-arc-court": "vexation", "armes-arc-long": "ralentissement", "armes-baton": "renversement", "armes-cimeterre": "entaille", "armes-coutille": "eraflure", "armes-dague": "entaille", "armes-epee-a-deux-mains": "eraflure", "armes-epee-courte": "vexation", "armes-epee-longue": "sape", "armes-fleau": "sape", "armes-flechette": "vexation", "armes-fouet": "ralentissement", "armes-fronde": "ralentissement", "armes-gourdin": "ralentissement", "armes-grande-hache": "enchainement", "armes-hache-d-armes": "renversement", "armes-hachette": "vexation", "armes-hallebarde": "enchainement", "armes-javeline": "ralentissement", "armes-lance-d-arcon": "renversement", "armes-lance": "sape", "armes-maillet": "renversement", "armes-marteau-de-guerre": "poussee", "armes-marteau-leger": "entaille", "armes-masse-d-armes": "sape", "armes-massue": "poussee", "armes-morgenstern": "sape", "armes-pic-de-guerre": "sape", "armes-pique": "poussee", "armes-rapiere": "vexation", "armes-sarbacane": "vexation", "armes-serpe": "entaille", "armes-trident": "renversement"}
+  },
   "paquetage_j1": {
     "_regle_2024": "Capacités de classe en D&D 2024 (choix d'Alexandre du 10 décembre, Validé ; recettes 2024 de [02] et classes_v1_par_niveau de [03], Proposé (provisoire)), jusqu'au niveau D&D 10 seulement (rang 10, en attendant la portée de la V1). Sous-classes au niveau D&D 3 : Champion, Voleur, Domaine de la Vie, Chasseur, Fiélon, Évocation. Chaque capacité garde son niveau d'obtention ; le moteur n'en joue encore qu'une partie (voir le fil [06]).",
     "_regle": "Proposé (provisoire) : équipement de départ de J1 en attendant l'inventaire de [03] (R11) et les armures de l'app. Chiffres de D&D : cotte de mailles 16 + bouclier 2 ; sans armure 10 + Dex.",
@@ -94,12 +98,12 @@
    "sous_classe": "Voleur"
   },
   "classes-clerc": {
-   "_regle": "V1 (Proposé (provisoire), fil [06]) : Clerc D&D 2024. Départ : chemise de mailles, bouclier, masse d'armes. Sorts : Flamme sacrée, Soins, Mot de guérison (action bonus), Bénédiction, Bouclier de la foi (action bonus). Pas encore : Conduit divin, préparation des sorts.",
+   "_regle": "V1 (Proposé (provisoire), fil [06]) : Clerc D&D 2024. Départ : chemise de mailles, bouclier, masse d'armes. Sorts : Flamme sacrée, Soins, Mot de guérison (action bonus), Bénédiction, Bouclier de la foi (action bonus), et depuis le 23 déc. Fléau (−1d4 aux attaques et sauvegardes de 3 ennemis, compté 3 comme Bénédiction) et Injonction (seul ordre joué : « Rampe ! », à terre et tour perdu) (liste de [02] du jour 30). Ordre divin : Protecteur, sans effet à coder (le jeu ne contrôle pas encore les armures maîtrisées). Pas encore : Conduit divin, préparation des sorts.",
    "equipement_de_depart": {"armure": "equipement-armures-intermediaires", "bouclier": "equipement-boucliers", "main_principale": "armes-masse-d-armes"},
    "arme": "armes-masse-d-armes",
    "ca_fixe": 18,
    "ca_plus_dex": false,
-   "sorts": ["sorts-flamme-sacree", "sorts-soins", "sorts-mot-de-guerison", "sorts-benediction", "sorts-bouclier-de-la-foi"],
+   "sorts": ["sorts-flamme-sacree", "sorts-soins", "sorts-mot-de-guerison", "sorts-benediction", "sorts-bouclier-de-la-foi", "sorts-fleau", "sorts-injonction"],
    "capacites": ["capacites-ordre-divin", "capacites-conduit-divin", "capacites-renvoi-des-morts-vivants", "capacites-destruction-des-morts-vivants", "capacites-vie-disciple-de-la-vie", "capacites-vie-preservation-de-la-vie", "capacites-vie-guerisseur-beni", "capacites-frappes-benies", "capacites-intervention-divine"],
    "sous_classe": "Domaine de la Vie"
   },
@@ -110,12 +114,13 @@
    "ca_fixe": 12,
    "ca_plus_dex": true,
    "attaques_par_action": {"1": 1, "5": 2},
+   "style_de_combat": {"_regle": "D&D 2024 : Style de combat au niveau D&D 2 ; Archerie (+2 aux attaques avec une arme à distance, recette dons-archerie de [02], 22 déc.) pour le Rôdeur archer (Proposé (provisoire), fil [06], en attendant le choix du joueur).", "archerie": 2},
    "sorts": ["sorts-soins", "sorts-marque-du-chasseur"],
    "capacites": ["capacites-maitrise-des-armes", "capacites-ennemi-jure", "capacites-chasseur-savoir-du-chasseur", "capacites-chasseur-proie-du-chasseur", "capacites-chasseur-tactiques-defensives", "capacites-infatigable"],
    "sous_classe": "Chasseur"
   },
   "classes-occultiste-warlock": {
-   "_regle": "V1 (Proposé (provisoire), fil [06]) : Occultiste D&D 2024. Départ : armure de cuir, dague. Décharge occulte (attaque de sort, Charisme) ; Décharge déchirante (manifestation occulte, + Charisme aux dégâts) dès le niveau D&D 2. Maléfice (SRD 5.2.1, [02] 15 déc.) dès le niveau 1. Magie de pacte : mana rendu au repos court. Pas encore : autres manifestations occultes.",
+   "_regle": "V1 (Proposé (provisoire), fil [06]) : Occultiste D&D 2024. Départ : armure de cuir, dague. Décharge occulte (attaque de sort, Charisme) ; Décharge déchirante (manifestation occulte, + Charisme aux dégâts) dès le niveau D&D 2. Maléfice (SRD 5.2.1, [02] 15 déc.) dès le niveau 1. Magie de pacte : mana rendu au repos court. Manifestations : voir « manifestations ». Pas encore : Lance occulte, choix des manifestations.",
    "equipement_de_depart": {"armure": "equipement-armures-legeres", "main_principale": "armes-dague"},
    "arme": "armes-dague",
    "ca_fixe": 11,
@@ -123,6 +128,7 @@
    "sorts": ["sorts-malefice"],
       "carac_aux_degats_des": {"sorts-decharge-occulte": 2},
       "sorts_d_attaque": ["sorts-decharge-occulte"],
+      "manifestations": {"_regle": "Manifestations occultes (D&D 2024 : 1 au niveau D&D 1, 3 au niveau D&D 2 ; recettes de [02], 22 déc.). Proposé (provisoire), fil [06], en attendant le choix du joueur : Esprit occulte au niveau D&D 1 (avantage aux sauvegardes de concentration), puis Décharge déchirante (carac_aux_degats_des) et Vigueur fiélonne (12 PV temporaires au début de chaque combat) au niveau D&D 2.", "esprit_occulte": 1, "vigueur_fielonne": 2},
    "capacites": ["capacites-magie-de-pacte", "capacites-astuce-magique", "capacites-fielon-benediction-du-tenebreux", "capacites-fielon-chance-du-tenebreux", "capacites-fielon-resistance-fielonne"],
    "sous_classe": "Fiélon"
   },

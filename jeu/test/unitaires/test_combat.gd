@@ -420,6 +420,9 @@ func _comme_la_reference(c: Combattant) -> void:
 	if c.personnage.classe == &"classes-guerrier":
 		c.ca_base = 19
 		c.attaques[0]["des"] = Vector3i(1, 8, 3)
+		# Le moteur de référence (15 déc.) n'a pas les bottes d'arme : Sape ferait passer les
+		# victoires contre 2 loups de 58 % à 75 % (23 déc.).
+		c.attaques[0].erase("botte")
 
 
 func test_un_tireur_degage_sa_ligne_de_tir() -> void:

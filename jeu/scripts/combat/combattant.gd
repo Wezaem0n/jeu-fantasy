@@ -125,6 +125,8 @@ var malus_d20: int = 0
 var initiative_aux_allies: int = 0
 var bonus_perception_passive: int = 0
 var avantage_concentration: bool = false
+## PV temporaires (Vigueur fiélonne) : perdus avant les PV, sans soin possible.
+var pv_temporaires: int = 0
 var insaisissable: bool = false
 ## Malus de Discrétion de l'armure portée (≤ 0, fiches de [05]).
 var malus_discretion: int = 0
@@ -431,13 +433,20 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 		c.ca_base = int(paquetage.get("ca_fixe", 10)) + (c.modificateur_de("dexterite") if bool(paquetage.get("ca_plus_dex", true)) else 0)
 		c.sans_armure = int(paquetage.get("ca_fixe", 10)) == 10 and bool(paquetage.get("ca_plus_dex", true))
 	# Styles de combat (D&D 2024, [02] 15 décembre) : « style_de_combat » = {style: niveau D&D}.
-	# Défense : +1 CA en armure. Duel : +2 dégâts aux armes de corps à corps.
+	# Défense : +1 CA en armure. Duel : +2 dégâts aux armes de corps à corps. Archerie : +2 à distance.
 	var styles: Dictionary = paquetage.get("style_de_combat", {})
 	var dnd := RegleReussite.niveau_dnd(p.niveau)
 	var porte_armure := (not Inventaire.porte(p, "armure").is_empty()) if equipe else int(paquetage.get("ca_fixe", 10)) > 10
 	if styles.has("defense") and int(styles["defense"]) <= dnd and porte_armure:
 		c.ca_base += 1
 	var bonus_duel := 2 if styles.has("duel") and int(styles["duel"]) <= dnd else 0
+	var bonus_archerie := 2 if styles.has("archerie") and int(styles["archerie"]) <= dnd else 0
+	# Manifestations occultes (recettes de [02], 22 déc.) : {manifestation: niveau D&D}.
+	var manifestations: Dictionary = paquetage.get("manifestations", {})
+	if manifestations.has("esprit_occulte") and int(manifestations["esprit_occulte"]) <= dnd:
+		c.avantage_concentration = true
+	if manifestations.has("vigueur_fielonne") and int(manifestations["vigueur_fielonne"]) <= dnd:
+		c.pv_temporaires = 12
 	var par_niveau: Dictionary = paquetage.get("attaques_par_action", {})
 	for cle: String in par_niveau:
 		if cle.is_valid_int() and int(cle) <= RegleReussite.niveau_dnd(p.niveau):
@@ -458,12 +467,14 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 		var finesse := carac_arme == "au_choix"
 		if finesse:
 			carac_arme = "dexterite" if c.modificateur_de("dexterite") >= c.modificateur_de("force") else "force"
-		c.attaques.append({"nom": arme.nom, "bonus": c.modificateur_de(carac_arme) + c.maitrise,
+		# Archerie (style de combat, D&D 2024) : +2 aux attaques avec une arme à distance.
+		var a_distance := int((arme.valeur("portee", {}) as Dictionary).get("max", 1)) > 1
+		c.attaques.append({"nom": arme.nom, "bonus": c.modificateur_de(carac_arme) + c.maitrise + (bonus_archerie if a_distance else 0),
 			"des": Vector3i(1, int(arme.valeur("degats_max", 4)), c.modificateur_de(carac_arme) + int(paquetage.get("bonus_degats", 0))
 				+ (bonus_duel if int((arme.valeur("portee", {}) as Dictionary).get("max", 1)) <= 1 else 0)),
 			"portee": int((arme.valeur("portee", {}) as Dictionary).get("max", 1)),
 			"type": str(arme.valeur("degats_type", "contondant")), "qualite": str(arme.valeur("qualite", "ordinaire")),
-			"finesse": finesse, "arme": true, "carac": carac_arme})
+			"finesse": finesse, "arme": true, "carac": carac_arme, "arme_id": String(arme.identifiant)})
 	if equipe and armes.is_empty():
 		# Mains nues (D&D) : 1 + Force, contondant.
 		c.attaques.append({"nom": "Mains nues", "bonus": c.modificateur_de("force") + c.maitrise,
@@ -500,9 +511,25 @@ static func depuis_personnage(p: Personnage, catalogue: Catalogue, reglages: Reg
 			if utilisations > 0:
 				var deja := int(p.charges_utilisees.get(String(capacite_fiche.identifiant), 0)) if Repos.charges_gardees(capacite_fiche) else 0
 				c.ressources[String(capacite_fiche.identifiant)] = maxi(0, utilisations - deja)
+	_appliquer_les_bottes(c, reglages)
 	_appliquer_les_dons(c, p)
 	_appliquer_l_epuisement(c, p, reglages)
 	return c
+
+
+## Maîtrise des armes (D&D 2024, « Bottes d'arme » du SRD 5.2, recette de [02]) : chaque arme en
+## main porte sa botte (table « maitrise_des_armes » de regles.json) et son DD (8 + carac + maîtrise).
+## Proposé (provisoire), fil [06] : les armes en main sont les armes maîtrisées (2 ou 3 au choix en
+## D&D ; un héros n'en tient jamais plus de 2 à la fois).
+static func _appliquer_les_bottes(c: Combattant, reglages: Reglages) -> void:
+	if not c.capacites.any(func(f: FicheData) -> bool: return f.identifiant == &"capacites-maitrise-des-armes"):
+		return
+	var table: Dictionary = reglages.valeur("maitrise_des_armes.par_arme", {})
+	for attaque: Dictionary in c.attaques:
+		var botte := str(table.get(str(attaque.get("arme_id", "")), ""))
+		if not botte.is_empty():
+			attaque["botte"] = botte
+			attaque["dd_botte"] = 8 + c.modificateur_de(str(attaque.get("carac", "force"))) + c.maitrise
 
 
 ## L'épuisement (Vivres, D&D 2024) : −2 par niveau aux attaques, sauvegardes et à

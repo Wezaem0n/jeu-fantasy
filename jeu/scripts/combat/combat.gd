@@ -550,6 +550,7 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 		"sauvegarde":
 			var dd := 8 + c.maitrise + c.modificateur_de(c.carac_incantation)
 			var stat := str(fiche.valeur("sauvegarde_stat", "dexterite"))
+			_ajouter_les_cibles(c, fiche, case_visee, touches)
 			for cible in touches:
 				var chance := RegleReussite.chance(cible.bonus_sauvegarde(stat), dd,
 					_avantage_esprit_libre(cible, c, str(fiche.valeur("etat_inflige", ""))))
@@ -574,6 +575,8 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 					_noter("%s : neutralisé." % cible.nom)
 				elif not reussie and not etat.is_empty() and cible.est_present():
 					cible.etats[StringName(etat)] = {"source": c.id, "round": round, "origine": String(id_sort)}
+				if not reussie and cible.est_present():
+					_malefices_du_sort(c, fiche, cible)
 				# Briques « deplacement » du sort sur une sauvegarde ratée (Vague tonnante : repousse).
 				for brique: Dictionary in fiche.valeur("effets", []):
 					if brique.get("brique") == "deplacement" and str(brique.get("mode", "")) == "pousser" \
@@ -584,6 +587,39 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 	evenement.emit(&"sort", {"id": c.id, "sort": String(id_sort), "cases": cases.size(), "touches": touches.size()})
 	_verifier_fin()
 	return ""
+
+
+## Sort à sauvegarde sur plusieurs créatures (Fléau : 3 au plus, « cibles_max ») : les ennemis
+## debout les plus proches de la case visée, à portée du lanceur.
+func _ajouter_les_cibles(c: Combattant, fiche: FicheData, case_visee: Vector2i, touches: Array[Combattant]) -> void:
+	var maximum := int(fiche.valeur("cibles_max", 1))
+	if maximum <= 1 or str(fiche.valeur("cible", "")) != "plusieurs":
+		return
+	var autres := ennemis_de(c).filter(func(x: Combattant) -> bool: return x.est_debout() and not touches.has(x) \
+		and grille.distance(c.case, x.case) <= int(fiche.valeur("portee", 6)))
+	autres.sort_custom(func(a: Combattant, b: Combattant) -> bool: return grille.distance(a.case, case_visee) < grille.distance(b.case, case_visee))
+	for x: Combattant in autres:
+		if touches.size() < maximum:
+			touches.append(x)
+
+
+## Effets d'un sort à sauvegarde ratée : ses briques « modificateur » (Fléau : −1d4 aux attaques
+## et aux sauvegardes, jusqu'à la fin de la concentration) et Injonction (« Rampe ! » : à terre
+## et son prochain tour perdu ; Proposé (provisoire), fil [06] : seul ordre joué).
+func _malefices_du_sort(c: Combattant, fiche: FicheData, cible: Combattant) -> void:
+	for b: Dictionary in fiche.valeur("effets", []):
+		if b.get("brique") == "modificateur" and str(b.get("quand", "")) == "si_echec":
+			cible.modificateurs.append({"nom": b.get("nom", fiche.nom), "chiffre": b.get("chiffre", ""),
+				"valeur": _valeur_de_modificateur(b.get("valeur")), "condition": b.get("condition", []),
+				"fin": "concentration" if bool(fiche.valeur("concentration", false)) else "debut_tour",
+				"proprietaire": c.id, "origine": String(fiche.identifiant)})
+	if fiche.identifiant == &"sorts-fleau":
+		_noter("%s est frappé par le Fléau." % cible.nom)
+	elif fiche.identifiant == &"sorts-injonction" and cible.pv > 0:
+		if not cible.immunites_etats.has("etats-a-terre"):
+			cible.etats[&"etats-a-terre"] = {"source": c.id, "round": round}
+		cible.etats[&"etats-commande"] = {"source": c.id, "round": round, "origine": "sorts-injonction"}
+		_noter("%s obéit : « Rampe ! »" % cible.nom)
 
 
 ## La brique d'état d'un sort qui agit en deux temps (Sommeil), ou {}.
@@ -724,9 +760,10 @@ static func _action_du_sort(fiche: FicheData) -> String:
 ## (Proposé (provisoire), fil [06] : le moteur additionne des nombres).
 static func _valeur_de_modificateur(valeur: Variant) -> Variant:
 	if valeur is String and (valeur as String).contains("d"):
-		var texte := (valeur as String).trim_prefix("+")
+		var signe := -1 if (valeur as String).begins_with("-") else 1
+		var texte := (valeur as String).trim_prefix("+").trim_prefix("-")
 		var nombre := maxi(1, texte.get_slice("d", 0).to_int())
-		return roundi(nombre * (texte.get_slice("d", 1).to_int() + 1) / 2.0)
+		return signe * roundi(nombre * (texte.get_slice("d", 1).to_int() + 1) / 2.0)
 	return valeur
 
 
@@ -977,6 +1014,11 @@ func _commencer_tour(c: Combattant) -> bool:
 		return false
 	if c.a_etat(&"etats-paralyse"):
 		_noter("%s est paralysé." % c.nom)
+		return false
+	if c.a_etat(&"etats-commande"):
+		# Injonction : il rampe et finit son tour.
+		c.etats.erase(&"etats-commande")
+		_noter("%s rampe et perd son tour (Injonction)." % c.nom)
 		return false
 	if _suivre_le_charme(c):
 		return false
@@ -1335,6 +1377,11 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 		desavantages += 1
 	if cible.a_modificateur("desavantage_contre"):
 		desavantages += 1
+	# Bottes d'arme : Vexation (avantage contre celui qu'on a touché), Sape (désavantage à la prochaine attaque).
+	if cible.a_modificateur("vexe_par", a.id):
+		avantages += 1
+	if a.a_modificateur("desavantage_prochaine_attaque"):
+		desavantages += 1
 	if attaque.get("opportunite", false) and cible.insaisissable:
 		desavantages += 1
 	# Insaisissable (Roublard) : aucune attaque n'a l'avantage contre lui s'il n'est pas neutralisé.
@@ -1415,12 +1462,18 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 			touche = false
 	# Attaquer révèle l'attaquant caché (après l'avantage de ce coup).
 	a.cache = 0
+	# Vexation et Sape ne servent qu'à une attaque.
+	cible.modificateurs = cible.modificateurs.filter(func(m: Dictionary) -> bool:
+		return not (m.get("chiffre") == "vexe_par" and m.get("valeur") == a.id))
+	a.modificateurs = a.modificateurs.filter(func(m: Dictionary) -> bool:
+		return m.get("chiffre") != "desavantage_prochaine_attaque")
 	# « Exposé » ne sert qu'à une attaque.
 	cible.modificateurs = cible.modificateurs.filter(func(m: Dictionary) -> bool:
 		return m.get("chiffre") != "avantage_prochaine_attaque_contre_moi")
 	var resultat := {"touche": touche, "critique": false, "degats": 0, "chance": chance, "avantage": avantage}
 	if not touche:
 		_noter("%s attaque %s (%s, %d %%) : raté." % [a.nom, cible.nom, attaque["nom"], chance])
+		_botte_ratee(a, cible, attaque)
 		return resultat
 	# Un coup au contact sur une créature à terre et inconsciente est critique (D&D).
 	var critique := ((not cible.est_debout() or cible.a_etat(&"etats-paralyse")) and distance_entre(a, cible) <= 1) \
@@ -1464,7 +1517,69 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 		_declencher(a, "attaque_touchee", cible, attaque, resultat)
 	elif debout_avant and (cible.mort or cible.pv <= 0):
 		_declencher(a, "je_fais_tomber_une_creature", cible, attaque, resultat)
+	_botte_touchee(a, cible, attaque, resultat)
 	return resultat
+
+
+## Bottes d'arme (SRD 5.2, recette capacites-maitrise-des-armes de [02]) quand le coup touche.
+## Entaille (attaque de la main légère comprise dans l'action) : pas encore jouée, faute de
+## combat à deux armes.
+func _botte_touchee(a: Combattant, cible: Combattant, attaque: Dictionary, resultat: Dictionary) -> void:
+	var botte := str(attaque.get("botte", ""))
+	if botte.is_empty():
+		return
+	var debout := cible.est_present() and cible.pv > 0
+	match botte:
+		"renversement":
+			if debout and not cible.a_etat(&"etats-a-terre") and not cible.immunites_etats.has("etats-a-terre"):
+				var reussie := flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde("constitution"), int(attaque["dd_botte"])))
+				_noter("%s : sauvegarde de constitution DD %d %s." % [cible.nom, int(attaque["dd_botte"]), "réussie" if reussie else "ratée"])
+				if not reussie:
+					cible.etats[&"etats-a-terre"] = {"source": a.id, "round": round}
+					_noter("%s est renversé (Renversement)." % cible.nom)
+		"vexation":
+			if debout and int(resultat.get("degats", 0)) > 0:
+				cible.modificateurs.append({"nom": "Vexation", "chiffre": "vexe_par", "valeur": a.id, "fin": "fin_tour",
+					"pas_avant_round": round + 1, "proprietaire": a.id, "origine": "capacites-maitrise-des-armes"})
+		"sape":
+			if debout:
+				cible.modificateurs.append({"nom": "Sape", "chiffre": "desavantage_prochaine_attaque", "valeur": true,
+					"fin": "debut_tour", "proprietaire": a.id, "origine": "capacites-maitrise-des-armes"})
+		"ralentissement":
+			if debout and int(resultat.get("degats", 0)) > 0:
+				cible.modificateurs.append({"nom": "Ralentissement", "chiffre": "vitesse", "valeur": -2,
+					"fin": "debut_tour", "proprietaire": a.id, "origine": "capacites-maitrise-des-armes"})
+		"poussee":
+			if debout and cible.taille <= 2:
+				pousser(a, cible, 2)
+		"enchainement":
+			if attaque.get("enchainement", false) or not Combattant.est_au_contact(attaque) or a.deja_ce_tour.has("botte_enchainement"):
+				return
+			var portee := maxi(1, int(attaque.get("portee", 1)))
+			var autres := ennemis_de(a).filter(func(x: Combattant) -> bool:
+				return x != cible and x.est_debout() and distance_entre(x, cible) <= 1 and distance_entre(a, x) <= portee)
+			if autres.is_empty():
+				return
+			autres.sort_custom(func(x: Combattant, y: Combattant) -> bool: return x.pv < y.pv)
+			a.deja_ce_tour["botte_enchainement"] = true
+			var copie := attaque.duplicate()
+			var des: Vector3i = copie["des"]
+			var mod := a.modificateur_de(str(attaque.get("carac", "force")))
+			copie["des"] = Vector3i(des.x, des.y, des.z - mod + mini(0, mod))
+			copie["enchainement"] = true
+			_noter("%s enchaîne sur %s (Enchaînement)." % [a.nom, (autres[0] as Combattant).nom])
+			_resoudre_attaque(a, autres[0], copie)
+
+
+## Éraflure (botte d'arme) : un coup raté inflige quand même le modificateur de caractéristique.
+func _botte_ratee(a: Combattant, cible: Combattant, attaque: Dictionary) -> void:
+	if str(attaque.get("botte", "")) != "eraflure" or not cible.est_present() or cible.pv <= 0:
+		return
+	var mod := a.modificateur_de(str(attaque.get("carac", "force")))
+	if mod > 0:
+		var non_magique := not str(attaque.get("qualite", "")).contains("magi") and int(attaque.get("enchantement", 0)) == 0
+		var subis := infliger_degats(cible, mod, str(attaque["type"]), false, a, non_magique)
+		_noter("%s érafle %s : %d dégâts (Éraflure)." % [a.nom, cible.nom, subis])
 
 
 ## Esquive instinctive (recette de [02]) : réaction, 1 fois par round, quand un attaquant
@@ -1507,6 +1622,11 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 	if subis <= 0 or not cible.est_present():
 		return 0
 	cible.types_subis[type_degats] = true
+	# PV temporaires (Vigueur fiélonne) : perdus d'abord.
+	var absorbe := mini(cible.pv_temporaires, subis)
+	if absorbe > 0:
+		cible.pv_temporaires -= absorbe
+		_noter("%s perd %d PV temporaires." % [cible.nom, absorbe])
 	for id_etat: StringName in cible.etats.keys():
 		var info: Dictionary = cible.etats[id_etat]
 		if info.get("fin_si_degats", false):
@@ -1525,11 +1645,15 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 		# Concentration (D&D) : sauvegarde de Constitution DD max(10, moitié des dégâts) ;
 		# tomber à 0 PV la rompt d'office.
 		var dd_concentration := maxi(10, subis / 2)
-		var tient := cible.pv - subis > 0 and flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde("constitution"), dd_concentration,
+		var tient := cible.pv - (subis - absorbe) > 0 and flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde("constitution"), dd_concentration,
 			1 if cible.avantage_concentration else 0))
 		if not tient:
 			_noter("%s perd sa concentration." % cible.nom)
 			finir_concentration(cible)
+	if absorbe >= subis:
+		evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
+		return subis
+	subis -= absorbe
 	if cible.est_personnage and cible.pv <= 0:
 		# Déjà à terre : chaque coup est un échec contre la mort, deux pour un critique (D&D).
 		cible.jets_rates += 2 if critique else 1
@@ -2013,7 +2137,7 @@ func _expirer(c: Combattant, moment: String) -> void:
 		_etats_fin_de_tour(c)
 	for autre in combattants:
 		autre.modificateurs = autre.modificateurs.filter(func(m: Dictionary) -> bool:
-			return not (m.get("fin") == moment and m.get("proprietaire") == c.id))
+			return not (m.get("fin") == moment and m.get("proprietaire") == c.id and round >= int(m.get("pas_avant_round", 0))))
 
 
 ## Fin du tour de c : nouvelle sauvegarde contre la paralysie ou le charme, pétrification

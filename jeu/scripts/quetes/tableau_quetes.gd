@@ -14,6 +14,7 @@ extends RefCounted
 ## Tout tirage : flux « quete », [« tableau », jour, « capitale », n° de l'offre].
 
 const DOMAINE := "quete"
+const INTELLIGENTS: Array[String] = ["humanoide", "geant", "fee"]
 const SEUIL_I := {"facile": 0, "moyen": 1, "difficile": 2, "mortel": 3}
 const FEMININS: Array[String] = ["araignée", "harpie", "chimère", "banshee", "gargouille", "armure", "dryade",
 	"guenaude", "goule", "ombre", "licorne", "vouivre", "mimique", "hyène", "manticore", "cocatrix", "brindilles"]
@@ -127,6 +128,12 @@ static func candidats(partie: Partie, type: String, taille: String, seuils: Arra
 			if Population.est_errant(g) and not _civils(g) and not pris.has(int(g["id"])) and CarteMonde.distance(g["case"], ville_case) <= dmax \
 					and _dans_la_bande(partie, [g], taille, seuils):
 				liste.append([g])
+	elif type == "parler":
+		for g in pop.groupes:
+			if not g.has("site") and not g.has("histoire") and Population.effectif(g) > 0 and not _civils(g) \
+					and not pris.has(int(g["id"])) and _intelligent(partie, g) \
+					and CarteMonde.distance(g["case"], ville_case) <= dmax and _dans_la_bande(partie, [g], taille, seuils):
+				liste.append([g])
 	elif type == "nettoyer":
 		var par_case := {}
 		for g in pop.groupes:
@@ -141,6 +148,28 @@ static func candidats(partie: Partie, type: String, taille: String, seuils: Arra
 					and _dans_la_bande(partie, gs, taille, seuils):
 				liste.append(gs)
 	return liste
+
+
+## Un groupe qui peut parlementer : humanoïde, géant ou fée ([04]).
+static func _intelligent(partie: Partie, g: Dictionary) -> bool:
+	var id := Population.fiche_de_combat(_espece_principale(g), partie.catalogue)
+	return partie.catalogue.a(id) and INTELLIGENTS.has(str(partie.catalogue.fiche(id).valeur("type_creature", "")))
+
+
+## Une case jamais vue pour Explorer, à la distance de la taille ; Vector2i(9999, 9999) si aucune.
+static func case_a_explorer(partie: Partie, flux: FluxHasard, taille: String) -> Vector2i:
+	var bornes: Array = (_r(partie, "explorer_distance", {}) as Dictionary).get(taille, [6, 12])
+	var carte := partie.monde()
+	var possibles: Array[Vector2i] = []
+	for c: Vector2i in carte.cases:
+		var d := CarteMonde.distance(c, partie.ville.case_ville)
+		if d >= int(bornes[0]) and d <= int(bornes[1]) and not partie.cases_connues.has(c) \
+				and carte.cout(c) < CarteMonde.POINTS_PAR_JOUR:
+			possibles.append(c)
+	if possibles.is_empty():
+		return Vector2i(9999, 9999)
+	possibles.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.x < b.x or (a.x == b.x and a.y < b.y))
+	return possibles[flux.entier(0, possibles.size() - 1)]
 
 
 ## Des civils (nobles, roturiers) : on ne met pas leur tête à prix.
@@ -185,6 +214,11 @@ static func generer_offre(partie: Partie, jour: int, num: int, pris: Dictionary)
 	while not poids_type.is_empty():
 		var type := _choix_pondere(flux, poids_type)
 		for taille: String in ordre:
+			if type == "explorer":
+				var c := case_a_explorer(partie, flux, taille)
+				if c != Vector2i(9999, 9999):
+					return _construire(partie, flux, jour, num, type, taille, donneur, [], niveau, c, seuils)
+				continue
 			var cands := candidats(partie, type, taille, seuils, pris)
 			if not cands.is_empty():
 				return _construire(partie, flux, jour, num, type, taille, donneur, cands[flux.entier(0, cands.size() - 1)], niveau)
@@ -193,11 +227,12 @@ static func generer_offre(partie: Partie, jour: int, num: int, pris: Dictionary)
 
 
 static func _construire(partie: Partie, flux: FluxHasard, jour: int, num: int, type: String, taille: String,
-		donneur: Dictionary, groupes: Array, niveau: float) -> Dictionary:
+		donneur: Dictionary, groupes: Array, niveau: float, case_exploree := Vector2i.ZERO,
+		seuils: Array[float] = []) -> Dictionary:
 	var id := "tab-%d-capitale-%d" % [jour, num]
 	var chiffres: Dictionary = (partie.reglages.valeur("quetes.tailles", {}) as Dictionary).get(taille, {})
-	var g0: Dictionary = groupes[0]
-	var case_cible: Vector2i = g0["case"]
+	var g0: Dictionary = groupes[0] if not groupes.is_empty() else {}
+	var case_cible: Vector2i = g0["case"] if not groupes.is_empty() else case_exploree
 	var distance := CarteMonde.distance(case_cible, partie.ville.case_ville)
 	var points := 0.0
 	var salles: Array = []
@@ -210,6 +245,9 @@ static func _construire(partie: Partie, flux: FluxHasard, jour: int, num: int, t
 			lignes.append([String(m), int(g["membres"][m])])
 		salles.append({"salle": i + 1, "contenu": "chef" if g["chef"] != &"" else "groupe", "groupe": lignes, "groupe_id": int(g["id"])})
 		cibles.append(int(g["id"]))
+	if groupes.is_empty():
+		# Sans combat (Explorer) : les points de référence de la taille ([04]).
+		points = _seuil(seuils, (_r(partie, "reference", {}) as Dictionary).get(taille, ["moyen", 1]))
 	var variation := float(partie.reglages.valeur("quetes.variation_or", 0.1))
 	var or_po := maxi(1, roundi(points * float(chiffres.get("or_par_point", 0.5)) * lerpf(1.0 - variation, 1.0 + variation, flux.reel())))
 	var carte := partie.monde()
@@ -230,9 +268,9 @@ static func _construire(partie: Partie, flux: FluxHasard, jour: int, num: int, t
 			break
 	var marqueurs := {"donneur": "le " + str(donneur.get("role", "donneur")), "lieu": "la capitale",
 		"lieu_cible": nom_lieu, "de_lieu_cible": _de(nom_lieu), "a_lieu_cible": _a(nom_lieu),
-		"espece": ("des " + _pluriel(_nom_espece(partie, g0))) if type == "nettoyer" else _nom_du_groupe(partie, g0),
+		"espece": "" if groupes.is_empty() else ("des " + _pluriel(_nom_espece(partie, g0))) if type == "nettoyer" else _nom_du_groupe(partie, g0),
 		"jours": delai, "or": or_po}
-	var forme := _forme_accord(partie, type, groupes)
+	var forme := 2 if groupes.is_empty() else _forme_accord(partie, type, groupes)
 	var variantes: Array = (((textes().get("types", {}) as Dictionary).get(type, {}) as Dictionary).get(taille, []) as Array)
 	var vus := {}
 	if not variantes.is_empty():
@@ -243,7 +281,10 @@ static func _construire(partie: Partie, flux: FluxHasard, jour: int, num: int, t
 	var titre := str(vus.get("titre", "Une quête %s" % _de(nom_lieu)))
 	donneur.erase("preferes")
 	donneur["attitude"] = "amical"
-	return {
+	var extra := {}
+	if type == "parler":
+		extra = {"parler_dd": int((_r(partie, "parler_dd", {}) as Dictionary).get(taille, 13)), "payer_po": maxi(1, roundi(points * 0.5))}
+	return extra.merged({
 		"id": id, "titre": titre, "type": type, "taille": taille, "donneur": donneur,
 		"site": {"id": "site-" + id, "nom": nom_lieu, "case": [case_cible.x, case_cible.y], "distance": distance,
 			"terrain": terrain, "salles": salles},
@@ -254,7 +295,7 @@ static func _construire(partie: Partie, flux: FluxHasard, jour: int, num: int, t
 		"renommee": int(chiffres.get("renommee", 2)), "conseille": "",
 		"statut": "offerte", "echeance": -1, "cause_echec": "", "salles_faites": [], "chef_enfui": false,
 		"revele": [], "tests": {}, "pillage_a_venir": false,
-	}
+	})
 
 
 ## Après un combat contre un des groupes visés : la quête est remplie quand plus aucune
@@ -269,7 +310,8 @@ static func apres_combat(partie: Partie, q: Dictionary, groupe: Dictionary, issu
 		return
 	if issue != "victoire" and issue != "monstres_fuient":
 		return
-	if issue == "monstres_fuient":
+	if issue == "monstres_fuient" or q["type"] == "parler":
+		# Parler : combattre le groupe au lieu de le convaincre fait réussir, à moitié prix ([04]).
 		q["chef_enfui"] = true
 	var id := int(groupe["id"])
 	if not (q["salles_faites"] as Array).has(id):
@@ -288,6 +330,10 @@ static func apres_combat(partie: Partie, q: Dictionary, groupe: Dictionary, issu
 
 ## Vrai si plus aucune cible n'a de monstre (la quête peut être remplie avant d'être acceptée).
 static func objectif_rempli(partie: Partie, q: Dictionary) -> bool:
+	if q["type"] == "explorer":
+		return bool(q.get("explore", false))
+	if q["type"] == "parler" and bool(q.get("convaincu", false)):
+		return true
 	for g: Variant in q["cibles"]:
 		var gid := int(g)
 		if gid < partie.population().groupes.size() and Population.effectif(partie.population().groupes[gid]) > 0 \
@@ -296,10 +342,44 @@ static func objectif_rempli(partie: Partie, q: Dictionary) -> bool:
 	return true
 
 
+## Après une marche : une case à explorer atteinte remplit sa quête (il reste à revenir).
+static func apres_deplacement(partie: Partie) -> void:
+	for q in partie.quetes:
+		if est_du_tableau(q) and q["type"] == "explorer" and q["statut"] in ["offerte", "acceptee"] \
+				and not bool(q.get("explore", false)) and QueteJ1.case_du_site(q) == partie.position:
+			q["explore"] = true
+			partie.bus.annoncer(&"lieu_explore", {"quete": q["id"], "nom": str(q["site"]["nom"])})
+			if q["statut"] == "acceptee":
+				q["statut"] = "objectif_rempli"
+
+
+## Le groupe d'une quête Parler accepte de partir (convaincu ou payé) : il quitte la carte.
+static func groupe_convaincu(partie: Partie, q: Dictionary) -> void:
+	var gid := int(q["cibles"][0])
+	var g: Dictionary = partie.population().groupes[gid]
+	for m: StringName in (g["membres"] as Dictionary).keys():
+		partie.population().retirer(gid, m, int(g["membres"][m]))
+	q["convaincu"] = true
+	if q["statut"] == "acceptee":
+		q["statut"] = "objectif_rempli"
+	partie.bus.annoncer(&"groupe_convaincu", {"quete": q["id"]})
+
+
+## La quête Parler dont le groupe est sur cette case, ou {}.
+static func a_convaincre_ici(partie: Partie) -> Dictionary:
+	for q in partie.quetes:
+		if est_du_tableau(q) and q["type"] == "parler" and q["statut"] == "acceptee":
+			var gid := int(q["cibles"][0])
+			var g: Dictionary = partie.population().groupes[gid]
+			if g["case"] == partie.position and Population.effectif(g) > 0:
+				return q
+	return {}
+
+
 ## Où est la cible maintenant (un groupe errant bouge).
 static func suivre_les_cibles(partie: Partie) -> void:
 	for q in partie.quetes:
-		if est_du_tableau(q) and q["type"] == "chasser" and q["statut"] in ["offerte", "acceptee"]:
+		if est_du_tableau(q) and q["type"] in ["chasser", "parler"] and q["statut"] in ["offerte", "acceptee"]:
 			var gid := int(q["cibles"][0])
 			if gid < partie.population().groupes.size():
 				var c: Vector2i = partie.population().groupes[gid]["case"]

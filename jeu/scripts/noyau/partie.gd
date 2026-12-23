@@ -1181,6 +1181,7 @@ func voir() -> void:
 			grands_temples.append(str(t["id"]))
 			bus.annoncer(&"grand_temple_vu", {"id": str(t["id"]), "religion": str(t["religion"]),
 				"case": [t["case"].x, t["case"].y]})
+	TableauQuetes.apres_deplacement(self)
 	var perception := Vision.meilleure_perception_passive(self)
 	for lieu in Vision.lieux_caches(self):
 		if not lieux_trouves.has(lieu["id"]) and CarteMonde.distance(lieu["case"], position) <= 1 and perception >= int(lieu["dd"]):

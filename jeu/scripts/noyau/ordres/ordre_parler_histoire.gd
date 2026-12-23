@@ -44,17 +44,17 @@ func verifier(partie: Partie) -> String:
 		return "Il n'y a rien à dire pour l'instant."
 	if partie.heros_principal() == null:
 		return "Il faut un héros principal pour parler."
-	if partie.position != (h.lieux["clan"] if action == "convaincre" else h.lieux["base"]):
+	if partie.position != (QuetesHistoire.case_du_test(h, q) if action == "convaincre" else h.lieux["base"]):
 		return "Il faut être sur place pour parler."
 	if (q["tests"] as Dictionary).has(action):
 		return "Un test ne se retente pas."
 	var interroges: Array = q["interroges"]
 	if action == "interroger":
-		if not QuetesHistoire.temoins(h).has(pnj):
+		if not QuetesHistoire.temoins(h, quete).has(pnj):
 			return "Cette personne ne peut pas répondre."
 		if interroges.has(pnj):
 			return "Cette personne a déjà tout dit."
-	elif action == "accuser" and not QuetesHistoire.temoins(h).all(func(t: String) -> bool: return interroges.has(t)):
+	elif action == "accuser" and not QuetesHistoire.temoins(h, quete).all(func(t: String) -> bool: return interroges.has(t)):
 		return "Il reste des gens à interroger."
 	return ""
 
@@ -62,7 +62,7 @@ func verifier(partie: Partie) -> String:
 ## La chance du test, en %, montrée au joueur (même formule que les quêtes : le modificateur
 ## du héros principal, sans maîtrise de compétence).
 func chance(partie: Partie) -> int:
-	var test: Dictionary = partie.reglages.valeur("histoire.quetes.%s.test" % quete, {})
+	var test: Dictionary = QuetesHistoire._r(partie, quete, partie.histoire).get("test", {})
 	var meilleur := -99
 	for carac: String in test.get("caracteristiques", ["sagesse"]):
 		meilleur = maxi(meilleur, partie.heros_principal().modificateur(carac))

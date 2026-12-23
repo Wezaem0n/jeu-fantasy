@@ -1,0 +1,917 @@
+{
+ "_statut": "Principe Validé (Alexandre, 22 déc.) ; détail Proposé. À coder après La horde en 30 jours, avec le même moteur.",
+ "id": "necro_30j",
+ "titre": "La lune de sang",
+ "duree_jours": 30,
+ "regles": {
+  "_voir": "mêmes règles que horde_30j.json et dragon_30j.json",
+  "adresse": "narration au « tu » ; répliques et offres des PNJ au « vous »"
+ },
+ "roles": {
+  "NECRO": {
+   "type": "pnj_monstre",
+   "choix": "nécromancien humain (mage du bestiaire V1, profil lanceur) ; nom tiré dans noms",
+   "noms": [
+    [
+     "Maître Oswin",
+     "m"
+    ],
+    [
+     "la Veuve Ysolde",
+     "f"
+    ],
+    [
+     "Ardric le Pâle",
+     "m"
+    ],
+    [
+     "Sœur Malène",
+     "f"
+    ],
+    [
+     "Corvin Dalh",
+     "m"
+    ]
+   ]
+  },
+  "CRYPTE": {
+   "type": "site",
+   "choix": "site à salles à 10-16 cases de la ville (crypte, comme le tertre) ; repaire de NECRO",
+   "noms": [
+    "la crypte des Varennes",
+    "le caveau des rois oubliés",
+    "les catacombes de Saint-Aubert",
+    "l'ossuaire du val"
+   ]
+  },
+  "ABBAYE": {
+   "type": "site",
+   "choix": "site à salles à 6-12 cases de la ville ; garde les reliques",
+   "noms": [
+    "la vieille abbaye",
+    "le prieuré en ruine",
+    "la chapelle des pénitents"
+   ]
+  },
+  "CERCLE": {
+   "type": "case",
+   "choix": "case sans structure entre CRYPTE et la ville ; lieu du rituel",
+   "noms": [
+    "le cercle de pierres",
+    "la colline des pendus",
+    "le gué des noyés"
+   ]
+  },
+  "ALLIE": {
+   "type": "pnj",
+   "marque": "allie",
+   "choix": "un PNJ de pnj_possibles marqué allie ; il peut être maudit (événement « morsure »)"
+  },
+  "DISCIPLE": {
+   "type": "pnj",
+   "choix": "un autre PNJ de pnj_possibles ; il sert NECRO en secret"
+  },
+  "pnj_possibles": {
+   "_regle": "même pool que la horde",
+   "liste": [
+    [
+     "Hedda",
+     "la capitaine de la garde",
+     "f",
+     "allie"
+    ],
+    [
+     "Brann",
+     "le forgeron",
+     "m",
+     "allie"
+    ],
+    [
+     "Mère Aline",
+     "la prêtresse",
+     "f",
+     "allie"
+    ],
+    [
+     "Ysaline",
+     "l'éclaireuse",
+     "f",
+     "allie"
+    ],
+    [
+     "Tomas",
+     "le marchand",
+     "m",
+     ""
+    ],
+    [
+     "Osric",
+     "l'intendant",
+     "m",
+     ""
+    ],
+    [
+     "Gerda",
+     "la meunière",
+     "f",
+     ""
+    ],
+    [
+     "Piet",
+     "le passeur",
+     "m",
+     ""
+    ]
+   ]
+  }
+ },
+ "plan_du_mechant": {
+  "but": "lever une armée des morts à la lune de sang",
+  "ressources": [
+   "corps",
+   "reliques",
+   "rituel"
+  ],
+  "texte": "{NECRO} veut lever tous les morts de la région à la lune de sang. Pour cela, il lui faut des corps, les reliques qui gardent les morts endormis, et un rituel prêt."
+ },
+ "evenements": [
+  {
+   "id": "tombes",
+   "acte": 1,
+   "jours": [
+    2,
+    6
+   ],
+   "requiert": [],
+   "interdit": [],
+   "cause": null,
+   "quete": {
+    "type": "chasser",
+    "taille": "petite",
+    "mecanique": "combat de nuit contre des pilleurs de tombes (bandits et goules) posés au cimetière de VILLAGE ; 3 jours",
+    "titre": [
+     "Les tombes vides",
+     "Le cimetière {DE_VILLAGE}"
+    ],
+    "offre": [
+     "Chaque matin, une tombe de plus est ouverte. Les corps disparaissent. Montez la garde cette nuit.",
+     "Quelqu'un vole nos morts. Le fossoyeur n'ose plus sortir. Vous le ferez ?"
+    ]
+   },
+   "annonce": [
+    "Au cimetière {DE_VILLAGE}, les tombes s'ouvrent la nuit.",
+    "On vole les morts {DE_VILLAGE}. Le fossoyeur a vu des ombres qui boitaient."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "corps_dejoues",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Tu surprends les pilleurs. L'un d'eux parle avant de mourir.",
+      "Les goules tombent dans les tombes qu'elles creusaient. Le cimetière est sauf, pour cette fois."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "corps_obtenus",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Les pilleurs t'échappent. Au matin, le cimetière est vide.",
+      "Tu arrives trop tard : des charrettes de corps roulent déjà dans la nuit."
+     ]
+    }
+   },
+   "groupe": "corps"
+  },
+  {
+   "id": "charnier",
+   "acte": 1,
+   "jours": [
+    2,
+    6
+   ],
+   "requiert": [],
+   "interdit": [],
+   "cause": null,
+   "quete": {
+    "type": "explorer",
+    "taille": "petite",
+    "mecanique": "site à salles près de VILLAGE : un vieux charnier de peste, gardé par des squelettes",
+    "titre": [
+     "Le charnier",
+     "Les morts de la peste"
+    ],
+    "offre": [
+     "Le vieux charnier de la peste a été ouvert. Quelqu'un emporte les os. Allez voir.",
+     "Des squelettes gardent le charnier, maintenant. Ils ne gardaient rien, avant."
+    ]
+   },
+   "annonce": [
+    "Le charnier de la peste, près {DE_VILLAGE}, a été rouvert.",
+    "On a vu de la lumière dans le vieux charnier, la nuit."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "corps_dejoues",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Le charnier est refermé. Sur l'autel, des symboles tracés au sang.",
+      "Tu brûles ce qui restait. Il ne reste que des cendres."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "corps_obtenus",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Le charnier est vide quand tu en sors. Les os sont partis.",
+      "Les squelettes te repoussent. Derrière eux, des centaines de crânes attendent."
+     ]
+    }
+   },
+   "groupe": "corps"
+  },
+  {
+   "id": "nom",
+   "acte": 1,
+   "jours": [
+    5,
+    8
+   ],
+   "requiert": [],
+   "interdit": [],
+   "cause": "les morts qu'on vole",
+   "quete": null,
+   "annonce": [
+    "Un fossoyeur a entendu un nom, murmuré dans le noir : {NECRO}. Le murmure parlait de la lune de sang, et {DE_CRYPTE}.",
+    "{ALLIE_NOM}, {ALLIE_FONCTION}, reconnaît les symboles laissés au cimetière : c'est la marque de {NECRO}."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "necro_connu",
+      "crypte_connue",
+      "allie_connu"
+     ],
+     "effets": {},
+     "textes": [
+      "Tu connais son nom, et tu sais où {NECRO_IL} se cache.",
+      "{NECRO} attend la lune de sang dans {CRYPTE}. {ALLIE_NOM} veut t'aider."
+     ]
+    }
+   }
+  },
+  {
+   "id": "bucher",
+   "acte": 1,
+   "jours": [
+    7,
+    10
+   ],
+   "requiert": [
+    "necro_connu"
+   ],
+   "interdit": [],
+   "cause": "{NECRO} a besoin de corps",
+   "quete": null,
+   "annonce": [
+    "La prêtresse propose de brûler tous les morts du cimetière, pour que {NECRO} ne puisse pas les lever. Les familles s'y opposent.",
+    "Pour priver {NECRO} de son armée, il faudrait brûler les morts {DE_VILLAGE}. Les familles pleurent déjà."
+   ],
+   "choix": {
+    "oui": "Brûler les morts du cimetière",
+    "non": "Laisser les morts en paix"
+   },
+   "issues": {
+    "gagne": {
+     "faits": [
+      "morts_brules"
+     ],
+     "effets": {
+      "force_finale": -0.1
+     },
+     "textes": [
+      "Le bûcher brûle toute la nuit. {NECRO} aura moins de soldats, et {VILLAGE} ne te le pardonnera pas.",
+      "Les morts brûlent. Les vivants te regardent en silence."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "morts_respectes"
+     ],
+     "effets": {},
+     "textes": [
+      "Les morts restent en terre. Les familles te remercient, et prient.",
+      "Tu laisses les morts en paix. Tu espères qu'ils le resteront."
+     ]
+    }
+   }
+  },
+  {
+   "id": "reliques",
+   "acte": 2,
+   "jours": [
+    10,
+    16
+   ],
+   "requiert": [
+    "necro_connu"
+   ],
+   "interdit": [],
+   "cause": "le plan de {NECRO} : les reliques",
+   "quete": {
+    "type": "explorer",
+    "taille": "moyenne",
+    "mecanique": "site à salles {A_ABBAYE} : rapporter les reliques avant les voleurs (4 jours)",
+    "titre": [
+     "Les reliques",
+     "Ce qui garde les morts"
+    ],
+    "offre": [
+     "Les reliques {DE_ABBAYE} gardent les morts endormis depuis cent ans. Des voleurs les cherchent. Rapportez-les au temple.",
+     "Sans les reliques, plus rien ne retient les morts. Allez {A_ABBAYE} avant eux."
+    ]
+   },
+   "annonce": [
+    "Des voleurs fouillent {ABBAYE}.",
+    "On a vu des hommes en noir entrer {A_ABBAYE}."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "reliques_gardees",
+      "reliques_dejouees",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Tu rapportes les reliques au temple. Elles brillent faiblement.",
+      "Les voleurs repartent les mains vides. Les reliques sont à l'abri."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "reliques_obtenues",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Les reliques ont disparu. Plus rien ne retient les morts.",
+      "La châsse est vide. {NECRO} a ce qu'{NECRO_IL} voulait."
+     ]
+    }
+   }
+  },
+  {
+   "id": "cercle",
+   "acte": 2,
+   "jours": [
+    12,
+    20
+   ],
+   "requiert": [
+    "necro_connu"
+   ],
+   "interdit": [],
+   "cause": "le plan de {NECRO} : le rituel",
+   "quete": {
+    "type": "chasser",
+    "taille": "moyenne",
+    "mecanique": "combat contre les disciples et leurs zombies posés sur CERCLE ; 4 jours",
+    "titre": [
+     "Le cercle",
+     "Le rituel"
+    ],
+    "offre": [
+     "Des disciples de {NECRO} dressent un cercle {A_CERCLE}. Brisez-le avant la lune.",
+     "Le rituel se prépare {A_CERCLE}. Allez-y, et ne regardez pas les pierres trop longtemps."
+    ]
+   },
+   "annonce": [
+    "Des feux verts brûlent {A_CERCLE}.",
+    "Les disciples de {NECRO} chantent {A_CERCLE}, chaque nuit."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "rituel_dejoue",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Le cercle est brisé. Le rituel de {NECRO} sera moitié moins puissant.",
+      "Tu renverses les pierres. Les disciples s'enfuient en hurlant."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "rituel_obtenu",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Le cercle est prêt. Il n'attend plus que la lune.",
+      "Les disciples te repoussent. Les pierres brillent déjà."
+     ]
+    }
+   },
+   "groupe": "rituel"
+  },
+  {
+   "id": "disciple",
+   "acte": 2,
+   "jours": [
+    12,
+    20
+   ],
+   "requiert": [
+    "necro_connu"
+   ],
+   "interdit": [],
+   "cause": "le plan de {NECRO} : le rituel",
+   "quete": {
+    "type": "parler",
+    "taille": "moyenne",
+    "mecanique": "parler à 3 PNJ (le donneur, l'allié, l'aubergiste), puis un test de Perspicacité DD 13 ; le disciple démasqué livre le rituel",
+    "titre": [
+     "Un disciple en ville",
+     "Qui sert {NECRO} ?"
+    ],
+    "offre": [
+     "Le rituel a besoin d'un nom écrit à l'encre de sang. Quelqu'un, ici, l'écrit. Trouvez qui.",
+     "Un disciple de {NECRO} vit parmi nous. Il prépare le rituel."
+    ],
+    "indices": {
+     "_regle": "pendant la quête, chaque PNJ interrogé dit une phrase à la place de son dialogue",
+     "donneur": [
+      "{DISCIPLE_NOM} achète beaucoup de bougies noires, ces temps-ci.",
+      "{DISCIPLE_NOM} ne vient plus au temple."
+     ],
+     "allie": [
+      "Celui qui l'aide a perdu quelqu'un. {NECRO} lui a promis de le lui rendre.",
+      "Cherchez quelqu'un qui pleure encore un mort."
+     ],
+     "aubergiste": [
+      "{DISCIPLE_NOM} paie en pièces froides. Toujours froides.",
+      "Quelqu'un sort la nuit par la porte des morts."
+     ]
+    }
+   },
+   "annonce": [
+    "Quelqu'un en ville aide {NECRO}.",
+    "On a trouvé des signes tracés au sang, dans une ruelle de {VILLE}."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "rituel_dejoue",
+      "ressource_dejouee",
+      "disciple_pris"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "C'était {DISCIPLE_NOM}, {DISCIPLE_FONCTION}. {NECRO} lui avait promis de ramener un mort.",
+      "Tu démasques {DISCIPLE_NOM}. Le rituel restera inachevé."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "rituel_obtenu",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Le disciple a fini le rituel, et tu ne sais toujours pas qui c'est.",
+      "Trop tard : le nom est écrit. Le disciple court toujours."
+     ]
+    }
+   },
+   "groupe": "rituel"
+  },
+  {
+   "id": "pacte",
+   "acte": 2,
+   "jours": [
+    15,
+    22
+   ],
+   "requiert": [
+    "reliques_gardees"
+   ],
+   "interdit": [],
+   "cause": "tu as gardé les reliques",
+   "quete": null,
+   "annonce": [
+    "Une lettre de {NECRO} arrive, sans messager. « Donne-moi les reliques, et mes morts ne toucheront pas {A_VILLE} à la lune de sang. »",
+    "Un mort frappe à la porte, une lettre entre les dents. {NECRO} offre la paix à {VILLE} contre les reliques."
+   ],
+   "choix": {
+    "oui": "Refuser le pacte",
+    "non": "Accepter : les reliques contre {VILLE}"
+   },
+   "issues": {
+    "gagne": {
+     "faits": [
+      "pacte_refuse"
+     ],
+     "effets": {},
+     "textes": [
+      "Tu brûles la lettre. Les reliques restent au temple.",
+      "Tu renvoies le mort d'où il vient, avec ta réponse : non."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "pacte_accepte",
+      "reliques_obtenues"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Tu donnes les reliques. Les morts ne toucheront pas {A_VILLE}. Les villages, si.",
+      "Le marché est fait. Tu dormiras mal, mais {VILLE} dormira."
+     ]
+    }
+   }
+  },
+  {
+   "id": "morsure",
+   "acte": 2,
+   "jours": [
+    16,
+    24
+   ],
+   "requiert": [
+    "allie_connu",
+    "ressource_perdue"
+   ],
+   "interdit": [],
+   "cause": "tu gênes {NECRO}",
+   "quete": {
+    "type": "sauver",
+    "taille": "moyenne",
+    "mecanique": "site à salles {A_ABBAYE} ou près de CRYPTE : trouver l'herbe de lune (1 combat) ; 3 jours, sinon l'allié meurt",
+    "titre": [
+     "La morsure",
+     "Sauver {ALLIE_NOM}"
+    ],
+    "offre": [
+     "Une goule a mordu {ALLIE_NOM}. Sans herbe de lune, {ALLIE_IL} se relèvera mort{ALLIE_E} dans trois jours.",
+     "La fièvre des morts ronge {ALLIE_NOM}. Il faut l'herbe de lune, et vite."
+    ]
+   },
+   "annonce": [
+    "Parce que tu gênes {NECRO}, ses goules ont attaqué {ALLIE_NOM}.",
+    "{ALLIE_NOM} a été mordu{ALLIE_E} cette nuit."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "allie_sauve"
+     ],
+     "effets": {
+      "force_finale": -0.05
+     },
+     "textes": [
+      "La fièvre tombe. {ALLIE_NOM} ouvre les yeux et te reconnaît.",
+      "{ALLIE_NOM} est sauvé{ALLIE_E}. {ALLIE_ILM} jure de descendre dans la crypte avec toi."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "allie_mort_vivant"
+     ],
+     "effets": {
+      "force_finale": 0.1
+     },
+     "textes": [
+      "Trop tard. Au matin, le lit de {ALLIE_NOM} est vide.",
+      "{ALLIE_NOM} est mort{ALLIE_E}. On ne retrouve pas le corps."
+     ]
+    }
+   }
+  },
+  {
+   "id": "coeur",
+   "acte": 2,
+   "jours": [
+    20,
+    26
+   ],
+   "requiert": [
+    "crypte_connue"
+   ],
+   "interdit": [
+    "allie_mort_vivant"
+   ],
+   "cause": "{ALLIE_NOM} cherche le secret de {NECRO}",
+   "quete": {
+    "type": "explorer",
+    "taille": "moyenne",
+    "mecanique": "entrer dans les premières salles de CRYPTE et en revenir (2 combats) : détruire le cœur caché",
+    "titre": [
+     "Le cœur caché",
+     "Ce qui garde {NECRO} en vie"
+    ],
+    "offre": [
+     "Les vieux registres le disent : {NECRO} a caché son cœur dans la crypte. Sans lui, {NECRO_IL} n'est plus rien.",
+     "Détruisez le cœur, et {NECRO} mourra comme un homme."
+    ]
+   },
+   "annonce": [
+    "{ALLIE_NOM} a lu les vieux registres.",
+    "{ALLIE_NOM} a trouvé le secret de {NECRO}."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "coeur_detruit"
+     ],
+     "effets": {
+      "force_finale": -0.2
+     },
+     "textes": [
+      "Le cœur éclate dans ta main. Au loin, {NECRO} hurle.",
+      "Tu brûles le cœur. {NECRO} est mortel{NECRO_E}, maintenant."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "coeur_cherche"
+     ],
+     "effets": {},
+     "textes": [
+      "Les morts gardent bien le cœur. Tu dois reculer.",
+      "La crypte est trop grande. Le cœur reste caché."
+     ]
+    }
+   }
+  }
+ ],
+ "finale": {
+  "jour": 30,
+  "annonce_jours_avant": 7,
+  "mecanique": "la nuit de la lune de sang : combat dans CRYPTE (site à salles) ; les morts attaquent aussi VILLAGE (raid de [05], sauf si pacte_accepte : alors ils attaquent VILLAGE et pas la ville). Si allie_mort_vivant : l'allié est parmi les ennemis. Victoire si {NECRO} meurt",
+  "force_base": 1.0,
+  "force_min": 0.6,
+  "force_max": 1.6,
+  "mots_force": {
+   "_regle": "mêmes seuils que la horde",
+   "seuils": [
+    [
+     0.75,
+     "Brisée"
+    ],
+    [
+     0.95,
+     "Affaiblie"
+    ],
+    [
+     1.15,
+     "Redoutable"
+    ],
+    [
+     1.35,
+     "Immense"
+    ],
+    [
+     9,
+     "Sans fin"
+    ]
+   ]
+  },
+  "reference_force": "1,0 = rencontre « difficile » pour le groupe au jour 30 ; Proposé, à caler avec [02]",
+  "annonce": [
+   "La lune rougit. Dans {jours} jours, {NECRO} lèvera les morts.",
+   "Les chiens hurlent toute la nuit. Dans {jours} jours, la lune de sang sera pleine."
+  ],
+  "raisons": {
+   "corps_obtenus": "{NECRO} a des centaines de corps",
+   "corps_dejoues": "{NECRO} manque de corps",
+   "morts_brules": "les morts du cimetière ont brûlé",
+   "reliques_obtenues": "plus rien ne retient les morts",
+   "reliques_gardees": "les reliques protègent encore la région",
+   "rituel_obtenu": "le rituel est prêt",
+   "rituel_dejoue": "le rituel est incomplet",
+   "allie_sauve": "{ALLIE_NOM} descend avec toi",
+   "allie_mort_vivant": "{ALLIE_NOM} marche avec les morts",
+   "coeur_detruit": "le cœur de {NECRO} est détruit",
+   "pacte_accepte": "tu as donné les reliques"
+  },
+  "raisons_masquees": {
+   "reliques_gardees": [
+    "pacte_accepte"
+   ]
+  },
+  "veille": [
+   "Demain, la lune de sang. On allume des feux à toutes les portes.",
+   "La lune est presque rouge. Personne ne dort à {VILLE}."
+  ],
+  "fins": {
+   "victoire": {
+    "journal": [
+     "{NECRO} est détruit{NECRO_E}.",
+     "Les morts retombent en poussière."
+    ],
+    "epilogue": [
+     "Les cloches sonnent dans toute la région. Les morts dorment enfin. Le chapitre est terminé.",
+     "Au matin, la lune est blanche. Le temple grave ton nom sur ses murs. Le chapitre est terminé."
+    ]
+   },
+   "defaite": {
+    "_regle": "Proposé, même règle que la horde : la ville est pillée mais gardée (les morts ravagent les réserves et des bâtiments, puis retournent sous terre à l'aube)",
+    "journal": [
+     "Les morts ont vaincu cette nuit.",
+     "{NECRO} règne sur la nuit."
+    ],
+    "journal_absent": [
+     "Personne n'est descendu dans {CRYPTE}. Les morts sont sortis.",
+     "La lune de sang s'est levée sur une crypte sans gardien. Les morts ont marché jusqu'{A_VILLE}."
+    ],
+    "epilogue": [
+     "À l'aube, les morts retournent sous terre. Ils laissent des greniers vides et des maisons éventrées, mais {VILLE} est toujours à toi. Ce chapitre est perdu.",
+     "{NECRO} a gagné cette nuit. La ville panse ses plaies, et on cloue les cercueils deux fois. Ce chapitre est perdu, mais rien n'est fini."
+    ],
+    "epilogue_nomade": [
+     "À l'aube, les morts retournent sous terre. Ils laissent les greniers {DE_VILLE} vides. Les villageois enterrent les leurs, une seconde fois. Ce chapitre est perdu.",
+     "{NECRO} a gagné cette nuit. {VILLE_M} panse ses plaies, et toi, tu reprends la route. Ce chapitre est perdu, mais rien n'est fini."
+    ]
+   }
+  }
+ },
+ "pnj_suivi": "allie",
+ "dialogues": {
+  "_regle": "comme la horde ; l'allié devenu mort-vivant ne parle plus (null), il revient comme ennemi à la finale",
+  "allie": [
+   [
+    [
+     "allie_mort_vivant"
+    ],
+    null
+   ],
+   [
+    [
+     "allie_sauve",
+     "coeur_detruit"
+    ],
+    [
+     "J'ai senti la mort de près. C'est son tour, maintenant."
+    ]
+   ],
+   [
+    [
+     "allie_sauve"
+    ],
+    [
+     "Je sens encore le froid de la morsure. Je vous dois plus que la vie.",
+     "Sans vous, je marcherais avec eux."
+    ]
+   ],
+   [
+    [
+     "pacte_accepte"
+    ],
+    [
+     "Vous avez vendu les villages pour sauver la ville. Je ne vous juge pas. Pas encore.",
+     "Les reliques… J'espère que vous savez ce que vous avez fait."
+    ]
+   ],
+   [
+    [
+     "morts_brules"
+    ],
+    [
+     "Il fallait le faire. Mais je sens encore l'odeur.",
+     "Les familles ne vous saluent plus. Moi, si."
+    ]
+   ],
+   [
+    [
+     "disciple_pris"
+    ],
+    [
+     "Je connaissais {DISCIPLE_NOM} depuis vingt ans. Je n'ai rien vu."
+    ]
+   ],
+   [
+    [
+     "allie_connu"
+    ],
+    [
+     "{NECRO} attend la lune. Nous aussi, mais pas pour les mêmes raisons.",
+     "Je lis les registres, nuit après nuit."
+    ]
+   ],
+   [
+    [],
+    null
+   ]
+  ],
+  "donneur": [
+   [
+    [
+     "morts_brules"
+    ],
+    [
+     "Ma mère était dans ce cimetière. Je ne vous le pardonnerai pas."
+    ]
+   ],
+   [
+    [
+     "pacte_accepte"
+    ],
+    [
+     "On dit que la ville ne craint rien. Les villages, eux, ferment leurs volets."
+    ]
+   ],
+   [
+    [
+     "necro_connu"
+    ],
+    [
+     "On cloue les cercueils, maintenant. Deux fois.",
+     "Les enfants ne jouent plus près du cimetière."
+    ]
+   ],
+   [
+    [],
+    [
+     "Les chiens hurlent, la nuit. Ça ne leur ressemble pas.",
+     "Le fossoyeur boit plus que d'habitude."
+    ]
+   ]
+  ],
+  "necro": [
+   [
+    [
+     "coeur_detruit"
+    ],
+    [
+     "Tu as trouvé mon cœur. Alors viens prendre le reste."
+    ]
+   ],
+   [
+    [
+     "pacte_accepte"
+    ],
+    [
+     "Tu as été raisonnable. Les vivants le sont rarement."
+    ]
+   ],
+   [
+    [
+     "allie_mort_vivant"
+    ],
+    [
+     "Ton ami te salue. {ALLIE_ILM} ne parle plus beaucoup, mais il est fidèle."
+    ]
+   ],
+   [
+    [],
+    [
+     "Tout ce qui vit finit par me rejoindre. Je suis seulement pressé."
+    ]
+   ]
+  ]
+ },
+ "marqueurs": "{ABBAYE} {ABBAYE_M} {ALLIE_E} {ALLIE_FONCTION} {ALLIE_IL} {ALLIE_ILM} {ALLIE_NOM} {A_ABBAYE} {A_CERCLE} {A_CRYPTE} {A_VILLAGE} {A_VILLE} {CERCLE} {CERCLE_M} {CRYPTE} {CRYPTE_M} {DE_ABBAYE} {DE_CERCLE} {DE_CRYPTE} {DE_VILLAGE} {DE_VILLE} {DISCIPLE_E} {DISCIPLE_FONCTION} {DISCIPLE_IL} {DISCIPLE_ILM} {DISCIPLE_NOM} {NECRO} {NECRO_E} {NECRO_IL} {NECRO_ILM} {ROUTE} {VILLAGE} {VILLAGE_M} {VILLE} {VILLE_M} {jours} ; les noms de lieux viennent avec leur article ; A_/DE_ = forme contractée ; _M = majuscule (début de phrase)"
+}

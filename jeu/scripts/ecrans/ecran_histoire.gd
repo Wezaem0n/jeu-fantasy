@@ -367,7 +367,7 @@ func _enquete(id_quete: String) -> void:
 	var h := partie.histoire
 	var q := QuetesHistoire.de(h, id_quete)
 	_entete(str(q["titre"]), str(q["offre"]), "Dernier jour : %d\nParler ne coûte pas d'action" % int(q["echeance"]))
-	var temoins := QuetesHistoire.temoins(h)
+	var temoins := QuetesHistoire.temoins(h, id_quete)
 	var interroges: Array = q["interroges"]
 	var ligne := ThemeJeu.ligne(14)
 	for pnj in temoins:

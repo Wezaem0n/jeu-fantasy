@@ -799,11 +799,16 @@ func texte_evenement(nom: StringName, d: Dictionary) -> String:
 		&"histoire_annonce", &"histoire_issue", &"histoire_finale", &"histoire_veille", &"histoire_fin":
 			return str(d.get("texte", ""))
 		&"histoire_raid":
-			return "La horde attaque : %d vague%s." % [int(d.get("vagues", 1)), "s" if int(d.get("vagues", 1)) > 1 else ""]
+			var vagues := "%d vague%s" % [int(d.get("vagues", 1)), "s" if int(d.get("vagues", 1)) > 1 else ""]
+			if partie.histoire and partie.histoire.id != &"la_horde_30j":
+				var gabarit := "%s attaque la ville : %s." if partie.histoire.lieu_de_la_finale() == "base" else "%s t'attend dans son repaire : %s."
+				return gabarit % [str(d.get("mechant", "Le méchant")), vagues]
+			return "La horde attaque : %s." % vagues
 		&"histoire_indice":
 			return str(d.get("texte", ""))
 		&"histoire_recompense":
-			return "La horde recule : %d po, %d XP." % [int(d.get("or_po", 0)), int(d.get("xp", 0))]
+			return "%s : %d po, %d XP." % ["La horde recule" if partie.histoire == null or partie.histoire.id == &"la_horde_30j" \
+				else "Récompense", int(d.get("or_po", 0)), int(d.get("xp", 0))]
 		&"fin_de_partie":
 			return "La partie est finie : %s" % str(d.get("cause", ""))
 	return ""

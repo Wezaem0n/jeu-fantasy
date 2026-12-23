@@ -1,0 +1,980 @@
+{
+ "_statut": "Choisi par Alexandre (22 déc.) ; détail Proposé. À coder après La horde en 30 jours, avec le même moteur.",
+ "id": "diable_30j",
+ "titre": "Le marchand de minuit",
+ "duree_jours": 30,
+ "regles": {
+  "_voir": "mêmes règles que horde_30j.json (faits, fenêtres, issues, variantes, groupes, élision, cause)",
+  "dette": "chaque pacte signé ajoute de la force à la finale (effet force_finale) et le note au journal, page « L'intrigue » : « Ta dette : N pactes »",
+  "choix": "pour les pactes, « oui » = signer (le gain est immédiat), « non » = refuser",
+  "adresse": "narration au « tu » ; le diable tutoie ; les autres PNJ vouvoient le groupe"
+ },
+ "roles": {
+  "DIABLE": {
+   "type": "pnj_monstre",
+   "choix": "fiélon du bestiaire V1 (diable, profil lanceur), déguisé en marchand ; nom tiré dans noms",
+   "noms": [
+    [
+     "Maître Velours",
+     "m"
+    ],
+    [
+     "Dame Cendrine",
+     "f"
+    ],
+    [
+     "le seigneur Asmel",
+     "m"
+    ],
+    [
+     "Madame Ombrelune",
+     "f"
+    ],
+    [
+     "Monsieur Sel",
+     "m"
+    ]
+   ]
+  },
+  "COMPTOIR": {
+   "type": "lieu",
+   "choix": "une boutique dans VILLE, qui n'existait pas la veille",
+   "noms": [
+    "la boutique aux lanternes",
+    "le comptoir de minuit",
+    "l'échoppe sans enseigne"
+   ]
+  },
+  "ABBAYE": {
+   "type": "site",
+   "choix": "site à salles à 6-12 cases de la ville ; garde le sceau qui empêche le diable d'entrer en ville en vrai",
+   "noms": [
+    "la vieille abbaye",
+    "le prieuré en ruine",
+    "la chapelle des pénitents"
+   ]
+  },
+  "ALLIE": {
+   "type": "pnj",
+   "marque": "allie",
+   "choix": "un PNJ de pnj_possibles marqué allie ; il flaire le soufre et cherche le vrai nom"
+  },
+  "SIGNATAIRE": {
+   "type": "pnj",
+   "choix": "un autre PNJ de pnj_possibles ; il a signé avant toi et vient demander de l'aide"
+  },
+  "pnj_possibles": {
+   "_regle": "même pool que la horde",
+   "liste": [
+    [
+     "Hedda",
+     "la capitaine de la garde",
+     "f",
+     "allie"
+    ],
+    [
+     "Brann",
+     "le forgeron",
+     "m",
+     "allie"
+    ],
+    [
+     "Mère Aline",
+     "la prêtresse",
+     "f",
+     "allie"
+    ],
+    [
+     "Ysaline",
+     "l'éclaireuse",
+     "f",
+     "allie"
+    ],
+    [
+     "Tomas",
+     "le marchand",
+     "m",
+     ""
+    ],
+    [
+     "Osric",
+     "l'intendant",
+     "m",
+     ""
+    ],
+    [
+     "Gerda",
+     "la meunière",
+     "f",
+     ""
+    ],
+    [
+     "Piet",
+     "le passeur",
+     "m",
+     ""
+    ]
+   ]
+  }
+ },
+ "plan_du_mechant": {
+  "but": "posséder {VILLE}, âme par âme",
+  "ressources": [
+   "ames",
+   "sceau",
+   "contrat"
+  ],
+  "texte": "{DIABLE} veut posséder {VILLE}. Pour cela, il lui faut des âmes signées dans la région, le sceau de l'abbaye brisé, et ta signature."
+ },
+ "evenements": [
+  {
+   "id": "arrivee",
+   "acte": 1,
+   "jours": [
+    2,
+    3
+   ],
+   "requiert": [],
+   "interdit": [],
+   "cause": null,
+   "quete": null,
+   "annonce": [
+    "Une nouvelle boutique a ouvert à {VILLE} : {COMPTOIR}. On y trouve tout, et le marchand ne demande jamais d'or.",
+    "Ce matin, {COMPTOIR} était là, entre la forge et le puits. Personne ne l'a vue se construire."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "marchand_arrive"
+     ],
+     "effets": {},
+     "textes": [
+      "Les clients sortent de chez {DIABLE} en souriant. Ils ne se souviennent pas de ce qu'ils ont payé.",
+      "{DIABLE} te salue depuis sa porte, comme un vieil ami."
+     ]
+    }
+   }
+  },
+  {
+   "id": "premier_pacte",
+   "acte": 1,
+   "jours": [
+    3,
+    6
+   ],
+   "requiert": [
+    "marchand_arrive"
+   ],
+   "interdit": [],
+   "cause": "{DIABLE} fait des affaires à {VILLE}",
+   "quete": null,
+   "annonce": [
+    "{DIABLE} t'attend. « 200 pièces d'or, tout de suite. En échange, un petit service, plus tard. Rien de terrible. »",
+    "« Tu as l'air d'avoir besoin d'or », dit {DIABLE}. « 200 pièces. Tu me rendras un service un jour. Signe ici. »"
+   ],
+   "choix": {
+    "oui": "Signer (200 po tout de suite)",
+    "non": "Refuser"
+   },
+   "issues": {
+    "gagne": {
+     "faits": [
+      "pacte_or",
+      "pacte_signe"
+     ],
+     "effets": {
+      "force_finale": 0.1,
+      "po": 200
+     },
+     "textes": [
+      "Tu signes. L'encre est chaude. La bourse est lourde.",
+      "La plume griffe le papier. 200 pièces d'or brillent sur le comptoir."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "pacte_or_refuse"
+     ],
+     "effets": {},
+     "textes": [
+      "Tu refuses. {DIABLE} sourit : « Tu reviendras. »",
+      "« Dommage », dit {DIABLE}, et {DIABLE_IL} range la plume sans se presser."
+     ]
+    }
+   }
+  },
+  {
+   "id": "ames_village",
+   "acte": 1,
+   "jours": [
+    5,
+    9
+   ],
+   "requiert": [
+    "marchand_arrive"
+   ],
+   "interdit": [],
+   "cause": "le plan de {DIABLE} : il lui faut des âmes",
+   "quete": {
+    "type": "parler",
+    "taille": "petite",
+    "mecanique": "aller à VILLAGE ; test de Persuasion DD 13 pour convaincre les villageois de brûler leurs contrats (ou combat contre les diablotins qui les gardent, au choix)",
+    "titre": [
+     "Les contrats {DE_VILLAGE}",
+     "Des signatures en échange de rien"
+    ],
+    "offre": [
+     "Tout {VILLAGE} a signé chez ce marchand. Pour une vache, un manteau, une nuit sans cauchemar. Faites-leur brûler ces papiers.",
+     "Les gens {DE_VILLAGE} signent n'importe quoi. Allez leur parler avant qu'il soit trop tard."
+    ]
+   },
+   "annonce": [
+    "À {VILLAGE}, les gens échangent des signatures contre des cadeaux.",
+    "{DIABLE} a visité {VILLAGE}. Tout le monde y a reçu un cadeau."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "ames_dejouees",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Les contrats brûlent sur la place {DE_VILLAGE}. La fumée sent le soufre.",
+      "Tu convaincs les villageois. Ils jettent les papiers au feu, un par un."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "ames_obtenues",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Les villageois gardent leurs contrats. Ils ne veulent pas rendre leurs cadeaux.",
+      "Personne ne t'écoute. {VILLAGE} appartient déjà un peu à {DIABLE}."
+     ]
+    }
+   },
+   "groupe": "ames"
+  },
+  {
+   "id": "ames_route",
+   "acte": 1,
+   "jours": [
+    5,
+    9
+   ],
+   "requiert": [
+    "marchand_arrive"
+   ],
+   "interdit": [],
+   "cause": "le plan de {DIABLE} : il lui faut des âmes",
+   "quete": {
+    "type": "chasser",
+    "taille": "petite",
+    "mecanique": "combat contre un groupe de diablotins posé sur ROUTE, qui porte les contrats signés",
+    "titre": [
+     "Les porteurs de contrats",
+     "Une sacoche de signatures"
+    ],
+    "offre": [
+     "Des petits êtres cornus emportent une sacoche de contrats par {ROUTE}. Prenez-la.",
+     "Chaque nuit, des diablotins passent par {ROUTE} avec les signatures de la région. Arrêtez-les."
+    ]
+   },
+   "annonce": [
+    "Des diablotins passent la nuit sur {ROUTE}.",
+    "On a vu des créatures cornues sur {ROUTE}, chargées de rouleaux."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "ames_dejouees",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Tu prends la sacoche et tu la jettes au feu. Les contrats hurlent en brûlant.",
+      "Les diablotins s'enfuient. Les signatures de la région partent en fumée."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "ames_obtenues",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Les diablotins disparaissent dans un nuage de soufre, avec la sacoche.",
+      "Tu arrives trop tard. Les contrats sont déjà chez {DIABLE}."
+     ]
+    }
+   },
+   "groupe": "ames"
+  },
+  {
+   "id": "soufre",
+   "acte": 1,
+   "jours": [
+    7,
+    10
+   ],
+   "requiert": [
+    "marchand_arrive"
+   ],
+   "interdit": [],
+   "cause": "{DIABLE} attire trop de clients",
+   "quete": null,
+   "annonce": [
+    "{ALLIE_NOM}, {ALLIE_FONCTION}, t'arrête dans la rue. « {DIABLE} sent le soufre. Je sais ce que ça veut dire. »",
+    "{ALLIE_NOM}, {ALLIE_FONCTION}, a suivi {DIABLE} une nuit. {ALLIE_ILM} est revenu{ALLIE_E} pâle comme un mort."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "diable_connu",
+      "allie_connu"
+     ],
+     "effets": {},
+     "textes": [
+      "Tu sais ce qu'est {DIABLE}. {ALLIE_NOM} veut t'aider à chasser {DIABLE}.",
+      "Un diable. À {VILLE}. Et la moitié de la ville a déjà signé."
+     ]
+    }
+   }
+  },
+  {
+   "id": "vivres",
+   "acte": 2,
+   "jours": [
+    10,
+    14
+   ],
+   "requiert": [
+    "diable_connu"
+   ],
+   "interdit": [],
+   "cause": "tu sais qui est {DIABLE}, et {DIABLE} le sait",
+   "quete": null,
+   "annonce": [
+    "Les greniers de {VILLE} pourrissent, d'un coup. {DIABLE} passe la tête par la porte : « 40 vivres, ce soir. Une signature, c'est tout. »",
+    "La rouille noire a touché les récoltes. {DIABLE} propose de remplir les greniers. « Tu connais mon prix. »"
+   ],
+   "choix": {
+    "oui": "Signer (40 vivres)",
+    "non": "Refuser (20 vivres perdus)"
+   },
+   "issues": {
+    "gagne": {
+     "faits": [
+      "pacte_vivres",
+      "pacte_signe"
+     ],
+     "effets": {
+      "force_finale": 0.1,
+      "nourriture": 40
+     },
+     "textes": [
+      "Tu signes. Au matin, les greniers débordent. Le pain a un drôle de goût.",
+      "Les greniers sont pleins. Personne n'ose demander d'où vient le grain."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "pacte_vivres_refuse"
+     ],
+     "effets": {
+      "nourriture": -20
+     },
+     "textes": [
+      "Tu refuses. La ville se serre la ceinture, et elle tient.",
+      "Pas de pacte. On jette le grain pourri, et on rationne."
+     ]
+    }
+   }
+  },
+  {
+   "id": "sceau",
+   "acte": 2,
+   "jours": [
+    11,
+    18
+   ],
+   "requiert": [
+    "diable_connu"
+   ],
+   "interdit": [],
+   "cause": "le plan de {DIABLE} : le sceau",
+   "quete": {
+    "type": "explorer",
+    "taille": "moyenne",
+    "mecanique": "site à salles {A_ABBAYE} : défendre le sceau contre les fidèles du diable (2 combats) ; 4 jours",
+    "titre": [
+     "Le sceau de l'abbaye",
+     "Ce qui l'empêche d'entrer"
+    ],
+    "offre": [
+     "Un vieux sceau, {A_ABBAYE}, empêche les diables d'entrer en ville sous leur vraie forme. Ses fidèles vont le briser.",
+     "Si le sceau {DE_ABBAYE} tombe, {DIABLE} n'aura plus besoin de se déguiser. Protégez-le."
+    ]
+   },
+   "annonce": [
+    "Des fidèles de {DIABLE} marchent vers {ABBAYE}.",
+    "Les cloches {DE_ABBAYE} ont sonné toutes seules, cette nuit."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "sceau_dejoue",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Le sceau tient. {DIABLE} devra rester déguisé{DIABLE_E}.",
+      "Tu chasses les fidèles. Le sceau brille comme au premier jour."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "sceau_obtenu",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Le sceau est brisé. {DIABLE} n'a plus besoin de masque.",
+      "La pierre se fend. Quelque part en ville, {DIABLE} éclate de rire."
+     ]
+    }
+   }
+  },
+  {
+   "id": "vrai_nom",
+   "acte": 2,
+   "jours": [
+    13,
+    22
+   ],
+   "requiert": [
+    "allie_connu"
+   ],
+   "interdit": [],
+   "cause": "{ALLIE_NOM} veut chasser {DIABLE}",
+   "quete": {
+    "type": "parler",
+    "taille": "moyenne",
+    "mecanique": "parler à 3 PNJ (le donneur, l'allié, l'aubergiste), puis un test d'Arcanes ou d'Histoire DD 14 avant le jour 22",
+    "titre": [
+     "Le vrai nom",
+     "Ce que le diable cache"
+    ],
+    "offre": [
+     "Un diable qui entend son vrai nom perd la moitié de son pouvoir. Aidez-moi à le trouver.",
+     "Son vrai nom est quelque part dans les vieux registres. Et dans la mémoire de ceux qui l'ont croisé avant nous."
+    ],
+    "indices": {
+     "_regle": "pendant la quête, chaque PNJ interrogé dit une phrase à la place de son dialogue",
+     "donneur": [
+      "Mon grand-père parlait d'un marchand qui ne vieillissait pas. Il avait un autre nom, à l'époque.",
+      "{DIABLE_ILM} signe toujours d'une main, et compte de l'autre."
+     ],
+     "allie": [
+      "Les registres de l'abbaye parlent d'un diable chassé il y a cent ans. Il manque une page.",
+      "Le nom est en trois syllabes. J'en ai deux."
+     ],
+     "aubergiste": [
+      "{DIABLE_ILM} vient boire ici, parfois. {DIABLE_ILM} ne paie jamais, mais {DIABLE_IL} laisse toujours un pourboire.",
+      "Un soir, ivre, {DIABLE_IL} a dit qu'{DIABLE_IL} détestait son nom. Je n'ai pas tout compris."
+     ]
+    }
+   },
+   "annonce": [
+    "{ALLIE_NOM} cherche le vrai nom de {DIABLE}.",
+    "{ALLIE_NOM} a trouvé une piste dans les registres."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "nom_connu"
+     ],
+     "effets": {
+      "force_finale": -0.2
+     },
+     "textes": [
+      "Tu as son vrai nom. Tu ne le dis à personne, pas encore.",
+      "Trois syllabes. En les prononçant tout bas, tu sens la pièce se refroidir."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "nom_cherche"
+     ],
+     "effets": {},
+     "textes": [
+      "La page manque toujours. Le nom reste un secret.",
+      "Tu n'as que deux syllabes. Ça ne suffit pas."
+     ]
+    }
+   }
+  },
+  {
+   "id": "lame",
+   "acte": 2,
+   "jours": [
+    15,
+    22
+   ],
+   "requiert": [
+    "diable_connu"
+   ],
+   "interdit": [],
+   "cause": "{DIABLE} veut ta signature",
+   "quete": null,
+   "annonce": [
+    "« Tu vas en avoir besoin », dit {DIABLE} en posant une épée noire sur le comptoir. « Elle ne rate jamais. Une signature. »",
+    "{DIABLE} t'offre une lame forgée en enfer. Elle chante quand on la tire. « Pour la route. Tu signes ? »"
+   ],
+   "choix": {
+    "oui": "Signer (une épée infernale +1)",
+    "non": "Refuser"
+   },
+   "issues": {
+    "gagne": {
+     "faits": [
+      "pacte_lame",
+      "pacte_signe"
+     ],
+     "effets": {
+      "force_finale": 0.1
+     },
+     "textes": [
+      "Tu signes. La lame est légère, et elle a soif.",
+      "L'épée est à toi. Le soir, elle murmure le nom de {DIABLE}."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "pacte_lame_refuse"
+     ],
+     "effets": {},
+     "textes": [
+      "Tu repousses l'épée. Elle grince sur le bois.",
+      "« Une autre fois », dit {DIABLE}, et l'épée disparaît."
+     ]
+    }
+   },
+   "groupe": "tentation"
+  },
+  {
+   "id": "guerison",
+   "acte": 2,
+   "jours": [
+    15,
+    22
+   ],
+   "requiert": [
+    "diable_connu"
+   ],
+   "interdit": [],
+   "cause": "{DIABLE} veut ta signature",
+   "quete": null,
+   "annonce": [
+    "Un de tes héros tousse du sang depuis trois jours. {DIABLE} sourit : « Je peux arranger ça. Une signature. »",
+    "« Ton ami est malade », dit {DIABLE}. « Les prêtres ne peuvent rien. Moi, si. »"
+   ],
+   "choix": {
+    "oui": "Signer (le héros guérit tout de suite)",
+    "non": "Refuser (une semaine affaibli)"
+   },
+   "issues": {
+    "gagne": {
+     "faits": [
+      "pacte_guerison",
+      "pacte_signe"
+     ],
+     "effets": {
+      "force_finale": 0.1
+     },
+     "textes": [
+      "Tu signes. Au matin, la toux a disparu. La cicatrice sur le contrat, non.",
+      "Ton héros guérit d'un coup, avec un rêve de feu dans la tête."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "pacte_guerison_refuse"
+     ],
+     "effets": {},
+     "textes": [
+      "Tu refuses. Il faudra une semaine de repos, mais ton héros guérira.",
+      "Pas de pacte. Ton héros guérira lentement, mais il guérira."
+     ]
+    }
+   },
+   "groupe": "tentation"
+  },
+  {
+   "id": "signataire",
+   "acte": 2,
+   "jours": [
+    16,
+    24
+   ],
+   "requiert": [
+    "ames_obtenues"
+   ],
+   "interdit": [],
+   "cause": "la région a signé chez {DIABLE}",
+   "quete": null,
+   "annonce": [
+    "{SIGNATAIRE_NOM}, {SIGNATAIRE_FONCTION}, vient te supplier. Son contrat arrive à terme dans trois jours. « Prenez ma dette, je vous en prie. »",
+    "{SIGNATAIRE_NOM} a signé chez {DIABLE} pour sauver sa famille. Le diable vient chercher son dû. {SIGNATAIRE_ILM} te demande de prendre sa place."
+   ],
+   "choix": {
+    "oui": "Reprendre sa dette",
+    "non": "Refuser"
+   },
+   "issues": {
+    "gagne": {
+     "faits": [
+      "dette_reprise",
+      "pacte_signe"
+     ],
+     "effets": {
+      "force_finale": 0.05
+     },
+     "textes": [
+      "Tu signes à sa place. {SIGNATAIRE_NOM} pleure de soulagement.",
+      "La dette est à toi. {SIGNATAIRE_NOM} te doit plus que la vie."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "signataire_perdu"
+     ],
+     "effets": {
+      "habitants": -1
+     },
+     "textes": [
+      "Tu refuses. Trois jours plus tard, {SIGNATAIRE_NOM} a disparu.",
+      "Personne ne revoit {SIGNATAIRE_NOM}. Sa porte est restée ouverte."
+     ]
+    }
+   }
+  },
+  {
+   "id": "comptoir",
+   "acte": 2,
+   "jours": [
+    20,
+    27
+   ],
+   "requiert": [
+    "diable_connu",
+    "pacte_signe"
+   ],
+   "interdit": [],
+   "cause": "tu as signé, et tu le regrettes",
+   "quete": {
+    "type": "explorer",
+    "taille": "petite",
+    "mecanique": "entrer de nuit dans COMPTOIR (test de Discrétion DD 14, ou combat contre ses gardiens) et voler le registre des contrats",
+    "titre": [
+     "Le registre",
+     "Voler le voleur"
+    ],
+    "offre": [
+     "Tous ses contrats sont dans un registre, au fond de sa boutique. Volez-le, et vos signatures ne vaudront plus rien.",
+     "La nuit, {DIABLE_IL} dort, si un diable dort. C'est le moment."
+    ]
+   },
+   "annonce": [
+    "{ALLIE_NOM} a vu où {DIABLE} range ses contrats.",
+    "Une idée folle : voler {DIABLE} dans sa propre boutique."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "registre_vole"
+     ],
+     "effets": {
+      "force_finale": -0.2
+     },
+     "textes": [
+      "Tu as le registre. Ta signature y est, et tu l'arraches.",
+      "Tu ressors avec le registre sous le bras. Les pages brûlent quand tu les touches, mais tu tiens bon."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "registre_garde"
+     ],
+     "effets": {
+      "force_finale": 0.05
+     },
+     "textes": [
+      "{DIABLE} t'attendait. « Tu voulais quelque chose ? »",
+      "Les gardiens te jettent dehors. {DIABLE} ajoute une ligne à ta dette."
+     ]
+    }
+   }
+  }
+ ],
+ "finale": {
+  "jour": 30,
+  "annonce_jours_avant": 7,
+  "mecanique": "le jour du paiement : {DIABLE} vient réclamer sa dette. Combat dans COMPTOIR contre {DIABLE} et ses diablotins (si sceau_obtenu : sous sa vraie forme, en ville). Victoire si {DIABLE} est vaincu{DIABLE_E} : tous les contrats brûlent. Si le joueur paie (fin « accord ») : il perd le double de ce que chaque pacte lui a donné (Proposé)",
+  "force_base": 0.8,
+  "force_min": 0.6,
+  "force_max": 1.6,
+  "mots_force": {
+   "_regle": "mot affiché pour ta dette",
+   "seuils": [
+    [
+     0.75,
+     "Sans prise sur toi"
+    ],
+    [
+     0.95,
+     "Légère"
+    ],
+    [
+     1.15,
+     "Lourde"
+    ],
+    [
+     1.35,
+     "Écrasante"
+    ],
+    [
+     9,
+     "Sans fond"
+    ]
+   ]
+  },
+  "reference_force": "1,0 = rencontre « difficile » pour le groupe au jour 30 ; base 0,8 parce que la force monte surtout avec les pactes ; Proposé, à caler avec [02]",
+  "annonce": [
+   "Une lettre glissée sous ta porte : « Dans {jours} jours, je passerai chercher ce qui m'est dû. Avec affection, {DIABLE}. »",
+   "Toutes les horloges de {VILLE} se sont arrêtées sur minuit. Dans {jours} jours, {DIABLE} viendra encaisser."
+  ],
+  "choix": {
+   "oui": "Refuser de payer : affronter {DIABLE}",
+   "non": "Payer ta dette"
+  },
+  "raisons": {
+   "pacte_or": "tu lui dois 200 pièces d'or, et plus encore",
+   "pacte_vivres": "tu as mangé son grain",
+   "pacte_lame": "son épée est à ta ceinture",
+   "pacte_guerison": "un de tes héros lui doit la santé",
+   "dette_reprise": "tu as repris la dette de {SIGNATAIRE_NOM}",
+   "ames_obtenues": "la région lui appartient déjà un peu",
+   "ames_dejouees": "les contrats de la région ont brûlé",
+   "sceau_obtenu": "le sceau est brisé : {DIABLE} viendra sous sa vraie forme",
+   "sceau_dejoue": "le sceau tient : {DIABLE} reste déguisé{DIABLE_E}",
+   "nom_connu": "tu connais son vrai nom",
+   "registre_vole": "tu as volé son registre",
+   "registre_garde": "{DIABLE} t'a pris la main dans le sac"
+  },
+  "veille": [
+   "Demain, minuit sonnera pour de bon. Personne ne dort à {VILLE}.",
+   "Les chandelles brûlent bleu, cette nuit. Demain, on paie."
+  ],
+  "fins": {
+   "victoire": {
+    "journal": [
+     "{DIABLE} est vaincu{DIABLE_E}. Les contrats brûlent.",
+     "{COMPTOIR} n'est plus qu'une boutique vide."
+    ],
+    "epilogue": [
+     "Dans toute la région, des papiers prennent feu tout seuls. Les gens respirent sans savoir pourquoi. Le chapitre est terminé.",
+     "Au matin, la boutique a disparu. Il ne reste qu'une odeur de soufre, et ta signature, libre. Le chapitre est terminé."
+    ]
+   },
+   "defaite": {
+    "_regle": "Proposé, même règle que la horde : la ville est pillée mais gardée ({DIABLE} prend le double de ses cadeaux, en or et en réserves, puis s'en va)",
+    "journal": [
+     "{DIABLE} a gagné.",
+     "Tu n'as pas pu déchirer les contrats."
+    ],
+    "epilogue": [
+     "{DIABLE} prend son dû, et un peu plus, puis referme sa boutique en sifflant. {VILLE_M} est appauvrie, mais elle est à toi. Ce chapitre est perdu.",
+     "Les coffres sont vides et les greniers aussi. {DIABLE} est parti{DIABLE_E}, pour l'instant. Ce chapitre est perdu, mais rien n'est fini."
+    ],
+    "epilogue_nomade": [
+     "{DIABLE} prend son dû dans ta bourse et dans ton sac, puis referme sa boutique en sifflant. Ce chapitre est perdu.",
+     "Ta bourse est vide, ton sac aussi. {DIABLE} est parti{DIABLE_E}, pour l'instant. Ce chapitre est perdu, mais rien n'est fini."
+    ]
+   },
+   "accord": {
+    "journal": [
+     "Tu paies ta dette.",
+     "{DIABLE} encaisse, et te serre la main."
+    ],
+    "epilogue": [
+     "« Un plaisir de faire affaire avec toi », dit {DIABLE}. La boutique disparaît, et ta bourse avec elle.",
+     "Tu as payé jusqu'au dernier sou. {DIABLE} s'en va, et promet de revenir, un jour."
+    ],
+    "effet": "le joueur perd le double de ce que chaque pacte lui a donné (or, vivres ; l'épée infernale disparaît) ; aucun combat (Proposé)"
+   }
+  }
+ },
+ "pnj_suivi": "allie",
+ "dialogues": {
+  "_regle": "comme la horde ; le diable tutoie, les autres vouvoient le groupe",
+  "allie": [
+   [
+    [
+     "nom_connu",
+     "registre_vole"
+    ],
+    [
+     "Son nom et son registre. Il ne lui reste que son sourire."
+    ]
+   ],
+   [
+    [
+     "nom_connu"
+    ],
+    [
+     "Ne dites jamais son nom à voix haute. Pas avant le dernier jour.",
+     "Trois syllabes. Elles me brûlent la langue."
+    ]
+   ],
+   [
+    [
+     "dette_reprise"
+    ],
+    [
+     "Vous avez pris la dette de {SIGNATAIRE_NOM}. C'est la chose la plus noble et la plus bête que j'aie vue."
+    ]
+   ],
+   [
+    [
+     "pacte_lame"
+    ],
+    [
+     "Cette épée vous regarde. Je n'aime pas ça.",
+     "Rangez cette lame quand vous me parlez, s'il vous plaît."
+    ]
+   ],
+   [
+    [
+     "pacte_signe"
+    ],
+    [
+     "Vous avez signé. Je ne vous juge pas. Mais on va devoir réparer ça.",
+     "Combien de fois avez-vous signé ? Ne mentez pas, je sens le soufre sur vos mains."
+    ]
+   ],
+   [
+    [
+     "allie_connu"
+    ],
+    [
+     "Vous n'avez rien signé ? Bien. Continuez comme ça.",
+     "{DIABLE_ILM} viendra vous voir. {DIABLE_ILM} vient toujours."
+    ]
+   ],
+   [
+    [],
+    null
+   ]
+  ],
+  "donneur": [
+   [
+    [
+     "signataire_perdu"
+    ],
+    [
+     "{SIGNATAIRE_NOM} a disparu. On dit que vous auriez pu l'aider."
+    ]
+   ],
+   [
+    [
+     "pacte_vivres"
+    ],
+    [
+     "Le pain est bon. Trop bon. Je n'en mange plus."
+    ]
+   ],
+   [
+    [
+     "ames_obtenues"
+    ],
+    [
+     "Ma voisine a signé pour une robe. Elle ne dort plus."
+    ]
+   ],
+   [
+    [
+     "marchand_arrive"
+    ],
+    [
+     "Vous êtes allés chez le nouveau marchand ? Il a de ces choses…",
+     "{DIABLE_ILM} m'a offert un ruban. Juste comme ça."
+    ]
+   ],
+   [
+    [],
+    [
+     "Rien de neuf, à part la boutique.",
+     "Les affaires vont mal. Enfin, pas pour tout le monde."
+    ]
+   ]
+  ],
+  "diable": [
+   [
+    [
+     "nom_connu"
+    ],
+    [
+     "Tu as l'air de savoir quelque chose. Tu devrais l'oublier."
+    ]
+   ],
+   [
+    [
+     "registre_vole"
+    ],
+    [
+     "Tu m'as volé. Je suis presque fier{DIABLE_E} de toi."
+    ]
+   ],
+   [
+    [
+     "pacte_signe"
+    ],
+    [
+     "Ah, mon client préféré ! Encore un petit quelque chose ?",
+     "Ta signature est très belle, tu sais. J'en voudrais une autre."
+    ]
+   ],
+   [
+    [],
+    [
+     "Tout le monde finit par signer. Les malins signent tôt.",
+     "Je ne vends rien. J'aide, c'est tout."
+    ]
+   ]
+  ]
+ },
+ "marqueurs": "{ABBAYE} {ABBAYE_M} {ALLIE_E} {ALLIE_FONCTION} {ALLIE_IL} {ALLIE_ILM} {ALLIE_NOM} {A_ABBAYE} {A_COMPTOIR} {A_VILLAGE} {A_VILLE} {COMPTOIR} {COMPTOIR_M} {DE_ABBAYE} {DE_COMPTOIR} {DE_VILLAGE} {DE_VILLE} {DIABLE} {DIABLE_E} {DIABLE_IL} {DIABLE_ILM} {ROUTE} {SIGNATAIRE_E} {SIGNATAIRE_FONCTION} {SIGNATAIRE_IL} {SIGNATAIRE_ILM} {SIGNATAIRE_NOM} {VILLAGE} {VILLAGE_M} {VILLE} {VILLE_M} {jours} ; les noms de lieux viennent avec leur article ; A_/DE_ = forme contractée ; _M = majuscule (début de phrase)"
+}

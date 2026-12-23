@@ -108,7 +108,7 @@ static func a_parler(partie: Partie) -> Dictionary:
 	for q: Dictionary in h.quetes:
 		if q["statut"] != "en_cours":
 			continue
-		if q["etape"] == "convaincre" and partie.position == h.lieux.get("clan") and not (q["tests"] as Dictionary).has("convaincre"):
+		if q["etape"] == "convaincre" and partie.position == QuetesHistoire.case_du_test(h, q) and not (q["tests"] as Dictionary).has("convaincre"):
 			return {"genre": "convaincre", "quete": str(q["id"])}
 		if q["etape"] == "enqueter" and partie.position == h.lieux.get("base"):
 			return {"genre": "enquete", "quete": str(q["id"])}

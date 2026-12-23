@@ -280,7 +280,11 @@ func commencer() -> void:
 	for c in combattants:
 		var cle := String(c.fiche_id) if c.camp == Combattant.MONSTRES and c.fiche_id != &"" else c.id
 		if not jets.has(cle):
-			jets[cle] = flux.de(20) + c.modificateur_de("dexterite")
+			var de := flux.de(20)
+			# Athlète remarquable (Champion, D&D 2024) : avantage à l'initiative.
+			if c.capacite(&"capacites-champion-athlete-remarquable") != null:
+				de = maxi(de, flux.de(20))
+			jets[cle] = de + c.modificateur_de("dexterite")
 		c.initiative = jets[cle] + c.bonus_initiative
 	# Don Tacticien : les alliés à 9 m (6 cases) ou moins gagnent +1 (fil [03], Proposé (provisoire)).
 	for t in combattants:
@@ -559,7 +563,11 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 					continue
 				var reussie := flux.reussite(chance)
 				_noter("%s : sauvegarde de %s DD %d (%d %%) %s." % [cible.nom, stat, dd, chance, "réussie" if reussie else "ratée"])
-				var montant := degats / 2 if reussie and bool(fiche.valeur("moitie_si_reussite", false)) else (0 if reussie else degats)
+				# Tour de magie puissant (Évocation, D&D 2024) : un tour de magie fait la moitié des dégâts
+				# sur une sauvegarde réussie.
+				var moitie := bool(fiche.valeur("moitie_si_reussite", false)) or (int(fiche.valeur("niveau", 1)) == 0 \
+					and c.capacite(&"capacites-evocation-tour-de-magie-puissant") != null)
+				var montant := degats / 2 if reussie and moitie else (0 if reussie else degats)
 				if montant > 0:
 					infliger_degats(cible, montant, type_degats, false, c)
 				var etat := str(fiche.valeur("etat_inflige", ""))
@@ -776,7 +784,10 @@ func _lancer_soin_ou_renfort(c: Combattant, fiche: FicheData, case_visee: Vector
 		return false
 	if _sort_de_soin(fiche):
 		var des: Dictionary = fiche.valeur("des", {})
-		soigner(cible, flux.des(int(des.get("nombre", 0)), int(des.get("faces", 1)), int(des.get("bonus", 0))) + c.modificateur_de(c.carac_incantation))
+		# Disciple de la vie (Domaine de la Vie) : + 2 + niveau du sort pour un sort de soin de niveau 1 ou plus.
+		var disciple := 2 + int(fiche.valeur("niveau", 1)) if int(fiche.valeur("niveau", 1)) >= 1 \
+			and c.capacite(&"capacites-vie-disciple-de-la-vie") != null else 0
+		soigner(cible, flux.des(int(des.get("nombre", 0)), int(des.get("faces", 1)), int(des.get("bonus", 0))) + c.modificateur_de(c.carac_incantation) + disciple)
 		return true
 	var briques := (fiche.valeur("effets", []) as Array).filter(func(b: Dictionary) -> bool: return b.get("brique") == "modificateur")
 	if briques.is_empty():
@@ -1491,6 +1502,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 	if reduction < 1.0:
 		degats = floori(degats * reduction)
 	var debout_avant := cible.est_debout()
+	var blesse_avant := cible.pv < cible.pv_max
 	var non_magique := bool(attaque.get("arme", false)) and not str(attaque.get("qualite", "")).contains("magi") \
 		and int(attaque.get("enchantement", 0)) == 0
 	resultat["degats"] = infliger_degats(cible, degats, str(attaque["type"]), critique, a, non_magique)
@@ -1499,6 +1511,13 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 		var des_marque: Vector3i = a.marque["des"]
 		resultat["degats"] = int(resultat["degats"]) + infliger_degats(cible,
 			flux.des(des_marque.x * (2 if critique else 1), des_marque.y, des_marque.z), str(a.marque["type"]), critique, a)
+	# Proie du chasseur, Tueur de colosses (Chasseur, D&D 2024) : 1d8 de plus, une fois par tour,
+	# contre une cible déjà blessée (Proposé (provisoire), fil [06] : option jouée d'office).
+	if blesse_avant and bool(attaque.get("arme", false)) and cible.est_present() and cible.pv > 0 \
+			and a.capacite(&"capacites-chasseur-proie-du-chasseur") != null and not a.deja_ce_tour.has("tueur_de_colosses"):
+		a.deja_ce_tour["tueur_de_colosses"] = true
+		resultat["degats"] = int(resultat["degats"]) + infliger_degats(cible, flux.des(2 if critique else 1, 8), str(attaque["type"]), critique, a, non_magique)
+		_noter("%s : Tueur de colosses." % a.nom)
 	# Dégâts « plus » de la fiche SRD 5.2 (poison de l'araignée…) : un second instant.
 	if attaque.has("degats_plus") and cible.est_present() and cible.pv > 0:
 		var plus: Dictionary = attaque["degats_plus"]
@@ -1673,6 +1692,8 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 			return subis
 	cible.pv -= subis
 	evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
+	if cible.pv <= 0:
+		_benediction_du_tenebreux(cible, source)
 	if cible.camp == Combattant.MONSTRES:
 		_tester_le_repli(cible)
 	if cible.pv <= 0:
@@ -1691,6 +1712,20 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 		else:
 			_mourir(cible, "Tué par %s" % (source.nom if source else "un coup"))
 	return subis
+
+
+## Bénédiction du ténébreux (Fiélon, D&D 2024) : un ennemi tombe à 0 PV par l'occultiste, ou à
+## 2 cases de lui : PV temporaires = Charisme + niveau D&D (1 au moins), sans cumul.
+func _benediction_du_tenebreux(tombe: Combattant, source: Combattant) -> void:
+	for o in combattants:
+		if o.camp == tombe.camp or not o.est_debout() or o.capacite(&"capacites-fielon-benediction-du-tenebreux") == null:
+			continue
+		if o != source and distance_entre(o, tombe) > 2:
+			continue
+		var gain := maxi(1, o.modificateur_de("charisme") + RegleReussite.niveau_dnd(o.niveau))
+		if gain > o.pv_temporaires:
+			o.pv_temporaires = gain
+			_noter("%s : Bénédiction du ténébreux, %d PV temporaires." % [o.nom, gain])
 
 
 func soigner(cible: Combattant, montant: int) -> void:

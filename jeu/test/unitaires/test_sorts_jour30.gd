@@ -83,3 +83,69 @@ func test_manifestations_de_l_occultiste() -> void:
 	combat.infliger_degats(h, 10, "tranchant", false, null)
 	assert_eq(h.pv, pv - 3)
 	assert_eq(h.pv_temporaires, 0)
+
+
+func _heros(classe: String, niveau: int) -> Partie:
+	var partie := Partie.lancer(Lancement.new(31, {"nom": "Ash", "espece": "especes-humain",
+		"classe": classe, "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), catalogue)
+	var p: Personnage = partie.groupe[0]
+	p.niveau = niveau
+	p.caracteristiques["charisme"] = 16
+	return partie
+
+
+func _combat_de(partie: Partie, monstres: int = 1) -> Combat:
+	var combat := Combat.preparer(GrilleCarree.new(20, 20), partie.groupe, [{"fiche": "monstres-gobelin", "nombre": monstres}],
+		Hasard.flux(5, "combat", [1]), catalogue, partie.reglages)
+	combat.heros()[0].case = Vector2i(5, 5)
+	var x := 6
+	for c in _gobelins(combat):
+		c.case = Vector2i(x, 5)
+		x += 1
+	return combat
+
+
+func test_tueur_de_colosses() -> void:
+	var combat := _combat_de(_heros("classes-rodeur", 11))
+	var h := combat.heros()[0]
+	assert_not_null(h.capacite(&"capacites-chasseur-proie-du-chasseur"), "Chasseur au niveau D&D 3")
+	var g := _gobelins(combat)[0]
+	g.pv_max = 500
+	g.pv = 500
+	var coup := {"nom": "Arc", "bonus": 40, "des": Vector3i(0, 1, 1), "portee": 1, "type": "perforant", "qualite": "", "arme": true}
+	var r := combat._resoudre_attaque(h, g, coup)
+	assert_eq(500 - g.pv, int(r["degats"]))
+	var pv := g.pv
+	r = combat._resoudre_attaque(h, g, coup)
+	assert_gt(pv - g.pv, 1, "cible blessée : 1d8 de plus")
+	pv = g.pv
+	combat._resoudre_attaque(h, g, coup)
+	assert_eq(pv - g.pv, 1, "une fois par tour")
+
+
+func test_benediction_du_tenebreux() -> void:
+	var combat := _combat_de(_heros("classes-occultiste-warlock", 11))
+	var h := combat.heros()[0]
+	h.pv_temporaires = 0
+	var g := _gobelins(combat)[0]
+	combat.infliger_degats(g, 999, "force", false, h)
+	assert_eq(h.pv_temporaires, 3 + 3, "Charisme + niveau D&D")
+
+
+func test_disciple_de_la_vie() -> void:
+	var partie := _heros("classes-clerc", 11)
+	var combat := _combat_de(partie)
+	var h := combat.heros()[0]
+	h.pv_max = 500
+	h.pv = 1
+	assert_true(combat._lancer_soin_ou_renfort(h, catalogue.fiche(&"sorts-mot-de-guerison"), h.case))
+	assert_gte(h.pv - 1, 1 + 2 + 1 + h.modificateur_de("sagesse"), "dé + Sagesse + 2 + niveau du sort")
+
+
+func test_athlete_remarquable_et_tour_de_magie_puissant() -> void:
+	var combat := _combat_de(_heros("classes-guerrier", 11))
+	assert_not_null(combat.heros()[0].capacite(&"capacites-champion-athlete-remarquable"))
+	combat.commencer()
+	assert_eq(combat.ordre.size(), 2)
+	var mage := _combat_de(_heros("classes-magicien", 11)).heros()[0]
+	assert_not_null(mage.capacite(&"capacites-evocation-tour-de-magie-puissant"), "Évocation au niveau D&D 3")

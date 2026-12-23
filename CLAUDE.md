@@ -25,7 +25,7 @@ Depuis `jeu/` :
 godot --headless --import --path .
 godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://test/unitaires -ginclude_subdirs -gexit
 ```
-Un seul script : ajouter `-gselect=test_marche.gd`. Suite complète ≈ 9 min (460 tests au 23 déc.) : la lancer avant chaque fusion.
+Un seul script : ajouter `-gselect=test_marche.gd`. Suite complète ≈ 9 min (466 tests au 23 déc.) : la lancer avant chaque fusion.
 
 ## Importer un nouvel export de l'app
 Copier l'export dans `jeu/donnees/app/fiches-app.json`, puis `godot --headless --path jeu -s res://outils/importer_fiches_cli.gd` (depuis la racine du dépôt).

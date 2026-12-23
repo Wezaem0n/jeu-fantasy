@@ -201,7 +201,7 @@
    {
     "id": "marcher",
     "quand": "début de partie, carte affichée",
-    "texte": "Cliquez sur une case pour y marcher. Chaque pas coûte une action, et la journée en compte 4."
+    "texte": "Clique sur une case pour y marcher. Chaque pas coûte une action, et la journée en compte 4."
    },
    {
     "id": "entrer",

@@ -20,7 +20,7 @@ const NOMS_CARACS: Dictionary = {"force": "Force", "dexterite": "Dextérité", "
 
 var partie: Partie
 var message: String = ""
-## Le second choix en cours, par id de don.
+## Le second choix en cours, par « personnage/don » : deux héros peuvent hésiter sur le même don.
 var options_choisies: Dictionary = {}
 
 var _liste: VBoxContainer
@@ -81,39 +81,20 @@ func _ready() -> void:
 
 func _construire() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var fond := ColorRect.new()
-	fond.color = Color(0.12, 0.12, 0.14)
-	fond.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(fond)
-	var marges := MarginContainer.new()
-	marges.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for cote in ["left", "right", "top", "bottom"]:
-		marges.add_theme_constant_override("margin_" + cote, 24)
-	add_child(marges)
-	var colonne := VBoxContainer.new()
-	colonne.add_theme_constant_override("separation", 10)
-	marges.add_child(colonne)
-	var entete := HBoxContainer.new()
-	colonne.add_child(entete)
-	var titre := Label.new()
-	titre.text = "Dons de palier"
-	titre.add_theme_font_size_override("font_size", 24)
-	titre.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	entete.add_child(titre)
-	var fermer := Button.new()
-	fermer.text = "Fermer"
+	var page := ThemeJeu.feuille_pleine("Dons de palier")
+	add_child(page["fond"])
+	var fermer := ThemeJeu.bouton("Fermer", 20)
+	fermer.custom_minimum_size = Vector2(110, 48)
+	fermer.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	fermer.pressed.connect(func() -> void: ferme.emit())
-	entete.add_child(fermer)
-	var aide := Label.new()
-	aide.text = "Aux niveaux 10, 20… 100, chaque personnage choisit un don : +1 à une caractéristique (20 au plus) et un petit effet. Un don pris ne se reprend pas."
-	aide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	colonne.add_child(aide)
-	_message = Label.new()
-	_message.add_theme_color_override("font_color", Color(1, 0.75, 0.4))
-	colonne.add_child(_message)
-	_liste = VBoxContainer.new()
-	_liste.add_theme_constant_override("separation", 12)
-	colonne.add_child(_liste)
+	(page["tete"] as HBoxContainer).add_child(fermer)
+	var corps: VBoxContainer = page["corps"]
+	corps.add_child(ThemeJeu.paragraphe("Aux niveaux 10, 20… 100, chaque personnage choisit un don : +1 à une caractéristique "
+		+ "(20 au plus) et un petit effet. Un don pris ne se reprend pas.", 19, ThemeJeu.TEXTE))
+	_liste = ThemeJeu.colonne(12)
+	corps.add_child(_liste)
+	_message = ThemeJeu.paragraphe("", 20, ThemeJeu.CHOISI)
+	(page["pied"] as HBoxContainer).add_child(_message)
 
 
 func _rafraichir() -> void:
@@ -123,43 +104,37 @@ func _rafraichir() -> void:
 		enfant.queue_free()
 	var attente := a_choisir()
 	if attente.is_empty():
-		var rien := Label.new()
-		rien.text = "Aucun don à choisir pour l'instant."
-		_liste.add_child(rien)
+		_liste.add_child(ThemeJeu.paragraphe("Aucun don à choisir pour l'instant.", 19, ThemeJeu.TEXTE_DOUX))
 	for ligne_attente in attente:
 		var p: Personnage = ligne_attente["personnage"]
 		var pal := DonsPalier.palier(int(ligne_attente["palier"]))
-		var entete := Label.new()
-		entete.text = "%s, niveau %d : palier %d « %s »" % [p.nom, p.niveau, int(pal["niveau"]), pal["titre"]]
-		entete.add_theme_font_size_override("font_size", 18)
-		_liste.add_child(entete)
+		_liste.add_child(ThemeJeu.pointilles())
+		_liste.add_child(ThemeJeu.titre("%s, niveau %d : palier %d « %s »" % [p.nom, p.niveau, int(pal["niveau"]),
+			pal["titre"]], 28, ThemeJeu.TITRE))
 		for don: Dictionary in pal["dons"]:
 			_liste.add_child(_ligne_don(p, don))
 
 
 func _ligne_don(p: Personnage, don: Dictionary) -> VBoxContainer:
-	var boite := VBoxContainer.new()
-	var texte := Label.new()
-	texte.text = "%s (%s) : %s" % [don["nom"], don["caracteristique"], don["effet"]]
-	texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	boite.add_child(texte)
+	var boite := ThemeJeu.colonne(4)
+	boite.add_child(ThemeJeu.paragraphe("%s (%s) : %s" % [don["nom"], don["caracteristique"], don["effet"]], 19, ThemeJeu.TEXTE))
 	var boutons := HFlowContainer.new()
 	boite.add_child(boutons)
 	var id_don := str(don["id"])
+	var cle := "%s/%s" % [p.identifiant, id_don]
 	var options := options_du_don(don)
 	if not options.is_empty():
 		var menu := OptionButton.new()
 		for o in options:
 			var fiche := partie.catalogue.fiche(StringName(o)) if partie.catalogue.a(StringName(o)) else null
 			menu.add_item(fiche.nom if fiche else NOMS_CARACS.get(o, o))
-		options_choisies[id_don] = options[0]
-		menu.item_selected.connect(func(i: int) -> void: options_choisies[id_don] = options[i])
+		options_choisies[cle] = options[0]
+		menu.item_selected.connect(func(i: int) -> void: options_choisies[cle] = options[i])
 		boutons.add_child(menu)
 	for carac in DonsPalier.caracteristiques_possibles(p, don, partie.catalogue):
-		var bouton := Button.new()
-		bouton.text = "+1 %s (%d)" % [NOMS_CARACS.get(carac, carac), int(p.caracteristiques.get(carac, 10))]
+		var bouton := ThemeJeu.bouton("+1 %s (%d)" % [NOMS_CARACS.get(carac, carac), int(p.caracteristiques.get(carac, 10))])
 		bouton.disabled = not DonsPalier.raison_choisir(p, id_don, carac, "x" if not options.is_empty() else "", partie.catalogue).is_empty()
 		var qui := p.identifiant
-		bouton.pressed.connect(func() -> void: choisir(qui, id_don, carac, str(options_choisies.get(id_don, ""))))
+		bouton.pressed.connect(func() -> void: choisir(qui, id_don, carac, str(options_choisies.get(cle, ""))))
 		boutons.add_child(bouton)
 	return boite

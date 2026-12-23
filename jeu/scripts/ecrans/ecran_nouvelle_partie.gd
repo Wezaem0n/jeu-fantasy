@@ -481,19 +481,21 @@ func _etape_peuple() -> Control:
 		c.offset_right = -16
 		c.offset_bottom = -12
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		c.add_child(_buste_du_heros(id, Vector2(0, 230)))
+		c.add_child(_buste_du_heros(id, Vector2(0, 210)))
 		var nom := ThemeJeu.titre(fiche.nom if fiche else String(id), 44, ThemeJeu.TEXTE)
 		nom.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		c.add_child(nom)
-		var ambiance := ThemeJeu.paragraphe(str(textes.get("ambiance", "")), 19, ThemeJeu.TEXTE)
-		ambiance.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		c.add_child(ambiance)
-		for a in TextesPriseEnMain.atouts(id):
-			c.add_child(ThemeJeu.pointilles())
-			c.add_child(ThemeJeu.texte(str(a["nom"]), 19, ThemeJeu.TITRE, true))
-			c.add_child(ThemeJeu.paragraphe(str(a.get("texte", "")), 17, ThemeJeu.TEXTE))
 		for enfant in c.get_children():
 			(enfant as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var description := ThemeJeu.colonne(6)
+		var ambiance := ThemeJeu.paragraphe(str(textes.get("ambiance", "")), 19, ThemeJeu.TEXTE)
+		ambiance.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		description.add_child(ambiance)
+		for a in TextesPriseEnMain.atouts(id):
+			description.add_child(ThemeJeu.pointilles())
+			description.add_child(ThemeJeu.texte(str(a["nom"]), 19, ThemeJeu.TITRE, true))
+			description.add_child(ThemeJeu.paragraphe(str(a.get("texte", "")), 17, ThemeJeu.TEXTE))
+		c.add_child(ThemeJeu.defilement_de_carte(description))
 		b.add_child(c)
 		var support := ThemeJeu.poser_de_travers(b, -1.6 if rang == 0 else 1.6, choisie, Vector2(0, 560))
 		if not choisie:
@@ -713,8 +715,14 @@ func _carte_depart(titre: String, description: String, conseil: String, choisie:
 	for enfant in c.get_children():
 		(enfant as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(c)
-	var hauteur := 300.0 if choisie else 150.0
-	return ThemeJeu.poser_de_travers(b, 0.6 if choisie else -0.5, choisie, Vector2(0, hauteur))
+	var hauteur := 300.0 if choisie else 170.0
+	var support := ThemeJeu.poser_de_travers(b, 0.6 if choisie else -0.5, choisie, Vector2(0, hauteur))
+	if choisie:
+		# Une carte aussi large que la page : agrandie comme les autres, elle mordait sur le titre.
+		b.scale = Vector2.ONE * 1.02
+		b.offset_top = 0.0
+		b.offset_bottom = 0.0
+	return support
 
 
 # --- Morceaux ---------------------------------------------------------------------------

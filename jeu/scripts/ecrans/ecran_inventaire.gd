@@ -172,8 +172,13 @@ func _construire() -> void:
 	haut.add_child(fermer)
 	add_child(haut)
 	_cartes_heros = ThemeJeu.colonne(18)
-	_cartes_heros.position = Vector2(48, 112)
-	add_child(_cartes_heros)
+	# Au-delà de 5 héros, les cartes défilent.
+	var defilement := ScrollContainer.new()
+	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	defilement.position = Vector2(48, 106)
+	defilement.size = Vector2(216, 776)
+	defilement.add_child(_cartes_heros)
+	add_child(defilement)
 	_construire_porte()
 	_construire_sac()
 	_detail = Control.new()
@@ -290,7 +295,7 @@ func _rafraichir_heros() -> void:
 	for enfant in _cartes_heros.get_children():
 		enfant.queue_free()
 	var nombre := partie.groupe.size()
-	var hauteur := clampf((760.0 - 18.0 * (nombre - 1)) / nombre, 120.0, 240.0)
+	var hauteur := clampf((760.0 - 18.0 * (nombre - 1)) / nombre, 146.0, 240.0)
 	for i in nombre:
 		var p := partie.groupe[i]
 		var carte := Button.new()
@@ -304,10 +309,10 @@ func _rafraichir_heros() -> void:
 		c.offset_left = 14
 		c.offset_right = -14
 		c.offset_top = 12
-		c.offset_bottom = -8
+		c.offset_bottom = -14
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var nom_buste := "nain" if p.espece == &"especes-nain" else str(EcranNouvellePartie.BUSTES.get(p.classe, ""))
-		var b := ThemeJeu.buste(nom_buste, ThemeJeu.couleurs_classe(p.classe), Vector2(172, maxf(60.0, hauteur - 106.0)),
+		var b := ThemeJeu.buste(nom_buste, ThemeJeu.couleurs_classe(p.classe), Vector2(172, maxf(50.0, hauteur - 106.0)),
 			ImagesCombat.nom_du_portrait_de(p))
 		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		c.add_child(b)

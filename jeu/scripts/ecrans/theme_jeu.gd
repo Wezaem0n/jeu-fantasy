@@ -134,12 +134,14 @@ static func theme() -> Theme:
 		t.set_color("font_hover_color", genre, TITRE_SUR_BOIS)
 		t.set_color("font_pressed_color", genre, CHOISI)
 		t.set_color("font_focus_color", genre, SUR_BOIS)
-		t.set_color("font_disabled_color", genre, Color(SUR_BOIS_DOUX, 0.5))
+		t.set_color("font_disabled_color", genre, Color(SUR_BOIS, 0.6))
 	t.set_stylebox("normal", "Button", cadre_image("bouton_bois"))
 	t.set_stylebox("hover", "Button", cadre_image("bouton_bois", Color(1.15, 1.1, 1.05)))
 	t.set_stylebox("pressed", "Button", cadre_image("bouton_bois", Color(0.85, 0.85, 0.85)))
-	t.set_stylebox("disabled", "Button", cadre_image("bouton_bois", Color(1, 1, 1, 0.45)))
+	t.set_stylebox("disabled", "Button", cadre_image("bouton_bois", Color(0.75, 0.72, 0.7, 0.8)))
 	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	for etat in ["normal", "hover", "pressed", "disabled", "focus"]:
+		t.set_stylebox(etat, "OptionButton", t.get_stylebox(etat, "Button"))
 	for etat in ["normal", "focus", "read_only"]:
 		t.set_stylebox(etat, "LineEdit", cadre(Color(BOIS, 0.85), BOIS_CLAIR, 6, 1))
 	t.set_color("font_color", "LineEdit", SUR_BOIS)
@@ -150,6 +152,11 @@ static func theme() -> Theme:
 	t.set_color("font_color", "TooltipLabel", TEXTE)
 	t.set_stylebox("background", "ProgressBar", cadre(JAUGE_FOND, CONTOUR, 4, 1, 0.0))
 	t.set_stylebox("fill", "ProgressBar", cadre(JAUGE_VIE, Color.TRANSPARENT, 4, 0, 0.0))
+	# Une barre de défilement qui se voit, sur le bois comme sur le papier.
+	t.set_stylebox("scroll", "VScrollBar", cadre(Color(BOIS, 0.35), Color.TRANSPARENT, 5, 0, 5.0))
+	t.set_stylebox("grabber", "VScrollBar", cadre(BOIS_CLAIR, CONTOUR, 5, 1, 5.0))
+	t.set_stylebox("grabber_highlight", "VScrollBar", cadre(CHOISI, CONTOUR, 5, 1, 5.0))
+	t.set_stylebox("grabber_pressed", "VScrollBar", cadre(CHOISI, CONTOUR, 5, 1, 5.0))
 	_theme = t
 	return t
 
@@ -377,11 +384,13 @@ static func bouton(contenu: String, taille: int = 18) -> Button:
 	b.add_theme_stylebox_override("normal", cadre_image("bouton_bois"))
 	b.add_theme_stylebox_override("hover", cadre_image("bouton_bois", Color(1.15, 1.1, 1.05)))
 	b.add_theme_stylebox_override("pressed", cadre_image("bouton_bois", Color(0.85, 0.85, 0.85)))
-	b.add_theme_stylebox_override("disabled", cadre_image("bouton_bois", Color(1, 1, 1, 0.45)))
+	b.add_theme_stylebox_override("disabled", cadre_image("bouton_bois", Color(0.75, 0.72, 0.7, 0.8)))
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	for etat in ["font_color", "font_focus_color"]:
 		b.add_theme_color_override(etat, SUR_BOIS)
 	b.add_theme_color_override("font_hover_color", TITRE_SUR_BOIS)
+	# Grisé mais lisible : on doit pouvoir lire ce qu'on ne peut pas encore faire.
+	b.add_theme_color_override("font_disabled_color", Color(SUR_BOIS, 0.6))
 	b.custom_minimum_size.y = 44
 	return b
 
@@ -417,6 +426,53 @@ static func poser_de_travers(carte_posee: Control, degres: float, choisie: bool,
 		carte_posee.mouse_entered.connect(func() -> void: _soulever(carte_posee, -16.0))
 		carte_posee.mouse_exited.connect(func() -> void: _soulever(carte_posee, 0.0))
 	return support
+
+
+## Un écran simple : la table, un titre, et une feuille de papier dont le contenu défile.
+## Rend {"fond", "tete" (la ligne du titre), "corps" (la colonne à remplir), "pied"}.
+static func feuille_pleine(nom_de_l_ecran: String) -> Dictionary:
+	var racine := Control.new()
+	racine.set_anchors_preset(Control.PRESET_FULL_RECT)
+	racine.add_child(fond())
+	var cadre_marges := marges(48, 24, 48, 28)
+	cadre_marges.set_anchors_preset(Control.PRESET_FULL_RECT)
+	racine.add_child(cadre_marges)
+	var page := colonne(14)
+	cadre_marges.add_child(page)
+	var tete := ligne(16)
+	tete.custom_minimum_size.y = 64
+	var nom := titre(nom_de_l_ecran, 52)
+	nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tete.add_child(nom)
+	page.add_child(tete)
+	var papier := boite()
+	papier.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(papier)
+	var defilement := ScrollContainer.new()
+	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	papier.add_child(defilement)
+	var corps := colonne(12)
+	corps.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	defilement.add_child(corps)
+	var pied := ligne(16)
+	pied.alignment = BoxContainer.ALIGNMENT_END
+	page.add_child(pied)
+	return {"fond": racine, "tete": tete, "corps": corps, "pied": pied}
+
+
+## Le texte d'une carte cliquable : il défile (molette ou barre) quand il est plus long que la
+## carte, au lieu d'être coupé en bas. Les clics passent à la carte.
+static func defilement_de_carte(contenu: Control) -> ScrollContainer:
+	var d := ScrollContainer.new()
+	d.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	d.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	d.mouse_filter = Control.MOUSE_FILTER_PASS
+	contenu.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	contenu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for enfant in contenu.get_children():
+		(enfant as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	d.add_child(contenu)
+	return d
 
 
 static func _soulever(c: Control, haut: float) -> void:

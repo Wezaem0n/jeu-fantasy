@@ -35,7 +35,7 @@
  "resume": {
   "_quand": "liste affichée sous l'annonce, une ligne par valeur ; une ligne dont la valeur est 0 ou vide n'est pas affichée",
   "lignes": [
-   "Durée : {jour} jours, an {annee}",
+   "Durée : jour {jour}, an {annee}",
    "Ville : {ville}, {niveau_ville}, {habitants} habitants, {or} pièces d'or au trésor",
    "Plus haut niveau atteint : {niveau}",
    "Quêtes réussies : {quetes}",

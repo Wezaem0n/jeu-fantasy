@@ -549,7 +549,8 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 			var dd := 8 + c.maitrise + c.modificateur_de(c.carac_incantation)
 			var stat := str(fiche.valeur("sauvegarde_stat", "dexterite"))
 			for cible in touches:
-				var chance := RegleReussite.chance(cible.bonus_sauvegarde(stat), dd)
+				var chance := RegleReussite.chance(cible.bonus_sauvegarde(stat), dd,
+					_avantage_esprit_libre(cible, c, str(fiche.valeur("etat_inflige", ""))))
 				if not _etat_en_deux_temps(fiche).is_empty() and _ne_dort_pas(cible):
 					_noter("%s ne dort pas : Sommeil n'a pas d'effet." % cible.nom)
 					continue
@@ -1671,7 +1672,8 @@ func _appliquer_brique(brique: Dictionary, source: Combattant, cible: Combattant
 	if not sauvegarde.is_empty():
 		var dd := _dd(sauvegarde.get("dd", 10), source, contexte)
 		var stat := str(sauvegarde.get("stat", "constitution"))
-		reussie = flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde(stat), dd))
+		reussie = flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde(stat), dd,
+			_avantage_esprit_libre(cible, source, str(brique.get("etat", "")))))
 		_noter("%s : sauvegarde de %s DD %d %s." % [cible.nom, stat, dd, "réussie" if reussie else "ratée"])
 		var quand := str(brique.get("quand", ""))
 		if quand == "si_reussite" and not reussie:
@@ -2031,9 +2033,29 @@ func _etats_fin_de_tour(c: Combattant) -> void:
 			continue
 		if etat.has("sauvegarde_fin_de_tour") and c.est_present() and c.pv > 0:
 			var sauvegarde: Dictionary = etat["sauvegarde_fin_de_tour"]
-			if flux.reussite(RegleReussite.chance(c.bonus_sauvegarde(str(sauvegarde["stat"])), int(sauvegarde["dd"]))):
+			if flux.reussite(RegleReussite.chance(c.bonus_sauvegarde(str(sauvegarde["stat"])), int(sauvegarde["dd"]),
+					_avantage_esprit_libre(c, _par_id(str(etat.get("source", ""))), String(id_etat)))):
 				c.etats.erase(id_etat)
 				_noter("%s se libère (%s)." % [c.nom, String(id_etat).trim_prefix("etats-")])
+
+
+## Esprit libre (sans religion, Validé le 15 déc.) : avantage aux sauvegardes contre le
+## charme et la peur, et contre ce que lancent les clercs, paladins et religieux ennemis.
+func _avantage_esprit_libre(cible: Combattant, source: Combattant, etat: String) -> int:
+	if cible == null or not cible.esprit_libre:
+		return 0
+	if etat in ["etats-charme", "etats-effraye"]:
+		return 1
+	if source != null and source.camp != cible.camp and _est_religieux(source):
+		return 1
+	return 0
+
+
+static func _est_religieux(c: Combattant) -> bool:
+	if c.est_personnage and c.personnage:
+		return c.personnage.classe in [&"classes-clerc", &"classes-paladin"]
+	var id := String(c.fiche_id) + " " + String(c.fiche_mere)
+	return id.contains("religieux") or id.contains("pretre") or id.contains("acolyte")
 
 
 # --- Moral, fuite et fin -------------------------------------------------------

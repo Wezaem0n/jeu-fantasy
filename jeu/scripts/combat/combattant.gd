@@ -61,6 +61,8 @@ var role: String = "polyvalent"
 var a_terre: String = "ignore"
 var cibles_preferees: Array = []
 var moral_immunise: bool = false
+## Esprit libre (groupe sans religion, Religions.esprit_libre) : avantage à certaines sauvegardes.
+var esprit_libre: bool = false
 var repli_sous_25: bool = false
 var avantage_moral: int = 0
 ## Déjà passé sous 25 % de ses PV (test de moral individuel fait).

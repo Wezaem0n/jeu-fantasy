@@ -46,7 +46,8 @@ const MOTS_BIOMES: Array = [
 	["terres désolées", "volcans_et_terres_brulees"], ["jungle", "jungle"],
 ]
 
-## Les lieux : {id, nom, genre ("capitale", "ville", "plaque_tournante", "village"),
+## Les lieux : {id, nom, genre ("capitale", "ville", "plaque_tournante", "village",
+## "cercle_de_pierres"),
 ## faction (id ou ""), village (id de villages_pnj_v1 ou ""), case: Vector2i, hostile: bool,
 ## auberge: bool, temple: bool}. Auberge et temple : champs de villages_pnj_v1 (fil [05],
 ## 15 déc.) ; une ville de faction a les deux.
@@ -90,6 +91,7 @@ static func generer(carte: CarteMonde, catalogue: Catalogue, reglages: Reglages)
 	e._placer_plaque_tournante()
 	e._placer_villages()
 	e._tracer_routes()
+	e._placer_cercle_de_pierres()
 	return e
 
 
@@ -307,6 +309,36 @@ func _placer_faction(fiche: FicheData) -> void:
 		_ajouter({"id": "%s#%d" % [id, n], "nom": nom, "genre": "ville", "faction": id, "village": "",
 			"case": autour[flux.entier(0, autour.size() - 1)], "hostile": hostile,
 			"auberge": true, "temple": true})
+
+
+## Le cercle de pierres isolé du Cercle druidique, un de ses grands temples (religions_v1
+## de [05], Proposé) : en forêt ou en collines, à 12 cases ou plus de toute ville (celle du
+## joueur comprise) et hors de portée des villages. Posé après les routes, avec son propre
+## tirage : le reste de la carte ne change pas.
+func _placer_cercle_de_pierres() -> void:
+	var biomes: Array = _reglages.valeur("religion.cercle_isole_biomes", [])
+	var d_min := int(_reglages.valeur("religion.cercle_isole_distance_ville_min", 12))
+	var villes: Array[Vector2i] = [Vector2i.ZERO]
+	for lieu in lieux:
+		if lieu["genre"] == "capitale" or lieu["genre"] == "ville":
+			villes.append(lieu["case"])
+	var possibles: Array[Vector2i] = []
+	for c in _terre:
+		if not biomes.has(biome_id(c)) or _interdit_village.has(c):
+			continue
+		var loin := true
+		for v in villes:
+			if CarteMonde.distance(c, v) < d_min:
+				loin = false
+				break
+		if loin:
+			possibles.append(c)
+	if possibles.is_empty():
+		return
+	var flux := Hasard.flux(_carte.seed_partie, DOMAINE, ["cercle_de_pierres"])
+	_ajouter({"id": "cercle-de-pierres", "nom": "Cercle de pierres", "genre": "cercle_de_pierres",
+		"faction": "cercle_druidique", "village": "", "case": possibles[flux.entier(0, possibles.size() - 1)],
+		"hostile": false, "auberge": false, "temple": false})
 
 
 func _touche_la_cote(c: Vector2i) -> bool:

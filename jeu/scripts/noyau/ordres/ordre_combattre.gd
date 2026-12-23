@@ -153,9 +153,9 @@ func preparer_combat(partie: Partie) -> Combat:
 	partie.groupe_en_combat = groupe
 	var plan: GrillePlan = partie.fabrique_de_plan.call(partie, numero)
 	partie.groupe_en_combat = -1
-	return Combat.preparer(plan, partie.groupe, composition(partie),
+	return Religions.preparer_combat(partie, Combat.preparer(plan, partie.groupe, composition(partie),
 		Hasard.flux(partie.hasard.seed_partie, "combat", [numero]), partie.catalogue, partie.reglages, ECART_DE_DEPART,
-		partie.eclairage_du_combat(groupe))
+		partie.eclairage_du_combat(groupe)))
 
 
 ## Joue le combat : les décisions du joueur s'il est joué, l'IA pour tout le reste.

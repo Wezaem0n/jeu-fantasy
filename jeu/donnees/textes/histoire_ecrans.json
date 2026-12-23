@@ -1,0 +1,40 @@
+{
+ "_source": "Maquettes Intrigue, Événement, Enquête, Clan rebelle, Vague, Finale et Fin du fil de l'interface (22 déc.), écrites par [06] pour les écrans de l'histoire.",
+ "_statut": "Provisoire : titres et petites phrases des écrans, à relire par [04]. Les textes de l'histoire elle-même restent dans donnees/histoires/horde_30j.json.",
+ "evenements": {
+  "indice": "Des traces de la horde",
+  "alliance": "Une alliance",
+  "refugies": "Des réfugiés aux portes",
+  "sort_du_traitre": "Le sort du traître"
+ },
+ "ressources": {
+  "armes": {"titre": "Des armes", "icone": "combat_epee"},
+  "allies": {"titre": "Des alliés", "icone": "onglet_groupe"},
+  "unite": {"titre": "Des clans unis", "icone": "lieu_village"}
+ },
+ "etats_ressource": {"obtenue": "Obtenu", "dejouee": "Déjoué", "inconnue": "Inconnu"},
+ "etapes": {
+  "vaincre": "Bats le groupe qui t'attend.",
+  "arriver": "Mène le convoi jusqu'au village.",
+  "observer": "Approche du camp pour l'observer.",
+  "revenir": "Rentre à la base avec ce que tu as vu.",
+  "convaincre": "Va sur place et parle-leur.",
+  "enqueter": "Interroge les témoins, puis accuse quelqu'un."
+ },
+ "temoins": {
+  "donneur": {"nom": "Le marchand", "role": "Il connaît tout le monde", "buste": "marchand"},
+  "allie": {"nom": "{ALLIE_NOM}", "role": "Ton allié", "icone": "onglet_groupe"},
+  "garde": {"nom": "Un garde", "role": "De la porte nord", "icone": "res_defense"}
+ },
+ "finale": {
+  "titre": "La horde de {CHEF} est en marche",
+  "vagues": "%d vagues à battre le jour %d. {CHEF} mène la dernière.",
+  "regle": "Ta ville tient si tu bats toutes les vagues avant l'aube. Si tu fuis ou si tu perds, la horde la pille, mais tu la gardes."
+ },
+ "fin": {
+  "victoire": "La horde est brisée",
+  "defaite": "{VILLE_M} est pillée",
+  "defaite_nomade": "La horde a pillé le village",
+  "suite": "Ta ville et tes héros restent. Le monde continue."
+ }
+}

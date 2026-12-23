@@ -352,8 +352,11 @@ func _rafraichir() -> void:
 	if not _dialogue_ouvert.is_empty():
 		_ouvrir_dialogue(_dialogue_ouvert)
 	_rafraichir_bulle()
-	# Une rencontre s'ouvre d'elle-même sur le plan de combat ; la succession et la fin aussi.
-	if _ecran_ouvert == null and modele.combat_a_jouer() != null:
+	# Les nouvelles de l'histoire d'abord (un choix, une quête, la finale…), une à la fois ;
+	# puis une rencontre s'ouvre d'elle-même sur le plan de combat ; la succession et la fin aussi.
+	if _ecran_ouvert == null and _dialogue_ouvert.is_empty() and not modele.histoire_a_montrer.is_empty():
+		_ouvrir_histoire.call_deferred(modele.histoire_a_montrer.pop_front())
+	elif _ecran_ouvert == null and modele.combat_a_jouer() != null:
 		_ouvrir_combat(modele.combat_a_jouer())
 	elif _ecran_ouvert == null and partie.est_terminee():
 		_ouvrir("bilan")
@@ -843,6 +846,11 @@ func _contenu_groupe(corps: VBoxContainer) -> void:
 
 
 func _contenu_journal(corps: VBoxContainer, defilement: ScrollContainer) -> void:
+	if ModeleHistoire.active(modele.partie):
+		var intrigue := ThemeJeu.bouton("L'intrigue : ce qu'on sait de la horde", 19)
+		intrigue.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		intrigue.pressed.connect(_ouvrir.bind("histoire_intrigue"))
+		corps.add_child(intrigue)
 	if modele.journal.is_empty():
 		corps.add_child(ThemeJeu.paragraphe("Rien encore : ton histoire commence.", 19, ThemeJeu.TEXTE_DOUX))
 	for ligne in modele.journal:
@@ -970,6 +978,28 @@ func _ouvrir(nom: String) -> void:
 			e.ferme.connect(_fermer)
 		"bilan":
 			_poser(_ecran_bilan())
+		"histoire_intrigue":
+			_ouvrir_histoire({"genre": "intrigue"})
+		"histoire_parler":
+			_ouvrir_histoire(ModeleHistoire.a_parler(modele.partie))
+		"histoire_choix":
+			var choix := ModeleHistoire.choix(modele.partie)
+			if not choix.is_empty():
+				_ouvrir_histoire({"genre": "evenement", "id": choix[0]["id"]})
+
+
+## Un écran de l'histoire (EcranHistoire) au-dessus de la partie.
+func _ouvrir_histoire(quoi: Dictionary) -> void:
+	if quoi.is_empty() or _ecran_ouvert != null:
+		return
+	_fermer_dialogue(false)
+	var e := EcranHistoire.new()
+	_poser(e)
+	e.ouvrir(modele, quoi)
+	e.ferme.connect(_fermer)
+	e.montrer.connect(func(c: Vector2i) -> void:
+		_fermer()
+		_montrer(c))
 
 
 func _ouvrir_combat(ordre: OrdreCombattre) -> void:

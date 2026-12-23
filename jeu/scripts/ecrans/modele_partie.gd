@@ -21,6 +21,8 @@ var catalogue: Catalogue
 var chemin_sauvegarde: String = ""
 ## Ce qui vient d'arriver, du plus ancien au plus récent.
 var journal: Array[String] = []
+## Les écrans de l'histoire à montrer, dans l'ordre : {genre, id…} (EcranHistoire).
+var histoire_a_montrer: Array[Dictionary] = []
 ## Le dernier refus (raison d'un ordre refusé), effacé au clic suivant.
 var message: String = ""
 
@@ -293,6 +295,14 @@ func actions_rapides() -> Array[Dictionary]:
 		var g := _groupe(ici.groupe)
 		liste.append(_rapide({"texte": "Attaquer", "ecran": "attaquer", "raison": ""},
 			nom_du_groupe(g) if not g.is_empty() else "des monstres", "action_combat"))
+	var parler := ModeleHistoire.a_parler(partie)
+	if not parler.is_empty():
+		liste.append(_rapide({"texte": "Parler", "ecran": "histoire_parler", "raison": ""},
+			str(QuetesHistoire.de(partie.histoire, str(parler["quete"]))["titre"]) + ", sans action", "action_echanger"))
+	var choix := ModeleHistoire.choix(partie)
+	if not choix.is_empty():
+		liste.append(_rapide({"texte": "Répondre", "ecran": "histoire_choix", "raison": ""},
+			"%s, avant le jour %d" % [str(choix[0]["titre"]), int(choix[0]["echeance"])], "action_don"))
 	liste.append(_rapide(_action("Explorer ici", OrdreExplorer.new()), "1 action, cherche des lieux", "action_explorer"))
 	liste.append(_rapide(_action("Repos court", OrdreSeReposer.new(&"court")), "1 action, soigne un peu", "action_repos_court"))
 	liste.append(_rapide(_ecran("Repos long", "repos_long"), "La journée entière, rend tout", "action_repos_long"))
@@ -336,7 +346,7 @@ func quete_en_cours() -> Dictionary:
 		if not choisie.is_empty():
 			break
 	if choisie.is_empty():
-		return {}
+		return ModeleHistoire.quete_en_cours(partie)
 	var q := choisie
 	var site := _majuscule(str(q["site"].get("nom", "le site")))
 	var donneur := str(q["lieu_donneur"]) if q.has("lieu_donneur") else "ta ville"
@@ -551,12 +561,31 @@ func nom_objet(id: String) -> String:
 # --- Journal ----------------------------------------------------------------------------
 
 func _sur_evenement(nom: StringName, d: Dictionary) -> void:
+	_noter_pour_l_histoire(nom, d)
 	var texte := texte_evenement(nom, d)
 	if texte.is_empty():
 		return
 	journal.append(texte)
 	if journal.size() > LIGNES_DE_JOURNAL:
 		journal = journal.slice(journal.size() - LIGNES_DE_JOURNAL)
+
+
+## Les écrans de l'histoire qui attendent d'être montrés : {genre, id…} (EcranHistoire).
+func _noter_pour_l_histoire(nom: StringName, d: Dictionary) -> void:
+	if partie == null or partie.histoire == null:
+		return
+	match nom:
+		&"histoire_annonce":
+			var id := str(d.get("id", ""))
+			var avec_choix: bool = partie.histoire.evenement(id).get("choix") != null
+			histoire_a_montrer.append({"genre": "evenement" if avec_choix else "annonce", "id": id})
+		&"histoire_finale":
+			histoire_a_montrer.append({"genre": "finale"})
+		&"histoire_raid":
+			histoire_a_montrer.append({"genre": "vague"})
+		&"histoire_fin":
+			histoire_a_montrer.append({"genre": "fin", "etat": str(d.get("etat", "")), "epilogue": str(d.get("epilogue", "")),
+				"pertes": d.get("pertes", {})})
 
 
 func _nom_de(identifiant: Variant) -> String:
@@ -629,6 +658,14 @@ func texte_evenement(nom: StringName, d: Dictionary) -> String:
 			return "La ville est fondée."
 		&"dernier_heros":
 			return "Il ne reste qu'un héros."
+		&"histoire_annonce", &"histoire_issue", &"histoire_finale", &"histoire_veille", &"histoire_fin":
+			return str(d.get("texte", ""))
+		&"histoire_raid":
+			return "La horde attaque : %d vague%s." % [int(d.get("vagues", 1)), "s" if int(d.get("vagues", 1)) > 1 else ""]
+		&"histoire_indice":
+			return str(d.get("texte", ""))
+		&"histoire_recompense":
+			return "La horde recule : %d po, %d XP." % [int(d.get("or_po", 0)), int(d.get("xp", 0))]
 		&"fin_de_partie":
 			return "La partie est finie : %s" % str(d.get("cause", ""))
 	return ""

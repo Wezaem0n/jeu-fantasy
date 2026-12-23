@@ -15,7 +15,6 @@ extends RefCounted
 ## sagesse, charisme). C'est forcément un ordre des 6 positions 0 à 5.
 ##
 ## Plus tard (avec [03]) : historique, compétences, alignement, langues, équipement.
-## L'héritier ([03] R13) se crée de la même façon, avec ses propres séries.
 
 const NOMBRE_DE_SERIES: int = 3
 const VALEURS_PAR_SERIE: int = 6
@@ -105,7 +104,7 @@ static func creer(choix: Dictionary, seed_partie: int, catalogue: Catalogue) -> 
 	return creer_depuis_series(choix, series(seed_partie), catalogue)
 
 
-## Comme creer(), avec des séries déjà tirées (celles de l'héritier, par exemple).
+## Comme creer(), avec des séries déjà tirées.
 static func creer_depuis_series(choix: Dictionary, series_tirees: Array, catalogue: Catalogue) -> Personnage:
 	var espece := catalogue.fiche(StringName(str(choix["espece"])))
 	var classe := catalogue.fiche(StringName(str(choix["classe"])))

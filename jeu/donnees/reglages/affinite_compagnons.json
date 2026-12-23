@@ -1,5 +1,5 @@
 {
- "_statut": "Proposé (fil [03], 10 décembre). Reprend et complète la fiche « Cohésion du groupe » de l'app (fil Liens), sans la contredire. Prêt à coder.",
+ "_statut": "Proposé (fil [03], 10 décembre). Reprend et complète la fiche « Cohésion du groupe » de l'app (fil Liens), sans la contredire. Prêt à coder. Le 22 décembre : clé famille_du_mort supprimée (R13 caduque depuis le 15 décembre).",
  "echelle": {
   "min": -100,
   "max": 100,
@@ -67,7 +67,6 @@
   },
   "charisme_magnetique": 10,
   "charisme_du_heros_principal": "paires avec le héros principal seulement : + 5 × modificateur de Charisme du héros principal (la loyauté de départ de D&D)",
-  "famille_du_mort": "nouveau héros (R13) de la famille du héros mort : +10 avec chaque compagnon qui avait une paire positive avec le mort",
   "tirage": "± 5 tiré par la seed, pour que deux candidats identiques ne soient pas pareils"
  },
  "evenements": [

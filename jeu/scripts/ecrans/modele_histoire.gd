@@ -79,9 +79,25 @@ static func quete_en_cours(partie: Partie) -> Dictionary:
 	if choisie.is_empty():
 		return {}
 	var c := QuetesHistoire.case_de(choisie)
-	return {"titre": str(choisie["titre"]), "etape": str((textes().get("etapes", {}) as Dictionary).get(str(choisie["etape"]), "")),
+	return {"titre": str(choisie["titre"]), "etape": etape(partie, str(choisie["etape"])),
 		"echeance": "Dernier jour : %d" % int(choisie["echeance"]), "recompense": "la horde affaiblie",
 		"cible": c if c != partie.position else null, "id": str(choisie["id"])}
+
+
+## Ce qu'il faut faire pour une étape de quête (« revenir » a sa phrase pour un nomade).
+static func etape(partie: Partie, id_etape: String) -> String:
+	var etapes: Dictionary = textes().get("etapes", {})
+	if partie.est_nomade() and etapes.has(id_etape + "_nomade"):
+		return remplir(partie, str(etapes[id_etape + "_nomade"]))
+	return remplir(partie, str(etapes.get(id_etape, "")))
+
+
+## Un texte des écrans, dans sa version nomade s'il en a une (« regle » → « regle_nomade »).
+static func texte(partie: Partie, groupe: String, cle: String) -> String:
+	var g: Dictionary = textes().get(groupe, {})
+	if partie.est_nomade() and g.has(cle + "_nomade"):
+		return remplir(partie, str(g[cle + "_nomade"]))
+	return remplir(partie, str(g.get(cle, "")))
 
 
 ## À qui parler ici pour l'histoire : {genre: "convaincre"|"enquete", quete}, ou {}.
@@ -142,6 +158,14 @@ static func temoin(partie: Partie, pnj: String) -> Dictionary:
 	var t: Dictionary = (textes().get("temoins", {}) as Dictionary).get(pnj, {"nom": pnj, "role": ""})
 	var vu := t.duplicate()
 	vu["nom"] = remplir(partie, str(t.get("nom", pnj)))
+	vu["role"] = remplir(partie, str(t.get("role", "")))
+	# Le donneur du jour 1 : « Le marchand » ou « La prêtresse », avec son buste.
+	if pnj == "donneur" and not partie.quetes.is_empty():
+		var id_donneur := str((partie.quetes[0].get("donneur", {}) as Dictionary).get("id", ""))
+		var fonction := str(RolesHistoire.FONCTION_DU_DONNEUR.get(id_donneur, ""))
+		if not fonction.is_empty():
+			vu["nom"] = _majuscule(fonction)
+		vu["buste"] = str((t.get("bustes", {}) as Dictionary).get(id_donneur, t.get("buste", "marchand")))
 	return vu
 
 

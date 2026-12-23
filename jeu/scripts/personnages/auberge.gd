@@ -8,7 +8,7 @@ extends RefCounted
 ## - Niveau : au jour 1, 1, 2 ou 3 à 17, 78 et 5 % ([03], Proposé (provisoire)) ; ensuite
 ##   ([03] R2, Proposé) le plus grand de √(niveau moyen² − 670) et du marché, 0,5 à
 ##   1,0 × le niveau du joueur normal du jour.
-## - Espèce et classe parmi celles de J1 ; une série de 4d6 placée comme pour l'héritier.
+## - Espèce et classe parmi celles de J1 ; une série de 4d6 placée comme à la création.
 ## - Prime = le plus grand de 50 × N et 5 × N² po (Proposé) ; salaire 3 × 1,06^N po par
 ##   jour (Validé), payé à l'aube sur le trésor.
 ## - Chacun préfère la solde ou la part (tirage à part, 50 %, Proposé (provisoire)) et arrive avec
@@ -28,7 +28,7 @@ static func niveau_du_joueur_normal(jour: int, reglages: Reglages = null) -> flo
 
 ## Le niveau normal du jour, fixe pour un jour donné (courbe_longue.md de [01], [02] et
 ## [03], Proposé) : L_norm × r, r = 1 jusqu'au jour 15, puis une baisse en ligne droite
-## jusqu'à 0,78 au jour 90, puis 0,78 (15 décembre). Sert au marché de l'auberge (R2) et à l'héritier (R13).
+## jusqu'à 0,78 au jour 90, puis 0,78 (15 décembre). Sert au marché de l'auberge (R2).
 static func niveau_normal(jour: int, reglages: Reglages = null) -> float:
 	var debut := float(reglages.valeur("progression.niveau_normal.jour_debut", 15)) if reglages else 15.0
 	var fin := float(reglages.valeur("progression.niveau_normal.jour_fin", 90)) if reglages else 90.0

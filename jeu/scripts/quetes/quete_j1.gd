@@ -202,7 +202,7 @@ static func depuis_dict(d: Dictionary) -> Dictionary:
 		q["case_donneur"] = [int(q["case_donneur"][0]), int(q["case_donneur"][1])]
 	if q.has("cibles"):
 		q["cibles"] = (q["cibles"] as Array).map(func(g: Variant) -> int: return int(g))
-	for cle in ["parler_dd", "payer_po"]:
+	for cle in ["parler_dd", "payer_po", "embuscade", "quantite", "remboursement_po"]:
 		if q.has(cle):
 			q[cle] = int(q[cle])
 	var site: Dictionary = q["site"]

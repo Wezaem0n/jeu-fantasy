@@ -34,7 +34,7 @@ func test_offres_du_jour_1_sur_des_groupes_reels() -> void:
 	var vus := {}
 	for q in offres:
 		assert_eq(q["statut"], "offerte")
-		assert_true(q["type"] in ["nettoyer", "chasser", "explorer", "parler"])
+		assert_true(q["type"] in ["nettoyer", "chasser", "explorer", "parler", "sauver", "escorter", "livrer"])
 		var dmax := int(partie.reglages.valeur("quetes.tableau.distance_max", {})[q["taille"]])
 		for g: int in q["cibles"]:
 			assert_false(vus.has(g), "un groupe n'est visé qu'une fois")
@@ -150,3 +150,124 @@ func test_parler_convaincre_ou_payer() -> void:
 	assert_eq(Population.effectif(partie.population().groupes[gid]), 0, "le groupe part")
 	assert_eq(q["statut"], "objectif_rempli")
 	assert_eq(partie.tresor_pc, 0)
+
+
+## Une offre d'un type, forcée si le tirage n'en donne pas : la première cible possible.
+func _offre_forcee(partie: Partie, type: String) -> Dictionary:
+	# Seule au tableau : une autre offre ne vise pas le même groupe.
+	for autre in _offres(partie):
+		partie.quetes.erase(autre)
+	var q := _offre_de_type(partie, type)
+	if not q.is_empty():
+		return q
+	for taille in ["petite", "moyenne", "majeure"]:
+		for n in [1, 4, 8]:
+			var seuils := DifficulteRencontre.seuils_du_groupe(3.0, n)
+			var dest: Dictionary = {}
+			if type in TableauQuetes.VOYAGES:
+				var villages := TableauQuetes.villages_amicaux(partie, taille)
+				if villages.is_empty():
+					continue
+				dest = villages[0]
+			var cands: Array = [[]] if type == "livrer" else TableauQuetes.candidats(partie, type, taille, seuils, {})
+			if cands.is_empty():
+				continue
+			q = TableauQuetes._construire(partie, Hasard.flux(1, "test", [type]), 1, 98, type, taille,
+				{"id": "pnj-marchand", "role": "marchand", "faction": "guilde_des_marchands"}, cands[0], 3.0,
+				dest.get("case", Vector2i.ZERO), seuils, dest)
+			q["id"] = "essai-" + type
+			return q
+	return {}
+
+
+func _textes_remplis(q: Dictionary) -> void:
+	for cle: String in q["textes"]:
+		var t := str(q["textes"][cle])
+		assert_false(t.contains("{") or t.contains("[") or t.contains("monstres-"), "texte rempli : " + t)
+
+
+func test_sauver_le_captif_puis_le_ramener() -> void:
+	var partie := _partie()
+	var q := _offre_forcee(partie, "sauver")
+	assert_false(q.is_empty(), "une offre Sauver")
+	_textes_remplis(q)
+	assert_ne(str(q["captif"]), "")
+	partie.quetes.append(q)
+	assert_eq(partie.executer(OrdreParlerQuete.new("accepter", str(q["id"]))), "")
+	var gid := int(q["cibles"][0])
+	var g: Dictionary = partie.population().groupes[gid]
+	assert_true(bool(g["repaire"]), "le captif est gardé dans un repaire")
+	var candidats := partie.candidats_auberge.size()
+	for m: StringName in (g["membres"] as Dictionary).keys():
+		partie.population().retirer(gid, m, 99)
+	partie.noter_combat(gid, "victoire")
+	assert_true(bool(q["captif_libere"]))
+	assert_eq(q["statut"], "objectif_rempli")
+	assert_eq(partie.candidats_auberge.size() - candidats, 1 if bool(q["compagnon"]) else 0, "candidat compagnon une fois sur deux")
+	assert_eq(partie.executer(OrdreParlerQuete.new("rendre", str(q["id"]))), "")
+
+
+func test_sauver_rate_le_captif_meurt() -> void:
+	var partie := _partie()
+	var q := _offre_forcee(partie, "sauver")
+	partie.quetes.append(q)
+	assert_eq(partie.executer(OrdreParlerQuete.new("accepter", str(q["id"]))), "")
+	var habitants := partie.ville.habitants
+	var faction := str(q["donneur"]["faction"])
+	var renommee := int(partie.renommee.get(faction, 0))
+	partie.echouer_quete(q, "abandon")
+	assert_eq(partie.ville.habitants, habitants - 1)
+	assert_eq(int(partie.renommee[faction]), renommee - 2, "−1 de renommée de plus")
+
+
+func test_escorter_embuscade_a_mi_route_puis_arrivee() -> void:
+	var partie := _partie()
+	var q := _offre_forcee(partie, "escorter")
+	assert_false(q.is_empty(), "une offre Escorter")
+	_textes_remplis(q)
+	partie.quetes.append(q)
+	assert_eq(partie.executer(OrdreParlerQuete.new("accepter", str(q["id"]))), "")
+	var g: Dictionary = partie.population().groupes[int(q["embuscade"])]
+	var dest := QueteJ1.case_du_site(q)
+	var d := CarteMonde.distance(partie.ville.case_ville, dest)
+	assert_eq(CarteMonde.distance(g["case"], partie.ville.case_ville), d / 2, "à mi-route")
+	assert_false(Population.est_errant(g), "l'embuscade attend sur la route")
+	var relue := Partie.depuis_dict(JSON.parse_string(JSON.stringify(partie.vers_dict())), catalogue)
+	assert_eq(relue.empreinte(), partie.empreinte(), "embuscade sauvegardée")
+	partie.position = dest
+	partie.voir()
+	assert_eq(q["statut"], "objectif_rempli")
+	assert_true(Population.est_errant(g), "l'embuscade redevient errante")
+	partie.position = partie.ville.case_ville
+	assert_eq(partie.executer(OrdreParlerQuete.new("rendre", str(q["id"]))), "")
+
+
+func test_escorter_fuir_l_embuscade_tue_le_pnj() -> void:
+	var partie := _partie()
+	var q := _offre_forcee(partie, "escorter")
+	partie.quetes.append(q)
+	assert_eq(partie.executer(OrdreParlerQuete.new("accepter", str(q["id"]))), "")
+	partie.noter_combat(int(q["embuscade"]), "heros_fuient")
+	assert_eq(q["statut"], "echouee")
+
+
+func test_livrer_prend_les_reserves_et_rembourse() -> void:
+	var partie := _partie()
+	var q := _offre_forcee(partie, "livrer")
+	assert_false(q.is_empty(), "une offre Livrer")
+	_textes_remplis(q)
+	partie.quetes.append(q)
+	var r := str(q["ressource"])
+	partie.ville.stocks[r] = int(q["quantite"]) - 1
+	assert_string_contains(partie.executer(OrdreParlerQuete.new("accepter", str(q["id"]))), "réserves")
+	partie.ville.stocks[r] = int(q["quantite"]) + 3
+	assert_eq(partie.executer(OrdreParlerQuete.new("accepter", str(q["id"]))), "")
+	assert_eq(int(partie.ville.stocks[r]), 3, "la ressource part avec le groupe")
+	assert_eq(q["statut"], "acceptee", "pas remplie avant l'arrivée")
+	partie.position = QueteJ1.case_du_site(q)
+	partie.voir()
+	assert_eq(q["statut"], "objectif_rempli")
+	partie.position = partie.ville.case_ville
+	var tresor := partie.tresor_pc
+	assert_eq(partie.executer(OrdreParlerQuete.new("rendre", str(q["id"]))), "")
+	assert_eq(partie.tresor_pc - tresor, (int(q["or_po"]) + int(q["remboursement_po"])) * 100, "prime et remboursement")

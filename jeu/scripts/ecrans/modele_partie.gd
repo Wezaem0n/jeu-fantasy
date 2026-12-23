@@ -714,7 +714,11 @@ func texte_evenement(nom: StringName, d: Dictionary) -> String:
 		&"quete_echouee":
 			return "Quête échouée."
 		&"captif_libere":
-			return "Un captif est libéré : il rejoint l'auberge."
+			if str(d.get("nom", "")) == "":
+				return "Un captif est libéré : il rejoint l'auberge."
+			return "%s est libre%s. Il reste à le ramener." % [_majuscule(str(d["nom"])), " et rejoindra l'auberge" if bool(d.get("compagnon", false)) else ""]
+		&"voyage_arrive":
+			return "Arrivée à %s. Il reste à rentrer se faire payer." % str(d.get("nom", "destination"))
 		&"achat":
 			return "Achat : %s × %d (%s)." % [nom_objet(str(d.get("objet", ""))), int(d.get("nombre", 1)), Marchand.en_pieces(int(d.get("prix_pc", 0)))]
 		&"vente":

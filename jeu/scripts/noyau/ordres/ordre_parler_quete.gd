@@ -54,6 +54,9 @@ func verifier(partie: Partie) -> String:
 			var max_actives := int(partie.reglages.valeur("quetes.tableau.quetes_actives_max", 5))
 			if TableauQuetes.actives(partie) >= max_actives:
 				return "Tu as déjà %d quêtes en cours." % max_actives
+			var raison_tableau := TableauQuetes.raison_d_accepter(partie, q)
+			if not raison_tableau.is_empty():
+				return raison_tableau
 		"details", "negocier":
 			if q["statut"] != "offerte":
 				return "On ne discute plus : la quête est %s." % q["statut"]
@@ -74,6 +77,7 @@ func appliquer(partie: Partie) -> void:
 		"accepter":
 			q["echeance"] = partie.horloge.jour + int(q["delai_jours"])
 			q["statut"] = "acceptee"
+			TableauQuetes.au_depart(partie, q)
 			var deja := TableauQuetes.objectif_rempli(partie, q) if TableauQuetes.est_du_tableau(q) \
 				else QueteJ1.salles_habitees(q).all(func(s: int) -> bool: return (q["salles_faites"] as Array).has(s))
 			if deja:
@@ -94,6 +98,8 @@ func appliquer(partie: Partie) -> void:
 			var or_po := int(q["or_po"])
 			if bool(q["chef_enfui"]):
 				or_po = roundi(or_po * float(partie.reglages.valeur("quetes.part_or_chef_enfui", 0.5)))
+			# Livrer ([04]) : la ressource est remboursée en plus de la prime.
+			or_po += int(q.get("remboursement_po", 0))
 			partie.tresor_pc += or_po * 100
 			var xp := QueteJ1.xp_de_recompense(q, partie.heros_principal().niveau, partie.reglages)
 			for p in partie.groupe.duplicate():

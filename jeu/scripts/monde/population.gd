@@ -644,9 +644,11 @@ static func effectif(groupe: Dictionary) -> int:
 
 
 ## Vrai pour un groupe qui rôde et peut venir aux héros : ni en repaire, ni gardien d'un
-## site, ni posé par une histoire (elle le déplace elle-même), et pas encore vaincu.
+## site, ni posé par une histoire (elle le déplace elle-même), ni en embuscade sur la route
+## d'une escorte, et pas encore vaincu.
 static func est_errant(groupe: Dictionary) -> bool:
-	return not groupe.has("site") and not groupe.has("histoire") and not bool(groupe["repaire"]) and effectif(groupe) > 0
+	return not groupe.has("site") and not groupe.has("histoire") and not groupe.has("embuscade") \
+		and not bool(groupe["repaire"]) and effectif(groupe) > 0
 
 
 ## Retire des monstres tués d'un groupe (pas de respawn, Validé).
@@ -694,6 +696,8 @@ func vers_dict() -> Dictionary:
 			texte["salle"] = groupe["salle"]
 		if groupe.has("histoire"):
 			texte["histoire"] = groupe["histoire"]
+		if groupe.has("embuscade"):
+			texte["embuscade"] = groupe["embuscade"]
 		liste.append(texte)
 	var plafonds_texte: Dictionary = {}
 	for zone: int in plafonds:
@@ -731,6 +735,8 @@ static func depuis_dict(donnees: Dictionary) -> Population:
 			groupe["salle"] = int(g["salle"])
 		if g.has("histoire"):
 			groupe["histoire"] = str(g["histoire"])
+		if g.has("embuscade"):
+			groupe["embuscade"] = str(g["embuscade"])
 		population.groupes.append(groupe)
 	var plafonds_lus: Dictionary = donnees.get("plafonds", {})
 	for zone: String in plafonds_lus:

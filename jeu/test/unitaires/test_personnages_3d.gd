@@ -40,7 +40,7 @@ func test_direction_et_image() -> void:
 	assert_eq(Personnage3D.direction(Vector2(1, -1)), 7)
 	assert_eq(Personnage3D.direction(Vector2.ZERO), Personnage3D.SUD)
 	assert_eq(Personnage3D.image_a("marche", 0.64), Personnage3D.image_a("marche", 0.0), "la marche boucle")
-	assert_eq(Personnage3D.image_a("chute", 99.0), 27, "la chute s'arrête à la fin")
+	assert_eq(Personnage3D.image_a("chute", 99.0), 35, "la chute s'arrête à la fin")
 
 
 func test_la_marche_finit_sur_la_case_et_s_arrete() -> void:
@@ -148,3 +148,31 @@ func test_passer_montre_tout_de_suite_le_resultat() -> void:
 	assert_false(scene.est_animee())
 	for c in joue.combat.combattants:
 		assert_eq(scene.pv(c), c.pv)
+
+
+func test_un_deplacement_suit_son_chemin_case_par_case() -> void:
+	var joue := CombatJoue.ouvrir(_partie("classes-guerrier"), OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 1}]))
+	var c := joue.heros_actif()
+	var scene := SceneDeCombat.new()
+	scene.suivre(joue.combat)
+	var depart := c.case
+	# Un détour en L : la ligne droite ne passerait pas par le coin.
+	var chemin: Array[Vector2i] = [depart + Vector2i(1, 0), depart + Vector2i(2, 0), depart + Vector2i(2, 1), depart + Vector2i(2, 2)]
+	c.case = chemin[-1]
+	joue.combat.evenement.emit(&"deplacement", {"id": c.id, "case": c.case, "chemin": chemin})
+	var au_coin := false
+	var images := {}
+	for i in 200:
+		if not scene.est_animee():
+			break
+		scene.avancer(0.02)
+		au_coin = au_coin or scene.place(c).distance_to(Vector2(depart + Vector2i(2, 0))) < 0.15
+		images[scene.image(c)] = true
+	assert_true(au_coin, "il passe par le coin du chemin")
+	assert_gt(images.size(), 12, "on voit chaque pas")
+	assert_eq(scene.place(c), Vector2(c.case))
+
+
+func test_chaque_heros_a_sa_lumiere() -> void:
+	for nom: String in Personnage3D.PLANCHES_DES_CLASSES.values() + Personnage3D.PLANCHES_D_ESPECE.values():
+		assert_true(Personnage3D.LUMIERES.has(nom), nom)

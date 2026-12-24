@@ -1,70 +1,48 @@
 extends SceneTree
-## Photographie les modèles 3D de modeles_3d/ sous 8 angles et en tire les planches de
-## images/personnages/ : le jeu affiche ces planches, il ne calcule aucune 3D.
+## Photographie sous 8 angles les héros sculptés par modeles_3d/braise/sculpter.py. Le jeu
+## affiche ces photos, il ne calcule aucune 3D.
 ##
-## Depuis jeu/, avec un écran (pas --headless) :
+## Depuis jeu/, avec un écran (pas --headless), entre sculpter.py et finir.py :
 ##   godot --path . -s res://outils/rendre_personnages_cli.gd -- [guerrier magicien] [--essai]
-## --essai : une seule image par personnage, dans user://essai_<nom>.png, sans toucher au jeu.
+## --essai : quelques images par personnage, pour juger vite.
 ##
 ## Une planche : une ligne par direction (Personnage3D.DIRECTIONS), une colonne par image,
-## les animations à la suite (Personnage3D.ANIMATIONS).
+## les animations à la suite (Personnage3D.ANIMATIONS). Seuls les mouvements viennent des
+## modèles KayKit ; les os y ont d'autres longueurs, on n'en prend donc que les rotations.
 
-const MODELES := "res://../modeles_3d/kaykit_aventuriers/"
-const SORTIE := "res://images/personnages/"
-## Rendu quatre fois trop grand puis réduit : des bords et un trait propres.
-const SURTAILLE := 4
+const SCULPTURES := "res://../modeles_3d/braise/sorties/"
+const SQUELETTE := "res://../modeles_3d/kaykit_aventuriers/Knight.glb"
+## Rendu trois fois trop grand puis réduit : des bords et un trait propres.
+const SURTAILLE := 3
 ## Vue plongeante, entre les bâtiments de la carte (de face) et les décors de combat (de dessus).
 const PLONGEE := 38.0
-## Mètres visibles dans la hauteur d'une image, et place des pieds (part de la hauteur).
+## Mètres visibles dans la hauteur d'une image.
 const CADRE := 4.3
-## Les modèles ont une tête de jouet ; ces proportions les rapprochent des portraits.
-const TETE := 0.62
-const JAMBES := 1.6
-const BRAS := 1.12
-
-## Un personnage : le modèle ; la tête prise sur un autre ; les mailles cachées ; celles qui
-## ne se montrent que (« seulement ») ou jamais (« sauf ») pendant certaines animations ; les
-## objets fabriqués ici (« ajoute » : objet → main) ; les couleurs changées ; l'échelle.
-## Couleurs : la texture est une palette de 8 × 4 cases ; maille (« * » : toutes) → {case: couleur}.
-const PERSONNAGES := {
-	"guerrier": {"modele": "Knight.glb", "cache": ["1H_Sword_Offhand", "2H_Sword",
-		"Badge_Shield", "Rectangle_Shield", "Spike_Shield"],
-		"clips": {"attaque": "1H_Melee_Attack_Slice_Diagonal", "tir": "Throw"}},
-	"guerrier_nain": {"modele": "Barbarian.glb", "cache": ["1H_Axe_Offhand", "2H_Axe", "Mug", "Barbarian_Hat"],
-		"ajoute": {"cheveux_bruns": "head"},
-		"couleurs": {"*": {Vector2i(1, 0): Color(0.27, 0.2, 0.16)}},
-		"echelle": Vector3(0.92, 0.8, 0.92), "jambes": 1.0, "tete_taille": 0.8,
-		"clips": {"attaque": "1H_Melee_Attack_Chop", "tir": "Throw"}},
-	"magicien": {"modele": "Mage.glb", "cache": ["Spellbook", "Spellbook_open", "1H_Wand"],
-		"clips": {"attaque": "2H_Melee_Attack_Slice", "tir": "Spellcast_Raise"}},
-	"roublard": {"modele": "Rogue_Hooded.glb", "cache": ["1H_Crossbow", "2H_Crossbow", "Throwable"],
-		"couleurs": {"*": {Vector2i(0, 1): Color(0.23, 0.22, 0.25), Vector2i(1, 1): Color(0.27, 0.42, 0.25), Vector2i(1, 2): Color(0.24, 0.38, 0.23)}},
-		"ajoute": {"arc": "handslot.r"}, "seulement": {"arc": ["tir"]}, "sauf": {"Knife": ["tir"], "Knife_Offhand": ["tir"]},
-		"clips": {"attaque": "Dualwield_Melee_Attack_Stab", "tir": "1H_Ranged_Shoot"}},
-	"clerc": {"modele": "Knight.glb", "tete": ["Rogue.glb", "Rogue_Head"],
-		"cache": ["Knight_Helmet", "1H_Sword", "1H_Sword_Offhand", "2H_Sword", "Round_Shield", "Rectangle_Shield", "Spike_Shield"],
-		"ajoute": {"masse": "handslot.r"},
-		"couleurs": {"*": {Vector2i(3, 0): Color(0.84, 0.84, 0.82), Vector2i(7, 0): Color(0.8, 0.8, 0.79), Vector2i(2, 1): Color(0.93, 0.9, 0.82),
-			Vector2i(4, 0): Color(0.82, 0.64, 0.27), Vector2i(7, 1): Color(0.82, 0.64, 0.27), Vector2i(6, 0): Color(0.76, 0.58, 0.25),
-			Vector2i(0, 1): Color(0.92, 0.88, 0.78), Vector2i(5, 1): Color(0.9, 0.86, 0.76), Vector2i(3, 1): Color(0.8, 0.63, 0.28)},
-			"Rogue_Head": {Vector2i(1, 0): Color(0.84, 0.66, 0.33)}},
-		"clips": {"attaque": "1H_Melee_Attack_Chop", "tir": "Spellcast_Raise"}},
-	"rodeur": {"modele": "Rogue.glb", "tete": ["Barbarian.glb", "Barbarian_Head"],
-		"cache": ["Knife_Offhand", "1H_Crossbow", "2H_Crossbow", "Throwable"],
-		"ajoute": {"arc": "handslot.r", "cheveux_roux": "head"},
-		"couleurs": {"*": {Vector2i(0, 1): Color(0.33, 0.36, 0.2), Vector2i(1, 1): Color(0.36, 0.4, 0.21), Vector2i(3, 2): Color(0.42, 0.3, 0.2)},
-			"Barbarian_Head": {Vector2i(1, 0): Color(0.66, 0.32, 0.15)}}, "seulement": {"Knife": ["attaque"]}, "sauf": {"arc": ["attaque"]},
-		"clips": {"attaque": "1H_Melee_Attack_Slice_Diagonal", "tir": "1H_Ranged_Shoot"}},
-	"occultiste": {"modele": "Mage.glb", "cache": ["Spellbook", "2H_Staff", "Mage_Hat"], "seulement": {"Spellbook_open": ["tir"]},
-		"couleurs": {"*": {Vector2i(0, 1): Color(0.24, 0.17, 0.31), Vector2i(7, 1): Color(0.14, 0.11, 0.18), Vector2i(2, 1): Color(0.4, 0.16, 0.55),
-			Vector2i(5, 0): Color(0.2, 0.15, 0.2), Vector2i(3, 2): Color(0.2, 0.16, 0.2), Vector2i(2, 2): Color(0.55, 0.25, 0.75),
-			Vector2i(0, 0): Color(0.86, 0.79, 0.82), Vector2i(7, 2): Color(0.86, 0.79, 0.82)}},
-		"clips": {"attaque": "1H_Melee_Attack_Stab", "tir": "Spellcast_Shoot"}},
+const CLIPS := {"repos": "Idle", "marche": "Walking_A", "touche": "Hit_A", "chute": "Death_A"}
+## Articulation → [os du squelette, place dans la pose en T, articulation parente].
+const ARTICULATIONS := {
+	"bassin": ["hips", Vector3(0, 0.92, 0), ""], "torse": ["chest", Vector3(0, 1.02, 0), "bassin"],
+	"tete": ["head", Vector3(0, 1.63, 0), "torse"],
+	"bras_g": ["upperarm.l", Vector3(0.29, 1.5, 0), "torse"], "bras_d": ["upperarm.r", Vector3(-0.29, 1.5, 0), "torse"],
+	"avantbras_g": ["lowerarm.l", Vector3(0.56, 1.5, -0.01), "bras_g"], "avantbras_d": ["lowerarm.r", Vector3(-0.56, 1.5, -0.01), "bras_d"],
+	"main_g": ["hand.l", Vector3(0.84, 1.5, 0), "avantbras_g"], "main_d": ["hand.r", Vector3(-0.86, 1.5, 0), "avantbras_d"],
+	"cuisse_g": ["upperleg.l", Vector3(0.135, 0.9, 0), "bassin"], "cuisse_d": ["upperleg.r", Vector3(-0.135, 0.9, 0), "bassin"],
+	"jambe_g": ["lowerleg.l", Vector3(0.15, 0.5, 0.01), "cuisse_g"], "jambe_d": ["lowerleg.r", Vector3(-0.15, 0.5, 0.01), "cuisse_d"],
+	"pied_g": ["foot.l", Vector3(0.15, 0.1, -0.02), "jambe_g"], "pied_d": ["foot.r", Vector3(-0.15, 0.1, -0.02), "jambe_d"],
 }
-const CLIPS_COMMUNS := {"repos": "Idle", "marche": "Walking_A", "touche": "Hit_A", "chute": "Death_A"}
+## Ce que tiennent les mains.
+const TENUS := {"arme": "main_d", "arc": "main_d", "arme_gauche": "main_g", "bouclier": "main_g"}
+## Le squelette a les jambes bien plus courtes que nos héros.
+const HANCHES := Vector3(1.0, 2.2, 1.0)
+## Part du mouvement des jambes gardée sous une robe.
+const PAS_EN_ROBE := 0.55
 
 var _vue: SubViewport
-var _scene: Node3D
+var _os: Skeleton3D
+var _joueur: AnimationPlayer
+var _corps: Node3D
+var _recette: Dictionary
+var _pieces: Dictionary = {}
 
 
 func _initialize() -> void:
@@ -74,10 +52,12 @@ func _initialize() -> void:
 func _travailler() -> void:
 	var args := OS.get_cmdline_user_args()
 	var essai := args.has("--essai")
+	var noms := Array(args).filter(func(a: String) -> bool: return not a.begins_with("--"))
+	if noms.is_empty():
+		noms = Array(DirAccess.get_directories_at(ProjectSettings.globalize_path(SCULPTURES)))
 	_preparer_la_vue()
-	for nom: String in PERSONNAGES:
-		if args.is_empty() or args.has(nom) or (essai and args.size() == 1):
-			await _rendre(nom, essai)
+	for nom: String in noms:
+		await _rendre(nom, essai)
 	quit()
 
 
@@ -91,247 +71,194 @@ func _preparer_la_vue() -> void:
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = CADRE
-	var recul := Vector3(0, sin(deg_to_rad(PLONGEE)), cos(deg_to_rad(PLONGEE)))
+	var angle := deg_to_rad(PLONGEE)
 	# Le sol sous les pieds tombe à Personnage3D.PIEDS de la hauteur de l'image.
-	var haut := Vector3(0, cos(deg_to_rad(PLONGEE)), -sin(deg_to_rad(PLONGEE)))
-	camera.position = recul * 10.0 + haut * CADRE * (Personnage3D.PIEDS - 0.5)
-	camera.rotation.x = -deg_to_rad(PLONGEE)
+	camera.position = Vector3(0, sin(angle), cos(angle)) * 10.0 + Vector3(0, cos(angle), -sin(angle)) * CADRE * (Personnage3D.PIEDS - 0.5)
+	camera.rotation.x = -angle
 	_vue.add_child(camera)
-	_scene = Node3D.new()
-	_vue.add_child(_scene)
+	var document := GLTFDocument.new()
+	var etat := GLTFState.new()
+	document.append_from_file(ProjectSettings.globalize_path(SQUELETTE), etat)
+	var modele := document.generate_scene(etat)
+	_vue.add_child(modele)
+	for maille: MeshInstance3D in modele.find_children("*", "MeshInstance3D", true, false):
+		maille.visible = false
+	_os = modele.find_children("*", "Skeleton3D", true, false)[0]
+	_joueur = modele.find_children("*", "AnimationPlayer", true, false)[0]
+	_joueur.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 
 
 func _rendre(nom: String, essai: bool) -> void:
-	var recette: Dictionary = PERSONNAGES[nom]
-	var modele := _ouvrir_le_modele(str(recette["modele"]))
-	if modele == null:
-		return
-	_scene.add_child(modele)
-	var os: Skeleton3D = modele.find_children("*", "Skeleton3D", true, false)[0]
-	if recette.has("tete"):
-		_changer_la_tete(os, recette["tete"])
-	for objet: String in recette.get("ajoute", {}):
-		var attache := BoneAttachment3D.new()
-		attache.bone_name = str(recette["ajoute"][objet])
-		os.add_child(attache)
-		attache.add_child(_fabriquer(objet))
-	for maille: MeshInstance3D in modele.find_children("*", "MeshInstance3D", true, false):
-		maille.visible = not recette["cache"].has(str(maille.name))
-		_habiller(maille, recette.get("couleurs", {}))
-	var joueur: AnimationPlayer = modele.find_children("*", "AnimationPlayer", true, false)[0]
-	joueur.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-
-	modele.scale = recette.get("echelle", Vector3.ONE)
-
+	var dossier := ProjectSettings.globalize_path(SCULPTURES + nom + "/")
+	_recette = JSON.parse_string(FileAccess.get_file_as_string(dossier + "recette.json"))
+	_corps = Node3D.new()
+	_vue.add_child(_corps)
+	_pieces.clear()
+	var matieres: Array[ShaderMaterial] = []
+	for fichier in DirAccess.get_files_at(dossier):
+		if fichier.ends_with(".bin"):
+			var maille := MeshInstance3D.new()
+			maille.mesh = _lire(dossier + fichier)
+			maille.material_override = _matiere(fichier.get_basename())
+			matieres.append(maille.material_override)
+			_corps.add_child(maille)
+			_pieces[fichier.get_basename()] = maille
 	var cote := Personnage3D.COTE
-	var planche := Image.create_empty(cote * Personnage3D.colonnes(), cote * Personnage3D.DIRECTIONS.size(), false, Image.FORMAT_RGBA8)
-	for d in Personnage3D.DIRECTIONS.size():
-		# Le modèle regarde vers la caméra (sud) à 0° ; à l'écran, l'angle tourne dans l'autre sens.
-		modele.rotation.y = PI / 2.0 - Personnage3D.DIRECTIONS[d]
-		for animation: String in Personnage3D.ANIMATIONS:
-			if essai and not animation in ["repos", "attaque", "tir"]:
-				continue
-			var colonne: int = Personnage3D.ANIMATIONS[animation][0]
-			var nombre: int = Personnage3D.ANIMATIONS[animation][1]
-			var boucle := animation == "marche"
-			var clip: String = recette["clips"].get(animation, CLIPS_COMMUNS.get(animation, ""))
-			_montrer_les_objets(modele, recette, animation)
-			joueur.play(clip)
-			var duree := joueur.get_animation(clip).length
-			for i in nombre:
-				# Une marche boucle : sa dernière image n'est pas la première. Les autres vont au bout.
-				var part := float(i) / nombre if boucle or nombre == 1 else float(i) / (nombre - 1)
-				joueur.seek(part * duree, true)
-				_proportionner(os, modele, recette)
-				_vue.render_target_update_mode = SubViewport.UPDATE_ONCE
-				await process_frame
-				RenderingServer.force_draw(false)
-				var image := _vue.get_texture().get_image()
-				image.convert(Image.FORMAT_RGBA8)
-				image.premultiply_alpha()
-				image.resize(cote, cote, Image.INTERPOLATE_LANCZOS)
-				_defaire_alpha(image)
-				planche.blit_rect(image, Rect2i(0, 0, cote, cote), Vector2i(colonne + i, d) * cote)
-	var sortie := "user://essai_%s.png" % nom if essai else SORTIE + nom + ".png"
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SORTIE))
-	planche.save_png(sortie)
-	print(ProjectSettings.globalize_path(sortie))
-	modele.free()
+	# Deux photos par image : le personnage, puis seulement ce qui éclaire (finir.py en tire le halo).
+	for passe in 2:
+		for matiere in matieres:
+			matiere.set_shader_parameter("seul", float(passe))
+		var planche := Image.create_empty(cote * Personnage3D.colonnes(), cote * Personnage3D.DIRECTIONS.size(), false, Image.FORMAT_RGBA8)
+		for d in Personnage3D.DIRECTIONS.size():
+			# Le modèle regarde vers la caméra (sud) à 0° ; à l'écran, l'angle tourne dans l'autre sens.
+			_corps.rotation.y = PI / 2.0 - Personnage3D.DIRECTIONS[d]
+			for animation: String in Personnage3D.ANIMATIONS:
+				var nombre: int = Personnage3D.ANIMATIONS[animation][1]
+				for i in nombre:
+					if essai and (not d in [0, 1, 2, 6] or i != (0 if animation == "repos" else nombre / 2)):
+						continue
+					# Une marche boucle : sa dernière image n'est pas la première. Les autres vont au bout.
+					var part := float(i) / nombre if animation == "marche" or nombre == 1 else float(i) / (nombre - 1)
+					_poser(animation, part)
+					_vue.render_target_update_mode = SubViewport.UPDATE_ONCE
+					await process_frame
+					RenderingServer.force_draw(false)
+					var image := _vue.get_texture().get_image()
+					image.convert(Image.FORMAT_RGBA8)
+					image.premultiply_alpha()
+					image.resize(cote, cote, Image.INTERPOLATE_LANCZOS)
+					planche.blit_rect(image, Rect2i(0, 0, cote, cote), Vector2i(int(Personnage3D.ANIMATIONS[animation][0]) + i, d) * cote)
+		planche.save_png(dossier + ("lumiere.png" if passe == 1 else "photo.png"))
+	print(dossier)
+	_corps.free()
 
 
-func _ouvrir_le_modele(fichier: String) -> Node3D:
-	var document := GLTFDocument.new()
-	var etat := GLTFState.new()
-	var chemin := ProjectSettings.globalize_path(MODELES + fichier)
-	if document.append_from_file(chemin, etat) != OK:
-		push_error("Modèle illisible : " + chemin)
-		return null
-	return document.generate_scene(etat)
-
-
-## Tous les modèles KayKit ont le même squelette : la tête d'un autre s'y pose telle quelle.
-func _changer_la_tete(os: Skeleton3D, tete: Array) -> void:
-	for maille in os.find_children("*_Head*", "MeshInstance3D", false, false):
-		maille.free()
-	var autre := _ouvrir_le_modele(str(tete[0]))
-	var nouvelle: MeshInstance3D = autre.find_children(str(tete[1]), "MeshInstance3D", true, false)[0]
-	nouvelle.owner = null
-	nouvelle.get_parent().remove_child(nouvelle)
-	os.add_child(nouvelle)
-	nouvelle.skeleton = NodePath("..")
-	autre.free()
-
-
-func _montrer_les_objets(modele: Node, recette: Dictionary, animation: String) -> void:
-	for regle: String in ["seulement", "sauf"]:
-		for nom: String in recette.get(regle, {}):
-			var dedans: bool = recette[regle][nom].has(animation)
-			for objet: Node3D in modele.find_children(nom, "", true, false):
-				objet.visible = dedans == (regle == "seulement")
-
-
-## Les armes que les modèles n'ont pas : une masse, un arc, et des cheveux pour les têtes chauves.
-func _fabriquer(objet: String) -> Node3D:
-	var tout := Node3D.new()
-	tout.name = objet
-	match objet:
-		"masse":
-			_piece(tout, _baton(0.035, 0.75), Vector3(0, 0.25, 0), Color(0.42, 0.27, 0.16))
-			_piece(tout, _boule(Vector3(0.13, 0.15, 0.13)), Vector3(0, 0.68, 0), Color(0.82, 0.64, 0.27))
-			for k in 3:
-				var ailette := BoxMesh.new()
-				ailette.size = Vector3(0.34, 0.2, 0.05)
-				_piece(tout, ailette, Vector3(0, 0.68, 0), Color(0.45, 0.47, 0.5)).rotation.y = PI * k / 3.0
-		"cheveux_roux", "cheveux_bruns":
-			var couleur := Color(0.66, 0.32, 0.15) if objet == "cheveux_roux" else Color(0.27, 0.2, 0.16)
-			_piece(tout, _boule(Vector3(0.57, 0.44, 0.52)), Vector3(0, 0.6, -0.05), couleur)
-			_piece(tout, _boule(Vector3(0.5, 0.42, 0.3)), Vector3(0, 0.3, -0.3), couleur)
-		"arc":
-			var avant := Vector3.ZERO
-			for k in 13:
-				var a := lerpf(-1.15, 1.15, k / 12.0)
-				var point := Vector3(cos(a) * 0.55 - 0.5, sin(a) * 0.8, 0)
-				if k > 0:
-					_trait(tout, avant, point, 0.035, Color(0.5, 0.3, 0.15))
-				avant = point
-			_trait(tout, Vector3(cos(1.15) * 0.55 - 0.5, -sin(1.15) * 0.8, 0), avant, 0.01, Color(0.9, 0.87, 0.78))
-	return tout
-
-
-func _boule(rayons: Vector3) -> Mesh:
-	var sphere := SphereMesh.new()
-	sphere.radius = 1.0
-	sphere.height = 2.0
-	sphere.radial_segments = 12
-	sphere.rings = 7
-	var outil := SurfaceTool.new()
-	outil.append_from(sphere, 0, Transform3D(Basis.from_scale(rayons), Vector3.ZERO))
-	return outil.commit()
-
-
-func _baton(rayon: float, longueur: float) -> CylinderMesh:
-	var baton := CylinderMesh.new()
-	baton.top_radius = rayon
-	baton.bottom_radius = rayon
-	baton.height = longueur
-	baton.radial_segments = 8
-	return baton
-
-
-func _piece(parent: Node3D, forme: Mesh, place: Vector3, couleur: Color) -> MeshInstance3D:
-	var maille := MeshInstance3D.new()
-	maille.mesh = forme
-	maille.set_meta("fabrique", true)
-	maille.position = place
-	var image := Image.create_empty(1, 1, false, Image.FORMAT_RGB8)
-	image.fill(couleur)
-	var matiere := StandardMaterial3D.new()
-	matiere.albedo_texture = ImageTexture.create_from_image(image)
-	forme.surface_set_material(0, matiere)
-	parent.add_child(maille)
+## Une pièce écrite par sculpter.py : points, normales, couleurs, creux, triangles.
+func _lire(chemin: String) -> ArrayMesh:
+	var fichier := FileAccess.open(chemin, FileAccess.READ)
+	var n := fichier.get_32()
+	var m := fichier.get_32()
+	var v := fichier.get_buffer(n * 12).to_float32_array()
+	var no := fichier.get_buffer(n * 12).to_float32_array()
+	var co := fichier.get_buffer(n * 16).to_float32_array()
+	var uv := fichier.get_buffer(n * 8).to_float32_array()
+	var points := PackedVector3Array()
+	var normales := PackedVector3Array()
+	var couleurs := PackedColorArray()
+	var creux := PackedVector2Array()
+	for i in n:
+		points.append(Vector3(v[3 * i], v[3 * i + 1], v[3 * i + 2]))
+		normales.append(Vector3(no[3 * i], no[3 * i + 1], no[3 * i + 2]))
+		couleurs.append(Color(co[4 * i], co[4 * i + 1], co[4 * i + 2], co[4 * i + 3]))
+		creux.append(Vector2(uv[2 * i], uv[2 * i + 1]))
+	var tables := []
+	tables.resize(Mesh.ARRAY_MAX)
+	tables[Mesh.ARRAY_VERTEX] = points
+	tables[Mesh.ARRAY_NORMAL] = normales
+	tables[Mesh.ARRAY_COLOR] = couleurs
+	tables[Mesh.ARRAY_TEX_UV] = creux
+	tables[Mesh.ARRAY_INDEX] = fichier.get_buffer(m * 4).to_int32_array()
+	var maille := ArrayMesh.new()
+	maille.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tables)
 	return maille
 
 
-func _trait(parent: Node3D, de: Vector3, vers: Vector3, rayon: float, couleur: Color) -> void:
-	var piece := _piece(parent, _baton(rayon, de.distance_to(vers) + rayon), (de + vers) / 2.0, couleur)
-	piece.quaternion = Quaternion(Vector3.UP, (vers - de).normalized())
+func _matiere(piece: String) -> ShaderMaterial:
+	var peinture := ShaderMaterial.new()
+	peinture.shader = load("res://outils/personnage_braise.gdshader")
+	peinture.set_shader_parameter("feu_sombre", _vecteur(_recette["feu"][0]))
+	peinture.set_shader_parameter("feu_clair", _vecteur(_recette["feu"][1]))
+	peinture.set_shader_parameter("ourlet_bas", float(_recette["ourlet_robe" if piece.begins_with("robe") else "ourlet"]))
+	var encre := ShaderMaterial.new()
+	encre.shader = load("res://outils/personnage_trait.gdshader")
+	encre.set_shader_parameter("epaisseur", 0.014)
+	encre.set_shader_parameter("encre", Color(0.03, 0.02, 0.04))
+	peinture.next_pass = encre
+	return peinture
 
 
-## La palette du modèle, avec les cases changées : la nouvelle couleur garde le dégradé.
-func _recolorer(texture: Texture2D, cases: Dictionary) -> Texture2D:
-	if cases.is_empty():
-		return texture
-	var image := texture.get_image()
-	if image.is_compressed():
-		image.decompress()
-	image.convert(Image.FORMAT_RGB8)
-	var taille := image.get_size() / Vector2i(8, 4)
-	for c: Vector2i in cases:
-		var zone := Rect2i(c * taille, taille)
-		var moyenne := 0.0
-		for x in range(zone.position.x, zone.end.x):
-			for y in range(zone.position.y, zone.end.y):
-				moyenne += image.get_pixel(x, y).get_luminance()
-		moyenne = maxf(0.02, moyenne / zone.get_area())
-		for x in range(zone.position.x, zone.end.x):
-			for y in range(zone.position.y, zone.end.y):
-				var k := clampf(image.get_pixel(x, y).get_luminance() / moyenne, 0.55, 1.35)
-				var n: Color = cases[c] * k
-				image.set_pixel(x, y, Color(minf(n.r, 1), minf(n.g, 1), minf(n.b, 1)))
-	image.clear_mipmaps()
-	return ImageTexture.create_from_image(image)
+static func _vecteur(liste: Array) -> Vector3:
+	return Vector3(liste[0], liste[1], liste[2])
 
 
-func _habiller(maille: MeshInstance3D, couleurs: Dictionary) -> void:
-	var cases: Dictionary = couleurs.get("*", {}).duplicate()
-	cases.merge(couleurs.get(str(maille.name), {}), true)
-	var d_ici := maille.has_meta("fabrique")
-	for i in maille.mesh.get_surface_count():
-		var origine := maille.mesh.surface_get_material(i) as BaseMaterial3D
-		var peinture := ShaderMaterial.new()
-		peinture.shader = load("res://outils/personnage_encre.gdshader")
-		peinture.set_shader_parameter("couleurs", origine.albedo_texture if d_ici else _recolorer(origine.albedo_texture, cases))
-		peinture.set_shader_parameter("bruit", load("res://images/combat/sols/bruit.png") if ResourceLoader.exists("res://images/combat/sols/bruit.png") else load("res://images/combat/sols/bruit.webp"))
-		var trait_encre := ShaderMaterial.new()
-		trait_encre.shader = load("res://outils/personnage_trait.gdshader")
-		peinture.next_pass = trait_encre
-		maille.set_surface_override_material(i, peinture)
+## De combien l'os a tourné depuis la pose en T.
+func _rotation(nom: String) -> Basis:
+	var i := _os.find_bone(nom)
+	return _os.get_bone_global_pose(i).basis.orthonormalized() * _os.get_bone_global_rest(i).basis.orthonormalized().inverse()
 
 
-## Tête plus petite, jambes et bras plus longs ; le corps remonte pour garder les pieds au sol.
-func _proportionner(os: Skeleton3D, modele: Node3D, recette: Dictionary) -> void:
-	for i in os.get_bone_count():
-		os.set_bone_pose_scale(i, Vector3.ONE)
-	os.force_update_all_bone_transforms()
-	var avant := _pied_le_plus_bas(os)
-	for nom in ["upperleg.l", "upperleg.r"]:
-		_etirer(os, nom, recette.get("jambes", JAMBES))
-	for nom in ["upperarm.l", "upperarm.r"]:
-		_etirer(os, nom, BRAS)
-	var tete := os.find_bone("head")
-	os.set_bone_pose_scale(tete, Vector3.ONE * float(recette.get("tete_taille", TETE)))
-	os.force_update_all_bone_transforms()
-	modele.position.y = (avant - _pied_le_plus_bas(os)) * modele.scale.y
+## La carrure d'une articulation (le nain est plus court et plus large).
+func _forme(articulation: String) -> Vector3:
+	var formes: Dictionary = _recette.get("forme", {})
+	var nom := articulation.trim_suffix("_g").trim_suffix("_d")
+	return _vecteur(formes[nom]) if formes.has(nom) else Vector3.ONE
 
 
-## Allonge un os et le suivant en écartant les articulations, sans grossir pieds ni mains.
-func _etirer(os: Skeleton3D, nom: String, facteur: float) -> void:
-	var haut := os.find_bone(nom)
-	os.set_bone_pose_scale(haut, Vector3(1, facteur, 1))
-	for enfant in os.get_bone_children(haut):
-		os.set_bone_pose_scale(enfant, Vector3.ONE)
+func _poser(animation: String, part: float) -> void:
+	var clip: String = _recette["clips"].get(animation, CLIPS.get(animation, ""))
+	_joueur.play(clip)
+	_joueur.seek(part * _joueur.get_animation(clip).length, true)
+	_os.force_update_all_bone_transforms()
+	var en_robe := _pieces.has("robe0")
+	var places := {}
+	var tours := {}
+	var bas := INF
+	for a: String in ARTICULATIONS:
+		tours[a] = _rotation(ARTICULATIONS[a][0])
+		if en_robe and (a.begins_with("cuisse") or a.begins_with("jambe") or a.begins_with("pied")):
+			# Des pas plus courts : les jambes restent sous le tissu.
+			tours[a] = (tours["bassin"] as Basis).slerp(tours[a], PAS_EN_ROBE)
+		var pere: String = ARTICULATIONS[a][2]
+		if pere.is_empty():
+			places[a] = _os.get_bone_global_pose(_os.find_bone("hips")).origin * HANCHES
+		else:
+			places[a] = places[pere] + tours[pere] * ((ARTICULATIONS[a][1] - ARTICULATIONS[pere][1]) * _forme(pere))
+		bas = minf(bas, places[a].y - 0.11)
+		if a.begins_with("pied"):
+			bas = minf(bas, (places[a] + tours[a] * Vector3(0, -0.1, 0.2)).y)
+	# Le point le plus bas touche le sol, debout comme couché ; couché, le corps se centre dans l'image.
+	var decalage: Vector3 = (places["tete"] + places["pied_g"]) / 2.0 * (1.0 - clampf(tours["torse"].y.y, 0.0, 1.0))
+	decalage.y = bas
+	for a: String in ARTICULATIONS:
+		places[a] -= decalage
+		if _pieces.has(a):
+			_placer(a, tours[a], places[a], ARTICULATIONS[a][1], _forme(a))
+	for objet: String in TENUS:
+		if _pieces.has(objet):
+			var main: String = TENUS[objet]
+			var tour: Basis = tours[main]
+			if objet == "arme" and _recette.get("droit", false) and animation in ["repos", "marche", "touche"]:
+				# Un bâton de marche reste debout ; il est modelé couché vers l'avant (+z).
+				tour = Basis(Vector3.RIGHT, -PI / 2.0 + 0.12)
+			_placer(objet, tour, places[main], ARTICULATIONS[main][1], _forme("arme"))
+	_laisser_pendre("cape", tours["torse"], places["torse"] + tours["torse"] * ((Vector3(0, 1.56, -0.17) - ARTICULATIONS["torse"][1]) * _forme("torse")),
+		Vector3(0, 1.56, -0.17), 0.55, 0.16 if animation == "marche" else 0.05, part)
+	_laisser_pendre("robe", tours["bassin"], places["bassin"] + tours["bassin"] * Vector3(0, 0.12, 0), Vector3(0, 1.04, 0), 0.7, 0.0, part)
+	for regle: String in ["seulement", "sauf"]:
+		for objet: String in _recette.get(regle, {}):
+			_pieces[objet].visible = _recette[regle][objet].has(animation) == (regle == "seulement")
 
 
-func _pied_le_plus_bas(os: Skeleton3D) -> float:
-	return minf(os.get_bone_global_pose(os.find_bone("foot.l")).origin.y, os.get_bone_global_pose(os.find_bone("foot.r")).origin.y)
+func _placer(piece: String, tour: Basis, place: Vector3, pivot: Vector3, forme: Vector3) -> void:
+	var base := tour * Basis.from_scale(forme)
+	_pieces[piece].transform = Transform3D(base, place - base * pivot)
 
 
-## Le rendu réduit est prémultiplié : le jeu attend des couleurs pleines sous un bord transparent.
-func _defaire_alpha(image: Image) -> void:
-	var octets := image.get_data()
-	for i in range(0, octets.size(), 4):
-		var a := octets[i + 3]
-		if a > 0 and a < 255:
-			for k in 3:
-				octets[i + k] = mini(255, octets[i + k] * 255 / a)
-	image.set_data(image.get_width(), image.get_height(), false, Image.FORMAT_RGBA8, octets)
+## Le tissu pend vers le sol plus qu'il ne suit le corps, chaque morceau un peu en retard.
+func _laisser_pendre(tissu: String, tour: Basis, attache: Vector3, ancre: Vector3, chute: float, vent: float, part: float) -> void:
+	var debout := clampf(tour.y.y, 0.0, 1.0)
+	var haut := tour.y.slerp(Vector3.UP, chute * debout).normalized()
+	var fond := tour.x.cross(haut).normalized()
+	var base := Basis(haut.cross(fond), haut, fond)
+	for k in 3:
+		if not _pieces.has("%s%d" % [tissu, k]):
+			return
+		if vent > 0.0:
+			base = base * Basis(Vector3.RIGHT, 0.07 * k + (vent * (1.0 + 0.6 * sin(part * TAU - k * 0.9)) if debout > 0.5 else 0.0))
+		elif debout > 0.5:
+			base = base * Basis(Vector3.FORWARD, 0.05 * sin(part * TAU - k * 0.9))
+		var piece: MeshInstance3D = _pieces["%s%d" % [tissu, k]]
+		var forme := base * Basis.from_scale(_forme(tissu))
+		piece.transform = Transform3D(forme, attache - forme * ancre)
+		ancre = Vector3(0, ancre.y - 0.28, ancre.z - (0.02 if tissu == "cape" else 0.0))
+		attache = piece.transform * ancre

@@ -14,8 +14,8 @@ const DIRECTIONS: Array[float] = [0.0, PI / 4, PI / 2, 3 * PI / 4, PI, 5 * PI / 
 const SUD := 2
 ## Animation → [première colonne, nombre d'images, durée en secondes].
 const ANIMATIONS := {
-	"repos": [0, 1, 0.0], "marche": [1, 8, 0.64], "attaque": [9, 10, 0.7],
-	"touche": [19, 3, 0.3], "chute": [22, 6, 0.7], "tir": [28, 8, 0.7],
+	"repos": [0, 1, 0.0], "marche": [1, 16, 0.64], "attaque": [17, 10, 0.7],
+	"touche": [27, 3, 0.3], "chute": [30, 6, 0.7], "tir": [36, 8, 0.7],
 }
 
 ## Côté de l'image dessinée pour un personnage haut d'une unité (il n'en remplit que la moitié).
@@ -26,15 +26,24 @@ const PLANCHES_DES_CLASSES := {
 }
 ## Planches propres à une espèce : « espèce/classe », prioritaires sur celle de la classe.
 const PLANCHES_D_ESPECE := {"especes-nain/classes-guerrier": "guerrier_nain"}
+## La lumière de chaque héros (« feu » de modeles_3d/braise/sculpter.py) : elle teinte ses coups d'arme.
+const LUMIERES := {
+	"guerrier": Color(1.0, 0.45, 0.1), "guerrier_nain": Color(1.0, 0.25, 0.15), "magicien": Color(0.25, 0.6, 1.0),
+	"roublard": Color(0.1, 0.9, 0.75), "clerc": Color(1.0, 0.8, 0.25), "rodeur": Color(0.5, 0.95, 0.2),
+	"occultiste": Color(0.75, 0.3, 1.0),
+}
 
 static var _planches: Dictionary = {}
 
 
+## Le nom de la planche d'un héros, ou "".
+static func nom_de_planche(p: Personnage) -> String:
+	return PLANCHES_D_ESPECE.get("%s/%s" % [p.espece, p.classe], PLANCHES_DES_CLASSES.get(p.classe, "")) if p else ""
+
+
 ## La planche d'un héros, ou null s'il n'en a pas encore : le pion rond reste alors.
 static func planche_de(p: Personnage) -> Texture2D:
-	if p == null:
-		return null
-	var nom: String = PLANCHES_D_ESPECE.get("%s/%s" % [p.espece, p.classe], PLANCHES_DES_CLASSES.get(p.classe, ""))
+	var nom := nom_de_planche(p)
 	if nom.is_empty():
 		return null
 	if not _planches.has(nom):
@@ -60,7 +69,7 @@ static func dessiner_socle(calque: CanvasItem, pieds: Vector2, rayon: float, ann
 
 
 static func colonnes() -> int:
-	return 36
+	return 44
 
 
 ## La ligne de la planche la plus proche d'un déplacement à l'écran.

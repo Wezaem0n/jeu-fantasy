@@ -83,18 +83,59 @@ func test_la_scene_rejoue_puis_rend_l_etat_reel() -> void:
 		assert_gt(gestes, 0)
 
 
-func test_une_fleche_n_est_pas_un_sort() -> void:
-	for cas in [["classes-rodeur", false], ["classes-magicien", true]]:
-		var joue := CombatJoue.ouvrir(_partie(cas[0]), OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 1}]))
-		var c := joue.heros_actif()
-		var gobelin: Combattant = joue.combat.ennemis_de(c)[0]
-		gobelin.case = c.case + Vector2i(4, 0)
-		var scene := SceneDeCombat.new()
-		scene.suivre(joue.combat)
-		var attaque: Dictionary = c.attaques.filter(func(a: Dictionary) -> bool: return int(a.get("portee", 1)) > 4)[0]
-		joue.combat._resoudre_attaque(c, gobelin, attaque)
-		scene.avancer(0.01)
-		assert_eq(scene.tir.get("magie"), cas[1], str(attaque.get("nom")))
+## Les gestes en particules qu'une attaque de la classe montre, à cette distance.
+func _effets_d_une_attaque(classe: String, distance: int, pv: int = 0) -> Dictionary:
+	var joue := CombatJoue.ouvrir(_partie(classe), OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 1}]))
+	var c := joue.heros_actif()
+	var gobelin: Combattant = joue.combat.ennemis_de(c)[0]
+	gobelin.case = c.case + Vector2i(distance, 0)
+	if pv > 0:
+		gobelin.pv = pv
+	var plan := PlanDeCombat.new()
+	add_child_autofree(plan)
+	plan.combat = joue.combat
+	var vus := []
+	plan.scene.effet.connect(func(e: Dictionary) -> void: vus.append(e))
+	var attaque: Dictionary = c.attaques.filter(func(a: Dictionary) -> bool: return (int(a.get("portee", 1)) > 4) == (distance > 1))[0]
+	joue.combat._resoudre_attaque(c, gobelin, attaque)
+	if pv > 0:
+		joue.combat.infliger_degats(gobelin, 99, "feu", false, c)
+	plan.scene.avancer(0.01)
+	var fleche := not plan.scene.tir.is_empty()
+	for i in 200:
+		plan.scene.avancer(0.05)
+	return {"gestes": vus.map(func(e: Dictionary) -> StringName: return e["geste"]), "effets": vus, "fleche": fleche,
+		"plan": plan, "gobelin": gobelin}
+
+
+func test_chaque_attaque_a_ses_particules() -> void:
+	var epee := _effets_d_une_attaque("classes-guerrier", 1)
+	assert_has(epee["gestes"], &"taillade")
+	assert_false(epee["fleche"])
+	var arc := _effets_d_une_attaque("classes-rodeur", 4)
+	assert_true(arc["fleche"], "une flèche reste une flèche")
+	assert_does_not_have(arc["gestes"], &"vol")
+	var sort := _effets_d_une_attaque("classes-magicien", 4)
+	assert_has(sort["gestes"], &"vol")
+	assert_false(sort["fleche"], "un sort n'est pas une flèche")
+
+
+func test_un_monstre_abattu_se_defait_en_particules() -> void:
+	var vu := _effets_d_une_attaque("classes-guerrier", 1, 1)
+	assert_eq(vu["gestes"].count(&"disparition"), 1)
+	assert_true(vu["plan"].scene.a_disparu(vu["gobelin"]))
+	assert_gt(vu["plan"]._effets.get_child_count(), 0)
+	for e: EffetDeCombat in vu["plan"]._effets.get_children():
+		e._process(5.0)
+		e._process(5.0)
+		assert_true(e.is_queued_for_deletion(), "un effet fini ne coûte plus rien")
+
+
+func test_chaque_type_de_degats_a_sa_couleur() -> void:
+	for type_degats in ["feu", "froid", "foudre", "tonnerre", "acide", "poison", "necrotique", "radiant", "force", "psychique", "soin"]:
+		assert_eq(EffetDeCombat.famille(type_degats), type_degats)
+	assert_eq(EffetDeCombat.famille("tranchant"), "arme")
+	assert_eq(EffetDeCombat.famille("inconnu"), "force")
 
 
 func test_passer_montre_tout_de_suite_le_resultat() -> void:

@@ -66,6 +66,8 @@ var scene := SceneDeCombat.new()
 var _sol: ColorRect
 ## Les pions, sur leur propre calque : les animer ne redessine ni la grille ni les décors.
 var _pions: Control
+## Les coups, sorts et disparitions en particules, au-dessus des pions. En cases, comme le plan.
+var _effets: Node2D
 var _voile: ImageTexture
 var _grille_peinte: GrilleCarree
 var _grille_posee: GrilleCarree
@@ -86,6 +88,10 @@ func _init() -> void:
 	_pions.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pions.draw.connect(_dessiner_les_pions)
 	add_child(_pions)
+	_effets = Node2D.new()
+	_pions.add_child(_effets)
+	scene.effet.connect(_montrer_un_effet)
+	scene.effets_a_effacer.connect(_effacer_les_effets)
 	set_process(false)
 	resized.connect(cadrer)
 
@@ -398,11 +404,26 @@ func _dessiner_les_cases(t: float) -> void:
 		draw_rect(Rect2(Vector2(survolee) * t, Vector2(t, t)), Color(1, 1, 1, 0.6), false, 2.0)
 
 
+func _montrer_un_effet(donnees: Dictionary) -> void:
+	if donnees["geste"] == &"disparition":
+		for c in combat.combattants:
+			if c.id == donnees["id"]:
+				donnees["portrait"] = ImagesCombat.portrait(c)
+	_effets.add_child(EffetDeCombat.creer(donnees))
+
+
+func _effacer_les_effets() -> void:
+	for e in _effets.get_children():
+		e.queue_free()
+
+
 func _dessiner_les_pions() -> void:
 	if combat == null:
 		return
 	var t := taille_de_case()
-	var presents := combat.combattants.filter(func(c: Combattant) -> bool: return not c.sorti)
+	_effets.position = origine
+	_effets.scale = Vector2.ONE * t
+	var presents := combat.combattants.filter(func(c: Combattant) -> bool: return not c.sorti and not scene.a_disparu(c))
 	# Du fond vers l'avant : un personnage debout cache un peu la case derrière lui.
 	presents.sort_custom(func(a: Combattant, b: Combattant) -> bool: return scene.place(a).y < scene.place(b).y)
 	for c: Combattant in presents:
@@ -417,22 +438,16 @@ func _dessiner_les_pions() -> void:
 		_pions.draw_string(police, point, texte["texte"], HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police, Color(1.0, 0.86, 0.62, opacite))
 
 
-## Une flèche, ou une boule de lumière pour un lanceur de sorts.
+## Une flèche. Les sorts sont des particules (EffetDeCombat).
 func _dessiner_le_tir(t: float) -> void:
 	if scene.tir.is_empty() or scene.tir["part"] <= 0.0:
 		return
-	var hauteur := Vector2(0, -0.35)
-	var de: Vector2 = scene.tir["de"] + hauteur
+	var de: Vector2 = scene.tir["de"] + Vector2(0, -0.35)
 	var vers: Vector2 = scene.tir["vers"]
 	var tete := origine + de.lerp(vers, scene.tir["part"]) * t
 	var sens := (vers - de).normalized() * t
-	if scene.tir["magie"]:
-		for k in 5:
-			_pions.draw_circle(tete - sens * 0.2 * k, t * (0.3 - 0.045 * k), Color(1.0, 0.55, 0.16, 0.28), true, -1.0, true)
-		_pions.draw_circle(tete, t * 0.14, Color(1.0, 0.93, 0.7), true, -1.0, true)
-	else:
-		_pions.draw_line(tete - sens * 0.7, tete, Color(0.16, 0.1, 0.06), maxf(2.0, t * 0.07), true)
-		_pions.draw_line(tete - sens * 0.12, tete, Color(0.85, 0.87, 0.9), maxf(2.5, t * 0.1), true)
+	_pions.draw_line(tete - sens * 0.7, tete, Color(0.16, 0.1, 0.06), maxf(2.0, t * 0.07), true)
+	_pions.draw_line(tete - sens * 0.12, tete, Color(0.85, 0.87, 0.9), maxf(2.5, t * 0.1), true)
 
 
 func _dessiner_le_pion(c: Combattant, t: float) -> void:

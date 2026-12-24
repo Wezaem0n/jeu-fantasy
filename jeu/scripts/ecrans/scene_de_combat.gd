@@ -4,6 +4,15 @@ extends RefCounted
 ## chutes. Elle garde ce que les pions montrent (place, PV, geste) et le ramène à l'état
 ## réel du combat à la fin. Elle ne change jamais le combat.
 
+## Un événement commence à se montrer (pour les bruitages) ; « de_loin » et « magie » sont
+## ajoutés aux attaques.
+signal evenement_joue(e: Dictionary)
+## Un effet en particules à montrer (EffetDeCombat.creer) : {geste, place, vers, magie, taille,
+## attente, id}. Places en cases.
+signal effet(donnees: Dictionary)
+## On passe les animations : les effets en cours s'effacent.
+signal effets_a_effacer
+
 ## Au-delà, on montre directement le résultat (« Finir avec l'ordinateur »).
 const EVENEMENTS_MAX := 60
 ## Secondes par case d'un déplacement, au plus DEPLACEMENT_MAX en tout.
@@ -13,19 +22,28 @@ const DEPLACEMENT_MAX := 0.8
 const AVANT_L_IMPACT := 0.4
 const APRES_LES_DEGATS := 0.32
 const APRES_UNE_CHUTE := 0.45
+## Un monstre abattu se défait en particules : le temps d'en voir l'essentiel.
+const PENDANT_LA_DISPARITION := 0.5
+## Dans un geste de contact, l'instant où la lame part ; dans un geste de sort, où il part.
+const DEPART_DE_LA_LAME := 0.2
 const DUREE_TEXTE := 0.9
+## Les attaques sans arme d'une bête laissent trois griffures ; les autres, l'arc d'une lame.
+const _GRIFFES: Array[String] = ["griffe", "morsure", "crocs", "serre", "bec", "déchir", "défense", "piqûre"]
 ## Un pion rond n'a pas de geste : il avance vers sa cible d'une part de case, puis revient.
 const ELAN := 0.45
 
 ## Les dégâts qui montent au-dessus des pions : [{place, texte, temps, part}].
 var textes: Array[Dictionary] = []
-## Le trait ou le sort en vol, de la case de départ à celle d'arrivée : {de, vers, part, magie}, ou vide.
+## La flèche en vol, de la case de départ à celle d'arrivée : {de, vers, part}, ou vide.
 var tir: Dictionary = {}
 
 var _combat: Combat
 var _file: Array[Dictionary] = []
 var _en_cours: Dictionary = {}
 var _attente: float = 0.0
+## D'où est venu le dernier coup, et sa magie : une disparition part dans ce sens et prend cette couleur.
+var _dernier_sens := Vector2.RIGHT
+var _derniere_magie := "arme"
 ## id → {place, pv, mort, ligne, geste, temps, elan}
 var _montres: Dictionary = {}
 
@@ -50,6 +68,7 @@ func est_animee() -> bool:
 ## d'événements d'un coup : on passe.
 func commencer() -> void:
 	if ThemeJeu.animations_reduites or _file.size() > EVENEMENTS_MAX:
+		_annoncer_le_dernier()
 		passer()
 	elif not est_animee():
 		_recaler()
@@ -62,6 +81,7 @@ func passer() -> void:
 	_attente = 0.0
 	textes.clear()
 	tir = {}
+	effets_a_effacer.emit()
 	for m: Dictionary in _montres.values():
 		m["geste"] = "repos"
 		m["elan"] = Vector2.ZERO
@@ -108,6 +128,11 @@ func pv(c: Combattant) -> int:
 
 func est_mort(c: Combattant) -> bool:
 	return _montre(c)["mort"]
+
+
+## Un monstre mort a disparu ; un héros tombé reste sur le sol.
+func a_disparu(c: Combattant) -> bool:
+	return c.camp != Combattant.JOUEUR and not c.est_personnage and est_mort(c)
 
 
 func ligne(c: Combattant) -> int:
@@ -164,6 +189,14 @@ func _placer_le_sort(e: Dictionary) -> void:
 	_file.insert(i, e)
 
 
+## Sans animation, on entend au moins le dernier coup.
+func _annoncer_le_dernier() -> void:
+	for i in range(_file.size() - 1, -1, -1):
+		if _file[i]["nom"] in [&"attaque", &"sort", &"degats"]:
+			evenement_joue.emit(_file[i])
+			return
+
+
 func _combattant(id: String) -> Combattant:
 	for c in _combat.combattants:
 		if c.id == id:
@@ -188,33 +221,90 @@ func _jouer(e: Dictionary) -> void:
 				"duree": minf(DEPLACEMENT_MAX, maxf(absf(vers.x), absf(vers.y)) * PAS)}
 		&"attaque", &"sort":
 			var cible := _combattant(str(e.get("cible", "")))
-			tir = {}
+			var vers := Vector2.ZERO
 			if cible and cible != c:
-				var vers: Vector2 = _montre(cible)["place"] - m["place"]
+				vers = _milieu(cible) - _milieu(c)
 				m["ligne"] = Personnage3D.direction(vers)
-				m["elan"] = vers.normalized() * ELAN
-				if maxf(absf(vers.x), absf(vers.y)) >= 2.0:
-					m["elan"] = Vector2.ZERO
-					var milieu := Vector2.ONE * 0.5
-					tir = {"de": m["place"] + milieu, "vers": _montre(cible)["place"] + milieu, "part": 0.0,
-						"magie": e["nom"] == &"sort" or (c.personnage != null and not e.get("arme", false))}
-			else:
-				m["elan"] = Vector2.ZERO
+			var de_loin := maxf(absf(vers.x), absf(vers.y)) >= 2.0 + (c.taille - 1) / 2.0
+			m["elan"] = Vector2.ZERO if de_loin else vers.normalized() * ELAN
 			# De loin ou par un sort, le geste de tir ; au contact, le coup.
-			m["geste"] = "tir" if not tir.is_empty() or e["nom"] == &"sort" else "attaque"
+			m["geste"] = "tir" if de_loin or e["nom"] == &"sort" else "attaque"
 			m["temps"] = 0.0
 			_attente = AVANT_L_IMPACT
+			tir = {}
+			_montrer_le_coup(e, c, cible, vers, de_loin)
+			e["de_loin"] = de_loin
+			e["magie"] = de_loin and tir.is_empty()
 		&"degats":
 			m["pv"] = int(e["pv"])
 			if int(e["degats"]) > 0:
 				# Deux dégâts à la suite (coup puis marque) s'affichent côte à côte.
 				var memes := textes.filter(func(t: Dictionary) -> bool: return t["id"] == c.id).size()
 				textes.append({"id": c.id, "place": m["place"] + Vector2(0.7 * memes, 0), "texte": "-%d" % int(e["degats"]), "temps": 0.0, "part": 0.0})
+				effet.emit({"geste": &"impact", "place": _milieu(c), "vers": _dernier_sens, "taille": 1.15 * c.taille, "magie": _magie_de(e)})
 			m["geste"] = "touche" if m["pv"] > 0 else "chute"
 			m["temps"] = 0.0
+			_derniere_magie = _magie_de(e)
 			_attente = APRES_LES_DEGATS if m["pv"] > 0 else APRES_UNE_CHUTE
+			# Un monstre tué se défait aussitôt, sans tomber d'abord.
+			if m["pv"] <= 0 and c.camp != Combattant.JOUEUR and _meurt_ensuite(c):
+				_attente = 0.0
 		&"mort":
 			m["mort"] = true
+			if a_disparu(c):
+				effet.emit({"geste": &"disparition", "place": _milieu(c), "vers": _dernier_sens, "taille": 0.98 * c.taille,
+					"magie": _derniere_magie, "id": c.id})
+				_attente = PENDANT_LA_DISPARITION
+	evenement_joue.emit(e)
+
+
+## Les particules d'un coup ou d'un sort. Une flèche garde son trait.
+func _montrer_le_coup(e: Dictionary, c: Combattant, cible: Combattant, vers: Vector2, de_loin: bool) -> void:
+	var magie := _magie_de(e)
+	var d_arme := magie == "arme"
+	if not vers.is_zero_approx():
+		_dernier_sens = vers.normalized()
+	if e["nom"] == &"sort":
+		effet.emit({"geste": &"charge", "place": _main(c), "magie": magie, "taille": c.taille})
+		if cible == null:
+			# Rien n'est blessé (soin, protection, peur) : la magie entoure ceux qu'elle touche.
+			var touches: Array = e.get("cibles", [])
+			for id in (touches if not touches.is_empty() else [c.id]):
+				var touche := _combattant(str(id))
+				if touche:
+					effet.emit({"geste": &"aura", "place": _milieu(touche), "taille": touche.taille, "attente": DEPART_DE_LA_LAME,
+						"magie": magie if touche.camp != c.camp else "soin"})
+			return
+	if vers.is_zero_approx():
+		return
+	if de_loin and d_arme and (e.get("arme", false) or c.personnage == null):
+		tir = {"de": _milieu(c), "vers": _milieu(cible), "part": 0.0}
+	elif de_loin or e["nom"] == &"sort":
+		if e["nom"] != &"sort":
+			effet.emit({"geste": &"charge", "place": _main(c), "magie": magie, "taille": c.taille})
+		effet.emit({"geste": &"vol", "place": _main(c), "vers": _milieu(cible) - _main(c), "magie": magie, "attente": DEPART_DE_LA_LAME})
+	elif _GRIFFES.any(func(mot: String) -> bool: return str(e.get("avec", "")).to_lower().contains(mot)):
+		effet.emit({"geste": &"griffes", "place": _milieu(cible), "vers": vers, "taille": cible.taille,
+			"magie": "griffes" if d_arme else magie, "attente": DEPART_DE_LA_LAME})
+	else:
+		effet.emit({"geste": &"taillade", "place": _main(c), "vers": vers, "taille": 1.15 * c.taille, "magie": magie, "attente": DEPART_DE_LA_LAME})
+
+
+static func _magie_de(e: Dictionary) -> String:
+	return EffetDeCombat.famille(str(e.get("type", "force")))
+
+
+func _milieu(c: Combattant) -> Vector2:
+	return _montre(c)["place"] + Vector2.ONE * c.taille * 0.5
+
+
+## À hauteur de poitrine pour un personnage debout ; au milieu d'un pion rond.
+func _main(c: Combattant) -> Vector2:
+	return _milieu(c) + (Vector2(0, -0.3) if Personnage3D.planche_de(c.personnage) else Vector2.ZERO)
+
+
+func _meurt_ensuite(c: Combattant) -> bool:
+	return _file.any(func(e: Dictionary) -> bool: return e["nom"] == &"mort" and str(e["id"]) == c.id)
 
 
 func _continuer_le_pas(delta: float) -> void:

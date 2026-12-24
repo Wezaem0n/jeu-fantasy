@@ -793,6 +793,7 @@ func _lancer() -> void:
 	if not _roulement.is_empty() or modele.lancers_faits >= CreationHeros.NOMBRE_DE_SERIES:
 		return
 	_roulement = [true]
+	Sons.jouer("des")
 	_bouton_suite.disabled = true
 	for image in IMAGES_ROULEMENT:
 		for i in _faces_des.size():

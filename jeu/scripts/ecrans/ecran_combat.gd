@@ -22,6 +22,7 @@ const ACTIONS_COMMUNES := {
 	"capacites-aider": ["combat_aider", "Un allié aura l'avantage à sa prochaine attaque contre l'ennemi choisi."],
 	"capacites-agripper": ["combat_agripper", "L'ennemi choisi ne peut plus bouger s'il rate sa sauvegarde."],
 	"capacites-bousculer": ["combat_bousculer", "Tu repousses l'ennemi choisi d'une case, ou tu le fais tomber."],
+	"capacites-conduit-divin": ["combat_capacite", "Un allié à 6 cases ou moins regagne des PV, ou un ennemi subit des dégâts radiants (la moitié s'il réussit sa sauvegarde de Constitution)."],
 }
 const ALLIES := Color("#4a7fb5")
 
@@ -365,7 +366,7 @@ func _cliquer(case_plan: Vector2i) -> void:
 		sort_choisi = ""
 		plan.zone_apercu = []
 		_jouer(joue.lancer_sort(id_sort, case_plan))
-	elif occupant and occupant.camp != c.camp and not manoeuvre_choisie.is_empty():
+	elif occupant and not manoeuvre_choisie.is_empty() and (occupant.camp != c.camp or manoeuvre_choisie.get("id") == String(Combat.CONDUIT_DIVIN)):
 		var choix := manoeuvre_choisie
 		manoeuvre_choisie = {}
 		_jouer(joue.utiliser_contre(choix["id"], occupant, choix["option"]))
@@ -646,7 +647,9 @@ func _rafraichir_description(c: Combattant) -> void:
 	elif not manoeuvre_choisie.is_empty():
 		var id := str(manoeuvre_choisie["id"])
 		titre = joue.combat.catalogue.fiche(StringName(id)).nom if joue.combat.catalogue.a(StringName(id)) else id
-		texte = str(ACTIONS_COMMUNES.get(id, ["", ""])[1]) + " Clique sur l'ennemi."
+		if id == String(Combat.CONDUIT_DIVIN):
+			titre = "Étincelle divine"
+		texte = str(ACTIONS_COMMUNES.get(id, ["", ""])[1]) + (" Clique sur un allié ou un ennemi." if id == String(Combat.CONDUIT_DIVIN) else " Clique sur l'ennemi.")
 	elif not c.attaques.is_empty():
 		var index := attaque_choisie if attaque_choisie >= 0 else 0
 		var attaque: Dictionary = c.attaques[index]

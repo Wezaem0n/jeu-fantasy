@@ -93,7 +93,8 @@ func capacites_jouables() -> Array[Dictionary]:
 		return liste
 	var fiches: Array[FicheData] = []
 	for fiche in c.capacites:
-		if str(fiche.valeur("type", "")) in ["action", "action_bonus"]:
+		# Le Conduit divin se joue par Étincelle divine, sur une cible (manoeuvres_jouables).
+		if str(fiche.valeur("type", "")) in ["action", "action_bonus"] and fiche.identifiant != Combat.CONDUIT_DIVIN:
 			fiches.append(fiche)
 	for id in ACTIONS_COMMUNES:
 		if combat.catalogue.a(id) and c.capacite(id) == null:
@@ -103,6 +104,8 @@ func capacites_jouables() -> Array[Dictionary]:
 		if c.ressources.has(cle) and int(c.ressources[cle]) <= 0:
 			continue
 		if fiche.identifiant == &"capacites-se-cacher" and not combat.raison_cachette(c).is_empty():
+			continue
+		if fiche.identifiant == Combat.VISEE_APPLIQUEE and c.deja_ce_tour.has("a_bouge"):
 			continue
 		var effets: Array = fiche.valeur("effets", [])
 		var cout := str(fiche.valeur("type", "action"))
@@ -144,6 +147,9 @@ func manoeuvres_jouables() -> Array[Dictionary]:
 	var liste: Array[Dictionary] = []
 	if c == null or c.actions <= 0:
 		return liste
+	if combat.peut_etinceler(c):
+		liste.append({"id": String(Combat.CONDUIT_DIVIN), "nom": "Étincelle divine (%d)" % int(c.ressources[String(Combat.CONDUIT_DIVIN)]),
+			"option": "etincelle_divine"})
 	for id in Combat.MANOEUVRES:
 		if not combat.catalogue.a(id):
 			continue

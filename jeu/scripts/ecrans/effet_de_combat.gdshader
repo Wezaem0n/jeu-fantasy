@@ -32,9 +32,9 @@ uniform vec4 fond : source_color = vec4(0.4, 0.1, 0.08, 1.0);
 
 varying flat vec4 teinte;
 varying flat float opacite;
-varying flat vec2 coin;
 varying flat float carre;
 varying vec2 grain;
+varying vec2 morceau;
 
 float tirage(float n, float cle) {
 	uint h = uint(n) * 747796405u + uint(cle) * 2891336453u;
@@ -58,7 +58,7 @@ void vertex() {
 	float etire = allonge;
 	float age = 0.0;
 	carre = 0.0;
-	coin = vec2(0.0);
+	morceau = vec2(0.0);
 	float sens = atan(vers.y, vers.x);
 
 	if (geste == TAILLADE) {
@@ -128,25 +128,23 @@ void vertex() {
 		// Le pion découpé en petits carrés ; le vent les emporte dans le sens du coup.
 		float cotes = floor(sqrt(nombre) + 0.5);
 		vec2 cellule = vec2(mod(n - 1.0, cotes), floor((n - 1.0) / cotes));
-		coin = (cellule + 0.5) / cotes;
+		vec2 coin = (cellule + 0.5) / cotes;
 		vec2 depuis = coin - 0.5;
 		float depart = 0.32 * clamp(0.5 - dot(depuis, normalize(vers)), 0.0, 1.0) + 0.14 * a;
 		age = clamp((part - depart) / (0.4 + 0.14 * b), 0.0, 1.0);
-		float loin = age * age;
+		float loin = pow(age, 1.4);
 		place = depuis * taille;
-		place += normalize(vers + vec2(0.0001)) * loin * (0.35 + 1.1 * c) * taille;
-		place.y -= loin * (0.25 + 0.75 * d) * taille;
+		place += normalize(vers + vec2(0.0001)) * loin * (0.4 + 1.7 * c) * taille;
+		place.y -= loin * (0.2 + 1.0 * d) * taille;
 		place += vec2(sin(age * 7.0 + a * 6.2832), cos(age * 6.0 + b * 6.2832)) * 0.13 * age * taille;
-		cote = taille / cotes * mix(1.04, 0.55, age);
+		cote = taille / cotes * mix(1.04, 0.6, age);
 		etire = 1.0;
 		carre = 1.0;
 		course = vec2(1.0, 0.0);
 		float rayon = length(depuis);
-		vec4 image = textureLod(portrait, coin, 0.0);
-		vec3 dessin = mix(fond.rgb, image.rgb, image.a);
-		dessin = mix(dessin, bord.rgb, step(0.455, rayon));
-		teinte = vec4(mix(dessin, vif.rgb, smoothstep(0.1, 0.7, age)), 0.0);
-		opacite = step(rayon, 0.49) * (1.0 - smoothstep(0.6, 1.0, age));
+		morceau = coin + VERTEX / cotes;
+		teinte = vec4(vif.rgb, smoothstep(0.15, 0.8, age));
+		opacite = step(rayon, 0.52) * (1.0 - smoothstep(0.7, 1.0, age));
 	}
 	if (geste != DISPARITION) {
 		float vie = clamp(age, 0.0, 1.0);
@@ -163,8 +161,17 @@ void vertex() {
 
 void fragment() {
 	float r = length(grain);
-	float forme = mix(1.0 - smoothstep(0.55, 1.0, r), 1.0, carre);
-	float a = forme * opacite;
-	// teinte.a = part de lumière ajoutée au sol plutôt que peinte dessus.
-	COLOR = vec4(teinte.rgb * a, a * (1.0 - teinte.a));
+	if (carre > 0.5) {
+		// Chaque grain emporte son morceau du portrait, puis prend la couleur du coup.
+		vec4 image = textureLod(portrait, morceau, 1.0);
+		vec3 dessin = mix(fond.rgb, image.rgb, image.a);
+		float rayon = length(morceau - 0.5);
+		dessin = mix(dessin, bord.rgb, smoothstep(0.445, 0.46, rayon));
+		float a = opacite * step(rayon, 0.49);
+		COLOR = vec4(mix(dessin, teinte.rgb, teinte.a) * a, a);
+	} else {
+		float a = (1.0 - smoothstep(0.55, 1.0, r)) * opacite;
+		// teinte.a = part de lumière ajoutée au sol plutôt que peinte dessus.
+		COLOR = vec4(teinte.rgb * a, a * (1.0 - teinte.a));
+	}
 }

@@ -156,6 +156,7 @@ func _construire() -> void:
 	plan.mouse_filter = Control.MOUSE_FILTER_STOP
 	plan.case_cliquee.connect(_cliquer)
 	plan.case_survolee.connect(_survoler)
+	plan.animations_finies.connect(_rafraichir_fin)
 	add_child(plan)
 	# L'écran a souvent déjà sa taille à ce moment : « resized » ne viendra plus.
 	_placer_le_plan()
@@ -356,6 +357,8 @@ func _construire_fin() -> void:
 
 ## Clic sur une case : attaquer l'ennemi qui l'occupe, sinon y aller.
 func _cliquer(case_plan: Vector2i) -> void:
+	# Le jeu n'attend pas les animations : un clic les passe et joue tout de suite.
+	plan.passer_les_animations()
 	var c := joue.heros_actif()
 	if c == null:
 		return
@@ -480,9 +483,16 @@ func _rafraichir() -> void:
 	for b in [_bouton_finir, _bouton_ia_tour, _bouton_ia_tout]:
 		b.disabled = c == null
 	_texte_journal.text = "\n".join(combat.journal.slice(maxi(0, combat.journal.size() - 60)))
-	_fin.visible = combat.est_fini()
-	_voile_fin.visible = combat.est_fini()
-	if combat.est_fini():
+	_rafraichir_fin()
+
+
+## La feuille de fin attend que le dernier coup soit montré.
+func _rafraichir_fin() -> void:
+	var combat := joue.combat
+	var finie := combat.est_fini() and not plan.scene.est_animee()
+	_fin.visible = finie
+	_voile_fin.visible = finie
+	if finie:
 		_cible.visible = false
 		var bilan := combat.bilan()
 		_titre_fin.text = ISSUES.get(str(bilan["issue"]), str(bilan["issue"]))

@@ -119,6 +119,7 @@ func _construire() -> void:
 	_surbrillance = Surbrillance.new()
 	_monde.add_child(_surbrillance)
 	_pion = Heros.new()
+	_pion.a_avance.connect(func() -> void: _camera.centrer_sur(_pion.position))
 	_monde.add_child(_pion)
 	_camera = CameraCarte.new()
 	_monde.add_child(_camera)
@@ -348,6 +349,7 @@ func _rafraichir() -> void:
 	var partie := modele.partie
 	var chef := partie.heros_principal()
 	_pion.portrait = ImagesCombat.portrait_de(chef) if chef else null
+	_pion.planche = Personnage3D.planche_de(chef)
 	_pion.dans_un_lieu = _calque.lieu_dessine(partie.position)
 	if _vue == "ville" and not partie.en_ville():
 		_vue = "carte"
@@ -1181,7 +1183,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		if bouton.button_index == MOUSE_BUTTON_LEFT and bouton.pressed:
 			var cible := _case_sous_la_souris()
 			if modele.partie.monde().contient(cible):
-				modele.marcher_vers(cible)
+				_marcher_vers(cible)
+
+
+## Marche, puis montre le personnage 3D parcourir les cases vraiment franchies.
+func _marcher_vers(cible: Vector2i) -> void:
+	var chemin := OrdreMarcher.chemin_vers(modele.partie, cible) if cible != modele.partie.position else []
+	var depart := _pion.position
+	modele.marcher_vers(cible)
+	var franchies: Array[Vector2i] = []
+	for c: Vector2i in chemin:
+		franchies.append(GrilleHex.axial_vers_case(c))
+		if c == modele.partie.position:
+			if _ecran_ouvert == null and _vue == "carte":
+				_pion.montrer_la_marche(depart, franchies)
+				_centrer()
+			return
 
 
 ## Centre la carte sur le groupe.

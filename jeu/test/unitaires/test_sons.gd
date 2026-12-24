@@ -104,7 +104,7 @@ func test_la_musique_suit_l_ecran() -> void:
 	var combat: EcranCombat = e._ecran_ouvert.get_child(0)
 	combat.joue.finir_avec_l_ia()
 	combat._rafraichir()
-	for i in 4:
+	for i in 12:  # le temps d'une marche, puis d'un coup
 		combat.plan.scene.avancer(0.5)
 	combat.plan.passer_les_animations()
 	assert_true(combat._fin.visible)

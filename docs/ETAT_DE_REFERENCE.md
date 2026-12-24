@@ -45,7 +45,7 @@ Jeu réellement lancé et joué (souris simulée, parties de 30 à 40 jours, sau
 - **Onglet Groupe** : une fiche par héros (PV, défense, mana, niveau, XP, six caractéristiques).
 - Tests : `test_tutoriel_et_parametres` (15). Suite complète : 529 tests le 23 déc.
 
-### Son (24 déc., dans la V1 sur décision d'Alexandre ; morceaux retenus par Claude, en attente de son écoute)
+### Son (24 déc., dans la V1 sur décision d'Alexandre ; sélection écoutée et gardée par lui)
 - **Un seul nœud** : `scripts/ecrans/sons.gd` (`Sons`), posé par `Jeu`. Les écrans appellent `Sons.musique(nom)` et `Sons.jouer(nom)` ; sans le nœud (tests) ou sans le fichier, rien ne se passe. Le noyau ne connaît pas le son.
 - **Fichiers** : `sons/musiques/<nom>.ogg` (menu, ville, carte, combat, finale) et `sons/bruitages/<nom>_<n>.ogg` (variantes jouées à tour de rôle). Chaque fichier a sa source et sa licence dans `sons/CREDITS.md` (un test le vérifie) : uniquement des licences qui permettent de vendre le jeu.
 - **Branchements** : clic sur tous les boutons (repérés à leur arrivée dans l'arbre), annonces du `Bus` (`Sons.ANNONCES`), combat par le signal `SceneDeCombat.evenement_joue`, musique du moment dans `EcranPartie._musique_du_moment()`.
@@ -113,8 +113,10 @@ Mise à jour le 22 déc. (PR 51, 52 et 55) : la scène principale est **`scenes/
 - **Principe** : les modèles 3D sont photographiés d'avance sous 8 angles (`outils/rendre_personnages_cli.gd`), avec un habillage peint et un trait d'encre ; le jeu n'affiche que des images (`images/personnages/`), aucun calcul 3D. Lecture des planches : `Personnage3D`.
 - **Fait** : les 6 classes et le Guerrier nain, au repos, en marche, au contact, au tir ou au sort, touchés, au sol. Une recette par personnage dans l'outil (modèle, tête, couleurs, armes, gestes). Marche sur la carte (`Heros.montrer_la_marche`) ; en combat, `SceneDeCombat` rejoue les événements de `Combat.evenement` (un clic les passe, « animations réduites » les coupe). Sans planche, le pion rond reste : tous les monstres.
 - **Modèles** : KayKit Adventurers 1.0, CC0 (jeu vendu permis, crédit non obligatoire), dans `modeles_3d/`, hors du jeu exporté.
+- **Particules (choix d'Alexandre, 24 déc.)** : déplacements en 3D ; coups, sorts et disparition des monstres en particules (`ecrans/effet_de_combat.gd` et son shader, qui calcule seul la place de chaque grain). Une couleur par type de dégâts (`MAGIES`). Un monstre mort se défait et quitte le plan ; un héros tombé reste au sol. `Combat.evenement` porte pour cela `type` (attaque, sort, degats), `avec` (nom de l'attaque) et `cibles` (sort) : aucune règle touchée. Les figurines 2D ont été montrées et refusées.
 - **Coût** : rien ne se redessine au repos ; environ 25 Mo de mémoire graphique par personnage affiché. Pas encore mesuré sur le PC d'Alexandre.
 - **Limites** : l'arme montrée est celle de la classe, pas l'arme équipée ; l'espèce ne change le modèle que pour le Guerrier nain.
+- **À venir** : Alexandre garde ces modèles pour la V1 mais les trouve moches et pas originaux : une direction artistique 3D propre au jeu reste à créer.
 - **Ordre prévu** : les 4 grands méchants avec leur entrée en scène, puis les monstres les plus fréquents ; les autres gardent leur pion.
 
 ### Écrans existants mais isolés (pas reliés entre eux)

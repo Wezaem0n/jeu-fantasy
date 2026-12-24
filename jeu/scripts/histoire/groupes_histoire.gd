@@ -21,10 +21,18 @@ static func xp_cible(partie: Partie, part: float) -> float:
 static func budget_de_la_finale(partie: Partie, force: float) -> float:
 	var vivants := heros_vivants(partie)
 	var nombre := maxi(1, vivants.size())
-	var parts: Array = partie.reglages.valeur("histoire.finale.part_du_budget", [1.0])
-	var poids := pow(force, float(partie.reglages.valeur("histoire.finale.exposant_de_la_force", 1.0)))
+	# Une histoire peut avoir sa propre part et son propre exposant ([02], 24 déc. : dragon et
+	# nécromancien, finale au repaire dans le noir), sinon la clé commune.
+	var parts: Array = _reglage_de_la_finale(partie, "part_du_budget", [1.0])
+	var poids := pow(force, float(_reglage_de_la_finale(partie, "exposant_de_la_force", 1.0)))
 	return poids * float(parts[mini(nombre, parts.size()) - 1]) \
 		* DifficulteRencontre.budget_2024(niveau_moyen(vivants), nombre)
+
+
+static func _reglage_de_la_finale(partie: Partie, cle: String, defaut: Variant) -> Variant:
+	if partie.histoire:
+		return partie.histoire.reglage(partie, "finale." + cle, defaut)
+	return partie.reglages.valeur("histoire.finale." + cle, defaut)
 
 
 ## La part du budget de chaque vague, selon le nombre de héros vivants (un héros seul n'en a

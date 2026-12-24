@@ -135,3 +135,25 @@ func test_finale_du_diable_en_ville() -> void:
 	partie.horloge.jour = 30
 	h.aube(partie, 30)
 	assert_eq(partie.population().groupes[int(h.finale["vagues"][0])]["case"], h.lieux["base"])
+
+
+func test_reglage_des_finales_de_02() -> void:
+	var horde := _partie(&"la_horde_30j")
+	var dragon := _partie(&"le_dragon_30j")
+	var necro := _partie(&"le_necromancien_30j")
+	var diable := _partie(&"le_diable_30j")
+	var base := GroupesHistoire.budget_de_la_finale(horde, 1.0)
+	assert_almost_eq(GroupesHistoire.budget_de_la_finale(dragon, 1.0), base * 0.6, base * 0.01, "seul : × 0,6")
+	assert_almost_eq(GroupesHistoire.budget_de_la_finale(diable, 1.0), base, base * 0.01)
+	assert_almost_eq(GroupesHistoire.budget_de_la_finale(necro, 1.55), base * 0.85 * 1.55, base * 0.01, "exposant 1")
+	assert_almost_eq(GroupesHistoire.budget_de_la_finale(horde, 1.55), base * 1.55 * 1.55, base * 0.01, "horde : exposant 2")
+	# La jauge lit la table de l'histoire.
+	for partie: Partie in [dragon, necro]:
+		partie.horloge.jour = 30
+		partie.histoire.aube(partie, 30)
+	var jd := JaugeFinale.calculer(dragon.histoire, dragon)
+	var jn := JaugeFinale.calculer(necro.histoire, necro)
+	assert_false(jd.is_empty())
+	assert_eq(dragon.histoire.reglage(dragon, "finale.jauge", {})["par_nombre_de_heros"][0]["chances"][2], [80.0, 80.0, 43.0])
+	assert_eq(horde.histoire.reglage(horde, "finale.jauge", {})["par_nombre_de_heros"][0]["chances"][2], [84.0, 77.0, 36.0])
+	assert_false(jn.is_empty())

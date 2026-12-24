@@ -1,0 +1,1111 @@
+{
+ "_statut": "Principe Validé (Alexandre, 22 déc.) ; détail Proposé. À coder après La horde en 30 jours, avec le même moteur.",
+ "id": "dragon_30j",
+ "titre": "Le réveil de {DRAGON}",
+ "duree_jours": 30,
+ "regles": {
+  "_voir": "mêmes règles que horde_30j.json (faits, fenêtres de jours, issues, variantes, élision, cause)",
+  "groupe": "parmi les événements d'un même « groupe », un seul existe dans la partie : flux(seed, « histoire », id, « groupe », groupe)",
+  "adresse": "narration (annonce, issues, raisons, finale) au « tu » ; répliques et offres des PNJ au « vous » (ils parlent au groupe)"
+ },
+ "roles": {
+  "DRAGON": {
+   "type": "pnj_monstre",
+   "choix": "dragon du bestiaire V1 (FP selon le conseil de [02]) ; nom tiré dans noms",
+   "noms": [
+    [
+     "Vharzyth",
+     "m"
+    ],
+    [
+     "Ignaroth",
+     "m"
+    ],
+    [
+     "Sylvessa",
+     "f"
+    ],
+    [
+     "Kraal l'Ancien",
+     "m"
+    ],
+    [
+     "Morvathe",
+     "f"
+    ]
+   ]
+  },
+  "MONTAGNE": {
+   "type": "case",
+   "choix": "case de montagne à 12-18 cases de la ville du joueur ; repaire (site à salles, comme le tertre) ; nom tiré dans noms",
+   "noms": [
+    "le pic Cendré",
+    "la dent du Vieux",
+    "le mont Ardent",
+    "les crocs de Gharn"
+   ]
+  },
+  "SITE": {
+   "type": "site",
+   "choix": "site sauvage à 6-10 cases de MONTAGNE ; terrain de chasse des serviteurs",
+   "noms": [
+    "la combe aux os",
+    "le ravin des corbeaux",
+    "les éboulis rouges"
+   ]
+  },
+  "RUINES": {
+   "type": "site",
+   "choix": "ruines naines à 8-14 cases de la ville ; abritent la baliste",
+   "noms": [
+    "la forge engloutie",
+    "le bastion de Khaz-Durim",
+    "les halles naines"
+   ]
+  },
+  "ALLIE": {
+   "type": "pnj",
+   "marque": "allie",
+   "choix": "un PNJ de pnj_possibles marqué allie ; il lit les légendes et cherche la faiblesse"
+  },
+  "CHASSEUR": {
+   "type": "pnj_nomme",
+   "choix": "PNJ de passage à l'auberge, hors du pool de la ville ; candidat compagnon s'il survit",
+   "noms": [
+    [
+     "Bréval la Cicatrice",
+     "m"
+    ],
+    [
+     "Ondine Arc-Long",
+     "f"
+    ],
+    [
+     "Hargen le Roux",
+     "m"
+    ],
+    [
+     "Sedda aux Trois Doigts",
+     "f"
+    ]
+   ]
+  },
+  "pnj_possibles": {
+   "_regle": "même pool que la horde",
+   "liste": [
+    [
+     "Hedda",
+     "la capitaine de la garde",
+     "f",
+     "allie"
+    ],
+    [
+     "Brann",
+     "le forgeron",
+     "m",
+     "allie"
+    ],
+    [
+     "Mère Aline",
+     "la prêtresse",
+     "f",
+     "allie"
+    ],
+    [
+     "Ysaline",
+     "l'éclaireuse",
+     "f",
+     "allie"
+    ],
+    [
+     "Tomas",
+     "le marchand",
+     "m",
+     ""
+    ],
+    [
+     "Osric",
+     "l'intendant",
+     "m",
+     ""
+    ],
+    [
+     "Gerda",
+     "la meunière",
+     "f",
+     ""
+    ],
+    [
+     "Piet",
+     "le passeur",
+     "m",
+     ""
+    ]
+   ]
+  }
+ },
+ "plan_du_mechant": {
+  "but": "régner sur la région par le tribut",
+  "ressources": [
+   "or",
+   "serviteurs",
+   "reveil"
+  ],
+  "texte": "{DRAGON} dort sous {MONTAGNE}. Pour s'éveiller en maître, il lui faut un trésor, des serviteurs et la pierre de réveil."
+ },
+ "evenements": [
+  {
+   "id": "secousses",
+   "acte": 1,
+   "jours": [
+    2,
+    4
+   ],
+   "requiert": [],
+   "interdit": [],
+   "cause": null,
+   "quete": null,
+   "annonce": [
+    "La terre tremble la nuit. Les bergers {DE_MONTAGNE} parlent d'un nom qu'on n'osait plus dire : {DRAGON}.",
+    "Une chaleur monte des vieilles cavernes {DE_MONTAGNE}. Les anciens murmurent le nom de {DRAGON}.",
+    "Des moutons calcinés au pied {DE_MONTAGNE}. Les bergers jurent avoir entendu respirer la montagne."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "dragon_connu"
+     ],
+     "effets": {},
+     "textes": [
+      "Tu sais ce qui dort sous {MONTAGNE}. Reste à savoir quand {DRAGON_IL} se réveillera.",
+      "Le nom de {DRAGON} court déjà dans toutes les tavernes."
+     ]
+    }
+   }
+  },
+  {
+   "id": "kobolds",
+   "acte": 1,
+   "jours": [
+    4,
+    8
+   ],
+   "requiert": [
+    "dragon_connu"
+   ],
+   "interdit": [],
+   "cause": "{DRAGON} amasse un trésor",
+   "quete": {
+    "type": "chasser",
+    "taille": "petite",
+    "mecanique": "combat contre un groupe de kobolds posé près de VILLAGE ; 3 jours, sinon ils repartent avec l'or",
+    "titre": [
+     "Les voleurs d'or",
+     "L'or de {VILLAGE}"
+    ],
+    "offre": [
+     "Des kobolds volent notre or, et rien d'autre. Ni le pain, ni les bêtes. Arrêtez-les.",
+     "Ils prennent les pièces, les bagues, les chandeliers. Quelqu'un remplit un trésor. Vous les rattrapez ?"
+    ]
+   },
+   "annonce": [
+    "Des kobolds pillent {VILLAGE}. Ils ne prennent que l'or.",
+    "À {VILLAGE}, on a vu des kobolds emporter des sacs de pièces vers {MONTAGNE}."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "or_dejoue",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Tu reprends l'or. Le trésor de {DRAGON} reste maigre.",
+      "Les kobolds lâchent leurs sacs et s'enfuient. {DRAGON} dormira sur un lit trop dur."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "or_obtenu",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "L'or de {VILLAGE} est monté vers {MONTAGNE}. {DRAGON} dort d'un sommeil plus léger.",
+      "Les kobolds sont passés. Sous la montagne, le trésor grossit."
+     ]
+    }
+   },
+   "groupe": "tresor"
+  },
+  {
+   "id": "caravane",
+   "acte": 1,
+   "jours": [
+    4,
+    8
+   ],
+   "requiert": [
+    "dragon_connu"
+   ],
+   "interdit": [],
+   "cause": "{DRAGON} amasse un trésor",
+   "quete": {
+    "type": "chasser",
+    "taille": "petite",
+    "mecanique": "aller jusqu'à la caravane sur ROUTE ; un groupe de kobolds y est posé (embuscade) ; 3 jours",
+    "titre": [
+     "La caravane des changeurs",
+     "De l'or sur la route"
+    ],
+    "offre": [
+     "La caravane des changeurs passe par {ROUTE} avec la paie de la garnison. Des kobolds la suivent depuis deux jours.",
+     "Escortez mon or jusqu'à {VILLAGE}. Les kobolds n'attaquent que les charrettes qui brillent."
+    ]
+   },
+   "annonce": [
+    "Des kobolds guettent les caravanes sur {ROUTE}.",
+    "Les changeurs n'osent plus prendre {ROUTE} : des kobolds y attendent l'or."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "or_dejoue",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "La caravane arrive entière. Pas une pièce ne monte vers {MONTAGNE}.",
+      "Les kobolds tombent sur la route. La paie de la garnison est sauve."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "or_obtenu",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "La caravane est vidée. L'or prend le chemin {DE_MONTAGNE}.",
+      "Les kobolds emportent les coffres. Sous la montagne, quelque chose remue."
+     ]
+    }
+   },
+   "groupe": "tresor"
+  },
+  {
+   "id": "legendes",
+   "acte": 1,
+   "jours": [
+    6,
+    9
+   ],
+   "requiert": [
+    "dragon_connu"
+   ],
+   "interdit": [],
+   "cause": "tout le monde parle de {DRAGON}",
+   "quete": null,
+   "annonce": [
+    "{ALLIE_NOM}, {ALLIE_FONCTION}, a passé la nuit dans les vieux livres. {ALLIE_ILM} veut te parler de {DRAGON}.",
+    "{ALLIE_NOM}, {ALLIE_FONCTION}, connaît les chants anciens sur {DRAGON}. {ALLIE_ILM} propose son aide."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "allie_connu"
+     ],
+     "effets": {},
+     "textes": [
+      "{ALLIE_NOM} cherchera la faille dans les légendes.",
+      "{ALLIE_NOM} se met au travail : quelque part, un chant dit comment {DRAGON} a été vaincu{DRAGON_E} la dernière fois."
+     ]
+    }
+   }
+  },
+  {
+   "id": "chasseur",
+   "acte": 1,
+   "jours": [
+    7,
+    10
+   ],
+   "requiert": [
+    "dragon_connu"
+   ],
+   "interdit": [],
+   "cause": "le nom de {DRAGON} est arrivé jusqu'à l'auberge",
+   "quete": null,
+   "annonce": [
+    "À l'auberge, {CHASSEUR} montre ses cicatrices. « J'ai tué deux dragons. Pour 150 pièces d'or, je vous aide à tuer le troisième. »",
+    "{CHASSEUR}, qui chasse les dragons, attend à l'auberge. {CHASSEUR_ILM} demande 150 pièces d'or, payées d'avance."
+   ],
+   "choix": {
+    "oui": "Engager {CHASSEUR} (150 po)",
+    "non": "Refuser : c'est trop cher"
+   },
+   "issues": {
+    "gagne": {
+     "faits": [
+      "chasseur_engage"
+     ],
+     "effets": {
+      "force_finale": -0.05,
+      "po": -150
+     },
+     "textes": [
+      "{CHASSEUR} empoche l'or et te serre la main. « Vous ne le regretterez pas. »",
+      "Marché conclu. {CHASSEUR} repart affûter ses carreaux."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "chasseur_parti"
+     ],
+     "effets": {},
+     "textes": [
+      "{CHASSEUR} hausse les épaules et reprend la route.",
+      "« Comme vous voudrez. Je repasserai pour vos funérailles. »"
+     ]
+    }
+   }
+  },
+  {
+   "id": "vouivre",
+   "acte": 2,
+   "jours": [
+    10,
+    16
+   ],
+   "requiert": [
+    "dragon_connu"
+   ],
+   "interdit": [],
+   "cause": "le plan de {DRAGON} : il lui faut des serviteurs",
+   "quete": {
+    "type": "chasser",
+    "taille": "moyenne",
+    "mecanique": "combat contre une vouivre posée {A_SITE} ; 4 jours, sinon elle rentre au repaire",
+    "titre": [
+     "La vouivre",
+     "Le serviteur ailé"
+    ],
+    "offre": [
+     "Une vouivre chasse {A_SITE}. Elle ne mange pas ses proies : elle les emporte vers la montagne.",
+     "La vouivre a pris trois bêtes cette semaine. Elle nourrit quelque chose de plus gros qu'elle."
+    ]
+   },
+   "annonce": [
+    "Une vouivre chasse autour {DE_SITE}.",
+    "Des bergers ont vu une vouivre emporter un bœuf vers {MONTAGNE}."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "serviteurs_dejoues",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "La vouivre est morte. {DRAGON} a un serviteur de moins.",
+      "Tu abats la vouivre. Les kobolds devront chasser seuls."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "serviteurs_obtenus",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "La vouivre rentre au repaire, repue. {DRAGON} a de quoi manger.",
+      "La vouivre t'échappe. Les kobolds chantent le nom de {DRAGON}."
+     ]
+    }
+   },
+   "groupe": "serviteurs"
+  },
+  {
+   "id": "nid",
+   "acte": 2,
+   "jours": [
+    10,
+    16
+   ],
+   "requiert": [
+    "dragon_connu"
+   ],
+   "interdit": [],
+   "cause": "le plan de {DRAGON} : il lui faut des serviteurs",
+   "quete": {
+    "type": "explorer",
+    "taille": "moyenne",
+    "mecanique": "site à salles {A_SITE} : nid de kobolds et leur chaman (comme le tertre)",
+    "titre": [
+     "Le nid des kobolds",
+     "Les fidèles du dragon"
+    ],
+    "offre": [
+     "Les kobolds ont creusé un nid {A_SITE}. Leur chaman leur promet le retour de leur dieu.",
+     "Nettoyez le nid {DE_SITE}, et {DRAGON} se réveillera sans personne pour le servir."
+    ]
+   },
+   "annonce": [
+    "Les kobolds se rassemblent {A_SITE}.",
+    "On entend des tambours kobolds {A_SITE}, toutes les nuits."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "serviteurs_dejoues",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "Le nid est vide. Le chaman ne chantera plus.",
+      "Tu nettoies le nid. {DRAGON} se réveillera seul{DRAGON_E}."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "serviteurs_obtenus",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Le nid tient. Les kobolds creusent jusqu'au repaire.",
+      "Tu dois reculer. Le chaman lève les bras vers {MONTAGNE}."
+     ]
+    }
+   },
+   "groupe": "serviteurs"
+  },
+  {
+   "id": "culte",
+   "acte": 2,
+   "jours": [
+    12,
+    20
+   ],
+   "requiert": [
+    "dragon_connu"
+   ],
+   "interdit": [],
+   "cause": "le plan de {DRAGON} : la pierre de réveil",
+   "quete": {
+    "type": "parler",
+    "taille": "moyenne",
+    "mecanique": "parler à 3 PNJ de la ville (le donneur, l'allié, l'aubergiste), puis un test d'Investigation DD 13 avant le jour 20",
+    "titre": [
+     "Les adorateurs",
+     "La pierre de réveil"
+    ],
+    "offre": [
+     "Des étrangers posent des questions sur une pierre rouge, gardée quelque part en ville. Ils servent {DRAGON}, j'en suis sûr.",
+     "Un culte cherche la pierre qui réveille {DRAGON}. Trouvez-la avant eux."
+    ],
+    "indices": {
+     "_regle": "pendant la quête, chaque PNJ interrogé dit une phrase à la place de son dialogue",
+     "donneur": [
+      "Ils ont fouillé la cave du temple. Ils n'ont rien pris.",
+      "Ils paient en or ancien, avec une tête de dragon dessus."
+     ],
+     "allie": [
+      "Une pierre de réveil… Les chants disent qu'on l'a cachée sous un autel.",
+      "Si elle est en ville, elle est près d'un feu qui ne s'éteint jamais."
+     ],
+     "aubergiste": [
+      "Ils boivent peu et regardent beaucoup. Surtout la forge.",
+      "L'un d'eux a dormi ici. Il a laissé une carte de la ville, avec une croix."
+     ]
+    }
+   },
+   "annonce": [
+    "Des inconnus fouillent les caves de {VILLE}. Ils cherchent une pierre.",
+    "On a forcé la porte du temple. Les voleurs n'ont pris que des questions."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "pierre_trouvee",
+      "reveil_dejoue",
+      "ressource_dejouee"
+     ],
+     "effets": {
+      "force_finale": -0.1
+     },
+     "textes": [
+      "Tu trouves la pierre avant eux, sous l'enclume de la forge. Elle est tiède.",
+      "Les cultistes s'enfuient. La pierre de réveil est entre tes mains."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "reveil_obtenu",
+      "ressource_perdue"
+     ],
+     "effets": {
+      "force_finale": 0.15
+     },
+     "textes": [
+      "Les cultistes ont la pierre. {DRAGON} ouvrira bientôt les yeux.",
+      "Trop tard : la pierre a quitté {VILLE} cette nuit."
+     ]
+    }
+   }
+  },
+  {
+   "id": "pierre",
+   "acte": 2,
+   "jours": [
+    16,
+    22
+   ],
+   "requiert": [
+    "pierre_trouvee"
+   ],
+   "interdit": [],
+   "cause": "tu as trouvé la pierre de réveil",
+   "quete": null,
+   "annonce": [
+    "Un marchand bien habillé t'offre 300 pièces d'or pour la pierre de réveil. Elle palpite dans ta main.",
+    "La pierre de réveil vaut une fortune. Un marchand de passage en offre 300 pièces d'or."
+   ],
+   "choix": {
+    "oui": "Briser la pierre",
+    "non": "La vendre (300 po)"
+   },
+   "issues": {
+    "gagne": {
+     "faits": [
+      "pierre_brisee"
+     ],
+     "effets": {
+      "force_finale": -0.1
+     },
+     "textes": [
+      "Tu brises la pierre à coups de marteau. Sous la montagne, quelque chose gronde de douleur.",
+      "La pierre éclate. {DRAGON} se réveillera mal, et en colère."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "pierre_vendue"
+     ],
+     "effets": {
+      "force_finale": 0.05,
+      "po": 300
+     },
+     "textes": [
+      "Tu vends la pierre. L'or est bon, mais tu ne sais pas où elle ira.",
+      "300 pièces d'or. Le marchand repart vite, trop vite."
+     ]
+    }
+   }
+  },
+  {
+   "id": "tribut",
+   "acte": 2,
+   "jours": [
+    14,
+    22
+   ],
+   "requiert": [
+    "ressource_perdue"
+   ],
+   "interdit": [],
+   "cause": "{DRAGON} se sent assez fort{DRAGON_E} pour réclamer",
+   "quete": null,
+   "annonce": [
+    "Un kobold en robe rouge se présente à {VILLAGE}. {DRAGON} exige 100 pièces d'or, ou le village brûlera.",
+    "{DRAGON} réclame un tribut à {VILLAGE} : 100 pièces d'or avant la nouvelle lune. Les villageois n'ont pas cet or. Toi, si."
+   ],
+   "choix": {
+    "oui": "Payer le tribut de {VILLAGE} (100 po)",
+    "non": "Refuser"
+   },
+   "issues": {
+    "gagne": {
+     "faits": [
+      "tribut_paye"
+     ],
+     "effets": {
+      "force_finale": -0.05,
+      "po": -100
+     },
+     "textes": [
+      "Tu paies. {VILLAGE} respire. Sous la montagne, {DRAGON} croit que la région plie.",
+      "L'or part vers {MONTAGNE}. {VILLAGE} est épargné, pour l'instant."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "tribut_refuse"
+     ],
+     "effets": {},
+     "textes": [
+      "Tu renvoies le kobold avec sa robe brûlée. {VILLAGE} retient son souffle.",
+      "Pas une pièce. Le kobold repart en crachant le nom de son maître."
+     ]
+    }
+   }
+  },
+  {
+   "id": "incendie",
+   "acte": 2,
+   "jours": [
+    17,
+    25
+   ],
+   "requiert": [
+    "tribut_refuse"
+   ],
+   "interdit": [],
+   "cause": "tu as refusé le tribut",
+   "quete": {
+    "type": "sauver",
+    "taille": "moyenne",
+    "mecanique": "combat contre des kobolds et une jeune vouivre posés à VILLAGE ; 2 jours pour arriver, sinon le village brûle",
+    "titre": [
+     "{VILLAGE} brûle",
+     "Le prix du refus"
+    ],
+    "offre": [
+     "Les kobolds mettent le feu à {VILLAGE} ! Il reste deux jours, peut-être moins.",
+     "Ils brûlent {VILLAGE} maison par maison. Venez !"
+    ]
+   },
+   "annonce": [
+    "Une fumée noire monte de {VILLAGE}.",
+    "Les cloches de {VILLAGE} sonnent sans arrêt."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "villageois_sauves"
+     ],
+     "effets": {
+      "force_finale": -0.05
+     },
+     "textes": [
+      "Tu arrives à temps. Les villageois de {VILLAGE} te montrent un sentier vers le repaire.",
+      "Le feu est éteint. Un vieux berger te dessine le chemin du repaire."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "village_brule"
+     ],
+     "effets": {
+      "force_finale": 0.05,
+      "habitants": -5
+     },
+     "textes": [
+      "{VILLAGE_M} n'est plus que cendres. Les survivants arrivent à {VILLE}.",
+      "Tu arrives trop tard. {VILLAGE_M} a payé ton refus."
+     ]
+    }
+   }
+  },
+  {
+   "id": "chant",
+   "acte": 2,
+   "jours": [
+    18,
+    25
+   ],
+   "requiert": [
+    "allie_connu"
+   ],
+   "interdit": [],
+   "cause": "{ALLIE_NOM} cherche dans les légendes",
+   "quete": {
+    "type": "explorer",
+    "taille": "petite",
+    "mecanique": "site à salles {A_RUINES} : retrouver la stèle du chant (1 ou 2 combats)",
+    "titre": [
+     "Le chant de la gorge",
+     "La dernière guerre de {DRAGON}"
+    ],
+    "offre": [
+     "Un chant parle d'une écaille arrachée sous la gorge de {DRAGON}. La stèle qui le raconte est {A_RUINES}.",
+     "La réponse est gravée {A_RUINES}. Allez la lire pour moi."
+    ]
+   },
+   "annonce": [
+    "{ALLIE_NOM} a trouvé une piste dans les vieux chants.",
+    "{ALLIE_NOM} t'appelle : un chant parle de la dernière guerre de {DRAGON}."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "faiblesse_connue"
+     ],
+     "effets": {
+      "force_finale": -0.1
+     },
+     "textes": [
+      "La stèle est claire : sous la gorge de {DRAGON}, une écaille manque.",
+      "Tu lis le chant jusqu'au bout. Tu sais où frapper."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "faiblesse_cherchee"
+     ],
+     "effets": {},
+     "textes": [
+      "La stèle est brisée. Le chant s'arrête au milieu.",
+      "Tu dois fuir les ruines avant d'avoir tout lu."
+     ]
+    }
+   }
+  },
+  {
+   "id": "baliste",
+   "acte": 2,
+   "jours": [
+    20,
+    26
+   ],
+   "requiert": [
+    "chasseur_engage"
+   ],
+   "interdit": [],
+   "cause": "{CHASSEUR} est à ton service",
+   "quete": {
+    "type": "explorer",
+    "taille": "moyenne",
+    "mecanique": "site à salles {A_RUINES} : ramener la baliste naine (objet lourd, 1 jour de marche en plus au retour)",
+    "titre": [
+     "La baliste des nains",
+     "Une arme pour un dragon"
+    ],
+    "offre": [
+     "Les nains avaient une baliste qui perçait les écailles. Elle dort {A_RUINES}. On va la chercher ?",
+     "Sans la baliste, je ne promets rien. Avec, je promets une tête de dragon."
+    ]
+   },
+   "annonce": [
+    "{CHASSEUR} parle d'une arme oubliée {A_RUINES}.",
+    "{CHASSEUR} a retrouvé la trace d'une baliste naine."
+   ],
+   "choix": null,
+   "issues": {
+    "gagne": {
+     "faits": [
+      "arme_dragon"
+     ],
+     "effets": {
+      "force_finale": -0.15
+     },
+     "textes": [
+      "La baliste est à toi. {CHASSEUR} la graisse en souriant.",
+      "Tu ramènes la baliste. Ses carreaux font la taille d'un homme."
+     ]
+    },
+    "perd": {
+     "faits": [
+      "baliste_perdue"
+     ],
+     "effets": {},
+     "textes": [
+      "La baliste est rouillée jusqu'au cœur. Il faudra faire sans.",
+      "Les ruines s'effondrent sur la baliste. {CHASSEUR} jure longtemps."
+     ]
+    }
+   }
+  }
+ ],
+ "finale": {
+  "jour": 30,
+  "annonce_jours_avant": 7,
+  "mecanique": "combat dans le repaire {DE_MONTAGNE} (site à salles) : kobolds, puis {DRAGON} ; victoire si {DRAGON} meurt ; défaite si les héros sont vaincus. Si le joueur paie le tribut : pas de combat, fin « accord »",
+  "force_base": 1.0,
+  "force_min": 0.6,
+  "force_max": 1.6,
+  "mots_force": {
+   "_regle": "mêmes seuils que la horde",
+   "seuils": [
+    [
+     0.75,
+     "Affaibli"
+    ],
+    [
+     0.95,
+     "Mal réveillé"
+    ],
+    [
+     1.15,
+     "Redoutable"
+    ],
+    [
+     1.35,
+     "Terrible"
+    ],
+    [
+     9,
+     "Légendaire"
+    ]
+   ]
+  },
+  "reference_force": "1,0 = rencontre « difficile » pour le groupe au jour 30 ; Proposé, à caler avec [02]",
+  "annonce": [
+   "Le ciel est rouge au-dessus {DE_MONTAGNE}. {DRAGON} s'éveillera dans {jours} jours.",
+   "La montagne fume. Dans {jours} jours, {DRAGON} prendra son envol."
+  ],
+  "choix": {
+   "oui": "Monter au repaire {DE_MONTAGNE}",
+   "non": "Payer le tribut : 100 po par mois, pour toujours"
+  },
+  "raisons": {
+   "or_obtenu": "le trésor de {DRAGON} déborde",
+   "or_dejoue": "le trésor de {DRAGON} est maigre",
+   "serviteurs_obtenus": "ses serviteurs l'ont bien nourri{DRAGON_E}",
+   "serviteurs_dejoues": "ses serviteurs sont morts",
+   "reveil_obtenu": "les cultistes l'ont réveillé{DRAGON_E} à temps",
+   "pierre_brisee": "la pierre est brisée : {DRAGON} s'éveille mal",
+   "pierre_vendue": "la pierre vendue a fini dans le repaire",
+   "tribut_paye": "{DRAGON} croit la région soumise et ne se méfie pas",
+   "village_brule": "{DRAGON} s'est nourri{DRAGON_E} {A_VILLAGE}",
+   "villageois_sauves": "un berger t'a montré un sentier caché",
+   "chasseur_engage": "{CHASSEUR} se bat à tes côtés",
+   "arme_dragon": "la baliste naine vise l'entrée du repaire",
+   "faiblesse_connue": "tu sais où manque l'écaille"
+  },
+  "veille": [
+   "Demain, tu montes au repaire. Personne ne dort à {VILLE}.",
+   "La montagne gronde toute la nuit. Demain, tout se joue."
+  ],
+  "fins": {
+   "victoire": {
+    "journal": [
+     "{DRAGON} est mort{DRAGON_E}.",
+     "Le dragon {DE_MONTAGNE} est tombé."
+    ],
+    "epilogue": [
+     "Son trésor est à toi, et son crâne ornera la grande salle de {VILLE}. Le chapitre est terminé.",
+     "Les kobolds se dispersent dans les montagnes. On chantera ton nom dans toutes les tavernes. Le chapitre est terminé."
+    ]
+   },
+   "defaite": {
+    "_regle": "Proposé, même règle que la horde : la ville est pillée mais gardée ({DRAGON} brûle des bâtiments, emporte une partie de l'or, puis rentre au repaire)",
+    "journal": [
+     "Tu as échoué dans le repaire.",
+     "{DRAGON} t'a chassé de sa montagne."
+    ],
+    "journal_absent": [
+     "Personne n'est monté au repaire. {DRAGON} est venu{DRAGON_E} se servir.",
+     "Le repaire est resté sans visiteur. Au matin, {DRAGON} survole {VILLE}."
+    ],
+    "epilogue": [
+     "{DRAGON} survole {VILLE}, brûle quelques toits et repart avec une part de ton or. La ville est blessée, mais elle est toujours à toi. Ce chapitre est perdu.",
+     "Le ciel appartient à {DRAGON}, pour l'instant. On éteint les feux, on recompte l'or. Ce chapitre est perdu, mais rien n'est fini."
+    ],
+    "epilogue_nomade": [
+     "{DRAGON} brûle les toits {DE_VILLE} et repart avec l'or des villageois. Toi, tu n'avais rien à perdre. Eux, si. Ce chapitre est perdu.",
+     "Le ciel appartient à {DRAGON}, pour l'instant. {VILLE_M} éteint ses feux et te regarde partir. Ce chapitre est perdu, mais rien n'est fini."
+    ]
+   },
+   "accord": {
+    "journal": [
+     "Tu paies le tribut.",
+     "{VILLE_M} plie devant {DRAGON}."
+    ],
+    "epilogue": [
+     "Chaque mois, l'or de {VILLE} monte vers {MONTAGNE}. Un jour, peut-être, quelqu'un osera y aller.",
+     "La paix a un prix, et tu le paies chaque mois. {DRAGON} dort, repu{DRAGON_E}."
+    ],
+    "effet": "100 po par mois tant que {DRAGON} vit (Proposé) ; le joueur peut monter au repaire plus tard (même combat, force figée)"
+   }
+  }
+ },
+ "pnj_suivi": "allie",
+ "dialogues": {
+  "_regle": "comme la horde : première ligne dont toutes les conditions sont vraies ; null = il ne parle pas",
+  "allie": [
+   [
+    [
+     "faiblesse_connue",
+     "arme_dragon"
+    ],
+    [
+     "Une écaille qui manque, et une baliste pour la viser. Je commence à y croire."
+    ]
+   ],
+   [
+    [
+     "faiblesse_connue"
+    ],
+    [
+     "Sous la gorge. Ne l'oubliez pas, même quand {DRAGON_IL} crachera le feu.",
+     "Les anciens l'ont blessé là. Faites-le encore."
+    ]
+   ],
+   [
+    [
+     "village_brule"
+    ],
+    [
+     "{VILLAGE_M} a brûlé. Vous auriez pu payer, vous savez.",
+     "J'ai vu les survivants de {VILLAGE}. Je n'ai rien su leur dire."
+    ]
+   ],
+   [
+    [
+     "tribut_paye"
+    ],
+    [
+     "Vous avez payé. C'était sage, ou c'était lâche. Je n'arrive pas à décider.",
+     "{VILLAGE_M} vous remercie. Le dragon aussi, sûrement."
+    ]
+   ],
+   [
+    [
+     "pierre_vendue"
+    ],
+    [
+     "Vendre la pierre… J'espère que ce marchand était bien un marchand."
+    ]
+   ],
+   [
+    [
+     "allie_connu"
+    ],
+    [
+     "Je cherche encore. Les chants sont vieux, et ils mentent souvent.",
+     "Donnez-moi du temps. La réponse est dans les livres."
+    ]
+   ],
+   [
+    [],
+    null
+   ]
+  ],
+  "donneur": [
+   [
+    [
+     "village_brule"
+    ],
+    [
+     "Les gens de {VILLAGE} dorment dans nos granges. Il n'y a plus rien là-bas."
+    ]
+   ],
+   [
+    [
+     "or_obtenu"
+    ],
+    [
+     "Plus personne ne porte de bijoux. Les kobolds les sentent de loin.",
+     "On enterre l'argent dans les jardins, maintenant."
+    ]
+   ],
+   [
+    [
+     "dragon_connu"
+    ],
+    [
+     "Un dragon… Mon grand-père en parlait. Je croyais que c'était pour faire peur aux enfants.",
+     "Les gens regardent la montagne avant de dormir."
+    ]
+   ],
+   [
+    [],
+    [
+     "Il fait chaud, pour la saison.",
+     "La montagne fume un peu. Ça arrive."
+    ]
+   ]
+  ],
+  "chasseur": [
+   [
+    [
+     "arme_dragon"
+    ],
+    [
+     "Avec cette baliste, je lui perce la gorge. Restez derrière moi."
+    ]
+   ],
+   [
+    [
+     "chasseur_engage"
+    ],
+    [
+     "J'aiguise. Je bois. J'attends. C'est ça, chasser le dragon.",
+     "Payé d'avance, je tiens toujours parole."
+    ]
+   ],
+   [
+    [
+     "chasseur_parti"
+    ],
+    null
+   ],
+   [
+    [],
+    [
+     "Un dragon, ça ne se tue pas avec du courage. Ça se tue avec de l'or et de la patience."
+    ]
+   ]
+  ],
+  "dragon": [
+   [
+    [
+     "pierre_brisee"
+    ],
+    [
+     "Tu as brisé ma pierre, petit voleur. Je me souviendrai de ton odeur."
+    ]
+   ],
+   [
+    [
+     "tribut_paye"
+    ],
+    [
+     "Tu paies bien. Continue, et tu vivras vieux."
+    ]
+   ],
+   [
+    [
+     "or_obtenu",
+     "serviteurs_obtenus"
+    ],
+    [
+     "Mon trésor est plein, mes serviteurs sont gras. Viens donc."
+    ]
+   ],
+   [
+    [],
+    [
+     "Tout ce qui brille dans cette région m'appartient. Toi compris."
+    ]
+   ]
+  ]
+ },
+ "marqueurs": "{ALLIE_E} {ALLIE_FONCTION} {ALLIE_IL} {ALLIE_ILM} {ALLIE_NOM} {A_MONTAGNE} {A_RUINES} {A_SITE} {A_VILLAGE} {A_VILLE} {CHASSEUR} {CHASSEUR_E} {CHASSEUR_IL} {CHASSEUR_ILM} {DE_MONTAGNE} {DE_RUINES} {DE_SITE} {DE_VILLAGE} {DE_VILLE} {DRAGON} {DRAGON_E} {DRAGON_IL} {DRAGON_ILM} {MONTAGNE} {MONTAGNE_M} {ROUTE} {RUINES} {RUINES_M} {SITE} {SITE_M} {VILLAGE} {VILLAGE_M} {VILLE} {VILLE_M} {jours} ; les noms de lieux viennent avec leur article ; A_/DE_ = forme contractée ; _M = majuscule (début de phrase)"
+}

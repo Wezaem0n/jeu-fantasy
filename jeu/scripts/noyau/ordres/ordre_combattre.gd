@@ -82,10 +82,14 @@ func composition(partie: Partie) -> Array:
 		return monstres
 	var liste: Array = []
 	var membres: Dictionary = partie.population().groupes[groupe]["membres"]
+	var noms: Dictionary = partie.population().groupes[groupe].get("noms", {})
 	var ids: Array = membres.keys()
 	ids.sort()
 	for id: StringName in ids:
-		liste.append({"fiche": String(Population.fiche_de_combat(id, partie.catalogue)), "variante": Population.variante_de(id), "nombre": int(membres[id])})
+		var ligne := {"fiche": String(Population.fiche_de_combat(id, partie.catalogue)), "variante": Population.variante_de(id), "nombre": int(membres[id])}
+		if noms.has(String(id)):
+			ligne["nom"] = str(noms[String(id)])
+		liste.append(ligne)
 	return liste
 
 

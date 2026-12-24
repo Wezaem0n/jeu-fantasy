@@ -81,7 +81,11 @@ static func preparer(grille_du_plan: GrillePlan, personnages: Array[Personnage],
 	for groupe: Dictionary in composition:
 		var fiche := catalogue_du_jeu.fiche(StringName(str(groupe.get("fiche", ""))))
 		for n in int(groupe.get("nombre", 0)):
-			adversaires.append(Combattant.depuis_monstre(fiche, n + 1, catalogue_du_jeu))
+			var monstre := Combattant.depuis_monstre(fiche, n + 1, catalogue_du_jeu)
+			# Le méchant d'une histoire porte son nom propre (Vharzyth…).
+			if groupe.has("nom") and int(groupe.get("nombre", 0)) == 1:
+				monstre.nom = str(groupe["nom"])
+			adversaires.append(monstre)
 	if grille_du_plan is GrilleCarree and (grille_du_plan as GrilleCarree).ecart_de_depart >= 0:
 		ecart = (grille_du_plan as GrilleCarree).ecart_de_depart
 	var cases := grille_du_plan.cases_de_depart(0, heros.map(func(c: Combattant) -> int: return c.taille), ecart)

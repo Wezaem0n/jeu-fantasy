@@ -47,9 +47,11 @@ static func niveau_moyen(heros: Array) -> float:
 
 ## {id du monstre: nombre}. « chefs » non vide : un chef de cette liste mène le groupe.
 ## « brute » : la cible est un budget 2024, sans multiplicateur de nombre.
-static func composer(flux: FluxHasard, partie: Partie, cible: float, chefs: Array = [], brute: bool = false) -> Dictionary:
-	var monstres: Array = partie.reglages.valeur("histoire.monstres", ["monstres-orc"])
-	var prefere := str(partie.reglages.valeur("histoire.monstre_prefere", "monstres-orc"))
+## « liste » et « prefere » : les monstres d'une autre histoire (vide : « histoire.monstres »).
+static func composer(flux: FluxHasard, partie: Partie, cible: float, chefs: Array = [], brute: bool = false,
+		liste: Array = [], prefere_ici: String = "") -> Dictionary:
+	var monstres: Array = liste if not liste.is_empty() else partie.reglages.valeur("histoire.monstres", ["monstres-orc"])
+	var prefere := prefere_ici if not prefere_ici.is_empty() else str(partie.reglages.valeur("histoire.monstre_prefere", "monstres-orc"))
 	var maximum := int(partie.reglages.valeur("histoire.taille_max_groupe", 8))
 	var heros := maxi(1, partie.taille_du_groupe())
 	var possibles: Array[Dictionary] = []

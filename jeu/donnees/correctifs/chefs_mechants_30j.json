@@ -1,0 +1,560 @@
+{
+ "fil": "[02] Combat, chefs des grands mechants (dragon_30j, diable_30j, necro_30j)",
+ "statut": "Propose (23 dec.) : fiches propres au jeu a l'echelle des chefs orcs",
+ "variantes": [
+  {
+   "from": "monstres-dragon-rouge",
+   "id": "monstres-dragon-rouge-affaibli",
+   "nom": "Dragon rouge affaibli",
+   "data": {
+    "nom": "Dragon rouge affaibli",
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un heros seul. Meme puissance que le chef orc de ce rang (fil [02]). Souffle de feu 3d6 (cone 3 cases, JS Dex DD 11, moitie si reussi).",
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 14,
+     "des_de_vie": "4d8+4",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 22
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "bonus": 4,
+      "min": 3,
+      "max": 12,
+      "portee": 1,
+      "type_degats": "perforant"
+     }
+    ],
+    "capacites": [
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 3,
+      "stat": "dexterite",
+      "dd": 11,
+      "des": {
+       "nombre": 3,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     }
+    },
+    "immunites": [
+     "feu"
+    ]
+   }
+  },
+  {
+   "from": "monstres-dragon-rouge",
+   "id": "monstres-dragon-rouge-chef",
+   "nom": "Dragon rouge",
+   "data": {
+    "nom": "Dragon rouge",
+    "fp": "1",
+    "xp_donnee": 200,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un petit groupe. Meme puissance que le chef orc de ce rang (fil [02]). Souffle de feu 4d6.",
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 16,
+     "des_de_vie": "5d8+5",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 28
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "bonus": 4,
+      "min": 3,
+      "max": 12,
+      "portee": 1,
+      "type_degats": "perforant"
+     }
+    ],
+    "capacites": [
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 3,
+      "stat": "dexterite",
+      "dd": 11,
+      "des": {
+       "nombre": 4,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     }
+    },
+    "immunites": [
+     "feu"
+    ]
+   }
+  },
+  {
+   "from": "monstres-dragon-rouge",
+   "id": "monstres-dragon-rouge-aguerri",
+   "nom": "Dragon rouge aguerri",
+   "data": {
+    "nom": "Dragon rouge aguerri",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un groupe de niveau moyen. Meme puissance que le chef orc de ce rang (fil [02]). Puissance du Dragonnet vert du SRD 5.2 (FP 2), au feu.",
+    "stats_combat": {
+     "bonus_attaque": 4,
+     "ca": 17,
+     "des_de_vie": "7d8+7",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 38
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "bonus": 4,
+      "min": 6,
+      "max": 16,
+      "portee": 1,
+      "type_degats": "perforant",
+      "plus": "1d6 feu"
+     }
+    ],
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Morsures"
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 3,
+      "stat": "dexterite",
+      "dd": 11,
+      "des": {
+       "nombre": 6,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     }
+    },
+    "immunites": [
+     "feu"
+    ]
+   }
+  },
+  {
+   "from": "monstres-dragon-rouge",
+   "id": "monstres-dragon-rouge-redoutable",
+   "nom": "Dragon rouge redoutable",
+   "data": {
+    "nom": "Dragon rouge redoutable",
+    "fp": "4",
+    "xp_donnee": 1100,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un groupe fort. Meme puissance que le chef orc de ce rang (fil [02]). Puissance FP 4, au feu.",
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 17,
+     "des_de_vie": "12d8+36",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 90
+    },
+    "attaques": [
+     {
+      "nom": "Morsure",
+      "bonus": 6,
+      "min": 8,
+      "max": 18,
+      "portee": 1,
+      "type_degats": "perforant",
+      "plus": "1d6 feu"
+     }
+    ],
+    "capacites": [
+     "capacites-multiattaque",
+     "capacites-souffle"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Morsures"
+     },
+     "capacites-souffle": {
+      "forme": "cone",
+      "taille": 4,
+      "stat": "dexterite",
+      "dd": 13,
+      "des": {
+       "nombre": 9,
+       "faces": 6,
+       "bonus": 0
+      },
+      "type": "feu",
+      "variante": null
+     }
+    },
+    "immunites": [
+     "feu"
+    ]
+   }
+  },
+  {
+   "from": "monstres-pnj-mages-mage-archimage",
+   "id": "monstres-necromancien-apprenti",
+   "nom": "Apprenti nécromancien",
+   "data": {
+    "nom": "Apprenti nécromancien",
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un heros seul. Meme puissance que le chef orc de ce rang (fil [02]).",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 12,
+     "des_de_vie": "4d8+4",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 22
+    },
+    "attaques": [
+     {
+      "nom": "Trait nécrotique",
+      "bonus": 5,
+      "min": 4,
+      "max": 14,
+      "portee": 24,
+      "type_degats": "necrotique"
+     },
+     {
+      "nom": "Dague",
+      "bonus": 4,
+      "min": 3,
+      "max": 6,
+      "portee": 1,
+      "type_degats": "perforant"
+     }
+    ],
+    "capacites": [],
+    "parametres": {},
+    "nom_feminin": "Apprentie nécromancienne"
+   }
+  },
+  {
+   "from": "monstres-pnj-mages-mage-archimage",
+   "id": "monstres-necromancien",
+   "nom": "Nécromancien",
+   "data": {
+    "nom": "Nécromancien",
+    "fp": "1",
+    "xp_donnee": 200,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un petit groupe. Meme puissance que le chef orc de ce rang (fil [02]). Armure de mage comprise dans la CA.",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 12,
+     "des_de_vie": "6d8+6",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 32
+    },
+    "attaques": [
+     {
+      "nom": "Trait nécrotique",
+      "bonus": 5,
+      "min": 4,
+      "max": 14,
+      "portee": 24,
+      "type_degats": "necrotique"
+     },
+     {
+      "nom": "Dague",
+      "bonus": 4,
+      "min": 3,
+      "max": 6,
+      "portee": 1,
+      "type_degats": "perforant"
+     }
+    ],
+    "capacites": [],
+    "parametres": {},
+    "nom_feminin": "Nécromancienne"
+   }
+  },
+  {
+   "from": "monstres-pnj-mages-mage-archimage",
+   "id": "monstres-necromancien-aguerri",
+   "nom": "Nécromancien aguerri",
+   "data": {
+    "nom": "Nécromancien aguerri",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un groupe de niveau moyen. Meme puissance que le chef orc de ce rang (fil [02]).",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "10d8+10",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 55
+    },
+    "attaques": [
+     {
+      "nom": "Trait nécrotique",
+      "bonus": 5,
+      "min": 4,
+      "max": 14,
+      "portee": 24,
+      "type_degats": "necrotique"
+     },
+     {
+      "nom": "Dague",
+      "bonus": 4,
+      "min": 3,
+      "max": 6,
+      "portee": 1,
+      "type_degats": "perforant"
+     }
+    ],
+    "capacites": [
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Traits nécrotiques"
+     }
+    },
+    "nom_feminin": "Nécromancienne aguerrie"
+   }
+  },
+  {
+   "from": "monstres-pnj-mages-mage-archimage",
+   "id": "monstres-necromancien-redoutable",
+   "nom": "Nécromancien redoutable",
+   "data": {
+    "nom": "Nécromancien redoutable",
+    "fp": "4",
+    "xp_donnee": 1100,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un groupe fort. Meme puissance que le chef orc de ce rang (fil [02]). Pas d'invocation en V1 (le moteur ne la joue pas) : les morts-vivants sont dans les vagues.",
+    "stats_combat": {
+     "bonus_attaque": 7,
+     "ca": 15,
+     "des_de_vie": "16d8+16",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 88
+    },
+    "attaques": [
+     {
+      "nom": "Trait nécrotique",
+      "bonus": 7,
+      "min": 5,
+      "max": 19,
+      "portee": 24,
+      "type_degats": "necrotique"
+     },
+     {
+      "nom": "Dague",
+      "bonus": 6,
+      "min": 4,
+      "max": 7,
+      "portee": 1,
+      "type_degats": "perforant"
+     }
+    ],
+    "capacites": [
+     "capacites-multiattaque"
+    ],
+    "parametres": {
+     "capacites-multiattaque": {
+      "nombre": 2,
+      "attaques": "2 Traits nécrotiques"
+     }
+    },
+    "nom_feminin": "Nécromancienne redoutable"
+   }
+  },
+  {
+   "from": "monstres-rakshasa",
+   "id": "monstres-diable-mineur",
+   "nom": "Diable mineur",
+   "data": {
+    "nom": "Diable mineur",
+    "fp": "1/2",
+    "xp_donnee": 100,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un heros seul. Meme puissance que le chef orc de ce rang (fil [02]). Resistance au feu.",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 13,
+     "des_de_vie": "4d8+4",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 22
+    },
+    "attaques": [
+     {
+      "nom": "Griffes",
+      "bonus": 5,
+      "min": 4,
+      "max": 13,
+      "portee": 1,
+      "type_degats": "tranchant"
+     }
+    ],
+    "capacites": [],
+    "parametres": {},
+    "resistances": {
+     "feu": 50
+    },
+    "nom_feminin": "Diablesse mineure"
+   }
+  },
+  {
+   "from": "monstres-rakshasa",
+   "id": "monstres-diable",
+   "nom": "Diable",
+   "data": {
+    "nom": "Diable",
+    "fp": "1",
+    "xp_donnee": 200,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un petit groupe. Meme puissance que le chef orc de ce rang (fil [02]). Resistance au feu.",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 14,
+     "des_de_vie": "5d8+10",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 32
+    },
+    "attaques": [
+     {
+      "nom": "Griffes",
+      "bonus": 5,
+      "min": 4,
+      "max": 13,
+      "portee": 1,
+      "type_degats": "tranchant"
+     }
+    ],
+    "capacites": [],
+    "parametres": {},
+    "resistances": {
+     "feu": 50
+    },
+    "nom_feminin": "Diablesse"
+   }
+  },
+  {
+   "from": "monstres-rakshasa",
+   "id": "monstres-diable-aguerri",
+   "nom": "Diable aguerri",
+   "data": {
+    "nom": "Diable aguerri",
+    "fp": "2",
+    "xp_donnee": 450,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un groupe de niveau moyen. Meme puissance que le chef orc de ce rang (fil [02]). Proche du Diable barbu du SRD 5.2 en plus faible ; resistance au feu.",
+    "stats_combat": {
+     "bonus_attaque": 5,
+     "ca": 15,
+     "des_de_vie": "8d8+16",
+     "energie_max": 0,
+     "initiative": 2,
+     "pv_max": 52
+    },
+    "attaques": [
+     {
+      "nom": "Coutille",
+      "bonus": 5,
+      "min": 6,
+      "max": 20,
+      "portee": 2,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Griffes",
+      "bonus": 5,
+      "min": 4,
+      "max": 13,
+      "portee": 1,
+      "type_degats": "tranchant"
+     }
+    ],
+    "capacites": [],
+    "parametres": {},
+    "resistances": {
+     "feu": 50
+    },
+    "nom_feminin": "Diablesse aguerrie"
+   }
+  },
+  {
+   "from": "monstres-rakshasa",
+   "id": "monstres-diable-redoutable",
+   "nom": "Diable redoutable",
+   "data": {
+    "nom": "Diable redoutable",
+    "fp": "4",
+    "xp_donnee": 1100,
+    "rang": "chef",
+    "description": "Fiche propre au jeu, Proposee : le grand mechant face a un groupe fort. Meme puissance que le chef orc de ce rang (fil [02]). Resistance au feu ; meme degats que le chef orc redoutable.",
+    "stats_combat": {
+     "bonus_attaque": 6,
+     "ca": 16,
+     "des_de_vie": "12d8+36",
+     "energie_max": 0,
+     "initiative": 3,
+     "pv_max": 90
+    },
+    "attaques": [
+     {
+      "nom": "Coutille",
+      "bonus": 6,
+      "min": 12,
+      "max": 40,
+      "portee": 2,
+      "type_degats": "tranchant"
+     },
+     {
+      "nom": "Griffes",
+      "bonus": 6,
+      "min": 5,
+      "max": 15,
+      "portee": 1,
+      "type_degats": "tranchant"
+     }
+    ],
+    "capacites": [],
+    "parametres": {},
+    "resistances": {
+     "feu": 50
+    },
+    "nom_feminin": "Diablesse redoutable"
+   }
+  }
+ ]
+}

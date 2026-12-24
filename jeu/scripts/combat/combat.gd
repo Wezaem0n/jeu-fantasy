@@ -596,7 +596,8 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 						pousser(c, cible, int(brique.get("cases", 1)))
 		_:
 			_noter("%s : effet pas encore joué." % fiche.nom)
-	evenement.emit(&"sort", {"id": c.id, "sort": String(id_sort), "cases": cases.size(), "touches": touches.size()})
+	evenement.emit(&"sort", {"id": c.id, "sort": String(id_sort), "cases": cases.size(), "touches": touches.size(),
+		"cibles": touches.map(func(x: Combattant) -> String: return x.id), "type": type_degats})
 	_verifier_fin()
 	return ""
 
@@ -1461,7 +1462,8 @@ func chance_critique(a: Combattant) -> int:
 
 
 func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) -> Dictionary:
-	evenement.emit(&"attaque", {"id": a.id, "cible": cible.id, "arme": bool(attaque.get("arme", false))})
+	evenement.emit(&"attaque", {"id": a.id, "cible": cible.id, "arme": bool(attaque.get("arme", false)),
+		"type": str(attaque.get("type", "contondant")), "avec": str(attaque.get("nom", ""))})
 	if attaque.has("sauvegarde"):
 		return _resoudre_par_sauvegarde(a, cible, attaque)
 	var avantage := _avantage(a, cible, attaque)
@@ -1675,7 +1677,7 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 			_noter("%s perd sa concentration." % cible.nom)
 			finir_concentration(cible)
 	if absorbe >= subis:
-		evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
+		evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv, "type": type_degats})
 		return subis
 	subis -= absorbe
 	if cible.est_personnage and cible.pv <= 0:
@@ -1693,10 +1695,10 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 		if tient:
 			cible.pv = 1
 			_noter("%s tient bon et reste à 1 PV." % cible.nom)
-			evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
+			evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv, "type": type_degats})
 			return subis
 	cible.pv -= subis
-	evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv})
+	evenement.emit(&"degats", {"id": cible.id, "degats": subis, "pv": cible.pv, "type": type_degats})
 	if cible.pv <= 0:
 		_benediction_du_tenebreux(cible, source)
 	if cible.camp == Combattant.MONSTRES:

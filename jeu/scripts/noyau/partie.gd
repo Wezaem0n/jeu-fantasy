@@ -841,7 +841,7 @@ static func depuis_dict(donnees: Dictionary, catalogue_du_jeu: Catalogue = null)
 		partie.renommee[faction] = int(renommee_lue[faction])
 	if donnees.get("population") is Dictionary:
 		partie._population = Population.depuis_dict(donnees["population"])
-	partie.histoire = Histoire.depuis_dict(donnees.get("histoire", {}), partie.hasard.seed_partie)
+	partie.histoire = Histoire.depuis_dict(donnees.get("histoire", {}), partie.hasard.seed_partie, partie.reglages)
 	for c: Array in donnees.get("cases_connues", []):
 		partie.cases_connues[Vector2i(int(c[0]), int(c[1]))] = true
 	var vus: Dictionary = donnees.get("groupes_vus", {})

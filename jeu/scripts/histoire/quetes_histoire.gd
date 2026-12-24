@@ -20,8 +20,19 @@ const ETAPES := {"convoi": "vaincre", "emissaire": "vaincre", "traque": "vaincre
 	"faiblesse": "observer", "espion": "enqueter", "mine": "vaincre", "festin": "convaincre", "duel": "vaincre"}
 
 
-static func _r(partie: Partie, id_ev: String) -> Dictionary:
+## Les réglages d'une quête : ceux de l'histoire (« histoire.par_histoire.<id>.quetes »), sinon
+## les communs (« histoire.quetes », la horde).
+static func _r(partie: Partie, id_ev: String, h: Histoire = null) -> Dictionary:
+	if h != null and (h.config.get("quetes", {}) as Dictionary).has(id_ev):
+		return h.config["quetes"][id_ev]
 	return partie.reglages.valeur("histoire.quetes." + id_ev, {})
+
+
+## La case du test d'une quête « convaincre » : le clan de la horde, ou le lieu de la quête.
+static func case_du_test(h: Histoire, q: Dictionary) -> Vector2i:
+	if q.has("case_test"):
+		return Vector2i(int(q["case_test"][0]), int(q["case_test"][1]))
+	return h.lieux.get("clan", h.lieux["base"])
 
 
 static func de(h: Histoire, id_ev: String) -> Dictionary:
@@ -36,7 +47,7 @@ static func de(h: Histoire, id_ev: String) -> Dictionary:
 static func est_jouable(partie: Partie, h: Histoire, e: Dictionary) -> bool:
 	if partie == null or e["quete"] == null:
 		return true
-	var regle := _r(partie, str(e["id"]))
+	var regle := _r(partie, str(e["id"]), h)
 	return not bool(regle.get("a_portee", false)) or jours_de_marche(partie, [h.lieux["base"]]) <= int(regle.get("delai_jours", 3))
 
 
@@ -45,7 +56,7 @@ static func creer(h: Histoire, partie: Partie, e: Dictionary, jour: int) -> Dict
 	var contenu: Dictionary = e["quete"]
 	var q := {"id": id_ev, "type": str(contenu["type"]), "taille": str(contenu["taille"]),
 		"titre": h.variante(id_ev, "titre", contenu["titre"]), "offre": h.variante(id_ev, "offre", contenu["offre"]),
-		"etape": str(ETAPES[id_ev]), "case": [0, 0], "echeance": h.dernier_jour(), "groupe": -1, "points": 0,
+		"etape": str(ETAPES[id_ev]) if ETAPES.has(id_ev) else str(_r(partie, id_ev, h).get("etape", "vaincre")) if partie else "vaincre", "case": [0, 0], "echeance": h.dernier_jour(), "groupe": -1, "points": 0,
 		"statut": "en_cours", "interroges": [], "tests": {}}
 	if partie == null:
 		return q
@@ -79,14 +90,34 @@ static func creer(h: Histoire, partie: Partie, e: Dictionary, jour: int) -> Dict
 			etapes = [h.lieux["camp"], base]
 		"espion":
 			etapes = [base]
-	var regle := _r(partie, id_ev)
-	q["case"] = _paire(h.lieux["clan"] if q["etape"] == "convaincre" else case_du_groupe)
+		_:
+			# Les autres histoires : le lieu vient des réglages de la quête.
+			var lieu := str(_r(partie, id_ev, h).get("lieu", "base"))
+			var ici: Vector2i = base
+			match lieu:
+				"route":
+					ici = _embuscade(partie, base, h.lieux["village"])
+				"pres_du_village":
+					ici = _case_de_la_mine(h, partie, id_ev)
+				_:
+					ici = h.lieux.get(lieu, base)
+			if q["etape"] == "convaincre":
+				q["case_test"] = _paire(ici)
+				case_du_groupe = _case_libre_a_cote(partie, ici)
+			elif q["etape"] == "enqueter":
+				ici = base
+			else:
+				case_du_groupe = _case_libre_a_cote(partie, ici) if ici == base else ici
+			etapes = [ici]
+	var regle := _r(partie, id_ev, h)
+	q["case"] = _paire(case_du_test(h, q) if q["etape"] == "convaincre" else case_du_groupe)
 	# Jamais une échéance impossible : au moins le temps d'y marcher, plus un jour.
 	var delai := maxi(int(regle.get("delai_jours", 3)), jours_de_marche(partie, etapes) + 1)
 	q["echeance"] = mini(jour + delai, int(regle.get("jour_max", h.dernier_jour())))
 	if regle.has("part_difficile"):
 		var flux := Hasard.flux(h.seed_partie, Histoire.DOMAINE, h.cles([id_ev, "groupe"]))
-		var membres := GroupesHistoire.composer(flux, partie, GroupesHistoire.xp_cible(partie, float(regle["part_difficile"])))
+		var membres := GroupesHistoire.composer(flux, partie, GroupesHistoire.xp_cible(partie, float(regle["part_difficile"])), [], false,
+			regle.get("monstres", h.reglage(partie, "monstres", [])), str(h.reglage(partie, "monstre_prefere", "")))
 		q["points"] = roundi(GroupesHistoire.xp_ajustee(membres, 4, partie.catalogue))
 		q["groupe"] = h.poser_groupe(partie, case_du_groupe, membres, id_ev)
 		if case_du_groupe == partie.position:
@@ -137,7 +168,12 @@ static func apres_combat(h: Histoire, partie: Partie, groupe: Dictionary, issue:
 			elif ["heros_fuient", "defaite"].has(issue):
 				finir(h, partie, q, "perd")
 		_:
-			if gagne:
+			if gagne and bool(_r(partie, str(q["id"]), h).get("retour", false)) and not ETAPES.has(str(q["id"])):
+				# Rapporter ce qu'on est venu chercher (la baliste, le cœur détruit) : rentrer à la base.
+				h.retirer_groupe(partie, int(q["groupe"]))
+				q["etape"] = "revenir"
+				q["case"] = _paire(h.lieux["base"])
+			elif gagne:
 				finir(h, partie, q, "gagne")
 
 
@@ -155,8 +191,14 @@ static func case_de(q: Dictionary) -> Vector2i:
 # --- L'enquête --------------------------------------------------------------------------
 
 ## Les PNJ à interroger : le donneur, le garde, et l'allié s'il vit.
-static func temoins(h: Histoire) -> Array[String]:
+static func temoins(h: Histoire, id_ev: String = "") -> Array[String]:
 	var liste: Array[String] = ["donneur", "allie", "garde"]
+	var e := h.evenement(id_ev) if not id_ev.is_empty() else {}
+	if e.get("quete") is Dictionary and (e["quete"] as Dictionary).has("indices") and not (e["quete"]["indices"] as Dictionary).has("garde"):
+		liste.clear()
+		for pnj: String in e["quete"]["indices"]:
+			if not pnj.begins_with("_"):
+				liste.append(pnj)
 	if h.faits.has("allie_mort"):
 		liste.erase("allie")
 	return liste
@@ -215,14 +257,14 @@ static func _route(partie: Partie, base: Vector2i, village: Vector2i) -> Array[V
 
 
 ## La mine de fer : une case à 2 ou 3 cases du village, sans autre groupe si possible.
-static func _case_de_la_mine(h: Histoire, partie: Partie) -> Vector2i:
+static func _case_de_la_mine(h: Histoire, partie: Partie, id_ev: String = "mine") -> Vector2i:
 	var village: Vector2i = h.lieux["village"]
 	var proches := OrdreMarcher.cases_atteignables(partie, 12, null, village).keys().filter(func(c: Vector2i) -> bool:
 		return CarteMonde.distance(c, village) in [2, 3] and c != h.lieux["base"])
 	var libres := proches.filter(func(c: Vector2i) -> bool: return partie.population().groupes_sur(c).is_empty())
 	if proches.is_empty():
 		return _case_libre_a_cote(partie, village)
-	return Hasard.flux(h.seed_partie, Histoire.DOMAINE, h.cles(["mine", "case"])).choisir(proches if libres.is_empty() else libres)
+	return Hasard.flux(h.seed_partie, Histoire.DOMAINE, h.cles([id_ev, "case"])).choisir(proches if libres.is_empty() else libres)
 
 
 static func _case_libre_a_cote(partie: Partie, centre: Vector2i) -> Vector2i:

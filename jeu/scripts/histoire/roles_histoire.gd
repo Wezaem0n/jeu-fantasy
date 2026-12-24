@@ -19,7 +19,9 @@ const ARTICLES := {"Village": "le ", "Bourg": "le ", "Bourg-carrefour": "le ", "
 	"Clairière": "la ", "Colonie": "la ", "Cour": "la ", "Communes": "les ", "Clans": "les "}
 
 
-static func distribuer(partie: Partie, contenu: Dictionary, cles: Array) -> Dictionary:
+static func distribuer(partie: Partie, contenu: Dictionary, cles: Array, config: Dictionary = {}) -> Dictionary:
+	if config.has("lieux"):
+		return _distribuer_selon(partie, contenu, cles, config)
 	var lieux := _placer(partie, cles)
 	if lieux.is_empty():
 		return {}
@@ -134,3 +136,98 @@ static func _tirer(flux: FluxHasard, cases: Array, preferences: Array) -> Varian
 		if not gardees.is_empty():
 			cases = gardees
 	return flux.choisir(cases)
+
+
+# --- Les autres histoires (dragon, diable, nécromancien) ---------------------------------
+# Leurs lieux viennent de « histoire.par_histoire.<id>.lieux » (Proposé (provisoire), fil [06],
+# d'après les champs « choix » des rôles de [04]) : {lieu: {role, depuis, min, max, biomes}},
+# placés dans l'ordre ; « depuis » est « base » ou un lieu déjà placé.
+
+static func _distribuer_selon(partie: Partie, contenu: Dictionary, cles: Array, config: Dictionary) -> Dictionary:
+	var base: Variant = partie.ville.case_ville if partie.ville else null
+	if base == null and not partie.quetes.is_empty():
+		base = QueteJ1.case_du_donneur(partie.quetes[0], null)
+	if base == null:
+		return {}
+	var village := _village(partie, base)
+	if village.is_empty():
+		return {}
+	var flux := Hasard.flux(partie.hasard.seed_partie, Histoire.DOMAINE, cles + ["lieux"])
+	var atteignables := OrdreMarcher.cases_atteignables(partie, int(_r(partie, "marche_max", 80)), null, base)
+	var ecart_lieu := int(_r(partie, "ecart_des_lieux", 3))
+	var lieux := {"base": base, "village": village["case"]}
+	var noms_de_lieux := {}
+	var plan: Dictionary = config["lieux"]
+	for nom: String in plan:
+		var spec: Dictionary = plan[nom]
+		var depuis: Vector2i = lieux[str(spec.get("depuis", "base"))]
+		var libre := func(c: Vector2i) -> bool:
+			return atteignables.has(c) and CarteMonde.distance(c, base) >= ecart_lieu and not partie.monde().etablissements.lieux.any(
+				func(l: Dictionary) -> bool: return CarteMonde.distance(l["case"], c) < ecart_lieu) \
+				and not lieux.values().any(func(p: Vector2i) -> bool: return CarteMonde.distance(p, c) < 2)
+		var biomes: Array = spec.get("biomes", [])
+		var c: Variant = _tirer(flux, _couronne(depuis, int(spec.get("min", 6)), int(spec.get("max", 12))).filter(libre), [
+			func(x: Vector2i) -> bool: return biomes.is_empty() or biomes.has(_biome(partie, x))])
+		if c == null:
+			return {}
+		lieux[nom] = c
+		noms_de_lieux[str(spec.get("role", nom.to_upper()))] = true
+	var quete: Dictionary = partie.quetes[0] if not partie.quetes.is_empty() else {}
+	var donneur := str((quete.get("donneur", {}) as Dictionary).get("id", ""))
+	var textes := noms_selon(partie.hasard.seed_partie, contenu, cles, donneur)
+	var ville := "la capitale" if partie.ville else avec_article(str(quete.get("lieu_donneur", "")))
+	textes.merge(textes_des_lieux(ville, avec_article(str(village["nom"]))), true)
+	textes["VILLAGE_M"] = TexteHistoire.majuscule(str(textes["VILLAGE"]))
+	return {"textes": textes, "lieux": lieux}
+
+
+## Les noms de tous les rôles d'une histoire, tirés par la seed, selon leur type ([04]) :
+## pnj_monstre et pnj_nomme (noms [nom, genre]), pnj (pool de la ville : « allie » parmi ceux
+## marqués allie, les autres parmi le reste), case, site et lieu (noms de lieux avec article).
+static func noms_selon(seed_partie: int, contenu: Dictionary, cles: Array, donneur: String) -> Dictionary:
+	var roles: Dictionary = contenu["roles"]
+	var flux := Hasard.flux(seed_partie, Histoire.DOMAINE, cles + ["roles"])
+	var pnj: Array = (roles.get("pnj_possibles", {}) as Dictionary).get("liste", [])
+	var pris: Array = []
+	var textes := {}
+	var cles_roles: Array = roles.keys()
+	cles_roles.sort()
+	# L'allié d'abord, pour que les autres PNJ ne le prennent pas.
+	cles_roles.sort_custom(func(a: String, b: String) -> bool:
+		return str((roles[a] as Dictionary).get("marque", "")) == "allie" and str((roles[b] as Dictionary).get("marque", "")) != "allie")
+	for role: String in cles_roles:
+		var spec: Variant = roles[role]
+		if not spec is Dictionary or role == "pnj_possibles":
+			continue
+		match str(spec.get("type", "")):
+			"pnj_monstre", "pnj_nomme":
+				var choisi: Array = flux.choisir(spec["noms"])
+				textes[role] = str(choisi[0])
+				_genre(textes, role, str(choisi[1]))
+			"pnj":
+				var allie := str(spec.get("marque", "")) == "allie"
+				var possibles := pnj.filter(func(x: Array) -> bool: return not pris.has(x[0]) \
+					and (str(x[3]) == "allie") == allie and str(x[1]) != str(FONCTION_DU_DONNEUR.get(donneur, "")))
+				if possibles.is_empty():
+					possibles = pnj.filter(func(x: Array) -> bool: return not pris.has(x[0]))
+				var p: Array = flux.choisir(possibles)
+				pris.append(p[0])
+				textes[role] = "%s, %s," % [p[0], p[1]]
+				textes[role + "_NOM"] = str(p[0])
+				textes[role + "_FONCTION"] = str(p[1])
+				_genre(textes, role, str(p[2]))
+			"case", "site", "lieu":
+				var noms: Variant = spec.get("noms", [])
+				var nom := str(flux.choisir(noms if noms is Array else (noms as Dictionary).values()[0]))
+				textes[role] = nom
+				textes[role + "_M"] = TexteHistoire.majuscule(nom)
+				textes["A_" + role] = TexteHistoire.a(nom)
+				textes["DE_" + role] = TexteHistoire.de(nom)
+	return textes
+
+
+static func _genre(textes: Dictionary, role: String, genre: String) -> void:
+	var elle := genre == "f"
+	textes["%s_IL" % role] = "elle" if elle else "il"
+	textes["%s_ILM" % role] = "Elle" if elle else "Il"
+	textes["%s_E" % role] = "e" if elle else ""

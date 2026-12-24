@@ -32,23 +32,38 @@ static func _lancer_le_raid(h: Histoire, partie: Partie, jour: int) -> void:
 	var flux := Hasard.flux(h.seed_partie, Histoire.DOMAINE, h.cles([ID, "raid"]))
 	var parts := GroupesHistoire.vagues_de_la_finale(partie)
 	var budget := GroupesHistoire.budget_de_la_finale(partie, h.force())
-	var chefs: Array = partie.reglages.valeur("histoire.finale.chefs", ["monstres-orc"])
+	var chefs: Array = h.reglage(partie, "finale.chefs", ["monstres-orc"])
+	var lieu: Vector2i = h.lieux.get(h.lieu_de_la_finale(), h.lieux["base"])
 	h.finale["etat"] = "raid"
 	h.finale["points"] = 0
 	h.finale["nb_vagues"] = parts.size()
 	for i in parts.size():
+		var dernier := i == parts.size() - 1
 		var membres := GroupesHistoire.composer(flux, partie, budget * float(parts[i]),
-			chefs if i == parts.size() - 1 else [], true)
+			chefs if dernier else [], true, h.reglage(partie, "monstres", []), str(h.reglage(partie, "monstre_prefere", "")))
 		h.finale["points"] += roundi(GroupesHistoire.xp_ajustee(membres, 4, partie.catalogue))
-		(h.finale["vagues"] as Array).append(h.poser_groupe(partie, h.lieux["base"], membres, ID))
+		var numero := h.poser_groupe(partie, lieu, membres, ID)
+		(h.finale["vagues"] as Array).append(numero)
+		if dernier:
+			_nommer_le_chef(h, partie, numero, chefs)
 	partie.bus.annoncer(&"histoire_raid", {"jour": jour, "force": h.force(), "raisons": h.raisons(),
-		"vagues": parts.size(), "case": [h.lieux["base"].x, h.lieux["base"].y]})
-	if partie.position == h.lieux["base"]:
+		"vagues": parts.size(), "case": [lieu.x, lieu.y], "mechant": h.nom_du_mechant()})
+	if partie.position == lieu:
 		h.engager(partie, h.finale["vagues"][0])
+
+
+## Le chef de la dernière vague porte le nom du méchant de l'histoire en combat ([04], 23 déc.).
+static func _nommer_le_chef(h: Histoire, partie: Partie, numero: int, chefs: Array) -> void:
+	var nom := h.nom_du_mechant()
+	var groupe: Dictionary = partie.population().groupes[numero]
+	for id: StringName in groupe["membres"]:
+		if chefs.has(String(id)) and not nom.is_empty():
+			groupe["noms"] = {String(id): nom}
 
 
 static func apres_combat(h: Histoire, partie: Partie, groupe: Dictionary, issue: String) -> void:
 	var jour := partie.horloge.jour
+	h.finale["engagee"] = 1
 	if ["heros_fuient", "defaite"].has(issue):
 		finir(h, partie, "defaite", jour)
 	elif ["victoire", "monstres_fuient"].has(issue):
@@ -104,4 +119,8 @@ static func epilogue(h: Histoire) -> String:
 static func _textes_de_fin(h: Histoire, champ: String) -> Array:
 	var fin: Dictionary = h.contenu["finale"]["fins"][h.finale["etat"]]
 	var pour_nomade: bool = h.finale["etat"] == "defaite" and not h.finale.has("pertes")
+	# Personne n'est venu au repaire ([04], « journal_absent ») : seul le journal change.
+	var absent: bool = h.finale["etat"] == "defaite" and not h.finale.has("engagee") and h.lieu_de_la_finale() != "base"
+	if absent and fin.has(champ + "_absent"):
+		return fin[champ + "_absent"]
 	return fin[champ + "_nomade"] if pour_nomade and fin.has(champ + "_nomade") else fin[champ]

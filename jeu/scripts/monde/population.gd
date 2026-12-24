@@ -700,6 +700,8 @@ func vers_dict() -> Dictionary:
 			texte["embuscade"] = groupe["embuscade"]
 		if groupe.has("raid"):
 			texte["raid"] = true
+		if groupe.has("noms"):
+			texte["noms"] = (groupe["noms"] as Dictionary).duplicate()
 		liste.append(texte)
 	var plafonds_texte: Dictionary = {}
 	for zone: int in plafonds:
@@ -741,6 +743,8 @@ static func depuis_dict(donnees: Dictionary) -> Population:
 			groupe["embuscade"] = str(g["embuscade"])
 		if g.has("raid"):
 			groupe["raid"] = true
+		if g.has("noms"):
+			groupe["noms"] = (g["noms"] as Dictionary).duplicate()
 		population.groupes.append(groupe)
 	var plafonds_lus: Dictionary = donnees.get("plafonds", {})
 	for zone: String in plafonds_lus:

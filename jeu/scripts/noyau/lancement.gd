@@ -43,7 +43,7 @@ func verifier(catalogue: Catalogue) -> String:
 		return "Difficulté inconnue : %s." % difficulte
 	if not MODES_DE_SAUVEGARDE.has(mode_sauvegarde):
 		return "Mode de sauvegarde inconnu : %s." % mode_sauvegarde
-	if histoire != &"" and not Histoire.existe(histoire):
+	if histoire != &"" and not Histoire.existe(histoire) and histoire != Histoire.AU_HASARD:
 		return "Histoire inconnue : %s." % histoire
 	return CreationHeros.verifier(heros, catalogue)
 

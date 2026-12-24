@@ -19,10 +19,18 @@ extends RefCounted
 ## centaines de seeds.
 
 const DOMAINE: String = "histoire"
-const CHEMINS := {&"la_horde_30j": "res://donnees/histoires/horde_30j.json"}
+const CHEMINS := {&"la_horde_30j": "res://donnees/histoires/horde_30j.json",
+	&"le_dragon_30j": "res://donnees/histoires/dragon_30j.json",
+	&"le_diable_30j": "res://donnees/histoires/diable_30j.json",
+	&"le_necromancien_30j": "res://donnees/histoires/necro_30j.json"}
+## « histoire.des_nouvelles_parties » = AU_HASARD : la seed tire parmi « histoire.au_choix ».
+const AU_HASARD: StringName = &"au_hasard"
 
 var id: StringName
 var seed_partie: int = 0
+## Réglages propres à cette histoire (« histoire.par_histoire.<id> » : lieux, monstres, quêtes,
+## finale) ; vide pour la horde, qui garde les réglages communs. Pas sauvegardé.
+var config: Dictionary = {}
 ## Le contenu écrit par [04]. Pas sauvegardé : il vient des fichiers du jeu.
 var contenu: Dictionary = {}
 ## MARQUEUR -> texte (noms du chef, de l'allié, des lieux…).
@@ -57,8 +65,14 @@ static func existe(id_histoire: StringName) -> bool:
 ## L'histoire distribuée sur la carte de cette partie, ou null si la carte ne s'y prête pas
 ## (la partie se joue alors sans histoire).
 static func lancer(id_histoire: StringName, partie: Partie) -> Histoire:
+	if id_histoire == AU_HASARD:
+		var possibles: Array = partie.reglages.valeur("histoire.au_choix", ["la_horde_30j"])
+		id_histoire = StringName(str(Hasard.flux(partie.hasard.seed_partie, DOMAINE, ["tirage"]).choisir(possibles)))
+	if not existe(id_histoire):
+		return null
 	var h := Histoire.new(id_histoire, partie.hasard.seed_partie)
-	var distribution := RolesHistoire.distribuer(partie, h.contenu, h.cles())
+	h.config = partie.reglages.valeur("histoire.par_histoire.%s" % id_histoire, {})
+	var distribution := RolesHistoire.distribuer(partie, h.contenu, h.cles(), h.config)
 	if distribution.is_empty():
 		push_warning("Pas de place pour l'histoire %s sur cette carte." % id_histoire)
 		return null
@@ -77,6 +91,31 @@ func _init(id_histoire: StringName = &"", seed_de_partie: int = 0) -> void:
 ## Le début des clés de hasard de cette histoire.
 func cles(suite: Array = []) -> Array:
 	return [String(id)] + suite
+
+
+## Un réglage de cette histoire (« histoire.par_histoire.<id>.<cle> »), sinon le réglage commun
+## (« histoire.<cle> »).
+func reglage(partie: Partie, cle: String, defaut: Variant) -> Variant:
+	var ici: Variant = config
+	for morceau in cle.split("."):
+		if not (ici is Dictionary and (ici as Dictionary).has(morceau)):
+			return partie.reglages.valeur("histoire." + cle, defaut) if partie else defaut
+		ici = ici[morceau]
+	return ici
+
+
+## Le rôle du méchant (« CHEF », « DRAGON »…) et le fait qui le fait connaître.
+func role_du_mechant() -> String:
+	return str(config.get("mechant", "CHEF"))
+
+
+func nom_du_mechant() -> String:
+	return str(roles.get(role_du_mechant(), ""))
+
+
+## Où la finale a lieu : « base » (raid sur la ville) ou un lieu de l'histoire (repaire).
+func lieu_de_la_finale() -> String:
+	return str((config.get("finale", {}) as Dictionary).get("lieu", "base"))
 
 
 # --- Le temps ---------------------------------------------------------------------------
@@ -172,6 +211,8 @@ func resoudre(partie: Partie, id_ev: String, issue: String, jour: int) -> void:
 		var stocks := partie.ville.stocks
 		stocks["nourriture"] = maxi(0, int(stocks.get("nourriture", 0)) + int(effets.get("nourriture", 0)))
 		partie.ville.habitants = maxi(0, partie.ville.habitants + int(effets.get("habitants", 0)))
+	if partie and effets.has("po"):
+		partie.tresor_pc = maxi(0, partie.tresor_pc + int(effets["po"]) * 100)
 	noter(partie, jour, "issue", id_ev, variante(id_ev, "issue", contenu_issue["textes"]), "", {"issue": issue})
 
 
@@ -256,7 +297,7 @@ func noter(partie: Partie, jour: int, genre: String, id_ev: String, texte: Strin
 ## découvert ; l'état d'une ressource est « obtenue », « dejouee » ou « inconnue ».
 ## La « jauge » de la finale (JaugeFinale) regarde les héros : elle est vide sans « partie ».
 func intrigue(jour: int, partie: Partie = null) -> Dictionary:
-	var connu := faits.has("chef_connu")
+	var connu := faits.has(str(config.get("fait_mechant_connu", "chef_connu")))
 	var ressources := {}
 	for r: String in contenu["plan_du_mechant"]["ressources"]:
 		var etat := "inconnue"
@@ -269,12 +310,12 @@ func intrigue(jour: int, partie: Partie = null) -> Dictionary:
 	var annoncee: bool = finale["etat"] != "attente"
 	return {
 		"titre": remplir(str(contenu["titre"])) if connu else "",
-		"mechant": str(roles["CHEF"]) if connu else "",
+		"mechant": nom_du_mechant() if connu else "",
 		"plan": remplir(str(contenu["plan_du_mechant"]["texte"])) if connu else "",
 		"ressources": ressources,
-		"camp": lieux.get("camp") if faits.has("camp_connu") else null,
+		"camp": lieux.get(str(config.get("repaire", "camp"))) if faits.has(str(config.get("fait_repaire_connu", "camp_connu"))) else null,
 		"faiblesse_connue": faits.has("faiblesse_connue"),
-		"traitre": str(roles["TRAITRE_NOM"]) if faits.has("traitre_pris") or faits.has("traitre_enfui") else "",
+		"traitre": str(roles.get("TRAITRE_NOM", "")) if faits.has("traitre_pris") or faits.has("traitre_enfui") else "",
 		"finale": finale["etat"],
 		"jours_avant_la_finale": maxi(0, jour_de_la_finale() - jour) if annoncee else -1,
 		"nb_vagues": int(finale.get("nb_vagues", 0)),
@@ -356,11 +397,13 @@ func vers_dict() -> Dictionary:
 
 
 ## L'histoire d'une sauvegarde, ou null (partie sans histoire, ou histoire retirée du jeu).
-static func depuis_dict(donnees: Dictionary, seed_de_partie: int) -> Histoire:
+static func depuis_dict(donnees: Dictionary, seed_de_partie: int, reglages: Reglages = null) -> Histoire:
 	var id_lu := StringName(str(donnees.get("id", "")))
 	if not existe(id_lu):
 		return null
 	var h := Histoire.new(id_lu, seed_de_partie)
+	if reglages:
+		h.config = reglages.valeur("histoire.par_histoire.%s" % id_lu, {})
 	var d: Dictionary = _nombres_entiers(donnees)
 	h.roles = d["roles"]
 	for nom: String in d["lieux"]:

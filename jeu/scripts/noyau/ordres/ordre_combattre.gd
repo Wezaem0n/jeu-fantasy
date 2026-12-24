@@ -341,7 +341,7 @@ func _rendre_a_la_partie(partie: Partie, heros: Array[Combattant]) -> void:
 	var survivants: Array[Personnage] = []
 	for c in heros:
 		var p := c.personnage
-		p.pv = maxi(0, c.pv)
+		p.pv = maxi(0, mini(c.pv, c.pv_max - c.pv_max_aide))
 		p.mana_depense += maxi(0, c.mana_depart - c.mana)
 		p.armure_de_mage = c.armure_de_mage
 		_garder_les_charges(c, p)

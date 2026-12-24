@@ -495,6 +495,8 @@ func raison_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 	if forme.is_empty() or int(fiche.valeur("zone", 0)) <= 0:
 		var cible := occupant(case_visee)
 		var sur_soi_permis := _sort_de_protection(fiche)
+		if str(fiche.valeur("cible", "")) == "soi":
+			return "" if cible == c else "%s se lance sur soi : clique sur toi-même." % fiche.nom
 		if cible == null or (cible == c and not sur_soi_permis):
 			return "Il faut viser une créature."
 		if sur_soi_permis and cible.camp != c.camp:
@@ -541,6 +543,9 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 				break
 	var dards := _dards(fiche)
 	match str(fiche.valeur("resolution", "")):
+		"automatique" when fiche.identifiant == &"sorts-image-miroir":
+			c.images_miroir = 3
+			_noter("%s : 3 doubles illusoires." % c.nom)
 		"automatique" when _sort_de_protection(fiche):
 			var protege := occupant(case_visee)
 			if protege and fiche.identifiant == &"sorts-armure-de-mage":
@@ -787,6 +792,12 @@ func _lancer_soin_ou_renfort(c: Combattant, fiche: FicheData, case_visee: Vector
 	var cible := occupant(case_visee)
 	if cible == null:
 		return false
+	if fiche.identifiant == &"sorts-aide":
+		_lancer_aide(c, fiche, cible, case_visee)
+		return true
+	if fiche.identifiant == &"sorts-restauration-partielle":
+		_lancer_restauration_partielle(c, fiche, cible)
+		return true
 	if _sort_de_soin(fiche):
 		var des: Dictionary = fiche.valeur("des", {})
 		# Disciple de la vie (Domaine de la Vie) : + 2 + niveau du sort pour un sort de soin de niveau 1 ou plus.
@@ -814,6 +825,41 @@ func _lancer_soin_ou_renfort(c: Combattant, fiche: FicheData, case_visee: Vector
 				"proprietaire": c.id, "origine": String(fiche.identifiant)})
 		_noter("%s : %s." % [x.nom, fiche.nom])
 	return true
+
+
+## Aide (recette sorts-aide de [02]) : jusqu'à 3 alliés à portée (le lanceur compris) gagnent
+## 5 PV max et 5 PV, pour ce combat. Un allié déjà aidé ne cumule pas.
+func _lancer_aide(c: Combattant, fiche: FicheData, cible: Combattant, case_visee: Vector2i) -> void:
+	var cibles: Array[Combattant] = [cible]
+	var autres := allies_de(c).filter(func(x: Combattant) -> bool: return x != cible and x.est_present() \
+		and grille.distance(c.case, x.case) <= int(fiche.valeur("portee", 6)))
+	if c != cible and not autres.has(c):
+		autres.append(c)
+	autres.sort_custom(func(a: Combattant, b: Combattant) -> bool: return grille.distance(a.case, case_visee) < grille.distance(b.case, case_visee))
+	for x: Combattant in autres:
+		if cibles.size() < int(fiche.valeur("cibles_max", 3)):
+			cibles.append(x)
+	for x in cibles:
+		if x.pv_max_aide > 0:
+			continue
+		x.pv_max_aide = 5
+		x.pv_max += 5
+		x.pv += 5
+		_noter("%s : Aide, +5 PV max." % x.nom)
+
+
+## Restauration partielle (SRD 5.2, Proposé (provisoire), fil [06]) : retire à la cible le premier
+## de ces états : aveuglé, assourdi, charmé, empoisonné, paralysé.
+const ETATS_RESTAURES: Array[StringName] = [&"etats-paralyse", &"etats-aveugle", &"etats-charme", &"etats-empoisonne", &"etats-assourdi"]
+
+
+func _lancer_restauration_partielle(c: Combattant, fiche: FicheData, cible: Combattant) -> void:
+	for etat in ETATS_RESTAURES:
+		if cible.etats.has(etat):
+			cible.etats.erase(etat)
+			_noter("%s : %s n'est plus %s." % [fiche.nom, cible.nom, catalogue.fiche(etat).nom.to_lower() if catalogue.a(etat) else String(etat)])
+			return
+	_noter("%s : %s n'avait rien à guérir." % [fiche.nom, cible.nom])
 
 
 ## Sort à jet d'attaque (Rayon ardent, Flèche acide) : maîtrise + caractéristique
@@ -878,12 +924,68 @@ func _lancer_les_dards(c: Combattant, fiche: FicheData, cible: Combattant, briqu
 # --- Actions communes visées : Aider, Agripper, Bousculer (D&D 2024) ------------------
 
 const MANOEUVRES: Array[StringName] = [&"capacites-aider", &"capacites-agripper", &"capacites-bousculer"]
+## Conduit divin du Clerc : Étincelle divine se joue comme une manœuvre, sur une cible choisie.
+const CONDUIT_DIVIN := &"capacites-conduit-divin"
+const VISEE_APPLIQUEE := &"capacites-visee-assuree"
+const PORTEE_ETINCELLE := 6
+
+
+## Il reste à c une charge de Conduit divin (Étincelle divine, Clerc D&D 2).
+func peut_etinceler(c: Combattant) -> bool:
+	return c.capacite(CONDUIT_DIVIN) != null and int(c.ressources.get(String(CONDUIT_DIVIN), 0)) > 0 and c.actions > 0
+
+
+## "" si c peut lancer Étincelle divine sur la cible (alliée ou ennemie, à 6 cases), sinon la raison.
+func raison_etincelle(c: Combattant, cible: Combattant) -> String:
+	if c != acteur():
+		return "Ce n'est pas son tour."
+	if c.capacite(CONDUIT_DIVIN) == null:
+		return "Capacité inconnue."
+	if int(c.ressources.get(String(CONDUIT_DIVIN), 0)) <= 0:
+		return "Plus de Conduit divin."
+	if c.actions <= 0:
+		return "Plus d'action ce tour."
+	if cible == null or not cible.est_present():
+		return "Il faut viser une créature."
+	if grille.distance(c.case, cible.case) > PORTEE_ETINCELLE:
+		return "La cible doit être à %d cases ou moins." % PORTEE_ETINCELLE
+	return ""
+
+
+## Étincelle divine (D&D 2024, recette capacites-conduit-divin#2.1 de [02]) : 1d8 + Sagesse
+## (2d8 au niveau D&D 7, 3d8 au 13, 4d8 au 18). Un allié regagne ces PV ; un ennemi subit des
+## dégâts radiants (nécrotiques s'il résiste mieux au radiant), sauvegarde de Constitution
+## contre DD 8 + maîtrise + Sagesse pour la moitié.
+func _etincelle_divine(c: Combattant, cible: Combattant) -> void:
+	c.actions -= 1
+	var cle := String(CONDUIT_DIVIN)
+	c.ressources[cle] = int(c.ressources[cle]) - 1
+	var dnd := RegleReussite.niveau_dnd(c.niveau)
+	var nombre := 4 if dnd >= 18 else 3 if dnd >= 13 else 2 if dnd >= 7 else 1
+	var montant := flux.des(nombre, 8, c.modificateur_de("sagesse"))
+	if cible.camp == c.camp:
+		_noter("%s lance Étincelle divine sur %s." % [c.nom, cible.nom])
+		soigner(cible, maxi(0, montant))
+		return
+	c.cache = 0
+	var dd := 8 + c.maitrise + c.modificateur_de("sagesse")
+	var reussie := flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde("constitution"), dd))
+	_noter("%s lance Étincelle divine sur %s : sauvegarde de constitution DD %d %s." % [c.nom, cible.nom, dd,
+		"réussie" if reussie else "ratée"])
+	if reussie:
+		montant /= 2
+	var type_degats := "radiant"
+	if cible.degats_apres_resistance(10, "necrotique") > cible.degats_apres_resistance(10, "radiant"):
+		type_degats = "necrotique"
+	infliger_degats(cible, maxi(0, montant), type_degats, false, c)
 
 
 ## "" si c peut faire cette manœuvre contre la cible maintenant, sinon la raison.
 func raison_manoeuvre(c: Combattant, id_capacite: StringName, cible: Combattant) -> String:
 	if c != acteur():
 		return "Ce n'est pas son tour."
+	if id_capacite == CONDUIT_DIVIN:
+		return raison_etincelle(c, cible)
 	if not MANOEUVRES.has(id_capacite):
 		return "Capacité inconnue."
 	if c.actions <= 0:
@@ -906,6 +1008,9 @@ func manoeuvre(c: Combattant, id_capacite: StringName, cible: Combattant, option
 	var raison := raison_manoeuvre(c, id_capacite, cible)
 	if not raison.is_empty():
 		return raison
+	if id_capacite == CONDUIT_DIVIN:
+		_etincelle_divine(c, cible)
+		return ""
 	c.actions -= 1
 	var fiche := catalogue.fiche(id_capacite)
 	if id_capacite == &"capacites-aider":
@@ -1339,6 +1444,7 @@ func deplacer(c: Combattant, destination: Vector2i) -> String:
 		var dans_une_fosse := _dans_une_fosse(c.case, c.taille)
 		c.case = pas
 		c.deplacement -= cout_pas
+		c.deja_ce_tour["a_bouge"] = true
 		if not dans_une_fosse and _dans_une_fosse(c.case, c.taille):
 			_tomber(c)
 			break
@@ -1398,6 +1504,9 @@ func _avantage(a: Combattant, cible: Combattant, attaque: Dictionary) -> int:
 		avantages += 1
 	if a.a_modificateur("desavantage_prochaine_attaque"):
 		desavantages += 1
+	# Visée appliquée (Roublard) : avantage à sa prochaine attaque du tour.
+	if a.a_modificateur("avantage_prochaine_attaque"):
+		avantages += 1
 	if attaque.get("opportunite", false) and cible.insaisissable:
 		desavantages += 1
 	# Insaisissable (Roublard) : aucune attaque n'a l'avantage contre lui s'il n'est pas neutralisé.
@@ -1470,6 +1579,17 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 	var chance := chance_de_toucher(a, cible, attaque)
 	var jet := flux.de(100)
 	var touche := jet <= chance
+	# Image miroir (D&D 2024) : un d6 par double restant ; si l'un fait 3 ou plus, un double est
+	# touché à sa place et disparaît.
+	if touche and cible.images_miroir > 0:
+		var trompe := false
+		for i in cible.images_miroir:
+			trompe = flux.de(6) >= 3 or trompe
+		if trompe:
+			cible.images_miroir -= 1
+			_noter("%s frappe un double de %s (reste %d)." % [a.nom, cible.nom, cible.images_miroir])
+			a.cache = 0
+			return {"touche": false, "critique": false, "degats": 0, "chance": chance, "avantage": avantage}
 	# Bouclier (réaction) : lancé si +5 à la CA fait rater ce coup (fiche : « le jeu propose
 	# Bouclier quand +5 le ferait rater » ; Proposé (provisoire), fil [06] : lancé d'office).
 	if touche and peut_lancer_bouclier(cible):
@@ -1484,7 +1604,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 	cible.modificateurs = cible.modificateurs.filter(func(m: Dictionary) -> bool:
 		return not (m.get("chiffre") == "vexe_par" and m.get("valeur") == a.id))
 	a.modificateurs = a.modificateurs.filter(func(m: Dictionary) -> bool:
-		return m.get("chiffre") != "desavantage_prochaine_attaque")
+		return not m.get("chiffre") in ["desavantage_prochaine_attaque", "avantage_prochaine_attaque"])
 	# « Exposé » ne sert qu'à une attaque.
 	cible.modificateurs = cible.modificateurs.filter(func(m: Dictionary) -> bool:
 		return m.get("chiffre") != "avantage_prochaine_attaque_contre_moi")
@@ -1781,6 +1901,9 @@ func utiliser_capacite(c: Combattant, id_capacite: StringName, en_action_bonus: 
 	var cacher := fiche.identifiant == &"capacites-se-cacher"
 	if cacher and not raison_cachette(c).is_empty():
 		return raison_cachette(c)
+	var visee := fiche.identifiant == VISEE_APPLIQUEE
+	if visee and c.deja_ce_tour.has("a_bouge"):
+		return "Il ne faut pas avoir bougé ce tour."
 	if donne_une_action:
 		type_cout = "gratuit"
 	match type_cout:
@@ -1797,6 +1920,13 @@ func utiliser_capacite(c: Combattant, id_capacite: StringName, en_action_bonus: 
 	_noter("%s utilise %s." % [c.nom, fiche.nom])
 	if cacher:
 		_se_cacher(c)
+		return ""
+	if visee:
+		# Recette de [02] (capacites-visee-assuree) : avantage à la prochaine attaque du tour,
+		# Vitesse à 0 jusqu'à la fin du tour.
+		c.modificateurs.append({"nom": fiche.nom, "chiffre": "avantage_prochaine_attaque", "valeur": true,
+			"fin": "fin_tour", "proprietaire": c.id, "origine": cle})
+		c.deplacement = 0
 		return ""
 	for brique: Dictionary in effets:
 		if str(brique.get("quand", "toujours")) == "toujours":

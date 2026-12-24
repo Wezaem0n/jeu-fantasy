@@ -98,12 +98,13 @@
    "sous_classe": "Voleur"
   },
   "classes-clerc": {
-   "_regle": "V1 (Proposé (provisoire), fil [06]) : Clerc D&D 2024. Départ : chemise de mailles, bouclier, masse d'armes. Sorts : Flamme sacrée, Soins, Mot de guérison (action bonus), Bénédiction, Bouclier de la foi (action bonus), et depuis le 23 déc. Fléau (−1d4 aux attaques et sauvegardes de 3 ennemis, compté 3 comme Bénédiction) et Injonction (seul ordre joué : « Rampe ! », à terre et tour perdu) (liste de [02] du jour 30). Ordre divin : Protecteur, sans effet à coder (le jeu ne contrôle pas encore les armures maîtrisées). Pas encore : Conduit divin, préparation des sorts.",
+   "_regle": "V1 (Proposé (provisoire), fil [06]) : Clerc D&D 2024. Départ : chemise de mailles, bouclier, masse d'armes. Sorts : Flamme sacrée, Soins, Mot de guérison (action bonus), Bénédiction, Bouclier de la foi (action bonus), et depuis le 23 déc. Fléau (−1d4 aux attaques et sauvegardes de 3 ennemis, compté 3 comme Bénédiction) et Injonction (seul ordre joué : « Rampe ! », à terre et tour perdu) (liste de [02] du jour 30). Ordre divin : Protecteur, sans effet à coder (le jeu ne contrôle pas encore les armures maîtrisées). Conduit divin : Étincelle divine depuis le 24 déc. (Renvoi des morts-vivants garde sa propre charge). Pas encore : préparation des sorts.",
    "equipement_de_depart": {"armure": "equipement-armures-intermediaires", "bouclier": "equipement-boucliers", "main_principale": "armes-masse-d-armes"},
    "arme": "armes-masse-d-armes",
    "ca_fixe": 18,
    "ca_plus_dex": false,
    "sorts": ["sorts-flamme-sacree", "sorts-soins", "sorts-mot-de-guerison", "sorts-benediction", "sorts-bouclier-de-la-foi", "sorts-fleau", "sorts-injonction"],
+      "grimoire_par_niveau_de_sort": {"_regle": "Proposé (provisoire) (fil [06], choix du coordinateur le 24 déc., Alexandre peut le changer) : sorts de niveau 2 du Clerc dès que le niveau de sort 2 est atteint. Aide (+5 PV max et 5 PV à 3 alliés pour le combat), Restauration partielle (retire aveuglé, assourdi, charmé, empoisonné ou paralysé).", "2": ["sorts-aide", "sorts-restauration-partielle"]},
    "capacites": ["capacites-ordre-divin", "capacites-conduit-divin", "capacites-renvoi-des-morts-vivants", "capacites-destruction-des-morts-vivants", "capacites-vie-disciple-de-la-vie", "capacites-vie-preservation-de-la-vie", "capacites-vie-guerisseur-beni", "capacites-frappes-benies", "capacites-intervention-divine"],
    "sous_classe": "Domaine de la Vie"
   },
@@ -126,6 +127,7 @@
    "ca_fixe": 11,
    "ca_plus_dex": true,
    "sorts": ["sorts-malefice"],
+      "grimoire_par_niveau_de_sort": {"_regle": "Proposé (provisoire) (fil [06], choix du coordinateur le 24 déc., Alexandre peut le changer) : Rayon ardent (sort du Fiélon) dès le niveau de sort 2.", "2": ["sorts-rayon-ardent"]},
       "carac_aux_degats_des": {"sorts-decharge-occulte": 2},
       "sorts_d_attaque": ["sorts-decharge-occulte"],
       "manifestations": {"_regle": "Manifestations occultes (D&D 2024 : 1 au niveau D&D 1, 3 au niveau D&D 2 ; recettes de [02], 22 déc.). Proposé (provisoire), fil [06], en attendant le choix du joueur : Esprit occulte au niveau D&D 1 (avantage aux sauvegardes de concentration), puis Décharge déchirante (carac_aux_degats_des) et Vigueur fiélonne (12 PV temporaires au début de chaque combat) au niveau D&D 2.", "esprit_occulte": 1, "vigueur_fielonne": 2},
@@ -152,7 +154,7 @@
       ],
       "grimoire_par_niveau_de_sort": {
         "_regle": "Proposé (provisoire) (fil [06]) : sorts ajoutés au grimoire quand le Magicien atteint ce niveau de sort (D&D 2024 : 2 sorts par niveau D&D ; choix par défaut parmi les sorts que le moteur joue déjà).",
-        "2": ["sorts-rayon-ardent", "sorts-fracassement"],
+        "2": ["sorts-image-miroir", "sorts-rayon-ardent", "sorts-fracassement"],
         "3": ["sorts-boule-de-feu", "sorts-eclair"],
         "4": ["sorts-fletrissement", "sorts-tempete-de-grele"],
         "5": ["sorts-cone-de-froid"]

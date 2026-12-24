@@ -163,6 +163,8 @@ func test_l_ecran_de_combat_joue_et_rend_l_ordre() -> void:
 		if ecran.joue.heros_actif() == c:
 			ecran._bouton_finir.pressed.emit()
 		tours += 1
+	# La feuille de fin attend le dernier coup ; un clic, ou ceci, passe les animations.
+	ecran.plan.passer_les_animations()
 	assert_true(ecran._fin.visible, "le bilan s'affiche en fin de combat")
 	ecran._fin.get_child(1).pressed.emit()
 	assert_eq(rendus.size(), 1)

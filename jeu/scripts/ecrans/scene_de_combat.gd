@@ -4,6 +4,9 @@ extends RefCounted
 ## chutes. Elle garde ce que les pions montrent (place, PV, geste) et le ramène à l'état
 ## réel du combat à la fin. Elle ne change jamais le combat.
 
+## Un événement commence à se montrer (pour les bruitages) ; « de_loin » et « magie » sont
+## ajoutés aux attaques.
+signal evenement_joue(e: Dictionary)
 ## Un effet en particules à montrer (EffetDeCombat.creer) : {geste, place, vers, magie, taille,
 ## attente, id}. Places en cases.
 signal effet(donnees: Dictionary)
@@ -65,6 +68,7 @@ func est_animee() -> bool:
 ## d'événements d'un coup : on passe.
 func commencer() -> void:
 	if ThemeJeu.animations_reduites or _file.size() > EVENEMENTS_MAX:
+		_annoncer_le_dernier()
 		passer()
 	elif not est_animee():
 		_recaler()
@@ -185,6 +189,14 @@ func _placer_le_sort(e: Dictionary) -> void:
 	_file.insert(i, e)
 
 
+## Sans animation, on entend au moins le dernier coup.
+func _annoncer_le_dernier() -> void:
+	for i in range(_file.size() - 1, -1, -1):
+		if _file[i]["nom"] in [&"attaque", &"sort", &"degats"]:
+			evenement_joue.emit(_file[i])
+			return
+
+
 func _combattant(id: String) -> Combattant:
 	for c in _combat.combattants:
 		if c.id == id:
@@ -221,6 +233,8 @@ func _jouer(e: Dictionary) -> void:
 			_attente = AVANT_L_IMPACT
 			tir = {}
 			_montrer_le_coup(e, c, cible, vers, de_loin)
+			e["de_loin"] = de_loin
+			e["magie"] = de_loin and tir.is_empty()
 		&"degats":
 			m["pv"] = int(e["pv"])
 			if int(e["degats"]) > 0:
@@ -241,6 +255,7 @@ func _jouer(e: Dictionary) -> void:
 				effet.emit({"geste": &"disparition", "place": _milieu(c), "vers": _dernier_sens, "taille": 0.98 * c.taille,
 					"magie": _derniere_magie, "id": c.id})
 				_attente = PENDANT_LA_DISPARITION
+	evenement_joue.emit(e)
 
 
 ## Les particules d'un coup ou d'un sort. Une flèche garde son trait.

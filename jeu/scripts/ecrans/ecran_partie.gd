@@ -50,6 +50,8 @@ var _calque_ecrans: CanvasLayer
 var _ecran_ouvert: Control
 ## Faux pour une feuille posée sur un voile (histoire) : la partie se voit derrière.
 var _ecran_couvrant: bool = true
+## Vrai quand cet écran est un combat (pour la musique).
+var _en_combat: bool = false
 ## Les cases atteignables de la prochaine action (coordonnées axiales).
 var _atteignables: Dictionary = {}
 
@@ -97,6 +99,7 @@ func ouvrir(modele_de_partie: ModelePartie) -> void:
 	if _carte == null:
 		_construire()
 	modele.modifie.connect(_rafraichir)
+	modele.partie.bus.evenement.connect(Sons.sur_annonce)
 	_carte.afficher_monde(modele.partie.monde(), modele.catalogue)
 	_calque.modele = modele
 	_calque.peinte = _carte.peinte
@@ -343,6 +346,13 @@ func _cacher_ce_qui_est_couvert() -> void:
 	_monde.visible = not couvert and _vue == "carte"
 	_monde.process_mode = Node.PROCESS_MODE_INHERIT if _monde.visible and _ecran_ouvert == null else Node.PROCESS_MODE_DISABLED
 	_interface.visible = not couvert
+	Sons.musique(_musique_du_moment())
+
+
+func _musique_du_moment() -> String:
+	if _en_combat:
+		return "finale" if ModeleHistoire.vague_en_cours(modele.partie) > 0 else "combat"
+	return _vue
 
 
 func _rafraichir() -> void:
@@ -1376,6 +1386,7 @@ func _poser(ecran: Control, avec_annuler: bool = false, couvrant: bool = true) -
 	_ecran_ouvert = fond
 	_echap_ferme = false
 	_ecran_couvrant = couvrant
+	_en_combat = ecran is EcranCombat
 	_cacher_ce_qui_est_couvert()
 
 
@@ -1383,6 +1394,7 @@ func _fermer_sans_rafraichir() -> void:
 	if _ecran_ouvert:
 		_ecran_ouvert.queue_free()
 		_ecran_ouvert = null
+		_en_combat = false
 		_cacher_ce_qui_est_couvert()
 
 

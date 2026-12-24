@@ -4,6 +4,10 @@ extends RefCounted
 ## chutes. Elle garde ce que les pions montrent (place, PV, geste) et le ramène à l'état
 ## réel du combat à la fin. Elle ne change jamais le combat.
 
+## Un événement commence à se montrer (pour les bruitages) ; « de_loin » et « magie » sont
+## ajoutés aux attaques.
+signal evenement_joue(e: Dictionary)
+
 ## Au-delà, on montre directement le résultat (« Finir avec l'ordinateur »).
 const EVENEMENTS_MAX := 60
 ## Secondes par case d'un déplacement, au plus DEPLACEMENT_MAX en tout.
@@ -50,6 +54,7 @@ func est_animee() -> bool:
 ## d'événements d'un coup : on passe.
 func commencer() -> void:
 	if ThemeJeu.animations_reduites or _file.size() > EVENEMENTS_MAX:
+		_annoncer_le_dernier()
 		passer()
 	elif not est_animee():
 		_recaler()
@@ -164,6 +169,14 @@ func _placer_le_sort(e: Dictionary) -> void:
 	_file.insert(i, e)
 
 
+## Sans animation, on entend au moins le dernier coup.
+func _annoncer_le_dernier() -> void:
+	for i in range(_file.size() - 1, -1, -1):
+		if _file[i]["nom"] in [&"attaque", &"sort", &"degats"]:
+			evenement_joue.emit(_file[i])
+			return
+
+
 func _combattant(id: String) -> Combattant:
 	for c in _combat.combattants:
 		if c.id == id:
@@ -204,6 +217,8 @@ func _jouer(e: Dictionary) -> void:
 			m["geste"] = "tir" if not tir.is_empty() or e["nom"] == &"sort" else "attaque"
 			m["temps"] = 0.0
 			_attente = AVANT_L_IMPACT
+			e["de_loin"] = not tir.is_empty()
+			e["magie"] = bool(tir.get("magie", false))
 		&"degats":
 			m["pv"] = int(e["pv"])
 			if int(e["degats"]) > 0:
@@ -215,6 +230,7 @@ func _jouer(e: Dictionary) -> void:
 			_attente = APRES_LES_DEGATS if m["pv"] > 0 else APRES_UNE_CHUTE
 		&"mort":
 			m["mort"] = true
+	evenement_joue.emit(e)
 
 
 func _continuer_le_pas(delta: float) -> void:

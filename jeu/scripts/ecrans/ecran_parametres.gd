@@ -1,7 +1,7 @@
 class_name EcranParametres
 extends Control
 ## Les paramètres et l'aide, ouverts depuis le menu, la pause ou le combat : trois onglets,
-## Paramètres (affichage, carte, partie, conseils), Touches (à choisir) et Aide (le livret
+## Paramètres (affichage, son, carte, partie, conseils), Touches (à choisir) et Aide (le livret
 ## de l'aubergiste). Il ne touche qu'à ReglagesJoueur, jamais à la partie.
 
 signal ferme
@@ -15,6 +15,10 @@ const PARAMETRES := [
 			[["30", 30], ["60", 60], ["120", 120], ["Sans limite", 0]]],
 		["synchro_verticale", "Synchronisation verticale", "Évite que l'image se coupe en deux quand la carte bouge.", [["Oui", true], ["Non", false]]],
 		["animations_reduites", "Animations", "Réduites : les cartes ne se soulèvent plus au passage de la souris.", [["Normales", false], ["Réduites", true]]],
+	]],
+	["Son", [
+		["volume_musique", "Musique", "", [["Coupée", 0.0], ["Douce", 0.25], ["Moyenne", 0.5], ["Forte", 1.0]]],
+		["volume_bruitages", "Bruitages", "Les clics, les dés, les coups et les sorts.", [["Coupés", 0.0], ["Doux", 0.35], ["Moyens", 0.7], ["Forts", 1.0]]],
 	]],
 	["Carte du monde", [
 		["vitesse_carte", "Vitesse au clavier", "La vitesse de la carte avec les flèches ou les touches.", [["Lente", 0.6], ["Normale", 1.0], ["Rapide", 1.7]]],

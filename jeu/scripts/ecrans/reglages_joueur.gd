@@ -1,6 +1,6 @@
 class_name ReglagesJoueur
 extends RefCounted
-## Les paramètres du joueur (affichage, carte, touches, conseils) et les conseils déjà lus.
+## Les paramètres du joueur (affichage, son, carte, touches, conseils) et les conseils déjà lus.
 ## Ils suivent le joueur, pas la partie : ils sont dans user://reglages.cfg, jamais dans une
 ## sauvegarde, et ne changent aucune règle. À ne pas confondre avec Reglages (les chiffres
 ## des règles, donnees/reglages/).
@@ -13,6 +13,8 @@ const DEFAUTS := {
 	"synchro_verticale": true,
 	"images_par_seconde": 0,
 	"animations_reduites": false,
+	"volume_musique": 0.5,
+	"volume_bruitages": 0.7,
 	"vitesse_carte": 1.0,
 	"zoom_molette": 1.12,
 	"confirmer_fin_journee": true,
@@ -89,9 +91,10 @@ static func reinitialiser() -> void:
 	_enregistrer()
 
 
-## Applique ce qui touche la fenêtre et le thème. Le reste est lu au moment de servir.
+## Applique ce qui touche la fenêtre, le thème et le son. Le reste est lu au moment de servir.
 static func appliquer() -> void:
 	ThemeJeu.animations_reduites = bool(valeur("animations_reduites"))
+	Sons.regler_volumes(float(valeur("volume_musique")), float(valeur("volume_bruitages")))
 	# Sans fichier (tests) ou sans écran, on ne touche pas à la fenêtre.
 	if _fichier.is_empty() or DisplayServer.get_name() == "headless":
 		return

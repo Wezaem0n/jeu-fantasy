@@ -10,6 +10,7 @@ var _ecran: Node
 func _ready() -> void:
 	# Tout l'habillage vient de ThemeJeu, posé une fois.
 	ThemeJeu.poser_partout()
+	add_child(Sons.new())
 	ReglagesJoueur.charger()
 	catalogue = Catalogue.depuis_dossier()
 	if catalogue.nombre() == 0:
@@ -46,6 +47,7 @@ func _remplacer(ecran: Node) -> void:
 
 
 func montrer_menu() -> void:
+	Sons.musique("menu")
 	# Maquette « Accueil » : l'image d'Alexandre, le titre et les boutons à gauche.
 	var menu := Control.new()
 	menu.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -15,19 +15,26 @@ const SUD := 2
 ## Animation → [première colonne, nombre d'images, durée en secondes].
 const ANIMATIONS := {
 	"repos": [0, 1, 0.0], "marche": [1, 8, 0.64], "attaque": [9, 10, 0.7],
-	"touche": [19, 3, 0.3], "chute": [22, 6, 0.7],
+	"touche": [19, 3, 0.3], "chute": [22, 6, 0.7], "tir": [28, 8, 0.7],
 }
 
 ## Côté de l'image dessinée pour un personnage haut d'une unité (il n'en remplit que la moitié).
 const COTE_POUR_UN := 2.05
-const PLANCHES_DES_CLASSES := {&"classes-guerrier": "guerrier", &"classes-magicien": "magicien"}
+const PLANCHES_DES_CLASSES := {
+	&"classes-guerrier": "guerrier", &"classes-magicien": "magicien", &"classes-roublard": "roublard",
+	&"classes-clerc": "clerc", &"classes-rodeur": "rodeur", &"classes-occultiste-warlock": "occultiste",
+}
+## Planches propres à une espèce : « espèce/classe », prioritaires sur celle de la classe.
+const PLANCHES_D_ESPECE := {"especes-nain/classes-guerrier": "guerrier_nain"}
 
 static var _planches: Dictionary = {}
 
 
-## La planche d'une classe, ou null si elle n'en a pas encore : le pion rond reste alors.
+## La planche d'un héros, ou null s'il n'en a pas encore : le pion rond reste alors.
 static func planche_de(p: Personnage) -> Texture2D:
-	var nom: String = PLANCHES_DES_CLASSES.get(p.classe, "") if p else ""
+	if p == null:
+		return null
+	var nom: String = PLANCHES_D_ESPECE.get("%s/%s" % [p.espece, p.classe], PLANCHES_DES_CLASSES.get(p.classe, ""))
 	if nom.is_empty():
 		return null
 	if not _planches.has(nom):
@@ -53,7 +60,7 @@ static func dessiner_socle(calque: CanvasItem, pieds: Vector2, rayon: float, ann
 
 
 static func colonnes() -> int:
-	return 28
+	return 36
 
 
 ## La ligne de la planche la plus proche d'un déplacement à l'écran.

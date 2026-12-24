@@ -15,7 +15,7 @@ func _partie(classe: String) -> Partie:
 
 
 func test_les_planches_ont_la_bonne_taille() -> void:
-	for nom: String in Personnage3D.PLANCHES_DES_CLASSES.values():
+	for nom: String in Personnage3D.PLANCHES_DES_CLASSES.values() + Personnage3D.PLANCHES_D_ESPECE.values():
 		var planche: Texture2D = load(Personnage3D.DOSSIER + nom + ".png")
 		assert_eq(planche.get_size(), Vector2(Personnage3D.colonnes(), Personnage3D.DIRECTIONS.size()) * Personnage3D.COTE, nom)
 	var fin := 0
@@ -25,13 +25,22 @@ func test_les_planches_ont_la_bonne_taille() -> void:
 	assert_eq(fin, Personnage3D.colonnes())
 
 
+func test_chaque_classe_jouable_a_sa_planche() -> void:
+	for classe in CreationHeros.CLASSES_J1:
+		assert_true(Personnage3D.PLANCHES_DES_CLASSES.has(classe), str(classe))
+	var p := _partie("classes-guerrier").heros_principal()
+	var humain := Personnage3D.planche_de(p)
+	p.espece = &"especes-nain"
+	assert_ne(Personnage3D.planche_de(p), humain, "le nain a son propre modèle")
+
+
 func test_direction_et_image() -> void:
 	assert_eq(Personnage3D.direction(Vector2.RIGHT), 0)
 	assert_eq(Personnage3D.direction(Vector2.DOWN), Personnage3D.SUD)
 	assert_eq(Personnage3D.direction(Vector2(1, -1)), 7)
 	assert_eq(Personnage3D.direction(Vector2.ZERO), Personnage3D.SUD)
 	assert_eq(Personnage3D.image_a("marche", 0.64), Personnage3D.image_a("marche", 0.0), "la marche boucle")
-	assert_eq(Personnage3D.image_a("chute", 99.0), Personnage3D.colonnes() - 1, "la chute s'arrête à la fin")
+	assert_eq(Personnage3D.image_a("chute", 99.0), 27, "la chute s'arrête à la fin")
 
 
 func test_la_marche_finit_sur_la_case_et_s_arrete() -> void:

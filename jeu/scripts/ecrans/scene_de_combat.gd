@@ -96,7 +96,7 @@ func avancer(delta: float) -> void:
 
 func place(c: Combattant) -> Vector2:
 	var m := _montre(c)
-	if m["geste"] == "attaque" and Personnage3D.planche_de(c.personnage) == null:
+	if m["geste"] in ["attaque", "tir"] and Personnage3D.planche_de(c.personnage) == null:
 		var part: float = m["temps"] / float(Personnage3D.ANIMATIONS["attaque"][2])
 		return m["place"] + m["elan"] * sin(clampf(part, 0.0, 1.0) * PI)
 	return m["place"]
@@ -188,6 +188,7 @@ func _jouer(e: Dictionary) -> void:
 				"duree": minf(DEPLACEMENT_MAX, maxf(absf(vers.x), absf(vers.y)) * PAS)}
 		&"attaque", &"sort":
 			var cible := _combattant(str(e.get("cible", "")))
+			tir = {}
 			if cible and cible != c:
 				var vers: Vector2 = _montre(cible)["place"] - m["place"]
 				m["ligne"] = Personnage3D.direction(vers)
@@ -199,7 +200,8 @@ func _jouer(e: Dictionary) -> void:
 						"magie": e["nom"] == &"sort" or (c.personnage != null and not c.sorts.is_empty())}
 			else:
 				m["elan"] = Vector2.ZERO
-			m["geste"] = "attaque"
+			# De loin ou par un sort, le geste de tir ; au contact, le coup.
+			m["geste"] = "tir" if not tir.is_empty() or e["nom"] == &"sort" else "attaque"
 			m["temps"] = 0.0
 			_attente = AVANT_L_IMPACT
 		&"degats":

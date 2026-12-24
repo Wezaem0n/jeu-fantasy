@@ -1461,7 +1461,7 @@ func chance_critique(a: Combattant) -> int:
 
 
 func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) -> Dictionary:
-	evenement.emit(&"attaque", {"id": a.id, "cible": cible.id})
+	evenement.emit(&"attaque", {"id": a.id, "cible": cible.id, "arme": bool(attaque.get("arme", false))})
 	if attaque.has("sauvegarde"):
 		return _resoudre_par_sauvegarde(a, cible, attaque)
 	var avantage := _avantage(a, cible, attaque)

@@ -197,7 +197,7 @@ func _jouer(e: Dictionary) -> void:
 					m["elan"] = Vector2.ZERO
 					var milieu := Vector2.ONE * 0.5
 					tir = {"de": m["place"] + milieu, "vers": _montre(cible)["place"] + milieu, "part": 0.0,
-						"magie": e["nom"] == &"sort" or (c.personnage != null and not c.sorts.is_empty())}
+						"magie": e["nom"] == &"sort" or (c.personnage != null and not e.get("arme", false))}
 			else:
 				m["elan"] = Vector2.ZERO
 			# De loin ou par un sort, le geste de tir ; au contact, le coup.
@@ -207,7 +207,9 @@ func _jouer(e: Dictionary) -> void:
 		&"degats":
 			m["pv"] = int(e["pv"])
 			if int(e["degats"]) > 0:
-				textes.append({"place": m["place"], "texte": "-%d" % int(e["degats"]), "temps": 0.0, "part": 0.0})
+				# Deux dégâts à la suite (coup puis marque) s'affichent côte à côte.
+				var memes := textes.filter(func(t: Dictionary) -> bool: return t["id"] == c.id).size()
+				textes.append({"id": c.id, "place": m["place"] + Vector2(0.7 * memes, 0), "texte": "-%d" % int(e["degats"]), "temps": 0.0, "part": 0.0})
 			m["geste"] = "touche" if m["pv"] > 0 else "chute"
 			m["temps"] = 0.0
 			_attente = APRES_LES_DEGATS if m["pv"] > 0 else APRES_UNE_CHUTE

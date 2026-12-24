@@ -83,6 +83,20 @@ func test_la_scene_rejoue_puis_rend_l_etat_reel() -> void:
 		assert_gt(gestes, 0)
 
 
+func test_une_fleche_n_est_pas_un_sort() -> void:
+	for cas in [["classes-rodeur", false], ["classes-magicien", true]]:
+		var joue := CombatJoue.ouvrir(_partie(cas[0]), OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 1}]))
+		var c := joue.heros_actif()
+		var gobelin: Combattant = joue.combat.ennemis_de(c)[0]
+		gobelin.case = c.case + Vector2i(4, 0)
+		var scene := SceneDeCombat.new()
+		scene.suivre(joue.combat)
+		var attaque: Dictionary = c.attaques.filter(func(a: Dictionary) -> bool: return int(a.get("portee", 1)) > 4)[0]
+		joue.combat._resoudre_attaque(c, gobelin, attaque)
+		scene.avancer(0.01)
+		assert_eq(scene.tir.get("magie"), cas[1], str(attaque.get("nom")))
+
+
 func test_passer_montre_tout_de_suite_le_resultat() -> void:
 	var joue := CombatJoue.ouvrir(_partie("classes-guerrier"), OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 2}]))
 	var scene := SceneDeCombat.new()

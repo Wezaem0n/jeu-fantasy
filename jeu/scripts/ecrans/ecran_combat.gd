@@ -494,6 +494,7 @@ func _rafraichir_fin() -> void:
 	var combat := joue.combat
 	var finie := combat.est_fini() and not plan.scene.est_animee()
 	if finie and not _fin.visible:
+		Sons.musique("")
 		var issue := str(combat.bilan()["issue"])
 		if issue in ["victoire", "monstres_fuient"]:
 			Sons.jouer("victoire")

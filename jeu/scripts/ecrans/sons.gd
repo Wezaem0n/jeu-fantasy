@@ -14,7 +14,7 @@ const MUSIQUES: Array[String] = ["menu", "ville", "carte", "combat", "finale"]
 ## Chaque bruitage et son volume propre, en décibels.
 const BRUITAGES := {
 	"clic": -8.0, "des": 0.0, "pas": -8.0, "journee": -4.0,
-	"coup": -2.0, "tir": -3.0, "sort": -4.0, "touche": -2.0, "chute": -2.0,
+	"coup": -2.0, "tir": -3.0, "sort": -4.0, "feu": -3.0, "touche": -2.0, "chute": -2.0,
 	"victoire": -2.0, "defaite": -2.0, "alerte": -3.0,
 	"or": -4.0, "quete": -4.0, "niveau": -3.0,
 }
@@ -29,6 +29,8 @@ const SILENCE := -60.0
 const VOIX := 8
 ## Le même bruitage deux fois en moins de temps que ça (ms) ne s'entend qu'une fois.
 const ECART_MIN := 70
+## Une longue marche en combat ne martèle pas : un bruit de pas à la fois.
+const ECARTS := {"pas": 450}
 
 static var _instance: Sons
 
@@ -49,7 +51,7 @@ var _derniers: Dictionary = {}
 
 # --- Ce qu'appellent les écrans -------------------------------------------------------------
 
-## La musique du moment. Demander celle qui joue déjà ne change rien.
+## La musique du moment, ou "" pour le silence. Demander celle qui joue déjà ne change rien.
 static func musique(nom: String) -> void:
 	if is_instance_valid(_instance) and _instance._musique_voulue != nom:
 		_instance._musique_voulue = nom
@@ -79,16 +81,20 @@ static func sur_evenement_de_combat(e: Dictionary) -> void:
 static func bruitage_de_combat(e: Dictionary) -> String:
 	match e.get("nom", &""):
 		&"deplacement": return "pas"
-		&"sort": return "sort"
+		&"sort": return _sort(e)
 		&"attaque":
 			if bool(e.get("magie", false)):
-				return "sort"
+				return _sort(e)
 			return "tir" if bool(e.get("de_loin", false)) else "coup"
 		&"degats":
 			if int(e.get("degats", 0)) <= 0:
 				return ""
 			return "touche" if int(e.get("pv", 0)) > 0 else "chute"
 	return ""
+
+
+static func _sort(e: Dictionary) -> String:
+	return "feu" if str(e.get("type", "")) == "feu" else "sort"
 
 
 ## Les volumes choisis par le joueur (0 = coupé).
@@ -164,7 +170,9 @@ func _variantes(nom: String) -> Array[AudioStream]:
 func _jouer(nom: String) -> void:
 	var variantes: Array = _bruitages.get(nom, [])
 	var maintenant := Time.get_ticks_msec()
-	if variantes.is_empty() or maintenant - int(_derniers.get(nom, -ECART_MIN)) < ECART_MIN:
+	if variantes.is_empty():
+		return
+	if _derniers.has(nom) and maintenant - int(_derniers[nom]) < int(ECARTS.get(nom, ECART_MIN)):
 		return
 	_derniers[nom] = maintenant
 	var tour := int(_tours.get(nom, 0))

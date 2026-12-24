@@ -82,6 +82,7 @@ func test_les_bruitages_de_combat() -> void:
 	assert_eq(Sons.bruitage_de_combat({"nom": &"attaque"}), "coup")
 	assert_eq(Sons.bruitage_de_combat({"nom": &"attaque", "de_loin": true}), "tir")
 	assert_eq(Sons.bruitage_de_combat({"nom": &"attaque", "de_loin": true, "magie": true}), "sort")
+	assert_eq(Sons.bruitage_de_combat({"nom": &"sort", "type": "feu"}), "feu")
 	assert_eq(Sons.bruitage_de_combat({"nom": &"degats", "degats": 4, "pv": 3}), "touche")
 	assert_eq(Sons.bruitage_de_combat({"nom": &"degats", "degats": 4, "pv": 0}), "chute")
 	assert_eq(Sons.bruitage_de_combat({"nom": &"degats", "degats": 0, "pv": 3}), "")

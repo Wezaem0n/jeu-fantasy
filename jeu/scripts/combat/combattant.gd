@@ -127,6 +127,10 @@ var bonus_perception_passive: int = 0
 var avantage_concentration: bool = false
 ## PV temporaires (Vigueur fiélonne) : perdus avant les PV, sans soin possible.
 var pv_temporaires: int = 0
+## PV max ajoutés par Aide pendant ce combat (retirés au retour dans la partie).
+var pv_max_aide: int = 0
+## Doubles illusoires d'Image miroir encore debout.
+var images_miroir: int = 0
 var insaisissable: bool = false
 ## Malus de Discrétion de l'armure portée (≤ 0, fiches de [05]).
 var malus_discretion: int = 0

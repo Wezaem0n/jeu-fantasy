@@ -45,7 +45,7 @@ Jeu réellement lancé et joué (souris simulée, parties de 30 à 40 jours, sau
 - **Onglet Groupe** : une fiche par héros (PV, défense, mana, niveau, XP, six caractéristiques).
 - Tests : `test_tutoriel_et_parametres` (15). Suite complète : 529 tests le 23 déc.
 
-### Son (24 déc., dans la V1 sur décision d'Alexandre ; sélection des morceaux à lui faire écouter)
+### Son (24 déc., dans la V1 sur décision d'Alexandre ; morceaux retenus par Claude, en attente de son écoute)
 - **Un seul nœud** : `scripts/ecrans/sons.gd` (`Sons`), posé par `Jeu`. Les écrans appellent `Sons.musique(nom)` et `Sons.jouer(nom)` ; sans le nœud (tests) ou sans le fichier, rien ne se passe. Le noyau ne connaît pas le son.
 - **Fichiers** : `sons/musiques/<nom>.ogg` (menu, ville, carte, combat, finale) et `sons/bruitages/<nom>_<n>.ogg` (variantes jouées à tour de rôle). Chaque fichier a sa source et sa licence dans `sons/CREDITS.md` (un test le vérifie) : uniquement des licences qui permettent de vendre le jeu.
 - **Branchements** : clic sur tous les boutons (repérés à leur arrivée dans l'arbre), annonces du `Bus` (`Sons.ANNONCES`), combat par le signal `SceneDeCombat.evenement_joue`, musique du moment dans `EcranPartie._musique_du_moment()`.

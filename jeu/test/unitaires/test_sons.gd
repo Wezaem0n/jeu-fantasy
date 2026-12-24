@@ -86,3 +86,30 @@ func test_les_bruitages_de_combat() -> void:
 	assert_eq(Sons.bruitage_de_combat({"nom": &"degats", "degats": 4, "pv": 3}), "touche")
 	assert_eq(Sons.bruitage_de_combat({"nom": &"degats", "degats": 4, "pv": 0}), "chute")
 	assert_eq(Sons.bruitage_de_combat({"nom": &"degats", "degats": 0, "pv": 3}), "")
+
+
+## Une vraie partie : la musique suit la ville, la carte, le combat, puis s'arrête à la fin.
+func test_la_musique_suit_l_ecran() -> void:
+	var partie := Partie.lancer(Lancement.new(20261207, {"nom": "Aldric", "espece": "especes-nain",
+		"classe": "classes-guerrier", "serie": 0, "placement": [0, 1, 2, 3, 4, 5]}), Catalogue.depuis_dossier())
+	var e := EcranPartie.new()
+	add_child_autofree(e)
+	e.ouvrir(ModelePartie.depuis_partie(partie, "user://tests_sons/partie.sav"))
+	assert_eq(_sons._musique_voulue, e._vue)
+	e._vue = "carte"
+	e._rafraichir()
+	assert_eq(_sons._musique_voulue, "carte")
+	e._ouvrir_combat(OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 1}]))
+	assert_eq(_sons._musique_voulue, "combat")
+	var combat: EcranCombat = e._ecran_ouvert.get_child(0)
+	combat.joue.finir_avec_l_ia()
+	combat._rafraichir()
+	for i in 4:
+		combat.plan.scene.avancer(0.5)
+	combat.plan.passer_les_animations()
+	assert_true(combat._fin.visible)
+	assert_eq(_sons._musique_voulue, "")
+	assert_true(_sons._derniers.has("victoire") or _sons._derniers.has("defaite"))
+	assert_true(["coup", "tir", "sort", "touche", "chute"].any(func(n: String) -> bool: return _sons._derniers.has(n)))
+	e._fermer()
+	assert_eq(_sons._musique_voulue, "carte")

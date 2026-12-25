@@ -18,6 +18,9 @@ const EVENEMENTS_MAX := 60
 ## Secondes par case d'un déplacement, au plus DEPLACEMENT_MAX en tout.
 const PAS := 0.13
 const DEPLACEMENT_MAX := 0.8
+## Un personnage 3D marche moins vite qu'un pion ne glisse : on doit voir ses pas.
+const PAS_3D := 0.2
+const DEPLACEMENT_MAX_3D := 1.8
 ## Entre le début d'un coup et le moment où il porte, puis avant l'événement suivant.
 const AVANT_L_IMPACT := 0.4
 const APRES_LES_DEGATS := 0.32
@@ -211,14 +214,7 @@ func _jouer(e: Dictionary) -> void:
 	var m := _montre(c)
 	match e["nom"]:
 		&"deplacement":
-			var vers := Vector2(e["case"]) - (m["place"] as Vector2)
-			if vers.is_zero_approx():
-				return
-			m["ligne"] = Personnage3D.direction(vers)
-			m["geste"] = "marche"
-			m["temps"] = 0.0
-			_en_cours = {"id": c.id, "de": m["place"], "vers": Vector2(e["case"]), "temps": 0.0,
-				"duree": minf(DEPLACEMENT_MAX, maxf(absf(vers.x), absf(vers.y)) * PAS)}
+			_commencer_la_marche(c, m, e)
 		&"attaque", &"sort":
 			var cible := _combattant(str(e.get("cible", "")))
 			var vers := Vector2.ZERO
@@ -287,7 +283,8 @@ func _montrer_le_coup(e: Dictionary, c: Combattant, cible: Combattant, vers: Vec
 		effet.emit({"geste": &"griffes", "place": _milieu(cible), "vers": vers, "taille": cible.taille,
 			"magie": "griffes" if d_arme else magie, "attente": DEPART_DE_LA_LAME})
 	else:
-		effet.emit({"geste": &"taillade", "place": _main(c), "vers": vers, "taille": 1.15 * c.taille, "magie": magie, "attente": DEPART_DE_LA_LAME})
+		effet.emit({"geste": &"taillade", "place": _main(c), "vers": vers, "taille": 1.15 * c.taille, "magie": magie,
+			"attente": DEPART_DE_LA_LAME, "teinte": Personnage3D.LUMIERES.get(Personnage3D.nom_de_planche(c.personnage))})
 
 
 static func _magie_de(e: Dictionary) -> String:
@@ -307,12 +304,39 @@ func _meurt_ensuite(c: Combattant) -> bool:
 	return _file.any(func(e: Dictionary) -> bool: return e["nom"] == &"mort" and str(e["id"]) == c.id)
 
 
+## Le combattant suit son chemin case par case, à vitesse constante.
+func _commencer_la_marche(c: Combattant, m: Dictionary, e: Dictionary) -> void:
+	var points := PackedVector2Array([m["place"]])
+	for case_du_chemin: Vector2i in e.get("chemin", [e["case"]]):
+		points.append(Vector2(case_du_chemin))
+	var longueur := 0.0
+	for i in range(1, points.size()):
+		longueur += points[i - 1].distance_to(points[i])
+	if is_zero_approx(longueur):
+		return
+	var en_3d := Personnage3D.planche_de(c.personnage) != null
+	m["geste"] = "marche"
+	m["temps"] = 0.0
+	_en_cours = {"id": c.id, "points": points, "longueur": longueur, "temps": 0.0,
+		"duree": minf(DEPLACEMENT_MAX_3D, longueur * PAS_3D) if en_3d else minf(DEPLACEMENT_MAX, longueur * PAS)}
+
+
 func _continuer_le_pas(delta: float) -> void:
 	var m: Dictionary = _montres[_en_cours["id"]]
 	_en_cours["temps"] += delta
 	m["temps"] += delta
+	var points: PackedVector2Array = _en_cours["points"]
 	var part := clampf(_en_cours["temps"] / _en_cours["duree"], 0.0, 1.0)
-	m["place"] = (_en_cours["de"] as Vector2).lerp(_en_cours["vers"], part)
 	if part >= 1.0:
+		m["place"] = points[-1]
 		m["geste"] = "repos"
 		_en_cours = {}
+		return
+	var reste: float = part * _en_cours["longueur"]
+	for i in range(1, points.size()):
+		var troncon := points[i - 1].distance_to(points[i])
+		if reste <= troncon and troncon > 0.0:
+			m["place"] = points[i - 1].lerp(points[i], reste / troncon)
+			m["ligne"] = Personnage3D.direction(points[i] - points[i - 1])
+			return
+		reste -= troncon

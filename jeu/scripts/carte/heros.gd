@@ -45,7 +45,8 @@ var selectionne: bool = false:
 
 
 ## Marche du personnage 3D : les points qui restent à atteindre, le temps écoulé, la direction.
-const VITESSE_DE_MARCHE := 150.0
+## Une case prend un cycle de marche (deux pas), pour qu'on voie chaque pas.
+const VITESSE_DE_MARCHE := 105.0
 var _points: PackedVector2Array = []
 var _temps: float = 0.0
 var _ligne: int = Personnage3D.SUD

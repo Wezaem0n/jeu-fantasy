@@ -28,6 +28,9 @@ def lisse(v,F,n=5,l=.5):
     for _ in range(n):
         s=np.zeros_like(v); np.add.at(s,e[:,0],v[e[:,1]]); np.add.at(s,e[:,1],v[e[:,0]]); v=v+l*(s/np.maximum(d,1)[:,None]-v)
     return v
+def relief(v,F,n=10):
+    """Creux (negatif) et bosses (positif) d'une surface, comme un peintre les verrait : entre -1 et 1."""
+    d=v-lisse(v,F,n); h=(d*normales(lisse(v,F,2),F)).sum(1); h=lisse(h[:,None],F,2)[:,0]; return np.clip(h/(2.2*np.abs(h).mean()+1e-9),-1,1)
 def bords(F):
     F=np.asarray(F); e=np.sort(np.stack([F,np.roll(F,-1,1)],2).reshape(-1,2),1); u,c=np.unique(e,axis=0,return_counts=True); return u[c==1]
 def epais(X,F,h):

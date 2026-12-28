@@ -81,16 +81,8 @@ def habille():
     a.jupe("jupe", lambda p, t, th: np.where((t > .86)[:, None], patine(p, C("a9854a"), 14, .15), 1.), mat="mailles")
     # les deux pans du tabard
     etoffe = broderie("tabard_clerc", soleil, (512, 1024))
-    r = a.tour(120, TAILLE - .005, (0, 0), .012)
-    for nom, c0 in (("pan_devant", 0), ("pan_dos", np.pi)):
-        nu, nv = 13, 20
-        th = c0 + np.linspace(-.60, .60, nu)
-        q = np.stack([np.interp(th, np.arange(120) / 120 * 2 * np.pi, r[:, i], period=2 * np.pi) for i in range(2)], 1)
-        t = np.linspace(0, 1, nv)
-        pt = np.stack([q[:, None, 0] * (1 + .32 * t), q[:, None, 1] * (1 + .62 * t), np.broadcast_to(r[0, 2] - .56 * t, (nu, nv))], -1).reshape(-1, 3)
-        uv = np.c_[np.repeat(np.linspace(0, 1, nu), nv), 1 - np.tile(t, nu)]
-        a.tissus.append(Tissu(nom, pt, nu, nv, False, a.poids(pt), np.ones(3), etoffe, uv, 2, ("bassin", "cuisse_l", "cuisse_r", "mollet_l", "mollet_r"),
-            sur="jupe", pli=3e-3, frein=2.6, vent=.5, iters=12, gonfle=.046 if c0 == 0 else .055, tient=.06 if c0 == 0 else .10))
+    a.pan("pan_devant", 0, etoffe, sur="jupe", gonfle=.046, tient=.06)
+    a.pan("pan_dos", np.pi, etoffe, sur="jupe", gonfle=.055, tient=.10)
     return a.pret()
 
 

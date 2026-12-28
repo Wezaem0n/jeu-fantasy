@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np
 
 ICI = Path(__file__).resolve().parent / "donnees"
-CIBLES = ("macrodetails/", "torso/torso-scale", "chin/", "head/", "nose/nose-scale", "neck/neck-scale", "breast/")
+CIBLES = ("macrodetails/", "torso/torso-scale", "torso/torso-vshape", "torso/torso-muscle", "chin/", "head/", "nose/", "neck/", "breast/", "forehead/", "eyebrows/",
+    "mouth/", "ears/", "cheek/", "stomach/", "expression/units/caucasian/", *(f"armslegs/{c}-{m}-muscle-incr" for c in "lr" for m in ("upperarm", "upperarm-shoulder", "lowerarm")))
 SANS = ("baby", "child", "/asian", "/african", "uncommonproportions", "minweight", "minmuscle", "/cup", "nipple")
 MOUVEMENTS = {
     "mouvements_1": ("Idle_Loop", "Sword_Idle", "Walk_Loop", "Jog_Fwd_Loop", "Sword_Attack", "Hit_Chest", "Death01",

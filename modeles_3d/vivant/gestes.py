@@ -15,6 +15,8 @@ DR, DL = ({f"{d}_{c}": 1 for d in DOIGTS} for c in "rl")
 # geste : (images, duree a l'ecran, tours a jouer avant de photographier, vent)
 TEMPS = {"repos": (12, 2.5, 2, (0, .3, 0)), "marche": (16, .70, 6, (0, 2.2, .15)), "attaque": (14, .85, 1, (0, .2, 0)),
     "touche": (5, .40, 1, (0, .2, 0)), "chute": (12, 1., 1, (0, .2, 0)), "tir": (12, .80, 1, (0, .2, 0))}
+SIX = tuple(TEMPS)
+TEMPS["entree"] = (16, 1.9, 1, (0, 1.2, 0))         # seulement les grands mechants : leur entree en scene
 
 
 def instants(g):
@@ -142,6 +144,10 @@ class Gestes:
         """Position et rotation d'un point du poing."""
         R, P = M["hand_" + c]
         return R, R @ (o - s.a.OS["hand_" + c][0]) + P
+
+    def cri(s, g, t):
+        """Bouche ouverte, de 0 a 1 (pour ceux dont la peau sait le faire)."""
+        return 0.
 
     # --- ce qu'il tient : nom -> None (cache), (rotation, position, origine) ou sommets
 

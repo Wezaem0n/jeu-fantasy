@@ -18,7 +18,7 @@ PXM = COTE / 3.6
 HAUT = .70                              # hauteur visee par la camera, inclinee de 30 degres
 LARGEUR, MARGE = 4096, 8
 CLARTE = .85                            # en dessous de 1, les ombres s'eclaircissent : lisible en petit sur la carte
-VUES = [(g, i) for g in TEMPS for i in range(TEMPS[g][0])]
+VUES = [(g, i) for g in SIX for i in range(TEMPS[g][0])]
 
 
 def heros(nom):
@@ -36,13 +36,14 @@ class Studio:
 
     def pose(s, geste, vue):
         t, M, nappes = vue
-        a, tenus = s.a, s.g.tenus(geste, t, vue[1])
+        a, tenus, cri = s.a, s.g.tenus(geste, t, vue[1]), s.g.cri(geste, t)
         for p in a.P:
             ou = tenus.get(p.nom, True)
             s.S.O[p.nom].hide_render = ou is None
             if ou is None:
                 continue
-            s.S.bouge(p.nom, peau(p.v, p.W, a.NOMS, a.OS, M) if ou is True else ou if isinstance(ou, np.ndarray) else (p.v - ou[2]) @ ou[0].T + ou[1])
+            forme = p.v + cri * p.cri if cri and hasattr(p, "cri") else p.v
+            s.S.bouge(p.nom, peau(forme, p.W, a.NOMS, a.OS, M) if ou is True else ou if isinstance(ou, np.ndarray) else (p.v - ou[2]) @ ou[0].T + ou[1])
         for n, v in nappes.items():
             s.S.bouge(n, v)
         s.flamme = s.g.volutes(geste, t, M) if hasattr(s.g, "volutes") else None
@@ -97,7 +98,7 @@ def _filme(x):
 def prepare(nom, gestes):
     """Joue les gestes et le tissu, et garde le resultat."""
     f = TEMP / f"{nom}.pkl"
-    r = pickle.load(open(f, "rb")) if f.exists() and len(gestes) < len(TEMPS) else {}
+    r = pickle.load(open(f, "rb")) if f.exists() and len(gestes) < len(SIX) else {}
     with Pool(4) as p:
         r.update(zip(gestes, p.map(_filme, [(nom, g) for g in gestes], 1)))
     pickle.dump(r, open(f, "wb"))
@@ -110,17 +111,21 @@ POSITIONS = (("Au repos, de face", "repos", 0, 2), ("Au repos", "repos", 6, 1), 
     ("À distance, la visée", "tir", 2, 1), ("À distance, de profil", "tir", 3, 0), ("Touché", "touche", 2, 1), ("À terre", "chute", 11, 1))
 
 
+ENTREE = (("Entrée en scène, 1", "entree", 1, 2), ("Entrée en scène, 2", "entree", 4, 2), ("Entrée en scène, 3", "entree", 8, 2), ("Entrée en scène, 4", "entree", 15, 2))
+
+
 def panneau(nom, titre=None, case=500, haute=540, colonnes=4):
     """Le panneau des positions d'un heros, a la meme echelle partout."""
     from PIL import ImageDraw, ImageFont
     poses = pickle.load(open(TEMP / f"{nom}.pkl", "rb"))
     st = Studio(*heros(nom), 1100, 236, 14)
     police = lambda n, t: ImageFont.truetype(str(SORTIE.parents[1] / f"polices/{n}.ttf"), t)
-    n, haut = -(-len(POSITIONS) // colonnes), 90
+    positions = (ENTREE if "entree" in poses else ()) + POSITIONS
+    n, haut = -(-len(positions) // colonnes), 90
     O = Image.new("RGB", (colonnes * case, haut + n * (haute + 40)), (62, 66, 50))
     d = ImageDraw.Draw(O)
     d.text((colonnes * case / 2, haut / 2), titre or nom, (236, 220, 184), police("Almendra-700", 52), anchor="mm")
-    for k, (texte, g, i, l) in enumerate(POSITIONS):
+    for k, (texte, g, i, l) in enumerate(positions):
         st.pose(g, poses[g][i])
         im = st.photo(l, trait=2.4)
         im = im.crop(im.getbbox())
@@ -168,11 +173,11 @@ if __name__ == "__main__":
         photographie(nom, int(suite[1]), int(suite[2]), suite[3:])
     elif suite[:1] == ["panneau"]:
         if not (TEMP / f"{nom}.pkl").exists():
-            prepare(nom, list(TEMPS))
+            prepare(nom, SIX)
         panneau(nom, *suite[1:])
     else:
         if suite != ["ranger"]:
-            choix = suite or list(TEMPS)
+            choix = suite or list(SIX)
             (TEMP / nom).mkdir(exist_ok=True)
             prepare(nom, choix)
             taches = [subprocess.Popen([sys.executable, "planche.py", nom, "--part", str(k), "4", *choix], cwd=ICI, stdout=subprocess.DEVNULL) for k in range(4)]

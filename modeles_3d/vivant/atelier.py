@@ -239,6 +239,43 @@ class Atelier:
         X[:, :3] += normales(X[:, :3], f) * gonfle
         s.ajoute("gants", X[:, :3], f, X[:, 3:], patine(X[:, :3], col, 25, .2 if mat == "cuir" else .06), mat)
 
+    def chair(s, masque, col, n=2, nom="chair", cri=0.):
+        """La peau nue, muscles compris. masque : sommets du corps gardes ; col(v, normales, relief) rend les couleurs.
+        cri : a quel point sa bouche peut s'ouvrir (voir Gestes.cri)."""
+        fb, bouche = s.G["body"], np.zeros_like(s.v0)
+        if cri:
+            for q in ("mouth-open", "mouth-depression-retraction"):
+                i, d = cible("expression/units/caucasian/" + q)
+                bouche[i] += d * cri * (1 if q == "mouth-open" else .5)
+        X, f, _ = serre(np.c_[s.v0, bouche, s.W0], fb[masque[fb].all(1)])
+        X, f = subdivise(X, f, n)
+        v = X[:, :3]
+        s.ajoute(nom, v, f, X[:, 6:], col(v, normales(v, f), relief(v, f, 10 * n)), "peau")
+        if cri:
+            s.P[-1].cri = X[:, 3:6]
+            s._bouche = cKDTree(v), X[:, 3:6]
+        return X, f
+
+    def suit_la_bouche(s, noms, ou=None):
+        """Ces pieces (dents, defenses) bougent avec la machoire quand il crie."""
+        for p in s.P:
+            if p.nom in noms:
+                a, d = s._bouche
+                p.cri = np.broadcast_to(d[a.query(ou if ou is not None else p.v.mean(0))[1]], p.v.shape)
+
+    def dents(s, col=C("cfc09a")):
+        for q in ("upper", "lower"):
+            X, f, _ = serre(np.c_[s.v0, s.W0], s.G[f"helper-{q}-teeth"])
+            s.ajoute("dents_" + q, X[:, :3], f, X[:, 3:], col, "peau")
+
+    def yeux(s, col=C("4a3524"), blanc=C("d9cfc4"), r=.0065):
+        g = (s.oeil[1, 0] - s.oeil[0, 0]) / .068
+        for c, o in zip("rl", s.oeil):
+            X, f, _ = serre(np.c_[s.v0, s.W0], s.G[f"helper-{c}-eye"])
+            X, f = subdivise(X, f, 1)
+            d = np.linalg.norm((X[:, :3] - o)[:, [0, 2]], axis=1)
+            s.ajoute("oeil_" + c, X[:, :3], f, X[:, 3:], np.where(((X[:, 1] < o[1]) & (d < r * g))[:, None], col, blanc), "peau")
+
     def avant_bras(s, c, col, mat, d=.012, haut=.05):
         a = s.av[c]
         X, f, _ = s.coque((s.wb[c] > .5) & (a > haut) & (a < 1.12), d + .010 * doux(.35, .05, a) + .007 * doux(.9, 1.1, a), 4, .006)
@@ -248,9 +285,9 @@ class Atelier:
         X, f, _ = s.coque((s.wb[c] > .5) & (s.av[c] > -.14) & (s.av[c] < .12), d, 3)
         s.ajoute("coude_" + c, X[:, :3], f, X[:, 3:], patine(X[:, :3], col, 20, .2), "tissu")
 
-    def epaulieres(s, col=ACIER, mat="acier", taille=1., lames=3, bord=None, motif=None):
+    def epaulieres(s, col=ACIER, mat="acier", taille=1., lames=3, bord=None, motif=None, cotes="lr"):
         """Des lames qui se recouvrent, de l'epaule au milieu du bras. motif(lame, le long, autour) : gravure claire."""
-        for c in "lr":
+        for c in cotes:
             g = 1 if c == "l" else -1
             a, b = s.J("upperarm_" + c), s.J("lowerarm_" + c)
             ax = U(b - a)
@@ -375,6 +412,50 @@ class Atelier:
         v, f = ensemble(*vf)
         s.ajoute(nom, v, f, {"spine_03": .8, "neck_01": .2}, np.concatenate(cl), "cheveux")
 
+    def touffes(s, nom, o, d, L, col, W, e=.012, seg=6, chute=.55, graine=5):
+        """Du poil : a chaque racine o, une meche effilee de longueur L dans la direction d, qui retombe."""
+        r, N = np.random.RandomState(graine), len(o)
+        u, l = np.linspace(0, 1, seg)[None, :, None], (np.broadcast_to(L, N) * r.uniform(.75, 1.3, N))[:, None, None]
+        d = d + r.uniform(-.22, .22, (N, 3))
+        d /= np.linalg.norm(d, axis=1)[:, None]
+        lar = np.cross(d, [0, 0, 1.]) + 1e-6
+        lar /= np.linalg.norm(lar, axis=1)[:, None]
+        p = o[:, None] + d[:, None] * (u * l) + np.array([0, 0, -1.]) * chute * l * u ** 2 + lar[:, None] * u ** 2 * r.uniform(-.4, .4, N)[:, None, None] * l
+        k = np.arange(5) / 5 * 2 * np.pi
+        g = (e * np.sin(np.pi * (.22 + .78 * u[..., 0])) ** .8 + .0008)[..., None] * np.ones((N, 1, 1))
+        v = (p[:, :, None] + lar[:, None, None] * (np.cos(k) * g)[..., None] + np.cross(d, lar)[:, None, None] * (np.sin(k) * g * .45)[..., None]).reshape(-1, 3)
+        i, j, h = np.meshgrid(np.arange(N) * seg * 5, np.arange(seg - 1) * 5, np.arange(5), indexing="ij")
+        a, b = i + j + h, i + j + (h + 1) % 5
+        teinte = col * (r.uniform(.60, 1.05, N)[:, None, None, None] + .70 * u[..., None] ** 1.5) * np.ones((1, 1, 5, 1))
+        s.ajoute(nom, v, np.stack([a, b, b + 5, a + 5], -1).reshape(-1, 4), np.repeat(W, seg * 5, 0) if isinstance(W, np.ndarray) else W, teinte.reshape(-1, 3), "cheveux")
+
+    def pelage(s, nom, masque, L, col, h=.02, espace=.022, tombe=.9, e=.012, graine=5):
+        """Une fourrure posee sur le corps : des meches semees sur les sommets du masque, couchees vers le bas."""
+        q, pris, r = np.nonzero(masque)[0], [], np.random.RandomState(graine)
+        arbre, libre = cKDTree(s.VT[q]), np.ones(len(q), bool)
+        for i in r.permutation(len(q)):
+            if libre[i]:
+                libre[arbre.query_ball_point(s.VT[q[i]], espace)] = False
+                pris.append(q[i])
+        n = s.NT[pris]
+        d = n * .75 + np.array([0, 0, -tombe])
+        s.touffes(nom, s.VT[pris] + n * (h[pris][:, None] if np.ndim(h) else h), d, L[pris] if np.ndim(L) else L, col, s.WT[pris], e, graine=graine)
+
+    def corne(s, nom, base, axe, vers, L, r, W, col=C("d6c8a4"), courbe=1.1, n=24, mat="bois"):
+        """Une corne, une defense ou une pointe : part selon axe, se courbe vers `vers`."""
+        axe = U(np.asarray(axe, float))
+        vers = np.asarray(vers, float)
+        vers = U(vers - axe * (vers @ axe))
+        u = np.linspace(0, 1, n)
+        t = np.cos(u * courbe)[:, None] * axe + np.sin(u * courbe)[:, None] * vers
+        p = base + np.r_[np.zeros((1, 3)), np.cumsum((t[1:] + t[:-1]) / 2, 0)] * L / (n - 1)
+        k = np.arange(12) / 12 * 2 * np.pi
+        e = r * (1 - u) ** .75 * (1 + .05 * np.sin(u * 60) * (u < .6)) + .0004
+        v, f = balaye(p, np.stack([np.cos(k) * e[:, None], np.sin(k) * e[:, None]], -1), False, np.cross(axe, vers))
+        q = np.repeat(u, 12)
+        c = patine(v, col, 40, .16) * np.interp(q, [0, .12, .45, 1], [.45, .7, 1.05, 1.])[:, None]
+        s.ajoute(nom, v, f, W, np.clip(c, 0, 1), mat)
+
     def fibule(s, x=.092, y=-.135, dz=-.062, col=C("c3c1b6"), r=1.):
         q = np.array([x * s.k, y, s.J("neck_01")[2] + dz])
         v, f = cylindre([(-.02, .027 * r), (0, .026 * r), (.012, .022 * r), (.018, .014 * r), (.02, .001)], 20)
@@ -436,11 +517,9 @@ class Atelier:
 
     # --- tete
 
-    def tete(s, image, points, peau_, cote=-1, visage_k=1.15, sans_barbe=0.):
-        """Le visage de la peinture, projete sur le vrai visage.
-        points : oeil a gauche de l'image, oeil a droite, bout du nez, bouche, menton, oreille visible, en pixels de l'image."""
+    def crane(s):
+        """La tete nue et ses reperes : yeux, nez, bouche, menton, sommet. Rend (sommets+poids, faces, taille du visage)."""
         v0, W0, G, ix = s.v0, s.W0, s.G, s.ix
-        im = np.asarray(Image.open(D / image).convert("RGB")).astype(float) / 255
         fb = G["body"]
         m = (W0[:, ix["head"]] + W0[:, ix["neck_01"]]) > .35
         X, f, _ = serre(np.c_[v0, W0], fb[m[fb].all(1)])
@@ -459,10 +538,52 @@ class Atelier:
         bouche = bouche[bouche[:, 1].argmin()]
         cou = v[mil & (v[:, 1] < oeil[0, 1] + .01) & (v[:, 2] < zb)]
         menton = cou[(cou[:, 2] + cou[:, 1] * 1.2).argmin()]
-        ore = v[(v[:, 0] * cote > 0) & (abs(v[:, 2] - ze) < .05 * g)]
-        ore = ore[(ore[:, 0] * cote).argmax()]
         s.som, s.ze, s.oeil, s.menton, s.bouche, s.nez = v[v[:, 2].argmax()], ze, oeil, menton, bouche, nez
         s.tete_k = (s.som[2] - ze) / .125
+        return X, f, g
+
+    def visage(s, image, reperes, cote=-1):
+        """Un visage peint, plaque sur la tete repere par repere (x, hauteur depuis les yeux, en centiemes de tete ; pixel).
+        Rend une fonction : sommets, normales -> couleurs, force (0 = hors du visage)."""
+        from scipy.interpolate import RBFInterpolator
+        x = Image.open(D / image).convert("RGBA")
+        im = np.asarray(x)[..., :3].astype(float) / 255
+        q, g, cy = s._crane[0][:, :3], s.tete_k, s.som[1] + .012
+        n = normales(q, s._crane[1])
+        av = q[n[:, 1] < -.05]
+        R = np.array(reperes, float)
+        P = np.c_[R[:, 0] * g / 100, s.ze + R[:, 1] * g / 100]
+        d, i = cKDTree(av[:, [0, 2]]).query(P, k=6)
+        y = np.array([av[k][av[k][:, 1] < av[k][:, 1].min() + .02 * g][:, 1].mean() for k in i])
+        plan = lambda x, y, z: np.c_[np.arctan2(np.abs(x), -(y - cy)) * .12 * g, z]
+        f = RBFInterpolator(plan(P[:, 0], y, P[:, 1]), R[:, 2:], kernel="thin_plate_spline", smoothing=1e-7)
+        loin = R[:, 1].min() * g / 100, R[:, 1].max() * g / 100
+        bout = plan(P[:, 0], y, P[:, 1])[:, 0].max()
+
+        def peint(v, n):
+            c, w = np.zeros((len(v), 3)), np.zeros(len(v))
+            a = plan(*v.T)
+            h = v[:, 2] - s.ze
+            ok = (n[:, 1] < .35) & (h > loin[0] - .02 * g) & (h < loin[1] + .01 * g) & (a[:, 0] < bout * 1.02) & (v[:, 1] < cy)
+            xy = f(a[ok])
+            X, Y = np.clip(xy[:, 0], 0, im.shape[1] - 2), np.clip(xy[:, 1], 0, im.shape[0] - 2)
+            i, j = X.astype(int), Y.astype(int)
+            p, q = (X - i)[:, None], (Y - j)[:, None]
+            c[ok] = ((im[j, i] * (1 - p) + im[j, i + 1] * p) * (1 - q) + (im[j + 1, i] * (1 - p) + im[j + 1, i + 1] * p) * q) ** 2.2
+            w[ok] = (doux(.35, -.10, n[:, 1]) * doux(loin[0] - .02 * g, loin[0], h) * doux(loin[1] + .01 * g, loin[1] - .02 * g, h) * doux(bout * 1.02, bout * .86, a[:, 0]))[ok]
+            return c, w
+        return peint
+
+    def tete(s, image, points, peau_, cote=-1, visage_k=1.15, sans_barbe=0.):
+        """Le visage de la peinture, projete sur le vrai visage.
+        points : oeil a gauche de l'image, oeil a droite, bout du nez, bouche, menton, oreille visible, en pixels de l'image."""
+        v0, W0, G = s.v0, s.W0, s.G
+        im = np.asarray(Image.open(D / image).convert("RGB")).astype(float) / 255
+        X, f, g = s.crane()
+        v, n = X[:, :3], normales(X[:, :3], f)
+        oeil, ze, nez, bouche, menton = s.oeil, s.ze, s.nez, s.bouche, s.menton
+        ore = v[(v[:, 0] * cote > 0) & (abs(v[:, 2] - ze) < .05 * g)]
+        ore = ore[(ore[:, 0] * cote).argmax()]
         M3 = np.array([oeil[0] + [0, -.012, 0], oeil[1] + [0, -.012, 0], nez, bouche, menton, ore])
         A = np.c_[M3, np.ones(6)]
         poids_ = np.array([3, 3, 2, 2, 1, 1.])[:, None]
@@ -483,11 +604,7 @@ class Atelier:
         col = peau_ * np.where(v[:, 2] < menton[2], .72, .92)[:, None] * (1 - face[:, None]) + peint(q) * visage_k * face[:, None]
         s.ajoute("tete", v, f, X[:, 3:], col, "peau")
         print(s.nom, "visage : ecart", np.abs(A @ proj - points).max().round(1), "pixels")
-        for c, o in zip("rl", oeil):
-            X, f, _ = serre(np.c_[v0, W0], G[f"helper-{c}-eye"])
-            X, f = subdivise(X, f, 1)
-            d = np.linalg.norm((X[:, :3] - o)[:, [0, 2]], axis=1)
-            s.ajoute("oeil_" + c, X[:, :3], f, X[:, 3:], np.where(((X[:, 1] < o[1]) & (d < .0065 * g))[:, None], C("4a3524"), C("d9cfc4")), "peau")
+        s.yeux()
 
     COURTS = (.66, .62, .46, -.05, -.12, .30, .05, -.75, -.95)
 
@@ -817,6 +934,18 @@ class Atelier:
         uv = np.c_[th / (2 * np.pi), 1 - T] if mat.startswith("tex:") else np.c_[th / (2 * np.pi) * 1.25, T * longueur] * 5.2
         s.tissus.append(Tissu(nom, p, nu, nv, not ouvert, s.poids(p), col(p, T, (th + np.pi) % (2 * np.pi) - np.pi) if callable(col) else col, mat, uv, 2,
             ("bassin", "cuisse_l", "cuisse_r", "mollet_l", "mollet_r", *(("pied_l", "pied_r") if longueur > .6 else ())), **{"pli": 2e-3, "frein": 3., "vent": .4, "iters": 8, **reglages}))
+
+    def pan(s, nom, c0, etoffe, demi=.60, longueur=.56, evase=(.32, .62), nu=13, nv=20, h=TAILLE - .005, ep=.012, dents=None, **reglages):
+        """Un pan d'etoffe qui pend de la ceinture, centre sur l'angle c0 (0 = devant). dents = bas dechire : longueur de chaque fil."""
+        r = s.tour(120, h, (0, 0), ep)
+        th = c0 + np.linspace(-demi, demi, nu)
+        q = np.stack([np.interp(th, np.arange(120) / 120 * 2 * np.pi, r[:, i], period=2 * np.pi) for i in range(2)], 1)
+        t = np.linspace(0, 1, nv)
+        L = longueur * (np.ones(nu) if dents is None else np.asarray(dents))[:, None]
+        p = np.stack([q[:, None, 0] * (1 + evase[0] * t), q[:, None, 1] * (1 + evase[1] * t), r[0, 2] - L * t], -1).reshape(-1, 3)
+        uv = np.c_[np.repeat(np.linspace(0, 1, nu), nv), 1 - (L * t / L.max()).ravel()]
+        s.tissus.append(Tissu(nom, p, nu, nv, False, s.poids(p), np.ones(3), etoffe, uv, 2, ("bassin", "cuisse_l", "cuisse_r", "mollet_l", "mollet_r"),
+            **{"pli": 3e-3, "frein": 2.6, "vent": .5, "iters": 12, **reglages}))
 
     def cape(s, col, longueur=1.10, large=.185, evase=.34, nu=30, nv=30, mat="tissu", nom="cape", recul=.012, **reglages):
         base, B = s.J("neck_01"), s.BUSTE

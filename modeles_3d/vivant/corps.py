@@ -23,5 +23,9 @@ def corps(cibles):
         poids[n]=x
     uv=(b['texco'],b['fuvs'])
     return v,groupes,os_,poids,uv
+def cible(n):
+    """Une deformation de MakeHuman : les sommets touches et leurs deplacements, en metres."""
+    b=np.load(D/'corps.npz'); C=json.loads(b['cibles'].tobytes()); k=C.index(n); q=slice(b['ou'][k],b['ou'][k+1]); a=b['vecteur'][q]*1e-4
+    return b['index'][q],np.c_[a[:,0],-a[:,2],a[:,1]]
 HOMME={'macrodetails/caucasian-male-young':1,
  'macrodetails/universal-male-young-maxmuscle-averageweight':.75,'macrodetails/universal-male-young-averagemuscle-averageweight':.25}

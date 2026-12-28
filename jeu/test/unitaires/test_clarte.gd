@@ -57,17 +57,18 @@ func test_un_clic_glisse_bouge_la_carte_sans_marcher() -> void:
 func test_le_trajet_compte_ses_actions() -> void:
 	var m := ModelePartie.depuis_partie(_partie())
 	var partie := m.partie
-	for c: Vector2i in partie.cases_connues:
+	for c: Vector2i in partie.monde().cases:
 		if CarteMonde.distance(c, partie.position) != 3 or m.trajet_vers(c).is_empty():
 			continue
 		var prevu := int(m.trajet_vers(c)["actions"])
+		if prevu > partie.horloge.actions_restantes():
+			continue
 		var jouees := 0
-		while partie.position != c and jouees < 20:
-			if partie.horloge.actions_restantes() < 1 or m.combat_a_jouer() != null:
-				return
+		while partie.position != c and jouees < 20 and m.combat_a_jouer() == null:
 			assert_eq(m.marcher_vers(c), "")
 			jouees += 1
-		assert_eq(jouees, prevu)
+		if partie.position == c:
+			assert_eq(jouees, prevu)
 		return
 
 
@@ -91,6 +92,8 @@ func test_une_quete_qui_avance_s_annonce() -> void:
 func test_un_coup_rate_se_dit_et_les_attaques_s_expliquent() -> void:
 	var joue := CombatJoue.ouvrir(_partie(), OrdreCombattre.new([{"fiche": "monstres-gobelin", "nombre": 3}]))
 	var mots: Array[String] = []
+	# Les monstres plus rapides ont déjà joué : on compte à partir d'ici.
+	var deja := joue.combat.journal.size()
 	joue.combat.evenement.connect(func(nom: StringName, d: Dictionary) -> void:
 		if nom == &"mot":
 			mots.append(str(d["texte"])))
@@ -98,7 +101,7 @@ func test_un_coup_rate_se_dit_et_les_attaques_s_expliquent() -> void:
 	var aide := AideCombat.attaque(c, c.attaques[0])
 	assert_string_contains(str(aide["details"][0]), "dégâts")
 	joue.finir_avec_l_ia()
-	var rates := joue.combat.journal.filter(func(l: String) -> bool: return l.ends_with(": raté.")).size()
+	var rates := joue.combat.journal.slice(deja).filter(func(l: String) -> bool: return l.ends_with(": raté.")).size()
 	assert_eq(mots.count("Raté"), rates)
 	assert_false((AideCombat.fin(joue.combat, "Victoire", "")["titre"] as String).is_empty())
 

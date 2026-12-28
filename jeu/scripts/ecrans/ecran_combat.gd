@@ -832,4 +832,3 @@ func _rafraichir_description(c: Combattant) -> void:
 		p.custom_minimum_size.x = 440
 		col.add_child(p)
 	_description.add_child(col)
-	_description.reset_size()

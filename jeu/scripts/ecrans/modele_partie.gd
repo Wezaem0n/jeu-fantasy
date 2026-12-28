@@ -126,7 +126,8 @@ func _nouvelle_de_la_quete(q: Dictionary, statut: String) -> Dictionary:
 			n["titre"] = "Objectif accompli !"
 			n["humeur"] = "hilare"
 			n["textes"] = ["« %s » : tu as fait le plus dur." % str(q["titre"]),
-				"Il reste une étape : retourne voir le donneur (%s) et choisis « rendre la quête » pour toucher tes %d po." % [donneur, int(q["or_po"])]]
+				"Il reste une étape : retourne %s et choisis « rendre la quête » pour toucher tes %d po." % [
+					"voir le donneur (%s)" % donneur if q.has("lieu_donneur") else "en ville, chez le marchand", int(q["or_po"])]]
 			if not q.has("lieu_donneur") and partie.ville:
 				n["cible"] = partie.ville.case_ville
 		"reussie":

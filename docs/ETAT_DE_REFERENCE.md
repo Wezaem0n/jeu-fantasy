@@ -45,6 +45,14 @@ Jeu réellement lancé et joué (souris simulée, parties de 30 à 40 jours, sau
 - **Onglet Groupe** : une fiche par héros (PV, défense, mana, niveau, XP, six caractéristiques).
 - Tests : `test_tutoriel_et_parametres` (15). Suite complète : 529 tests le 23 déc.
 
+### Clarté et prise en main (28 déc., demande d'Alexandre)
+Aucune règle changée : seulement ce que le joueur voit et ses gestes.
+- **Carte** : on marche au relâchement du clic ; clic gauche glissé, deux doigts, bord de l'écran ou boutons + / – / Mon groupe pour la vue (`CameraCarte`, `GestesSouris`). Windows envoie le pavé tactile comme une molette : il est reconnu à ses fractions de cran, sinon réglable (« Molette ou deux doigts »). **Pas essayé sur un vrai pavé.**
+- **Route** : un clic lointain enchaîne les actions du jour (`EcranPartie._continuer_la_route`), s'arrête devant une rencontre, des monstres neufs ou le soir ; bouton « Continuer la route ».
+- **Nouvelles** : `ModelePartie.nouvelles`, remplies dans `donner()` en comparant les quêtes avant et après ; une feuille par nouvelle (quête acceptée, accomplie, terminée, échouée ; mort ; combat calculé).
+- **Combat** : `AideCombat` explique attaques, sorts, capacités, avantages et la fin du combat ; `Combat` annonce `mot` (« Raté », « Critique ! », « +6 ») pour l'écran seulement ; récit des 4 dernières lignes ; pause quand l'acteur change ; réglage « Rythme des combats ». Cliquer un ennemi trop loin fait approcher puis attaquer (deux décisions normales), jamais en quittant un ennemi au contact.
+- Textes nouveaux Provisoires, relecture [04]. Reste ouvert : rendre la défaite plus lourde (choix d'Alexandre), combats plus variés. Tests : `test_clarte`.
+
 ### Son (24 déc., dans la V1 sur décision d'Alexandre ; sélection écoutée et gardée par lui)
 - **Un seul nœud** : `scripts/ecrans/sons.gd` (`Sons`), posé par `Jeu`. Les écrans appellent `Sons.musique(nom)` et `Sons.jouer(nom)` ; sans le nœud (tests) ou sans le fichier, rien ne se passe. Le noyau ne connaît pas le son.
 - **Fichiers** : `sons/musiques/<nom>.ogg` (menu, ville, carte, combat, finale) et `sons/bruitages/<nom>_<n>.ogg` (variantes jouées à tour de rôle). Chaque fichier a sa source et sa licence dans `sons/CREDITS.md` (un test le vérifie) : uniquement des licences qui permettent de vendre le jeu.

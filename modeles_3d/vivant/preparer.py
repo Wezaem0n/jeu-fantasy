@@ -12,7 +12,7 @@ SANS = ("baby", "child", "/asian", "/african", "uncommonproportions", "minweight
 MOUVEMENTS = {
     "mouvements_1": ("Idle_Loop", "Sword_Idle", "Walk_Loop", "Jog_Fwd_Loop", "Sword_Attack", "Hit_Chest", "Death01",
                      "Spell_Simple_Idle_Loop", "Spell_Simple_Enter", "Spell_Simple_Shoot", "Spell_Simple_Exit", "Crouch_Idle_Loop", "Punch_Cross"),
-    "mouvements_2": ("Idle_Shield_Loop", "OverhandThrow"),
+    "mouvements_2": ("Idle_Shield_Loop", "OverhandThrow", "TreeChopping_Loop", "Sword_Regular_A", "Sword_Regular_B", "Sword_Regular_C"),
 }
 
 

@@ -33,3 +33,37 @@ class Nappe:
             q[:,2]=np.where((q[:,2]<sol)&(s.w>0),sol,q[:,2])
         bas=q[:,2]<=sol+1e-4; q[bas,:2]=s.p[bas,:2]*.7+q[bas,:2]*.3
         s.v=(q-s.p)/dt; m=np.linalg.norm(s.v,axis=1); s.v*=np.minimum(1,9/np.maximum(m,1e-6))[:,None]; s.p=q
+
+def anime(a, C, pose, duree, dt=1/90, pre=1.0, tours=1, vent=(0, .25, 0), rendu=(), sol=-.86, tient=0.):
+    """Fait vivre les tissus de l'atelier `a` pendant un geste ; tient = a quel point ils gardent leur tombe. Rend la liste des (temps, squelette, {nom: sommets})."""
+    from mouvement import peau
+    M = pose(0)
+    N = []
+    immobile = {n: (np.eye(3), t) for n, (t, _, _) in a.OS.items()}
+    corps_de = lambda t, c, g: [(p, q, r0 + g, r1 + g) for p, q, r0, r1 in (c[x] for x in (t.os or c))]
+    for t in a.tissus:
+        r = dict(t.reglages)
+        iters, gonfle, garde = r.pop("iters"), r.pop("gonfle", 0.), r.pop("tient", 0.) + tient
+        n = Nappe(t.p, t.nu, t.nv, t.ferme, t.fixes, **r)
+        forme = None
+        if garde:                       # le tissu se pose d'abord sur le corps immobile, puis tend a garder ce tombe
+            for _ in range(110):
+                n.pas(dt, t.p[t.fixes], corps_de(t, a.capsules(immobile), gonfle), (0, 0, 0), iters)
+            forme = n.p.copy(), a.poids(n.p)
+            n.v[:] = 0
+        n.p = peau(*(forme or (t.p, t.W)), a.NOMS, a.OS, M)
+        N.append((t, n, iters, gonfle, forme, garde))
+    sortie, avant, cible, k = [], int(pre / dt), sorted(rendu), 0
+    for i in range(avant + int(round(duree * tours / dt)) + 1):
+        h = (i - avant) * dt
+        M = pose(max(h, 0))
+        while k < len(cible) and cible[k] <= h + 1e-6:
+            sortie.append((cible[k], M, {x[0].nom: x[1].p.copy() for x in N}))
+            k += 1
+        c = a.capsules(M)
+        w = np.asarray(vent) * (1 + .35 * np.sin(i * dt * 4.1))
+        for t, n, iters, g, forme, garde in N:
+            n.pas(dt, peau(t.p[t.fixes], t.W[t.fixes], a.NOMS, a.OS, M), corps_de(t, c, g), w, iters, sol)
+            if garde:
+                n.p += garde * n.w[:, None] * (peau(*forme, a.NOMS, a.OS, M) - n.p)
+    return sortie

@@ -12,9 +12,26 @@ def kuwahara(c,r):
             else: t=v<bv; best[t]=q[t]; bv[t]=v[t]
     return best
 ENCRE=np.array([.020,.013,.011])
-def dessine(col,nor,prof,ids,f=3,trait=1.0,taille=None):
-    """f = suréchantillonnage. Rend une image RGBA uint8 en taille/f."""
+# eclairage moyen que chaque matiere garde dans toutes les poses, et a quel point on l'y ramene
+ECLAIRAGE,TENUE={'acier':.80,'mailles':.90},.8
+def eclairage_stable(rgb,propre,ids,plein,matieres):
+    """Une matiere ne change pas de couleur quand le corps tourne ou se penche : son eclairage moyen reste le meme d'une image a l'autre."""
+    L=lambda x:x@np.array([.30,.55,.15],np.float32)
+    lum,base=L(rgb),np.maximum(L(propre),.01); ombre=lum/base; sortie=rgb.copy()
+    groupe=np.zeros(ids.shape,int); noms=sorted({m for m in matieres.values() if m!='lueur'}); table=np.zeros(max(matieres)+1,int)
+    for i,m in matieres.items(): table[i]=noms.index(m)+1 if m in noms else 0
+    groupe=np.where(plein,table[np.clip(np.round(ids).astype(int),0,len(table)-1)],0)
+    for k in range(1,len(noms)+1):
+        q=groupe==k; n=q.sum()
+        if n<40: continue
+        o=ombre[q]; moyen=np.clip(o,0,2.5).mean(); g=(ECLAIRAGE.get(noms[k-1],.95)/moyen)**(TENUE*min(1,n/900))
+        # les pleines lumieres sont retenues, les creux gardent leur ombre
+        r=np.clip(o*g,0,None); r2=np.where(r>1.15,1.15+(r-1.15)*(.9 if noms[k-1]=='acier' else .45),r); sortie[q]=rgb[q]*(r2/np.maximum(o,1e-3))[:,None]
+    return sortie
+def dessine(col,nor,prof,ids,propre=None,matieres=None,f=2,trait=1.0):
+    """f = surechantillonnage. Rend une image RGBA (0 a 1) en taille/f."""
     a=col[...,3:]; rgb=np.where(a>1e-3,col[...,:3]/np.maximum(a,1e-3),0); plein=a[...,0]>.5
+    if propre is not None: rgb=eclairage_stable(rgb,np.where(a>1e-3,propre/np.maximum(a,1e-3),0),ids,plein,matieres)
     # la couleur deborde un peu hors du contour, pour des bords propres
     d,(iy,ix)=nd.distance_transform_edt(~plein,return_indices=True); rgb=rgb[iy,ix]
     lum=rgb**(1/2.2); lum=.60*lum+.40*kuwahara(lum,2*f-1 if f>2 else 4)

@@ -1,5 +1,6 @@
 """Lit les mouvements d'un .glb et les pose sur un autre squelette (memes noms facon Unreal)."""
 import json,struct,numpy as np
+from scipy.spatial.transform import Rotation as _Ro
 def quat(q):
     x,y,z,w=q; return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
 _C=np.array([[1,0,0],[0,0,-1],[0,1,0]],float)
@@ -97,15 +98,20 @@ class Cible:
             else: Rp,Pp=M[par]; P=Rp@(tete-s.os[par][0])+Pp
             M[n]=(R,P)
         return M
+VRILLES=('upperarm_l','upperarm_r','lowerarm_l','lowerarm_r','thigh_l','thigh_r')
+def _vrille(v,n,os_,M):
+    """La torsion d'un bras se repartit sur sa longueur, sinon le coude s'etrangle comme un papier de bonbon."""
+    tete,bout,par=os_[n]; b=_U(bout-tete); q=_Ro.from_matrix(M[par][0].T@M[n][0]).as_quat(); a=2*np.arctan2(q[:3]@b,q[3]); a=(a+np.pi)%(2*np.pi)-np.pi
+    p=v-tete; f=np.clip(p@b/np.linalg.norm(bout-tete),0,1); a=-a*(1-f); c,s=np.cos(a)[:,None],np.sin(a)[:,None]
+    return p*c+np.cross(b,p)*s+b*(p@b)[:,None]*(1-c)
 def peau(v,W,noms,os_,M):
     """W : (sommets, os) normalise."""
     o=np.zeros_like(v)
     for k,n in enumerate(noms):
         w=W[:,k]; i=np.nonzero(w>1e-4)[0]
-        if len(i): R,P=M[n]; o[i]+=w[i,None]*((v[i]-os_[n][0])@R.T+P)
+        if len(i): R,P=M[n]; o[i]+=w[i,None]*((_vrille(v[i],n,os_,M) if n in VRILLES else v[i]-os_[n][0])@R.T+P)
     return o
 
-from scipy.spatial.transform import Rotation as _Ro
 def melange(cible,A,B,part):
     """Os par os, de la pose A (part=0) vers la pose B (part=1), en rotation locale. part : dict os->poids, ou nombre."""
     M={}

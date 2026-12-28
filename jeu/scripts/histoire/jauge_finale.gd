@@ -18,7 +18,8 @@ static func calculer(h: Histoire, partie: Partie) -> Dictionary:
 	if partie == null or not ["annoncee", "raid"].has(h.finale["etat"]):
 		return {}
 	var heros := GroupesHistoire.heros_vivants(partie)
-	var regle: Dictionary = partie.reglages.valeur("histoire.finale.jauge", {})
+	# Jauge propre à l'histoire quand [02] l'a mesurée, sinon celle de la horde.
+	var regle: Dictionary = h.reglage(partie, "finale.jauge", {})
 	if heros.is_empty() or regle.is_empty():
 		return {}
 	var niveau := GroupesHistoire.niveau_moyen(heros)

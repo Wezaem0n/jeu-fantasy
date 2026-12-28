@@ -1435,6 +1435,7 @@ func deplacer(c: Combattant, destination: Vector2i) -> String:
 		return "Case hors de portée de déplacement."
 	var chemin: Array = accessibles[destination]["chemin"]
 	var diagonales := 0
+	var parcours: Array[Vector2i] = []
 	for pas: Vector2i in chemin:
 		var cout_pas := _cout_du_pas(c, c.case, pas, diagonales % 2)
 		_attaques_d_opportunite(c, pas)
@@ -1443,12 +1444,13 @@ func deplacer(c: Combattant, destination: Vector2i) -> String:
 		diagonales += int(grille.est_diagonale(c.case, pas))
 		var dans_une_fosse := _dans_une_fosse(c.case, c.taille)
 		c.case = pas
+		parcours.append(pas)
 		c.deplacement -= cout_pas
 		c.deja_ce_tour["a_bouge"] = true
 		if not dans_une_fosse and _dans_une_fosse(c.case, c.taille):
 			_tomber(c)
 			break
-	evenement.emit(&"deplacement", {"id": c.id, "case": c.case})
+	evenement.emit(&"deplacement", {"id": c.id, "case": c.case, "chemin": parcours})
 	_verifier_les_prises()
 	_verifier_les_cachettes()
 	return ""

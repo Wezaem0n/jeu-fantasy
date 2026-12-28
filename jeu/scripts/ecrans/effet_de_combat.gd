@@ -37,11 +37,13 @@ var _duree := 1.0
 var _temps := 0.0
 
 
-## donnees : {geste, place, vers, magie, taille, attente, portrait}, voir SceneDeCombat.effet.
+## donnees : {geste, place, vers, magie, taille, attente, teinte, portrait}, voir SceneDeCombat.effet.
 static func creer(donnees: Dictionary) -> EffetDeCombat:
 	var e := EffetDeCombat.new()
 	var geste: Array = GESTES[donnees["geste"]]
 	var magie: Array = MAGIES[famille(str(donnees.get("magie", "arme")))]
+	# Une lame prend la lumière du héros qui la tient.
+	var teinte: Variant = donnees.get("teinte") if famille(str(donnees.get("magie", "arme"))) == "arme" else null
 	e.position = donnees["place"]
 	e._attente = float(donnees.get("attente", 0.0))
 	e._duree = float(geste[2])
@@ -49,7 +51,7 @@ static func creer(donnees: Dictionary) -> EffetDeCombat:
 	var matiere := ShaderMaterial.new()
 	matiere.shader = preload("res://scripts/ecrans/effet_de_combat.gdshader")
 	var reglages := {"geste": geste[0], "nombre": float(geste[1]), "part": 0.0, "vers": donnees.get("vers", Vector2.RIGHT),
-		"taille": donnees.get("taille", 1.0), "clair": magie[0], "vif": magie[1], "poids": magie[2], "allonge": magie[3],
+		"taille": donnees.get("taille", 1.0), "clair": magie[0], "vif": teinte if teinte is Color else magie[1], "poids": magie[2], "allonge": magie[3],
 		"brise": magie[4], "portrait": donnees.get("portrait")}
 	for nom: String in reglages:
 		matiere.set_shader_parameter(nom, reglages[nom])

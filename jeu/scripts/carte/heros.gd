@@ -45,7 +45,9 @@ var selectionne: bool = false:
 
 
 ## Marche du personnage 3D : les points qui restent à atteindre, le temps écoulé, la direction.
-const VITESSE_DE_MARCHE := 150.0
+## La vitesse est celle du mouvement filmé : une case prend à peu près deux pas.
+const VITESSE_DE_MARCHE := 94.0
+const HAUTEUR_EN_CASES := 1.6
 var _points: PackedVector2Array = []
 var _temps: float = 0.0
 var _ligne: int = Personnage3D.SUD
@@ -89,8 +91,11 @@ func montrer_la_marche(depart: Vector2, cases: Array[Vector2i]) -> void:
 
 
 func _process(delta: float) -> void:
-	_temps += delta
+	if not est_en_marche():
+		_respirer(delta)
+		return
 	var reste := VITESSE_DE_MARCHE * delta
+	_temps += Personnage3D.temps_de_marche(planche, reste, GrilleHex.TAILLE * HAUTEUR_EN_CASES)
 	while reste > 0.0 and est_en_marche():
 		var vers := _points[0] - position
 		if not vers.is_zero_approx():
@@ -109,8 +114,17 @@ func _process(delta: float) -> void:
 
 func _arreter() -> void:
 	_points.clear()
-	set_process(false)
+	_temps = 0.0
+	set_process(planche != null and not ThemeJeu.animations_reduites)
 	queue_redraw()
+
+
+## Au repos, il respire : on ne redessine que lorsque l'image change (5 fois par seconde).
+func _respirer(delta: float) -> void:
+	var avant := Personnage3D.image_a("repos", _temps)
+	_temps += delta
+	if Personnage3D.image_a("repos", _temps) != avant:
+		queue_redraw()
 
 
 ## Avance le long du chemin, une case après l'autre, en payant chaque case.
@@ -143,7 +157,7 @@ func _draw() -> void:
 	if planche:
 		var pieds := Vector2(-t * 0.55, t * 0.75) if dans_un_lieu and not est_en_marche() else Vector2(0, t * 0.3)
 		Personnage3D.dessiner_socle(self, pieds, t * 0.36, Color(0.45, 0.68, 0.95))
-		Personnage3D.dessiner(self, planche, pieds, t * 1.6, Personnage3D.image_a("marche" if est_en_marche() else "repos", _temps), _ligne)
+		Personnage3D.dessiner(self, planche, pieds, t * HAUTEUR_EN_CASES, Personnage3D.image_a("marche" if est_en_marche() else "repos", _temps), _ligne)
 		return
 	if portrait:
 		CalquePartie.dessiner_pion(self, Vector2(-t * 0.5, t * 0.55) if dans_un_lieu else Vector2.ZERO, t * (0.95 if dans_un_lieu else 1.25), "heros", portrait, nom_affiche)

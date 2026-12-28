@@ -34,7 +34,7 @@ class Nappe:
         bas=q[:,2]<=sol+1e-4; q[bas,:2]=s.p[bas,:2]*.7+q[bas,:2]*.3
         s.v=(q-s.p)/dt; m=np.linalg.norm(s.v,axis=1); s.v*=np.minimum(1,9/np.maximum(m,1e-6))[:,None]; s.p=q
 
-def par_dessus(v, t, u, F, ecart=.016):
+def par_dessus(v, t, u, F, ecart=.028):
     """Repousse la nappe t hors de l'etoffe u portee en dessous."""
     from outils import normales, cKDTree
     n = normales(u, F)

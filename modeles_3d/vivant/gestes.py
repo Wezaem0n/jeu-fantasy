@@ -94,6 +94,11 @@ class Gestes:
         """Les doigts restent fermes comme au repos."""
         return melange(s.C1, M, s.R0, {**DR, **DL})
 
+    def sur_place(s, M, part=.65):
+        """Retient l'elan vers l'avant : c'est le jeu qui avance le personnage."""
+        k = part * (M["pelvis"][1] - s.a.OS["pelvis"][0]) * [1, 1, 0]
+        return {n: (R, P - k) for n, (R, P) in M.items()}
+
     def tourne(s, M, angles):
         return tourne(s.C1, M, angles)
 

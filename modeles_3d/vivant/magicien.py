@@ -69,7 +69,7 @@ def baton(a):
 
 def livre(a):
     """Le grimoire pendu a la hanche gauche."""
-    q = a.tour(90, TAILLE - .02, (0, 0), .05)[24]
+    q = a.tour(90, TAILLE - .02, (0, 0), .085)[24]
     n = U(np.array([q[0], q[1] * .35, 0]))
     x, z = np.cross([0, 0, 1.], n), np.array([0, 0, 1.])
     for nom, e, l, h, col, dz in (("livre", .030, .078, .098, C("6a3f28"), 0), ("pages", .022, .074, .093, C("d9caa2"), .003)):

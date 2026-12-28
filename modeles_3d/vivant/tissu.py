@@ -34,6 +34,20 @@ class Nappe:
         bas=q[:,2]<=sol+1e-4; q[bas,:2]=s.p[bas,:2]*.7+q[bas,:2]*.3
         s.v=(q-s.p)/dt; m=np.linalg.norm(s.v,axis=1); s.v*=np.minimum(1,9/np.maximum(m,1e-6))[:,None]; s.p=q
 
+def par_dessus(v, t, u, F, ecart=.016):
+    """Repousse la nappe t hors de l'etoffe u portee en dessous."""
+    from outils import normales, cKDTree
+    n = normales(u, F)
+    c = u.mean(0)
+    n = n * np.sign(((u - c) * n * [1, 1, 0]).sum())
+    d, i = cKDTree(u).query(v, k=3)
+    h = ((v[:, None] - u[i]) * n[i]).sum(-1).mean(1)
+    p = np.where((h < ecart) & (d[:, 0] < .10), ecart - h, 0.).reshape(t.nu, t.nv)
+    q = np.pad(p, 1, "edge")
+    p = np.maximum(p, (q[2:, 1:-1] + q[:-2, 1:-1] + q[1:-1, 2:] + q[1:-1, :-2]) / 4)
+    return v + n[i[:, 0]] * p.reshape(-1, 1)
+
+
 def anime(a, C, pose, duree, dt=1/90, pre=1.0, tours=1, vent=(0, .25, 0), rendu=(), sol=-.86, tient=0.):
     """Fait vivre les tissus de l'atelier `a` pendant un geste ; tient = a quel point ils gardent leur tombe. Rend la liste des (temps, squelette, {nom: sommets})."""
     from mouvement import peau
@@ -58,7 +72,12 @@ def anime(a, C, pose, duree, dt=1/90, pre=1.0, tours=1, vent=(0, .25, 0), rendu=
         h = (i - avant) * dt
         M = pose(max(h, 0))
         while k < len(cible) and cible[k] <= h + 1e-6:
-            sortie.append((cible[k], M, {x[0].nom: x[1].p.copy() for x in N}))
+            nappes = {x[0].nom: x[1].p.copy() for x in N}
+            for t, *_ in N:
+                if t.sur:
+                    F = next(x[0].F for x in N if x[0].nom == t.sur)
+                    nappes[t.nom] = par_dessus(nappes[t.nom], t, nappes[t.sur], F)
+            sortie.append((cible[k], M, nappes))
             k += 1
         c = a.capsules(M)
         w = np.asarray(vent) * (1 + .35 * np.sin(i * dt * 4.1))

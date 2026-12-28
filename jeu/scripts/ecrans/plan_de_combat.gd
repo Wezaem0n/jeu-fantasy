@@ -179,15 +179,25 @@ func rafraichir() -> void:
 	if _sol.size == Vector2.ZERO or (dehors and not _vue_choisie):
 		cadrer()
 	scene.commencer()
-	set_process(scene.est_animee())
+	set_process(scene.est_animee() or _des_vivants_respirent())
 	queue_redraw()
 
 
+## Les personnages 3D debout respirent, sauf si le joueur a réduit les animations.
+func _des_vivants_respirent() -> bool:
+	return combat != null and not ThemeJeu.animations_reduites \
+		and combat.combattants.any(func(c: Combattant) -> bool: return c.pv > 0 and Personnage3D.planche_de(c.personnage) != null)
+
+
 func _process(delta: float) -> void:
+	if not scene.est_animee():
+		if scene.respirer(delta):
+			_pions.queue_redraw()
+		return
 	scene.avancer(delta)
 	_pions.queue_redraw()
 	if not scene.est_animee():
-		set_process(false)
+		set_process(_des_vivants_respirent())
 		animations_finies.emit()
 
 
@@ -196,7 +206,7 @@ func passer_les_animations() -> void:
 	if scene.est_animee():
 		scene.passer()
 		_pions.queue_redraw()
-		set_process(false)
+		set_process(_des_vivants_respirent())
 		animations_finies.emit()
 
 
@@ -461,7 +471,7 @@ func _dessiner_le_pion(c: Combattant, t: float) -> void:
 	if a_terre:
 		teinte = Color(0.4, 0.4, 0.42, 0.7)
 	elif pv <= 0:
-		teinte = Color(0.5, 0.5, 0.55)
+		teinte = Color(0.5, 0.5, 0.55) if Personnage3D.planche_de(c.personnage) == null else Color(0.8, 0.78, 0.8)
 	# Un ennemi que personne ne voit : on l'entend, il reste un jeton estompé.
 	elif c.camp != Combattant.JOUEUR and not combat.camp_voit(Combattant.JOUEUR, c):
 		teinte.a = 0.4
@@ -518,7 +528,7 @@ func _dessiner_le_personnage(c: Combattant, planche: Texture2D, rect: Rect2, tei
 			Personnage3D.dessiner_socle(_pions, pieds, cote * 0.5, ACTIF, teinte.a)
 		else:
 			Personnage3D.dessiner_socle(_pions, pieds, cote * 0.42, Color(0.45, 0.68, 0.95) if c.camp == Combattant.JOUEUR else Color(0.85, 0.3, 0.22), teinte.a)
-	Personnage3D.dessiner(_pions, planche, pieds, cote * 1.9, scene.image(c), scene.ligne(c), teinte)
+	Personnage3D.dessiner(_pions, planche, pieds, cote * SceneDeCombat.HAUTEUR_3D, scene.image(c), scene.ligne(c), teinte)
 
 
 ## La torche s'il en porte une, et la barre de PV au bas du pion.

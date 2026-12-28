@@ -90,7 +90,7 @@ def habille():
         pt = np.stack([q[:, None, 0] * (1 + .32 * t), q[:, None, 1] * (1 + .62 * t), np.broadcast_to(r[0, 2] - .56 * t, (nu, nv))], -1).reshape(-1, 3)
         uv = np.c_[np.repeat(np.linspace(0, 1, nu), nv), 1 - np.tile(t, nu)]
         a.tissus.append(Tissu(nom, pt, nu, nv, False, a.poids(pt), np.ones(3), etoffe, uv, 2, ("bassin", "cuisse_l", "cuisse_r", "mollet_l", "mollet_r"),
-            pli=3e-3, frein=2.6, vent=.5, iters=12, gonfle=.034, tient=.06))
+            sur="jupe", pli=3e-3, frein=2.6, vent=.5, iters=12, gonfle=.046 if c0 == 0 else .055, tient=.06 if c0 == 0 else .10))
     return a.pret()
 
 

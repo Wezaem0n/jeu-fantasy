@@ -2,7 +2,7 @@
 from gestes import *
 from archer import Archer
 
-VERT, CUIRN, CUIRB = C("4f6b45"), C("4a3a34"), C("5d4232")
+VERT, CUIRN, CUIRB = C("47593b"), C("4a3a34"), C("5d4232")
 H = {"macrodetails/caucasian-female-young": 1, "macrodetails/universal-female-young-averagemuscle-averageweight": 1,
     "macrodetails/proportions/female-young-averagemuscle-averageweight-idealproportions": .5}
 
@@ -51,10 +51,16 @@ def habille():
     a.bourse(68, r=(.028, .042, .046))
     a.baudrier(CUIR)
     a.tete("visage_roublard.png", np.array([[28, 42], [45, 41.5], [35, 53.5], [37, 58.5], [40, 67.5], [62, 47]]) * 8, C("dda681"), cote=1)
-    a.cheveux(C("3a2820"), (.60, .40, .10, -.45, -.75, -.9, -.9, -.95, -1.0), .9, cotes=.010, degage=False)
+    a.cheveux(C("3a2820"), (.60, .40, .10, -.45, -.75, -.9, -.9, -.95, -1.0), .35, cotes=.010, degage=False)
     a.capuche(VERT)
     a.echarpe(VERT * .92, ((.135, .118, .000, .032, .2), (.112, .104, .034, .026, 1.7)))
-    a.mantelet("mantelet", lambda p, t, th: patine(p, VERT, 12, .2) * np.where(t > .90, .65, 1)[:, None], .27, nv=9)
+    def plis(v, u):
+        c = patine(v, VERT, 12, .2)
+        c[(a.zt[u] < .565) & (a.estbras[u] < .5)] *= .75
+        return c
+    b = np.maximum(a.bras["l"] * (a.wb["l"] > .3), a.bras["r"] * (a.wb["r"] > .3))
+    th = np.arctan2(a.VT[:, 0], -a.VT[:, 1])
+    a.haut("mantelet", plis, manches=.27, bas=.545, cou=.735, h=.050 - .012 * doux(.0, .3, b) + .008 * np.sin(th * 7 + a.VT[:, 2] * 30), plis=.012, liss=7, ep=.012, frequence=11)
     dague(a)
     a.arc(1.10)
     a.fleche()
@@ -68,4 +74,4 @@ class SesGestes(Archer):
     REPOS_BOUCLIER = {}
 
     def attaque(s, t):
-        return s.serre(s.C2.pose("Sword_Regular_A", np.interp(t, [0, .08, .20, .27, .33, .45, .60, .85], [0, .05, .15, .22, .28, .36, .43, .43])))
+        return s.sur_place(s.serre(s.C2.pose("Sword_Regular_A", np.interp(t, [0, .08, .20, .27, .33, .45, .60, .85], [0, .05, .15, .22, .28, .36, .43, .43]))))

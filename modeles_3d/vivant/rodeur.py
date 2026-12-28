@@ -12,9 +12,9 @@ def feuillage(p, t=None, x=None, taches=True):
     """Vert mousse, tache de feuilles claires et rousses."""
     c = patine(p, VERT, 8, .25)
     if taches:
-        a, b = bruit(p * 17 + 3, 2), bruit(p * 19 + 40, 2)
-        c = np.where((a > .28)[:, None], C("92993f"), c)
-        c = np.where((b > .36)[:, None], C("8a5a2e"), c)
+        a, b = bruit(p * 27 + 3, 2), bruit(p * 29 + 40, 2)
+        c = c * (1 - .55 * doux(.22, .32, a))[:, None] + C("8b9247") * (.55 * doux(.22, .32, a))[:, None]
+        c = c * (1 - .50 * doux(.34, .42, b))[:, None] + C("80602f") * (.50 * doux(.34, .42, b))[:, None]
     if t is not None:
         c = c * (1.05 - .25 * doux(.5, 0, t))[:, None]
     return c

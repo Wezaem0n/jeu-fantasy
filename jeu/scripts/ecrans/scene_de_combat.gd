@@ -19,16 +19,18 @@ const EVENEMENTS_MAX := 60
 const PAS := 0.13
 const DEPLACEMENT_MAX := 0.8
 ## Un personnage 3D marche moins vite qu'un pion ne glisse : on doit voir ses pas.
-const PAS_3D := 0.2
-const DEPLACEMENT_MAX_3D := 1.8
+const PAS_3D := 0.3
+const DEPLACEMENT_MAX_3D := 2.0
+## Hauteur d'un personnage 3D dans le combat, en cases.
+const HAUTEUR_3D := 1.9
 ## Entre le début d'un coup et le moment où il porte, puis avant l'événement suivant.
-const AVANT_L_IMPACT := 0.4
+const AVANT_L_IMPACT := 0.34
 const APRES_LES_DEGATS := 0.32
 const APRES_UNE_CHUTE := 0.45
 ## Un monstre abattu se défait en particules : le temps d'en voir l'essentiel.
 const PENDANT_LA_DISPARITION := 0.5
 ## Dans un geste de contact, l'instant où la lame part ; dans un geste de sort, où il part.
-const DEPART_DE_LA_LAME := 0.2
+const DEPART_DE_LA_LAME := 0.22
 const DUREE_TEXTE := 0.9
 ## Les attaques sans arme d'une bête laissent trois griffures ; les autres, l'arc d'une lame.
 const _GRIFFES: Array[String] = ["griffe", "morsure", "crocs", "serre", "bec", "déchir", "défense", "piqûre"]
@@ -140,6 +142,17 @@ func a_disparu(c: Combattant) -> bool:
 
 func ligne(c: Combattant) -> int:
 	return _montre(c)["ligne"]
+
+
+## Fait respirer les personnages 3D au repos ; true si une image a changé.
+func respirer(delta: float) -> bool:
+	var change := false
+	for m: Dictionary in _montres.values():
+		if m["geste"] == "repos" and m["pv"] > 0:
+			var avant := Personnage3D.image_a("repos", m["temps"])
+			m["temps"] += delta
+			change = change or Personnage3D.image_a("repos", m["temps"]) != avant
+	return change
 
 
 ## La colonne de la planche d'un personnage 3D ; à 0 PV, il reste couché.
@@ -314,17 +327,17 @@ func _commencer_la_marche(c: Combattant, m: Dictionary, e: Dictionary) -> void:
 		longueur += points[i - 1].distance_to(points[i])
 	if is_zero_approx(longueur):
 		return
-	var en_3d := Personnage3D.planche_de(c.personnage) != null
+	var planche := Personnage3D.planche_de(c.personnage)
 	m["geste"] = "marche"
 	m["temps"] = 0.0
-	_en_cours = {"id": c.id, "points": points, "longueur": longueur, "temps": 0.0,
-		"duree": minf(DEPLACEMENT_MAX_3D, longueur * PAS_3D) if en_3d else minf(DEPLACEMENT_MAX, longueur * PAS)}
+	_en_cours = {"id": c.id, "points": points, "longueur": longueur, "temps": 0.0, "planche": planche,
+		"duree": minf(DEPLACEMENT_MAX_3D, longueur * PAS_3D) if planche else minf(DEPLACEMENT_MAX, longueur * PAS)}
 
 
 func _continuer_le_pas(delta: float) -> void:
 	var m: Dictionary = _montres[_en_cours["id"]]
 	_en_cours["temps"] += delta
-	m["temps"] += delta
+	m["temps"] += Personnage3D.temps_de_marche(_en_cours["planche"], _en_cours["longueur"] * delta / _en_cours["duree"], HAUTEUR_3D)
 	var points: PackedVector2Array = _en_cours["points"]
 	var part := clampf(_en_cours["temps"] / _en_cours["duree"], 0.0, 1.0)
 	if part >= 1.0:

@@ -3,7 +3,7 @@
     python3 planche.py magicien               tout faire (environ 8 minutes sur 4 coeurs)
     python3 planche.py magicien tir chute     reprendre seulement ces gestes
     python3 planche.py magicien ranger        ranger les photos deja prises
-    python3 planche.py magicien apercu        une image de ses positions, pour juger
+    python3 planche.py magicien panneau "Le Magicien"   une image de ses positions, pour juger
 """
 import importlib, json, os, pickle, subprocess, sys
 from multiprocessing import Pool
@@ -45,13 +45,36 @@ class Studio:
             s.S.bouge(p.nom, peau(p.v, p.W, a.NOMS, a.OS, M) if ou is True else ou if isinstance(ou, np.ndarray) else (p.v - ou[2]) @ ou[0].T + ou[1])
         for n, v in nappes.items():
             s.S.bouge(n, v)
+        s.flamme = s.g.volutes(geste, t, M) if hasattr(s.g, "volutes") else None
+
+    def volutes(s, x, prof, x0, y0):
+        """Peint par-dessus des rubans de flamme : des touches douces qui s'additionnent, cachees par ce qui passe devant."""
+        axes, H, W = s.S._axes, *x.shape[:2]
+        p = (s.flamme[:, :3] - s.S._centre)
+        q = p @ axes[:, :2] / s.S.metres * s.taille + [s.taille / 2, s.taille / 2]
+        u, v = q[:, 0] - x0 / FINESSE, s.taille - q[:, 1] - y0 / FINESSE
+        loin, r = 8 - p @ axes[:, 2], s.flamme[:, 3] / s.S.metres * s.taille
+        Y, X = np.mgrid[0:H, 0:W]
+        prof = prof[:H * FINESSE:FINESSE, :W * FINESSE:FINESSE]
+        d = np.zeros((H, W))
+        for a, b, l, e, f in zip(u, v, loin, r, s.flamme[:, 4]):
+            m = int(e * 2.6 + 2)
+            z = np.s_[max(0, int(b) - m):max(0, int(b) + m + 1), max(0, int(a) - m):max(0, int(a) + m + 1)]
+            d[z] = np.maximum(d[z], f * np.exp(-((X[z] - a) ** 2 + (Y[z] - b) ** 2) / (e * e)) * (prof[z] > l - .02))
+        al = (.62 * doux(.12, .55, d) + .30 * doux(.6, .95, d))[..., None]
+        c = np.array([.42, .20, .66]) * (1 - doux(.35, .9, d))[..., None] + np.array([.84, .62, 1.]) * doux(.35, .9, d)[..., None]
+        A = al + x[..., 3:] * (1 - al)
+        return np.dstack([(c * al + x[..., :3] * x[..., 3:] * (1 - al)) / np.maximum(A, 1e-4), A])
 
     def photo(s, ligne, haut=HAUT, el=30, trait=1.4):
         """ligne : 0 = vers la droite de l'ecran, puis sens horaire."""
         s.S.vue((270 + 45 * ligne) % 360, el, (0, 0, s.g.SOL + haut))
-        x0, y0, _, _ = s.S.cadre()
-        x = dessine(*s.S.passes(str(TEMP / f"_{os.getpid()}.exr")), s.S.matieres, f=FINESSE, trait=trait)
+        x0, y0, _, _ = s.S.cadre(14 if s.flamme is None else 14 + int(.5 * s.taille * FINESSE / s.S.metres))
+        p = s.S.passes(str(TEMP / f"_{os.getpid()}.exr"))
+        x = dessine(*p, s.S.matieres, f=FINESSE, trait=trait)
         x[..., :3] *= np.maximum(x[..., :3].max(-1, keepdims=True), 1e-3) ** (CLARTE - 1)
+        if s.flamme is not None:
+            x = s.volutes(x, p[2], x0, y0)
         im = Image.new("RGBA", (s.taille, s.taille))
         im.paste(Image.fromarray((x.clip(0, 1) * 255).round().astype("uint8"), "RGBA"), (x0 // FINESSE, y0 // FINESSE))
         return im
@@ -81,18 +104,33 @@ def prepare(nom, gestes):
     return r
 
 
-def apercu(nom, choix=(("repos", 0, 2), ("repos", 0, 1), ("repos", 0, 6), ("marche", 4, 0), ("marche", 12, 3), ("attaque", 2, 1), ("attaque", 4, 0),
-        ("attaque", 5, 2), ("tir", 2, 0), ("tir", 3, 1), ("touche", 2, 1), ("chute", 11, 1)), taille=330, colonnes=6, sortie=None):
-    """Quelques positions en grand, pour juger."""
+POSITIONS = (("Au repos, de face", "repos", 0, 2), ("Au repos", "repos", 6, 1), ("De profil", "repos", 0, 0), ("De dos", "repos", 0, 6),
+    ("Marche, 1", "marche", 0, 1), ("Marche, 2", "marche", 4, 1), ("Marche, 3", "marche", 8, 1), ("Marche, 4", "marche", 12, 1),
+    ("Attaque, l'élan", "attaque", 1, 1), ("Attaque, le coup", "attaque", 4, 1), ("Attaque, la suite", "attaque", 6, 1), ("Attaque, de profil", "attaque", 4, 0),
+    ("À distance, il vise", "tir", 2, 1), ("À distance, de profil", "tir", 3, 0), ("Touché", "touche", 2, 1), ("À terre", "chute", 11, 1))
+
+
+def panneau(nom, titre=None, case=500, colonnes=4):
+    """Le panneau des positions d'un heros, a la meme echelle partout."""
+    from PIL import ImageDraw, ImageFont
     poses = pickle.load(open(TEMP / f"{nom}.pkl", "rb"))
-    st = Studio(*heros(nom), 2 * taille, taille / 1.45, 10)
-    n = -(-len(choix) // colonnes)
-    O = Image.new("RGB", (colonnes * taille, n * taille * 5 // 4), (118, 124, 92))
-    for k, (g, i, l) in enumerate(choix):
+    st = Studio(*heros(nom), 1000, 212, 14)
+    police = lambda n, t: ImageFont.truetype(str(SORTIE.parents[1] / f"polices/{n}.ttf"), t)
+    n, haut = -(-len(POSITIONS) // colonnes), 90
+    O = Image.new("RGB", (colonnes * case, haut + n * (case + 40)), (62, 66, 50))
+    d = ImageDraw.Draw(O)
+    d.text((colonnes * case / 2, haut / 2), titre or nom, (236, 220, 184), police("Almendra-700", 52), anchor="mm")
+    for k, (texte, g, i, l) in enumerate(POSITIONS):
         st.pose(g, poses[g][i])
-        im = st.photo(l, trait=2.2).crop((taille // 2, taille // 4, taille // 2 + taille, taille // 4 + taille * 5 // 4))
-        O.paste(im, (k % colonnes * taille, k // colonnes * taille * 5 // 4), im)
-    O.save(sortie or TEMP / f"apercu_{nom}.png")
+        im = st.photo(l, trait=2.4)
+        im = im.crop(im.getbbox())
+        if im.width > case - 16 or im.height > case - 16:
+            im.thumbnail((case - 16, case - 16), Image.LANCZOS)
+        x, y = k % colonnes * case, haut + k // colonnes * (case + 40)
+        d.rectangle((x + 4, y + 4, x + case - 4, y + case + 34), fill=(118, 124, 92))
+        d.text((x + case / 2, y + case + 14), texte, (40, 34, 26), police("AlegreyaSans-700", 26), anchor="mm")
+        O.paste(im, (x + (case - im.width) // 2, y + case - 14 - im.height), im)
+    O.save(TEMP / f"panneau_{nom}.png")
 
 
 def range_(nom):
@@ -119,7 +157,8 @@ def range_(nom):
         planche.paste(im, place[n])
         decoupe.append([*place[n], im.width, im.height, round(gx - pieds[0], 1), round(gy - pieds[1], 1)])
     planche.save(SORTIE / f"{nom}.webp", quality=94, method=4)
-    json.dump({"cote": COTE, "images": decoupe}, open(SORTIE / f"{nom}.json", "w"), separators=(",", ":"))
+    foulee = 1.14 * heros(nom)[1].C1.ech / 1.048                            # celle du Guerrier, a la longueur de ses jambes
+    json.dump({"cote": COTE, "foulee": round(foulee, 3), "images": decoupe}, open(SORTIE / f"{nom}.json", "w"), separators=(",", ":"))
     print(nom, planche.size, len(images))
 
 
@@ -127,9 +166,10 @@ if __name__ == "__main__":
     nom, *suite = sys.argv[1:]
     if suite[:1] == ["--part"]:
         photographie(nom, int(suite[1]), int(suite[2]), suite[3:])
-    elif suite == ["apercu"]:
-        prepare(nom, list(TEMPS))
-        apercu(nom)
+    elif suite[:1] == ["panneau"]:
+        if not (TEMP / f"{nom}.pkl").exists():
+            prepare(nom, list(TEMPS))
+        panneau(nom, *suite[1:])
     else:
         if suite != ["ranger"]:
             choix = suite or list(TEMPS)

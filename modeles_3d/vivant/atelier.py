@@ -51,8 +51,9 @@ def ensemble(*vf):
 
 class Tissu:
     """Une nappe a simuler : `accroche` points de depart de chaque fil restent cousus au corps."""
-    def __init__(s, nom, p, nu, nv, ferme, W, col, mat, uv=None, accroche=1, os_=None, **reglages):
+    def __init__(s, nom, p, nu, nv, ferme, W, col, mat, uv=None, accroche=1, os_=None, sur=None, **reglages):
         s.nom, s.p, s.nu, s.nv, s.ferme, s.W, s.col, s.mat, s.uv, s.os = nom, p, nu, nv, ferme, W, col, mat, uv, os_
+        s.sur = sur                     # nom de l'etoffe portee en dessous
         s.fixes = np.concatenate([np.arange(nu) * nv + k for k in range(accroche)])
         s.F, s.reglages = grille(nu, nv, ferme), reglages
 
@@ -247,8 +248,8 @@ class Atelier:
         X, f, _ = s.coque((s.wb[c] > .5) & (s.av[c] > -.14) & (s.av[c] < .12), d, 3)
         s.ajoute("coude_" + c, X[:, :3], f, X[:, 3:], patine(X[:, :3], col, 20, .2), "tissu")
 
-    def epaulieres(s, col=ACIER, mat="acier", taille=1., lames=3, bord=None):
-        """Des lames qui se recouvrent, de l'epaule au milieu du bras."""
+    def epaulieres(s, col=ACIER, mat="acier", taille=1., lames=3, bord=None, motif=None):
+        """Des lames qui se recouvrent, de l'epaule au milieu du bras. motif(lame, le long, autour) : gravure claire."""
         for c in "lr":
             g = 1 if c == "l" else -1
             a, b = s.J("upperarm_" + c), s.J("lowerarm_" + c)
@@ -257,7 +258,7 @@ class Atelier:
             fr = np.cross(ax, de) * g
             for k in range(lames):
                 q0, q1, r0, r1 = ((-.27, .235, .070, .123), (.10, .36, .110, .115), (.25, .50, .104, .108))[k]
-                nu, nv = 40, 12
+                nu, nv = (110, 48) if motif and k == 0 else (40, 12)
                 th, w = np.meshgrid(np.linspace(-1.72, 1.72, nu), np.linspace(0, 1, nv), indexing="ij")
                 r = (r0 + (r1 - r0) * (np.sin(w * np.pi / 2) if k == 0 else w)) * taille * s.k ** .5
                 q = q0 + (q1 - q0) * w - (.10 * (th / 1.72) ** 2 * w if k == 0 else 0)
@@ -271,6 +272,9 @@ class Atelier:
                 if bord is not None:
                     w2, t2 = np.r_[w.ravel(), w.ravel()], np.abs(np.r_[th.ravel(), th.ravel()])
                     cl = np.where(((w2 > .8) | (t2 > 1.52))[:, None], patine(X, bord, 16, .15), cl)
+                if motif is not None:
+                    q = motif(k, np.r_[w.ravel(), w.ravel()], np.r_[th.ravel(), th.ravel()])
+                    cl[q] = np.minimum(cl[q] * 1.75, 1)
                 s.ajoute(f"epaule{k}_{c}", X, f, W, cl, mat)
 
     # --- ceintures
@@ -352,50 +356,83 @@ class Atelier:
             v += .004 * bruit(v * 40 + i * 9, 2)[:, None]
             s.ajoute(f"{nom}{i}", v, f, {"spine_03": .8, "neck_01": .2}, patine(v, col * (1.05 - .08 * i), 12, .2, i), "tissu")
 
+    def fourrure(s, col, rangs=((.150, .130, -.030, .062), (.128, .112, .010, .055), (.102, .096, .042, .045)), nom="fourrure"):
+        """Un col de poils : des meches courtes qui rayonnent autour du cou."""
+        base, vf, cl, r = s.J("neck_01"), [], [], np.random.RandomState(5)
+        for i, (rx, ry, h, L) in enumerate(rangs):
+            for a in np.arange(84) / 84 * 2 * np.pi + i * .04:
+                a += r.uniform(-.04, .04)
+                d = np.array([np.sin(a), -np.cos(a), 0])
+                o = base + d * [rx * s.k, ry * s.k, 0] + [0, 0, h - .030 * np.cos(a) - .012]
+                u = np.linspace(0, 1, 6)[:, None]
+                l = L * r.uniform(.8, 1.3)
+                p = o - d * .035 + d * (u * (l + .035)) + np.array([0, 0, 1.]) * (.018 * np.sin(u * 2.6) - .55 * l * u ** 2) + np.cross(d, [0, 0, 1.]) * u ** 2 * r.uniform(-.025, .025)
+                e = (.0125 * (1 - u[:, 0]) ** .7 + .001) * (L / .055)
+                k = np.arange(6) / 6 * 2 * np.pi
+                v, f = balaye(p, np.stack([np.cos(k) * e[:, None], np.sin(k) * e[:, None] * .6], -1), False, [0, 0, 1.])
+                vf.append((v, f))
+                cl.append(col * (r.uniform(.72, 1.15) + .35 * np.repeat(u[:, 0], 6))[:, None])
+        v, f = ensemble(*vf)
+        s.ajoute(nom, v, f, {"spine_03": .8, "neck_01": .2}, np.concatenate(cl), "cheveux")
+
     def fibule(s, x=.092, y=-.135, dz=-.062, col=C("c3c1b6"), r=1.):
         q = np.array([x * s.k, y, s.J("neck_01")[2] + dz])
         v, f = cylindre([(-.02, .027 * r), (0, .026 * r), (.012, .022 * r), (.018, .014 * r), (.02, .001)], 20)
         s.ajoute("fibule", np.c_[v[:, 0], -v[:, 2], v[:, 1]] + q, f, "spine_03", col, "acier")
 
-    def capuche(s, col, ouverture=.62, doublure=None):
-        """Capuche relevee : une coque autour du crane, ouverte devant, qui descend sur les epaules."""
-        h, som, base = s.J("head"), s.som, s.J("neck_01")
-        n, m = 48, 26
-        a = np.linspace(-1, 1, n) * (np.pi - ouverture)       # tour, 0 = derriere
-        w = np.linspace(0, 1, m)                               # du sommet vers les epaules
-        c = np.array([0, som[1] + .015, (s.ze + som[2]) / 2 - .02])
-        R = np.interp(w, [0, .12, .3, .5, .68, .82, 1], [.004, .072, .122, .136, .124, .138, .20]) * s.tete_k
-        Z = np.interp(w, [0, .12, .3, .5, .68, .82, 1], [.168, .150, .070, -.045, -.150, -.205, -.262]) * s.tete_k
+    def capuche(s, col, ouverture=.92):
+        """Capuche relevee : une coque qui suit le crane, ouverte en ovale sur le visage, rentree dans les plis du cou."""
+        som, n, m = s.som, 56, 30
+        w = np.linspace(0, 1, m)                               # du sommet vers le cou
+        a = np.linspace(-1, 1, n)                              # tour, 0 = derriere
+        c = np.array([0, som[1] + .012, s.ze])
+        k = [0, .08, .2, .35, .5, .65, .8, 1]
+        R, Z = np.interp(w, k, [.004, .062, .102, .126, .133, .127, .112, .104]) * s.tete_k, np.interp(w, k, [.158, .154, .124, .064, -.004, -.066, -.118, -.160]) * s.tete_k
+        R, Z = (np.convolve(np.r_[x[:1], x[:1], x, x[-1:], x[-1:]], np.ones(5) / 5, "valid") for x in (R, Z))
+        R[0] = .001
+        O = ouverture * doux(.14, .34, w) * (1 - .62 * doux(.55, .95, w))        # demi-angle ouvert devant
         A, W_ = np.meshgrid(a, w, indexing="ij")
-        r = R[None] * (1 + .05 * np.sin(A * 5 + W_ * 6) * W_)
-        devant = np.abs(A) / (np.pi - ouverture)
-        x = np.sin(A) * r
-        y = np.cos(A) * r * 1.10 - .055 * doux(.75, 1, devant) * doux(.1, .3, W_) * (1 - W_ * .4)
-        pointe = np.exp(-((W_ - .1) / .12) ** 2) * np.exp(-(A / 1.) ** 2)
-        v = np.stack([x, y + .035 * pointe, Z[None] + .012 * pointe + .014 * np.sin(A * 3) * W_], -1).reshape(-1, 3) + c
-        v += .004 * bruit(v * 30, 2)[:, None]
-        X, f = epais(v, grille(n, m), .008)
-        t = np.r_[W_.ravel(), W_.ravel()]
-        k = doux(.55, .95, t)[:, None]
+        T = A * (np.pi - O[None])
+        bord = doux(.80, 1, np.abs(A)) * doux(.10, .22, W_)
+        r = R[None] * (1 + .03 * np.sin(T * 5 + W_ * 6) * W_ + .05 * bord)
+        y = np.cos(T) * r * 1.08 - (.034 * bord + .030 * np.exp(-((W_ - .2) / .12) ** 2) * doux(.6, 1, np.abs(A))) * s.tete_k
+        pointe = np.exp(-((W_ - .16) / .12) ** 2) * np.exp(-(T / 1.1) ** 2)
+        v = np.stack([np.sin(T) * r, y + .030 * pointe, Z[None] - .004 * np.sin(T * 4) * W_], -1).reshape(-1, 3) + c
+        v += (.003 * bruit(v * 26, 2) * doux(.10, .35, W_.ravel()))[:, None]
+        X, f = epais(v, grille(n, m), .009)
+        t, q = np.r_[W_.ravel(), W_.ravel()], np.r_[np.abs(A).ravel(), np.abs(A).ravel()]
+        k = doux(.62, 1., t)[:, None]
         cl = patine(X, col, 12, .2)
-        cl[len(v):] *= .55
-        ourlet = np.r_[devant.ravel(), devant.ravel()] > .955
-        cl[ourlet] *= .8
-        s.ajoute("capuche", X, f, s.os_seul("head", len(X)) * (1 - k) + s.os_seul({"spine_03": .7, "neck_01": .3}, len(X)) * k, cl, "tissu")
+        cl[len(v):] *= .5
+        cl[(q > .95) & (t > .15)] *= .8
+        s.ajoute("capuche", X, f, s.os_seul("head", len(X)) * (1 - k) + s.os_seul({"spine_03": .5, "neck_01": .5}, len(X)) * k, cl, "tissu")
 
-    def col_montant(s, col, haut=.095, ouverture=.75, evase=.5, mat="cuir", bord=None):
-        base, n, m = s.J("neck_01"), 40, 9
-        a = np.linspace(-1, 1, n) * (np.pi - ouverture)
-        A, w = np.meshgrid(a, np.linspace(0, 1, m), indexing="ij")
-        r = (.088 + haut * evase * w * (.6 + .4 * np.abs(A) / np.pi)) * s.k
-        v = np.stack([np.sin(A) * r, np.cos(A) * r * 1.02 + .005, w * haut * (1.05 - .25 * (np.abs(A) / np.pi) ** 2) - .03 - .035 * doux(1.2, 2.6, np.abs(A))], -1).reshape(-1, 3) + base
-        X, f = epais(v, grille(n, m), .007)
+    def devant(s, x, h, d=0.):
+        """Un point pose sur la poitrine : x, hauteur (du corps de reference), distance a la peau."""
+        if not hasattr(s, "_devant"):
+            q = s.VT[(s.NT[:, 1] < -.15) & (s.estbras < .35)]
+            s._devant = cKDTree(q[:, [0, 2]]), q[:, 1]
+        z = s.z(h)
+        l, i = s._devant[0].query(np.stack([x, z], -1), k=8)
+        p = 1 / (l + .004)
+        return np.stack([x, (s._devant[1][i] * p).sum(-1) / p.sum(-1) - d, z], -1)
+
+    def col_montant(s, col, dedans=None, haut=.105, ouverture=.80, evase=.55, mat="cuir", bord=None):
+        """Grand col dresse, ouvert devant : ses pointes s'ecartent du visage."""
+        base, n, m = s.J("neck_01"), 48, 12
+        A, w = np.meshgrid(np.linspace(-1, 1, n) * (np.pi - ouverture), np.linspace(0, 1, m), indexing="ij")
+        av = doux(1.0, np.pi - ouverture, np.abs(A))                             # 1 = les pointes, devant
+        r = (.092 + haut * evase * w ** 1.4 * (.45 + .55 * av)) * s.k ** .5
+        z = w * haut * (1. + .12 * av) - .020 - .070 * av * (1 - .35 * w)
+        v = np.stack([np.sin(A) * r * 1.04, np.cos(A) * r * 1.06 + .008 - .012 * av, z], -1).reshape(-1, 3) + base
+        X, f = epais(v, grille(n, m), .008)
         cl = patine(X, col, 14, .15)
+        if dedans is not None:
+            cl[len(v):] = patine(X[len(v):], dedans, 14, .15)
         if bord is not None:
-            t = np.r_[w.ravel(), w.ravel()]
-            q = np.abs(np.r_[A.ravel(), A.ravel()])
-            cl = np.where(((t > .86) | (q > (np.pi - ouverture) * .93))[:, None], bord, cl)
-        s.ajoute("col", X, f, {"spine_03": .6, "neck_01": .4}, cl, mat)
+            t, q = np.r_[w.ravel(), w.ravel()], np.abs(np.r_[A.ravel(), A.ravel()])
+            cl[(t > .90) | (q > (np.pi - ouverture) * .955)] = bord
+        s.ajoute("col", X, f, {"spine_03": .7, "neck_01": .3}, cl, mat)
 
     # --- tete
 
@@ -475,7 +512,10 @@ class Atelier:
         lo = doux(0, .03, cKDTree(q[np.unique(bords(f))]).query(q)[0])
         dessus, avant, dos = doux(.45, 1., hz), doux(-.02, -.10, (q[:, 1] - som[1]) / g), doux(1.5, 2.3, np.abs(th))
         fil = q[:, 0] * 60 / g * dessus + th * 11 * (1 - dessus) + q[:, 1] * (4 if arriere else 22) / g * dessus
-        meche = np.abs((fil + 1.3 * bruit(q * [30, 14, 14] / g, 2)) % 1 - .5) * 2
+        if arriere:                     # peignes en arriere : tout converge vers la nuque
+            c = q - [0, som[1] + .015, ze + .010 * g]
+            fil = np.arctan2(np.abs(c[:, 0]), c[:, 1] * .50 + c[:, 2] * .87) * 8.5
+        meche = np.abs((fil + (.5 if arriere else 1.3) * bruit(q * [30, 14, 14] / g, 2)) % 1 - .5) * 2
         e = (.006 + .020 * dessus + .016 * avant * dessus + .004 * (1 - dessus)) * (.35 + .65 * lo) * volume + .011 * (meche - .5) * lo * volume ** .5
         o = q + n * (e * g)[:, None]
         if arriere:
@@ -488,6 +528,26 @@ class Atelier:
         k = (bas * dos * min(1, nuque / .12))[:, None]
         W = X[:, 3:] * (1 - .5 * k) + s.os_seul({"neck_01": .5, "spine_03": .5}, len(o)) * .5 * k
         s.ajoute("cheveux", o, f, W, col * (.55 + .75 * meche + .18 * bruit(q * 40, 2))[:, None], mat)
+
+    def meches(s, liste, col, r=.027, nom="meches"):
+        """Des meches libres : (angle autour du crane, 0 = devant ; hauteur, 0 = yeux, 1 = sommet ; longueur ; decalage ; ecart)."""
+        q = s._crane[0][:, :3]
+        g, H, cy = s.tete_k, s.som[2] - s.ze, s.som[1] + .012
+        th, hz = np.arctan2(q[:, 0], -(q[:, 1] - cy)), (q[:, 2] - s.ze) / H
+        vf, cl = [], []
+        for i, (a, h, L, dec, ecart) in enumerate(liste):
+            j = np.argmin(((th - a + np.pi) % (2 * np.pi) - np.pi) ** 2 + (hz - h) ** 2)
+            d = U(np.array([np.sin(a), -np.cos(a), 0]))
+            c = np.array([np.cos(a), np.sin(a), 0])
+            u = np.linspace(0, 1, 12)[:, None]
+            p = q[j] + d * (.006 + (.012 + ecart) * np.sin(u * 2.4)) * g + c * dec * u ** 1.5 * g + np.array([0, 0, 1.]) * (.012 * np.sin(u * np.pi) - L * u ** 1.25) * g
+            e = r * g * np.sin(np.pi * np.clip(.25 + .75 * u[:, 0], 0, 1)) ** .7 + .0008
+            k = np.arange(8) / 8 * 2 * np.pi
+            v, f = balaye(p, np.stack([np.cos(k) * e[:, None], np.sin(k) * e[:, None] * .26], -1), False, d)
+            vf.append((v, f))
+            cl.append(col * (.75 + .5 * np.tile(np.abs(np.sin(k)), 12) + .2 * np.sin(i * 7.))[:, None])
+        v, f = ensemble(*vf)
+        s.ajoute(nom, v, f, "head", np.concatenate(cl), "cheveux")
 
     def barbe(s, col, longueur=.02, volume=.014, haut=-.35, joues=1.5, W=None):
         """Barbe fournie : la peau du bas du visage gonflee en meches et tiree vers le bas."""
@@ -511,6 +571,54 @@ class Atelier:
         o[:, 2] -= longueur * bas * (.75 + .4 * meche)
         o[:, 1] -= longueur * .22 * bas
         s.ajoute("barbe", o, f, X[:, 3:], col * (.55 + .75 * meche + .18 * bruit(q * 40, 2))[:, None], "cheveux")
+
+    def moustache(s, col, L=.075, r=.013):
+        """Deux touffes qui partent sous le nez et retombent de chaque cote de la bouche."""
+        g, b, z = s.tete_k, s.bouche, s.nez
+        o = np.array([0, b[1] - .004 * g, b[2] + (z[2] - b[2]) * .52])
+        vf, cl = [], []
+        for c in (1, -1):
+            for i, (dx, dz) in enumerate(((1., 1.), (.82, .72), (.62, 1.25))):
+                u = np.linspace(0, 1, 14)[:, None]
+                p = o + np.c_[c * (.003 + dx * L * .62 * u ** .8), -.010 * np.sin(u * np.pi) + .050 * u ** 2 - .004 * i, .006 * np.sin(u * 3) - dz * L * u ** 1.9] * g
+                e = r * g * np.sin(np.pi * np.clip(.22 + .78 * u[:, 0], 0, 1)) ** .8 + .0008
+                k = np.arange(8) / 8 * 2 * np.pi
+                v, f = balaye(p, np.stack([np.cos(k) * e[:, None], np.sin(k) * e[:, None]], -1), False, [0, -1., 0])
+                vf.append((v, f))
+                cl.append(col * (.7 + .55 * np.tile(np.abs(np.sin(k)), 14))[:, None])
+        v, f = ensemble(*vf)
+        s.ajoute("moustache", v, f, "head", np.concatenate(cl), "cheveux")
+
+    def hache(s, L=.62, col=FER, bord=None, manche=C("4d3324"), taille=1.):
+        """Hache de guerre : un grand tranchant en croissant, une pointe derriere."""
+        s.tenue = t = s.poing("r", penche=.10)
+        haut = L * .72
+        v, f = s.tige(t, np.linspace(-L * .32, haut, 26), [s.rond(.0165 + .0018 * (k % 2) * (k < 12)) for k in range(26)])
+        s.ajoute("manche", v, f, "hand_r", patine(v, manche, 40, .3), "bois")
+        z = haut - .075 * taille
+        nu, nv = 14, 21
+        u, w = np.meshgrid(np.linspace(0, 1, nu), np.linspace(-1, 1, nv), indexing="ij")
+        x = (.012 + .165 * u - .030 * u * w ** 2) * taille                      # du manche vers le tranchant
+        h = z + w * np.interp(u, [0, .25, .6, 1], [.034, .040, .078, .135]) * taille - .022 * u ** 2 * taille
+        e = np.interp(u, [0, .75, .90, 1], [.017, .010, .007, .0008]) * taille
+        o, a, l, p = t
+        face = lambda g: (o + a * h[..., None] + l * x[..., None] + p * (g * e)[..., None]).reshape(-1, 3)
+        F = grille(nu, nv)
+        v = np.r_[face(1), face(-1)]
+        N = nu * nv
+        tour_ = np.r_[np.arange(nv), np.arange(1, nu) * nv + nv - 1, N - 2 - np.arange(nv - 1), np.arange(nu - 2, 0, -1) * nv]
+        f = np.r_[F, F[:, ::-1] + N, np.c_[tour_, np.roll(tour_, -1), np.roll(tour_, -1) + N, tour_ + N]]
+        cl = patine(v, col, 30, .12)
+        uu, ww = np.r_[u.ravel(), u.ravel()], np.r_[w.ravel(), w.ravel()]
+        cl[uu < .72] *= .62
+        if bord is not None:
+            cl[(uu < .72) & ((np.abs(uu - .66) < .05) | (np.abs(ww) > .86))] = bord
+        s.ajoute("tranchant", v, f, "hand_r", cl, "acier")
+        q = [s.tige((o + a * z, -l, a, p), [-.03 * taille, .02 * taille, .085 * taille], [np.array([[-j, -i], [j, -i], [j, i], [-j, i]]) for j, i in ((.040 * taille, .024 * taille), (.036 * taille, .022 * taille), (.002, .001))]),
+            s.tige(t, [haut - .005, haut, haut + .045 * taille], [s.rond(x) for x in (.018, .022, .001)])]
+        v, f = ensemble(*q)
+        s.ajoute("douille", v, f, "hand_r", patine(v, bord if bord is not None else col, 30, .15), "acier")
+        s.arme = ("manche", "tranchant", "douille")
 
     def tresse(s, nom, pts, r, col, W, bague=None, n=None):
         """Une natte le long de pts : des meches qui se croisent."""
@@ -639,7 +747,7 @@ class Atelier:
         s.jet = ("hampe", "fer")
 
     def arc(s, L=1.36, bois=C("6e4c33"), nom="arc"):
-        """Arc droit dans le plan (y, z), poignee a l'origine, tir vers -y ; la corde se pose a part (voir gestes)."""
+        """Arc droit dans le plan (y, z), poignee a l'origine, tir vers -y ; la corde se pose a part (voir archer.py)."""
         u = np.linspace(-1, 1, 41)
         x = np.abs(u)
         p = np.c_[np.zeros(41), -.035 + .20 * x ** 1.9 - .10 * doux(.82, 1, x), u * L / 2]

@@ -386,6 +386,8 @@ func _construire_fin() -> void:
 func _cliquer(case_plan: Vector2i) -> void:
 	# Le jeu n'attend pas les animations : un clic les passe et joue tout de suite.
 	plan.passer_les_animations()
+	# La fiche de l'ennemi montrait l'état d'avant ce coup.
+	_cible.visible = false
 	var c := joue.heros_actif()
 	if c == null:
 		return

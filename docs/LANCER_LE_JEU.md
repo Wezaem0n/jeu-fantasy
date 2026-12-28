@@ -32,10 +32,10 @@ Les fois suivantes, il suffit de faire l'étape 2, puis d'ouvrir le projet dans 
 ## Jouer
 
 - **Menu :** **Nouvelle partie** pour créer ton héros, **Continuer** pour reprendre la dernière partie.
-- **Marcher :** clique sur une case de la carte. Le groupe avance pendant une action ; reclique pour continuer.
+- **Marcher :** clique sur une case de la carte. Le groupe y va tout seul, action après action. Clique sur ton groupe pour l'arrêter.
   - Les cases claires sont celles qu'on atteint en une action.
   - Une journée compte 4 actions.
-- **Bouger la carte :** clic droit maintenu et glissé, ou les flèches du clavier. La molette sert à zoomer.
+- **Bouger la carte :** clic gauche maintenu et glissé, deux doigts sur un pavé tactile, ou la souris au bord de l'écran. Molette, pincement ou boutons + et – pour zoomer.
 - **Agir :** le panneau de droite montre ce qu'on peut faire à l'endroit où l'on est : finir la journée, explorer, se reposer, inventaire, marchand, gouverner la ville, auberge, quêtes.
   - Un bouton gris n'est pas possible pour l'instant : passe la souris dessus pour savoir pourquoi.
 - **Combattre :** une rencontre ouvre le plan de combat. Tu peux jouer chaque tour, ou cliquer sur **L'IA finit le combat**. Ensuite, clique sur **Valider** pour revenir sur la carte.

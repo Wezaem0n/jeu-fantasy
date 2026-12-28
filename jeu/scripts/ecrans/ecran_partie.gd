@@ -12,8 +12,9 @@ extends Node
 ##
 ## Clavier : les touches de ReglagesJoueur (onglets, revenir sur le groupe) ; Échap ferme ce
 ## qui est ouvert, sinon ouvre le menu de pause.
-## Souris : clic gauche sur une case pour y marcher (une action ; recliquer pour
-## continuer), clic droit glissé ou flèches pour bouger la carte, molette pour zoomer.
+## Souris : clic gauche sur une case pour y marcher (le groupe continue tout seul, action après
+## action, tant que rien ne l'arrête) ; clic gauche glissé, deux doigts ou bord de l'écran pour
+## bouger la carte ; molette, pincement ou boutons pour zoomer (CameraCarte, GestesSouris).
 
 signal retour_au_menu
 
@@ -92,6 +93,16 @@ var _zone_caracteristiques: Control
 var _zone_chiffres: Control
 var _bouton_explications: Button
 var _depart: Vector2i
+## La case où le groupe se rend (coordonnées axiales), ou null.
+var _destination: Variant = null
+## Vrai quand la route s'est arrêtée d'elle-même (monstres en vue) : le joueur décide de la suite.
+var _route_en_pause: bool = false
+## Vrai entre l'appui et le relâchement du clic gauche sur la carte.
+var _appui_sur_la_carte: bool = false
+## La caméra suit la marche, sauf si le joueur regarde ailleurs.
+var _camera_suit: bool = true
+var _bouton_route: Button
+var _boutons_de_vue: HBoxContainer
 
 
 func ouvrir(modele_de_partie: ModelePartie) -> void:
@@ -122,12 +133,18 @@ func _construire() -> void:
 	_surbrillance = Surbrillance.new()
 	_monde.add_child(_surbrillance)
 	_pion = Heros.new()
-	_pion.a_avance.connect(func() -> void: _camera.centrer_sur(_pion.position))
+	_pion.a_avance.connect(func() -> void:
+		if _camera_suit:
+			_camera.centrer_sur(_pion.position))
+	_pion.est_arrive.connect(_continuer_la_route)
 	_monde.add_child(_pion)
 	_camera = CameraCarte.new()
 	_monde.add_child(_camera)
 	_camera.make_current()
 	_camera.zoom = Vector2(1.0, 1.0)
+	_camera.deplacee_par_le_joueur.connect(func() -> void:
+		_camera_suit = false
+		_info.visible = false)
 
 	_interface = CanvasLayer.new()
 	add_child(_interface)
@@ -169,6 +186,7 @@ func _construire() -> void:
 	_bouton_finir.offset_bottom = -28
 	_bouton_finir.pressed.connect(_finir_la_journee)
 	_interface.add_child(_bouton_finir)
+	_construire_les_boutons_de_la_carte()
 	_message = ThemeJeu.etiquette()
 	_message.anchor_left = 0.5
 	_message.anchor_right = 0.5
@@ -193,6 +211,40 @@ func _construire() -> void:
 	_calque_visite = CanvasLayer.new()
 	_calque_visite.layer = 3
 	add_child(_calque_visite)
+
+
+## Au-dessus de « Finir la journée » : reprendre la route. Au-dessus du groupe : zoomer et
+## revenir sur le groupe, sans clavier ni molette.
+func _construire_les_boutons_de_la_carte() -> void:
+	_bouton_route = ThemeJeu.bouton("", 19)
+	_bouton_route.anchor_left = 1.0
+	_bouton_route.anchor_right = 1.0
+	_bouton_route.anchor_top = 1.0
+	_bouton_route.anchor_bottom = 1.0
+	_bouton_route.offset_left = -330
+	_bouton_route.offset_right = -24
+	_bouton_route.offset_top = -158
+	_bouton_route.offset_bottom = -110
+	_bouton_route.visible = false
+	_bouton_route.pressed.connect(func() -> void:
+		if _destination != null:
+			_marcher_vers(_destination))
+	_interface.add_child(_bouton_route)
+	_boutons_de_vue = ThemeJeu.ligne(8)
+	_boutons_de_vue.anchor_top = 1.0
+	_boutons_de_vue.anchor_bottom = 1.0
+	_boutons_de_vue.offset_left = 24
+	_boutons_de_vue.offset_top = -162
+	_boutons_de_vue.offset_bottom = -116
+	for b: Array in [["+", "Zoomer", func() -> void: _camera.zoomer(1.25)],
+			["–", "Dézoomer", func() -> void: _camera.zoomer(0.8)],
+			["Mon groupe", "Revenir sur le groupe", _centrer]]:
+		var bouton := ThemeJeu.bouton(str(b[0]), 20)
+		bouton.custom_minimum_size.x = 48
+		bouton.tooltip_text = b[1]
+		bouton.pressed.connect(b[2])
+		_boutons_de_vue.add_child(bouton)
+	_interface.add_child(_boutons_de_vue)
 
 
 ## Le bandeau en bois du haut : jour et moment, soleils des actions, or, vivres, menu.
@@ -386,7 +438,7 @@ func _rafraichir() -> void:
 		var d: Dictionary = _atteignables[c]
 		en_offset[GrilleHex.axial_vers_case(c)] = {"cout": d["cout"], "depuis": GrilleHex.axial_vers_case(d["depuis"])}
 	_surbrillance.atteignables = en_offset
-	_surbrillance.chemin = []
+	_montrer_la_route()
 	_surbrillance.queue_redraw()
 	_info.visible = false
 	_calque.rafraichir()
@@ -400,6 +452,13 @@ func _rafraichir() -> void:
 	if not _dialogue_ouvert.is_empty():
 		_ouvrir_dialogue(_dialogue_ouvert)
 	_rafraichir_bulle()
+	# Une nouvelle importante (quête finie, mort…) passe avant tout, une à la fois ; le dialogue
+	# d'où elle vient (le marchand…) revient ensuite.
+	if genre_ouvert == "nouvelle" and not _dialogue_ouvert.is_empty():
+		return
+	if _ecran_ouvert == null and not modele.nouvelles.is_empty():
+		_ouvrir_dialogue({"genre": "nouvelle", "nouvelle": modele.nouvelles.pop_front(), "avant": _dialogue_ouvert})
+		return
 	# Les nouvelles de l'histoire d'abord (un choix, une quête, la finale…), une à la fois ;
 	# puis une rencontre s'ouvre d'elle-même sur le plan de combat ; la succession et la fin aussi.
 	if _ecran_ouvert == null and _dialogue_ouvert.is_empty() and not modele.histoire_a_montrer.is_empty():
@@ -879,8 +938,9 @@ func _ouvrir_lieu_de_la_ville(id: String) -> void:
 
 ## Centre la carte sur une case (bouton « Montrer sur la carte »).
 func _montrer(c: Vector2i) -> void:
-	_fermer_dialogue()
+	_fermer_dialogue(false)
 	_vue = "carte"
+	_camera_suit = false
 	_rafraichir()
 	_camera.centrer_sur(GrilleHex.case_vers_pixel(GrilleHex.axial_vers_case(c)))
 
@@ -937,6 +997,9 @@ func _ouvrir_dialogue(quoi: Dictionary) -> void:
 		"finir":
 			titre = "Finir la journée ?"
 			icone = "action_finir_journee"
+		"nouvelle":
+			titre = str(quoi["nouvelle"]["titre"])
+			icone = str(quoi["nouvelle"]["icone"])
 	var voile := ColorRect.new()
 	voile.color = ThemeJeu.VOILE
 	voile.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -978,6 +1041,11 @@ func _ouvrir_dialogue(quoi: Dictionary) -> void:
 		"finir":
 			defilement.custom_minimum_size.y = 170
 			_contenu_finir(corps)
+		"nouvelle":
+			feuille.position = Vector2(400, 220)
+			feuille.custom_minimum_size.x = 800
+			defilement.custom_minimum_size.y = 270
+			_contenu_nouvelle(corps, quoi["nouvelle"])
 		_:
 			var rien := true
 			for s in sections:
@@ -990,6 +1058,7 @@ func _ouvrir_dialogue(quoi: Dictionary) -> void:
 			if rien:
 				corps.add_child(ThemeJeu.paragraphe("Rien à faire ici pour l'instant.", 19, ThemeJeu.TEXTE_DOUX))
 	_dialogue = voile
+	_camera.defile_au_bord = false
 	_interface.add_child(voile)
 	if _bulle:
 		_bulle.queue_free()
@@ -1020,6 +1089,34 @@ func _contenu_finir(corps: VBoxContainer) -> void:
 		_jouer_action(modele.action_finir_journee()))
 	l.add_child(jamais)
 	corps.add_child(l)
+
+
+## Une nouvelle importante, dite par l'aubergiste : ce qui s'est passé et ce qu'il reste à faire.
+func _contenu_nouvelle(corps: VBoxContainer, nouvelle: Dictionary) -> void:
+	var l := ThemeJeu.ligne(16)
+	var c := ThemeJeu.colonne(10)
+	c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for texte: String in nouvelle["textes"]:
+		c.add_child(ThemeJeu.paragraphe(texte, 22, ThemeJeu.TEXTE))
+	l.add_child(c)
+	var buste := TextureRect.new()
+	buste.texture = ThemeJeu.texture_aubergiste(str(nouvelle.get("humeur", "accueillant")))
+	buste.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	buste.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	buste.custom_minimum_size = Vector2(150, 150)
+	buste.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	l.add_child(buste)
+	corps.add_child(l)
+	var boutons := ThemeJeu.ligne(14)
+	var compris := ThemeJeu.bouton_principal("Compris", 24)
+	compris.custom_minimum_size.x = 200
+	compris.pressed.connect(_fermer_dialogue)
+	boutons.add_child(compris)
+	if nouvelle.get("cible") != null:
+		var montrer := ThemeJeu.bouton("Montrer sur la carte", 20)
+		montrer.pressed.connect(_montrer.bind(nouvelle["cible"]))
+		boutons.add_child(montrer)
+	corps.add_child(boutons)
 
 
 func _titre_de_section(s: Dictionary) -> String:
@@ -1150,9 +1247,14 @@ func _fermer_dialogue(rafraichir: bool = true) -> void:
 	if _dialogue:
 		_dialogue.queue_free()
 		_dialogue = null
-	var etait_ouvert := not _dialogue_ouvert.is_empty()
+	_camera.defile_au_bord = _visite == null
+	var ferme := _dialogue_ouvert
 	_dialogue_ouvert = {}
-	if rafraichir and etait_ouvert:
+	if rafraichir and str(ferme.get("genre", "")) == "nouvelle":
+		# La suite de ce qui attendait : le dialogue d'avant, une autre nouvelle, la succession…
+		_dialogue_ouvert = ferme.get("avant", {})
+		_rafraichir()
+	elif rafraichir and not ferme.is_empty():
 		_rafraichir_onglets()
 		_rafraichir_bulle()
 
@@ -1190,14 +1292,96 @@ func _unhandled_input(event: InputEvent) -> void:
 		_survoler(_case_sous_la_souris(), (event as InputEventMouseMotion).position)
 	elif event is InputEventMouseButton:
 		var bouton := event as InputEventMouseButton
-		if bouton.button_index == MOUSE_BUTTON_LEFT and bouton.pressed:
+		if bouton.button_index != MOUSE_BUTTON_LEFT:
+			return
+		# On marche au relâchement : un clic glissé déplace la carte (CameraCarte) et rien d'autre.
+		if bouton.pressed:
+			_appui_sur_la_carte = true
+		elif _appui_sur_la_carte:
+			_appui_sur_la_carte = false
 			var cible := _case_sous_la_souris()
-			if modele.partie.monde().contient(cible):
+			if not _camera.a_glisse and modele.partie.monde().contient(cible):
 				_marcher_vers(cible)
 
 
-## Marche, puis montre le personnage 3D parcourir les cases vraiment franchies.
+## Le groupe part vers cette case et continue tout seul, action après action. Un clic ailleurs
+## change la route ; un clic sur le groupe l'arrête.
 func _marcher_vers(cible: Vector2i) -> void:
+	_destination = cible if cible != modele.partie.position else null
+	_route_en_pause = false
+	_camera_suit = true
+	if _pion.est_en_marche():
+		_montrer_la_route()
+		return
+	if _destination != null:
+		_avancer_d_une_action(cible)
+
+
+## Appelé quand le personnage a fini les pas d'une action : la suivante, si rien n'arrête le groupe.
+func _continuer_la_route() -> void:
+	var partie := modele.partie
+	if _destination == partie.position:
+		_destination = null
+	if _destination == null or _route_en_pause or _ecran_ouvert != null or _dialogue != null or _visite != null or _vue != "carte" \
+			or partie.horloge.actions_restantes() < 1 or partie.rencontre_en_attente >= 0 or partie.est_terminee():
+		_montrer_la_route()
+		return
+	_avancer_d_une_action(_destination)
+
+
+func _avancer_d_une_action(cible: Vector2i) -> void:
+	var vus := {}
+	for g in modele.groupes_visibles():
+		vus[int(g["id"])] = true
+	var actions := modele.partie.horloge.actions_restantes()
+	_faire_marcher(cible)
+	if not modele.message.is_empty():
+		# Refusé : on n'insiste pas. Faute d'action, la route reste prête pour demain.
+		if actions > 0:
+			_destination = null
+		_montrer_la_route()
+		return
+	for g in modele.groupes_visibles():
+		if not vus.has(int(g["id"])):
+			_route_en_pause = true
+			modele.message = "Des monstres en vue : le groupe s'arrête."
+			_texte_message.text = modele.message
+			_message.visible = true
+			break
+	if not _pion.est_en_marche() and is_inside_tree():
+		get_tree().create_timer(0.35).timeout.connect(_continuer_la_route)
+	_montrer_la_route()
+
+
+## Le trajet prévu sur la carte et le bouton pour le reprendre.
+func _montrer_la_route() -> void:
+	if _destination == modele.partie.position:
+		_destination = null
+	var trajet := modele.trajet_vers(_destination) if _destination != null else {}
+	_tracer(trajet)
+	_boutons_de_vue.visible = _vue == "carte"
+	_bouton_route.visible = _vue == "carte" and not trajet.is_empty()
+	if _bouton_route.visible:
+		var n := int(trajet["actions"])
+		_bouton_route.text = "Continuer la route (%s)" % ("1 action" if n == 1 else "%d actions" % n)
+		_bouton_route.disabled = modele.partie.horloge.actions_restantes() < 1 or _pion.est_en_marche()
+		_bouton_route.tooltip_text = "Plus d'action aujourd'hui : finis la journée, la route reprend demain." \
+			if modele.partie.horloge.actions_restantes() < 1 else "Clique sur ton groupe pour oublier cette route."
+
+
+func _tracer(trajet: Dictionary) -> void:
+	var cases: Array[Vector2i] = []
+	for pas: Vector2i in trajet.get("chemin", []):
+		cases.append(GrilleHex.axial_vers_case(pas))
+	_surbrillance.chemin = cases
+	_surbrillance.depart_du_chemin = GrilleHex.axial_vers_case(modele.partie.position)
+	var n := int(trajet.get("actions", 1))
+	_surbrillance.texte_arrivee = "1 action" if n == 1 else "%d actions" % n
+	_surbrillance.queue_redraw()
+
+
+## Marche, puis montre le personnage 3D parcourir les cases vraiment franchies.
+func _faire_marcher(cible: Vector2i) -> void:
 	var chemin := OrdreMarcher.chemin_vers(modele.partie, cible) if cible != modele.partie.position else []
 	var depart := _pion.position
 	modele.marcher_vers(cible)
@@ -1207,12 +1391,14 @@ func _marcher_vers(cible: Vector2i) -> void:
 		if c == modele.partie.position:
 			if _ecran_ouvert == null and _vue == "carte":
 				_pion.montrer_la_marche(depart, franchies)
-				_centrer()
+				if _camera_suit:
+					_camera.centrer_sur(_pion.position)
 			return
 
 
 ## Centre la carte sur le groupe.
 func _centrer() -> void:
+	_camera_suit = true
 	_camera.centrer_sur(_pion.position)
 
 
@@ -1227,11 +1413,8 @@ func _survoler(c: Vector2i, souris: Vector2 = Vector2.ZERO) -> void:
 		# Seulement quand la souris change de case : la description parcourt les groupes.
 		_remplir_info(modele.infos_case(c))
 		_surbrillance.case_survolee = offset if modele.partie.monde().contient(c) else Vector2i(-1, -1)
-		var chemin: Array[Vector2i] = []
-		for pas in OrdreMarcher.chemin_dans(_atteignables, c):
-			chemin.append(GrilleHex.axial_vers_case(pas))
-		_surbrillance.chemin = chemin
-		_surbrillance.queue_redraw()
+		var visible_ici := modele.partie.monde().contient(c) and c != modele.partie.position and not _atteignables.is_empty()
+		_tracer(modele.trajet_vers(c) if visible_ici else {})
 	if _info.visible:
 		var taille := _info.get_combined_minimum_size()
 		var ecran := _info.get_viewport_rect().size

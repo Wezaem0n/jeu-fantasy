@@ -9,6 +9,9 @@ var case_survolee: Vector2i = Vector2i(-1, -1)
 var atteignables: Dictionary = {}
 var chemin: Array[Vector2i] = []
 var points_restants: int = 0
+## Un chemin plus long qu'une action : d'où il part et ce qu'on écrit à l'arrivée (« 3 actions »).
+var depart_du_chemin: Variant = null
+var texte_arrivee: String = ""
 
 
 func _draw() -> void:
@@ -28,7 +31,7 @@ func _draw() -> void:
 
 	if not chemin.is_empty():
 		var precedent: Vector2 = GrilleHex.case_vers_pixel(chemin[0])
-		var depart: Variant = atteignables.get(chemin[0], {}).get("depuis")
+		var depart: Variant = atteignables.get(chemin[0], {}).get("depuis", depart_du_chemin)
 		if depart != null:
 			precedent = GrilleHex.case_vers_pixel(depart)
 		for case_carte in chemin:
@@ -39,10 +42,10 @@ func _draw() -> void:
 			draw_circle(GrilleHex.case_vers_pixel(case_carte), 5.0, Color(1, 0.9, 0.3))
 		# Le coût total, écrit sur la case d'arrivée.
 		var arrivee := chemin.back() as Vector2i
-		var cout: int = atteignables[arrivee]["cout"]
+		var texte := texte_arrivee if not texte_arrivee.is_empty() else str(atteignables.get(arrivee, {}).get("cout", ""))
 		var position_texte := GrilleHex.case_vers_pixel(arrivee) + Vector2(-8, -12)
-		draw_string_outline(police, position_texte, str(cout), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Color.BLACK)
-		draw_string(police, position_texte, str(cout), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.9, 0.3))
+		draw_string_outline(police, position_texte, texte, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 4, Color.BLACK)
+		draw_string(police, position_texte, texte, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(1, 0.9, 0.3))
 
 	if case_survolee.x >= 0:
 		var points := GrilleHex.coins(GrilleHex.case_vers_pixel(case_survolee))

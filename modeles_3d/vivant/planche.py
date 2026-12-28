@@ -107,29 +107,29 @@ def prepare(nom, gestes):
 POSITIONS = (("Au repos, de face", "repos", 0, 2), ("Au repos", "repos", 6, 1), ("De profil", "repos", 0, 0), ("De dos", "repos", 0, 6),
     ("Marche, 1", "marche", 0, 1), ("Marche, 2", "marche", 4, 1), ("Marche, 3", "marche", 8, 1), ("Marche, 4", "marche", 12, 1),
     ("Attaque, l'élan", "attaque", 1, 1), ("Attaque, le coup", "attaque", 4, 1), ("Attaque, la suite", "attaque", 6, 1), ("Attaque, de profil", "attaque", 4, 0),
-    ("À distance, il vise", "tir", 2, 1), ("À distance, de profil", "tir", 3, 0), ("Touché", "touche", 2, 1), ("À terre", "chute", 11, 1))
+    ("À distance, la visée", "tir", 2, 1), ("À distance, de profil", "tir", 3, 0), ("Touché", "touche", 2, 1), ("À terre", "chute", 11, 1))
 
 
-def panneau(nom, titre=None, case=500, colonnes=4):
+def panneau(nom, titre=None, case=500, haute=540, colonnes=4):
     """Le panneau des positions d'un heros, a la meme echelle partout."""
     from PIL import ImageDraw, ImageFont
     poses = pickle.load(open(TEMP / f"{nom}.pkl", "rb"))
-    st = Studio(*heros(nom), 1000, 212, 14)
+    st = Studio(*heros(nom), 1100, 236, 14)
     police = lambda n, t: ImageFont.truetype(str(SORTIE.parents[1] / f"polices/{n}.ttf"), t)
     n, haut = -(-len(POSITIONS) // colonnes), 90
-    O = Image.new("RGB", (colonnes * case, haut + n * (case + 40)), (62, 66, 50))
+    O = Image.new("RGB", (colonnes * case, haut + n * (haute + 40)), (62, 66, 50))
     d = ImageDraw.Draw(O)
     d.text((colonnes * case / 2, haut / 2), titre or nom, (236, 220, 184), police("Almendra-700", 52), anchor="mm")
     for k, (texte, g, i, l) in enumerate(POSITIONS):
         st.pose(g, poses[g][i])
         im = st.photo(l, trait=2.4)
         im = im.crop(im.getbbox())
-        if im.width > case - 16 or im.height > case - 16:
-            im.thumbnail((case - 16, case - 16), Image.LANCZOS)
-        x, y = k % colonnes * case, haut + k // colonnes * (case + 40)
-        d.rectangle((x + 4, y + 4, x + case - 4, y + case + 34), fill=(118, 124, 92))
-        d.text((x + case / 2, y + case + 14), texte, (40, 34, 26), police("AlegreyaSans-700", 26), anchor="mm")
-        O.paste(im, (x + (case - im.width) // 2, y + case - 14 - im.height), im)
+        if im.width > case - 16 or im.height > haute - 16:
+            im.thumbnail((case - 16, haute - 16), Image.LANCZOS)
+        x, y = k % colonnes * case, haut + k // colonnes * (haute + 40)
+        d.rectangle((x + 4, y + 4, x + case - 4, y + haute + 34), fill=(118, 124, 92))
+        d.text((x + case / 2, y + haute + 14), texte, (40, 34, 26), police("AlegreyaSans-700", 26), anchor="mm")
+        O.paste(im, (x + (case - im.width) // 2, y + haute - 10 - im.height), im)
     O.save(TEMP / f"panneau_{nom}.png")
 
 

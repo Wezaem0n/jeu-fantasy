@@ -1,6 +1,14 @@
 """Les matieres du studio : mailles et broderies peintes, tissu, cuir, acier, peau, bois, lueur."""
+import os
 from atelier import *
 from PIL import ImageDraw, ImageFilter
+
+
+def enregistre(im, f):
+    """D'un seul coup : quatre photographes lisent ces images en meme temps."""
+    q = f.with_name(f"{f.stem}.{os.getpid()}.png")
+    im.save(q)
+    os.replace(q, f)
 
 
 def mailles(f, n=512, k=26):
@@ -13,7 +21,7 @@ def mailles(f, n=512, k=26):
     a = np.exp(-((d - .40) / .13) ** 2) * (w < .25)
     g = np.random.RandomState(1).rand(64, 64)
     t = .11 + .62 * a * (.65 + .6 * g[(r.astype(int)) % 64, np.floor(x).astype(int) % 64])
-    Image.fromarray((np.clip(np.stack([t] * 3, -1), 0, 1) * 255).astype("uint8")).save(f)
+    enregistre(Image.fromarray((np.clip(np.stack([t] * 3, -1), 0, 1) * 255).astype("uint8")), f)
 
 
 def broderie(nom, dessin, taille=(1536, 768)):
@@ -24,7 +32,7 @@ def broderie(nom, dessin, taille=(1536, 768)):
     x = np.asarray(im).astype(float)
     y, u = np.mgrid[0:taille[1], 0:taille[0]] / 60.
     x *= (1 + .10 * bruit(np.stack([u, y * .5, u * 0], -1).reshape(-1, 3), 3).reshape(taille[::-1]))[..., None]
-    Image.fromarray(x.clip(0, 255).astype("uint8")).save(f)
+    enregistre(Image.fromarray(x.clip(0, 255).astype("uint8")), f)
     return "tex:" + nom
 
 

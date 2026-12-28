@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8kxpnjg0v1lc"
-path.bptc="res://.godot/imported/roublard.png-5ac71aec4624e43595858a1cc841b4af.bptc.ctex"
+uid="uid://pj2jo4c7mdl6"
+path.bptc="res://.godot/imported/clerc.webp-109a5990bf32a6916fe5cbf84607e352.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://images/personnages/roublard.png"
-dest_files=["res://.godot/imported/roublard.png-5ac71aec4624e43595858a1cc841b4af.bptc.ctex"]
+source_file="res://images/personnages/clerc.webp"
+dest_files=["res://.godot/imported/clerc.webp-109a5990bf32a6916fe5cbf84607e352.bptc.ctex"]
 
 [params]
 

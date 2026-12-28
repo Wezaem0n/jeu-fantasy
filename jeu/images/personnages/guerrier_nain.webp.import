@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bexqm2mouhn7a"
-path.bptc="res://.godot/imported/rodeur.png-90754e5037f9e165f8510e2f98f3c738.bptc.ctex"
+uid="uid://dnakpxy0iwcwe"
+path.bptc="res://.godot/imported/guerrier_nain.webp-c32856ca2a537a90d1ec057745294c77.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://images/personnages/rodeur.png"
-dest_files=["res://.godot/imported/rodeur.png-90754e5037f9e165f8510e2f98f3c738.bptc.ctex"]
+source_file="res://images/personnages/guerrier_nain.webp"
+dest_files=["res://.godot/imported/guerrier_nain.webp-c32856ca2a537a90d1ec057745294c77.bptc.ctex"]
 
 [params]
 

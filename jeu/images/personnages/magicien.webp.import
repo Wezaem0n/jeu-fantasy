@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3clef6fhk6yf"
-path.bptc="res://.godot/imported/magicien.png-fb70b4561487a40c1b5b2d431271b835.bptc.ctex"
+uid="uid://duah5cpa3ll06"
+path.bptc="res://.godot/imported/magicien.webp-6785290fb61519d1cc8707e4fe695388.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://images/personnages/magicien.png"
-dest_files=["res://.godot/imported/magicien.png-fb70b4561487a40c1b5b2d431271b835.bptc.ctex"]
+source_file="res://images/personnages/magicien.webp"
+dest_files=["res://.godot/imported/magicien.webp-6785290fb61519d1cc8707e4fe695388.bptc.ctex"]
 
 [params]
 

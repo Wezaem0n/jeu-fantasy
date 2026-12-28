@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2r6q3fw5fc6e"
-path.bptc="res://.godot/imported/guerrier.png-93001306b316bf43aeee449cfec6b5dc.bptc.ctex"
+uid="uid://wd4u03o5wqu7"
+path.bptc="res://.godot/imported/occultiste.webp-1d847492790a73659f0f190282e1de17.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://images/personnages/guerrier.png"
-dest_files=["res://.godot/imported/guerrier.png-93001306b316bf43aeee449cfec6b5dc.bptc.ctex"]
+source_file="res://images/personnages/occultiste.webp"
+dest_files=["res://.godot/imported/occultiste.webp-1d847492790a73659f0f190282e1de17.bptc.ctex"]
 
 [params]
 

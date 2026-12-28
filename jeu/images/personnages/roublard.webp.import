@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dg2fdol0n8aqn"
-path.bptc="res://.godot/imported/guerrier_nain.png-094a62e778f56f615d352c28e6ce8a35.bptc.ctex"
+uid="uid://c0dogupmapei"
+path.bptc="res://.godot/imported/roublard.webp-72a2e8e329dc952c3c842d5d30402703.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://images/personnages/guerrier_nain.png"
-dest_files=["res://.godot/imported/guerrier_nain.png-094a62e778f56f615d352c28e6ce8a35.bptc.ctex"]
+source_file="res://images/personnages/roublard.webp"
+dest_files=["res://.godot/imported/roublard.webp-72a2e8e329dc952c3c842d5d30402703.bptc.ctex"]
 
 [params]
 

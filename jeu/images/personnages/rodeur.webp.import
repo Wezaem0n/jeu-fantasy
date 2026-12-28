@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg8137v46ekhs"
-path.bptc="res://.godot/imported/clerc.png-4255651afa5e14ef58532b4097928f99.bptc.ctex"
+uid="uid://j2ywqynfvi35"
+path.bptc="res://.godot/imported/rodeur.webp-890798584dbf101b22b439eba6329561.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://images/personnages/clerc.png"
-dest_files=["res://.godot/imported/clerc.png-4255651afa5e14ef58532b4097928f99.bptc.ctex"]
+source_file="res://images/personnages/rodeur.webp"
+dest_files=["res://.godot/imported/rodeur.webp-890798584dbf101b22b439eba6329561.bptc.ctex"]
 
 [params]
 

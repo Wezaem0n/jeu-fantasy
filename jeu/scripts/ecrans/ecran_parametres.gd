@@ -22,7 +22,13 @@ const PARAMETRES := [
 	]],
 	["Carte du monde", [
 		["vitesse_carte", "Vitesse au clavier", "La vitesse de la carte avec les flèches ou les touches.", [["Lente", 0.6], ["Normale", 1.0], ["Rapide", 1.7]]],
+		["defilement_au_bord", "Souris au bord de l'écran", "La carte défile quand la souris touche un bord, comme dans Civilization.", [["Défiler", true], ["Rien", false]]],
+		["molette", "Molette ou deux doigts", "Automatique : la molette zoome ; sur un pavé tactile, deux doigts déplacent et pincer zoome.",
+			[["Automatique", "auto"], ["Zoomer", "zoom"], ["Déplacer", "deplace"]]],
 		["zoom_molette", "Zoom à la molette", "Ce que fait un cran de molette.", [["Doux", 1.06], ["Normal", 1.12], ["Fort", 1.25]]],
+	]],
+	["Combat", [
+		["vitesse_combat", "Rythme des combats", "Le temps laissé pour voir chaque coup. Un clic passe toujours les animations.", [["Posé", 0.7], ["Normal", 1.0], ["Rapide", 1.7]]],
 	]],
 	["Partie", [
 		["confirmer_fin_journee", "Finir la journée", "Demander avant de finir une journée où il reste des actions.", [["Demander", true], ["Ne pas demander", false]]],

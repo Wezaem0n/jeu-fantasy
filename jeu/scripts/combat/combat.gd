@@ -577,6 +577,8 @@ func lancer_sort(c: Combattant, id_sort: StringName, case_visee: Vector2i) -> St
 				var moitie := bool(fiche.valeur("moitie_si_reussite", false)) or (int(fiche.valeur("niveau", 1)) == 0 \
 					and c.capacite(&"capacites-evocation-tour-de-magie-puissant") != null)
 				var montant := degats / 2 if reussie and moitie else (0 if reussie else degats)
+				if reussie:
+					_dire(cible, "Résiste")
 				if montant > 0:
 					infliger_degats(cible, montant, type_degats, false, c)
 				var etat := str(fiche.valeur("etat_inflige", ""))
@@ -1198,11 +1200,13 @@ func mort_rare() -> bool:
 func _jet_contre_la_mort(c: Combattant) -> void:
 	if c.stable or c.mort:
 		return
-	if flux.reussite(int(reglages.valeur("combat.chance_jet_contre_la_mort", 55))):
+	var tient := flux.reussite(int(reglages.valeur("combat.chance_jet_contre_la_mort", 55)))
+	if tient:
 		c.jets_reussis += 1
 	else:
 		c.jets_rates += 1
 	_noter("%s lutte contre la mort : %d réussite(s), %d échec(s)." % [c.nom, c.jets_reussis, c.jets_rates])
+	_dire(c, "Il s'accroche (%d/3)" % c.jets_reussis if tient else "Il faiblit (%d/3)" % c.jets_rates, "bien" if tient else "mal")
 	if c.jets_reussis >= 3:
 		c.stable = true
 		_noter("%s est stabilisé." % c.nom)
@@ -1590,6 +1594,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 		if trompe:
 			cible.images_miroir -= 1
 			_noter("%s frappe un double de %s (reste %d)." % [a.nom, cible.nom, cible.images_miroir])
+			_dire(cible, "Un double !")
 			a.cache = 0
 			return {"touche": false, "critique": false, "degats": 0, "chance": chance, "avantage": avantage}
 	# Bouclier (réaction) : lancé si +5 à la CA fait rater ce coup (fiche : « le jeu propose
@@ -1599,6 +1604,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 			cible.ca() + 5 + abri_depuis(a.case, a.taille, a, cible), _avantage(a, cible, attaque))
 		if jet > chance_bouclier:
 			_lancer_bouclier(cible)
+			_dire(cible, "Bouclier !", "bien")
 			touche = false
 	# Attaquer révèle l'attaquant caché (après l'avantage de ce coup).
 	a.cache = 0
@@ -1613,6 +1619,7 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 	var resultat := {"touche": touche, "critique": false, "degats": 0, "chance": chance, "avantage": avantage}
 	if not touche:
 		_noter("%s attaque %s (%s, %d %%) : raté." % [a.nom, cible.nom, attaque["nom"], chance])
+		_dire(cible, "Raté")
 		_botte_ratee(a, cible, attaque)
 		return resultat
 	# Un coup au contact sur une créature à terre et inconsciente est critique (D&D).
@@ -1626,6 +1633,8 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 	if des_en_plus > 0 and Combattant.est_au_contact(attaque) and (attaque["des"] as Vector3i).x <= 1:
 		degats += flux.des(des_en_plus * (2 if critique else 1), (attaque["des"] as Vector3i).y)
 	resultat["critique"] = critique
+	if critique:
+		_dire(cible, "Critique !", "mal")
 	_noter("%s touche %s (%s, %d %%)%s : %d dégâts." % [a.nom, cible.nom, attaque["nom"], chance, " — critique" if critique else "", degats])
 	var reduction := _esquive_instinctive(cible, a)
 	if reduction < 1.0:
@@ -1659,9 +1668,11 @@ func _resoudre_attaque(a: Combattant, cible: Combattant, attaque: Dictionary) ->
 				and not flux.reussite(RegleReussite.chance(cible.bonus_sauvegarde("force"), int(attaque["renverse_dd"]))):
 			cible.etats[&"etats-a-terre"] = {"source": a.id, "round": round}
 			_noter("%s est renversé." % cible.nom)
+			_dire(cible, "Renversé !", "mal")
 		elif attaque.has("renverse_taille_max") and not cible.a_etat(&"etats-a-terre") and cible.taille <= int(attaque["renverse_taille_max"]):
 			cible.etats[&"etats-a-terre"] = {"source": a.id, "round": round}
 			_noter("%s est renversé." % cible.nom)
+			_dire(cible, "Renversé !", "mal")
 		_declencher(a, "attaque_touchee", cible, attaque, resultat)
 	elif debout_avant and (cible.mort or cible.pv <= 0):
 		_declencher(a, "je_fais_tomber_une_creature", cible, attaque, resultat)
@@ -1685,6 +1696,7 @@ func _botte_touchee(a: Combattant, cible: Combattant, attaque: Dictionary, resul
 				if not reussie:
 					cible.etats[&"etats-a-terre"] = {"source": a.id, "round": round}
 					_noter("%s est renversé (Renversement)." % cible.nom)
+					_dire(cible, "Renversé !", "mal")
 		"vexation":
 			if debout and int(resultat.get("degats", 0)) > 0:
 				cible.modificateurs.append({"nom": "Vexation", "chiffre": "vexe_par", "valeur": a.id, "fin": "fin_tour",
@@ -1837,6 +1849,7 @@ func infliger_degats(cible: Combattant, montant: int, type_degats: String, criti
 				_mourir(cible, "Tué sur le coup par %s" % (source.nom if source else "un coup"))
 			else:
 				_noter("%s tombe à 0 PV." % cible.nom)
+				_dire(cible, "À terre !", "mal")
 				evenement.emit(&"a_terre", {"id": cible.id})
 		else:
 			_mourir(cible, "Tué par %s" % (source.nom if source else "un coup"))
@@ -1865,6 +1878,7 @@ func soigner(cible: Combattant, montant: int) -> void:
 	cible.jets_rates = 0
 	cible.stable = false
 	_noter("%s regagne %d PV (%d/%d)." % [cible.nom, montant, cible.pv, cible.pv_max])
+	evenement.emit(&"mot", {"id": cible.id, "texte": "+%d" % montant, "ton": "bien", "pv": cible.pv})
 
 
 func _mourir(c: Combattant, cause: String) -> void:
@@ -2597,6 +2611,7 @@ func _resoudre_par_sauvegarde(a: Combattant, cible: Combattant, attaque: Diction
 	var resultat := {"touche": not reussite, "critique": false, "degats": 0, "chance": 0, "avantage": 0}
 	if reussite:
 		_noter("%s : %s de %s, sauvegarde de %s DD %d réussie." % [cible.nom, attaque["nom"], a.nom, stat, int(jet.get("dd", 10))])
+		_dire(cible, "Résiste")
 		return resultat
 	var degats := RegleReussite.degats(flux, attaque["des"], false, "")
 	_noter("%s : %s de %s, sauvegarde de %s DD %d ratée : %d dégâts." % [cible.nom, attaque["nom"], a.nom, stat, int(jet.get("dd", 10)), degats])
@@ -3137,6 +3152,12 @@ func _meilleure_attaque(_c: Combattant, liste: Array[Dictionary]) -> Dictionary:
 static func _degats_moyens(attaque: Dictionary) -> float:
 	var des_attaque: Vector3i = attaque["des"]
 	return des_attaque.x * (des_attaque.y + 1) / 2.0 + des_attaque.z
+
+
+## Un mot à montrer au-dessus d'un combattant (« Raté », « +6 »…) : pour l'écran seulement.
+## « ton » : bien, mal ou neutre, du point de vue de celui qui le porte.
+func _dire(c: Combattant, texte: String, ton: String = "neutre") -> void:
+	evenement.emit(&"mot", {"id": c.id, "texte": texte, "ton": ton})
 
 
 func _noter(texte: String) -> void:

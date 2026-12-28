@@ -62,6 +62,38 @@ func attaquer(cible: Combattant, index_attaque: int = -1) -> String:
 	return decider({"type": "attaquer", "cible": cible.id, "attaque": index_attaque})
 
 
+## La case où aller pour attaquer cette cible hors d'atteinte avec cette attaque (-1 : la
+## première qui porte de là), la moins chère : {case, attaque}, ou {} s'il n'y en a pas.
+func approche_vers(cible: Combattant, index_attaque: int = -1) -> Dictionary:
+	var c := heros_actif()
+	if c == null or cible == null or not combat.voit(c, cible):
+		return {}
+	var accessibles := combat.cases_accessibles(c)
+	var choix := {}
+	var cout_min := 0
+	var depart := c.case
+	for case_possible: Vector2i in accessibles:
+		var cout := int(accessibles[case_possible].get("cout", 0))
+		if case_possible == depart or (not choix.is_empty() and cout >= cout_min):
+			continue
+		# On essaie la case le temps de demander si l'attaque porte, puis on revient.
+		c.case = case_possible
+		for i in c.attaques.size():
+			if (index_attaque < 0 or i == index_attaque) and combat._peut_viser(c, cible, c.attaques[i]):
+				choix = {"case": case_possible, "attaque": i}
+				cout_min = cout
+				break
+		c.case = depart
+	return choix
+
+
+## Vrai si quitter sa case donnerait un coup gratuit à un ennemi au contact.
+func risque_en_partant() -> bool:
+	var c := heros_actif()
+	return c != null and not c.a_modificateur("opportunite", "aucune_contre_moi") \
+		and combat.ennemis_debout_au_contact(c).any(func(e: Combattant) -> bool: return e.reaction and not e.attaques_au_contact().is_empty())
+
+
 func finir_tour() -> String:
 	return decider({"type": "finir"})
 

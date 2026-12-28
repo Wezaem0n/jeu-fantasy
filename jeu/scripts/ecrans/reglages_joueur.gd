@@ -17,6 +17,9 @@ const DEFAUTS := {
 	"volume_bruitages": 0.7,
 	"vitesse_carte": 1.0,
 	"zoom_molette": 1.12,
+	"molette": "auto",
+	"defilement_au_bord": true,
+	"vitesse_combat": 1.0,
 	"confirmer_fin_journee": true,
 	"conseils": true,
 }

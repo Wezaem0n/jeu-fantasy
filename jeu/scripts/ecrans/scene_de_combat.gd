@@ -12,6 +12,8 @@ signal evenement_joue(e: Dictionary)
 signal effet(donnees: Dictionary)
 ## On passe les animations : les effets en cours s'effacent.
 signal effets_a_effacer
+## À l'écran, c'est maintenant ce combattant qui agit.
+signal acteur_change(c: Combattant)
 
 ## Au-delà, on montre directement le résultat (« Finir avec l'ordinateur »).
 const EVENEMENTS_MAX := 60
@@ -25,13 +27,17 @@ const DEPLACEMENT_MAX_3D := 2.0
 const HAUTEUR_3D := 1.9
 ## Entre le début d'un coup et le moment où il porte, puis avant l'événement suivant.
 const AVANT_L_IMPACT := 0.34
-const APRES_LES_DEGATS := 0.32
-const APRES_UNE_CHUTE := 0.45
+const APRES_LES_DEGATS := 0.45
+const APRES_UNE_CHUTE := 0.6
 ## Un monstre abattu se défait en particules : le temps d'en voir l'essentiel.
 const PENDANT_LA_DISPARITION := 0.5
 ## Dans un geste de contact, l'instant où la lame part ; dans un geste de sort, où il part.
 const DEPART_DE_LA_LAME := 0.22
-const DUREE_TEXTE := 0.9
+const DUREE_TEXTE := 1.15
+## Un mot sans dégâts (« Raté », « +6 ») : le temps de le lire.
+const APRES_UN_MOT := 0.3
+## Quand un autre combattant prend la main : on voit que c'est à lui.
+const ENTRE_DEUX_ACTEURS := 0.35
 ## Les attaques sans arme d'une bête laissent trois griffures ; les autres, l'arc d'une lame.
 const _GRIFFES: Array[String] = ["griffe", "morsure", "crocs", "serre", "bec", "déchir", "défense", "piqûre"]
 ## Un pion rond n'a pas de geste : il avance vers sa cible d'une part de case, puis revient.
@@ -41,6 +47,10 @@ const ELAN := 0.45
 var textes: Array[Dictionary] = []
 ## La flèche en vol, de la case de départ à celle d'arrivée : {de, vers, part}, ou vide.
 var tir: Dictionary = {}
+## Celui qui agit à l'écran en ce moment, ou null.
+var acteur_montre: Combattant
+## Le nombre de lignes du journal déjà jouées à l'écran.
+var lignes_montrees: int = 0
 
 var _combat: Combat
 var _file: Array[Dictionary] = []
@@ -112,9 +122,21 @@ func avancer(delta: float) -> void:
 		if _attente <= 0.0:
 			tir = {}
 	while _attente <= 0.0 and _en_cours.is_empty() and not _file.is_empty():
+		if _un_autre_prend_la_main(_file[0]):
+			break
 		_jouer(_file.pop_front())
 	if not est_animee():
 		_recaler()
+
+
+## Le tremblement d'un combattant qu'on vient de toucher, en cases, et la part de l'éclair (0 à 1).
+func secousse(c: Combattant) -> Vector2:
+	return Vector2(sin(_montre(c)["temps"] * 70.0) * 0.07 * eclair(c), 0.0)
+
+
+func eclair(c: Combattant) -> float:
+	var m := _montre(c)
+	return clampf(1.0 - m["temps"] / 0.3, 0.0, 1.0) if m["geste"] in ["touche", "chute"] else 0.0
 
 
 # --- Ce que montrent les pions -----------------------------------------------------------
@@ -173,6 +195,8 @@ func _montre(c: Combattant) -> Dictionary:
 func _recaler() -> void:
 	if _combat == null:
 		return
+	acteur_montre = null
+	lignes_montrees = _combat.journal.size()
 	for c in _combat.combattants:
 		var m := _montre(c)
 		m["place"] = Vector2(c.case)
@@ -183,9 +207,10 @@ func _recaler() -> void:
 # --- Les événements ----------------------------------------------------------------------
 
 func _noter(nom: StringName, donnees: Dictionary) -> void:
-	if nom in [&"deplacement", &"attaque", &"sort", &"degats", &"mort"]:
+	if nom in [&"deplacement", &"attaque", &"sort", &"degats", &"mort", &"mot"]:
 		var e := donnees.duplicate()
 		e["nom"] = nom
+		e["lignes"] = _combat.journal.size()
 		if nom == &"sort":
 			_placer_le_sort(e)
 		else:
@@ -196,7 +221,7 @@ func _noter(nom: StringName, donnees: Dictionary) -> void:
 ## joue par un jet d'attaque a déjà son geste.
 func _placer_le_sort(e: Dictionary) -> void:
 	var i := _file.size()
-	while i > 0 and _file[i - 1]["nom"] in [&"degats", &"mort"]:
+	while i > 0 and _file[i - 1]["nom"] in [&"degats", &"mort", &"mot"]:
 		i -= 1
 		if _file[i]["nom"] == &"degats":
 			e["cible"] = _file[i]["id"]
@@ -220,7 +245,25 @@ func _combattant(id: String) -> Combattant:
 	return null
 
 
+## Une courte pause quand celui qui agit change ; son nom s'affiche pendant ce temps.
+func _un_autre_prend_la_main(e: Dictionary) -> bool:
+	if not e["nom"] in [&"deplacement", &"attaque", &"sort"]:
+		return false
+	var c := _combattant(str(e["id"]))
+	if c == null or c == acteur_montre:
+		return false
+	var premier := acteur_montre == null
+	acteur_montre = c
+	acteur_change.emit(c)
+	if premier and c.camp == Combattant.JOUEUR:
+		return false
+	_attente = ENTRE_DEUX_ACTEURS
+	return true
+
+
 func _jouer(e: Dictionary) -> void:
+	# Le journal suit l'image : les lignes d'après attendent leur tour.
+	lignes_montrees = int(_file[0]["lignes"]) if not _file.is_empty() else _combat.journal.size()
 	var c := _combattant(str(e["id"]))
 	if c == null:
 		return
@@ -258,6 +301,13 @@ func _jouer(e: Dictionary) -> void:
 			# Un monstre tué se défait aussitôt, sans tomber d'abord.
 			if m["pv"] <= 0 and c.camp != Combattant.JOUEUR and _meurt_ensuite(c):
 				_attente = 0.0
+		&"mot":
+			if e.has("pv"):
+				m["pv"] = int(e["pv"])
+			var ici := textes.filter(func(t: Dictionary) -> bool: return t["id"] == c.id).size()
+			textes.append({"id": c.id, "place": m["place"] + Vector2(-0.4, -0.45 * ici), "texte": str(e["texte"]), "ton": str(e["ton"]),
+				"temps": 0.0, "part": 0.0})
+			_attente = maxf(_attente, APRES_UN_MOT)
 		&"mort":
 			m["mort"] = true
 			if a_disparu(c):

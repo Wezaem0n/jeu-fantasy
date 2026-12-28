@@ -8,6 +8,8 @@ extends Node2D
 signal deplacement_termine
 ## Le personnage 3D vient d'avancer pendant sa marche (la caméra le suit).
 signal a_avance
+## Le personnage 3D a fini sa marche : il est sur sa dernière case.
+signal est_arrive
 
 @export var nom_affiche: String = "Héros"
 @export var points_mouvement_max: int = 6
@@ -106,10 +108,13 @@ func _process(delta: float) -> void:
 		reste -= vers.length()
 		position = _points[0]
 		_points.remove_at(0)
-	if not est_en_marche():
+	var arrive := not est_en_marche()
+	if arrive:
 		_arreter()
 	queue_redraw()
 	a_avance.emit()
+	if arrive:
+		est_arrive.emit()
 
 
 func _arreter() -> void:

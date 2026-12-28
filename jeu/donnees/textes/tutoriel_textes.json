@@ -48,12 +48,12 @@
    {
     "zone": "pion",
     "titre": "C'est toi, là",
-    "texte": "Clique sur une case pour y aller. Tout ce qui est dans le contour blanc se rejoint en une seule action.",
+    "texte": "Clique sur une case, même loin : on y va tout seuls, action après action. Le contour blanc, c'est ce qu'on atteint en une seule. Pour s'arrêter, clique sur ton groupe.",
     "humeur": "accueillant"
    },
    {
     "titre": "Regarde autour de toi",
-    "texte": "Molette pour zoomer, clic droit glissé ou {deplacement} pour bouger la carte. {touche:recentrer} te ramène sur ton groupe. Passe la souris sur une case pour savoir ce qu'il y a.",
+    "texte": "Clique et fais glisser pour bouger la carte, ou pose deux doigts sur le pavé tactile. Molette ou boutons + et – pour zoomer. {touche:recentrer} te ramène sur ton groupe. Passe la souris sur une case pour savoir ce qu'il y a.",
     "humeur": "moqueur"
    },
    {
@@ -142,7 +142,7 @@
    {
     "zone": "actions",
     "titre": "Tes actions",
-    "texte": "Choisis une attaque, un sort ou une ruse, puis la cible. Une « action bonus » se joue en plus de ton action.",
+    "texte": "Passe la souris sur une attaque, un sort ou une ruse pour savoir ce que ça fait. Clique, puis choisis la cible. Une « action bonus » se joue en plus de ton action.",
     "humeur": "moqueur"
    },
    {
@@ -201,11 +201,15 @@
   ],
   [
    "Zoomer",
-   "Molette"
+   "Molette, pincer sur le pavé, ou boutons + et –"
   ],
   [
-   "Bouger la carte ou le champ de bataille",
-   "Clic droit glissé"
+   "Bouger la carte",
+   "Clic gauche glissé, deux doigts sur le pavé, ou souris au bord de l'écran"
+  ],
+  [
+   "Bouger le champ de bataille",
+   "Clic droit glissé, ou deux doigts sur le pavé"
   ],
   [
    "Savoir ce que c'est",
@@ -336,7 +340,7 @@
     ],
     [
      "Attaquer",
-     "Clique sur un ennemi. Un arc tire de loin, une épée demande d'être à côté.",
+     "Clique sur un ennemi : le nombre au-dessus de lui est ta chance de le toucher. Trop loin ? Ton héros s'approche d'abord s'il le peut.",
      "combat_epee"
     ],
     [

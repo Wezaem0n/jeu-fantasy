@@ -23,6 +23,14 @@ var chemin_sauvegarde: String = ""
 var journal: Array[String] = []
 ## Les écrans de l'histoire à montrer, dans l'ordre : {genre, id…} (EcranHistoire).
 var histoire_a_montrer: Array[Dictionary] = []
+## Les nouvelles à annoncer sur une feuille, dans l'ordre : {titre, icone, textes: [String],
+## cible: case à montrer ou null, humeur} (quête avancée ou finie, mort, combat calculé).
+var nouvelles: Array[Dictionary] = []
+## Les morts et la prime annoncés pendant l'ordre en cours.
+var _morts_du_jour: Array[Dictionary] = []
+var _gains_de_quete: Dictionary = {}
+## Le dernier trajet calculé, avec ce dont il dépend (la souris redemande souvent le même).
+var _dernier_trajet: Array = []
 ## Le dernier refus (raison d'un ordre refusé), effacé au clic suivant.
 var message: String = ""
 
@@ -74,9 +82,92 @@ static func derniere_partie() -> String:
 
 ## Donne un ordre à la partie ; "" ou la raison du refus (gardée dans « message »).
 func donner(ordre: Ordre) -> String:
+	var quetes_avant := {}
+	for q in partie.quetes:
+		quetes_avant[str(q["id"])] = str(q["statut"])
+	_gains_de_quete = {}
+	_morts_du_jour = []
 	message = partie.executer(ordre)
+	if message.is_empty():
+		_noter_les_nouvelles(ordre, quetes_avant)
 	modifie.emit()
 	return message
+
+
+## Ce que cet ordre a changé d'important et que le joueur doit voir, pas seulement le journal.
+func _noter_les_nouvelles(ordre: Ordre, quetes_avant: Dictionary) -> void:
+	var combat := ordre as OrdreCombattre
+	# Un combat joué sur le plan a déjà montré sa fin.
+	if combat and not combat.joue:
+		nouvelles.append(_nouvelle_du_combat(combat))
+	elif combat == null:
+		for d in _morts_du_jour:
+			nouvelles.append({"titre": "%s est mort" % _nom_de(d.get("identifiant")), "icone": "onglet_groupe", "humeur": "inquiet",
+				"textes": [str(d.get("cause", "")) + ".", apres_une_mort()], "cible": null})
+	for q in partie.quetes:
+		var statut := str(q["statut"])
+		if quetes_avant.get(str(q["id"]), "") != statut:
+			var n := _nouvelle_de_la_quete(q, statut)
+			if not n.is_empty():
+				nouvelles.append(n)
+
+
+func _nouvelle_de_la_quete(q: Dictionary, statut: String) -> Dictionary:
+	var donneur := str(q["lieu_donneur"]) if q.has("lieu_donneur") else "ta ville"
+	var n := {"icone": "onglet_journal", "humeur": "accueillant", "cible": null}
+	match statut:
+		"acceptee":
+			n["titre"] = "Quête acceptée"
+			n["textes"] = ["« %s »" % str(q["titre"]), "À faire avant le jour %d. Prime : %d po." % [int(q["echeance"]), int(q["or_po"])],
+				"L'objectif reste affiché en haut à gauche de la carte."]
+			if partie.lieux_trouves.has(str(q["site"]["id"])):
+				n["cible"] = QueteJ1.case_du_site(q)
+		"objectif_rempli":
+			n["titre"] = "Objectif accompli !"
+			n["humeur"] = "hilare"
+			n["textes"] = ["« %s » : tu as fait le plus dur." % str(q["titre"]),
+				"Il reste une étape : retourne voir le donneur (%s) et choisis « rendre la quête » pour toucher tes %d po." % [donneur, int(q["or_po"])]]
+			if not q.has("lieu_donneur") and partie.ville:
+				n["cible"] = partie.ville.case_ville
+		"reussie":
+			n["titre"] = "Quête terminée !"
+			n["humeur"] = "hilare"
+			n["textes"] = ["« %s » est finie." % str(q["titre"]),
+				"Tu gagnes %d po et %d XP." % [int(_gains_de_quete.get("or_po", q["or_po"])), int(_gains_de_quete.get("xp", 0))]]
+		"echouee":
+			n["titre"] = "Quête échouée"
+			n["humeur"] = "inquiet"
+			n["textes"] = ["« %s » est perdue : pas de prime cette fois." % str(q["titre"])]
+		_:
+			return {}
+	return n
+
+
+## La fin d'un combat laissé à l'ordinateur : l'issue, l'XP, les tombés et les morts.
+func _nouvelle_du_combat(combat: OrdreCombattre) -> Dictionary:
+	var issue := str(combat.bilan.get("issue", ""))
+	var textes: Array[String] = ["%d XP pour le groupe." % combat.xp_du_combat]
+	for d in _morts_du_jour:
+		textes.append("%s est mort (%s)." % [_nom_de(d.get("identifiant")), str(d.get("cause", ""))])
+	if not _morts_du_jour.is_empty():
+		textes.append(apres_une_mort())
+	for p in partie.groupe:
+		if p.pv <= 0:
+			textes.append("%s est à terre, à 0 PV : il survit, mais il doit se reposer." % p.nom)
+	if issue == "defaite" and not partie.groupe.is_empty():
+		textes.append("La défaite épuise les survivants d'un niveau.")
+	return {"titre": EcranCombat.ISSUES.get(issue, issue), "icone": "action_combat", "cible": null, "textes": textes,
+		"humeur": "inquiet" if issue == "defaite" or not _morts_du_jour.is_empty() else "accueillant"}
+
+
+## Ce qu'on peut encore faire pour un mort, en une phrase (règle de la mort, Validé le 15 déc.).
+func apres_une_mort() -> String:
+	if Religions.esprit_libre(partie):
+		return "Ton groupe n'a pas de religion : cette mort est définitive."
+	if partie.groupe.all(func(p: Personnage) -> bool: return p.mort):
+		return "C'était le dernier héros : l'aventure s'arrête là."
+	return "Un temple peut le ramener contre de l'or. Le prix grimpe après %d jours." \
+		% int(partie.reglages.valeur("resurrection.delai_rappel_a_la_vie_jours", 10))
 
 
 ## Marche vers une case (coordonnées axiales) : le groupe avance d'une action le long du
@@ -90,6 +181,31 @@ func marcher_vers(cible: Vector2i) -> String:
 		modifie.emit()
 		return message
 	return donner(OrdreMarcher.new(chemin))
+
+
+## Le trajet jusqu'à une case : {chemin: cases, actions: nombre d'actions pour arriver}, ou {}.
+func trajet_vers(cible: Vector2i) -> Dictionary:
+	var cle := [cible, partie.position, partie.points_de_marche, partie.horloge.jour]
+	if _dernier_trajet.is_empty() or _dernier_trajet[0] != cle:
+		_dernier_trajet = [cle, _calculer_le_trajet(cible)]
+	return _dernier_trajet[1]
+
+
+func _calculer_le_trajet(cible: Vector2i) -> Dictionary:
+	var chemin := OrdreMarcher.chemin_vers(partie, cible)
+	if chemin.is_empty():
+		return {}
+	var par_action := maxi(1, OrdreMarcher.points_par_action(partie))
+	var actions := 1
+	var reste := OrdreMarcher.budget_de_l_action(partie)
+	for c in chemin:
+		var cout := partie.monde().cout(c)
+		# Ce qui reste d'une action passe à la suivante.
+		while reste < cout:
+			reste += par_action
+			actions += 1
+		reste -= cout
+	return {"chemin": chemin, "actions": actions}
 
 
 func finir_journee() -> String:
@@ -281,7 +397,15 @@ func infos_case(c: Vector2i) -> Dictionary:
 		note = "Le groupe y va en une action." if pas <= 1 else "Le groupe y va en une action (%d cases)." % pas
 		lignes.append(["Coût", "1 action", false])
 	else:
-		note = "Trop loin pour une seule action : clique, le groupe s'en approche."
+		var trajet := trajet_vers(c)
+		if trajet.is_empty():
+			note = "Aucun chemin connu ne mène là."
+		else:
+			var n := int(trajet["actions"])
+			var restantes := partie.horloge.actions_restantes()
+			note = "Clique : le groupe y va tout seul." if n <= restantes \
+				else "Trop loin pour aujourd'hui : clique, le groupe avance jusqu'au soir."
+			lignes.append(["Coût", "environ %d actions" % n if n > 1 else "1 action", n > restantes])
 	lignes.append(["Distance", _cases(distance), false])
 	for g in groupes_visibles():
 		if g["case"] == c:
@@ -653,6 +777,10 @@ func nom_objet(id: String) -> String:
 # --- Journal ----------------------------------------------------------------------------
 
 func _sur_evenement(nom: StringName, d: Dictionary) -> void:
+	if nom == &"mort":
+		_morts_du_jour.append(d)
+	elif nom == &"quete_reussie":
+		_gains_de_quete = d
 	_noter_pour_l_histoire(nom, d)
 	var texte := texte_evenement(nom, d)
 	if texte.is_empty():

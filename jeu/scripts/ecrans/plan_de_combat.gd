@@ -39,6 +39,8 @@ const MONSTRES := Color(0.66, 0.23, 0.18)
 const ACTIF := Color(1.0, 0.84, 0.35)
 const OMBRE := Color(0.03, 0.04, 0.14, 0.4)
 const NOIR := Color(0.01, 0.01, 0.05, 0.86)
+## La couleur d'un mot au-dessus d'un combattant, selon qu'il lui fait du bien ou du mal.
+const TONS := {"bien": Color(0.62, 0.95, 0.5), "mal": Color(1.0, 0.45, 0.32), "neutre": Color(0.93, 0.95, 1.0)}
 const DECALAGE_OMBRE := Vector2(0.09, 0.12)
 const ZOOM_MAX := 4.0
 ## Le cadrage automatique ne grossit pas plus que cela.
@@ -54,6 +56,8 @@ var combat: Combat:
 ## Les cases où le héros actif peut aller ({case: …}, Combat.cases_accessibles).
 var accessibles: Dictionary = {}
 var survolee: Vector2i = Vector2i(-1, -1)
+## id d'un ennemi → « 65 % », écrit au-dessus de lui.
+var chances: Dictionary = {}
 ## Les cases que toucherait le sort choisi, lancé vers la case survolée.
 var zone_apercu: Array[Vector2i] = []
 var zoom: float = 1.0
@@ -194,7 +198,7 @@ func _process(delta: float) -> void:
 		if scene.respirer(delta):
 			_pions.queue_redraw()
 		return
-	scene.avancer(delta)
+	scene.avancer(delta * float(ReglagesJoueur.valeur("vitesse_combat")))
 	_pions.queue_redraw()
 	if not scene.est_animee():
 		set_process(_des_vivants_respirent())
@@ -223,18 +227,23 @@ func _gui_input(event: InputEvent) -> void:
 			survolee = c
 			case_survolee.emit(c)
 			queue_redraw()
-	elif event is InputEventMouseButton and event.pressed:
+	else:
+		var geste := GestesSouris.lire(event, 1.15)
+		if not geste.is_empty():
+			if geste["deplacement"] != Vector2.ZERO:
+				origine -= geste["deplacement"]
+				_vue_choisie = true
+				_borner()
+			elif geste["zoom"] != 1.0:
+				zoomer(geste["zoom"], get_local_mouse_position() if event is InputEventMagnifyGesture else event.position)
+			accept_event()
+			return
+	if event is InputEventMouseButton and event.pressed:
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
 				var c := case_sous(event.position)
 				if combat.grille.contient(c):
 					case_cliquee.emit(c)
-			MOUSE_BUTTON_WHEEL_UP:
-				zoomer(1.15, event.position)
-				accept_event()
-			MOUSE_BUTTON_WHEEL_DOWN:
-				zoomer(1.0 / 1.15, event.position)
-				accept_event()
 
 
 # --- Sol et lumière --------------------------------------------------------------------
@@ -438,14 +447,33 @@ func _dessiner_les_pions() -> void:
 	presents.sort_custom(func(a: Combattant, b: Combattant) -> bool: return scene.place(a).y < scene.place(b).y)
 	for c: Combattant in presents:
 		_dessiner_le_pion(c, t)
+	if not scene.est_animee():
+		_dessiner_les_chances(t)
 	_dessiner_le_tir(t)
 	for texte in scene.textes:
 		var police := get_theme_default_font()
-		var taille_police := int(maxf(14.0, t * 0.5))
+		var ton := str(texte.get("ton", ""))
+		var taille_police := int(maxf(18.0, t * (0.5 if ton.is_empty() else 0.42)))
+		var teinte: Color = TONS.get(ton, Color(1.0, 0.86, 0.62))
 		var point: Vector2 = origine + (texte["place"] + Vector2(0.62, -0.55 - 0.7 * texte["part"])) * t
 		var opacite := 1.0 - clampf((texte["part"] - 0.6) / 0.4, 0.0, 1.0)
 		_pions.draw_string_outline(police, point, texte["texte"], HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police, 6, Color(0.1, 0.05, 0.04, opacite))
-		_pions.draw_string(police, point, texte["texte"], HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police, Color(1.0, 0.86, 0.62, opacite))
+		_pions.draw_string(police, point, texte["texte"], HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police, Color(teinte, opacite))
+
+
+## La chance de toucher au-dessus de chaque ennemi qu'on peut attaquer maintenant.
+func _dessiner_les_chances(t: float) -> void:
+	var police := ThemeJeu.police_grasse()
+	var taille_police := int(maxf(15.0, t * 0.3))
+	for id: String in chances:
+		for c in combat.combattants:
+			if c.id != id or c.mort:
+				continue
+			var texte: String = chances[id]
+			var large := police.get_string_size(texte, HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police).x
+			var point := origine + (Vector2(c.case) + Vector2(c.taille * 0.5, -0.04)) * t - Vector2(large / 2.0, 0)
+			_pions.draw_rect(Rect2(point + Vector2(-5, -taille_police), Vector2(large + 10, taille_police + 6)), Color(0.1, 0.06, 0.05, 0.75))
+			_pions.draw_string(police, point, texte, HORIZONTAL_ALIGNMENT_LEFT, -1, taille_police, Color(1.0, 0.92, 0.75))
 
 
 ## Une flèche. Les sorts sont des particules (EffetDeCombat).
@@ -461,7 +489,7 @@ func _dessiner_le_tir(t: float) -> void:
 
 
 func _dessiner_le_pion(c: Combattant, t: float) -> void:
-	var rect := Rect2(origine + scene.place(c) * t, Vector2(c.taille, c.taille) * t)
+	var rect := Rect2(origine + (scene.place(c) + scene.secousse(c)) * t, Vector2(c.taille, c.taille) * t)
 	var centre := rect.get_center()
 	var cote := rect.size.x * 0.98
 	var disque := Rect2(centre - Vector2(cote, cote) / 2.0, Vector2(cote, cote))
@@ -477,6 +505,7 @@ func _dessiner_le_pion(c: Combattant, t: float) -> void:
 		teinte.a = 0.4
 	elif c.cache > 0:
 		teinte.a = 0.65
+	teinte = teinte.lerp(Color(1.0, 0.35, 0.28, teinte.a), 0.75 * scene.eclair(c))
 	var planche := Personnage3D.planche_de(c.personnage)
 	if planche:
 		_dessiner_le_personnage(c, planche, rect, teinte, a_terre)
